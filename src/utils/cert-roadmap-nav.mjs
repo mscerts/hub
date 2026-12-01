@@ -72,3 +72,206 @@ export function trailTo(edges, start, target, known) {
   }
   return [...first, { id: target, label: "" }];
 }
+
+export const COMBINED_PANEL_ID = "__combined__";
+
+/**
+ * Multiple result ids encoded in a shared address (`#<prefix>-r-one+r-two`), or null when the address does not
+ * name two or more known results.
+ * @param {string} hash
+ * @param {string} prefix
+ * @param {{ has(id: string): boolean }} knownResults
+ * @returns {string[] | null}
+ */
+export function resultsFromHash(hash, prefix, knownResults) {
+  const text = String(hash ?? "").replace(/^#/, "");
+  const lead = `${prefix}-`;
+  if (!text.startsWith(lead)) return null;
+  const rest = text.slice(lead.length);
+  if (!rest.includes("+")) return null;
+  const parts = [];
+  for (const part of rest.split("+")) {
+    if (!part || !knownResults.has(part)) return null;
+    if (!parts.includes(part)) parts.push(part);
+  }
+  return parts.length >= 2 ? parts : null;
+}
+
+/**
+ * Toggles an option index on a multi-select question, enforcing `exclusive` options (such as "I am not sure yet"
+ * or "Something else") so checking an exclusive option clears specific ones and vice versa.
+ * @param {number[]} selected
+ * @param {number} index
+ * @param {{ has(index: number): boolean }} exclusiveIndices
+ * @returns {number[]}
+ */
+export function toggleSelection(selected, index, exclusiveIndices) {
+  if (selected.includes(index)) return selected.filter((i) => i !== index);
+  if (exclusiveIndices.has(index)) return [index];
+  return [...selected.filter((i) => !exclusiveIndices.has(i)), index].sort(
+    (a, b) => a - b,
+  );
+}
+
+/**
+ * Advances the wizard from `state` given one or more chosen target ids (`answer.next` or `result.next.to`).
+ * Follow-up questions from newly chosen answers are queued depth-first ahead of remaining queued steps so all
+ * sub-questions for one area finish before moving to the next selected area.
+ * @param {{ current: string, queue: string[], results: string[], visitedSteps: string[] }} state
+ * @param {string[]} chosenTargets
+ * @param {{ has(id: string): boolean }} stepIds
+ * @param {{ has(id: string): boolean }} resultIds
+ */
+export function nextWizardState(state, chosenTargets, stepIds, resultIds) {
+  const newSteps = [];
+  const newResults = [];
+  for (const target of chosenTargets) {
+    if (
+      stepIds.has(target) &&
+      !state.visitedSteps.includes(target) &&
+      !state.queue.includes(target) &&
+      !newSteps.includes(target)
+    ) {
+      newSteps.push(target);
+    } else if (
+      resultIds.has(target) &&
+      !state.results.includes(target) &&
+      !newResults.includes(target)
+    ) {
+      newResults.push(target);
+    }
+  }
+  const mergedQueue = [...newSteps, ...state.queue];
+  const mergedResults = [...state.results, ...newResults];
+  if (mergedQueue.length > 0) {
+    const [nextCurrent, ...restQueue] = mergedQueue;
+    return {
+      current: nextCurrent,
+      queue: restQueue,
+      results: mergedResults,
+      visitedSteps: [...state.visitedSteps, nextCurrent],
+    };
+  }
+  if (mergedResults.length === 1) {
+    return {
+      current: mergedResults[0],
+      queue: [],
+      results: mergedResults,
+      visitedSteps: state.visitedSteps,
+    };
+  }
+  if (mergedResults.length > 1) {
+    return {
+      current: COMBINED_PANEL_ID,
+      queue: [],
+      results: mergedResults,
+      visitedSteps: state.visitedSteps,
+    };
+  }
+  if (chosenTargets.length === 1 && stepIds.has(chosenTargets[0])) {
+    return {
+      current: chosenTargets[0],
+      queue: [],
+      results: [],
+      visitedSteps: state.visitedSteps.includes(chosenTargets[0])
+        ? state.visitedSteps
+        : [...state.visitedSteps, chosenTargets[0]],
+    };
+  }
+  return state;
+}
+
+/**
+ * Merges two or more result specs into a single deduplicated recommendation view.
+ * Exam role precedence is `then > start > optional`: `then` only appears when the visitor explicitly answered that
+ * they do not yet hold an expert/specialty prerequisite, while `start` promotes `optional` when an exam is also a
+ * primary match for another selected answer.
+ * @param {string[]} resultIds
+ * @param {Map<string, { title: string, summary: string, exams: { code: string, role: string }[], link?: { label: string, href: string }, next?: { label: string, to: string } }>} specsById
+ * @param {string[]} [visitedSteps]
+ */
+export function mergeResultSpecs(resultIds, specsById, visitedSteps = []) {
+  const items = [];
+  /** @type {Map<string, Set<string>>} */
+  const rolesByCode = new Map();
+  const links = [];
+  const seenHrefs = new Set();
+  const jumps = [];
+  const seenJumps = new Set(visitedSteps);
+
+  for (const id of resultIds) {
+    const spec = specsById.get(id);
+    if (!spec) continue;
+    items.push({ id, title: spec.title, summary: spec.summary });
+    for (const exam of spec.exams ?? []) {
+      if (!rolesByCode.has(exam.code)) rolesByCode.set(exam.code, new Set());
+      rolesByCode.get(exam.code)?.add(exam.role);
+    }
+    if (spec.link && !seenHrefs.has(spec.link.href)) {
+      seenHrefs.add(spec.link.href);
+      links.push(spec.link);
+    }
+    if (spec.next && !seenJumps.has(spec.next.to)) {
+      seenJumps.add(spec.next.to);
+      jumps.push(spec.next);
+    }
+  }
+
+  const exams = [];
+  for (const [code, roles] of rolesByCode.entries()) {
+    const role = roles.has("then")
+      ? "then"
+      : roles.has("start")
+        ? "start"
+        : "optional";
+    exams.push({ code, role });
+  }
+  return { items, exams, links, jumps };
+}
+
+/**
+ * Validates saved wizard frames from `history.state` against the panels currently on the page.
+ * @param {unknown} frames
+ * @param {string} start
+ * @param {{ has(id: string): boolean }} knownPanels
+ * @param {{ has(id: string): boolean }} knownResults
+ */
+export function validFrames(frames, start, knownPanels, knownResults) {
+  if (!Array.isArray(frames) || frames.length === 0) return null;
+  const clean = [];
+  for (const frame of frames) {
+    if (!frame || typeof frame !== "object") return null;
+    const { current, queue, results, visitedSteps, selected, label } = frame;
+    if (
+      typeof current !== "string" ||
+      (current !== COMBINED_PANEL_ID && !knownPanels.has(current))
+    )
+      return null;
+    if (
+      !Array.isArray(queue) ||
+      queue.some((q) => typeof q !== "string" || !knownPanels.has(q))
+    )
+      return null;
+    if (
+      !Array.isArray(results) ||
+      results.some((r) => typeof r !== "string" || !knownResults.has(r))
+    )
+      return null;
+    if (current === COMBINED_PANEL_ID && results.length < 2) return null;
+    clean.push({
+      current,
+      queue: [...queue],
+      results: [...results],
+      visitedSteps: Array.isArray(visitedSteps)
+        ? visitedSteps.filter(
+            (s) => typeof s === "string" && knownPanels.has(s),
+          )
+        : [start],
+      selected: Array.isArray(selected)
+        ? selected.filter((n) => Number.isInteger(n) && n >= 0)
+        : [],
+      label: typeof label === "string" ? label : "",
+    });
+  }
+  return clean[0].current === start ? clean : null;
+}

@@ -46,7 +46,8 @@
       ]
     },
     "new-area": {
-      "question": "Which area are you interested in?",
+      "question": "Which areas are you interested in?",
+      "multi": true,
       "help": "Microsoft Office Specialist (MO-*) exams for Word, Excel and PowerPoint are separate Certiport credentials and are not covered on this hub.",
       "answers": [
         {
@@ -75,12 +76,14 @@
         },
         {
           "label": "I am not sure yet",
-          "next": "r-fund-unsure"
+          "next": "r-fund-unsure",
+          "exclusive": true
         }
       ]
     },
     "new-azure": {
       "question": "What would you like to learn about first?",
+      "multi": true,
       "answers": [
         {
           "label": "Cloud and Azure basics",
@@ -97,7 +100,8 @@
       ]
     },
     "new-business": {
-      "question": "Which describes you best?",
+      "question": "Which of these apply to you?",
+      "multi": true,
       "answers": [
         {
           "label": "I want to use Copilot and AI in my daily work",
@@ -114,7 +118,8 @@
       ]
     },
     "pro-area": {
-      "question": "Which area do you work in?",
+      "question": "Which areas do you work in?",
+      "multi": true,
       "help": "Using Copilot or leading AI adoption without coding? Pick Microsoft 365, Teams, Copilot and business AI (or GitHub for product and project managers).",
       "answers": [
         {
@@ -149,6 +154,7 @@
     },
     "azure-focus": {
       "question": "What do you do on Azure?",
+      "multi": true,
       "answers": [
         {
           "label": "Administer Azure resources",
@@ -182,6 +188,7 @@
     },
     "build-focus": {
       "question": "What do you build?",
+      "multi": true,
       "answers": [
         {
           "label": "Cloud back ends, containers and APIs on Azure",
@@ -215,6 +222,7 @@
     },
     "gh-dev-focus": {
       "question": "How do you use AI on GitHub?",
+      "multi": true,
       "answers": [
         {
           "label": "Write code day to day with GitHub Copilot",
@@ -227,7 +235,8 @@
       ]
     },
     "dev-db": {
-      "question": "Which database do you build on?",
+      "question": "Which databases do you build on?",
+      "multi": true,
       "answers": [
         {
           "label": "Azure Cosmos DB",
@@ -241,6 +250,7 @@
     },
     "data-focus": {
       "question": "What do you do with data?",
+      "multi": true,
       "answers": [
         {
           "label": "Build reports and dashboards in Power BI",
@@ -274,6 +284,7 @@
     },
     "m365-focus": {
       "question": "What do you do in Microsoft 365?",
+      "multi": true,
       "answers": [
         {
           "label": "Administer the tenant, Copilot and agents",
@@ -319,7 +330,8 @@
       ]
     },
     "teams-focus": {
-      "question": "Which part of Teams do you run?",
+      "question": "Which parts of Teams do you run?",
+      "multi": true,
       "answers": [
         {
           "label": "Teams, channels, chat, apps and policies",
@@ -333,6 +345,7 @@
     },
     "security-focus": {
       "question": "What do you do in security?",
+      "multi": true,
       "answers": [
         {
           "label": "Detect and respond to threats",
@@ -366,6 +379,7 @@
     },
     "bizapps-focus": {
       "question": "What do you do on Power Platform or Dynamics 365?",
+      "multi": true,
       "answers": [
         {
           "label": "Build apps and flows with low code",
@@ -398,7 +412,8 @@
       ]
     },
     "dynamics-focus": {
-      "question": "Which Dynamics 365 app do you work with?",
+      "question": "Which Dynamics 365 apps do you work with?",
+      "multi": true,
       "answers": [
         {
           "label": "Sales",
@@ -428,6 +443,7 @@
     },
     "github-focus": {
       "question": "What do you do with GitHub?",
+      "multi": true,
       "answers": [
         {
           "label": "I am learning the platform",
@@ -545,7 +561,8 @@
       ]
     },
     "certified-next": {
-      "question": "Which certification do you hold?",
+      "question": "Which certifications do you hold?",
+      "multi": true,
       "answers": [
         {
           "label": "AZ-104 (Azure Administrator)",
@@ -573,12 +590,14 @@
         },
         {
           "label": "Something else",
-          "next": "r-next-other"
+          "next": "r-next-other",
+          "exclusive": true
         }
       ]
     },
     "certified-next-ab100": {
       "question": "Which of those certifications do you hold?",
+      "multi": true,
       "help": "AB-100 accepts the certifications of AB-210, AB-250, AB-400 (formerly PL-400), AB-410, AB-620, AI-103, AI-300, MB-230, MB-310 and MB-330 on this hub, plus MB-500, MB-800 and MB-820 on Microsoft Learn. AI-500 has no mandatory prerequisite certification.",
       "answers": [
         {
@@ -591,12 +610,14 @@
         },
         {
           "label": "Another one (such as PL-300, AI-200 or DP-420)",
-          "next": "r-next-other"
+          "next": "r-next-other",
+          "exclusive": true
         }
       ]
     },
     "certified-next-specialist": {
-      "question": "Which area is your certification in?",
+      "question": "Which areas are your certifications in?",
+      "multi": true,
       "answers": [
         {
           "label": "Power BI, Microsoft Fabric, Databricks or SQL",
@@ -623,7 +644,8 @@
       ]
     },
     "retired-area": {
-      "question": "Which area was the exam in?",
+      "question": "Which areas were the exams in?",
+      "multi": true,
       "answers": [
         {
           "label": "Azure, data or Windows Server",
@@ -652,7 +674,8 @@
       ]
     },
     "retired-azure": {
-      "question": "Which exam was it?",
+      "question": "Which retired or retiring exams?",
+      "multi": true,
       "answers": [
         {
           "label": "AZ-204 (Azure developer)",
@@ -677,7 +700,8 @@
       ]
     },
     "retired-security": {
-      "question": "Which exam was it?",
+      "question": "Which retired or retiring exams?",
+      "multi": true,
       "answers": [
         {
           "label": "AZ-500 (Azure security engineer)",
@@ -694,7 +718,8 @@
       ]
     },
     "retired-m365": {
-      "question": "Which exam was it?",
+      "question": "Which retired or retiring exams?",
+      "multi": true,
       "answers": [
         {
           "label": "MS-900 (Microsoft 365 fundamentals)",
@@ -711,7 +736,8 @@
       ]
     },
     "retired-bizapps": {
-      "question": "Which exam was it?",
+      "question": "Which retired or retiring exams?",
+      "multi": true,
       "answers": [
         {
           "label": "PL-200 (Power Platform functional consultant)",
@@ -744,7 +770,8 @@
       ]
     },
     "retired-azure-ai": {
-      "question": "Which exam was it?",
+      "question": "Which retired or retiring exams?",
+      "multi": true,
       "answers": [
         {
           "label": "AI-102 (Azure AI engineer)",

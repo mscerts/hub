@@ -8,8 +8,14 @@ import {
   externalPrerequisites,
 } from "../../src/data_files/related-certs.ts";
 import {
+  COMBINED_PANEL_ID,
   idFromHash,
+  mergeResultSpecs,
+  nextWizardState,
+  resultsFromHash,
+  toggleSelection,
   trailTo,
+  validFrames,
   validTrail,
 } from "../../src/utils/cert-roadmap-nav.mjs";
 import { examStatuses } from "../../src/data_files/exam-status.mjs";
@@ -601,7 +607,154 @@ test("the Markdown copy keeps the help of a question, expands shared branches at
   for (const needle of [
     "data-roadmap-rewind",
     "data-roadmap-copy",
+    "data-roadmap-continue",
     'dataset.kind === "step"',
   ])
     assert.ok(source.includes(needle), `CertRoadmap.astro lacks ${needle}`);
+});
+
+test("multi-select questions: exclusive toggles, depth-first queueing, deduplicated combined results and hashes", () => {
+  // exclusive option clears non-exclusive selections and vice versa
+  const exc = new Set([6]);
+  let sel = toggleSelection([], 0, exc);
+  sel = toggleSelection(sel, 2, exc);
+  assert.deepEqual(sel, [0, 2]);
+  sel = toggleSelection(sel, 6, exc);
+  assert.deepEqual(sel, [6]);
+  sel = toggleSelection(sel, 1, exc);
+  assert.deepEqual(sel, [1]);
+
+  // exclusive without multi: true is reported by roadmapProblems
+  assert.match(
+    roadmapProblems({
+      start: "a",
+      steps: {
+        a: {
+          question: "A?",
+          answers: [
+            { label: "one", next: "r" },
+            { label: "two", next: "r", exclusive: true },
+          ],
+        },
+      },
+      results: {
+        r: {
+          title: "R",
+          summary: "S",
+          exams: [{ code: "AZ-104", role: "start" }],
+        },
+      },
+    }).join("\n"),
+    /requires multi: true/,
+  );
+
+  // selecting Azure + Security queues follow-ups depth-first and combines results
+  const stepIds = new Set(Object.keys(roadmap.steps));
+  const resultIds = new Set(Object.keys(roadmap.results));
+  let st = {
+    current: "pro-area",
+    queue: [],
+    results: [],
+    visitedSteps: ["experience", "pro-area"],
+  };
+  st = nextWizardState(
+    st,
+    ["azure-focus", "security-focus"],
+    stepIds,
+    resultIds,
+  );
+  assert.equal(st.current, "azure-focus");
+  assert.deepEqual(st.queue, ["security-focus"]);
+
+  // picking SAP workloads (a sub-step) + Networking on Azure asks sap-prereq BEFORE security-focus
+  st = nextWizardState(
+    st,
+    ["r-azure-network", "sap-prereq"],
+    stepIds,
+    resultIds,
+  );
+  assert.equal(st.current, "sap-prereq");
+  assert.deepEqual(st.queue, ["security-focus"]);
+  assert.deepEqual(st.results, ["r-azure-network"]);
+
+  st = nextWizardState(st, ["r-azure-sap-prereq"], stepIds, resultIds);
+  assert.equal(st.current, "security-focus");
+  assert.deepEqual(st.results, ["r-azure-network", "r-azure-sap-prereq"]);
+
+  st = nextWizardState(st, ["r-sec-identity"], stepIds, resultIds);
+  assert.equal(st.current, COMBINED_PANEL_ID);
+  assert.deepEqual(st.results, [
+    "r-azure-network",
+    "r-azure-sap-prereq",
+    "r-sec-identity",
+  ]);
+
+  // merging results deduplicates exams: optional promotes to start when also primary, and then wins when a prereq is missing
+  const specs = new Map(Object.entries(roadmap.results));
+  const merged = mergeResultSpecs(
+    [
+      "r-power-analyst",
+      "r-fabric-analytics",
+      "r-arch-azure-prereq",
+      "r-azure-admin",
+    ],
+    specs,
+    st.visitedSteps,
+  );
+  const byCode = Object.fromEntries(merged.exams.map((e) => [e.code, e.role]));
+  assert.equal(byCode["PL-300"], "start");
+  assert.equal(byCode["DP-600"], "start"); // optional in r-power-analyst + start in r-fabric-analytics -> start
+  assert.equal(byCode["DP-700"], "optional");
+  assert.equal(byCode["AZ-104"], "start");
+  assert.equal(byCode["AZ-305"], "then"); // optional in r-azure-admin + then in r-arch-azure-prereq -> then
+
+  // multi-result URL hashes and saved frames
+  assert.deepEqual(
+    resultsFromHash(
+      "#roadmap-r-azure-admin+r-sec-identity",
+      "roadmap",
+      resultIds,
+    ),
+    ["r-azure-admin", "r-sec-identity"],
+  );
+  assert.equal(
+    resultsFromHash("#roadmap-r-azure-admin", "roadmap", resultIds),
+    null,
+  );
+  assert.equal(
+    resultsFromHash("#roadmap-r-azure-admin+unknown", "roadmap", resultIds),
+    null,
+  );
+  const knownPanels = new Set([...stepIds, ...resultIds]);
+  const frames = [
+    {
+      current: "experience",
+      queue: [],
+      results: [],
+      visitedSteps: ["experience"],
+      selected: [],
+      label: "",
+    },
+    {
+      current: COMBINED_PANEL_ID,
+      queue: [],
+      results: ["r-azure-admin", "r-sec-identity"],
+      visitedSteps: ["experience", "pro-area"],
+      selected: [],
+      label: "Azure + Security",
+    },
+  ];
+  assert.equal(
+    validFrames(frames, "experience", knownPanels, resultIds)?.length,
+    2,
+  );
+  assert.equal(
+    validFrames(
+      [frames[0], { ...frames[1], results: ["r-azure-admin"] }],
+      "experience",
+      knownPanels,
+      resultIds,
+    ),
+    null,
+  );
 });

@@ -10,8 +10,8 @@ import { visibleExamStatuses } from "../data_files/exam-status.mjs";
 // retired or retiring.
 
 /**
- * @typedef {{ label: string, next: string }} RoadmapAnswer
- * @typedef {{ question: string, help?: string, answers: RoadmapAnswer[] }} RoadmapStep
+ * @typedef {{ label: string, next: string, exclusive?: boolean }} RoadmapAnswer
+ * @typedef {{ question: string, help?: string, multi?: boolean, answers: RoadmapAnswer[] }} RoadmapStep
  * @typedef {{ code: string, role: "start" | "then" | "optional" }} RoadmapExam
  * @typedef {{ title: string, summary: string, exams: RoadmapExam[], next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
  * @typedef {{ text: string, href?: string, children?: OutlineItem[] }} OutlineItem
@@ -110,6 +110,8 @@ export function roadmapProblems(roadmap) {
 
   for (const [id, step] of Object.entries(steps)) {
     if (!step.question?.trim()) problems.push(`Step "${id}" has no question`);
+    if (step.multi !== undefined && typeof step.multi !== "boolean")
+      problems.push(`Step "${id}": multi must be a boolean`);
     if (!Array.isArray(step.answers) || step.answers.length < 2)
       problems.push(`Step "${id}" needs at least two answers`);
     const labels = new Set();
@@ -119,6 +121,17 @@ export function roadmapProblems(roadmap) {
       else if (labels.has(answer.label))
         problems.push(`Step "${id}" has the answer "${answer.label}" twice`);
       labels.add(answer.label);
+      if (
+        answer.exclusive !== undefined &&
+        typeof answer.exclusive !== "boolean"
+      )
+        problems.push(
+          `Step "${id}": exclusive on "${answer.label}" must be a boolean`,
+        );
+      if (answer.exclusive && !step.multi)
+        problems.push(
+          `Step "${id}": exclusive on "${answer.label}" requires multi: true`,
+        );
       if (!(answer.next in steps) && !(answer.next in results))
         problems.push(`Step "${id}": "${answer.next}" does not exist`);
     }
@@ -227,6 +240,7 @@ export function roadmapOutline(
     return {
       text: item.question,
       children: [
+        ...(item.multi ? [{ text: "Select all that apply." }] : []),
         ...(item.help ? [{ text: `Note: ${item.help}` }] : []),
         ...item.answers.map((answer) => ({
           text: answer.label,
