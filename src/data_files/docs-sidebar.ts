@@ -92,6 +92,7 @@ const guideItems: DocsSidebarItem[] = [
   { label: "Overview", href: docsPath("guide/overview") },
   { label: "Certification Roadmap", href: docsPath("guide/roadmap") },
   { label: "Scheduling an Exam", href: docsPath("guide/schedulingexam") },
+  { label: "Exam Accommodations", href: docsPath("guide/exam-accommodations") },
   {
     label: "Certification Dashboard",
     href: docsPath("guide/certificationdashboard"),
