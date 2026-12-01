@@ -20,7 +20,7 @@ export const examStatuses = {
     "AB-650": { text: "NEW", variant: "success", since: "2026-10-31" },
   },
   microsoft365: {
-    "MS-102": { text: "RETIRED", variant: "note" },
+    "MS-102": { text: "RETIRING", variant: "danger" },
   },
   security: {
     "SC-500": { text: "NEW", variant: "success", since: "2026-09-24" },
