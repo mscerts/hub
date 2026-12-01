@@ -99,7 +99,7 @@ test("visibleExamStatuses keeps the shape, drops expired NEW entries and the sin
     ),
     "since never reaches the badge",
   );
-  assert.deepEqual(shown.microsoft365["MS-102"], {
+  assert.deepEqual(shown.azure["AZ-400"], {
     text: "RETIRING",
     variant: "danger",
   });
@@ -222,15 +222,15 @@ test("a RETIRED exam is listed on the landing page for 90 days after its retirem
 test("the landing list keeps every other status and drops a RETIRED exam without a real, reached retirement date", () => {
   const dates = {
     "AZ-800": "2026-09-30",
-    // MS-102 is RETIRING, not RETIRED: it stays, whatever its date says
-    "MS-102": "2026-11-30",
+    // AZ-400 is RETIRING, not RETIRED: it stays, whatever its date says
+    "AZ-400": "2027-02-01",
     // a date that is not a day never lists a RETIRED badge
     "AZ-801": "2026-02-31",
   };
   const list = recentExamStatuses(dates, "2026-10-15");
   assert.deepEqual(list.azure["AZ-800"], RETIRED);
   assert.equal("AZ-801" in list.azure, false, "an invalid date");
-  assert.deepEqual(list.microsoft365["MS-102"], {
+  assert.deepEqual(list.azure["AZ-400"], {
     text: "RETIRING",
     variant: "danger",
   });
@@ -273,7 +273,8 @@ test("the landing list keeps the order of the data file: by area, then by exam, 
     "AZ-802",
     "DP-800",
   ]);
-  assert.deepEqual(shown("microsoft365"), ["MS-102"]);
+  // MS-102 is RETIRED and has no date in this tracker copy, so the landing list leaves it out
+  assert.deepEqual(shown("microsoft365"), []);
 });
 
 test("every RETIRED badge of the data file has a tracker entry with a retirement date that has passed", () => {
