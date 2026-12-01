@@ -13,6 +13,7 @@ import {
   readRoadmap,
   roadmapProblems,
 } from "../utils/cert-roadmap.mjs";
+import { buildNextStepTabs } from "../utils/cert-roadmap-nav.mjs";
 
 interface Props {
   /** The question to start from: a step of cert-roadmap.json (default: the first question). Shows only what can be reached from it. */
@@ -112,11 +113,20 @@ function examMeta(code: string) {
   };
 }
 
-function examStages(exams: { code: string; role: string }[]) {
+function examStages(
+  exams: { code: string; role: string }[],
+  excludeOptional: Set<string> = new Set(),
+) {
   const startExams = exams.filter((exam) => exam.role === "start");
   const thenExams = exams.filter((exam) => exam.role === "then");
-  const optionalExams = exams.filter((exam) => exam.role === "optional");
-  const stages: { label?: string; items: ReturnType<typeof examMeta>[] }[] = [];
+  const optionalExams = exams.filter(
+    (exam) => exam.role === "optional" && !excludeOptional.has(exam.code),
+  );
+  const stages: {
+    role: string;
+    label?: string;
+    items: ReturnType<typeof examMeta>[];
+  }[] = [];
   if (startExams.length > 0) {
     const label =
       startExams.length > 1
@@ -124,15 +134,21 @@ function examStages(exams: { code: string; role: string }[]) {
         : thenExams.length > 0 || optionalExams.length > 0
           ? "Start here"
           : undefined;
-    stages.push({ label, items: startExams.map((e) => examMeta(e.code)) });
+    stages.push({
+      role: "start",
+      label,
+      items: startExams.map((e) => examMeta(e.code)),
+    });
   }
   if (thenExams.length > 0)
     stages.push({
+      role: "then",
       label: "Then take",
       items: thenExams.map((e) => examMeta(e.code)),
     });
   if (optionalExams.length > 0)
     stages.push({
+      role: "optional",
       label:
         optionalExams.length === 1
           ? "Optional next step"
@@ -141,6 +157,13 @@ function examStages(exams: { code: string; role: string }[]) {
     });
   return stages;
 }
+
+const nextStepsMap = roadmap.nextSteps ?? {};
+const scopedNextSteps = Object.fromEntries(
+  Object.entries(nextStepsMap).filter(([, entry]) =>
+    !entry.to || show.has(entry.to.step),
+  ),
+);
 ---
 
 <div
@@ -150,6 +173,7 @@ function examStages(exams: { code: string; role: string }[]) {
   data-prefix={prefix}
   data-start={start}
   data-history={history ? "true" : "false"}
+  data-next-steps={JSON.stringify(scopedNextSteps)}
 >
   <div class="roadmap-bar" data-roadmap-bar hidden>
     <button type="button" class="roadmap-back" data-roadmap-back disabled>
@@ -237,24 +261,37 @@ function examStages(exams: { code: string; role: string }[]) {
       )}
     </section>
   ))}
-  {results.map(([id, result]) => (
-    <section
-      id={idOf(id)}
-      class="roadmap-panel"
-      data-roadmap-panel={id}
-      data-kind="result"
-      aria-labelledby={`${idOf(id)}-title`}
-    >
-      <p class="roadmap-kicker roadmap-kicker--result">Your roadmap</p>
-      <h2 class="roadmap-heading" tabindex="-1">
-        <span id={`${idOf(id)}-title`}>{result.title}</span>
-      </h2>
-      <p class="roadmap-summary">{result.summary}</p>
-      {examStages(result.exams).map((stage, stageIdx) => {
-        const stageRole =
-          result.exams.find((e) => e.code === stage.items[0]?.code)?.role ??
-          (stageIdx === 0 ? "start" : "optional");
-        return (
+  {results.map(([id, result]) => {
+    const startCodes = result.exams
+      .filter((exam) => exam.role === "start")
+      .map((exam) => exam.code);
+    const thenCodes = result.exams
+      .filter((exam) => exam.role === "then")
+      .map((exam) => exam.code);
+    const nextTabs = buildNextStepTabs(
+      startCodes,
+      new Set([...startCodes, ...thenCodes]),
+      scopedNextSteps,
+    );
+    const tabExamSet = new Set(nextTabs.flatMap((tab) => tab.exams));
+    const tabJumpSteps = new Set(
+      nextTabs.map((tab) => tab.to?.step).filter(Boolean),
+    );
+    const stages = examStages(result.exams, tabExamSet);
+    return (
+      <section
+        id={idOf(id)}
+        class="roadmap-panel"
+        data-roadmap-panel={id}
+        data-kind="result"
+        aria-labelledby={`${idOf(id)}-title`}
+      >
+        <p class="roadmap-kicker roadmap-kicker--result">Your roadmap</p>
+        <h2 class="roadmap-heading" tabindex="-1">
+          <span id={`${idOf(id)}-title`}>{result.title}</span>
+        </h2>
+        <p class="roadmap-summary">{result.summary}</p>
+        {stages.map((stage) => (
           <div class="roadmap-stage">
             {stage.label && <p class="roadmap-stage-label">{stage.label}</p>}
             <CardGrid class="my-2.5">
@@ -262,107 +299,231 @@ function examStages(exams: { code: string; role: string }[]) {
                 <a
                   href={exam.href}
                   data-exam-card={exam.code}
-                  data-exam-role={stageRole}
+                  data-exam-role={stage.role}
                   class="docs-link-card docs-card border-border bg-card hover:border-border-strong group hover:shadow-default flex items-center justify-between gap-3 rounded-xl border p-4 text-inherit no-underline shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:gap-4 sm:p-5"
                 >
-                <span class="flex min-w-0 flex-1 items-start gap-2 sm:gap-3">
-                  <span
-                    class="border-border bg-muted text-card-foreground grid size-9 shrink-0 place-items-center rounded-lg border"
+                  <span class="flex min-w-0 flex-1 items-start gap-2 sm:gap-3">
+                    <span
+                      class="border-border bg-muted text-card-foreground grid size-9 shrink-0 place-items-center rounded-lg border"
+                      aria-hidden="true"
+                    >
+                      <Icon name={exam.areaIcon} class="size-4.5" />
+                    </span>
+                    <span class="min-w-0 flex-1">
+                      <span class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-card-foreground group-hover:text-primary text-base leading-snug font-semibold transition-colors">
+                          {exam.code}
+                        </span>
+                        {exam.status && (
+                          <span
+                            class:list={[
+                              "rounded-full border px-1.5 py-0.5 text-[0.62rem] leading-none font-bold tracking-wide uppercase",
+                              statusPillClass(exam.status),
+                            ]}
+                          >
+                            {exam.status}
+                          </span>
+                        )}
+                        {exam.changeKind && (
+                          <span class="rounded-full border border-blue-300 bg-blue-100 px-1.5 py-0.5 text-[0.62rem] leading-none font-bold tracking-wide text-blue-800 uppercase dark:border-blue-400/50 dark:bg-blue-400/15 dark:text-blue-200">
+                            {exam.changeKind === "upcoming"
+                              ? "Guide update soon"
+                              : "Guide updated"}
+                          </span>
+                        )}
+                      </span>
+                      <span class="text-muted-foreground mt-1 block text-sm leading-normal">
+                        {exam.name}
+                      </span>
+                      <span class="mt-2 flex flex-wrap items-center gap-1.5">
+                        <span class="border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium">
+                          {exam.tier}
+                        </span>
+                        {exam.hasCourse && (
+                          <span class="border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium">
+                            Study guide course available
+                          </span>
+                        )}
+                        {exam.hasLabs && (
+                          <span class="border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium">
+                            Labs available
+                          </span>
+                        )}
+                      </span>
+                    </span>
+                  </span>
+                  <Icon
+                    name="ph:caret-right"
+                    class="text-muted-foreground group-hover:text-primary size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
-                  >
-                    <Icon name={exam.areaIcon} class="size-4.5" />
-                  </span>
-                  <span class="min-w-0 flex-1">
-                    <span class="flex flex-wrap items-center gap-1.5">
-                      <span class="text-card-foreground group-hover:text-primary text-base leading-snug font-semibold transition-colors">
-                        {exam.code}
-                      </span>
-                      {exam.status && (
-                        <span
-                          class:list={[
-                            "rounded-full border px-1.5 py-0.5 text-[0.62rem] leading-none font-bold tracking-wide uppercase",
-                            statusPillClass(exam.status),
-                          ]}
-                        >
-                          {exam.status}
+                  />
+                </a>
+              ))}
+            </CardGrid>
+          </div>
+        ))}
+        {nextTabs.length > 0 && (
+          <div class="roadmap-stage roadmap-next-tabs" data-next-tabs>
+            <p class="roadmap-stage-label">
+              {nextTabs.length > 1
+                ? "Next steps by exam"
+                : `Next steps after ${nextTabs[0].code}`}
+            </p>
+            <div
+              class="roadmap-tablist"
+              role="tablist"
+              aria-label="Next steps by exam"
+              data-next-tablist
+            >
+              {nextTabs.map((tab, tIdx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`${idOf(id)}-ntab-${tab.code.toLowerCase()}`}
+                  aria-controls={`${idOf(id)}-npanel-${tab.code.toLowerCase()}`}
+                  aria-selected={tIdx === 0 ? "true" : "false"}
+                  tabindex={tIdx === 0 ? 0 : -1}
+                  class="roadmap-tab"
+                  data-next-tab={tab.code}
+                >
+                  {tab.code}
+                </button>
+              ))}
+            </div>
+            {nextTabs.map((tab, tIdx) => (
+              <div
+                role="tabpanel"
+                id={`${idOf(id)}-npanel-${tab.code.toLowerCase()}`}
+                aria-labelledby={`${idOf(id)}-ntab-${tab.code.toLowerCase()}`}
+                class="roadmap-tabpanel"
+                data-next-panel={tab.code}
+                hidden={tIdx !== 0}
+              >
+                <p class="roadmap-next-fallback">After {tab.code}</p>
+                <p class="roadmap-next-summary">{tab.summary}</p>
+                <CardGrid class="my-2.5">
+                  {tab.exams.map((code) => {
+                    const exam = examMeta(code);
+                    return (
+                      <a
+                        href={exam.href}
+                        data-exam-card={exam.code}
+                        data-exam-role="optional"
+                        class="docs-link-card docs-card border-border bg-card hover:border-border-strong group hover:shadow-default flex items-center justify-between gap-3 rounded-xl border p-4 text-inherit no-underline shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:gap-4 sm:p-5"
+                      >
+                        <span class="flex min-w-0 flex-1 items-start gap-2 sm:gap-3">
+                          <span
+                            class="border-border bg-muted text-card-foreground grid size-9 shrink-0 place-items-center rounded-lg border"
+                            aria-hidden="true"
+                          >
+                            <Icon name={exam.areaIcon} class="size-4.5" />
+                          </span>
+                          <span class="min-w-0 flex-1">
+                            <span class="flex flex-wrap items-center gap-1.5">
+                              <span class="text-card-foreground group-hover:text-primary text-base leading-snug font-semibold transition-colors">
+                                {exam.code}
+                              </span>
+                              {exam.status && (
+                                <span
+                                  class:list={[
+                                    "rounded-full border px-1.5 py-0.5 text-[0.62rem] leading-none font-bold tracking-wide uppercase",
+                                    statusPillClass(exam.status),
+                                  ]}
+                                >
+                                  {exam.status}
+                                </span>
+                              )}
+                              {exam.changeKind && (
+                                <span class="rounded-full border border-blue-300 bg-blue-100 px-1.5 py-0.5 text-[0.62rem] leading-none font-bold tracking-wide text-blue-800 uppercase dark:border-blue-400/50 dark:bg-blue-400/15 dark:text-blue-200">
+                                  {exam.changeKind === "upcoming"
+                                    ? "Guide update soon"
+                                    : "Guide updated"}
+                                </span>
+                              )}
+                            </span>
+                            <span class="text-muted-foreground mt-1 block text-sm leading-normal">
+                              {exam.name}
+                            </span>
+                            <span class="mt-2 flex flex-wrap items-center gap-1.5">
+                              <span class="border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium">
+                                {exam.tier}
+                              </span>
+                              {exam.hasCourse && (
+                                <span class="border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium">
+                                  Study guide course available
+                                </span>
+                              )}
+                              {exam.hasLabs && (
+                                <span class="border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium">
+                                  Labs available
+                                </span>
+                              )}
+                            </span>
+                          </span>
                         </span>
-                      )}
-                      {exam.changeKind && (
-                        <span class="rounded-full border border-blue-300 bg-blue-100 px-1.5 py-0.5 text-[0.62rem] leading-none font-bold tracking-wide text-blue-800 uppercase dark:border-blue-400/50 dark:bg-blue-400/15 dark:text-blue-200">
-                          {exam.changeKind === "upcoming"
-                            ? "Guide update soon"
-                            : "Guide updated"}
-                        </span>
-                      )}
-                    </span>
-                    <span class="text-muted-foreground mt-1 block text-sm leading-normal">
-                      {exam.name}
-                    </span>
-                    <span class="mt-2 flex flex-wrap items-center gap-1.5">
-                      <span class="border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium">
-                        {exam.tier}
-                      </span>
-                      {exam.hasCourse && (
-                        <span class="border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium">
-                          Course
-                        </span>
-                      )}
-                      {exam.hasLabs && (
-                        <span class="border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium">
-                          Labs
-                        </span>
-                      )}
-                    </span>
-                  </span>
-                </span>
-                <Icon
-                  name="ph:caret-right"
-                  class="text-muted-foreground group-hover:text-primary size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </a>
+                        <Icon
+                          name="ph:caret-right"
+                          class="text-muted-foreground group-hover:text-primary size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    );
+                  })}
+                </CardGrid>
+                {tab.to && (
+                  <p class="mt-2">
+                    <LinkButton
+                      href={`#${idOf(tab.to.step)}`}
+                      variant="secondary"
+                      size="sm"
+                      data-roadmap-jump={tab.to.step}
+                    >
+                      {tab.to.label}
+                    </LinkButton>
+                  </p>
+                )}
+              </div>
             ))}
-          </CardGrid>
-        </div>
-        );
-      })}
-      {result.link && (
-        <div class="mt-3" data-result-link>
-          <LinkCard title={result.link.label} href={result.link.href} />
-        </div>
-      )}
-      <p class="roadmap-actions mt-4 flex flex-wrap items-center gap-2">
-        {result.next && (
+          </div>
+        )}
+        {result.link && (
+          <div class="mt-3" data-result-link>
+            <LinkCard title={result.link.label} href={result.link.href} />
+          </div>
+        )}
+        <p class="roadmap-actions mt-4 flex flex-wrap items-center gap-2">
+          {result.next && !tabJumpSteps.has(result.next.to) && (
+            <LinkButton
+              href={`#${idOf(result.next.to)}`}
+              variant="primary"
+              size="sm"
+              data-roadmap-jump={result.next.to}
+            >
+              {result.next.label}
+            </LinkButton>
+          )}
           <LinkButton
-            href={`#${idOf(result.next.to)}`}
-            variant="primary"
+            href={`#${idOf(start)}`}
+            variant="secondary"
             size="sm"
-            data-roadmap-jump={result.next.to}
+            data-roadmap-reset
           >
-            {result.next.label}
+            Start over
           </LinkButton>
-        )}
-        <LinkButton
-          href={`#${idOf(start)}`}
-          variant="secondary"
-          size="sm"
-          data-roadmap-reset
-        >
-          Start over
-        </LinkButton>
-        {history && (
-          <button
-            type="button"
-            class="roadmap-copy"
-            data-roadmap-copy={idOf(id)}
-          >
-            <Icon name="ph:link" class="size-3.5" aria-hidden="true" />
-            <span data-roadmap-copy-label>Copy link</span>
-          </button>
-        )}
-      </p>
-    </section>
-  ))}
+          {history && (
+            <button
+              type="button"
+              class="roadmap-copy"
+              data-roadmap-copy={idOf(id)}
+            >
+              <Icon name="ph:link" class="size-3.5" aria-hidden="true" />
+              <span data-roadmap-copy-label>Copy link</span>
+            </button>
+          )}
+        </p>
+      </section>
+    );
+  })}
   <section
     id={`${prefix}-combined`}
     class="roadmap-panel"
@@ -637,6 +798,68 @@ function examStages(exams: { code: string; role: string }[]) {
     text-transform: uppercase;
     color: var(--color-muted-foreground);
   }
+  .roadmap-tablist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0.375rem 0 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .roadmap-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2rem;
+    padding: 0 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-card);
+    color: var(--color-muted-foreground);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      color 120ms ease;
+  }
+  .roadmap-tab:hover {
+    background: var(--color-muted);
+    color: var(--color-card-foreground);
+  }
+  .roadmap-tab[aria-selected="true"] {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+  .roadmap-tab:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  .roadmap-tabpanel[hidden] {
+    display: none;
+  }
+  .roadmap-next-summary {
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-muted-foreground);
+  }
+  .roadmap-next-fallback {
+    margin: 0.75rem 0 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-card-foreground);
+  }
+  .roadmap[data-enhanced] .roadmap-next-fallback {
+    display: none;
+  }
+  .roadmap:not([data-enhanced]) .roadmap-tablist {
+    display: none;
+  }
+  .roadmap:not([data-enhanced]) .roadmap-tabpanel[hidden] {
+    display: block;
+  }
   .roadmap-option,
   .roadmap-option :global(*),
   .docs-link-card,
@@ -648,8 +871,13 @@ function examStages(exams: { code: string; role: string }[]) {
     .roadmap-restart,
     .roadmap-multi-hint,
     .roadmap-multi-footer,
+    .roadmap-tablist,
     .roadmap-actions {
       display: none !important;
+    }
+    .roadmap-tabpanel[hidden],
+    .roadmap-next-fallback {
+      display: block !important;
     }
   }
 </style>
@@ -661,6 +889,7 @@ function examStages(exams: { code: string; role: string }[]) {
   // src/utils/cert-roadmap-nav.mjs, which has unit tests.
   import {
     COMBINED_PANEL_ID,
+    buildNextStepTabs,
     idFromHash,
     mergeResultSpecs,
     nextWizardState,
@@ -685,6 +914,16 @@ function examStages(exams: { code: string; role: string }[]) {
     const prefix = root.dataset.prefix ?? "roadmap";
     const start = root.dataset.start ?? "";
     const useHistory = root.dataset.history === "true";
+    const nextStepsData: Record<
+      string,
+      { summary: string; exams: string[]; to?: { label: string; step: string } }
+    > = (() => {
+      try {
+        return JSON.parse(root.dataset.nextSteps ?? "{}");
+      } catch {
+        return {};
+      }
+    })();
     const panels = new Map<string, HTMLElement>();
     const stepIds = new Set<string>();
     const resultIds = new Set<string>();
@@ -727,7 +966,7 @@ function examStages(exams: { code: string; role: string }[]) {
           const code = card.dataset.examCard ?? "";
           const role = card.dataset.examRole ?? "start";
           if (code) {
-            exams.push({ code, role });
+            if (!card.closest("[data-next-panel]")) exams.push({ code, role });
             if (!examCardTemplates.has(code)) examCardTemplates.set(code, card);
           }
         });
@@ -901,10 +1140,27 @@ function examStages(exams: { code: string; role: string }[]) {
       const stagesEl = combinedPanel.querySelector<HTMLElement>(
         "[data-combined-stages]",
       );
+      const startExams = merged.exams.filter((e) => e.role === "start");
+      const thenExams = merged.exams.filter((e) => e.role === "then");
+      const alreadyShown = new Set([
+        ...startExams.map((e) => e.code),
+        ...thenExams.map((e) => e.code),
+      ]);
+      const nextTabs = buildNextStepTabs(
+        startExams.map((e) => e.code),
+        alreadyShown,
+        nextStepsData,
+        frame.visitedSteps,
+      );
+      const tabExamSet = new Set(nextTabs.flatMap((t) => t.exams));
+      const tabJumpSteps = new Set(
+        nextTabs.map((t) => t.to?.step).filter(Boolean),
+      );
+      const optExams = merged.exams.filter(
+        (e) => e.role === "optional" && !tabExamSet.has(e.code),
+      );
+
       if (stagesEl) {
-        const startExams = merged.exams.filter((e) => e.role === "start");
-        const thenExams = merged.exams.filter((e) => e.role === "then");
-        const optExams = merged.exams.filter((e) => e.role === "optional");
         const groups: { label: string; list: { code: string }[] }[] = [];
         if (startExams.length > 0)
           groups.push({
@@ -925,24 +1181,98 @@ function examStages(exams: { code: string; role: string }[]) {
             list: optExams,
           });
 
-        stagesEl.replaceChildren(
-          ...groups.map((group) => {
-            const stageDiv = document.createElement("div");
-            stageDiv.className = "roadmap-stage";
-            const labelP = document.createElement("p");
-            labelP.className = "roadmap-stage-label";
-            labelP.textContent = group.label;
+        const stageNodes: HTMLElement[] = groups.map((group) => {
+          const stageDiv = document.createElement("div");
+          stageDiv.className = "roadmap-stage";
+          const labelP = document.createElement("p");
+          labelP.className = "roadmap-stage-label";
+          labelP.textContent = group.label;
+          const grid = document.createElement("div");
+          grid.className =
+            "not-prose my-2.5 grid grid-cols-1 gap-4 sm:grid-cols-2 [&>*]:my-0";
+          for (const ex of group.list) {
+            const tpl = examCardTemplates.get(ex.code);
+            if (tpl) grid.appendChild(tpl.cloneNode(true));
+          }
+          stageDiv.append(labelP, grid);
+          return stageDiv;
+        });
+
+        if (nextTabs.length > 0) {
+          const tabsStage = document.createElement("div");
+          tabsStage.className = "roadmap-stage roadmap-next-tabs";
+          tabsStage.setAttribute("data-next-tabs", "");
+          const labelP = document.createElement("p");
+          labelP.className = "roadmap-stage-label";
+          labelP.textContent =
+            nextTabs.length > 1
+              ? "Next steps by exam"
+              : `Next steps after ${nextTabs[0].code}`;
+          const tablist = document.createElement("div");
+          tablist.className = "roadmap-tablist";
+          tablist.setAttribute("role", "tablist");
+          tablist.setAttribute("aria-label", "Next steps by exam");
+          tablist.setAttribute("data-next-tablist", "");
+
+          const tabPanels: HTMLElement[] = [];
+          nextTabs.forEach((tab, tIdx) => {
+            const codeSlug = tab.code.toLowerCase();
+            const tabId = `${prefix}-combined-ntab-${codeSlug}`;
+            const panelId = `${prefix}-combined-npanel-${codeSlug}`;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "roadmap-tab";
+            btn.id = tabId;
+            btn.setAttribute("role", "tab");
+            btn.setAttribute("aria-controls", panelId);
+            btn.setAttribute("aria-selected", tIdx === 0 ? "true" : "false");
+            btn.tabIndex = tIdx === 0 ? 0 : -1;
+            btn.dataset.nextTab = tab.code;
+            btn.textContent = tab.code;
+            tablist.appendChild(btn);
+
+            const tPanel = document.createElement("div");
+            tPanel.className = "roadmap-tabpanel";
+            tPanel.id = panelId;
+            tPanel.setAttribute("role", "tabpanel");
+            tPanel.setAttribute("aria-labelledby", tabId);
+            tPanel.dataset.nextPanel = tab.code;
+            tPanel.hidden = tIdx !== 0;
+
+            const sumP = document.createElement("p");
+            sumP.className = "roadmap-next-summary";
+            sumP.textContent = tab.summary;
+            tPanel.appendChild(sumP);
+
             const grid = document.createElement("div");
             grid.className =
               "not-prose my-2.5 grid grid-cols-1 gap-4 sm:grid-cols-2 [&>*]:my-0";
-            for (const ex of group.list) {
-              const tpl = examCardTemplates.get(ex.code);
+            for (const code of tab.exams) {
+              const tpl = examCardTemplates.get(code);
               if (tpl) grid.appendChild(tpl.cloneNode(true));
             }
-            stageDiv.append(labelP, grid);
-            return stageDiv;
-          }),
-        );
+            tPanel.appendChild(grid);
+
+            if (tab.to) {
+              const jumpWrap = document.createElement("p");
+              jumpWrap.className = "mt-2";
+              const jumpA = document.createElement("a");
+              jumpA.href = `#${prefix}-${tab.to.step}`;
+              jumpA.dataset.roadmapJump = tab.to.step;
+              jumpA.className =
+                "group not-prose inline-flex h-8 max-w-full min-w-0 items-center justify-center gap-1 rounded-lg border border-border bg-card px-3 text-center text-xs font-medium text-card-foreground no-underline shadow-sm transition hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2";
+              jumpA.textContent = tab.to.label;
+              jumpWrap.appendChild(jumpA);
+              tPanel.appendChild(jumpWrap);
+            }
+            tabPanels.push(tPanel);
+          });
+
+          tabsStage.append(labelP, tablist, ...tabPanels);
+          stageNodes.push(tabsStage);
+        }
+
+        stagesEl.replaceChildren(...stageNodes);
       }
 
       const linksEl = combinedPanel.querySelector<HTMLElement>(
@@ -968,7 +1298,10 @@ function examStages(exams: { code: string; role: string }[]) {
       );
       if (jumpsEl) {
         const jumpNodes: Node[] = [];
-        const seen = new Set<string>(frame.visitedSteps);
+        const seen = new Set<string>([
+          ...frame.visitedSteps,
+          ...(tabJumpSteps as Set<string>),
+        ]);
         for (const id of frame.results) {
           const spec = resultSpecs.get(id);
           if (spec?.next && spec.jumpNode && !seen.has(spec.next.to)) {
@@ -1169,11 +1502,57 @@ function examStages(exams: { code: string; role: string }[]) {
       render(true);
     };
 
+    const activateNextTab = (
+      tabsRoot: HTMLElement,
+      code: string,
+      moveFocus = false,
+    ) => {
+      const tabs = [
+        ...tabsRoot.querySelectorAll<HTMLButtonElement>("[data-next-tab]"),
+      ];
+      tabs.forEach((tab) => {
+        const active = tab.dataset.nextTab === code;
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.tabIndex = active ? 0 : -1;
+        if (active && moveFocus) tab.focus();
+      });
+      tabsRoot
+        .querySelectorAll<HTMLElement>("[data-next-panel]")
+        .forEach((panelEl) => {
+          panelEl.hidden = panelEl.dataset.nextPanel !== code;
+        });
+    };
+
     root.addEventListener("keydown", (event) => {
+      const target = event.target as Element | null;
+      const tabBtn = target?.closest<HTMLButtonElement>("[data-next-tab]");
+      if (
+        tabBtn &&
+        ["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)
+      ) {
+        const tabsRoot = tabBtn.closest<HTMLElement>("[data-next-tabs]");
+        if (!tabsRoot) return;
+        const tabs = [
+          ...tabsRoot.querySelectorAll<HTMLButtonElement>("[data-next-tab]"),
+        ];
+        const idx = tabs.indexOf(tabBtn);
+        if (idx < 0 || tabs.length < 2) return;
+        event.preventDefault();
+        const nextIdx =
+          event.key === "Home"
+            ? 0
+            : event.key === "End"
+              ? tabs.length - 1
+              : event.key === "ArrowRight"
+                ? (idx + 1) % tabs.length
+                : (idx - 1 + tabs.length) % tabs.length;
+        const nextTab = tabs[nextIdx];
+        if (nextTab?.dataset.nextTab)
+          activateNextTab(tabsRoot, nextTab.dataset.nextTab, true);
+        return;
+      }
       if (event.key !== " ") return;
-      const answer = (event.target as Element | null)?.closest<HTMLElement>(
-        "[data-roadmap-answer]",
-      );
+      const answer = target?.closest<HTMLElement>("[data-roadmap-answer]");
       const panel = answer?.closest<HTMLElement>("[data-roadmap-panel]");
       if (answer && panel?.dataset.multi === "true") {
         event.preventDefault();
@@ -1192,6 +1571,14 @@ function examStages(exams: { code: string; role: string }[]) {
       )
         return;
       const target = event.target as Element | null;
+      const nextTab = target?.closest<HTMLButtonElement>("[data-next-tab]");
+      if (nextTab) {
+        event.preventDefault();
+        const tabsRoot = nextTab.closest<HTMLElement>("[data-next-tabs]");
+        if (tabsRoot && nextTab.dataset.nextTab)
+          activateNextTab(tabsRoot, nextTab.dataset.nextTab);
+        return;
+      }
       const answer = target?.closest<HTMLElement>("[data-roadmap-answer]");
       const cont = target?.closest<HTMLElement>("[data-roadmap-continue]");
       const restart = target?.closest<HTMLElement>("[data-roadmap-reset]");

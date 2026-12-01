@@ -9,6 +9,7 @@ import {
 } from "../../src/data_files/related-certs.ts";
 import {
   COMBINED_PANEL_ID,
+  buildNextStepTabs,
   idFromHash,
   mergeResultSpecs,
   nextWizardState,
@@ -756,5 +757,57 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
       resultIds,
     ),
     null,
+  );
+});
+
+test("core exams build per-exam next-step tabs without repeating exams already on screen", () => {
+  const core = ["AB-900", "SC-900", "AZ-900"];
+  const tabs = buildNextStepTabs(core, new Set(core), roadmap.nextSteps ?? {});
+  assert.deepEqual(
+    tabs.map((t) => t.code),
+    ["AB-900", "SC-900", "AZ-900"],
+  );
+  assert.deepEqual(tabs[0].exams, ["AB-650", "MD-102", "MS-700", "MS-721"]);
+  assert.ok(tabs[1].exams.includes("SC-300"));
+  assert.ok(tabs[2].exams.includes("AZ-104"));
+
+  // when AZ-305 is already shown in `Then take`, AZ-104's tab omits AZ-305
+  const archTabs = buildNextStepTabs(
+    ["AZ-104"],
+    new Set(["AZ-104", "AZ-305"]),
+    roadmap.nextSteps ?? {},
+  );
+  assert.ok(!archTabs[0].exams.includes("AZ-305"));
+  assert.ok(archTabs[0].exams.includes("AZ-401"));
+
+  // roadmapProblems catches broken nextSteps entries
+  assert.match(
+    roadmapProblems({
+      start: "a",
+      steps: {
+        a: {
+          question: "A?",
+          answers: [
+            { label: "x", next: "r" },
+            { label: "y", next: "r" },
+          ],
+        },
+      },
+      results: {
+        r: {
+          title: "R",
+          summary: "S",
+          exams: [{ code: "AZ-104", role: "start" }],
+        },
+      },
+      nextSteps: {
+        "AZ-104": {
+          summary: "Next:",
+          exams: ["AZ-104"],
+          to: { label: "Go", step: "missing-step" },
+        },
+      },
+    }).join("\n"),
+    /lists itself[\s\S]*not a valid step/,
   );
 });

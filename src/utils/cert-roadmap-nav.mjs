@@ -275,3 +275,36 @@ export function validFrames(frames, start, knownPanels, knownResults) {
   }
   return clean[0].current === start ? clean : null;
 }
+
+/**
+ * Builds the per-core-exam "Next steps" tabs for a single or combined result, omitting any exam already shown in
+ * Core (`start`) or `Then take` (`then`) on the same result screen.
+ * @param {string[]} coreCodes
+ * @param {{ has(code: string): boolean }} alreadyShownCodes
+ * @param {Record<string, { summary: string, exams: string[], to?: { label: string, step: string } }>} nextStepsMap
+ * @param {string[]} [visitedSteps]
+ */
+export function buildNextStepTabs(
+  coreCodes,
+  alreadyShownCodes,
+  nextStepsMap,
+  visitedSteps = [],
+) {
+  const visited = new Set(visitedSteps);
+  const tabs = [];
+  for (const code of coreCodes) {
+    const entry = nextStepsMap?.[code];
+    if (!entry) continue;
+    const exams = (entry.exams ?? []).filter(
+      (target) => !alreadyShownCodes.has(target),
+    );
+    if (exams.length === 0) continue;
+    tabs.push({
+      code,
+      summary: entry.summary,
+      exams,
+      ...(entry.to && !visited.has(entry.to.step) ? { to: entry.to } : {}),
+    });
+  }
+  return tabs;
+}

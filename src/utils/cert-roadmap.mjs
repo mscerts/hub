@@ -14,8 +14,9 @@ import { visibleExamStatuses } from "../data_files/exam-status.mjs";
  * @typedef {{ question: string, help?: string, multi?: boolean, answers: RoadmapAnswer[] }} RoadmapStep
  * @typedef {{ code: string, role: "start" | "then" | "optional" }} RoadmapExam
  * @typedef {{ title: string, summary: string, exams: RoadmapExam[], next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
+ * @typedef {{ summary: string, exams: string[], to?: { label: string, step: string } }} RoadmapExamNext
  * @typedef {{ text: string, href?: string, children?: OutlineItem[] }} OutlineItem
- * @typedef {{ start: string, steps: Record<string, RoadmapStep>, results: Record<string, RoadmapResult> }} Roadmap
+ * @typedef {{ start: string, steps: Record<string, RoadmapStep>, results: Record<string, RoadmapResult>, nextSteps?: Record<string, RoadmapExamNext> }} Roadmap
  */
 
 /**
@@ -63,15 +64,25 @@ export function reachableIds(roadmap, start = roadmap.start) {
     if (step) for (const answer of step.answers) queue.push(answer.next);
     const result = roadmap.results[id];
     if (result?.next) queue.push(result.next.to);
+    if (result && roadmap.nextSteps) {
+      for (const exam of result.exams) {
+        if (exam.role === "start" && roadmap.nextSteps[exam.code]?.to)
+          queue.push(roadmap.nextSteps[exam.code].to.step);
+      }
+    }
   }
   return seen;
 }
 
-/** Every exam code the roadmap names, sorted, without repeats. */
+/** Every exam code the roadmap names (in results and in per-exam nextSteps), sorted, without repeats. */
 export function examCodesOf(roadmap) {
   const codes = new Set();
   for (const result of Object.values(roadmap.results))
     for (const exam of result.exams) codes.add(exam.code);
+  for (const [code, entry] of Object.entries(roadmap.nextSteps ?? {})) {
+    codes.add(code);
+    for (const nextCode of entry.exams ?? []) codes.add(nextCode);
+  }
   return [...codes].sort();
 }
 
@@ -173,6 +184,29 @@ export function roadmapProblems(roadmap) {
       );
     if (result.next && !(result.next.to in steps))
       problems.push(`Result "${id}": "${result.next.to}" is not a step`);
+  }
+  for (const [code, entry] of Object.entries(roadmap.nextSteps ?? {})) {
+    if (!examAreaOf(code))
+      problems.push(`nextSteps "${code}": no area for ${code}`);
+    if (!entry?.summary?.trim())
+      problems.push(`nextSteps "${code}" has no summary`);
+    if (!Array.isArray(entry?.exams) || entry.exams.length === 0) {
+      problems.push(`nextSteps "${code}" needs at least one exam`);
+      continue;
+    }
+    const seen = new Set();
+    for (const target of entry.exams) {
+      if (target === code) problems.push(`nextSteps "${code}" lists itself`);
+      if (seen.has(target))
+        problems.push(`nextSteps "${code}" lists ${target} twice`);
+      seen.add(target);
+      if (!examAreaOf(target))
+        problems.push(`nextSteps "${code}": no area for ${target}`);
+    }
+    if (entry.to && (!entry.to.label?.trim() || !(entry.to.step in steps)))
+      problems.push(
+        `nextSteps "${code}": "${entry.to.step}" is not a valid step`,
+      );
   }
   return problems;
 }
