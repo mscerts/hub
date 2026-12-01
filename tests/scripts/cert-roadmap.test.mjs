@@ -333,26 +333,30 @@ test("every expert exam has a prerequisite question that matches the recorded re
       if (livePage(code) || externalPrerequisites[code])
         assert.ok(help.includes(code), `${ask.step} does not name ${code}`);
     const yes = step.answers.find((answer) => answer.label === "Yes");
-    const notYet = step.answers.find((answer) => answer.label === "Not yet");
+    const notYets = step.answers.filter((answer) =>
+      answer.label.startsWith("Not yet"),
+    );
     assert.equal(yes?.next, ask.yes);
+    assert.ok(notYets.length > 0, `${ask.step} has no "Not yet" answer`);
     const yesExams = roadmap.results[ask.yes].exams;
     assert.deepEqual(
       yesExams.map((e) => e.code),
       [entry.expert],
     );
     // "not yet": the prerequisites come first, the expert exam last as `then`
-    for (const id of resultsAfter(notYet.next)) {
-      const exams = roadmap.results[id].exams;
-      assert.ok(
-        exams.some((e) => e.code === entry.expert && e.role === "then"),
-        `${id} does not end on ${entry.expert}`,
-      );
-      for (const exam of exams.filter((e) => e.role === "start"))
+    for (const notYet of notYets)
+      for (const id of resultsAfter(notYet.next)) {
+        const exams = roadmap.results[id].exams;
         assert.ok(
-          entry.prerequisites.includes(exam.code),
-          `${id} starts with ${exam.code}, which ${entry.expert} does not list`,
+          exams.some((e) => e.code === entry.expert && e.role === "then"),
+          `${id} does not end on ${entry.expert}`,
         );
-    }
+        for (const exam of exams.filter((e) => e.role === "start"))
+          assert.ok(
+            entry.prerequisites.includes(exam.code),
+            `${id} starts with ${exam.code}, which ${entry.expert} does not list`,
+          );
+      }
   }
   // an expert exam is only a first choice in the "yes" results, or where a certification the visitor holds is named
   const allowed = new Set([

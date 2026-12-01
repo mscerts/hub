@@ -18,10 +18,6 @@
           "next": "pro-area"
         },
         {
-          "label": "I design solutions and want an architect or expert certification",
-          "next": "architect-area"
-        },
-        {
           "label": "I already hold a certification and want to plan my next step",
           "next": "certified-goal"
         },
@@ -392,6 +388,10 @@
           "next": "dynamics-focus"
         },
         {
+          "label": "Design AI business solutions as an architect",
+          "next": "arch-ai-prereq"
+        },
+        {
           "label": "I am starting out on Power Platform",
           "next": "r-fund-power"
         }
@@ -459,39 +459,6 @@
         }
       ]
     },
-    "architect-area": {
-      "question": "What do you design?",
-      "answers": [
-        {
-          "label": "Azure infrastructure and cloud solutions",
-          "next": "arch-azure-prereq"
-        },
-        {
-          "label": "Security across the organization",
-          "next": "arch-security-prereq"
-        },
-        {
-          "label": "AI and agent solutions for business apps",
-          "next": "arch-ai-prereq"
-        },
-        {
-          "label": "DevOps processes with GitHub and Azure DevOps",
-          "next": "devops-prereq"
-        },
-        {
-          "label": "Systems of several cooperating AI agents on Azure",
-          "next": "r-azure-multi-agent"
-        },
-        {
-          "label": "Data, networking or SAP architecture",
-          "next": "arch-azure-special"
-        },
-        {
-          "label": "Something else",
-          "next": "r-architect-other"
-        }
-      ]
-    },
     "arch-azure-prereq": {
       "question": "Do you already hold the Azure Administrator Associate certification (AZ-104)?",
       "help": "Microsoft awards the expert certification of AZ-305 only to people who also hold it.",
@@ -529,24 +496,15 @@
           "next": "r-arch-ai"
         },
         {
-          "label": "Not yet",
-          "next": "arch-ai-base"
-        }
-      ]
-    },
-    "arch-ai-base": {
-      "question": "Which is closest to your work?",
-      "answers": [
-        {
-          "label": "Dynamics 365 apps",
+          "label": "Not yet: Dynamics 365 apps",
           "next": "r-arch-ai-dynamics"
         },
         {
-          "label": "Power Platform and Copilot Studio",
+          "label": "Not yet: Power Platform or Copilot Studio",
           "next": "r-arch-ai-power"
         },
         {
-          "label": "AI apps and models on Azure",
+          "label": "Not yet: AI apps and models on Azure",
           "next": "r-arch-ai-azure"
         }
       ]
@@ -785,23 +743,6 @@
         }
       ]
     },
-    "arch-azure-special": {
-      "question": "Which workload do you design?",
-      "answers": [
-        {
-          "label": "Data and analytics platforms",
-          "next": "data-focus"
-        },
-        {
-          "label": "Networks on Azure",
-          "next": "r-azure-network"
-        },
-        {
-          "label": "SAP landscapes on Azure",
-          "next": "sap-prereq"
-        }
-      ]
-    },
     "retired-azure-ai": {
       "question": "Which exam was it?",
       "answers": [
@@ -967,7 +908,7 @@
     },
     "r-ai-professional": {
       "title": "AI Business Professional",
-      "summary": "AB-730 is a non-expiring business credential for people who use Microsoft 365 Copilot, Copilot Chat, Pages, Notebooks, Copilot Cowork, Work IQ and prebuilt agents across Outlook, Word, Excel, PowerPoint and Teams — without writing code or building custom apps.",
+      "summary": "AB-730 is a non-expiring business credential for people who use Microsoft 365 Copilot, Copilot Chat, Pages, Notebooks, Copilot Cowork, Work IQ and prebuilt agents across Outlook, Word, Excel, PowerPoint and Teams, without writing code or building custom apps.",
       "exams": [
         {
           "code": "AB-730",
@@ -1869,19 +1810,6 @@
       "next": {
         "label": "Looking for a role-based Microsoft 365 exam?",
         "to": "m365-focus"
-      }
-    },
-    "r-architect-other": {
-      "title": "No architect exam for this area on the hub",
-      "summary": "The hub has expert and architect exam pages for Azure infrastructure (AZ-305), security (SC-100), AI business solutions (AB-100), agentic DevOps (AZ-401) and multi-agent AI systems (AI-500). For any other area, Microsoft's certification poster lists every certification, or you can pick an exam by your role.",
-      "exams": [],
-      "link": {
-        "label": "Microsoft certification poster",
-        "href": "https://aka.ms/TrainCertPoster"
-      },
-      "next": {
-        "label": "Pick an exam by your role",
-        "to": "pro-area"
       }
     }
   }
