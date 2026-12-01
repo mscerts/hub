@@ -362,6 +362,7 @@ test("every expert exam has a prerequisite question that matches the recorded re
     ...Object.values(ASKS).map((ask) => ask.yes),
     "r-next-az-104",
     "r-next-gh-300",
+    "r-next-azure-ai",
     "r-replace-pl-600",
   ]);
   for (const [id, result] of Object.entries(roadmap.results))

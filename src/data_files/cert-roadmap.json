@@ -51,13 +51,14 @@
     },
     "new-area": {
       "question": "Which area are you interested in?",
+      "help": "Microsoft Office Specialist (MO-*) exams for Word, Excel and PowerPoint are separate Certiport credentials and are not covered on this hub.",
       "answers": [
         {
           "label": "Azure and cloud",
           "next": "new-azure"
         },
         {
-          "label": "Administering Microsoft 365 and Copilot",
+          "label": "Administering Microsoft 365, Copilot and agents",
           "next": "r-fund-m365"
         },
         {
@@ -73,7 +74,7 @@
           "next": "r-fund-github"
         },
         {
-          "label": "Using AI at work, without technical skills",
+          "label": "Using Copilot and AI at work, without coding",
           "next": "new-business"
         },
         {
@@ -187,31 +188,44 @@
       "question": "What do you build?",
       "answers": [
         {
-          "label": "Back-end services for AI solutions on Azure",
+          "label": "Cloud back ends, containers and APIs on Azure",
           "next": "r-azure-dev"
         },
         {
-          "label": "AI apps and agents with Microsoft Foundry",
+          "label": "AI apps, RAG and agents with Microsoft Foundry",
           "next": "r-azure-ai-apps"
         },
         {
-          "label": "Systems of several cooperating agents",
+          "label": "Production multi-agent AI systems on Azure (expert)",
           "next": "r-azure-multi-agent"
         },
         {
-          "label": "Machine learning and generative AI in production",
+          "label": "MLOps and GenAIOps in production",
           "next": "r-azure-mlops"
         },
         {
-          "label": "Apps on a database, with AI",
+          "label": "AI-enabled apps on Cosmos DB or SQL",
           "next": "dev-db"
         },
         {
-          "label": "Agents in Copilot Studio",
+          "label": "Custom agents in Copilot Studio",
           "next": "r-ai-copilot-studio"
         },
         {
-          "label": "AI coding agents in the development process",
+          "label": "Code with GitHub Copilot or run AI coding agents",
+          "next": "gh-dev-focus"
+        }
+      ]
+    },
+    "gh-dev-focus": {
+      "question": "How do you use AI on GitHub?",
+      "answers": [
+        {
+          "label": "Write code day to day with GitHub Copilot",
+          "next": "r-gh-copilot"
+        },
+        {
+          "label": "Run, supervise and govern AI coding agents in the SDLC",
           "next": "r-gh-agentic"
         }
       ]
@@ -237,7 +251,7 @@
           "next": "r-power-analyst"
         },
         {
-          "label": "Build semantic models and analytics in Microsoft Fabric",
+          "label": "Build semantic models, lakehouses and analytics in Microsoft Fabric",
           "next": "r-fabric-analytics"
         },
         {
@@ -249,12 +263,16 @@
           "next": "r-databricks"
         },
         {
-          "label": "Run and look after SQL databases",
+          "label": "Administer SQL Server and Azure SQL databases",
           "next": "r-sql-admin"
         },
         {
           "label": "Develop database solutions that use AI",
           "next": "dev-db"
+        },
+        {
+          "label": "I am starting out with data in the cloud",
+          "next": "r-fund-data"
         }
       ]
     },
@@ -343,6 +361,10 @@
         {
           "label": "Design security as an architect",
           "next": "arch-security-prereq"
+        },
+        {
+          "label": "I am starting out in security, compliance and identity",
+          "next": "r-fund-security"
         }
       ]
     },
@@ -368,6 +390,10 @@
         {
           "label": "Implement Dynamics 365 apps",
           "next": "dynamics-focus"
+        },
+        {
+          "label": "I am starting out on Power Platform",
+          "next": "r-fund-power"
         }
       ]
     },
@@ -379,11 +405,11 @@
           "next": "r-dyn-sales"
         },
         {
-          "label": "Customer Service",
+          "label": "Customer Service (cases, queues, SLAs and knowledge)",
           "next": "r-dyn-service"
         },
         {
-          "label": "Contact Center",
+          "label": "Contact Center (voice, IVR, live chat and omnichannel)",
           "next": "r-dyn-contact-center"
         },
         {
@@ -395,7 +421,7 @@
           "next": "r-dyn-supply"
         },
         {
-          "label": "Business Central, Finance and Operations development or another Dynamics 365 app",
+          "label": "Business Central (MB-800, MB-820) or Finance and Operations development (MB-500)",
           "next": "r-dyn-other"
         }
       ]
@@ -572,7 +598,7 @@
           "next": "r-next-gh-300"
         },
         {
-          "label": "SC-200, SC-300 or SC-500",
+          "label": "SC-200, SC-300 or SC-500 (Security)",
           "next": "r-arch-security"
         },
         {
@@ -580,7 +606,11 @@
           "next": "certified-next-ab100"
         },
         {
-          "label": "A fundamentals certification",
+          "label": "Power BI, Fabric, Databricks, SQL or Microsoft 365",
+          "next": "certified-next-specialist"
+        },
+        {
+          "label": "A fundamentals or business certification",
           "next": "r-next-fundamentals"
         },
         {
@@ -590,16 +620,33 @@
       ]
     },
     "certified-next-ab100": {
-      "question": "Is your certification on the AB-100 prerequisite list?",
-      "help": "On this hub, AB-100 accepts the certifications of AB-210, AB-250, AB-400 (formerly PL-400), AB-410, AB-620, AI-103, AI-300, MB-230, MB-310 and MB-330 (plus MB-500, MB-800 and MB-820 on Microsoft Learn). Certifications such as PL-300, AI-200 and DP-420 are not on that list.",
+      "question": "Which of those certifications do you hold?",
+      "help": "AB-100 accepts the certifications of AB-210, AB-250, AB-400 (formerly PL-400), AB-410, AB-620, AI-103, AI-300, MB-230, MB-310 and MB-330 on this hub, plus MB-500, MB-800 and MB-820 on Microsoft Learn. AI-500 has no mandatory prerequisite certification.",
       "answers": [
         {
-          "label": "Yes, I hold one of those",
+          "label": "Dynamics 365, Power Platform or Copilot Studio (on the AB-100 list)",
           "next": "r-arch-ai"
         },
         {
-          "label": "No, I hold another one (such as PL-300, AI-200 or DP-420)",
+          "label": "AI-103 or AI-300 (Azure AI or MLOps)",
+          "next": "r-next-azure-ai"
+        },
+        {
+          "label": "Another one (such as PL-300, AI-200 or DP-420)",
           "next": "r-next-other"
+        }
+      ]
+    },
+    "certified-next-specialist": {
+      "question": "Which area is your certification in?",
+      "answers": [
+        {
+          "label": "Power BI, Microsoft Fabric, Databricks or SQL",
+          "next": "r-next-data"
+        },
+        {
+          "label": "Microsoft 365, Intune, Teams or Purview (MD-102, MS-700, MS-721, SC-401)",
+          "next": "r-next-m365"
         }
       ]
     },
@@ -846,7 +893,7 @@
     },
     "r-fund-ai": {
       "title": "Start with Azure AI Fundamentals",
-      "summary": "AI-901 is for people at the beginning of a career in AI solution development: AI concepts and building AI solutions with Microsoft Foundry, with some Python. It continues the Azure AI Fundamentals certification of the retired AI-900.",
+      "summary": "AI-901 is for people beginning a career in AI solution development: responsible AI, generative AI, vision, speech and information extraction, with more than half the exam testing hands-on implementation in Microsoft Foundry. Unlike the conceptual AZ-900 or the retired AI-900, it expects basic Python coding syntax and familiarity with Azure resources.",
       "exams": [
         {
           "code": "AI-901",
@@ -860,7 +907,7 @@
     },
     "r-fund-m365": {
       "title": "Microsoft 365 administration, from the basics",
-      "summary": "AB-900 is the fundamentals exam: the core features of Microsoft 365, data protection and governance, and basic administration of Copilot and agents. AB-650 is the role-based exam to take once you administer a tenant day to day.",
+      "summary": "AB-900 covers IT and admin basics across Microsoft 365, Entra, Purview, Microsoft 365 Copilot and agents (if you want to use Copilot in Word, Excel, PowerPoint and Teams without administering a tenant, look at AB-730 instead). Once you administer a tenant day to day, AB-650 is the role-based successor.",
       "exams": [
         {
           "code": "AB-900",
@@ -868,7 +915,7 @@
         },
         {
           "code": "AB-650",
-          "role": "then"
+          "role": "optional"
         }
       ],
       "next": {
@@ -878,7 +925,7 @@
     },
     "r-fund-security": {
       "title": "Start with Security, Compliance, and Identity Fundamentals",
-      "summary": "SC-900 covers the basics of security, compliance and identity across Microsoft cloud services, including Microsoft Entra. Its study guide welcomes business stakeholders, IT professionals and students alike.",
+      "summary": "SC-900 covers the basics of security, compliance and identity across Microsoft cloud services, including Microsoft Entra, Microsoft Defender and Microsoft Purview. Its study guide welcomes business stakeholders, IT professionals and students alike.",
       "exams": [
         {
           "code": "SC-900",
@@ -906,7 +953,7 @@
     },
     "r-fund-github": {
       "title": "Start with GitHub Foundations",
-      "summary": "GH-900 covers the basics of GitHub: repositories, collaboration, Git and project management.",
+      "summary": "GH-900 covers foundational GitHub concepts for both technical and non-technical roles: Git, repositories, branches and pull requests, collaboration, project management and the GitHub ecosystem. Like other fundamentals credentials, it does not expire.",
       "exams": [
         {
           "code": "GH-900",
@@ -920,7 +967,7 @@
     },
     "r-ai-professional": {
       "title": "AI Business Professional",
-      "summary": "AB-730 is for people who use Microsoft 365 Copilot and prebuilt agents to improve their daily work, without building AI apps or writing code. You should be comfortable with Outlook, Word, Teams, PowerPoint and Excel.",
+      "summary": "AB-730 is a non-expiring business credential for people who use Microsoft 365 Copilot, Copilot Chat, Pages, Notebooks, Copilot Cowork, Work IQ and prebuilt agents across Outlook, Word, Excel, PowerPoint and Teams — without writing code or building custom apps.",
       "exams": [
         {
           "code": "AB-730",
@@ -930,7 +977,7 @@
     },
     "r-ai-leader": {
       "title": "AI Transformation Leader",
-      "summary": "AB-731 is for business decision-makers who guide AI adoption: spotting opportunities, choosing AI tools and planning adoption. No coding is expected, but experience leading change in a business is.",
+      "summary": "AB-731 is a non-expiring business credential for decision-makers who guide AI adoption: evaluating business value and ROI, choosing across Microsoft 365 Copilot, Copilot Studio and Microsoft Foundry capabilities, championing responsible AI and leading organizational change without writing code.",
       "exams": [
         {
           "code": "AB-731",
@@ -940,7 +987,7 @@
     },
     "r-gh-business": {
       "title": "Agentic AI for operational efficiency",
-      "summary": "GH-700 is for product managers, program managers, project managers and business analysts who use GitHub and GitHub Copilot to improve their work and build agentic workflows. It does not need deep coding experience.",
+      "summary": "GH-700 is a non-expiring business credential for product managers, program managers, technical project managers and business analysts who use GitHub, GitHub Copilot and human-in-the-loop agentic workflows to accelerate daily work without deep coding experience.",
       "exams": [
         {
           "code": "GH-700",
@@ -950,7 +997,7 @@
     },
     "r-azure-admin": {
       "title": "Azure Administrator",
-      "summary": "AZ-104 is for people who implement, manage and monitor Azure: identity, governance, storage, compute and virtual networks. It also counts toward two expert certifications, the ones of AZ-305 and AZ-401.",
+      "summary": "AZ-104 covers implementing, managing and monitoring Azure: Entra ID, RBAC and Azure Policy, storage, VMs, containers and App Service, Bicep/ARM deployments, virtual networking, Azure Monitor and Backup/Site Recovery. It also satisfies the prerequisite for both AZ-305 (Solutions Architect) and AZ-401 (Agentic DevOps).",
       "exams": [
         {
           "code": "AZ-104",
@@ -988,11 +1035,15 @@
     },
     "r-azure-avd": {
       "title": "Azure Virtual Desktop",
-      "summary": "AZ-140 is for server and desktop administrators who design, implement and maintain Azure Virtual Desktop and remote apps.",
+      "summary": "AZ-140 is the specialty exam for server and desktop administrators who plan, deploy and maintain multi-session Azure Virtual Desktop host pools, FSLogix user profiles, networking and remote apps (for client device and Windows 365 management with Intune, see MD-102).",
       "exams": [
         {
           "code": "AZ-140",
           "role": "start"
+        },
+        {
+          "code": "MD-102",
+          "role": "optional"
         }
       ]
     },
@@ -1049,8 +1100,8 @@
       ]
     },
     "r-azure-dev": {
-      "title": "Developing AI cloud solutions on Azure",
-      "summary": "AI-200 is for developers who build the back end of AI solutions on Azure: containers, data services, messaging and secure integration, with Python. It replaced the retired AZ-204.",
+      "title": "Developing cloud and AI back ends on Azure",
+      "summary": "AI-200 is the Azure cloud developer exam that replaced AZ-204: containers (Container Apps, AKS, App Service), data and vector stores (Cosmos DB, PostgreSQL, Managed Redis), serverless and messaging (Functions, Service Bus, Event Grid, API Management), Entra and Key Vault security, and OpenTelemetry monitoring, using Python and Azure SDKs.",
       "exams": [
         {
           "code": "AI-200",
@@ -1060,11 +1111,15 @@
     },
     "r-azure-ai-apps": {
       "title": "AI apps and agents on Azure",
-      "summary": "AI-103 is for AI engineers who build and deploy agents and AI solutions with Microsoft Foundry: generative AI, computer vision, text analysis and information extraction, in Python. It replaced the retired AI-102 and also counts toward the AB-100 architect certification.",
+      "summary": "AI-103 is for AI engineers who build and deploy generative AI, RAG, agents, computer vision, speech, text analysis and information extraction solutions with Microsoft Foundry in Python (replacing AI-102). From here, AI-500 goes deeper into production multi-agent systems on Azure, and AI-103 also counts toward the AB-100 business solutions architect certification.",
       "exams": [
         {
           "code": "AI-103",
           "role": "start"
+        },
+        {
+          "code": "AI-500",
+          "role": "optional"
         },
         {
           "code": "AB-100",
@@ -1074,7 +1129,7 @@
     },
     "r-azure-multi-agent": {
       "title": "Multi-agent AI solutions",
-      "summary": "AI-500 is for expert-level practitioners who design, build and run production systems of several cooperating agents with Microsoft Foundry, Microsoft Agent Framework and MCP. Its study guide expects experience deploying agentic systems in production.",
+      "summary": "AI-500 is the expert-level exam (no prerequisite certification required) for practitioners who architect, build, evaluate and secure production multi-agent systems on Azure with Microsoft Foundry, Microsoft Agent Framework, LangGraph, MCP, RAG grounding, AI Red Teaming and guardrails, in Python.",
       "exams": [
         {
           "code": "AI-500",
@@ -1084,11 +1139,15 @@
     },
     "r-azure-mlops": {
       "title": "Machine learning and generative AI in production",
-      "summary": "AI-300 is for people with a data science background who run AI in production: MLOps with Azure Machine Learning and GenAIOps with Microsoft Foundry. It also counts toward the AB-100 architect certification.",
+      "summary": "AI-300 is for engineers with a data science and Python background who operationalize models and agents: MLOps with Azure Machine Learning, GenAIOps with Microsoft Foundry, GitHub Actions and Bicep/Azure CLI (replacing DP-100). It also counts toward AB-100, and pairs naturally with AI-500 for multi-agent production systems.",
       "exams": [
         {
           "code": "AI-300",
           "role": "start"
+        },
+        {
+          "code": "AI-500",
+          "role": "optional"
         },
         {
           "code": "AB-100",
@@ -1098,7 +1157,7 @@
     },
     "r-dev-cosmos": {
       "title": "AI applications on Azure Cosmos DB",
-      "summary": "DP-420 is for developers who build AI applications on Azure Cosmos DB: data models, queries, retrieval and agent memory, in C# or Python.",
+      "summary": "DP-420 is for developers who design, build and optimize high-scale applications on Azure Cosmos DB, including data modeling, partitioning, vector indexing, RAG grounding and agent memory, in C# or Python.",
       "exams": [
         {
           "code": "DP-420",
@@ -1108,7 +1167,7 @@
     },
     "r-dev-sql": {
       "title": "AI-enabled database solutions",
-      "summary": "DP-800 is for developers who build AI-enabled database solutions on SQL Server, Azure SQL and SQL databases in Microsoft Fabric, with T-SQL, embeddings and vectors.",
+      "summary": "DP-800 is for developers who design and build AI-enabled database applications across SQL Server, Azure SQL and SQL databases in Microsoft Fabric using T-SQL, SQL Database Projects CI/CD, embeddings and vector search (for database administration, HA/DR and backups, see DP-300).",
       "exams": [
         {
           "code": "DP-800",
@@ -1118,17 +1177,21 @@
     },
     "r-power-analyst": {
       "title": "Data analysis with Power BI",
-      "summary": "PL-300 is for analysts who prepare, model, visualize and share data in Power BI, using Power Query and DAX.",
+      "summary": "PL-300 is for data analysts who prepare, model, visualize and govern self-service analytics in Power BI using Power Query and DAX. If you also build lakehouses, warehouses and enterprise semantic models in Microsoft Fabric with SQL and KQL, DP-600 is the next step.",
       "exams": [
         {
           "code": "PL-300",
           "role": "start"
+        },
+        {
+          "code": "DP-600",
+          "role": "optional"
         }
       ]
     },
     "r-fabric-analytics": {
       "title": "Analytics in Microsoft Fabric",
-      "summary": "DP-600 is for people who build analytics assets in Microsoft Fabric: preparing data and building semantic models, warehouses and lakehouses with SQL, KQL and DAX. DP-700 is the Fabric data engineering exam.",
+      "summary": "DP-600 is for analytics engineers who prepare data and build lakehouses, warehouses and semantic models in Microsoft Fabric using SQL, KQL and DAX (whereas PL-300 focuses on Power BI reports and dashboards, and DP-700 focuses on Fabric data ingestion, orchestration and PySpark pipelines).",
       "exams": [
         {
           "code": "DP-600",
@@ -1142,7 +1205,7 @@
     },
     "r-fabric-engineer": {
       "title": "Data engineering in Microsoft Fabric",
-      "summary": "DP-700 is for data engineers who ingest, transform and orchestrate data in Microsoft Fabric with SQL, PySpark and KQL. DP-600 is the Fabric analytics exam.",
+      "summary": "DP-700 is for data engineers who ingest, transform, orchestrate and monitor data solutions in Microsoft Fabric using SQL, PySpark and KQL. Pair it with DP-600 if you also own Fabric semantic models and analytics.",
       "exams": [
         {
           "code": "DP-700",
@@ -1156,7 +1219,7 @@
     },
     "r-databricks": {
       "title": "Data engineering on Azure Databricks",
-      "summary": "DP-750 is for data engineers who build and run data pipelines on Azure Databricks and govern data with Unity Catalog, using SQL and Python.",
+      "summary": "DP-750 is for data engineers who build, deploy and maintain data pipelines on Azure Databricks and govern data quality and access with Unity Catalog, using SQL, Python and Git.",
       "exams": [
         {
           "code": "DP-750",
@@ -1166,17 +1229,21 @@
     },
     "r-sql-admin": {
       "title": "Azure SQL administration",
-      "summary": "DP-300 is for database administrators who run Azure SQL and SQL Server: security, performance, automation, high availability and migration.",
+      "summary": "DP-300 is for database administrators who operate Azure SQL and SQL Server: security, performance tuning, task automation, high availability, disaster recovery and migrations (if you write application schemas and vector/AI queries in T-SQL instead, see DP-800).",
       "exams": [
         {
           "code": "DP-300",
           "role": "start"
+        },
+        {
+          "code": "DP-800",
+          "role": "optional"
         }
       ]
     },
     "r-m365-admin": {
       "title": "Administering Microsoft 365 and AI services",
-      "summary": "AB-650 is for administrators who configure, secure and govern Microsoft 365 tenants and AI services, including Microsoft 365 Copilot and agents. It expects experience with Microsoft 365 workloads, Microsoft Entra ID and Microsoft Graph PowerShell, and it replaced the retired MS-102.",
+      "summary": "AB-650 is for administrators who configure, secure and govern Microsoft 365 tenants, workloads and AI services, including Microsoft 365 Copilot, Agent 365, Entra ID, Defender for Office 365 and Purview DSPM. It expects hands-on tenant and Graph PowerShell experience, and it replaced the retired MS-102.",
       "exams": [
         {
           "code": "AB-650",
@@ -1186,11 +1253,15 @@
     },
     "r-m365-endpoint": {
       "title": "Managing endpoints with Intune",
-      "summary": "MD-102 is for endpoint administrators who deploy, manage and protect devices and apps with Microsoft Intune, Windows Autopilot and Defender for Endpoint.",
+      "summary": "MD-102 is for endpoint administrators who deploy, manage and protect client devices and apps across platforms with Microsoft Intune, Windows Autopilot, Windows 365, Defender for Endpoint and Entra ID (for multi-session Azure Virtual Desktop host pools on Azure, see AZ-140).",
       "exams": [
         {
           "code": "MD-102",
           "role": "start"
+        },
+        {
+          "code": "AZ-140",
+          "role": "optional"
         }
       ]
     },
@@ -1252,7 +1323,7 @@
     },
     "r-sec-information": {
       "title": "Information protection and compliance",
-      "summary": "SC-401 is for administrators who protect sensitive data in Microsoft 365 and in AI services with Microsoft Purview: information protection, data loss prevention, retention and insider risk. It succeeded the retired SC-400.",
+      "summary": "SC-401 is for administrators who protect sensitive data across Microsoft 365 and AI services with Microsoft Purview: sensitivity labels, data loss prevention, retention, insider risk and DSPM for AI (succeeding the retired SC-400). Note that unlike SC-200, SC-300 and SC-500, SC-401 does not count as a prerequisite toward SC-100.",
       "exams": [
         {
           "code": "SC-401",
@@ -1304,7 +1375,7 @@
     },
     "r-ai-copilot-studio": {
       "title": "Agents in Copilot Studio",
-      "summary": "AB-620 is for professional developers and advanced builders who build, extend and integrate custom agents in Copilot Studio, including Microsoft Foundry, MCP and multi-agent solutions. It also counts toward the AB-100 architect certification.",
+      "summary": "AB-620 is for developers and advanced builders who configure, extend and evaluate custom agents in Copilot Studio with REST APIs, connectors, MCP servers, Foundry IQ, Fabric IQ and multi-agent workflows (if you are new to low-code Power Platform and Copilot Studio basics, start with PL-900 or AB-410 first). It also counts toward AB-100.",
       "exams": [
         {
           "code": "AB-620",
@@ -1318,7 +1389,7 @@
     },
     "r-dyn-sales": {
       "title": "AI in Dynamics 365 Sales",
-      "summary": "AB-210 is for people who configure Dynamics 365 Sales, Copilot in Sales and agents to help sellers from lead to cash; its study guide recommends intermediate Power Platform configuration training first. It also counts toward the AB-100 architect certification.",
+      "summary": "AB-210 is for consultants who configure Dynamics 365 Sales, Copilot in Sales and sales qualification/research agents from lead to cash; its study guide recommends intermediate Power Platform configuration skills first. It also counts toward the AB-100 architect certification.",
       "exams": [
         {
           "code": "AB-210",
@@ -1332,7 +1403,7 @@
     },
     "r-dyn-service": {
       "title": "Dynamics 365 Customer Service",
-      "summary": "MB-230 is for functional consultants who implement Dynamics 365 Customer Service: cases, knowledge, queues, service-level agreements and routing. It also counts toward the AB-100 architect certification.",
+      "summary": "MB-230 is for functional consultants who implement core Dynamics 365 Customer Service: case management, knowledge articles, queues, entitlements, service-level agreements and unified routing (if you implement voice, IVR, live chat and omnichannel contact centers, see AB-250 instead). It also counts toward AB-100.",
       "exams": [
         {
           "code": "MB-230",
@@ -1346,7 +1417,7 @@
     },
     "r-dyn-contact-center": {
       "title": "AI in Dynamics 365 Contact Center",
-      "summary": "AB-250 is for contact center engineers and functional consultants who build AI-powered contact centers in Dynamics 365 Contact Center: channels, routing and self-service agents. It also counts toward the AB-100 architect certification.",
+      "summary": "AB-250 is for contact center engineers and consultants who implement Dynamics 365 Contact Center: voice/IVR, live chat and digital messaging channels, workforce management, unified routing and Copilot Studio voice and self-service agents (for core case and SLA management, see MB-230). It also counts toward AB-100.",
       "exams": [
         {
           "code": "AB-250",
@@ -1374,7 +1445,7 @@
     },
     "r-dyn-supply": {
       "title": "AI-powered supply chain operations",
-      "summary": "AB-330 is for consultants who implement supply chain processes and AI capabilities in Dynamics 365 Supply Chain Management. It replaces MB-330.",
+      "summary": "AB-330 is for consultants who implement end-to-end supply chain, warehouse, inventory, order-to-cash, source-to-pay and AI-enabled processes in Dynamics 365 Supply Chain Management. It replaces MB-330.",
       "exams": [
         {
           "code": "AB-330",
@@ -1383,12 +1454,16 @@
       ]
     },
     "r-dyn-other": {
-      "title": "Not covered on this hub yet",
-      "summary": "The hub has no pages for the other Dynamics 365 exams yet, such as Business Central or Finance and Operations development (MB-500). Microsoft's certification poster lists every Dynamics 365 exam.",
+      "title": "Business Central and Finance & Operations development",
+      "summary": "Microsoft's other three active Dynamics 365 exams do not have study pages on this hub yet: MB-800 (Business Central Functional Consultant), MB-820 (Business Central Developer) and MB-500 (Finance and Operations Apps Developer). All three are listed on Microsoft's certification poster and also qualify as prerequisites toward AB-100.",
       "exams": [],
       "link": {
         "label": "Microsoft certification poster",
         "href": "https://aka.ms/TrainCertPoster"
+      },
+      "next": {
+        "label": "Designing AI across Dynamics 365 as an architect?",
+        "to": "arch-ai-prereq"
       }
     },
     "r-gh-admin": {
@@ -1423,11 +1498,15 @@
     },
     "r-gh-copilot": {
       "title": "GitHub Copilot",
-      "summary": "GH-300 is for developers who use GitHub Copilot responsibly and productively, including prompt engineering and privacy settings. Passing it also counts toward the AZ-401 agentic DevOps certification.",
+      "summary": "GH-300 is for developers who use GitHub Copilot responsibly and productively in their IDE and workflow, including prompt crafting, context and privacy controls. Passing it satisfies the prerequisite for AZ-401 (Agentic DevOps), and GH-600 goes further into supervising autonomous AI coding agents.",
       "exams": [
         {
           "code": "GH-300",
           "role": "start"
+        },
+        {
+          "code": "GH-600",
+          "role": "optional"
         },
         {
           "code": "AZ-401",
@@ -1437,11 +1516,15 @@
     },
     "r-gh-agentic": {
       "title": "Developing in agentic AI systems",
-      "summary": "GH-600 is for people who run, supervise and govern AI coding agents in the software development process, using GitHub to control and review what the agents do.",
+      "summary": "GH-600 is for developers and engineers who configure, supervise, evaluate and govern autonomous AI coding agents and multi-agent SDLC workflows using GitHub as the control plane (if you focus on day-to-day AI-assisted coding in your editor, look at GH-300).",
       "exams": [
         {
           "code": "GH-600",
           "role": "start"
+        },
+        {
+          "code": "GH-300",
+          "role": "optional"
         }
       ]
     },
@@ -1513,7 +1596,7 @@
     },
     "r-arch-ai-dynamics": {
       "title": "Agentic AI architect, starting from Dynamics 365",
-      "summary": "AB-100 needs one of its prerequisite certifications first. Take the exam of the Dynamics 365 app you know best: Sales (AB-210), Contact Center (AB-250), Customer Service (MB-230) or Finance (MB-310), then AB-100.",
+      "summary": "AB-100 needs one of its prerequisite certifications first. Take the exam of the Dynamics 365 app you know best: Sales (AB-210), Contact Center (AB-250), Customer Service (MB-230) or Finance (MB-310), then AB-100. Microsoft also accepts the Business Central and Finance and Operations developer certifications (MB-800, MB-820 and MB-500, not covered on this hub) and the Supply Chain Management certification.",
       "exams": [
         {
           "code": "AB-210",
@@ -1597,17 +1680,83 @@
     },
     "r-next-gh-300": {
       "title": "After GH-300",
-      "summary": "Passing GH-300 meets the prerequisite of AZ-401, the agentic DevOps exam across GitHub and Azure DevOps.",
+      "summary": "Passing GH-300 meets the prerequisite of AZ-401, the expert exam for agentic DevOps across GitHub and Azure DevOps. If you want to go deeper into running and governing autonomous AI coding agents in software workflows, GH-600 is a strong companion.",
       "exams": [
         {
           "code": "AZ-401",
           "role": "start"
+        },
+        {
+          "code": "GH-600",
+          "role": "optional"
         }
       ]
     },
+    "r-next-azure-ai": {
+      "title": "After AI-103 or AI-300",
+      "summary": "Two expert certifications fit depending on your focus: AI-500 for architecting and operating production multi-agent AI systems on Azure in Python, or AB-100 (for which your certification already satisfies the prerequisite) if you design AI solutions across Dynamics 365, Power Platform, Copilot Studio and Microsoft Foundry.",
+      "exams": [
+        {
+          "code": "AI-500",
+          "role": "start"
+        },
+        {
+          "code": "AB-100",
+          "role": "start"
+        }
+      ]
+    },
+    "r-next-data": {
+      "title": "Deepen your data and analytics path",
+      "summary": "Microsoft currently has no single Data Architect Expert exam, so data specialists advance by pairing complementary certifications: step from Power BI (PL-300) into Microsoft Fabric analytics (DP-600), pair Fabric analytics with Fabric data engineering (DP-700) or Azure Databricks (DP-750), or add AI-enabled SQL development (DP-800) alongside SQL administration (DP-300).",
+      "exams": [
+        {
+          "code": "DP-600",
+          "role": "start"
+        },
+        {
+          "code": "DP-700",
+          "role": "start"
+        },
+        {
+          "code": "DP-750",
+          "role": "optional"
+        },
+        {
+          "code": "DP-800",
+          "role": "optional"
+        }
+      ],
+      "next": {
+        "label": "Choose a specific data role",
+        "to": "data-focus"
+      }
+    },
+    "r-next-m365": {
+      "title": "Advancing from a Microsoft 365 workload certification",
+      "summary": "Microsoft retired the MS-102 Expert certification without an Expert-level Microsoft 365 successor. To broaden across the whole tenant, Copilot and Agent 365 governance, take AB-650; if you want an Expert architect credential next, earning SC-300 (Microsoft Entra identity) unlocks SC-100 (Cybersecurity Architect Expert).",
+      "exams": [
+        {
+          "code": "AB-650",
+          "role": "start"
+        },
+        {
+          "code": "SC-300",
+          "role": "optional"
+        },
+        {
+          "code": "SC-100",
+          "role": "optional"
+        }
+      ],
+      "next": {
+        "label": "Explore other Microsoft 365 roles",
+        "to": "m365-focus"
+      }
+    },
     "r-next-fundamentals": {
-      "title": "After a fundamentals exam",
-      "summary": "The next level is a role-based exam in the area you want to work in. Role-based exams test practical skills and can be very difficult without hands-on experience, so plan time for practice.",
+      "title": "After a fundamentals or business exam",
+      "summary": "The next step is a role-based Associate or Specialty exam in the area you want to work in. Role-based exams test practical, hands-on skills rather than memorization, so budget time for labs and real practice.",
       "exams": [],
       "next": {
         "label": "Pick your role-based exam",
@@ -1619,8 +1768,8 @@
       }
     },
     "r-next-other": {
-      "title": "Broaden into another area",
-      "summary": "None of the current expert certifications on this hub lists your certification as a prerequisite. Pick the next area you want to learn, or see how the certification poster shows each path.",
+      "title": "Broaden or specialize further",
+      "summary": "None of the current expert certifications on this hub lists your certification as a prerequisite (note that AI-500, the expert exam for production multi-agent systems on Azure, has no prerequisite certification if you work in Python and Microsoft Foundry). Pick the next area you want to learn, or see how the certification poster maps every path.",
       "exams": [],
       "next": {
         "label": "Pick another area",
@@ -1632,8 +1781,8 @@
       }
     },
     "r-renew": {
-      "title": "Renew instead of retaking the exam",
-      "summary": "Associate, Expert and Specialty certifications are renewed every year with an online renewal assessment, which you must finish before the certification expires; Fundamentals and Business certifications do not expire. The renewal guide explains how.",
+      "title": "Renew free on Microsoft Learn before expiration",
+      "summary": "Associate, Expert and Specialty certifications are renewed each year through a free, unproctored, open-book online assessment on Microsoft Learn starting 180 days before expiration (Fundamentals and Business credentials never expire). Finish it before the expiration date, otherwise you must pay to retake the proctored exam.",
       "exams": [],
       "next": {
         "label": "Want to add another certification?",
