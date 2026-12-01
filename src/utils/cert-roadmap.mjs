@@ -203,7 +203,7 @@ export function roadmapOutline(
   if (!(start in roadmap.steps))
     throw new Error(`The roadmap has no step "${start}" to start from`);
   // A question several answers lead to is written out once, at its shallowest answer-depth from `start`
-  // (so `pro-area` sits under "I work with it in my job" rather than deeper inside "I have used it a little").
+  // (so `pro-area` sits directly under its top-level answer rather than deeper inside `some-start`).
   const minDepth = new Map([[start, 0]]);
   const queue = [start];
   while (queue.length > 0) {

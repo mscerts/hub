@@ -185,10 +185,7 @@ test("the page shows every step and result as a section the answers can link to"
 
 test("the Markdown copy lists the roadmap as nested lists with links to the exam pages", async () => {
   const copy = await serializeMdx("<CertRoadmap />\n");
-  assert.match(
-    copy,
-    /How much do you already work with Microsoft technology\?/,
-  );
+  assert.match(copy, /Why are you interested in Microsoft Certifications\?/);
   assert.match(copy, /\[SC-200[^\]]*\]\(\/certs\/security\/sc-200\/\)/);
   assert.match(copy, /\[AB-400[^\]]*\]\(\/certs\/aibusiness\/ab-400\/\)/);
   assert.equal(roadmapOutline(roadmap).length, 1);
@@ -572,10 +569,12 @@ test("the Markdown copy keeps the help of a question, expands shared branches at
   // NEW label appears within its 90-day window and expires afterwards
   assert.match(describeExam("AB-650", root, "2026-11-15"), /\(new\)$/);
   assert.doesNotMatch(describeExam("AB-650", root, "2028-01-01"), /\(new\)$/);
-  // pro-area is expanded directly under "I work with it in my job", not buried inside "I have used it a little"
+  // pro-area is expanded directly under its top-level answer, not buried inside some-start
   const outline = roadmapOutline(roadmap)[0];
   const little = outline.children?.find(
-    (item) => item.text === "I have used it a little",
+    (item) =>
+      item.text ===
+      "I have some hands-on experience and want my first certification",
   );
   const readyRoleBased = little?.children?.[0]?.children?.find(
     (item) => item.text === "No, I am ready for a role-based exam",
@@ -585,11 +584,11 @@ test("the Markdown copy keeps the help of a question, expands shared branches at
     /\(the answers are listed below\)$/,
   );
   const workInJob = outline.children?.find(
-    (item) => item.text === "I work with it in my job",
+    (item) => item.text === "I want to validate skills I already use at work",
   );
   assert.ok(
     (workInJob?.children?.[0]?.children?.length ?? 0) > 5,
-    "pro-area should expand directly under 'I work with it in my job'",
+    "pro-area should expand directly under 'I want to validate skills I already use at work'",
   );
   const source = readFileSync(
     join(root, "src/components/CertRoadmap.astro"),

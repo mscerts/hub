@@ -2,31 +2,31 @@
   "start": "experience",
   "steps": {
     "experience": {
-      "question": "How much do you already work with Microsoft technology?",
+      "question": "Why are you interested in Microsoft Certifications?",
       "help": "Pick the answer that fits best. You can go back and change an answer at any time.",
       "answers": [
         {
-          "label": "I am new to it",
+          "label": "I am just getting started and want to learn the basics",
           "next": "new-area"
         },
         {
-          "label": "I have used it a little",
+          "label": "I have some hands-on experience and want my first certification",
           "next": "some-start"
         },
         {
-          "label": "I work with it in my job",
+          "label": "I want to validate skills I already use at work",
           "next": "pro-area"
         },
         {
-          "label": "I design solutions as an architect",
+          "label": "I design solutions and want an architect or expert certification",
           "next": "architect-area"
         },
         {
-          "label": "I already hold a Microsoft certification",
+          "label": "I already hold a certification and want to plan my next step",
           "next": "certified-goal"
         },
         {
-          "label": "My exam is retiring or was retired",
+          "label": "My exam is retiring or was retired and I need its replacement",
           "next": "retired-area"
         },
         {
