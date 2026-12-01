@@ -54,7 +54,7 @@
           "next": "new-azure"
         },
         {
-          "label": "Administering Microsoft 365, Copilot and agents",
+          "label": "Administering Microsoft 365, Intune, Teams and Copilot",
           "next": "r-fund-m365"
         },
         {
@@ -873,8 +873,8 @@
       }
     },
     "r-fund-m365": {
-      "title": "Microsoft 365 administration, from the basics",
-      "summary": "AB-900 covers IT and admin basics across Microsoft 365 services, Entra, Purview, Microsoft 365 Copilot and agents, with AB-650 as the role-based successor once you administer a tenant day to day.",
+      "title": "Start with Microsoft 365 administration fundamentals",
+      "summary": "AB-900 covers IT and admin basics across Microsoft 365 services, Entra, Purview, Microsoft 365 Copilot and agents. From there, the role-based Microsoft 365 exams branch by workload: AB-650 for tenant and AI services administration, MD-102 for Intune endpoints, MS-700 for Microsoft Teams administration and MS-721 for Teams Phone, meetings and Rooms.",
       "exams": [
         {
           "code": "AB-900",
@@ -883,10 +883,22 @@
         {
           "code": "AB-650",
           "role": "optional"
+        },
+        {
+          "code": "MD-102",
+          "role": "optional"
+        },
+        {
+          "code": "MS-700",
+          "role": "optional"
+        },
+        {
+          "code": "MS-721",
+          "role": "optional"
         }
       ],
       "next": {
-        "label": "Looking for another Microsoft 365 role?",
+        "label": "Ready for a role-based Microsoft 365 exam?",
         "to": "m365-focus"
       }
     },
