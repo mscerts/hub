@@ -91,10 +91,11 @@ export function roadmapProblems(roadmap) {
   // what the wizard can show from the start: through the answers and the "next" button of a result
   const reached = start in steps ? reachableIds(roadmap) : new Set();
   const visiting = new Set();
+  const checked = new Set();
   const visit = (id, trail) => {
     if (id in results) return;
     const step = steps[id];
-    if (!step) return;
+    if (!step || checked.has(id)) return;
     if (visiting.has(id)) {
       problems.push(`The answers loop: ${[...trail, id].join(" -> ")}`);
       return;
@@ -102,8 +103,10 @@ export function roadmapProblems(roadmap) {
     visiting.add(id);
     for (const answer of step.answers) visit(answer.next, [...trail, id]);
     visiting.delete(id);
+    checked.add(id);
   };
   if (start in steps) visit(start, []);
+  for (const id of Object.keys(steps)) if (!checked.has(id)) visit(id, []);
 
   for (const [id, step] of Object.entries(steps)) {
     if (!step.question?.trim()) problems.push(`Step "${id}" has no question`);
@@ -197,12 +200,29 @@ export function roadmapOutline(
       });
     return lines;
   };
-  // a question several answers lead to is written out once, where it first appears
+  if (!(start in roadmap.steps))
+    throw new Error(`The roadmap has no step "${start}" to start from`);
+  // A question several answers lead to is written out once, at its shallowest answer-depth from `start`
+  // (so `pro-area` sits under "I work with it in my job" rather than deeper inside "I have used it a little").
+  const minDepth = new Map([[start, 0]]);
+  const queue = [start];
+  while (queue.length > 0) {
+    const id = queue.shift();
+    const nextDepth = (minDepth.get(id) ?? 0) + 1;
+    for (const answer of roadmap.steps[id]?.answers ?? []) {
+      if (answer.next in roadmap.steps && !minDepth.has(answer.next)) {
+        minDepth.set(answer.next, nextDepth);
+        queue.push(answer.next);
+      }
+    }
+  }
   const written = new Set();
-  const step = (id) => {
+  const step = (id, depth) => {
     const item = roadmap.steps[id];
     if (written.has(id))
       return { text: `${item.question} (the answers are listed above)` };
+    if (depth > (minDepth.get(id) ?? depth))
+      return { text: `${item.question} (the answers are listed below)` };
     written.add(id);
     return {
       text: item.question,
@@ -213,24 +233,33 @@ export function roadmapOutline(
           children:
             answer.next in roadmap.results
               ? result(answer.next)
-              : [step(answer.next)],
+              : [step(answer.next, depth + 1)],
         })),
       ],
     };
   };
-  if (!(start in roadmap.steps))
-    throw new Error(`The roadmap has no step "${start}" to start from`);
-  return [step(start)];
+  return [step(start, 0)];
+}
+
+/** Status labels appended in text/Markdown outlines and surfaced on roadmap cards. */
+export const ROADMAP_STATUS_WORDS = {
+  BETA: "beta",
+  NEW: "new",
+};
+
+/** Flat map of visible exam statuses keyed by exam code (`{ text, variant }`). */
+export function activeRoadmapStatuses(today = new Date()) {
+  return Object.assign({}, ...Object.values(visibleExamStatuses(today)));
 }
 
 /**
- * The name and the badge of an exam as the exam page gives them, "Microsoft Azure Administrator" or
- * "Designing and Implementing Microsoft Agentic DevOps Solutions (beta)", for the Markdown copy and the MCP bundle
- * (the page itself reads the same from the content collection). Empty when the page cannot be read.
+ * The name and the badge of an exam as the exam page gives them, "Microsoft Azure Administrator",
+ * "Administering Microsoft 365 and AI Services (new)" or "Designing and Implementing Microsoft Agentic DevOps Solutions (beta)",
+ * for the Markdown copy and the MCP bundle. Empty when the page cannot be read.
  * @param {string} code
  * @returns {string}
  */
-export function describeExam(code, root = process.cwd()) {
+export function describeExam(code, root = process.cwd(), today = new Date()) {
   const area = examAreaOf(code);
   if (!area) return "";
   let text;
@@ -243,9 +272,7 @@ export function describeExam(code, root = process.cwd()) {
     return "";
   }
   const name = /^examName:\s*"?(.*?)"?\s*$/m.exec(text)?.[1] ?? "";
-  const status = Object.assign({}, ...Object.values(visibleExamStatuses()))[
-    code
-  ]?.text;
-  const word = { BETA: "beta", RETIRING: "retiring" }[status ?? ""];
+  const status = activeRoadmapStatuses(today)[code]?.text;
+  const word = ROADMAP_STATUS_WORDS[status ?? ""];
   return name ? `${name}${word ? ` (${word})` : ""}` : "";
 }

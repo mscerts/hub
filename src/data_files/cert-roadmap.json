@@ -118,6 +118,7 @@
     },
     "pro-area": {
       "question": "Which area do you work in?",
+      "help": "Using Copilot or leading AI adoption without coding? Pick Microsoft 365, Teams, Copilot and business AI (or GitHub for product and project managers).",
       "answers": [
         {
           "label": "Azure and cloud infrastructure",
@@ -132,7 +133,7 @@
           "next": "data-focus"
         },
         {
-          "label": "Microsoft 365, Teams and Copilot",
+          "label": "Microsoft 365, Teams, Copilot and business AI",
           "next": "m365-focus"
         },
         {
@@ -170,7 +171,7 @@
         },
         {
           "label": "SAP workloads",
-          "next": "r-azure-sap"
+          "next": "sap-prereq"
         },
         {
           "label": "DevOps and delivery pipelines",
@@ -456,7 +457,7 @@
           "next": "r-azure-multi-agent"
         },
         {
-          "label": "A specialist Azure workload (networking or SAP)",
+          "label": "Data, networking or SAP architecture",
           "next": "arch-azure-special"
         },
         {
@@ -576,7 +577,7 @@
         },
         {
           "label": "A Dynamics 365, Power Platform, Copilot Studio or Azure AI certification",
-          "next": "arch-ai-prereq"
+          "next": "certified-next-ab100"
         },
         {
           "label": "A fundamentals certification",
@@ -588,15 +589,55 @@
         }
       ]
     },
+    "certified-next-ab100": {
+      "question": "Is your certification on the AB-100 prerequisite list?",
+      "help": "On this hub, AB-100 accepts the certifications of AB-210, AB-250, AB-400 (formerly PL-400), AB-410, AB-620, AI-103, AI-300, MB-230, MB-310 and MB-330 (plus MB-500, MB-800 and MB-820 on Microsoft Learn). Certifications such as PL-300, AI-200 and DP-420 are not on that list.",
+      "answers": [
+        {
+          "label": "Yes, I hold one of those",
+          "next": "r-arch-ai"
+        },
+        {
+          "label": "No, I hold another one (such as PL-300, AI-200 or DP-420)",
+          "next": "r-next-other"
+        }
+      ]
+    },
+    "sap-prereq": {
+      "question": "Do you already administer Azure or hold AZ-104?",
+      "help": "AZ-120 has no mandatory prerequisite, but its study guide strongly recommends Azure Administrator (AZ-104) knowledge alongside SAP experience.",
+      "answers": [
+        {
+          "label": "Yes",
+          "next": "r-azure-sap"
+        },
+        {
+          "label": "Not yet",
+          "next": "r-azure-sap-prereq"
+        }
+      ]
+    },
     "retired-area": {
       "question": "Which area was the exam in?",
       "answers": [
         {
-          "label": "Azure, Azure AI or Windows Server",
+          "label": "Azure, data or Windows Server",
           "next": "retired-azure"
         },
         {
-          "label": "Microsoft 365, Power Platform or Dynamics 365",
+          "label": "AI and data science on Azure",
+          "next": "retired-azure-ai"
+        },
+        {
+          "label": "Security, compliance or identity",
+          "next": "retired-security"
+        },
+        {
+          "label": "Microsoft 365",
+          "next": "retired-m365"
+        },
+        {
+          "label": "Power Platform or Dynamics 365",
           "next": "retired-bizapps"
         },
         {
@@ -617,16 +658,46 @@
           "next": "devops-prereq"
         },
         {
-          "label": "AZ-500 (Azure security engineer)",
-          "next": "r-sec-cloud"
-        },
-        {
           "label": "AZ-800 or AZ-801 (Windows Server hybrid)",
           "next": "r-windows-server"
         },
         {
-          "label": "AI-102, AI-900 or DP-100 (Azure AI and data science)",
-          "next": "retired-azure-ai"
+          "label": "DP-203 (Azure data engineer)",
+          "next": "r-replace-dp-203"
+        },
+        {
+          "label": "Another exam",
+          "next": "r-retired-other"
+        }
+      ]
+    },
+    "retired-security": {
+      "question": "Which exam was it?",
+      "answers": [
+        {
+          "label": "AZ-500 (Azure security engineer)",
+          "next": "r-sec-cloud"
+        },
+        {
+          "label": "SC-400 (Information protection and compliance)",
+          "next": "r-sec-information"
+        },
+        {
+          "label": "Another exam",
+          "next": "r-retired-other"
+        }
+      ]
+    },
+    "retired-m365": {
+      "question": "Which exam was it?",
+      "answers": [
+        {
+          "label": "MS-900 (Microsoft 365 fundamentals)",
+          "next": "r-replace-ms-900"
+        },
+        {
+          "label": "MS-102 (Microsoft 365 administrator)",
+          "next": "r-m365-admin"
         },
         {
           "label": "Another exam",
@@ -637,10 +708,6 @@
     "retired-bizapps": {
       "question": "Which exam was it?",
       "answers": [
-        {
-          "label": "MS-102 (Microsoft 365 administrator)",
-          "next": "r-m365-admin"
-        },
         {
           "label": "PL-200 (Power Platform functional consultant)",
           "next": "r-power-apps"
@@ -662,21 +729,29 @@
           "next": "r-dyn-supply"
         },
         {
-          "label": "Another exam",
+          "label": "MB-910 or MB-920 (Dynamics 365 fundamentals)",
+          "next": "r-fund-power"
+        },
+        {
+          "label": "PL-500, MB-240 or another exam",
           "next": "r-retired-other"
         }
       ]
     },
     "arch-azure-special": {
-      "question": "Which workload?",
+      "question": "Which workload do you design?",
       "answers": [
+        {
+          "label": "Data and analytics platforms",
+          "next": "data-focus"
+        },
         {
           "label": "Networks on Azure",
           "next": "r-azure-network"
         },
         {
           "label": "SAP landscapes on Azure",
-          "next": "r-azure-sap"
+          "next": "sap-prereq"
         }
       ]
     },
@@ -694,6 +769,10 @@
         {
           "label": "AI-900 (Azure AI fundamentals)",
           "next": "r-fund-ai"
+        },
+        {
+          "label": "Another exam",
+          "next": "r-retired-other"
         }
       ]
     }
@@ -919,7 +998,17 @@
     },
     "r-azure-sap": {
       "title": "SAP workloads on Azure",
-      "summary": "AZ-120 is for architects and engineers who design and run SAP landscapes on Azure. Its study guide strongly recommends holding the Azure Administrator Associate certification (AZ-104) first; skip that step if you already hold it.",
+      "summary": "AZ-120 is the specialty exam for architects and engineers who plan, migrate and run SAP landscapes on Azure, including high availability and disaster recovery.",
+      "exams": [
+        {
+          "code": "AZ-120",
+          "role": "start"
+        }
+      ]
+    },
+    "r-azure-sap-prereq": {
+      "title": "SAP workloads on Azure, starting with Azure administration",
+      "summary": "AZ-120 has no mandatory prerequisite, but its study guide strongly recommends holding the Azure Administrator Associate certification (AZ-104) first so you are comfortable with core Azure compute, storage, networking and identity before tackling SAP on Azure.",
       "exams": [
         {
           "code": "AZ-104",
@@ -1087,7 +1176,7 @@
     },
     "r-m365-admin": {
       "title": "Administering Microsoft 365 and AI services",
-      "summary": "AB-650 is for administrators who configure, secure and govern Microsoft 365 tenants and AI services, including Microsoft 365 Copilot and agents. It expects experience with Microsoft 365 workloads, Microsoft Entra ID and Microsoft Graph PowerShell, and it replaces MS-102.",
+      "summary": "AB-650 is for administrators who configure, secure and govern Microsoft 365 tenants and AI services, including Microsoft 365 Copilot and agents. It expects experience with Microsoft 365 workloads, Microsoft Entra ID and Microsoft Graph PowerShell, and it replaced the retired MS-102.",
       "exams": [
         {
           "code": "AB-650",
@@ -1163,7 +1252,7 @@
     },
     "r-sec-information": {
       "title": "Information protection and compliance",
-      "summary": "SC-401 is for administrators who protect sensitive data in Microsoft 365 and in AI services with Microsoft Purview: information protection, data loss prevention, retention and insider risk.",
+      "summary": "SC-401 is for administrators who protect sensitive data in Microsoft 365 and in AI services with Microsoft Purview: information protection, data loss prevention, retention and insider risk. It succeeded the retired SC-400.",
       "exams": [
         {
           "code": "SC-401",
@@ -1605,9 +1694,37 @@
         }
       ]
     },
+    "r-replace-dp-203": {
+      "title": "After DP-203",
+      "summary": "Microsoft retired DP-203 and pointed its data engineering training to DP-700 for Microsoft Fabric. If your pipelines run on Azure Databricks instead, DP-750 covers data engineering on Databricks.",
+      "exams": [
+        {
+          "code": "DP-700",
+          "role": "start"
+        },
+        {
+          "code": "DP-750",
+          "role": "optional"
+        }
+      ]
+    },
+    "r-replace-ms-900": {
+      "title": "After MS-900",
+      "summary": "Microsoft retired MS-900. AB-900 is the current fundamentals exam for Microsoft 365: core Microsoft 365 services, data protection and governance, and basic administration of Microsoft 365 Copilot and agents.",
+      "exams": [
+        {
+          "code": "AB-900",
+          "role": "start"
+        }
+      ],
+      "next": {
+        "label": "Looking for a role-based Microsoft 365 exam?",
+        "to": "m365-focus"
+      }
+    },
     "r-architect-other": {
       "title": "No architect exam for this area on the hub",
-      "summary": "The hub has architect-level exam pages for Azure (AZ-305), security (SC-100) and AI and agent solutions (AB-100). For any other area, Microsoft's certification poster lists every certification, or you can pick an exam by your role.",
+      "summary": "The hub has expert and architect exam pages for Azure infrastructure (AZ-305), security (SC-100), AI business solutions (AB-100), agentic DevOps (AZ-401) and multi-agent AI systems (AI-500). For any other area, Microsoft's certification poster lists every certification, or you can pick an exam by your role.",
       "exams": [],
       "link": {
         "label": "Microsoft certification poster",

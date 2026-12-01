@@ -263,9 +263,20 @@ test("every exam page of the hub that is not retiring is recommended somewhere, 
     ),
   );
   const recommended = new Set(examCodesOf(roadmap));
+  const startedWith = new Set(
+    Object.values(roadmap.results).flatMap((result) =>
+      result.exams
+        .filter((exam) => exam.role === "start")
+        .map((exam) => exam.code),
+    ),
+  );
   for (const code of live) {
     if (retiring.has(code) || flagged.has(code)) continue;
     assert.ok(recommended.has(code), `${code} is not in any result`);
+    assert.ok(
+      startedWith.has(code),
+      `${code} is never a primary "start" exam in any result`,
+    );
   }
   // at most 7 answers to a question, at most 5 questions before a result
   for (const [id, step] of Object.entries(roadmap.steps))
@@ -447,6 +458,49 @@ test("roadmapProblems also reports bad roles, repeated answers, a missing exam l
     }).join("\n"),
     /not an https address or a lowercase \/certs\/ path/,
   );
+  // a loop inside steps reachable only through result.next is caught too
+  assert.match(
+    roadmapProblems({
+      start: "a",
+      steps: {
+        a: {
+          question: "A?",
+          answers: [
+            { label: "x", next: "r" },
+            { label: "y", next: "r" },
+          ],
+        },
+        b: {
+          question: "B?",
+          answers: [
+            { label: "x", next: "c" },
+            { label: "y", next: "r2" },
+          ],
+        },
+        c: {
+          question: "C?",
+          answers: [
+            { label: "back", next: "b" },
+            { label: "done", next: "r2" },
+          ],
+        },
+      },
+      results: {
+        r: {
+          title: "R",
+          summary: "S",
+          exams: [{ code: "AZ-104", role: "start" }],
+          next: { label: "Continue", to: "b" },
+        },
+        r2: {
+          title: "R2",
+          summary: "S",
+          exams: [{ code: "AZ-104", role: "start" }],
+        },
+      },
+    }).join("\n"),
+    /loop: b -> c -> b/,
+  );
 });
 
 test("the wizard's address and history rules: headings, unknown ids, stale trails, trails to a step", () => {
@@ -505,7 +559,7 @@ test("the wizard's address and history rules: headings, unknown ids, stale trail
     assert.ok(known.has(item.id));
 });
 
-test("the Markdown copy keeps the help of a question and the name and badge of an exam", async () => {
+test("the Markdown copy keeps the help of a question, expands shared branches at their shallowest level, and labels beta and new exams", async () => {
   const copy = await serializeMdx("<CertRoadmap />\n");
   assert.match(
     copy,
@@ -514,4 +568,36 @@ test("the Markdown copy keeps the help of a question and the name and badge of a
   assert.match(copy, /Microsoft Azure Administrator/);
   // the beta label comes from the exam page's status, as on the page
   assert.match(copy, /AZ-401[^\n]*\(beta\)/);
+  // NEW label appears within its 90-day window and expires afterwards
+  assert.match(describeExam("AB-650", root, "2026-11-15"), /\(new\)$/);
+  assert.doesNotMatch(describeExam("AB-650", root, "2028-01-01"), /\(new\)$/);
+  // pro-area is expanded directly under "I work with it in my job", not buried inside "I have used it a little"
+  const outline = roadmapOutline(roadmap)[0];
+  const little = outline.children?.find(
+    (item) => item.text === "I have used it a little",
+  );
+  const readyRoleBased = little?.children?.[0]?.children?.find(
+    (item) => item.text === "No, I am ready for a role-based exam",
+  );
+  assert.match(
+    readyRoleBased?.children?.[0]?.text ?? "",
+    /\(the answers are listed below\)$/,
+  );
+  const workInJob = outline.children?.find(
+    (item) => item.text === "I work with it in my job",
+  );
+  assert.ok(
+    (workInJob?.children?.[0]?.children?.length ?? 0) > 5,
+    "pro-area should expand directly under 'I work with it in my job'",
+  );
+  const source = readFileSync(
+    join(root, "src/components/CertRoadmap.astro"),
+    "utf8",
+  );
+  for (const needle of [
+    "data-roadmap-rewind",
+    "data-roadmap-copy",
+    'dataset.kind === "step"',
+  ])
+    assert.ok(source.includes(needle), `CertRoadmap.astro lacks ${needle}`);
 });

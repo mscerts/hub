@@ -2,8 +2,10 @@
 import { Icon } from "astro-icon/components";
 import { getCollection } from "astro:content";
 import { CardGrid, LinkButton, LinkCard } from "@components/docs";
-import { visibleExamStatuses } from "../data_files/exam-status.mjs";
+import { sidebarIconForHref } from "@data/docs-sidebar";
+import { guideChangeFor } from "@utils/guide-change.mjs";
 import {
+  activeRoadmapStatuses,
   examAreaOf,
   examHref,
   panelId,
@@ -46,28 +48,99 @@ const results = Object.entries(roadmap.results).filter(([id]) => show.has(id));
 const idOf = (id: string) => panelId(id, prefix);
 
 const docs = await getCollection("docs");
-const statuses = Object.assign({}, ...Object.values(visibleExamStatuses()));
-const STATUS_WORDS: Record<string, string> = {
-  BETA: "beta",
-  RETIRING: "retiring",
-};
-const examDescription = (code: string, role: string) => {
+const docIds = new Set(docs.filter((doc) => !doc.data.draft).map((doc) => doc.id));
+const statuses = activeRoadmapStatuses() as Record<
+  string,
+  { text: string; variant: string } | undefined
+>;
+
+function statusPillClass(status: string): string {
+  switch (status) {
+    case "BETA":
+      return "border-[#f0abfc] bg-[#fae8ff] text-[#86198f] dark:border-[#d946ef]/60 dark:bg-[#d946ef]/15 dark:text-[#f0abfc]";
+    case "NEW":
+    case "GA":
+      return "border-green-300 bg-green-100 text-green-800 dark:border-[#22c55e]/60 dark:bg-[#22c55e]/15 dark:text-[#86efac]";
+    case "AT RISK":
+      return "border-amber-300 bg-amber-100 text-amber-950 dark:border-[#f59e0b]/60 dark:bg-[#f59e0b]/15 dark:text-[#fcd34d]";
+    case "RETIRING":
+      return "border-red-300 bg-red-100 text-red-800 dark:border-red-400/60 dark:bg-red-400/15 dark:text-red-300";
+    default:
+      return "border-gray-300 bg-gray-100 text-gray-700 dark:border-[#7f8da0]/60 dark:bg-[#64748b]/15 dark:text-[#cbd5e1]";
+  }
+}
+
+function examTier(
+  code: string,
+  body: string | undefined,
+  examName: string,
+): string {
+  if (
+    body?.includes("/certs/prepare/business/") ||
+    ["AB-730", "AB-731", "GH-700"].includes(code)
+  )
+    return "Business";
+  if (
+    body?.includes("/certs/prepare/fundamentals/") ||
+    /-90\d$/.test(code) ||
+    /\b(?:Fundamentals|Foundations)\b/i.test(examName)
+  )
+    return "Fundamentals";
+  return "Role-Based";
+}
+
+function examMeta(code: string) {
   const area = examAreaOf(code);
-  const entry = docs.find((doc) => doc.id === `${area}/${code.toLowerCase()}`);
+  const codeLower = code.toLowerCase();
+  const entry = docs.find((doc) => doc.id === `${area}/${codeLower}`);
   if (!entry) throw new Error(`The roadmap names ${code}, which has no page`);
+  const href = examHref(code);
   const name =
     typeof entry.data.examName === "string"
       ? entry.data.examName
       : entry.data.title;
-  const status = STATUS_WORDS[statuses[code]?.text ?? ""];
-  const prefixText =
-    role === "optional"
-      ? "Optional next step: "
-      : role === "then"
-        ? "Then: "
-        : "";
-  return `${prefixText}${name}${status ? ` (${status})` : ""}`;
-};
+  return {
+    code,
+    href,
+    name,
+    status: statuses[code]?.text,
+    changeKind: guideChangeFor(code)?.state?.kind,
+    tier: examTier(code, entry.body, name),
+    hasCourse: docIds.has(`courses/${codeLower}`),
+    hasLabs: Boolean(area && docIds.has(`labs/${area}/${codeLower}`)),
+    areaIcon: sidebarIconForHref(href) ?? "ph:book-open-text",
+  };
+}
+
+function examStages(exams: { code: string; role: string }[]) {
+  const startExams = exams.filter((exam) => exam.role === "start");
+  const thenExams = exams.filter((exam) => exam.role === "then");
+  const optionalExams = exams.filter((exam) => exam.role === "optional");
+  const stages: { label?: string; items: ReturnType<typeof examMeta>[] }[] = [];
+  if (startExams.length > 0) {
+    const label =
+      startExams.length > 1
+        ? "Start with one of these"
+        : thenExams.length > 0 || optionalExams.length > 0
+          ? "Start here"
+          : undefined;
+    stages.push({ label, items: startExams.map((e) => examMeta(e.code)) });
+  }
+  if (thenExams.length > 0)
+    stages.push({
+      label: "Then take",
+      items: thenExams.map((e) => examMeta(e.code)),
+    });
+  if (optionalExams.length > 0)
+    stages.push({
+      label:
+        optionalExams.length === 1
+          ? "Optional next step"
+          : "Optional next steps",
+      items: optionalExams.map((e) => examMeta(e.code)),
+    });
+  return stages;
+}
 ---
 
 <div
@@ -78,7 +151,7 @@ const examDescription = (code: string, role: string) => {
   data-start={start}
   data-history={history ? "true" : "false"}
 >
-  <div class="roadmap-bar" data-roadmap-bar>
+  <div class="roadmap-bar" data-roadmap-bar hidden>
     <button type="button" class="roadmap-back" data-roadmap-back disabled>
       <Icon name="ph:arrow-left" class="size-4" aria-hidden="true" />
       Back
@@ -103,12 +176,21 @@ const examDescription = (code: string, role: string) => {
       {step.help && <p class="roadmap-help">{step.help}</p>}
       <CardGrid>
         {step.answers.map((answer) => (
-          <LinkCard
-            title={answer.label}
+          <a
             href={`#${idOf(answer.next)}`}
+            class="roadmap-option docs-card border-border bg-card hover:border-border-strong group hover:shadow-default flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-inherit no-underline shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:px-5 sm:py-4"
             data-roadmap-answer={answer.next}
             data-label={answer.label}
-          />
+          >
+            <span class="text-card-foreground group-hover:text-primary text-base leading-snug font-semibold transition-colors">
+              {answer.label}
+            </span>
+            <Icon
+              name="ph:caret-right"
+              class="text-muted-foreground group-hover:text-primary size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </a>
         ))}
       </CardGrid>
       {id !== start && (
@@ -137,22 +219,82 @@ const examDescription = (code: string, role: string) => {
       <h2 class="roadmap-heading" tabindex="-1">
         <span id={`${idOf(id)}-title`}>{result.title}</span>
       </h2>
-      <p>{result.summary}</p>
-      {result.exams.length > 0 && (
-        <CardGrid>
-          {result.exams.map((exam) => (
-            <LinkCard
-              title={exam.code}
-              href={examHref(exam.code)}
-              description={examDescription(exam.code, exam.role)}
-            />
-          ))}
-        </CardGrid>
-      )}
+      <p class="roadmap-summary">{result.summary}</p>
+      {examStages(result.exams).map((stage) => (
+        <div class="roadmap-stage">
+          {stage.label && <p class="roadmap-stage-label">{stage.label}</p>}
+          <CardGrid class="my-2.5">
+            {stage.items.map((exam) => (
+              <a
+                href={exam.href}
+                class="docs-link-card docs-card border-border bg-card hover:border-border-strong group hover:shadow-default flex items-center justify-between gap-3 rounded-xl border p-4 text-inherit no-underline shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:gap-4 sm:p-5"
+              >
+                <span class="flex min-w-0 flex-1 items-start gap-2 sm:gap-3">
+                  <span
+                    class="border-border bg-muted text-card-foreground grid size-9 shrink-0 place-items-center rounded-lg border"
+                    aria-hidden="true"
+                  >
+                    <Icon name={exam.areaIcon} class="size-4.5" />
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-card-foreground group-hover:text-primary text-base leading-snug font-semibold transition-colors">
+                        {exam.code}
+                      </span>
+                      {exam.status && (
+                        <span
+                          class:list={[
+                            "rounded-full border px-1.5 py-0.5 text-[0.62rem] leading-none font-bold tracking-wide uppercase",
+                            statusPillClass(exam.status),
+                          ]}
+                        >
+                          {exam.status}
+                        </span>
+                      )}
+                      {exam.changeKind && (
+                        <span class="rounded-full border border-blue-300 bg-blue-100 px-1.5 py-0.5 text-[0.62rem] leading-none font-bold tracking-wide text-blue-800 uppercase dark:border-blue-400/50 dark:bg-blue-400/15 dark:text-blue-200">
+                          {exam.changeKind === "upcoming"
+                            ? "Guide update soon"
+                            : "Guide updated"}
+                        </span>
+                      )}
+                    </span>
+                    <span class="text-muted-foreground mt-1 block text-sm leading-normal">
+                      {exam.name}
+                    </span>
+                    <span class="mt-2 flex flex-wrap items-center gap-1.5">
+                      <span class="border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium">
+                        {exam.tier}
+                      </span>
+                      {exam.hasCourse && (
+                        <span class="border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium">
+                          Course
+                        </span>
+                      )}
+                      {exam.hasLabs && (
+                        <span class="border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium">
+                          Labs
+                        </span>
+                      )}
+                    </span>
+                  </span>
+                </span>
+                <Icon
+                  name="ph:caret-right"
+                  class="text-muted-foreground group-hover:text-primary size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            ))}
+          </CardGrid>
+        </div>
+      ))}
       {result.link && (
-        <LinkCard title={result.link.label} href={result.link.href} />
+        <div class="mt-3">
+          <LinkCard title={result.link.label} href={result.link.href} />
+        </div>
       )}
-      <p class="mt-4 flex flex-wrap gap-2">
+      <p class="roadmap-actions mt-4 flex flex-wrap items-center gap-2">
         {result.next && (
           <LinkButton
             href={`#${idOf(result.next.to)}`}
@@ -171,6 +313,16 @@ const examDescription = (code: string, role: string) => {
         >
           Start over
         </LinkButton>
+        {history && (
+          <button
+            type="button"
+            class="roadmap-copy"
+            data-roadmap-copy={idOf(id)}
+          >
+            <Icon name="ph:link" class="size-3.5" aria-hidden="true" />
+            <span data-roadmap-copy-label>Copy link</span>
+          </button>
+        )}
       </p>
     </section>
   ))}
@@ -181,11 +333,13 @@ const examDescription = (code: string, role: string) => {
     display: none;
     scroll-margin-top: 6rem;
   }
-  /* Without the script: the section the address points at, else the first question */
-  .roadmap:not([data-enhanced]) .roadmap-panel:target {
+  /* Without the script: the section the address points at (or its heading span), else the first question */
+  .roadmap:not([data-enhanced]) .roadmap-panel:is(:target, :has(:target)) {
     display: block;
   }
-  .roadmap:not([data-enhanced]):not(:has(.roadmap-panel:target))
+  .roadmap:not([data-enhanced]):not(
+      :has(.roadmap-panel:is(:target, :has(:target)))
+    )
     .roadmap-panel[data-start] {
     display: block;
   }
@@ -194,20 +348,22 @@ const examDescription = (code: string, role: string) => {
     display: block;
   }
   .roadmap-bar,
-  .roadmap:not([data-enhanced]) .roadmap-kicker:not(.roadmap-kicker--result) {
+  .roadmap:not([data-enhanced]) .roadmap-kicker:not(.roadmap-kicker--result),
+  .roadmap:not([data-enhanced]) .roadmap-copy {
     display: none;
   }
-  .roadmap[data-enhanced] .roadmap-bar {
+  .roadmap[data-enhanced] .roadmap-bar:not([hidden]) {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     margin-bottom: 1.25rem;
-    min-height: 2.25rem;
+    min-height: 2rem;
   }
   .roadmap[data-enhanced] .roadmap-restart {
     display: none;
   }
-  .roadmap-back {
+  .roadmap-back,
+  .roadmap-copy {
     display: inline-flex;
     flex: none;
     align-items: center;
@@ -222,8 +378,15 @@ const examDescription = (code: string, role: string) => {
     font-weight: 600;
     cursor: pointer;
   }
-  .roadmap-back:hover:not(:disabled) {
+  .roadmap-back:hover:not(:disabled),
+  .roadmap-copy:hover {
     background: var(--color-muted);
+  }
+  .roadmap-back:focus-visible,
+  .roadmap-copy:focus-visible,
+  .roadmap-trail :global(.roadmap-trail-step:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
   .roadmap-back:disabled {
     opacity: 0.45;
@@ -237,9 +400,31 @@ const examDescription = (code: string, role: string) => {
     font-size: 0.8125rem;
     color: var(--color-muted-foreground);
   }
-  .roadmap-trail :global(span + span)::before {
+  .roadmap-trail :global(.roadmap-trail-item) {
+    display: inline-flex;
+    align-items: center;
+  }
+  .roadmap-trail :global(.roadmap-trail-item + .roadmap-trail-item)::before {
     content: "\203A" / "";
     margin-right: 0.5rem;
+  }
+  .roadmap-trail :global(.roadmap-trail-step) {
+    padding: 0.125rem 0.375rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease;
+  }
+  .roadmap-trail :global(.roadmap-trail-step:hover) {
+    background: var(--color-muted);
+    color: var(--color-card-foreground);
+    text-decoration: underline;
   }
   .roadmap-trail :global(.roadmap-trail-last) {
     color: var(--color-card-foreground);
@@ -273,6 +458,34 @@ const examDescription = (code: string, role: string) => {
     font-size: 0.875rem;
     color: var(--color-muted-foreground);
   }
+  .roadmap-summary {
+    margin: 0 0 1rem;
+    line-height: 1.6;
+  }
+  .roadmap-stage + .roadmap-stage {
+    margin-top: 1rem;
+  }
+  .roadmap-stage-label {
+    margin: 0.75rem 0 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+  }
+  .roadmap-option,
+  .roadmap-option :global(*),
+  .docs-link-card,
+  .docs-link-card :global(*) {
+    text-decoration: none !important;
+  }
+  @media print {
+    .roadmap-bar,
+    .roadmap-restart,
+    .roadmap-actions {
+      display: none !important;
+    }
+  }
 </style>
 
 <script>
@@ -296,22 +509,27 @@ const examDescription = (code: string, role: string) => {
       .forEach((panel) => panels.set(panel.dataset.roadmapPanel ?? "", panel));
     if (!panels.has(start)) return;
 
-    // what each question leads to: for the trail of a visitor who arrives in the middle (a shared address)
+    // What each question or result follow-up leads to, for reconstructing a visitor's trail from a shared hash.
     const edges = new Map<string, { to: string; label: string }[]>();
     panels.forEach((panel, id) => {
-      edges.set(
-        id,
-        [...panel.querySelectorAll<HTMLElement>("[data-roadmap-answer]")].map(
-          (answer) => ({
-            to: answer.dataset.roadmapAnswer ?? "",
-            label: answer.dataset.label ?? "",
-          }),
-        ),
-      );
+      const answers = [
+        ...panel.querySelectorAll<HTMLElement>("[data-roadmap-answer]"),
+      ].map((answer) => ({
+        to: answer.dataset.roadmapAnswer ?? "",
+        label: answer.dataset.label ?? "",
+      }));
+      const jumps = [
+        ...panel.querySelectorAll<HTMLElement>("[data-roadmap-jump]"),
+      ].map((jump) => ({
+        to: jump.dataset.roadmapJump ?? "",
+        label: (jump.textContent ?? "").replace(/\s+/g, " ").trim(),
+      }));
+      edges.set(id, [...answers, ...jumps]);
     });
     const pathTo = (target: string): Trail =>
       trailTo(edges, start, target, panels);
 
+    const barWrap = root.querySelector<HTMLElement>("[data-roadmap-bar]");
     const bar = root.querySelector<HTMLElement>("[data-roadmap-trail]");
     const back = root.querySelector<HTMLButtonElement>("[data-roadmap-back]");
     const live = root.querySelector<HTMLElement>("[data-roadmap-live]");
@@ -321,6 +539,7 @@ const examDescription = (code: string, role: string) => {
     let trail: Trail = [{ id: start, label: "" }];
     let pushed = false;
     let focusAfterPop = false;
+    let copyResetTimer: ReturnType<typeof setTimeout> | undefined;
 
     // `focus`: the visitor acted on the wizard (move the focus to the new question); `announce`: tell a screen
     // reader about the new question when the focus does not move (the browser's back and forward buttons)
@@ -334,21 +553,36 @@ const examDescription = (code: string, role: string) => {
         if (id === current) other.setAttribute("data-active", "");
         else other.removeAttribute("data-active");
       });
+      const stepCount = trail.filter(
+        (item) => panels.get(item.id)?.dataset.kind === "step",
+      ).length;
       const kicker = panel.querySelector<HTMLElement>(
         ".roadmap-kicker:not(.roadmap-kicker--result)",
       );
-      if (kicker) kicker.textContent = `Question ${trail.length}`;
+      if (kicker) kicker.textContent = `Question ${stepCount}`;
+      if (barWrap) barWrap.hidden = trail.length < 2;
       if (back) back.disabled = trail.length < 2;
       if (bar) {
-        const answers = trail.slice(1).filter((item) => item.label);
+        const answered: { index: number; label: string }[] = [];
+        for (let i = 1; i < trail.length; i++) {
+          if (trail[i].label) answered.push({ index: i, label: trail[i].label });
+        }
         bar.replaceChildren(
-          ...answers.map((item, index) => {
-            const entry = document.createElement("span");
-            entry.setAttribute("role", "listitem");
-            entry.textContent = item.label;
-            if (index === answers.length - 1)
-              entry.className = "roadmap-trail-last";
-            return entry;
+          ...answered.map((item, pos) => {
+            const wrapper = document.createElement("span");
+            wrapper.className = "roadmap-trail-item";
+            wrapper.setAttribute("role", "listitem");
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className =
+              pos === answered.length - 1
+                ? "roadmap-trail-step roadmap-trail-last"
+                : "roadmap-trail-step";
+            btn.dataset.roadmapRewind = String(item.index);
+            btn.setAttribute("aria-label", `Change answer: ${item.label}`);
+            btn.textContent = item.label;
+            wrapper.appendChild(btn);
+            return wrapper;
           }),
         );
       }
@@ -386,7 +620,18 @@ const examDescription = (code: string, role: string) => {
 
     const forward = (id: string, label: string) => {
       if (!panels.has(id)) return;
-      trail = [...trail, { id, label }];
+      const existing = trail.findIndex((item) => item.id === id);
+      trail =
+        existing >= 0
+          ? trail.slice(0, existing + 1)
+          : [...trail, { id, label }];
+      writeHistory("push");
+      render(true);
+    };
+    const rewind = (index: number) => {
+      if (!Number.isInteger(index) || index < 1 || index >= trail.length)
+        return;
+      trail = trail.slice(0, index);
       writeHistory("push");
       render(true);
     };
@@ -421,6 +666,8 @@ const examDescription = (code: string, role: string) => {
       const answer = target?.closest<HTMLElement>("[data-roadmap-answer]");
       const restart = target?.closest<HTMLElement>("[data-roadmap-reset]");
       const next = target?.closest<HTMLElement>("[data-roadmap-jump]");
+      const chip = target?.closest<HTMLElement>("[data-roadmap-rewind]");
+      const copy = target?.closest<HTMLElement>("[data-roadmap-copy]");
       if (answer) {
         event.preventDefault();
         forward(answer.dataset.roadmapAnswer ?? "", answer.dataset.label ?? "");
@@ -433,6 +680,29 @@ const examDescription = (code: string, role: string) => {
         forward(
           next.dataset.roadmapJump ?? "",
           (next.textContent ?? "").replace(/\s+/g, " ").trim(),
+        );
+      } else if (chip) {
+        event.preventDefault();
+        rewind(Number(chip.dataset.roadmapRewind));
+      } else if (copy) {
+        event.preventDefault();
+        const url = new URL(`#${copy.dataset.roadmapCopy ?? ""}`, location.href)
+          .href;
+        navigator.clipboard?.writeText(url).then(
+          () => {
+            const labelEl = copy.querySelector<HTMLElement>(
+              "[data-roadmap-copy-label]",
+            );
+            if (labelEl) {
+              labelEl.textContent = "Copied";
+              if (copyResetTimer) clearTimeout(copyResetTimer);
+              copyResetTimer = setTimeout(() => {
+                labelEl.textContent = "Copy link";
+              }, 2000);
+            }
+            if (live) live.textContent = "Link copied to clipboard";
+          },
+          () => {},
         );
       } else if (target?.closest("[data-roadmap-back]")) {
         event.preventDefault();
@@ -465,11 +735,11 @@ const examDescription = (code: string, role: string) => {
         focusAfterPop = false;
         render(focus, !focus, focus);
       });
-      const named = idFromHash(location.hash, prefix, panels);
-      if (named) {
-        trail = pathTo(named);
-        writeHistory("replace");
-      }
+    }
+    const named = idFromHash(location.hash, prefix, panels);
+    if (named) {
+      trail = pathTo(named);
+      writeHistory("replace");
     }
 
     root.setAttribute("data-enhanced", "");

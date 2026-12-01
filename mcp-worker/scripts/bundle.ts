@@ -204,7 +204,7 @@ export function expandCertRoadmap(src: string): string {
   type Item = { text: string; href?: string; children?: Item[] };
   const lines = (items: Item[], depth: number): string[] =>
     items.flatMap((item) => [
-      `${"  ".repeat(depth)}- ${item.text}${item.href ? ` (${item.href})` : ""}`,
+      `${"  ".repeat(depth)}- ${item.href ? `[${item.text}](${item.href})` : item.text}`,
       ...lines(item.children ?? [], depth + 1),
     ]);
   const roadmap = readRoadmap(REPO_ROOT);

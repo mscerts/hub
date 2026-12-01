@@ -5,8 +5,8 @@
 
 /**
  * The step an address (`location.hash`, with or without the `#`) names for a roadmap with this prefix, or null
- * when it names something else. The id of a heading (`<prefix>-<step>-title`) names its step too: the headings of
- * the page have anchors that copy their address, and search results link to them.
+ * when it names something else. The `-title` id on a panel's heading span (`<prefix>-<step>-title`, used by
+ * `aria-labelledby`) is resolved to its panel id too.
  * @param {string} hash
  * @param {string} prefix
  * @param {{ has(id: string): boolean }} known the steps and results of the roadmap
