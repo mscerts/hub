@@ -14,7 +14,8 @@ import { visibleExamStatuses } from "../data_files/exam-status.mjs";
  * @typedef {{ question: string, help?: string, multi?: boolean, answers: RoadmapAnswer[] }} RoadmapStep
  * @typedef {{ code: string, role: "start" | "then" | "optional" }} RoadmapExam
  * @typedef {{ title: string, summary: string, exams: RoadmapExam[], next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
- * @typedef {{ summary: string, exams: string[], after?: { label: string, summary?: string, exams: string[] }, to?: { label: string, step: string } }} RoadmapExamNext
+ * @typedef {{ label: string, summary?: string, exams: string[] }} RoadmapNextStage
+ * @typedef {{ summary: string, exams: string[], after?: RoadmapNextStage[], to?: { label: string, step: string } }} RoadmapExamNext
  * @typedef {{ text: string, href?: string, children?: OutlineItem[] }} OutlineItem
  * @typedef {{ start: string, steps: Record<string, RoadmapStep>, results: Record<string, RoadmapResult>, nextSteps?: Record<string, RoadmapExamNext> }} Roadmap
  */
@@ -82,7 +83,8 @@ export function examCodesOf(roadmap) {
   for (const [code, entry] of Object.entries(roadmap.nextSteps ?? {})) {
     codes.add(code);
     for (const nextCode of entry.exams ?? []) codes.add(nextCode);
-    for (const afterCode of entry.after?.exams ?? []) codes.add(afterCode);
+    for (const group of entry.after ?? [])
+      for (const afterCode of group.exams ?? []) codes.add(afterCode);
   }
   return [...codes].sort();
 }
@@ -204,20 +206,28 @@ export function roadmapProblems(roadmap) {
       if (!examAreaOf(target))
         problems.push(`nextSteps "${code}": no area for ${target}`);
     }
-    if (entry.after) {
-      if (!entry.after.label?.trim())
-        problems.push(`nextSteps "${code}": after has no label`);
-      if (!Array.isArray(entry.after.exams) || entry.after.exams.length === 0) {
-        problems.push(`nextSteps "${code}": after needs at least one exam`);
+    if (entry.after !== undefined) {
+      if (!Array.isArray(entry.after) || entry.after.length === 0) {
+        problems.push(`nextSteps "${code}": after must be a non-empty list`);
       } else {
-        for (const afterCode of entry.after.exams) {
-          if (afterCode === code)
-            problems.push(`nextSteps "${code}" after lists itself`);
-          if (seen.has(afterCode))
-            problems.push(`nextSteps "${code}" lists ${afterCode} twice`);
-          seen.add(afterCode);
-          if (!examAreaOf(afterCode))
-            problems.push(`nextSteps "${code}": no area for ${afterCode}`);
+        for (const group of entry.after) {
+          if (!group?.label?.trim())
+            problems.push(`nextSteps "${code}": after stage has no label`);
+          if (!Array.isArray(group?.exams) || group.exams.length === 0) {
+            problems.push(
+              `nextSteps "${code}": after stage needs at least one exam`,
+            );
+            continue;
+          }
+          for (const afterCode of group.exams) {
+            if (afterCode === code)
+              problems.push(`nextSteps "${code}" after lists itself`);
+            if (seen.has(afterCode))
+              problems.push(`nextSteps "${code}" lists ${afterCode} twice`);
+            seen.add(afterCode);
+            if (!examAreaOf(afterCode))
+              problems.push(`nextSteps "${code}": no area for ${afterCode}`);
+          }
         }
       }
     }

@@ -274,7 +274,10 @@ const scopedNextSteps = Object.fromEntries(
       scopedNextSteps,
     );
     const tabExamSet = new Set(
-      nextTabs.flatMap((tab) => [...tab.exams, ...(tab.after?.exams ?? [])]),
+      nextTabs.flatMap((tab) => [
+        ...tab.exams,
+        ...(tab.after ?? []).flatMap((group) => group.exams),
+      ]),
     );
     const tabJumpSteps = new Set(
       nextTabs.map((tab) => tab.to?.step).filter(Boolean),
@@ -472,14 +475,14 @@ const scopedNextSteps = Object.fromEntries(
                     );
                   })}
                 </CardGrid>
-                {tab.after && (
+                {(tab.after ?? []).map((group) => (
                   <div class="roadmap-stage">
-                    <p class="roadmap-stage-label">{tab.after.label}</p>
-                    {tab.after.summary && (
-                      <p class="roadmap-next-summary">{tab.after.summary}</p>
+                    <p class="roadmap-stage-label">{group.label}</p>
+                    {group.summary && (
+                      <p class="roadmap-next-summary">{group.summary}</p>
                     )}
                     <CardGrid class="my-2.5">
-                      {tab.after.exams.map((code) => {
+                      {group.exams.map((code) => {
                         const exam = examMeta(code);
                         return (
                           <a
@@ -548,7 +551,7 @@ const scopedNextSteps = Object.fromEntries(
                       })}
                     </CardGrid>
                   </div>
-                )}
+                ))}
                 {tab.to && (
                   <p class="mt-2">
                     <LinkButton
@@ -998,7 +1001,7 @@ const scopedNextSteps = Object.fromEntries(
       {
         summary: string;
         exams: string[];
-        after?: { label: string; summary?: string; exams: string[] };
+        after?: { label: string; summary?: string; exams: string[] }[];
         to?: { label: string; step: string };
       }
     > = (() => {
@@ -1237,7 +1240,10 @@ const scopedNextSteps = Object.fromEntries(
         frame.visitedSteps,
       );
       const tabExamSet = new Set(
-        nextTabs.flatMap((t) => [...t.exams, ...(t.after?.exams ?? [])]),
+        nextTabs.flatMap((t) => [
+          ...t.exams,
+          ...(t.after ?? []).flatMap((group) => group.exams),
+        ]),
       );
       const tabJumpSteps = new Set(
         nextTabs.map((t) => t.to?.step).filter(Boolean),
@@ -1341,23 +1347,24 @@ const scopedNextSteps = Object.fromEntries(
               tPanel.appendChild(grid);
             }
 
-            if (tab.after && tab.after.exams.length > 0) {
+            for (const group of tab.after ?? []) {
+              if (group.exams.length === 0) continue;
               const afterStage = document.createElement("div");
               afterStage.className = "roadmap-stage";
               const afterLabel = document.createElement("p");
               afterLabel.className = "roadmap-stage-label";
-              afterLabel.textContent = tab.after.label;
+              afterLabel.textContent = group.label;
               afterStage.appendChild(afterLabel);
-              if (tab.after.summary) {
+              if (group.summary) {
                 const afterSum = document.createElement("p");
                 afterSum.className = "roadmap-next-summary";
-                afterSum.textContent = tab.after.summary;
+                afterSum.textContent = group.summary;
                 afterStage.appendChild(afterSum);
               }
               const afterGrid = document.createElement("div");
               afterGrid.className =
                 "not-prose my-2.5 grid grid-cols-1 gap-4 sm:grid-cols-2 [&>*]:my-0";
-              for (const code of tab.after.exams) {
+              for (const code of group.exams) {
                 const tpl = examCardTemplates.get(code);
                 if (tpl) afterGrid.appendChild(tpl.cloneNode(true));
               }
