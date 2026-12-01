@@ -769,7 +769,8 @@ test("core exams build per-exam next-step tabs without repeating exams already o
   );
   assert.deepEqual(tabs[0].exams, ["AB-650", "MD-102", "MS-700", "MS-721"]);
   assert.ok(tabs[1].exams.includes("SC-300"));
-  assert.ok(tabs[2].exams.includes("AZ-104"));
+  assert.deepEqual(tabs[2].exams, ["AZ-104", "AI-200"]);
+  assert.deepEqual(tabs[2].after?.exams, ["AZ-305", "AZ-401"]);
 
   // when AZ-305 is already shown in `Then take`, AZ-104's tab omits AZ-305
   const archTabs = buildNextStepTabs(

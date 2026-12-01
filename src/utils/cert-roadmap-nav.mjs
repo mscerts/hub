@@ -281,7 +281,7 @@ export function validFrames(frames, start, knownPanels, knownResults) {
  * Core (`start`) or `Then take` (`then`) on the same result screen.
  * @param {string[]} coreCodes
  * @param {{ has(code: string): boolean }} alreadyShownCodes
- * @param {Record<string, { summary: string, exams: string[], to?: { label: string, step: string } }>} nextStepsMap
+ * @param {Record<string, { summary: string, exams: string[], after?: { label: string, summary?: string, exams: string[] }, to?: { label: string, step: string } }>} nextStepsMap
  * @param {string[]} [visitedSteps]
  */
 export function buildNextStepTabs(
@@ -298,11 +298,23 @@ export function buildNextStepTabs(
     const exams = (entry.exams ?? []).filter(
       (target) => !alreadyShownCodes.has(target),
     );
-    if (exams.length === 0) continue;
+    const afterExams = (entry.after?.exams ?? []).filter(
+      (target) => !alreadyShownCodes.has(target),
+    );
+    if (exams.length === 0 && afterExams.length === 0) continue;
     tabs.push({
       code,
       summary: entry.summary,
       exams,
+      ...(entry.after && afterExams.length > 0
+        ? {
+            after: {
+              label: entry.after.label,
+              ...(entry.after.summary ? { summary: entry.after.summary } : {}),
+              exams: afterExams,
+            },
+          }
+        : {}),
       ...(entry.to && !visited.has(entry.to.step) ? { to: entry.to } : {}),
     });
   }

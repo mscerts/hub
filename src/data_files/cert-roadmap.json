@@ -1853,10 +1853,15 @@
   },
   "nextSteps": {
     "AZ-900": {
-      "summary": "Role-based Azure infrastructure, specialist and cloud developer exams after AZ-900:",
-      "exams": ["AZ-104", "AZ-700", "AZ-802", "AZ-140", "AZ-120", "AI-200"],
+      "summary": "Baseline role-based Azure certifications: AZ-104 for administrators, or AI-200 for cloud developers.",
+      "exams": ["AZ-104", "AI-200"],
+      "after": {
+        "label": "Then take (Expert)",
+        "summary": "After AZ-104, step up to Solutions Architect (AZ-305) or Agentic DevOps (AZ-401, which also accepts GH-300).",
+        "exams": ["AZ-305", "AZ-401"]
+      },
       "to": {
-        "label": "Narrow down your Azure role",
+        "label": "Looking for networking, Windows Server, AVD or SAP?",
         "step": "azure-focus"
       }
     },
