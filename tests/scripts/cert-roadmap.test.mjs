@@ -196,7 +196,10 @@ test("the Markdown copy lists the roadmap as nested lists with links to the exam
   assert.match(copy, /Why are you interested in Microsoft Certifications\?/);
   assert.match(copy, /\[SC-200[^\]]*\]\(\/certs\/security\/sc-200\/\)/);
   assert.match(copy, /\[AB-400[^\]]*\]\(\/certs\/aibusiness\/ab-400\/\)/);
-  assert.match(copy, /Next steps: Baseline role-based Azure certifications/);
+  assert.match(
+    copy,
+    /Baseline role-based exams: AZ-104 for Azure administrators/,
+  );
   assert.match(copy, /Then take \(Expert\):[\s\S]*\[SC-100[^\]]*\]/);
   assert.equal(roadmapOutline(roadmap).length, 1);
 });
@@ -812,10 +815,13 @@ test("core exams build per-exam next-step tabs without repeating exams already o
     tabs.map((t) => t.code),
     core,
   );
+  assert.equal(tabs[0].label, "Role-based exams");
   assert.deepEqual(tabs[0].exams, ["AB-650", "MD-102", "MS-700", "MS-721"]);
   assert.deepEqual(tabs[0].after?.[0]?.exams, ["SC-300", "SC-401"]);
-  assert.deepEqual(tabs[1].exams, ["SC-200", "SC-300", "SC-401", "SC-500"]);
+  assert.deepEqual(tabs[1].exams, ["SC-200", "SC-300", "SC-500"]);
   assert.deepEqual(tabs[1].after?.[0]?.exams, ["SC-100"]);
+  assert.deepEqual(tabs[1].after?.[1]?.exams, ["SC-401"]);
+  assert.equal(tabs[2].label, "Baseline role-based exams");
   assert.deepEqual(tabs[2].exams, ["AZ-104", "AI-200"]);
   assert.deepEqual(tabs[2].after?.[0]?.exams, ["AZ-305", "AZ-401"]);
   assert.deepEqual(tabs[2].after?.[1]?.exams, [
@@ -851,8 +857,39 @@ test("core exams build per-exam next-step tabs without repeating exams already o
     "GH-100",
     "GH-600",
   ]);
-  assert.deepEqual(tabs[6].after?.[0]?.exams, ["AZ-401"]);
-  assert.deepEqual(tabs[6].after?.[1]?.exams, ["GH-700"]);
+  assert.deepEqual(tabs[6].after?.[0]?.exams, ["GH-700"]);
+
+  // GitHub exams stay self-contained in their own area: GH-* nextSteps only list GH-* exams and vice versa
+  for (const [code, entry] of Object.entries(roadmap.nextSteps ?? {})) {
+    const isGh = code.startsWith("GH-");
+    const targets = [
+      ...entry.exams,
+      ...(entry.after ?? []).flatMap((g) => g.exams),
+    ];
+    for (const target of targets) {
+      assert.equal(
+        target.startsWith("GH-"),
+        isGh,
+        `nextSteps["${code}"] mixes GitHub and non-GitHub exam ${target}`,
+      );
+    }
+  }
+  for (const stepId of [
+    "new-business",
+    "azure-focus",
+    "build-focus",
+    "data-focus",
+    "m365-focus",
+    "security-focus",
+    "bizapps-focus",
+  ]) {
+    for (const ans of roadmap.steps[stepId].answers) {
+      assert.ok(
+        !ans.next.startsWith("r-gh-") && !ans.next.startsWith("gh-"),
+        `non-GitHub step "${stepId}" routes to GitHub target "${ans.next}"`,
+      );
+    }
+  }
 
   // PL-300 is always placed in an Adjacent stage whenever suggested in nextSteps
   for (const [code, entry] of Object.entries(roadmap.nextSteps ?? {})) {

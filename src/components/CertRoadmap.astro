@@ -417,6 +417,9 @@ const scopedNextSteps = Object.fromEntries(
                 {nextTabs.length > 1 && (
                   <p class="roadmap-next-fallback">After {tab.code}</p>
                 )}
+                {tab.label && (
+                  <p class="roadmap-stage-label">{tab.label}</p>
+                )}
                 <p class="roadmap-next-summary">{tab.summary}</p>
                 <CardGrid class="my-2.5">
                   {tab.exams.map((code) => {
@@ -1028,6 +1031,7 @@ const scopedNextSteps = Object.fromEntries(
     const nextStepsData: Record<
       string,
       {
+        label?: string;
         summary: string;
         exams: string[];
         after?: { label: string; summary?: string; exams: string[] }[];
@@ -1379,6 +1383,13 @@ const scopedNextSteps = Object.fromEntries(
             }
             tPanel.dataset.nextPanel = tab.code;
             tPanel.hidden = tIdx !== 0;
+
+            if (tab.label) {
+              const stageLabelP = document.createElement("p");
+              stageLabelP.className = "roadmap-stage-label";
+              stageLabelP.textContent = tab.label;
+              tPanel.appendChild(stageLabelP);
+            }
 
             const sumP = document.createElement("p");
             sumP.className = "roadmap-next-summary";

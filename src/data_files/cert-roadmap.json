@@ -109,17 +109,13 @@
         {
           "label": "I lead a team or make business decisions about AI",
           "next": "r-ai-leader"
-        },
-        {
-          "label": "I manage products, programs or projects and want to use GitHub Copilot",
-          "next": "r-gh-business"
         }
       ]
     },
     "pro-area": {
       "question": "Which areas do you work in?",
       "multi": true,
-      "help": "Using Copilot or leading AI adoption without coding? Pick Microsoft 365, Teams, Copilot and business AI (or GitHub for product and project managers).",
+      "help": "Using Copilot or leading AI adoption without coding? Pick Microsoft 365, Teams, Copilot and business AI.",
       "answers": [
         {
           "label": "Azure and cloud infrastructure",
@@ -212,24 +208,6 @@
         {
           "label": "Custom agents in Copilot Studio",
           "next": "r-ai-copilot-studio"
-        },
-        {
-          "label": "Code with GitHub Copilot or run AI coding agents",
-          "next": "gh-dev-focus"
-        }
-      ]
-    },
-    "gh-dev-focus": {
-      "question": "How do you use AI on GitHub?",
-      "multi": true,
-      "answers": [
-        {
-          "label": "Write code day to day with GitHub Copilot",
-          "next": "r-gh-copilot"
-        },
-        {
-          "label": "Run, supervise and govern AI coding agents in the SDLC",
-          "next": "r-gh-agentic"
         }
       ]
     },
@@ -362,10 +340,6 @@
         {
           "label": "Secure Azure, hybrid and AI workloads",
           "next": "r-sec-cloud"
-        },
-        {
-          "label": "Secure code on GitHub",
-          "next": "r-gh-security"
         },
         {
           "label": "Design security as an architect",
@@ -1371,7 +1345,7 @@
     },
     "r-gh-copilot": {
       "title": "GitHub Copilot",
-      "summary": "GH-300 is for developers who use GitHub Copilot responsibly and productively in their IDE and workflow, including prompt crafting, context and privacy controls. Passing it satisfies the prerequisite for AZ-401 (Agentic DevOps), and GH-600 goes further into supervising autonomous AI coding agents.",
+      "summary": "GH-300 is for developers who use GitHub Copilot responsibly and productively in their IDE and workflow, including prompt crafting, context and privacy controls. From here, GH-600 goes further into supervising and governing autonomous AI coding agents.",
       "exams": [
         {
           "code": "GH-300",
@@ -1541,15 +1515,11 @@
     },
     "r-next-gh-300": {
       "title": "After GH-300",
-      "summary": "Passing GH-300 meets the prerequisite of AZ-401, the expert exam for agentic DevOps across GitHub and Azure DevOps. If you want to go deeper into running and governing autonomous AI coding agents in software workflows, GH-600 is a strong companion.",
+      "summary": "Step further into configuring, supervising, evaluating and governing autonomous AI coding agents and multi-agent SDLC workflows on GitHub with GH-600, or pair your Copilot skills with workflow automation and code security.",
       "exams": [
         {
-          "code": "AZ-401",
-          "role": "start"
-        },
-        {
           "code": "GH-600",
-          "role": "optional"
+          "role": "start"
         }
       ]
     },
@@ -1719,12 +1689,13 @@
   },
   "nextSteps": {
     "AZ-900": {
-      "summary": "Baseline role-based Azure certifications: AZ-104 for administrators, or AI-200 for cloud developers.",
+      "label": "Baseline role-based exams",
+      "summary": "AZ-104 for Azure administrators, or AI-200 for Azure cloud developers:",
       "exams": ["AZ-104", "AI-200"],
       "after": [
         {
           "label": "Then take (Expert)",
-          "summary": "After AZ-104, step up to Solutions Architect (AZ-305) or Agentic DevOps (AZ-401, which also accepts GH-300).",
+          "summary": "After AZ-104, step up to Solutions Architect (AZ-305) or Agentic DevOps (AZ-401).",
           "exams": ["AZ-305", "AZ-401"]
         },
         {
@@ -1739,7 +1710,8 @@
       }
     },
     "AI-901": {
-      "summary": "Role-based Azure AI engineering, cloud back-end development and MLOps exams after AI-901:",
+      "label": "Role-based exams",
+      "summary": "Azure AI engineering, cloud back-end development and MLOps exams after AI-901:",
       "exams": ["AI-103", "AI-200", "AI-300"],
       "after": [
         {
@@ -1759,7 +1731,8 @@
       }
     },
     "DP-900": {
-      "summary": "Role-based cloud analytics and data engineering exams after DP-900:",
+      "label": "Role-based exams",
+      "summary": "Cloud analytics and data engineering exams after DP-900:",
       "exams": ["DP-600", "DP-700", "DP-750"],
       "after": [
         {
@@ -1774,13 +1747,19 @@
       }
     },
     "SC-900": {
-      "summary": "Role-based security operations, identity, Purview data security and cloud security exams after SC-900:",
-      "exams": ["SC-200", "SC-300", "SC-401", "SC-500"],
+      "label": "Role-based exams",
+      "summary": "Security operations, identity and cloud workload security exams after SC-900:",
+      "exams": ["SC-200", "SC-300", "SC-500"],
       "after": [
         {
           "label": "Then take (Expert)",
-          "summary": "After earning SC-200, SC-300 or SC-500, step up to Cybersecurity Architect Expert (SC-401 does not count as a prerequisite):",
+          "summary": "After earning SC-200, SC-300 or SC-500, step up to Cybersecurity Architect Expert:",
           "exams": ["SC-100"]
+        },
+        {
+          "label": "Adjacent & specialist exams",
+          "summary": "Microsoft Purview data security, compliance and governance across Microsoft 365 and AI services (does not count toward SC-100):",
+          "exams": ["SC-401"]
         }
       ],
       "to": {
@@ -1789,7 +1768,8 @@
       }
     },
     "PL-900": {
-      "summary": "Role-based Power Platform and Copilot Studio exams after PL-900:",
+      "label": "Role-based exams",
+      "summary": "Power Platform and Copilot Studio exams after PL-900:",
       "exams": ["AB-410", "AB-400", "AB-620"],
       "after": [
         {
@@ -1809,14 +1789,10 @@
       }
     },
     "GH-900": {
-      "summary": "Role-based GitHub coding, automation, security and enterprise administration exams after GH-900:",
+      "label": "Role-based exams",
+      "summary": "GitHub coding, automation, security and enterprise administration exams after GH-900:",
       "exams": ["GH-300", "GH-200", "GH-500", "GH-100", "GH-600"],
       "after": [
-        {
-          "label": "Then take (Expert)",
-          "summary": "After passing GH-300 (or AZ-104), step up to Agentic DevOps Engineer Expert:",
-          "exams": ["AZ-401"]
-        },
         {
           "label": "Adjacent & business exams",
           "summary": "Agentic AI workflows on GitHub for product, program and project managers (no coding required):",
@@ -1829,7 +1805,8 @@
       }
     },
     "AB-900": {
-      "summary": "Role-based Microsoft 365, Intune and Teams administration exams after AB-900:",
+      "label": "Role-based exams",
+      "summary": "Microsoft 365, Intune and Teams administration exams after AB-900:",
       "exams": ["AB-650", "MD-102", "MS-700", "MS-721"],
       "after": [
         {
@@ -1844,18 +1821,43 @@
       }
     },
     "AB-730": {
-      "summary": "Next steps for leading AI adoption or exploring low-code business apps:",
-      "exams": ["AB-731", "PL-900"]
+      "label": "Business AI companion",
+      "summary": "Move from daily Copilot productivity into leading AI strategy and organizational adoption:",
+      "exams": ["AB-731"],
+      "after": [
+        {
+          "label": "Adjacent (technical & admin foundations)",
+          "summary": "Explore Microsoft 365 and AI governance fundamentals (AB-900) or low-code Power Platform basics (PL-900):",
+          "exams": ["AB-900", "PL-900"]
+        }
+      ]
     },
     "AB-731": {
-      "summary": "Explore hands-on Microsoft 365 Copilot workflows (AB-730) or Microsoft 365 and AI governance fundamentals (AB-900):",
-      "exams": ["AB-730", "AB-900"]
+      "label": "Business AI companion",
+      "summary": "Pair AI leadership with hands-on Microsoft 365 Copilot workflows:",
+      "exams": ["AB-730"],
+      "after": [
+        {
+          "label": "Adjacent (technical & admin foundations)",
+          "summary": "Explore Microsoft 365 and AI governance fundamentals (AB-900) or low-code Power Platform basics (PL-900):",
+          "exams": ["AB-900", "PL-900"]
+        }
+      ]
     },
     "GH-700": {
-      "summary": "Explore GitHub platform fundamentals (GH-900) or leading organizational AI adoption (AB-731):",
-      "exams": ["GH-900", "AB-731"]
+      "label": "GitHub coding & agentic exams",
+      "summary": "Move into hands-on AI-assisted coding and agentic SDLC workflows on GitHub:",
+      "exams": ["GH-300", "GH-600"],
+      "after": [
+        {
+          "label": "Adjacent (platform foundations)",
+          "summary": "Cover core Git, repositories, pull requests and GitHub projects:",
+          "exams": ["GH-900"]
+        }
+      ]
     },
     "AZ-104": {
+      "label": "Then take (Expert)",
       "summary": "AZ-104 satisfies the prerequisite for both Azure Solutions Architect and Agentic DevOps Expert certifications:",
       "exams": ["AZ-305", "AZ-401"],
       "after": [
@@ -1867,6 +1869,7 @@
       ]
     },
     "AZ-700": {
+      "label": "Role-based exams",
       "summary": "Broaden into full Azure administration (AZ-104) or cloud workload security (SC-500):",
       "exams": ["AZ-104", "SC-500"],
       "after": [
@@ -1882,11 +1885,20 @@
       "exams": ["AZ-104", "AZ-140"]
     },
     "AZ-140": {
-      "summary": "Pair multi-session AVD host pools with Intune client endpoint management (MD-102) or Azure administration (AZ-104):",
-      "exams": ["MD-102", "AZ-104"]
+      "label": "Role-based exams",
+      "summary": "Broaden into full Azure administration (AZ-104, which unlocks AZ-305):",
+      "exams": ["AZ-104"],
+      "after": [
+        {
+          "label": "Adjacent & specialist exams",
+          "summary": "Client device and Windows 365 endpoint management with Microsoft Intune:",
+          "exams": ["MD-102"]
+        }
+      ]
     },
     "AZ-120": {
-      "summary": "Pair SAP workload skills with Azure administration (AZ-104) and Azure Solutions Architect Expert (AZ-305):",
+      "label": "Role-based exams",
+      "summary": "Pair SAP workload skills with Azure administration:",
       "exams": ["AZ-104"],
       "after": [
         {
@@ -1897,6 +1909,7 @@
       ]
     },
     "AI-200": {
+      "label": "Role-based exams",
       "summary": "Expand from Azure cloud back ends into Microsoft Foundry AI apps, RAG and agents:",
       "exams": ["AI-103"],
       "after": [
@@ -1913,18 +1926,35 @@
       ]
     },
     "AI-103": {
-      "summary": "Expert-level paths for production multi-agent systems on Azure (AI-500) or cross-platform business architecture (AB-100):",
-      "exams": ["AI-500", "AB-100"]
+      "label": "Then take (Expert)",
+      "summary": "Step up to architecting and operating production multi-agent AI solutions on Azure:",
+      "exams": ["AI-500"],
+      "after": [
+        {
+          "label": "Adjacent & cross-platform exams",
+          "summary": "Pair with Azure cloud back ends (AI-200) or MLOps/GenAIOps (AI-300) — or AB-100 (your AI-103 certification satisfies its prerequisite) if you also architect across Power Platform and Dynamics 365:",
+          "exams": ["AI-200", "AI-300", "AB-100"]
+        }
+      ]
     },
     "AI-300": {
-      "summary": "Expert-level paths for production multi-agent systems on Azure (AI-500) or cross-platform business architecture (AB-100):",
-      "exams": ["AI-500", "AB-100"]
+      "label": "Then take (Expert)",
+      "summary": "Step up to architecting and operating production multi-agent AI solutions on Azure:",
+      "exams": ["AI-500"],
+      "after": [
+        {
+          "label": "Adjacent & cross-platform exams",
+          "summary": "Pair with Microsoft Foundry AI apps (AI-103) or Azure Databricks pipelines (DP-750) — or AB-100 (your AI-300 certification satisfies its prerequisite) if you also architect across Power Platform and Dynamics 365:",
+          "exams": ["AI-103", "DP-750", "AB-100"]
+        }
+      ]
     },
     "PL-300": {
       "summary": "Expand from Power BI into lakehouses, warehouses and semantic models in Microsoft Fabric:",
       "exams": ["DP-600"]
     },
     "DP-600": {
+      "label": "Role-based exams",
       "summary": "Pair Fabric analytics with Fabric data ingestion, orchestration and PySpark pipelines:",
       "exams": ["DP-700"],
       "after": [
@@ -1940,8 +1970,16 @@
       "exams": ["DP-600", "DP-750"]
     },
     "DP-750": {
-      "summary": "Pair Databricks pipelines with Microsoft Fabric data engineering (DP-700) or MLOps and GenAIOps on Azure (AI-300):",
-      "exams": ["DP-700", "AI-300"]
+      "label": "Role-based exams",
+      "summary": "Pair Databricks pipelines with Microsoft Fabric data engineering:",
+      "exams": ["DP-700"],
+      "after": [
+        {
+          "label": "Adjacent & specialist exams",
+          "summary": "Operationalize machine learning and generative AI workflows on Azure:",
+          "exams": ["AI-300"]
+        }
+      ]
     },
     "DP-300": {
       "summary": "Add AI-enabled SQL application development, embeddings and vector search:",
@@ -1952,23 +1990,40 @@
       "exams": ["AI-200", "AI-103"]
     },
     "DP-800": {
-      "summary": "Pair AI-enabled SQL development with Azure SQL administration (DP-300) or Azure cloud back ends (AI-200):",
-      "exams": ["DP-300", "AI-200"]
-    },
-    "AB-650": {
-      "summary": "Specialize in Intune endpoints, Teams administration, Microsoft Entra identity or Purview data security:",
-      "exams": ["MD-102", "MS-700", "SC-300", "SC-401"],
+      "label": "Role-based exams",
+      "summary": "Expand into Azure cloud and AI back ends (AI-200) or AI applications on Cosmos DB (DP-420):",
+      "exams": ["AI-200", "DP-420"],
       "after": [
         {
-          "label": "Then take (Expert)",
-          "summary": "After earning SC-300 (or SC-200 / SC-500), step up to Cybersecurity Architect Expert:",
-          "exams": ["SC-100"]
+          "label": "Adjacent & specialist exams",
+          "summary": "SQL Server and Azure SQL database administration, HA/DR and performance tuning:",
+          "exams": ["DP-300"]
+        }
+      ]
+    },
+    "AB-650": {
+      "label": "Microsoft 365 workload specializations",
+      "summary": "Go deeper into Intune endpoints, Microsoft Teams administration, or Teams Phone and Rooms:",
+      "exams": ["MD-102", "MS-700", "MS-721"],
+      "after": [
+        {
+          "label": "Adjacent security & governance exams",
+          "summary": "Go deeper into Microsoft Entra identity (SC-300, which also unlocks SC-100) or Microsoft Purview data security (SC-401):",
+          "exams": ["SC-300", "SC-401"]
         }
       ]
     },
     "MD-102": {
-      "summary": "Broaden into tenant-wide Microsoft 365 and AI administration, or Azure Virtual Desktop host pools:",
-      "exams": ["AB-650", "AZ-140"]
+      "label": "Role-based exams",
+      "summary": "Broaden into tenant-wide Microsoft 365 and AI services administration:",
+      "exams": ["AB-650"],
+      "after": [
+        {
+          "label": "Adjacent & specialist exams",
+          "summary": "Multi-session Azure Virtual Desktop host pools and remote apps on Azure:",
+          "exams": ["AZ-140"]
+        }
+      ]
     },
     "MS-700": {
       "summary": "Go deeper into Teams Phone, meetings and Rooms (MS-721), or tenant-wide Microsoft 365 administration (AB-650):",
@@ -1995,12 +2050,28 @@
       "exams": ["SC-100"]
     },
     "AB-410": {
-      "summary": "AB-410 satisfies the prerequisite for AB-100, and pairs with Copilot Studio (AB-620) or pro-code extensions (AB-400):",
-      "exams": ["AB-100", "AB-620", "AB-400"]
+      "label": "Then take (Expert)",
+      "summary": "AB-410 satisfies the prerequisite for the Agentic AI Business Solutions Architect Expert certification:",
+      "exams": ["AB-100"],
+      "after": [
+        {
+          "label": "Adjacent & specialist exams",
+          "summary": "Pair low-code apps with custom Copilot Studio agents (AB-620) or pro-code Power Platform extensions (AB-400):",
+          "exams": ["AB-620", "AB-400"]
+        }
+      ]
     },
     "AB-400": {
-      "summary": "AB-400 satisfies the prerequisite for AB-100, and pairs with custom agent development in Copilot Studio (AB-620):",
-      "exams": ["AB-100", "AB-620"]
+      "label": "Then take (Expert)",
+      "summary": "AB-400 satisfies the prerequisite for the Agentic AI Business Solutions Architect Expert certification:",
+      "exams": ["AB-100"],
+      "after": [
+        {
+          "label": "Adjacent & specialist exams",
+          "summary": "Pair pro-code extensions with custom Copilot Studio agents (AB-620) or low-code Power Platform apps and flows (AB-410):",
+          "exams": ["AB-620", "AB-410"]
+        }
+      ]
     },
     "AB-620": {
       "summary": "AB-620 satisfies the prerequisite for the Agentic AI Business Solutions Architect Expert certification:",
@@ -2023,28 +2094,60 @@
       "exams": ["AB-100"]
     },
     "AB-330": {
-      "summary": "Pair supply chain consulting with Dynamics 365 Finance (MB-310, which also qualifies toward AB-100) or Power Platform app building (AB-410):",
-      "exams": ["MB-310", "AB-410"]
+      "label": "Role-based exams",
+      "summary": "Pair supply chain consulting with Dynamics 365 Finance (MB-310, which also qualifies toward AB-100):",
+      "exams": ["MB-310"],
+      "after": [
+        {
+          "label": "Adjacent & specialist exams",
+          "summary": "Build AI-powered low-code apps and automations on Power Platform:",
+          "exams": ["AB-410"]
+        }
+      ]
     },
     "GH-100": {
       "summary": "Pair enterprise governance with GitHub Actions automation (GH-200) or GitHub Advanced Security (GH-500):",
       "exams": ["GH-200", "GH-500"]
     },
     "GH-200": {
-      "summary": "Pair workflow automation with GitHub Advanced Security (GH-500) or GitHub Copilot (GH-300, a prerequisite for AZ-401):",
+      "summary": "Pair workflow automation with GitHub Advanced Security (GH-500) or GitHub Copilot (GH-300):",
       "exams": ["GH-500", "GH-300"]
     },
     "GH-300": {
-      "summary": "Passing GH-300 satisfies the prerequisite for AZ-401 (Agentic DevOps), and pairs with GH-600 for autonomous coding agents:",
-      "exams": ["AZ-401", "GH-600"]
+      "label": "Role-based exams",
+      "summary": "Go further into configuring, supervising and governing autonomous AI coding agents across the SDLC:",
+      "exams": ["GH-600"],
+      "after": [
+        {
+          "label": "Adjacent & specialist exams",
+          "summary": "Pair GitHub Copilot with GitHub Actions automation (GH-200) or GitHub Advanced Security (GH-500):",
+          "exams": ["GH-200", "GH-500"]
+        }
+      ]
     },
     "GH-500": {
-      "summary": "Pair code and supply-chain security with GitHub Actions (GH-200), GitHub Copilot (GH-300, unlocking AZ-401) or cloud security (SC-500):",
-      "exams": ["GH-200", "GH-300", "SC-500"]
+      "label": "Role-based exams",
+      "summary": "Pair code and supply-chain security with GitHub Actions (GH-200) or GitHub Enterprise administration (GH-100):",
+      "exams": ["GH-200", "GH-100"],
+      "after": [
+        {
+          "label": "Adjacent & specialist exams",
+          "summary": "AI-assisted coding in your IDE with GitHub Copilot:",
+          "exams": ["GH-300"]
+        }
+      ]
     },
     "GH-600": {
-      "summary": "Pair agentic SDLC governance with day-to-day IDE Copilot skills (GH-300) or GitHub Actions automation (GH-200):",
-      "exams": ["GH-300", "GH-200"]
+      "label": "Role-based exams",
+      "summary": "Pair agentic SDLC governance with day-to-day IDE Copilot skills:",
+      "exams": ["GH-300"],
+      "after": [
+        {
+          "label": "Adjacent & specialist exams",
+          "summary": "Workflow automation with GitHub Actions (GH-200) or code security (GH-500):",
+          "exams": ["GH-200", "GH-500"]
+        }
+      ]
     }
   }
 }

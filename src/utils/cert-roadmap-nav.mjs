@@ -314,7 +314,7 @@ export function visitedStepsForResults(
  * Core (`start`) or `Then take` (`then`) on the same result screen.
  * @param {string[]} coreCodes
  * @param {{ has(code: string): boolean }} alreadyShownCodes
- * @param {Record<string, { summary: string, exams: string[], after?: { label: string, summary?: string, exams: string[] }[], to?: { label: string, step: string } }>} nextStepsMap
+ * @param {Record<string, { label?: string, summary: string, exams: string[], after?: { label: string, summary?: string, exams: string[] }[], to?: { label: string, step: string } }>} nextStepsMap
  * @param {string[]} [visitedSteps]
  */
 export function buildNextStepTabs(
@@ -346,8 +346,13 @@ export function buildNextStepTabs(
         : [];
     });
     if (exams.length === 0 && after.length === 0) continue;
+    const stageLabel =
+      exams.length > 0 && (entry.label || after.length > 0)
+        ? (entry.label ?? "Role-based exams")
+        : undefined;
     tabs.push({
       code,
+      ...(stageLabel ? { label: stageLabel } : {}),
       summary: entry.summary,
       exams,
       ...(after.length > 0 ? { after } : {}),

@@ -16,7 +16,7 @@ import { buildNextStepTabs } from "./cert-roadmap-nav.mjs";
  * @typedef {{ code: string, role: "start" | "then" | "optional" }} RoadmapExam
  * @typedef {{ title: string, summary: string, exams: RoadmapExam[], next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
  * @typedef {{ label: string, summary?: string, exams: string[] }} RoadmapNextStage
- * @typedef {{ summary: string, exams: string[], after?: RoadmapNextStage[], to?: { label: string, step: string } }} RoadmapExamNext
+ * @typedef {{ label?: string, summary: string, exams: string[], after?: RoadmapNextStage[], to?: { label: string, step: string } }} RoadmapExamNext
  * @typedef {{ text: string, href?: string, children?: OutlineItem[] }} OutlineItem
  * @typedef {{ start: string, steps: Record<string, RoadmapStep>, results: Record<string, RoadmapResult>, nextSteps?: Record<string, RoadmapExamNext> }} Roadmap
  */
@@ -192,6 +192,11 @@ export function roadmapProblems(roadmap) {
   for (const [code, entry] of Object.entries(roadmap.nextSteps ?? {})) {
     if (!examAreaOf(code))
       problems.push(`nextSteps "${code}": no area for ${code}`);
+    if (
+      entry?.label !== undefined &&
+      (typeof entry.label !== "string" || !entry.label.trim())
+    )
+      problems.push(`nextSteps "${code}" has an empty label`);
     if (!entry?.summary?.trim())
       problems.push(`nextSteps "${code}" has no summary`);
     if (!Array.isArray(entry?.exams) || entry.exams.length === 0) {
@@ -296,7 +301,7 @@ export function roadmapOutline(
           const nextChildren = [];
           if (tab.exams.length > 0) {
             nextChildren.push({
-              text: `Next steps: ${tab.summary}`,
+              text: `${tab.label ?? "Next steps"}: ${tab.summary}`,
               children: tab.exams.map((code) => examLine(code)),
             });
           }
