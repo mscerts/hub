@@ -758,6 +758,16 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
     ),
     null,
   );
+
+  // multi-select steps must not use single-choice wording like "first" or "fits best"
+  for (const [id, step] of Object.entries(roadmap.steps)) {
+    if (!step.multi) continue;
+    assert.doesNotMatch(
+      `${step.question} ${step.help ?? ""}`,
+      /\bfirst\b|fits best/i,
+      `step "${id}" is multi-select and should not ask for a single/first choice`,
+    );
+  }
 });
 
 test("core exams build per-exam next-step tabs without repeating exams already on screen", () => {
