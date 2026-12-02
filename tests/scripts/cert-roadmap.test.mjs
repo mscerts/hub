@@ -771,11 +771,11 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
 });
 
 test("core exams build per-exam next-step tabs without repeating exams already on screen", () => {
-  const core = ["AB-900", "SC-900", "AZ-900"];
+  const core = ["AB-900", "SC-900", "AZ-900", "AI-901"];
   const tabs = buildNextStepTabs(core, new Set(core), roadmap.nextSteps ?? {});
   assert.deepEqual(
     tabs.map((t) => t.code),
-    ["AB-900", "SC-900", "AZ-900"],
+    ["AB-900", "SC-900", "AZ-900", "AI-901"],
   );
   assert.deepEqual(tabs[0].exams, ["AB-650", "MD-102", "MS-700", "MS-721"]);
   assert.deepEqual(tabs[1].exams, ["SC-200", "SC-300", "SC-401", "SC-500"]);
@@ -788,6 +788,9 @@ test("core exams build per-exam next-step tabs without repeating exams already o
     "AZ-140",
     "AZ-120",
   ]);
+  assert.deepEqual(tabs[3].exams, ["AI-103", "AI-200", "AI-300"]);
+  assert.deepEqual(tabs[3].after?.[0]?.exams, ["AI-500"]);
+  assert.deepEqual(tabs[3].after?.[1]?.exams, ["DP-420", "DP-800"]);
 
   // when AZ-305 is already shown in `Then take`, AZ-104's tab omits AZ-305
   const archTabs = buildNextStepTabs(

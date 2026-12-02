@@ -1873,8 +1873,20 @@
       }
     },
     "AI-901": {
-      "summary": "Role-based Azure AI, MLOps and AI-enabled database exams after AI-901:",
-      "exams": ["AI-103", "AI-200", "AI-300", "DP-420", "DP-800"],
+      "summary": "Role-based Azure AI engineering, cloud back-end development and MLOps exams after AI-901:",
+      "exams": ["AI-103", "AI-200", "AI-300"],
+      "after": [
+        {
+          "label": "Then take (Expert)",
+          "summary": "Step up to designing and implementing production multi-agent AI solutions on Azure (no mandatory prerequisite certification):",
+          "exams": ["AI-500"]
+        },
+        {
+          "label": "Adjacent & specialist exams",
+          "summary": "AI-enabled database development with embeddings and vector search on Azure Cosmos DB or SQL:",
+          "exams": ["DP-420", "DP-800"]
+        }
+      ],
       "to": {
         "label": "Narrow down what you build with AI",
         "step": "build-focus"
