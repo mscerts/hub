@@ -332,9 +332,13 @@ export function addRedirects(config, pairs) {
 // The repository
 // ---------------------------------------------------------------------------
 
+// Node caches a module by its address, so every read needs an address of its own: a clock alone repeats within
+// one millisecond on a fast machine (the second read of a test then saw the first file again, on Linux only).
+let importCount = 0;
+
 async function retiredBadges(root) {
   const url = pathToFileURL(join(root, "src", "data_files", "exam-status.mjs"));
-  url.search = `?t=${Date.now()}`;
+  url.search = `?read=${Date.now()}-${importCount++}`;
   const { examStatuses } = await import(url.href);
   const retired = [];
   for (const [area, exams] of Object.entries(examStatuses)) {
