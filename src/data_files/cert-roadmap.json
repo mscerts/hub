@@ -1759,13 +1759,13 @@
       }
     },
     "DP-900": {
-      "summary": "Role-based analytics and data engineering exams after DP-900:",
-      "exams": ["PL-300", "DP-600", "DP-700", "DP-750"],
+      "summary": "Role-based cloud analytics and data engineering exams after DP-900:",
+      "exams": ["DP-600", "DP-700", "DP-750"],
       "after": [
         {
-          "label": "Adjacent & database exams",
-          "summary": "SQL Server and Azure SQL administration, or AI-enabled database development on Azure Cosmos DB and SQL:",
-          "exams": ["DP-300", "DP-420", "DP-800"]
+          "label": "Adjacent & specialist exams",
+          "summary": "Power BI reporting, SQL Server and Azure SQL administration, or AI-enabled database development on Cosmos DB and SQL:",
+          "exams": ["PL-300", "DP-300", "DP-420", "DP-800"]
         }
       ],
       "to": {
@@ -1789,18 +1789,18 @@
       }
     },
     "PL-900": {
-      "summary": "Role-based Power Platform, Copilot Studio and Power BI exams after PL-900:",
-      "exams": ["AB-410", "AB-400", "AB-620", "PL-300"],
+      "summary": "Role-based Power Platform and Copilot Studio exams after PL-900:",
+      "exams": ["AB-410", "AB-400", "AB-620"],
       "after": [
         {
           "label": "Then take (Expert)",
-          "summary": "After earning AB-410, AB-400, AB-620 or a qualifying Dynamics 365 certification, step up to Agentic AI Business Solutions Architect Expert (PL-300 does not count as a prerequisite):",
+          "summary": "After earning AB-410, AB-400, AB-620 or a qualifying Dynamics 365 certification, step up to Agentic AI Business Solutions Architect Expert:",
           "exams": ["AB-100"]
         },
         {
           "label": "Adjacent & specialist exams",
-          "summary": "Role-based Dynamics 365 functional consultant certifications:",
-          "exams": ["AB-210", "MB-230", "AB-250", "MB-310", "AB-330"]
+          "summary": "Power BI data analysis and Dynamics 365 functional consultant certifications:",
+          "exams": ["PL-300", "AB-210", "MB-230", "AB-250", "MB-310", "AB-330"]
         }
       ],
       "to": {
@@ -1925,8 +1925,15 @@
       "exams": ["DP-600"]
     },
     "DP-600": {
-      "summary": "Pair Fabric analytics with Fabric data engineering (DP-700) or Power BI data analysis (PL-300):",
-      "exams": ["DP-700", "PL-300"]
+      "summary": "Pair Fabric analytics with Fabric data ingestion, orchestration and PySpark pipelines:",
+      "exams": ["DP-700"],
+      "after": [
+        {
+          "label": "Adjacent & specialist exams",
+          "summary": "Focus on self-service Power BI reports, dashboards and DAX:",
+          "exams": ["PL-300"]
+        }
+      ]
     },
     "DP-700": {
       "summary": "Pair Fabric data engineering with Fabric analytics or Azure Databricks pipelines:",

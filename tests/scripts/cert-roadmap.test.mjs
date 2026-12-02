@@ -827,11 +827,17 @@ test("core exams build per-exam next-step tabs without repeating exams already o
   assert.deepEqual(tabs[3].exams, ["AI-103", "AI-200", "AI-300"]);
   assert.deepEqual(tabs[3].after?.[0]?.exams, ["AI-500"]);
   assert.deepEqual(tabs[3].after?.[1]?.exams, ["DP-420", "DP-800"]);
-  assert.deepEqual(tabs[4].exams, ["PL-300", "DP-600", "DP-700", "DP-750"]);
-  assert.deepEqual(tabs[4].after?.[0]?.exams, ["DP-300", "DP-420", "DP-800"]);
-  assert.deepEqual(tabs[5].exams, ["AB-410", "AB-400", "AB-620", "PL-300"]);
+  assert.deepEqual(tabs[4].exams, ["DP-600", "DP-700", "DP-750"]);
+  assert.deepEqual(tabs[4].after?.[0]?.exams, [
+    "PL-300",
+    "DP-300",
+    "DP-420",
+    "DP-800",
+  ]);
+  assert.deepEqual(tabs[5].exams, ["AB-410", "AB-400", "AB-620"]);
   assert.deepEqual(tabs[5].after?.[0]?.exams, ["AB-100"]);
   assert.deepEqual(tabs[5].after?.[1]?.exams, [
+    "PL-300",
     "AB-210",
     "MB-230",
     "AB-250",
@@ -847,6 +853,23 @@ test("core exams build per-exam next-step tabs without repeating exams already o
   ]);
   assert.deepEqual(tabs[6].after?.[0]?.exams, ["AZ-401"]);
   assert.deepEqual(tabs[6].after?.[1]?.exams, ["GH-700"]);
+
+  // PL-300 is always placed in an Adjacent stage whenever suggested in nextSteps
+  for (const [code, entry] of Object.entries(roadmap.nextSteps ?? {})) {
+    assert.ok(
+      !entry.exams.includes("PL-300"),
+      `nextSteps["${code}"].exams must not include PL-300 directly; place it in an Adjacent after stage`,
+    );
+    for (const group of entry.after ?? []) {
+      if (group.exams.includes("PL-300")) {
+        assert.match(
+          group.label,
+          /Adjacent/i,
+          `nextSteps["${code}"] places PL-300 under "${group.label}" instead of an Adjacent stage`,
+        );
+      }
+    }
+  }
 
   // every active non-expert exam has nextSteps coverage
   const expertCodes = new Set([
