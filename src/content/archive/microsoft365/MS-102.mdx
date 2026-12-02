@@ -1,33 +1,22 @@
 ---
-title: MS-102 Study Materials
+title: MS-102 Study Materials (Retired)
 examName: "Microsoft 365 Administrator"
-description: "Browse MS-102 resources for Microsoft 365 tenant administration, identity, security and compliance. Check the retirement notice and AB-650 replacement."
+description: "Historical study materials for Exam MS-102: Microsoft 365 Administrator, retired November 30, 2026."
 ---
 import { Aside, Card, CardGrid, LinkCard, TabItem, Tabs } from '@components/docs';
-import RelatedCerts from '@components/RelatedCerts.astro';
 import MeasureUpCard from '@components/MeasureUpCard.astro';
-import RetirementBanner from '@components/RetirementBanner.astro';
 
-
-<RetirementBanner
-  retireDate="November 30, 2026"
-  certRetires={true}
-  certificationName="Microsoft 365 Certified: Administrator Expert"
-  replacementCode="AB-650"
-  replacementName="Administering Microsoft 365 and AI Services"
-  replacementArea="aibusiness"
-/>
+:::note
+Exam MS-102 and its certification, Microsoft 365 Certified: Administrator Expert, retired on November 30, 2026. It was replaced by [AB-650: Administering Microsoft 365 and AI Services](/certs/aibusiness/ab-650/).
+:::
 
 <Card title="Get Started" icon="star">
 
   <LinkCard title="Exam MS-102: Microsoft 365 Administrator" href="https://learn.microsoft.com/credentials/certifications/exams/ms-102?WT.mc_id=studentamb_165290" target="_blank" description="Designed for experienced Microsoft 365 administrators who manage tenant-level cloud and hybrid environments and coordinate across all M365 workloads."/>
 
   <LinkCard title="MS-102 Study Guide" href="https://learn.microsoft.com/credentials/certifications/resources/study-guides/ms-102?WT.mc_id=studentamb_165290" target="_blank" description="Study guides contain topics and information you need to know to successfully prepare for the exam."/>
-  <LinkCard title="MS-102 Study Guide Changes" href="/certs/changelog/ms-102/" description="What changed in the study guide, what is coming, and the previous version."/>
-  <LinkCard title="Exam Labs" href="/certs/labs/microsoft365/ms-102/" description="Collection of all lab exercises that Microsoft offers. Includes Labs for Instructor Lead Trainings, and Applied Skills."/>
+  <LinkCard title="Exam Labs" href="/certs/archive/labs/microsoft365/ms-102/" description="Collection of all lab exercises that Microsoft offers. Includes Labs for Instructor Lead Trainings, and Applied Skills."/>
   <LinkCard title="How to Prepare for Role-Based Exams" href="/certs/prepare/role-based/" description="Guidance on hands-on practice, documentation, and readiness for Microsoft role-based exams."/>
-
-  <RelatedCerts examCode="MS-102" />
 
 ---
 <Tabs>
@@ -74,4 +63,4 @@ import RetirementBanner from '@components/RetirementBanner.astro';
 ---
       </Card>
 
-<MeasureUpCard />
+<MeasureUpCard examCode="MS-102" />

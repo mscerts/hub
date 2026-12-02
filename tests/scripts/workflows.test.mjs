@@ -92,6 +92,7 @@ test("every workflow file is valid YAML", async () => {
 
 const KNOWN_PUSHERS = [
   "applied-skills-monitor.yml",
+  "archive-retired-exams.yml",
   "beta-exam-monitor.yml",
   "course-videos-monitor.yml",
   "lab-registry-monitor.yml",

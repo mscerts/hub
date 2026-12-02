@@ -1,5 +1,13 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
 import { EXAM_AREAS } from "../../scripts/lib/areas.mjs";
@@ -114,22 +122,71 @@ test("a bundle with a retired exam shows on none of the pages of its exams", () 
 });
 
 test("readRetiredExamCodes: what Learn lists as retired, or schedules for a day before today, and the tracker's passed days", () => {
-  const retired = readRetiredExamCodes(root, new Date("2026-11-26T12:00:00Z"));
-  assert.ok(retired.has("PL-400"), "PL-400 retired on 2026-10-30");
-  assert.ok(retired.has("AZ-800") && retired.has("AZ-801"));
-  assert.ok(!retired.has("MS-102"), "retires on 2026-11-30: still on offer");
-  assert.ok(!retired.has("AZ-400"));
-  assert.ok(!retired.has("AZ-104"));
-  // the retirement day itself is still on offer; from the next day the exam counts as retired
-  const onTheDay = readRetiredExamCodes(root, new Date("2026-11-30T23:59:00Z"));
-  assert.ok(!onTheDay.has("MS-102"));
-  const after = readRetiredExamCodes(root, new Date("2026-12-01T00:00:00Z"));
-  assert.ok(after.has("MS-102"));
-  assert.ok(!after.has("AZ-400"));
-  assert.ok(
-    readRetiredExamCodes(root, new Date("2027-02-02T00:00:00Z")).has("AZ-400"),
-  );
-  assert.deepEqual([...readRetiredExamCodes("/nonexistent")], []);
+  // A fixed copy of the two trackers: the real ones move on every day the monitor commits, and an exam that
+  // Learn lists as retired is retired whatever date this test asks about.
+  const dir = mkdtempSync(join(tmpdir(), "measureup-retired-"));
+  try {
+    const data = join(dir, "src", "data_files");
+    mkdirSync(data, { recursive: true });
+    const row = (code, status, date) => ({
+      source: "exams",
+      kind: "exam",
+      status,
+      code,
+      name: code,
+      date,
+    });
+    writeFileSync(
+      join(data, "retirement-schedule.json"),
+      JSON.stringify({
+        rows: [
+          row("PL-400", "retired", "2026-10-30"),
+          row("AZ-800", "retired", "2026-09-30"),
+          row("AZ-801", "retired", "2026-09-30"),
+          row("MS-102", "scheduled", "2026-11-30"),
+          row("AZ-400", "scheduled", "2027-02-01"),
+        ],
+      }),
+    );
+    writeFileSync(
+      join(data, "retiring-exams.json"),
+      JSON.stringify({
+        exams: [
+          { code: "MS-102", retirementDate: "2026-11-30" },
+          { code: "AZ-400", retirementDate: "2027-02-01" },
+        ],
+      }),
+    );
+    const retired = readRetiredExamCodes(dir, new Date("2026-11-26T12:00:00Z"));
+    assert.ok(retired.has("PL-400"), "PL-400 retired on 2026-10-30");
+    assert.ok(retired.has("AZ-800") && retired.has("AZ-801"));
+    assert.ok(!retired.has("MS-102"), "retires on 2026-11-30: still on offer");
+    assert.ok(!retired.has("AZ-400"));
+    assert.ok(!retired.has("AZ-104"));
+    // the retirement day itself is still on offer; from the next day the exam counts as retired
+    const onTheDay = readRetiredExamCodes(
+      dir,
+      new Date("2026-11-30T23:59:00Z"),
+    );
+    assert.ok(!onTheDay.has("MS-102"));
+    const after = readRetiredExamCodes(dir, new Date("2026-12-01T00:00:00Z"));
+    assert.ok(after.has("MS-102"));
+    assert.ok(!after.has("AZ-400"));
+    assert.ok(
+      readRetiredExamCodes(dir, new Date("2027-02-02T00:00:00Z")).has("AZ-400"),
+    );
+    // Learn's own word wins over the date: a row it lists as retired is retired before its date too
+    writeFileSync(
+      join(data, "retirement-schedule.json"),
+      JSON.stringify({ rows: [row("MS-102", "retired", "2026-11-30")] }),
+    );
+    assert.ok(
+      readRetiredExamCodes(dir, new Date("2026-11-26T12:00:00Z")).has("MS-102"),
+    );
+    assert.deepEqual([...readRetiredExamCodes("/nonexistent")], []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("no bundle of the baseline that is shown holds a retired exam", () => {

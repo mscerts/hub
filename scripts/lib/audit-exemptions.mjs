@@ -55,8 +55,6 @@ export const EXEMPT = Object.freeze({
       "the maintainer checked ESI by hand and it has no training for this exam (2026-11-02)",
     "MD-102":
       "the maintainer checked ESI by hand and it has no training for this exam (2026-11-02)",
-    "MS-102":
-      "the maintainer checked ESI by hand and it has no training for this exam (2026-11-02)",
     "MS-700":
       "the maintainer checked ESI by hand and it has no training for this exam (2026-11-02)",
     "MS-721":

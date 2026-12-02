@@ -153,6 +153,12 @@ export default defineConfig({
     "/dynamics/mb-280": "/certs/archive/dynamics/mb-280/",
     "/azure/az-204": "/certs/archive/azure/az-204/",
     "/security/sc-730/": "/certs/archive/security/sc-730/",
+    "/certs/microsoft365/ms-102/": "/certs/archive/microsoft365/ms-102/",
+    "/certs/microsoft365/ms-102.md": "/certs/archive/microsoft365/ms-102/",
+    "/certs/labs/microsoft365/ms-102/":
+      "/certs/archive/labs/microsoft365/ms-102/",
+    "/certs/labs/microsoft365/ms-102.md":
+      "/certs/archive/labs/microsoft365/ms-102/",
     "/discord":
       "https://discord.com/invite/microsoft-certification-study-group-676990910176821270",
   },

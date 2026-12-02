@@ -835,6 +835,17 @@ const WORKFLOWS = [
       },
     ],
   },
+  {
+    file: "archive-retired-exams.yml",
+    issues: [
+      {
+        title: "Archive retired exams: the archive failed",
+        raiseWhen: "failure()",
+        clearWhen: "success()",
+        errorFile: "/tmp/archive-retired-exams-error.md",
+      },
+    ],
+  },
 ];
 
 test("the failure issues of the workflows have a stable title, a comment per failed run, and are closed by a healthy run", () => {

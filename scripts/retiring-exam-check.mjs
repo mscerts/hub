@@ -2026,7 +2026,7 @@ export function buildRetiredReport(ctx, retired) {
   }
   lines.push(
     "",
-    'See the "Beta and Retiring Exam Tracking" runbook (`docs/monitors/beta-and-retiring-exams.md`) for how to process these. **What to do** for each exam above: switch it from `RETIRING` to `RETIRED` in `src/data_files/exam-status.mjs` (`{ text: "RETIRED", variant: "note" }`). Keep the `retiring-exams.json` entry as history: the monitor sets `notified` itself and never notifies again for it. The `RetirementBanner` on the page already words itself in the past tense once the date has passed; a hand-written `:::caution` banner has to be reworded.',
+    'See the "Beta and Retiring Exam Tracking" runbook (`docs/monitors/beta-and-retiring-exams.md`) for how to process these. **What to do** for each exam above: switch it from `RETIRING` to `RETIRED` in `src/data_files/exam-status.mjs` (`{ text: "RETIRED", variant: "note" }`). Keep the `retiring-exams.json` entry as history: the monitor sets `notified` itself and never notifies again for it. The `RetirementBanner` on the page already words itself in the past tense once the date has passed; a hand-written `:::caution` banner has to be reworded. Once the badge is `RETIRED` the Archive Retired Exams workflow moves the exam page and its lab page into the archive by itself (`docs/monitors/archive-retired-exams.md`).',
   );
   return lines.join("\n");
 }
