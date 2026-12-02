@@ -9,7 +9,7 @@
       "asOf": null,
       "firstSeen": "2026-10-15"
     },
-    "scopeFingerprint": "6bc899c6b9b629f43ae19e7eb465ddee55072030",
+    "scopeFingerprint": "8d321b22061a2ece401dafffa7346c61f4beeff0",
     "scope": {
       "courses": [["AB-650T00", "2026-11-11T20:21:00+00:00"]],
       "modules": [
@@ -20,13 +20,13 @@
         ],
         [
           "/training/modules/agent-365-monitor-manage",
-          "84166df3bc987aa086f657016207b647f893ade0",
+          "6e2182efc4c4cab09e1166e77c9f3cf4bbb3bb70",
           "97d170e1550e"
         ],
         [
           "/training/modules/configure-copilot-settings-extensibility",
           "ef1415c53edd5bbe7a810e121b06e423017eba30",
-          "a1b63f800ed7"
+          "d0018a0c196b"
         ],
         [
           "/training/modules/configure-exchange-teams",
@@ -36,12 +36,12 @@
         [
           "/training/modules/curate-control-agents-registry-tools",
           "03c15ac09a07b46320774631e114b22d445a5158",
-          "be97436673aa"
+          "c40e20f48c42"
         ],
         [
           "/training/modules/enable-manage-microsoft-365-copilot",
           "a09a2ba2c87488f8bceb9c6dcf77fb2b5af4eda9",
-          "ca4e43b0d6d7"
+          "9e703ff31de0"
         ],
         [
           "/training/modules/establish-agent-identities-entra-agent-id",
@@ -61,7 +61,7 @@
         [
           "/training/modules/license-microsoft-365-ai-services",
           "03c229417c5fe832b9a6ee44472817d0c954574f",
-          "6dfdd39cdc2f"
+          "b4d11134b01c"
         ],
         [
           "/training/modules/maintain-microsoft-365-tenant-health",
@@ -71,7 +71,7 @@
         [
           "/training/modules/monitor-optimize-m365-ai-services",
           "805b19d99c67865ea5d25cb3115e2380676e08b2",
-          "31960beca64b"
+          "b0c752240172"
         ],
         [
           "/training/modules/prevent-data-loss-lifecycle-purview",
@@ -6398,23 +6398,6 @@
       "groups": [
         {
           "title": "Enable and manage Microsoft 365 Copilot",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/microsoft-365/copilot/agent-essentials/agent-usage-billing/agent-usage-cs-reports"
-              },
-              "title": "Understand Microsoft 365 Copilot reports",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces the Microsoft 365 Copilot reporting landscape that administrators rely on when assessing readiness and managing Copilot rollouts.",
-              "evidence": "Learn about Microsoft 365 Copilot reports",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-18"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/assess-tenant-readiness-for-copilot-including-in-app-experie",
