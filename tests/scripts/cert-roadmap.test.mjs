@@ -18,6 +18,7 @@ import {
   trailTo,
   validFrames,
   validTrail,
+  visitedStepsForResults,
 } from "../../src/utils/cert-roadmap-nav.mjs";
 import { examStatuses } from "../../src/data_files/exam-status.mjs";
 import {
@@ -195,6 +196,8 @@ test("the Markdown copy lists the roadmap as nested lists with links to the exam
   assert.match(copy, /Why are you interested in Microsoft Certifications\?/);
   assert.match(copy, /\[SC-200[^\]]*\]\(\/certs\/security\/sc-200\/\)/);
   assert.match(copy, /\[AB-400[^\]]*\]\(\/certs\/aibusiness\/ab-400\/\)/);
+  assert.match(copy, /Next steps: Baseline role-based Azure certifications/);
+  assert.match(copy, /Then take \(Expert\):[\s\S]*\[SC-100[^\]]*\]/);
   assert.equal(roadmapOutline(roadmap).length, 1);
 });
 
@@ -693,21 +696,36 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
   // merging results deduplicates exams: optional promotes to start when also primary, and then wins when a prereq is missing
   const specs = new Map(Object.entries(roadmap.results));
   const merged = mergeResultSpecs(
-    [
-      "r-power-analyst",
-      "r-fabric-analytics",
-      "r-arch-azure-prereq",
-      "r-azure-admin",
-    ],
+    ["r-next-data", "r-dev-sql", "r-next-az-104", "r-arch-azure-prereq"],
     specs,
     st.visitedSteps,
   );
   const byCode = Object.fromEntries(merged.exams.map((e) => [e.code, e.role]));
-  assert.equal(byCode["PL-300"], "start");
-  assert.equal(byCode["DP-600"], "start"); // optional in r-power-analyst + start in r-fabric-analytics -> start
-  assert.equal(byCode["DP-700"], "optional");
+  assert.equal(byCode["DP-600"], "start");
+  assert.equal(byCode["DP-800"], "start"); // optional in r-next-data + start in r-dev-sql -> start
+  assert.equal(byCode["AZ-120"], "optional");
   assert.equal(byCode["AZ-104"], "start");
-  assert.equal(byCode["AZ-305"], "then"); // optional in r-azure-admin + then in r-arch-azure-prereq -> then
+  assert.equal(byCode["AZ-305"], "then"); // start in r-next-az-104 + then in r-arch-azure-prereq -> then
+  assert.deepEqual(merged.items[0].codes, ["DP-600", "DP-700"]);
+
+  // shared multi-result deep links infer ancestor visitedSteps so already-narrowed area jumps are suppressed
+  const edges = new Map(
+    Object.entries(roadmap.steps).map(([id, step]) => [
+      id,
+      step.answers.map((answer) => ({ to: answer.next, label: answer.label })),
+    ]),
+  );
+  const knownPanels = new Set([...stepIds, ...resultIds]);
+  const inferredVisited = visitedStepsForResults(
+    edges,
+    "experience",
+    ["r-azure-network", "r-sec-soc"],
+    knownPanels,
+    stepIds,
+  );
+  assert.ok(inferredVisited.includes("pro-area"));
+  assert.ok(inferredVisited.includes("azure-focus"));
+  assert.ok(inferredVisited.includes("security-focus"));
 
   // multi-result URL hashes and saved frames
   assert.deepEqual(
@@ -726,7 +744,6 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
     resultsFromHash("#roadmap-r-azure-admin+unknown", "roadmap", resultIds),
     null,
   );
-  const knownPanels = new Set([...stepIds, ...resultIds]);
   const frames = [
     {
       current: "experience",
@@ -759,7 +776,8 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
     null,
   );
 
-  // multi-select steps must not use single-choice wording like "first" or "fits best"
+  // multi-select steps must not use single-choice wording like "first" or "fits best",
+  // and follow-up steps that can be queued from the same multi-select parent must have distinct questions
   for (const [id, step] of Object.entries(roadmap.steps)) {
     if (!step.multi) continue;
     assert.doesNotMatch(
@@ -767,17 +785,35 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
       /\bfirst\b|fits best/i,
       `step "${id}" is multi-select and should not ask for a single/first choice`,
     );
+    const childSteps = step.answers
+      .map((a) => a.next)
+      .filter((next) => next in roadmap.steps);
+    const questions = childSteps.map((cid) => roadmap.steps[cid].question);
+    assert.equal(
+      new Set(questions).size,
+      questions.length,
+      `step "${id}" can queue multiple child steps with identical headings`,
+    );
   }
 });
 
 test("core exams build per-exam next-step tabs without repeating exams already on screen", () => {
-  const core = ["AB-900", "SC-900", "AZ-900", "AI-901"];
+  const core = [
+    "AB-900",
+    "SC-900",
+    "AZ-900",
+    "AI-901",
+    "DP-900",
+    "PL-900",
+    "GH-900",
+  ];
   const tabs = buildNextStepTabs(core, new Set(core), roadmap.nextSteps ?? {});
   assert.deepEqual(
     tabs.map((t) => t.code),
-    ["AB-900", "SC-900", "AZ-900", "AI-901"],
+    core,
   );
   assert.deepEqual(tabs[0].exams, ["AB-650", "MD-102", "MS-700", "MS-721"]);
+  assert.deepEqual(tabs[0].after?.[0]?.exams, ["SC-300", "SC-401"]);
   assert.deepEqual(tabs[1].exams, ["SC-200", "SC-300", "SC-401", "SC-500"]);
   assert.deepEqual(tabs[1].after?.[0]?.exams, ["SC-100"]);
   assert.deepEqual(tabs[2].exams, ["AZ-104", "AI-200"]);
@@ -791,6 +827,42 @@ test("core exams build per-exam next-step tabs without repeating exams already o
   assert.deepEqual(tabs[3].exams, ["AI-103", "AI-200", "AI-300"]);
   assert.deepEqual(tabs[3].after?.[0]?.exams, ["AI-500"]);
   assert.deepEqual(tabs[3].after?.[1]?.exams, ["DP-420", "DP-800"]);
+  assert.deepEqual(tabs[4].exams, ["PL-300", "DP-600", "DP-700", "DP-750"]);
+  assert.deepEqual(tabs[4].after?.[0]?.exams, ["DP-300", "DP-420", "DP-800"]);
+  assert.deepEqual(tabs[5].exams, ["AB-410", "AB-400", "AB-620", "PL-300"]);
+  assert.deepEqual(tabs[5].after?.[0]?.exams, ["AB-100"]);
+  assert.deepEqual(tabs[5].after?.[1]?.exams, [
+    "AB-210",
+    "MB-230",
+    "AB-250",
+    "MB-310",
+    "AB-330",
+  ]);
+  assert.deepEqual(tabs[6].exams, [
+    "GH-300",
+    "GH-200",
+    "GH-500",
+    "GH-100",
+    "GH-600",
+  ]);
+  assert.deepEqual(tabs[6].after?.[0]?.exams, ["AZ-401"]);
+  assert.deepEqual(tabs[6].after?.[1]?.exams, ["GH-700"]);
+
+  // every active non-expert exam has nextSteps coverage
+  const expertCodes = new Set([
+    "AZ-305",
+    "AZ-401",
+    "SC-100",
+    "AB-100",
+    "AI-500",
+  ]);
+  for (const code of examCodesOf(roadmap)) {
+    if (expertCodes.has(code)) continue;
+    assert.ok(
+      roadmap.nextSteps?.[code],
+      `non-expert exam ${code} is missing a nextSteps entry`,
+    );
+  }
 
   // when AZ-305 is already shown in `Then take`, AZ-104's tab omits AZ-305
   const archTabs = buildNextStepTabs(

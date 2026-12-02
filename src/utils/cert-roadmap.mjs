@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { AREA_BY_PREFIX } from "../../scripts/lib/areas.mjs";
 import { visibleExamStatuses } from "../data_files/exam-status.mjs";
+import { buildNextStepTabs } from "./cert-roadmap-nav.mjs";
 
 // The certification roadmap (`/certs/guide/roadmap/`) is a decision tree kept in `src/data_files/cert-roadmap.json`:
 // `steps` are questions whose answers lead to another step or to a result, and every result names the exams
@@ -252,21 +253,65 @@ export function roadmapOutline(
   describe = () => "",
   start = roadmap.start,
 ) {
+  const writtenNext = new Set();
+  const examLine = (code, prefix = "") => {
+    const detail = describe(code);
+    return {
+      text: `${prefix}${code}${detail ? `: ${detail}` : ""}`,
+      href: examHref(code),
+    };
+  };
   const result = (id) => {
     const item = roadmap.results[id];
+    const startCodes = item.exams
+      .filter((exam) => exam.role === "start")
+      .map((exam) => exam.code);
+    const shownCodes = new Set(
+      item.exams
+        .filter((exam) => exam.role === "start" || exam.role === "then")
+        .map((exam) => exam.code),
+    );
+    const nextByCode = new Map(
+      buildNextStepTabs(startCodes, shownCodes, roadmap.nextSteps ?? {}).map(
+        (tab) => [tab.code, tab],
+      ),
+    );
     const lines = [{ text: `${item.title}: ${item.summary}` }];
     for (const exam of item.exams) {
-      const detail = describe(exam.code);
       const prefix =
         exam.role === "optional"
           ? "Optional: "
           : exam.role === "then"
             ? "Then: "
             : "";
-      lines.push({
-        text: `${prefix}${exam.code}${detail ? `: ${detail}` : ""}`,
-        href: examHref(exam.code),
-      });
+      const node = examLine(exam.code, prefix);
+      const tab = exam.role === "start" ? nextByCode.get(exam.code) : undefined;
+      if (tab) {
+        if (writtenNext.has(exam.code)) {
+          node.children = [
+            { text: `(next steps after ${exam.code} are listed above)` },
+          ];
+        } else {
+          writtenNext.add(exam.code);
+          const nextChildren = [];
+          if (tab.exams.length > 0) {
+            nextChildren.push({
+              text: `Next steps: ${tab.summary}`,
+              children: tab.exams.map((code) => examLine(code)),
+            });
+          }
+          for (const group of tab.after ?? []) {
+            nextChildren.push({
+              text: group.summary
+                ? `${group.label}: ${group.summary}`
+                : group.label,
+              children: group.exams.map((code) => examLine(code)),
+            });
+          }
+          if (nextChildren.length > 0) node.children = nextChildren;
+        }
+      }
+      lines.push(node);
     }
     if (item.link) lines.push({ text: item.link.label, href: item.link.href });
     if (item.next)

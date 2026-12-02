@@ -202,7 +202,10 @@ export function mergeResultSpecs(resultIds, specsById, visitedSteps = []) {
   for (const id of resultIds) {
     const spec = specsById.get(id);
     if (!spec) continue;
-    items.push({ id, title: spec.title, summary: spec.summary });
+    const codes = (spec.exams ?? [])
+      .filter((exam) => exam.role === "start")
+      .map((exam) => exam.code);
+    items.push({ id, title: spec.title, summary: spec.summary, codes });
     for (const exam of spec.exams ?? []) {
       if (!rolesByCode.has(exam.code)) rolesByCode.set(exam.code, new Set());
       rolesByCode.get(exam.code)?.add(exam.role);
@@ -274,6 +277,36 @@ export function validFrames(frames, start, knownPanels, knownResults) {
     });
   }
   return clean[0].current === start ? clean : null;
+}
+
+/**
+ * Infers all steps visited along the shortest answer paths from `start` to each result in `resultIds`,
+ * so shared multi-result URLs (`#roadmap-r-one+r-two`) suppress jump links to steps already behind those results.
+ * @param {Map<string, { to: string, label: string }[]>} edges
+ * @param {string} start
+ * @param {string[]} resultIds
+ * @param {{ has(id: string): boolean }} knownSingle
+ * @param {{ has(id: string): boolean }} stepIds
+ * @returns {string[]}
+ */
+export function visitedStepsForResults(
+  edges,
+  start,
+  resultIds,
+  knownSingle,
+  stepIds,
+) {
+  const visited = [start];
+  const seen = new Set([start]);
+  for (const id of resultIds) {
+    for (const item of trailTo(edges, start, id, knownSingle)) {
+      if (stepIds.has(item.id) && !seen.has(item.id)) {
+        seen.add(item.id);
+        visited.push(item.id);
+      }
+    }
+  }
+  return visited;
 }
 
 /**

@@ -277,7 +277,8 @@
         },
         {
           "label": "I am starting out with data in the cloud",
-          "next": "r-fund-data"
+          "next": "r-fund-data",
+          "exclusive": true
         }
       ]
     },
@@ -372,7 +373,8 @@
         },
         {
           "label": "I am starting out in security, compliance and identity",
-          "next": "r-fund-security"
+          "next": "r-fund-security",
+          "exclusive": true
         }
       ]
     },
@@ -406,7 +408,8 @@
         },
         {
           "label": "I am starting out on Power Platform",
-          "next": "r-fund-power"
+          "next": "r-fund-power",
+          "exclusive": true
         }
       ]
     },
@@ -446,7 +449,8 @@
       "answers": [
         {
           "label": "I am learning the platform",
-          "next": "r-fund-github"
+          "next": "r-fund-github",
+          "exclusive": true
         },
         {
           "label": "Administer a GitHub enterprise",
@@ -504,11 +508,13 @@
     },
     "arch-ai-prereq": {
       "question": "Do you already hold a certification that AB-100 accepts?",
+      "multi": true,
       "help": "On this hub these are the certifications of AB-210, AB-250, AB-400 (formerly PL-400), AB-410, AB-620, AI-103, AI-300, MB-230, MB-310 and MB-330. Microsoft's list also has MB-500 (Dynamics 365: Finance and Operations Apps Developer Associate), MB-800 (Dynamics 365 Business Central Functional Consultant Associate) and MB-820 (Dynamics 365 Business Central Developer Associate), which the hub has no pages for.",
       "answers": [
         {
           "label": "Yes",
-          "next": "r-arch-ai"
+          "next": "r-arch-ai",
+          "exclusive": true
         },
         {
           "label": "Not yet: Dynamics 365 apps",
@@ -595,7 +601,7 @@
       ]
     },
     "certified-next-ab100": {
-      "question": "Which of those certifications do you hold?",
+      "question": "Which Dynamics 365, Power Platform or Azure AI certifications do you hold?",
       "multi": true,
       "help": "AB-100 accepts the certifications of AB-210, AB-250, AB-400 (formerly PL-400), AB-410, AB-620, AI-103, AI-300, MB-230, MB-310 and MB-330 on this hub, plus MB-500, MB-800 and MB-820 on Microsoft Learn. AI-500 has no mandatory prerequisite certification.",
       "answers": [
@@ -615,7 +621,7 @@
       ]
     },
     "certified-next-specialist": {
-      "question": "Which areas are your certifications in?",
+      "question": "Which data or Microsoft 365 certifications do you hold?",
       "multi": true,
       "answers": [
         {
@@ -673,7 +679,7 @@
       ]
     },
     "retired-azure": {
-      "question": "Which retired or retiring exams?",
+      "question": "Which retired or retiring Azure, data or Windows Server exams?",
       "multi": true,
       "answers": [
         {
@@ -699,7 +705,7 @@
       ]
     },
     "retired-security": {
-      "question": "Which retired or retiring exams?",
+      "question": "Which retired or retiring security or compliance exams?",
       "multi": true,
       "answers": [
         {
@@ -717,7 +723,7 @@
       ]
     },
     "retired-m365": {
-      "question": "Which retired or retiring exams?",
+      "question": "Which retired or retiring Microsoft 365 exams?",
       "multi": true,
       "answers": [
         {
@@ -735,7 +741,7 @@
       ]
     },
     "retired-bizapps": {
-      "question": "Which retired or retiring exams?",
+      "question": "Which retired or retiring Power Platform or Dynamics 365 exams?",
       "multi": true,
       "answers": [
         {
@@ -769,7 +775,7 @@
       ]
     },
     "retired-azure-ai": {
-      "question": "Which retired or retiring exams?",
+      "question": "Which retired or retiring Azure AI or data science exams?",
       "multi": true,
       "answers": [
         {
@@ -879,22 +885,6 @@
         {
           "code": "AB-900",
           "role": "start"
-        },
-        {
-          "code": "AB-650",
-          "role": "optional"
-        },
-        {
-          "code": "MD-102",
-          "role": "optional"
-        },
-        {
-          "code": "MS-700",
-          "role": "optional"
-        },
-        {
-          "code": "MS-721",
-          "role": "optional"
         }
       ],
       "next": {
@@ -981,14 +971,6 @@
         {
           "code": "AZ-104",
           "role": "start"
-        },
-        {
-          "code": "AZ-305",
-          "role": "optional"
-        },
-        {
-          "code": "AZ-401",
-          "role": "optional"
         }
       ]
     },
@@ -1019,10 +1001,6 @@
         {
           "code": "AZ-140",
           "role": "start"
-        },
-        {
-          "code": "MD-102",
-          "role": "optional"
         }
       ]
     },
@@ -1095,14 +1073,6 @@
         {
           "code": "AI-103",
           "role": "start"
-        },
-        {
-          "code": "AI-500",
-          "role": "optional"
-        },
-        {
-          "code": "AB-100",
-          "role": "optional"
         }
       ]
     },
@@ -1123,14 +1093,6 @@
         {
           "code": "AI-300",
           "role": "start"
-        },
-        {
-          "code": "AI-500",
-          "role": "optional"
-        },
-        {
-          "code": "AB-100",
-          "role": "optional"
         }
       ]
     },
@@ -1161,10 +1123,6 @@
         {
           "code": "PL-300",
           "role": "start"
-        },
-        {
-          "code": "DP-600",
-          "role": "optional"
         }
       ]
     },
@@ -1175,10 +1133,6 @@
         {
           "code": "DP-600",
           "role": "start"
-        },
-        {
-          "code": "DP-700",
-          "role": "optional"
         }
       ]
     },
@@ -1189,10 +1143,6 @@
         {
           "code": "DP-700",
           "role": "start"
-        },
-        {
-          "code": "DP-600",
-          "role": "optional"
         }
       ]
     },
@@ -1213,10 +1163,6 @@
         {
           "code": "DP-300",
           "role": "start"
-        },
-        {
-          "code": "DP-800",
-          "role": "optional"
         }
       ]
     },
@@ -1237,10 +1183,6 @@
         {
           "code": "MD-102",
           "role": "start"
-        },
-        {
-          "code": "AZ-140",
-          "role": "optional"
         }
       ]
     },
@@ -1251,10 +1193,6 @@
         {
           "code": "MS-700",
           "role": "start"
-        },
-        {
-          "code": "MS-721",
-          "role": "optional"
         }
       ]
     },
@@ -1265,10 +1203,6 @@
         {
           "code": "MS-721",
           "role": "start"
-        },
-        {
-          "code": "MS-700",
-          "role": "optional"
         }
       ]
     },
@@ -1279,10 +1213,6 @@
         {
           "code": "SC-200",
           "role": "start"
-        },
-        {
-          "code": "SC-100",
-          "role": "optional"
         }
       ]
     },
@@ -1293,10 +1223,6 @@
         {
           "code": "SC-300",
           "role": "start"
-        },
-        {
-          "code": "SC-100",
-          "role": "optional"
         }
       ]
     },
@@ -1317,10 +1243,6 @@
         {
           "code": "SC-500",
           "role": "start"
-        },
-        {
-          "code": "SC-100",
-          "role": "optional"
         }
       ]
     },
@@ -1331,10 +1253,6 @@
         {
           "code": "AB-410",
           "role": "start"
-        },
-        {
-          "code": "AB-100",
-          "role": "optional"
         }
       ]
     },
@@ -1345,10 +1263,6 @@
         {
           "code": "AB-400",
           "role": "start"
-        },
-        {
-          "code": "AB-100",
-          "role": "optional"
         }
       ]
     },
@@ -1359,10 +1273,6 @@
         {
           "code": "AB-620",
           "role": "start"
-        },
-        {
-          "code": "AB-100",
-          "role": "optional"
         }
       ]
     },
@@ -1373,10 +1283,6 @@
         {
           "code": "AB-210",
           "role": "start"
-        },
-        {
-          "code": "AB-100",
-          "role": "optional"
         }
       ]
     },
@@ -1387,10 +1293,6 @@
         {
           "code": "MB-230",
           "role": "start"
-        },
-        {
-          "code": "AB-100",
-          "role": "optional"
         }
       ]
     },
@@ -1401,10 +1303,6 @@
         {
           "code": "AB-250",
           "role": "start"
-        },
-        {
-          "code": "AB-100",
-          "role": "optional"
         }
       ]
     },
@@ -1415,10 +1313,6 @@
         {
           "code": "MB-310",
           "role": "start"
-        },
-        {
-          "code": "AB-100",
-          "role": "optional"
         }
       ]
     },
@@ -1482,14 +1376,6 @@
         {
           "code": "GH-300",
           "role": "start"
-        },
-        {
-          "code": "GH-600",
-          "role": "optional"
-        },
-        {
-          "code": "AZ-401",
-          "role": "optional"
         }
       ]
     },
@@ -1500,10 +1386,6 @@
         {
           "code": "GH-600",
           "role": "start"
-        },
-        {
-          "code": "GH-300",
-          "role": "optional"
         }
       ]
     },
@@ -1698,10 +1580,6 @@
           "role": "start"
         },
         {
-          "code": "DP-750",
-          "role": "optional"
-        },
-        {
           "code": "DP-800",
           "role": "optional"
         }
@@ -1718,14 +1596,6 @@
         {
           "code": "AB-650",
           "role": "start"
-        },
-        {
-          "code": "SC-300",
-          "role": "optional"
-        },
-        {
-          "code": "SC-100",
-          "role": "optional"
         }
       ],
       "next": {
@@ -1829,10 +1699,6 @@
         {
           "code": "DP-700",
           "role": "start"
-        },
-        {
-          "code": "DP-750",
-          "role": "optional"
         }
       ]
     },
@@ -1893,15 +1759,14 @@
       }
     },
     "DP-900": {
-      "summary": "Role-based data analytics, data engineering and database exams after DP-900:",
-      "exams": [
-        "PL-300",
-        "DP-600",
-        "DP-700",
-        "DP-750",
-        "DP-300",
-        "DP-420",
-        "DP-800"
+      "summary": "Role-based analytics and data engineering exams after DP-900:",
+      "exams": ["PL-300", "DP-600", "DP-700", "DP-750"],
+      "after": [
+        {
+          "label": "Adjacent & database exams",
+          "summary": "SQL Server and Azure SQL administration, or AI-enabled database development on Azure Cosmos DB and SQL:",
+          "exams": ["DP-300", "DP-420", "DP-800"]
+        }
       ],
       "to": {
         "label": "Narrow down your data role",
@@ -1924,17 +1789,19 @@
       }
     },
     "PL-900": {
-      "summary": "Role-based Power Platform, Copilot Studio, Power BI and Dynamics 365 exams after PL-900:",
-      "exams": [
-        "AB-410",
-        "AB-400",
-        "AB-620",
-        "PL-300",
-        "AB-210",
-        "MB-230",
-        "AB-250",
-        "MB-310",
-        "AB-330"
+      "summary": "Role-based Power Platform, Copilot Studio and Power BI exams after PL-900:",
+      "exams": ["AB-410", "AB-400", "AB-620", "PL-300"],
+      "after": [
+        {
+          "label": "Then take (Expert)",
+          "summary": "After earning AB-410, AB-400, AB-620 or a qualifying Dynamics 365 certification, step up to Agentic AI Business Solutions Architect Expert (PL-300 does not count as a prerequisite):",
+          "exams": ["AB-100"]
+        },
+        {
+          "label": "Adjacent & specialist exams",
+          "summary": "Role-based Dynamics 365 functional consultant certifications:",
+          "exams": ["AB-210", "MB-230", "AB-250", "MB-310", "AB-330"]
+        }
       ],
       "to": {
         "label": "Narrow down your Power Platform or Dynamics 365 role",
@@ -1942,8 +1809,20 @@
       }
     },
     "GH-900": {
-      "summary": "Role-based and business GitHub certifications after GH-900:",
-      "exams": ["GH-100", "GH-200", "GH-300", "GH-500", "GH-600", "GH-700"],
+      "summary": "Role-based GitHub coding, automation, security and enterprise administration exams after GH-900:",
+      "exams": ["GH-300", "GH-200", "GH-500", "GH-100", "GH-600"],
+      "after": [
+        {
+          "label": "Then take (Expert)",
+          "summary": "After passing GH-300 (or AZ-104), step up to Agentic DevOps Engineer Expert:",
+          "exams": ["AZ-401"]
+        },
+        {
+          "label": "Adjacent & business exams",
+          "summary": "Agentic AI workflows on GitHub for product, program and project managers (no coding required):",
+          "exams": ["GH-700"]
+        }
+      ],
       "to": {
         "label": "Narrow down your GitHub role",
         "step": "github-focus"
@@ -1952,6 +1831,13 @@
     "AB-900": {
       "summary": "Role-based Microsoft 365, Intune and Teams administration exams after AB-900:",
       "exams": ["AB-650", "MD-102", "MS-700", "MS-721"],
+      "after": [
+        {
+          "label": "Adjacent security & governance exams",
+          "summary": "Go deeper into Microsoft Entra identity (SC-300, which also unlocks SC-100) or Microsoft Purview data security (SC-401):",
+          "exams": ["SC-300", "SC-401"]
+        }
+      ],
       "to": {
         "label": "Narrow down your Microsoft 365 role",
         "step": "m365-focus"
@@ -1961,13 +1847,70 @@
       "summary": "Next steps for leading AI adoption or exploring low-code business apps:",
       "exams": ["AB-731", "PL-900"]
     },
+    "AB-731": {
+      "summary": "Explore hands-on Microsoft 365 Copilot workflows (AB-730) or Microsoft 365 and AI governance fundamentals (AB-900):",
+      "exams": ["AB-730", "AB-900"]
+    },
+    "GH-700": {
+      "summary": "Explore GitHub platform fundamentals (GH-900) or leading organizational AI adoption (AB-731):",
+      "exams": ["GH-900", "AB-731"]
+    },
     "AZ-104": {
-      "summary": "AZ-104 satisfies the prerequisite for AZ-305 and AZ-401, and is recommended before AZ-120:",
-      "exams": ["AZ-305", "AZ-401", "AZ-120", "AZ-700", "AZ-140"]
+      "summary": "AZ-104 satisfies the prerequisite for both Azure Solutions Architect and Agentic DevOps Expert certifications:",
+      "exams": ["AZ-305", "AZ-401"],
+      "after": [
+        {
+          "label": "Adjacent & specialist exams",
+          "summary": "Specialize in Azure networking, hybrid Windows Server, virtual desktops or SAP workloads (AZ-104 is recommended before AZ-120):",
+          "exams": ["AZ-700", "AZ-802", "AZ-140", "AZ-120"]
+        }
+      ]
+    },
+    "AZ-700": {
+      "summary": "Broaden into full Azure administration (AZ-104) or cloud workload security (SC-500):",
+      "exams": ["AZ-104", "SC-500"],
+      "after": [
+        {
+          "label": "Then take (Expert)",
+          "summary": "After AZ-104 or SC-500, step up to Solutions Architect (AZ-305) or Cybersecurity Architect (SC-100):",
+          "exams": ["AZ-305", "SC-100"]
+        }
+      ]
+    },
+    "AZ-802": {
+      "summary": "Broaden into Azure administration (AZ-104, which unlocks AZ-305) or Azure Virtual Desktop (AZ-140):",
+      "exams": ["AZ-104", "AZ-140"]
+    },
+    "AZ-140": {
+      "summary": "Pair multi-session AVD host pools with Intune client endpoint management (MD-102) or Azure administration (AZ-104):",
+      "exams": ["MD-102", "AZ-104"]
+    },
+    "AZ-120": {
+      "summary": "Pair SAP workload skills with Azure administration (AZ-104) and Azure Solutions Architect Expert (AZ-305):",
+      "exams": ["AZ-104"],
+      "after": [
+        {
+          "label": "Then take (Expert)",
+          "summary": "With AZ-104, step up to Azure Solutions Architect Expert:",
+          "exams": ["AZ-305"]
+        }
+      ]
     },
     "AI-200": {
-      "summary": "Next steps into Foundry AI apps, agents and production multi-agent systems:",
-      "exams": ["AI-103", "AI-500"]
+      "summary": "Expand from Azure cloud back ends into Microsoft Foundry AI apps, RAG and agents:",
+      "exams": ["AI-103"],
+      "after": [
+        {
+          "label": "Then take (Expert)",
+          "summary": "Architect and operate production multi-agent AI systems on Azure:",
+          "exams": ["AI-500"]
+        },
+        {
+          "label": "Adjacent & specialist exams",
+          "summary": "AI-enabled database development on Azure Cosmos DB or SQL, or MLOps and GenAIOps:",
+          "exams": ["DP-420", "DP-800", "AI-300"]
+        }
+      ]
     },
     "AI-103": {
       "summary": "Expert-level paths for production multi-agent systems on Azure (AI-500) or cross-platform business architecture (AB-100):",
@@ -1982,16 +1925,39 @@
       "exams": ["DP-600"]
     },
     "DP-600": {
-      "summary": "Pair Fabric analytics with Fabric data ingestion, orchestration and PySpark pipelines:",
-      "exams": ["DP-700"]
+      "summary": "Pair Fabric analytics with Fabric data engineering (DP-700) or Power BI data analysis (PL-300):",
+      "exams": ["DP-700", "PL-300"]
     },
     "DP-700": {
       "summary": "Pair Fabric data engineering with Fabric analytics or Azure Databricks pipelines:",
       "exams": ["DP-600", "DP-750"]
     },
+    "DP-750": {
+      "summary": "Pair Databricks pipelines with Microsoft Fabric data engineering (DP-700) or MLOps and GenAIOps on Azure (AI-300):",
+      "exams": ["DP-700", "AI-300"]
+    },
     "DP-300": {
       "summary": "Add AI-enabled SQL application development, embeddings and vector search:",
       "exams": ["DP-800"]
+    },
+    "DP-420": {
+      "summary": "Expand into Azure cloud and AI back ends (AI-200) or Microsoft Foundry AI apps and agents (AI-103):",
+      "exams": ["AI-200", "AI-103"]
+    },
+    "DP-800": {
+      "summary": "Pair AI-enabled SQL development with Azure SQL administration (DP-300) or Azure cloud back ends (AI-200):",
+      "exams": ["DP-300", "AI-200"]
+    },
+    "AB-650": {
+      "summary": "Specialize in Intune endpoints, Teams administration, Microsoft Entra identity or Purview data security:",
+      "exams": ["MD-102", "MS-700", "SC-300", "SC-401"],
+      "after": [
+        {
+          "label": "Then take (Expert)",
+          "summary": "After earning SC-300 (or SC-200 / SC-500), step up to Cybersecurity Architect Expert:",
+          "exams": ["SC-100"]
+        }
+      ]
     },
     "MD-102": {
       "summary": "Broaden into tenant-wide Microsoft 365 and AI administration, or Azure Virtual Desktop host pools:",
@@ -2049,6 +2015,14 @@
       "summary": "MB-310 satisfies the prerequisite for the Agentic AI Business Solutions Architect Expert certification:",
       "exams": ["AB-100"]
     },
+    "AB-330": {
+      "summary": "Pair supply chain consulting with Dynamics 365 Finance (MB-310, which also qualifies toward AB-100) or Power Platform app building (AB-410):",
+      "exams": ["MB-310", "AB-410"]
+    },
+    "GH-100": {
+      "summary": "Pair enterprise governance with GitHub Actions automation (GH-200) or GitHub Advanced Security (GH-500):",
+      "exams": ["GH-200", "GH-500"]
+    },
     "GH-200": {
       "summary": "Pair workflow automation with GitHub Advanced Security (GH-500) or GitHub Copilot (GH-300, a prerequisite for AZ-401):",
       "exams": ["GH-500", "GH-300"]
@@ -2056,6 +2030,10 @@
     "GH-300": {
       "summary": "Passing GH-300 satisfies the prerequisite for AZ-401 (Agentic DevOps), and pairs with GH-600 for autonomous coding agents:",
       "exams": ["AZ-401", "GH-600"]
+    },
+    "GH-500": {
+      "summary": "Pair code and supply-chain security with GitHub Actions (GH-200), GitHub Copilot (GH-300, unlocking AZ-401) or cloud security (SC-500):",
+      "exams": ["GH-200", "GH-300", "SC-500"]
     },
     "GH-600": {
       "summary": "Pair agentic SDLC governance with day-to-day IDE Copilot skills (GH-300) or GitHub Actions automation (GH-200):",
