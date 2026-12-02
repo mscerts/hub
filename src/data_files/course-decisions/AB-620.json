@@ -216,7 +216,7 @@
     },
     {
       "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-an-existing-agent-in-copilot-studio",
-      "target": "/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-availability",
+      "target": "/microsoft-agent-365/admin/agent-details",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "by": "maintainer",
@@ -224,7 +224,7 @@
     },
     {
       "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-an-existing-agent-in-copilot-studio",
-      "target": "/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-copilot-studio-requested",
+      "target": "/microsoft-agent-365/admin/agent-requests",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "by": "maintainer",
@@ -232,7 +232,7 @@
     },
     {
       "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-an-existing-agent-in-copilot-studio",
-      "target": "/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-deploy",
+      "target": "/microsoft-agent-365/admin/agent-registry-overview",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "by": "maintainer",
@@ -312,7 +312,7 @@
     },
     {
       "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
-      "target": "/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
+      "target": "/plugins/build-connectors-with-people-data",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "by": "maintainer",
@@ -320,7 +320,7 @@
     },
     {
       "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
-      "target": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-knowledge",
+      "target": "/plugins/build-declarative-agents-add-knowledge",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "by": "maintainer",
@@ -328,7 +328,7 @@
     },
     {
       "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
-      "target": "/microsoft-365/copilot/extensibility/plugin-type-connectors",
+      "target": "/plugins/plugin-type-connectors",
       "decision": "accept",
       "class": "supporting",
       "relation": "same-workflow",
@@ -797,7 +797,7 @@
     },
     {
       "task": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "target": "/microsoft-365/copilot/extensibility/evaluation-overview",
+      "target": "/plugins/evaluation-overview",
       "decision": "reject",
       "reason": "Learn moved this page; the new address is accepted instead.",
       "by": "maintainer",
@@ -914,7 +914,7 @@
     },
     {
       "task": "test-and-manage-agents/evaluate-agent-performance/choose-an-evaluation-method",
-      "target": "/microsoft-365/copilot/extensibility/evaluation-multi-turn",
+      "target": "/plugins/evaluation-multi-turn",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "by": "maintainer",
@@ -922,7 +922,7 @@
     },
     {
       "task": "test-and-manage-agents/evaluate-agent-performance/choose-an-evaluation-method",
-      "target": "/microsoft-365/copilot/extensibility/evaluations-cli-custom-evaluators",
+      "target": "/plugins/evaluations-cli-custom-evaluators",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "by": "maintainer",
@@ -962,7 +962,7 @@
     },
     {
       "task": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "target": "/microsoft-365/copilot/extensibility/evaluation-design-prompts",
+      "target": "/plugins/evaluation-design-prompts",
       "decision": "accept",
       "class": "supporting",
       "relation": "same-workflow",
@@ -973,7 +973,7 @@
     },
     {
       "task": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "target": "/microsoft-365/copilot/extensibility/evaluation-multi-turn",
+      "target": "/plugins/evaluation-multi-turn",
       "decision": "reject",
       "reason": "Dropped on review: marked again after an earlier drop; not a teaching step for this task.",
       "by": "maintainer",
@@ -981,7 +981,7 @@
     },
     {
       "task": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "target": "/microsoft-365/copilot/extensibility/evaluation-test-categories",
+      "target": "/plugins/evaluation-test-categories",
       "decision": "accept",
       "class": "supporting",
       "relation": "deeper",
@@ -992,7 +992,7 @@
     },
     {
       "task": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "target": "/microsoft-365/copilot/extensibility/evaluation-write-assertions",
+      "target": "/plugins/evaluation-write-assertions",
       "decision": "accept",
       "class": "supporting",
       "relation": "same-workflow",
@@ -1003,7 +1003,7 @@
     },
     {
       "task": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "target": "/microsoft-365/copilot/extensibility/evaluations-cli-create-tests",
+      "target": "/plugins/evaluations-cli-create-tests",
       "decision": "reject",
       "reason": "Learn moved this page; the new address is accepted instead.",
       "by": "maintainer",

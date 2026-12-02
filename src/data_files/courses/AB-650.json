@@ -6959,7 +6959,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/copilot/extensibility/overview-copilot-connector"
+                    "path": "/plugins/overview-copilot-connector"
                   },
                   "title": "Microsoft 365 Copilot connectors overview",
                   "class": "core",
@@ -7213,7 +7213,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/copilot/extensibility/connector-admin-delegation"
+                    "path": "/plugins/connector-admin-delegation"
                   },
                   "title": "Grant administrative rights to AI Administrators to manage Microsoft 365 Copilot connectors",
                   "class": "supporting",
@@ -7281,7 +7281,7 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/microsoft-365/copilot/extensibility/agent-builder"
+                "path": "/plugins/agent-builder"
               },
               "title": "Agent Builder overview",
               "class": "foundation",
@@ -7296,7 +7296,7 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/microsoft-365/copilot/extensibility/agent-templates-overview"
+                "path": "/plugins/agent-templates-overview"
               },
               "title": "Agent Builder templates",
               "class": "foundation",
@@ -7311,7 +7311,7 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/microsoft-365/copilot/extensibility/agents-overview"
+                "path": "/plugins/agents-overview"
               },
               "title": "Compare declarative and custom engine agents",
               "class": "foundation",
@@ -7356,7 +7356,7 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/microsoft-365/copilot/extensibility/overview-declarative-agent"
+                "path": "/plugins/overview-declarative-agent"
               },
               "title": "Declarative agents for Microsoft 365 Copilot",
               "class": "foundation",
@@ -7386,7 +7386,7 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/microsoft-365/copilot/extensibility/overview-plugins"
+                "path": "/plugins/overview-plugins"
               },
               "title": "MCP and API plugins for declarative agents",
               "class": "foundation",
@@ -8121,7 +8121,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents"
+                    "path": "/plugins/agent-builder-share-manage-agents"
                   },
                   "title": "Share and manage agents built in Agent Builder",
                   "class": "core",
@@ -8276,7 +8276,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/copilot/extensibility/manage"
+                    "path": "/plugins/manage"
                   },
                   "title": "Govern Microsoft 365 Copilot plugin access and connections",
                   "class": "supporting",
@@ -8340,7 +8340,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/copilot/extensibility/code-interpreter-security"
+                    "path": "/plugins/code-interpreter-security"
                   },
                   "title": "Code Interpreter Security Architecture in Microsoft 365 Copilot",
                   "class": "supporting",
@@ -8356,7 +8356,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/copilot/extensibility/declarative-agent-skills"
+                    "path": "/plugins/declarative-agent-skills"
                   },
                   "title": "Skills in declarative agents",
                   "class": "supporting",
@@ -8438,7 +8438,7 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/microsoft-365/copilot/extensibility/insights-agent-overview"
+                "path": "/plugins/insights-agent-overview"
               },
               "title": "Microsoft 365 Insights Agent overview",
               "class": "foundation",
@@ -8475,7 +8475,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/copilot/extensibility/insights-agent-sample-prompts"
+                    "path": "/plugins/insights-agent-sample-prompts"
                   },
                   "title": "Sample prompts for the Microsoft 365 Insights Agent",
                   "class": "supporting",
@@ -8848,7 +8848,7 @@
     },
     {
       "taskKey": "configure-and-manage-microsoft-365-tenants-and-workloads/configure-and-manage-a-microsoft-365-tenant/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/agents-overview",
+      "path": "/plugins/agents-overview",
       "reason": "Compares declarative and custom engine agents for Microsoft 365 Copilot, belonging to Domain 3 agent concepts rather than tenant configuration.",
       "at": "2026-11-18"
     },
@@ -9526,7 +9526,7 @@
     },
     {
       "taskKey": "configure-and-manage-microsoft-365-tenants-and-workloads/configure-and-manage-a-microsoft-365-tenant/implement-and-manage-domains",
-      "path": "/microsoft-365/copilot/extensibility/overview-typespec",
+      "path": "/plugins/overview-typespec",
       "reason": "Developer documentation on the TypeSpec domain-specific language for building declarative agents, matched only on the word domain.",
       "at": "2026-11-18"
     },
@@ -9646,7 +9646,7 @@
     },
     {
       "taskKey": "configure-and-manage-microsoft-365-tenants-and-workloads/manage-microsoft-365-workloads/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/plugins-overview",
+      "path": "/plugins/overview",
       "reason": "Developer extensibility overview of Microsoft 365 Copilot plugins rather than foundational concepts of Exchange, Teams, and SharePoint workloads.",
       "at": "2026-11-18"
     },
@@ -11092,7 +11092,7 @@
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-groups-including-microsoft-365-groups",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-knowledge",
+      "path": "/plugins/build-declarative-agents-add-knowledge",
       "reason": "Developer guide on adding knowledge sources to declarative agents with Microsoft 365 Agents Toolkit, unrelated to group administration.",
       "at": "2026-11-18"
     },
@@ -11104,25 +11104,25 @@
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-groups-including-microsoft-365-groups",
-      "path": "/microsoft-365/copilot/extensibility/insights-agent-prompt-reference",
+      "path": "/plugins/insights-agent-prompt-reference",
       "reason": "Prompt and metrics reference for the Microsoft 365 Insights Agent, unrelated to creating and managing groups.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-groups-including-microsoft-365-groups",
-      "path": "/microsoft-365/copilot/extensibility/insights-agent-troubleshooting",
+      "path": "/plugins/insights-agent-troubleshooting",
       "reason": "Troubleshooting guide for resolving Microsoft 365 Insights Agent issues, unrelated to creating or managing groups.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-groups-including-microsoft-365-groups",
-      "path": "/microsoft-365/copilot/extensibility/plugin-mcp-apps-troubleshooting",
+      "path": "/plugins/plugin-mcp-apps-troubleshooting",
       "reason": "Developer troubleshooting guide for MCP plugin apps in Microsoft 365 Copilot, unrelated to group administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-groups-including-microsoft-365-groups",
-      "path": "/microsoft-365/copilot/extensibility/plugins-overview",
+      "path": "/plugins/overview",
       "reason": "Developer overview explaining Microsoft 365 Copilot plugin architecture, unrelated to creating and managing groups.",
       "at": "2026-11-18"
     },
@@ -11134,7 +11134,7 @@
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-groups-including-microsoft-365-groups",
-      "path": "/microsoft-365/copilot/extensibility/typespec-scenarios",
+      "path": "/plugins/typespec-scenarios",
       "reason": "Developer end-to-end scenarios for authoring Microsoft 365 Copilot agents with TypeSpec, unrelated to group administration.",
       "at": "2026-11-18"
     },
@@ -12520,13 +12520,13 @@
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-microsoft-365-users",
-      "path": "/microsoft-365/copilot/extensibility/adaptive-card-edits",
+      "path": "/plugins/adaptive-card-edits",
       "reason": "Developer guide for allowing inline modal edits on Adaptive Card responses in Copilot agents, unrelated to Microsoft 365 user administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-microsoft-365-users",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents",
+      "path": "/plugins/agent-builder-share-manage-agents",
       "reason": "Covers sharing and managing agents built in Agent Builder rather than creating or managing Microsoft 365 user accounts.",
       "at": "2026-11-18"
     },
@@ -12670,49 +12670,49 @@
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-microsoft-365-users",
-      "path": "/microsoft-365/copilot/extensibility/cost-considerations",
+      "path": "/plugins/cost-considerations",
       "reason": "Plans development, hosting, consumption, and licensing costs for Microsoft 365 Copilot extensibility solutions rather than managing Entra users.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-microsoft-365-users",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-enable-feedback",
+      "path": "/plugins/declarative-agent-enable-feedback",
       "reason": "Developer configuration for enabling user feedback inside declarative agents for Microsoft 365 Copilot, unrelated to M365 user administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-microsoft-365-users",
-      "path": "/microsoft-365/copilot/extensibility/deploy-plugin",
+      "path": "/plugins/deploy-plugin",
       "reason": "Covers publishing and deploying Microsoft 365 Copilot plugins to users, which belongs to Copilot agent/plugin management rather than Entra user administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-microsoft-365-users",
-      "path": "/microsoft-365/copilot/extensibility/insights-agent-overview",
+      "path": "/plugins/insights-agent-overview",
       "reason": "Introduces the Microsoft 365 Insights Agent for reviewing AI agent adoption and user feedback, unrelated to Microsoft Entra user account administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-microsoft-365-users",
-      "path": "/microsoft-365/copilot/extensibility/planning-guide",
+      "path": "/plugins/planning-guide",
       "reason": "Developer design guide for planning Microsoft 365 Copilot plugins, unrelated to administering Microsoft 365 users.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-microsoft-365-users",
-      "path": "/microsoft-365/copilot/extensibility/plugin-mcp-apps-ui-guidelines",
+      "path": "/plugins/plugin-mcp-apps-ui-guidelines",
       "reason": "Developer UI design guidelines for MCP apps inside Microsoft 365 Copilot declarative agents, unrelated to Microsoft Entra user administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-microsoft-365-users",
-      "path": "/microsoft-365/copilot/extensibility/publish-plugin-organization",
+      "path": "/plugins/publish-plugin-organization",
       "reason": "Covers publishing tested Microsoft 365 Copilot plugin packages rather than creating or managing user accounts.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-microsoft-365-users",
-      "path": "/microsoft-365/copilot/extensibility/rai-validation",
+      "path": "/plugins/responsible-ai-validation",
       "reason": "Covers Responsible AI validation checks during declarative agent manifest validation, unrelated to Microsoft 365 user management.",
       "at": "2026-11-18"
     },
@@ -13234,19 +13234,19 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/overview-declarative-agent",
+      "path": "/plugins/overview-declarative-agent",
       "reason": "Developer guide on designing declarative agents as plugin conversational experiences, belonging to agent development rather than tenant Copilot enablement.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/overview-typespec",
+      "path": "/plugins/overview-typespec",
       "reason": "Developer overview of the TypeSpec domain-specific language for coding declarative agents and API plugins rather than tenant administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/plugins-overview",
+      "path": "/plugins/overview",
       "reason": "Developer conceptual guide on designing and building custom Microsoft 365 Copilot plugins rather than tenant Copilot enablement.",
       "at": "2026-11-18"
     },
@@ -13588,49 +13588,49 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
+      "path": "/plugins/build-connectors-with-people-data",
       "reason": "Pro-code developer tutorial on coding a custom people-data connector with the Microsoft Graph SDK rather than tenant administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-knowledge",
+      "path": "/plugins/build-declarative-agents-add-knowledge",
       "reason": "Pro-code developer guide on wiring knowledge sources into declarative agents with Agents Toolkit rather than configuring tenant connectors.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/build-reuse-connectors",
+      "path": "/plugins/build-reuse-connectors",
       "reason": "Developer workflow guide on building or bundling connectors for a custom Microsoft 365 Copilot plugin rather than tenant administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/build-your-first-connector",
+      "path": "/plugins/build-your-first-connector",
       "reason": "Pro-code developer tutorial on building a custom synced connector with Microsoft 365 Agents Toolkit rather than admin center configuration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/choose-plugin-components",
+      "path": "/plugins/choose-plugin-components",
       "reason": "Developer architecture guide on selecting agents, skills, connectors, and MCP servers when building a custom Copilot plugin.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/integrate-test-plugin-components",
+      "path": "/plugins/integrate-test-plugin-components",
       "reason": "Developer testing and packaging guide for custom Microsoft 365 Copilot plugin components rather than tenant connector configuration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/plugin-citations",
+      "path": "/plugins/plugin-citations",
       "reason": "Developer guide on coding response semantics for clickable citations in custom MCP connectors and agents rather than tenant administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/plugin-type-connectors",
+      "path": "/plugins/plugin-type-connectors",
       "reason": "Developer design guide on deciding how to package a Copilot connector inside a custom plugin rather than tenant connector configuration.",
       "at": "2026-11-18"
     },
@@ -13774,7 +13774,7 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/agent-essentials/agent-policies/agent-submit-marketplace",
+      "path": "/microsoft-agent-365/developer/submit-agent-partner-center",
       "reason": "ISV publishing guide for submitting agents to the Microsoft Commercial Marketplace, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
@@ -13996,211 +13996,211 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/adaptive-card-dialog-box",
+      "path": "/plugins/adaptive-card-dialog-box",
       "reason": "Preview developer guide on adding API-backed Adaptive Card dialog boxes to declarative agents, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/adaptive-card-edits",
+      "path": "/plugins/adaptive-card-edits",
       "reason": "Developer guide on enabling inline modal edits in Adaptive Card agent responses, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder",
+      "path": "/plugins/agent-builder",
       "reason": "Maker overview of building declarative agents in Agent Builder rather than administering Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-add-knowledge",
+      "path": "/plugins/agent-builder-add-knowledge",
       "reason": "Maker guide on adding knowledge sources to custom declarative agents in Agent Builder, not configuring tenant Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-build-agents",
+      "path": "/plugins/agent-builder-build-agents",
       "reason": "Maker guide for authoring declarative agents in Agent Builder, unrelated to configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-monitor-agents",
+      "path": "/plugins/agent-builder-monitor-agents",
       "reason": "Maker guide on reviewing usage and feedback for custom Agent Builder agents, unrelated to configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-publication-privacy-terms-of-use",
+      "path": "/plugins/agent-builder-publication-privacy-terms-of-use",
       "reason": "Maker guide on adding privacy statement and terms-of-use URLs when publishing Agent Builder agents, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-regional-availability",
+      "path": "/plugins/agent-builder-regional-availability",
       "reason": "Covers regional availability and language support for Agent Builder rather than configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents",
+      "path": "/plugins/agent-builder-share-manage-agents",
       "reason": "Maker guide on sharing and maintaining custom agents created in Agent Builder, unrelated to configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-submit-to-org-catalog",
+      "path": "/plugins/agent-builder-submit-to-org-catalog",
       "reason": "Maker guide for submitting Agent Builder agents to the organization catalog, unrelated to configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-icon-management",
+      "path": "/plugins/agent-icon-management",
       "reason": "Visual icon design guidelines for custom agent app packages, unrelated to configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-ai-learning-advisor",
+      "path": "/plugins/agent-template-ai-learning-advisor",
       "reason": "Maker guide for creating a declarative agent from the AI Learning Advisor template, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-career-coach",
+      "path": "/plugins/agent-template-career-coach",
       "reason": "Maker tutorial on creating a Career Coach declarative agent from a template, out of scope for configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-corporate-communications",
+      "path": "/plugins/agent-template-corporate-communications",
       "reason": "Maker guide for building a declarative agent from the Corporate Communications Crafter template, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-customer-insight",
+      "path": "/plugins/agent-template-customer-insight",
       "reason": "Maker tutorial on creating a Customer Insights declarative agent from a template, out of scope for configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-executive-briefing",
+      "path": "/plugins/agent-template-executive-brief",
       "reason": "Maker guide for building a declarative agent with the Executive Briefing Agent template, not configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-idea-coach",
+      "path": "/plugins/agent-template-idea-coach",
       "reason": "Maker guide for creating a presentation Idea Coach declarative agent from a template, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-interview-questions",
+      "path": "/plugins/agent-template-interview-questions",
       "reason": "Maker guide for building a declarative agent from the Interview Question Assistant template, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-learning-coach",
+      "path": "/plugins/agent-template-learning-coach",
       "reason": "Maker tutorial on creating a Learning Coach declarative agent from a template, out of scope for configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-meeting-coach",
+      "path": "/plugins/agent-template-meeting-coach",
       "reason": "Maker tutorial on creating a Meeting Coach declarative agent from a template, out of scope for configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-my-company-policy",
+      "path": "/plugins/agent-template-my-company-policy",
       "reason": "Maker guide for building an agent with the My Company Policy template, not tenant administration of Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-personal-news-digest",
+      "path": "/plugins/agent-template-personal-news-digest",
       "reason": "Maker guide for creating an agent from the Personal News Digest template, unrelated to configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-plan-my-day",
+      "path": "/plugins/agent-template-plan-my-day",
       "reason": "Maker guide for creating a declarative agent from the Plan My Day template, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-project-delta-digest",
+      "path": "/plugins/agent-template-project-delta-digest",
       "reason": "Maker guide for building an agent with the Project Delta Digest template, not configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-prompt-coach",
+      "path": "/plugins/agent-template-prompt-coach",
       "reason": "Maker tutorial on creating a Prompt Coach declarative agent from a template, out of scope for configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-quiz-tutor",
+      "path": "/plugins/agent-template-quiz-tutor",
       "reason": "Maker tutorial on creating a Quiz Tutor declarative agent from a template, out of scope for configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-rfp-assistant",
+      "path": "/plugins/agent-template-request-for-proposal-assistant",
       "reason": "Maker guide for creating a Request for Proposal generator declarative agent from a template, not configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-scrum-assistant",
+      "path": "/plugins/agent-template-scrum-assistant",
       "reason": "Maker tutorial on creating a Scrum Assistant declarative agent from a template, out of scope for configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-sme-finder",
+      "path": "/plugins/agent-template-expert-finder",
       "reason": "Maker guide on building a declarative agent from the SME Finder template, out of scope for configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-status-update-agent",
+      "path": "/plugins/agent-template-status-update-agent",
       "reason": "Maker guide for creating an agent from the Status Update Agent template, unrelated to configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-text-translator",
+      "path": "/plugins/agent-template-text-translator",
       "reason": "Maker tutorial on creating a Text Translator declarative agent from a template, out of scope for configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-writing-coach",
+      "path": "/plugins/agent-template-writing-coach",
       "reason": "Maker guide for creating a Writing Coach declarative agent from a template, unrelated to configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agent-templates-overview",
+      "path": "/plugins/agent-templates-overview",
       "reason": "Maker overview of Agent Builder templates for starting declarative agents, unrelated to configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/agents-overview",
+      "path": "/plugins/agents-overview",
       "reason": "Developer decision guide comparing declarative agents and custom engine agents, out of scope for configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/api-plugin-adaptive-cards",
+      "path": "/plugins/api-plugin-adaptive-cards",
       "reason": "Developer guide on rendering API plugin responses with Adaptive Card templates, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
@@ -15154,139 +15154,139 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-api-plugins-existing-api",
+      "path": "/plugins/build-api-plugins-existing-api",
       "reason": "Developer tutorial on building API plugins from an existing web API rather than configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-api-plugins-new-api",
+      "path": "/plugins/build-api-plugins-new-api",
       "reason": "Developer tutorial on building API plugins backed by a new API rather than configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-api-plugins-typespec",
+      "path": "/plugins/build-api-plugins-typespec",
       "reason": "Developer tutorial on coding API plugins as declarative agent actions with TypeSpec, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
+      "path": "/plugins/build-connectors-with-people-data",
       "reason": "Developer guide on coding custom Copilot connectors for people data with the Microsoft Graph SDK, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-copilot-chat-skills",
+      "path": "/plugins/build-copilot-chat-skills",
       "reason": "Developer guide on authoring and packaging custom skills for Copilot Chat, out of scope for configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents",
+      "path": "/plugins/build-declarative-agents",
       "reason": "Developer tutorial on building declarative agents with Microsoft 365 Agents Toolkit and JSON, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-capabilities",
+      "path": "/plugins/build-declarative-agents-add-capabilities",
       "reason": "Developer guide on adding capabilities and custom actions to declarative agents in Microsoft 365 Agents Toolkit, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-custom-skills",
+      "path": "/plugins/build-declarative-agents-add-custom-skills",
       "reason": "Developer guide on adding custom skills to declarative agents via CLI or Visual Studio Code, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-knowledge",
+      "path": "/plugins/build-declarative-agents-add-knowledge",
       "reason": "Pro-code developer guide on adding knowledge sources to declarative agents in Microsoft 365 Agents Toolkit rather than Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-customize-behavior",
+      "path": "/plugins/build-declarative-agents-customize-behavior",
       "reason": "Developer guide on authoring instructions and conversation starters for declarative agents, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-typespec",
+      "path": "/plugins/build-declarative-agents-typespec",
       "reason": "Developer tutorial on authoring declarative agents with Microsoft 365 Agents Toolkit and TypeSpec, out of scope for configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-mcp-plugins",
+      "path": "/plugins/build-mcp-plugins",
       "reason": "Pro-code developer guide on wrapping an MCP server as a declarative agent plugin with Agents Toolkit, unrelated to Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-reuse-connectors",
+      "path": "/plugins/build-reuse-connectors",
       "reason": "Developer guide on building or reusing connector components inside a Copilot plugin package rather than configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-reuse-declarative-agents",
+      "path": "/plugins/build-reuse-declarative-agents",
       "reason": "Developer guide on building or reusing declarative agents for Copilot plugins rather than configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-reuse-mcp-servers",
+      "path": "/plugins/build-reuse-mcp-servers",
       "reason": "Developer guide on building or reusing MCP servers for Copilot plugins rather than configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-reuse-plugin",
+      "path": "/plugins/build-reuse-plugin",
       "reason": "Developer guide on assembling capabilities for a Copilot plugin before packaging, out of scope for Copilot Search administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-reuse-skills",
+      "path": "/plugins/build-reuse-skills",
       "reason": "Developer guide on building or reusing skill components for a Copilot plugin rather than configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/build-your-first-connector",
+      "path": "/plugins/build-your-first-connector",
       "reason": "Developer tutorial on coding a custom synced Copilot connector with Microsoft 365 Agents Toolkit, out of scope for Copilot Search administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/builder-guide",
+      "path": "/plugins/builder-guide",
       "reason": "Developer lifecycle guide for building plugins, custom engine agents, and Copilot apps, out of scope for Copilot Search administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/choose-plugin-components",
+      "path": "/plugins/choose-plugin-components",
       "reason": "Developer planning guide for selecting agents, skills, connectors, and MCP servers when building a Copilot plugin, unrelated to Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/code-interpreter",
+      "path": "/plugins/code-interpreter",
       "reason": "Developer guide on enabling the Code Interpreter capability in declarative agents, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/code-interpreter-security",
+      "path": "/plugins/code-interpreter-security",
       "reason": "Explains the sandbox security architecture of the Code Interpreter capability in Copilot agents, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/configure-plugin-mcp-servers",
+      "path": "/plugins/configure-plugin-mcp-servers",
       "reason": "Developer guide on configuring remote MCP servers in a Copilot app manifest rather than administering Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
@@ -15310,19 +15310,19 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/copilot-studio-experience",
+      "path": "/plugins/copilot-studio-experience",
       "reason": "Maker comparison guide between Agent Builder and Copilot Studio for authoring agents, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/copy-agent-to-copilot-studio",
+      "path": "/plugins/copy-agent-to-copilot-studio",
       "reason": "Maker guide on copying a declarative agent from Agent Builder into Copilot Studio rather than configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/cost-considerations",
+      "path": "/plugins/cost-considerations",
       "reason": "Solution planning guide on hosting, development, and licensing costs for custom Copilot plugins rather than configuring Copilot Search.",
       "at": "2026-11-18"
     },
@@ -15346,61 +15346,61 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/data-privacy-security",
+      "path": "/plugins/data-privacy-security",
       "reason": "Developer architecture guide on planning data flows and responsible AI validation for custom Copilot plugins rather than Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/debugging-agents-copilot-studio",
+      "path": "/plugins/debugging-agents-copilot-studio",
       "reason": "Developer guide on testing and debugging agents with Developer Mode in Copilot, out of scope for configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/debugging-agents-vscode",
+      "path": "/plugins/debugging-agents-vscode",
       "reason": "Developer guide on debugging agents in Visual Studio Code with Microsoft 365 Agents Toolkit, unrelated to Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-architecture",
+      "path": "/plugins/declarative-agent-architecture",
       "reason": "Developer architecture guide on declarative agent runtime and design constraints, out of scope for configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-best-practices",
+      "path": "/plugins/declarative-agent-best-practices",
       "reason": "Developer best-practices guide for authoring declarative agent instructions and actions, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-capabilities-ids",
+      "path": "/plugins/declarative-agent-capabilities-ids",
       "reason": "Developer reference on retrieving capability IDs for declarative agent manifests, unrelated to configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-connected-agent",
+      "path": "/plugins/declarative-agent-connected-agent",
       "reason": "Developer manifest guide for wiring connected worker agents into a declarative agent, unrelated to configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-document-interaction",
+      "path": "/plugins/declarative-agent-document-interaction",
       "reason": "Developer guide on interacting with open Office documents from a declarative agent, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-enable-feedback",
+      "path": "/plugins/declarative-agent-enable-feedback",
       "reason": "Developer guide on enabling user feedback in a declarative agent manifest rather than configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-instructions",
+      "path": "/plugins/declarative-agent-instructions",
       "reason": "Developer and maker guide on writing prompt instructions for custom declarative agents, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
@@ -15460,43 +15460,43 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-skills",
+      "path": "/plugins/declarative-agent-skills",
       "reason": "Developer guide on sandboxed skills and limits inside declarative agents, unrelated to configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agents-multi-environment",
+      "path": "/plugins/declarative-agents-multi-environment",
       "reason": "Developer guide on provisioning declarative agents across environments in Microsoft 365 Agents Toolkit, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-design-prompts",
+      "path": "/plugins/evaluation-design-prompts",
       "reason": "Developer guide on designing evaluation prompts for testing custom Copilot agents, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-multi-turn",
+      "path": "/plugins/evaluation-multi-turn",
       "reason": "Developer guide on evaluating multi-turn conversation quality in custom Copilot agents, unrelated to configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-quality-signals",
+      "path": "/plugins/evaluation-quality-signals",
       "reason": "Developer guide on deriving quality signals when evaluating custom Copilot agents, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-test-categories",
+      "path": "/plugins/evaluation-test-categories",
       "reason": "Developer guide on organizing evaluation test suites for custom Copilot agents, unrelated to configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-write-assertions",
+      "path": "/plugins/evaluation-write-assertions",
       "reason": "Developer guide on writing test-case assertions for evaluating custom Copilot agents, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
@@ -15520,31 +15520,31 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/image-generator",
+      "path": "/plugins/image-generator",
       "reason": "Developer guide on enabling the image generator capability inside declarative agent manifests, unrelated to Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/instructions-api-plugins",
+      "path": "/plugins/instructions-api-plugins",
       "reason": "Developer guide on writing instructions for declarative agents that call API plugins, unrelated to configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/integrate-test-plugin-components",
+      "path": "/plugins/integrate-test-plugin-components",
       "reason": "Developer guide on integration testing of plugin components prior to packaging, out of scope for Copilot Search administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/isv-publisher-guide",
+      "path": "/plugins/isv-publisher-guide",
       "reason": "ISV software publisher guide for building and publicly distributing commercial Copilot plugins, out of scope for tenant administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/knowledge-sources",
+      "path": "/plugins/knowledge-sources",
       "reason": "Developer guide on adding knowledge sources to custom declarative agents, not configuring tenant Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
@@ -15556,7 +15556,7 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/localize-agents",
+      "path": "/plugins/localize-agents",
       "reason": "Developer guide on localizing custom agents into multiple languages rather than configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
@@ -15568,19 +15568,19 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/openapi-document-guidance",
+      "path": "/plugins/openapi-document-guidance",
       "reason": "Developer guide on authoring OpenAPI specifications for Copilot API plugins, out of scope for configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/optimize-content-retrieval",
+      "path": "/plugins/optimize-content-retrieval",
       "reason": "Agent builder guide on tuning how custom Copilot agents retrieve SharePoint content rather than administering tenant Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/orchestrator",
+      "path": "/plugins/orchestrator",
       "reason": "Developer architecture guide on how plugin descriptions and agent instructions affect orchestrator action selection, unrelated to Copilot Search.",
       "at": "2026-11-18"
     },
@@ -15592,7 +15592,7 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/overview-copilot-connector",
+      "path": "/plugins/overview-copilot-connector",
       "reason": "Developer extensibility overview of Copilot connectors rather than administrative configuration of Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
@@ -15604,7 +15604,7 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/overview-declarative-agent",
+      "path": "/plugins/overview-declarative-agent",
       "reason": "Developer overview of building declarative agents for Copilot plugins rather than configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
@@ -15616,97 +15616,97 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/overview-plugins",
+      "path": "/plugins/overview-plugins",
       "reason": "Developer overview of adding custom actions to declarative agents with MCP and API plugins, unrelated to Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/overview-typespec",
+      "path": "/plugins/overview-typespec",
       "reason": "Developer overview of the TypeSpec domain-specific language for authoring agents and API plugins, unrelated to Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/package-plugin",
+      "path": "/plugins/package-plugin",
       "reason": "Developer guide on packaging versioned plugin artifacts for testing, out of scope for Microsoft 365 Copilot Search administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/planning-guide",
+      "path": "/plugins/planning-guide",
       "reason": "Developer planning guide for scoping users, outcomes, and requirements of a custom Copilot plugin rather than Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication",
+      "path": "/plugins/plugin-authentication",
       "reason": "Developer guide on configuring authentication for MCP and API plugins in agents, out of scope for configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-api-key",
+      "path": "/plugins/plugin-authentication-api-key",
       "reason": "Developer guide on configuring API key authentication for custom API plugins, out of scope for Copilot Search administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-dynamic-client-registration",
+      "path": "/plugins/plugin-authentication-dynamic-client-registration",
       "reason": "Developer guide on configuring OAuth dynamic client registration for MCP plugins, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-entra-sso",
+      "path": "/plugins/plugin-authentication-entra-sso",
       "reason": "Developer guide on configuring Microsoft Entra SSO for custom MCP and API plugins rather than Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-none",
+      "path": "/plugins/plugin-authentication-none",
       "reason": "Developer guide on configuring anonymous authentication for MCP and API plugins, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-oauth",
+      "path": "/plugins/plugin-authentication-oauth",
       "reason": "Developer guide on configuring OAuth 2.0 authorization code flow for MCP and API plugins, unrelated to Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-troubleshooting",
+      "path": "/plugins/plugin-authentication-troubleshooting",
       "reason": "Developer troubleshooting guide for MCP and API plugin authentication failures, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-ci-cd",
+      "path": "/plugins/plugin-ci-cd",
       "reason": "DevOps guide on integrating Work IQ Dev Tools into pull-request CI/CD pipelines for plugins, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-citations",
+      "path": "/plugins/plugin-citations",
       "reason": "Developer guide on response semantics for rendering clickable citations in MCP and API plugins, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-confirmation-prompts",
+      "path": "/plugins/plugin-confirmation-prompts",
       "reason": "Developer guide on customizing user confirmation prompts in MCP and API plugins, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-debug-local",
+      "path": "/plugins/plugin-debug-local",
       "reason": "Developer guide on debugging local MCP servers and API plugins with Copilot, out of scope for tenant administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-dynamic-tool-discovery",
+      "path": "/plugins/plugin-dynamic-tool-discovery",
       "reason": "Developer guide on runtime dynamic tool discovery for MCP plugins in declarative agents, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
@@ -15736,79 +15736,79 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-mcp-apps",
+      "path": "/plugins/plugin-mcp-apps",
       "reason": "Developer guide on building interactive UI widgets for declarative agents using MCP Apps, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-mcp-apps-lob-design-principles",
+      "path": "/plugins/plugin-mcp-apps-lob-design-principles",
       "reason": "Developer architecture guide on designing line-of-business MCP apps for Copilot, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-mcp-apps-troubleshooting",
+      "path": "/plugins/plugin-mcp-apps-troubleshooting",
       "reason": "Developer debugging guide for MCP app widget rendering and tool discovery errors, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-mcp-apps-ui-guidelines",
+      "path": "/plugins/plugin-mcp-apps-ui-guidelines",
       "reason": "Developer UI design guidelines for interactive MCP app widgets in declarative agents, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-type-connectors",
+      "path": "/plugins/plugin-type-connectors",
       "reason": "Developer planning guide on bundling Copilot connectors inside a plugin package rather than configuring tenant Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-type-mcp-servers",
+      "path": "/plugins/plugin-type-mcp-servers",
       "reason": "Developer architecture guide on integrating MCP servers into custom Copilot plugins, unrelated to tenant Copilot Search configuration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugin-type-skills",
+      "path": "/plugins/plugin-type-skills",
       "reason": "Developer planning guide on packaging reusable skills inside a Copilot plugin rather than configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/plugins-overview",
+      "path": "/plugins/overview",
       "reason": "Developer introduction to Microsoft 365 Copilot plugins rather than administrative configuration of Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/prerequisites",
+      "path": "/plugins/prerequisites",
       "reason": "Developer environment setup guide for building Microsoft 365 Copilot plugin components rather than configuring Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/publish",
+      "path": "/plugins/publish",
       "reason": "Developer guide on choosing publishing channels for a tested Copilot plugin package, out of scope for Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/publish-plugin-organization",
+      "path": "/plugins/publish-plugin-organization",
       "reason": "Developer guide on publishing a tested Copilot plugin package to an organization catalog, unrelated to Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/publish-plugin-publicly",
+      "path": "/plugins/publish-plugin-publicly",
       "reason": "Partner Center publishing guide for distributing a Copilot plugin publicly on Microsoft Marketplace, out of scope for tenant administration.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/rai-validation",
+      "path": "/plugins/responsible-ai-validation",
       "reason": "Developer guide on responsible AI manifest and prompt validation checks for declarative agents, unrelated to configuring Copilot Search.",
       "at": "2026-11-18"
     },
@@ -15832,13 +15832,13 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/transparency-faq-declarative-agent",
+      "path": "/plugins/transparency-faq-declarative-agent",
       "reason": "Responsible AI transparency note for developers building declarative agents rather than configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/typespec-authentication",
+      "path": "/plugins/typespec-authentication",
       "reason": "Developer guide on configuring OAuth2, SSO, and API key authentication in TypeSpec agent code rather than Copilot Search.",
       "at": "2026-11-18"
     },
@@ -15856,7 +15856,7 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/typespec-scenarios",
+      "path": "/plugins/typespec-scenarios",
       "reason": "Developer code scenarios for building agents in TypeSpec rather than configuring Microsoft 365 Copilot Search.",
       "at": "2026-11-18"
     },
@@ -15868,7 +15868,7 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-microsoft-365-copilot-search",
-      "path": "/microsoft-365/copilot/extensibility/validate-plugin",
+      "path": "/plugins/validate-plugin",
       "reason": "Developer testing guide on sideloading and validating packaged Copilot plugins rather than configuring Copilot Search.",
       "at": "2026-11-18"
     },
@@ -16126,13 +16126,13 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/manage-copilot-user-experiences",
-      "path": "/microsoft-365/copilot/extensibility/planning-guide",
+      "path": "/plugins/planning-guide",
       "reason": "Developer planning guide for scoping and designing a custom Microsoft 365 Copilot plugin rather than administering Copilot user experiences.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/manage-copilot-user-experiences",
-      "path": "/microsoft-365/copilot/extensibility/plugin-mcp-apps-ui-guidelines",
+      "path": "/plugins/plugin-mcp-apps-ui-guidelines",
       "reason": "Developer UI design guidelines for building MCP apps inside declarative agents, not administrative management of Copilot user experiences.",
       "at": "2026-11-18"
     },
@@ -16210,7 +16210,7 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/manage-web-search-for-copilot-and-microsoft-365-copilot-chat",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents",
+      "path": "/plugins/agent-builder-share-manage-agents",
       "reason": "Covers maker workflows for sharing and maintaining agents created in Agent Builder rather than administering web search for Copilot.",
       "at": "2026-11-18"
     },
@@ -16294,19 +16294,19 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/manage-web-search-for-copilot-and-microsoft-365-copilot-chat",
-      "path": "/microsoft-365/copilot/extensibility/build-copilot-chat-skills",
+      "path": "/plugins/build-copilot-chat-skills",
       "reason": "Developer guide on authoring and packaging custom skills for Copilot Chat, unrelated to administering web search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/manage-web-search-for-copilot-and-microsoft-365-copilot-chat",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-knowledge",
+      "path": "/plugins/build-declarative-agents-add-knowledge",
       "reason": "Pro-code developer guide for configuring declarative agent knowledge sources in Microsoft 365 Agents Toolkit rather than administering tenant web search.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/manage-web-search-for-copilot-and-microsoft-365-copilot-chat",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-connected-agent",
+      "path": "/plugins/declarative-agent-connected-agent",
       "reason": "Developer guide on configuring worker_agents in a declarative agent manifest, out of scope for tenant web search administration.",
       "at": "2026-11-18"
     },
@@ -16462,7 +16462,7 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/overview-typespec",
+      "path": "/plugins/overview-typespec",
       "reason": "Introduces TypeSpec, a pro-code developer domain-specific language for authoring manifests and API plugins rather than an administrative concept.",
       "at": "2026-11-18"
     },
@@ -16624,7 +16624,7 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-agent-owners",
-      "path": "/microsoft-365/copilot/extensibility/monitor-plugin",
+      "path": "/plugins/monitor-plugin",
       "reason": "Developer-oriented guide on monitoring custom Copilot plugin telemetry and assigning issue triage rather than administering agent owners.",
       "at": "2026-11-18"
     },
@@ -17428,7 +17428,7 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/agent-essentials/agent-policies/agent-submit-marketplace",
+      "path": "/microsoft-agent-365/developer/submit-agent-partner-center",
       "reason": "Publisher guide on submitting agents to the external Microsoft Commercial Marketplace rather than managing tenant tools in Agent 365.",
       "at": "2026-11-18"
     },
@@ -17482,193 +17482,193 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/adaptive-card-dialog-box",
+      "path": "/plugins/adaptive-card-dialog-box",
       "reason": "Developer guide on adding API-invoking dialog boxes to Adaptive Card templates in declarative agents.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/adaptive-card-edits",
+      "path": "/plugins/adaptive-card-edits",
       "reason": "Developer guide on coding inline Adaptive Card modal edits in declarative agents.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder",
+      "path": "/plugins/agent-builder",
       "reason": "Maker overview of authoring declarative agents in Agent Builder rather than administering tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-add-knowledge",
+      "path": "/plugins/agent-builder-add-knowledge",
       "reason": "Maker guide on attaching knowledge sources to declarative agents in Agent Builder.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-build-agents",
+      "path": "/plugins/agent-builder-build-agents",
       "reason": "Maker guide on authoring declarative agents in Agent Builder rather than administering tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-monitor-agents",
+      "path": "/plugins/agent-builder-monitor-agents",
       "reason": "Maker guide on viewing agent usage and feedback inside Agent Builder rather than managing tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-publication-privacy-terms-of-use",
+      "path": "/plugins/agent-builder-publication-privacy-terms-of-use",
       "reason": "Maker guide on providing privacy statement and terms-of-use links when submitting an Agent Builder agent.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-submit-to-org-catalog",
+      "path": "/plugins/agent-builder-submit-to-org-catalog",
       "reason": "Maker guide on submitting an Agent Builder agent to the organization catalog rather than administering tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-icon-management",
+      "path": "/plugins/agent-icon-management",
       "reason": "Visual design specifications for agent icons in Microsoft 365 app stores rather than managing tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-ai-learning-advisor",
+      "path": "/plugins/agent-template-ai-learning-advisor",
       "reason": "Maker guide on building a declarative agent from the AI Learning Advisor template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-career-coach",
+      "path": "/plugins/agent-template-career-coach",
       "reason": "Maker guide on creating a declarative agent from the Career Coach template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-corporate-communications",
+      "path": "/plugins/agent-template-corporate-communications",
       "reason": "Maker guide on creating a declarative agent from the Corporate Communications Crafter template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-customer-insight",
+      "path": "/plugins/agent-template-customer-insight",
       "reason": "Maker guide on creating a declarative agent from the Customer Insights template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-executive-briefing",
+      "path": "/plugins/agent-template-executive-brief",
       "reason": "Maker guide on building a declarative agent from the Executive Briefing Agent template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-idea-coach",
+      "path": "/plugins/agent-template-idea-coach",
       "reason": "Maker guide on creating a declarative agent from the Idea Coach template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-interview-questions",
+      "path": "/plugins/agent-template-interview-questions",
       "reason": "Maker guide on creating a declarative agent from the Interview Question Assistant template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-learning-coach",
+      "path": "/plugins/agent-template-learning-coach",
       "reason": "Maker guide on creating a declarative agent from the Learning Coach template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-meeting-coach",
+      "path": "/plugins/agent-template-meeting-coach",
       "reason": "Maker guide on creating a declarative agent from the Meeting Coach template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-my-company-policy",
+      "path": "/plugins/agent-template-my-company-policy",
       "reason": "Maker guide on building a declarative agent from the My Company Policy template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-personal-news-digest",
+      "path": "/plugins/agent-template-personal-news-digest",
       "reason": "Maker guide on building a declarative agent from the Personal News Digest template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-plan-my-day",
+      "path": "/plugins/agent-template-plan-my-day",
       "reason": "Maker guide on building a declarative agent from the Plan My Day template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-project-delta-digest",
+      "path": "/plugins/agent-template-project-delta-digest",
       "reason": "Maker guide on building a declarative agent from the Project Delta Digest template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-prompt-coach",
+      "path": "/plugins/agent-template-prompt-coach",
       "reason": "Maker guide on creating a declarative agent from the Prompt Coach template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-quiz-tutor",
+      "path": "/plugins/agent-template-quiz-tutor",
       "reason": "Maker guide on creating a declarative agent from the Quiz Tutor template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-rfp-assistant",
+      "path": "/plugins/agent-template-request-for-proposal-assistant",
       "reason": "Maker guide on creating a declarative agent from the RFP Generator template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-scrum-assistant",
+      "path": "/plugins/agent-template-scrum-assistant",
       "reason": "Maker guide on creating a declarative agent from the Scrum Assistant template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-sme-finder",
+      "path": "/plugins/agent-template-expert-finder",
       "reason": "Maker guide on building a declarative agent from the SME Finder template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-status-update-agent",
+      "path": "/plugins/agent-template-status-update-agent",
       "reason": "Maker guide on building a declarative agent from the Status Update Agent template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-text-translator",
+      "path": "/plugins/agent-template-text-translator",
       "reason": "Maker guide on creating a declarative agent from the Text Translator template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-writing-coach",
+      "path": "/plugins/agent-template-writing-coach",
       "reason": "Maker guide on creating a declarative agent from the Writing Coach template.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-templates-overview",
+      "path": "/plugins/agent-templates-overview",
       "reason": "Maker overview of starting declarative agents from Agent Builder templates rather than managing tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agents-overview",
+      "path": "/plugins/agents-overview",
       "reason": "Builder comparison of declarative and custom engine agents rather than administering tools in Agent 365.",
       "at": "2026-11-18"
     },
@@ -17692,91 +17692,91 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/build-api-plugins-typespec",
+      "path": "/plugins/build-api-plugins-typespec",
       "reason": "Developer guide on building API plugins with TypeSpec for Microsoft 365 Copilot.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents",
+      "path": "/plugins/build-declarative-agents",
       "reason": "Developer tutorial on authoring declarative agents with JSON manifests in Microsoft 365 Agents Toolkit.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-capabilities",
+      "path": "/plugins/build-declarative-agents-add-capabilities",
       "reason": "Developer guide on coding capabilities and API plugins into declarative agents with Microsoft 365 Agents Toolkit.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-custom-skills",
+      "path": "/plugins/build-declarative-agents-add-custom-skills",
       "reason": "Developer CLI and Visual Studio Code guide on packaging skills inside a declarative agent with Microsoft 365 Agents Toolkit.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-knowledge",
+      "path": "/plugins/build-declarative-agents-add-knowledge",
       "reason": "Developer guide on adding knowledge sources to declarative agents in Microsoft 365 Agents Toolkit.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-customize-behavior",
+      "path": "/plugins/build-declarative-agents-customize-behavior",
       "reason": "Developer guide on authoring instructions and conversation starters in Microsoft 365 Agents Toolkit.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-typespec",
+      "path": "/plugins/build-declarative-agents-typespec",
       "reason": "Developer tutorial on building declarative agents with TypeSpec and Microsoft 365 Agents Toolkit.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/build-mcp-plugins",
+      "path": "/plugins/build-mcp-plugins",
       "reason": "Developer guide on wrapping an MCP server as a declarative agent plugin with Microsoft 365 Agents Toolkit.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/build-reuse-declarative-agents",
+      "path": "/plugins/build-reuse-declarative-agents",
       "reason": "Developer guide on building or reusing declarative agents for Microsoft 365 Copilot plugins.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/build-reuse-mcp-servers",
+      "path": "/plugins/build-reuse-mcp-servers",
       "reason": "Developer guide on building or reusing MCP servers when developing a Microsoft 365 Copilot plugin.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/build-your-first-connector",
+      "path": "/plugins/build-your-first-connector",
       "reason": "Developer tutorial on coding a synced Copilot connector component with Microsoft 365 Agents Toolkit.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/builder-guide",
+      "path": "/plugins/builder-guide",
       "reason": "Developer lifecycle guide for building Microsoft 365 Copilot plugins rather than administering tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/choose-plugin-components",
+      "path": "/plugins/choose-plugin-components",
       "reason": "Builder planning guide on selecting components to author or reuse when developing a Microsoft 365 Copilot plugin.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/code-interpreter",
+      "path": "/plugins/code-interpreter",
       "reason": "Developer guide on enabling the code interpreter capability inside declarative agent manifests.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/configure-plugin-mcp-servers",
+      "path": "/plugins/configure-plugin-mcp-servers",
       "reason": "Developer guide on configuring remote MCP servers inside the Microsoft 365 app manifest.",
       "at": "2026-11-18"
     },
@@ -17794,13 +17794,13 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/copilot-studio-experience",
+      "path": "/plugins/copilot-studio-experience",
       "reason": "Maker comparison of authoring needs between Agent Builder and Copilot Studio rather than managing tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/copy-agent-to-copilot-studio",
+      "path": "/plugins/copy-agent-to-copilot-studio",
       "reason": "Maker guide on copying a declarative agent from Agent Builder into Copilot Studio.",
       "at": "2026-11-18"
     },
@@ -17824,55 +17824,55 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/debugging-agents-copilot-studio",
+      "path": "/plugins/debugging-agents-copilot-studio",
       "reason": "Builder guide on testing and debugging agent action selection in Developer Mode rather than administering tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/debugging-agents-vscode",
+      "path": "/plugins/debugging-agents-vscode",
       "reason": "Developer guide on debugging action selection in Microsoft 365 Agents Toolkit developer mode.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-architecture",
+      "path": "/plugins/declarative-agent-architecture",
       "reason": "Developer architecture overview of declarative agent runtime and design constraints rather than managing tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-best-practices",
+      "path": "/plugins/declarative-agent-best-practices",
       "reason": "Developer authoring best practices for declarative agent instructions and actions rather than administering tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-capabilities-ids",
+      "path": "/plugins/declarative-agent-capabilities-ids",
       "reason": "Developer reference for looking up capability IDs in declarative agent JSON manifests.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-connected-agent",
+      "path": "/plugins/declarative-agent-connected-agent",
       "reason": "Developer manifest guide on declaring connected worker_agents for multi-agent interaction.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-document-interaction",
+      "path": "/plugins/declarative-agent-document-interaction",
       "reason": "Developer guide on interacting with documents inside Microsoft 365 apps from a declarative agent.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-enable-feedback",
+      "path": "/plugins/declarative-agent-enable-feedback",
       "reason": "Developer manifest guide on enabling user feedback prompts in declarative agents.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-instructions",
+      "path": "/plugins/declarative-agent-instructions",
       "reason": "Builder guide on writing effective system instructions for declarative agents.",
       "at": "2026-11-18"
     },
@@ -17932,37 +17932,37 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agents-multi-environment",
+      "path": "/plugins/declarative-agents-multi-environment",
       "reason": "Developer guide on using environment files in Microsoft 365 Agents Toolkit across staging environments.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-design-prompts",
+      "path": "/plugins/evaluation-design-prompts",
       "reason": "Developer testing guide on designing evaluation prompts for Copilot agent test suites.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-multi-turn",
+      "path": "/plugins/evaluation-multi-turn",
       "reason": "Developer testing guide on running multi-turn conversation evaluations for Copilot agents.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-quality-signals",
+      "path": "/plugins/evaluation-quality-signals",
       "reason": "Developer testing guide on deriving quality signals during Copilot agent evaluation runs rather than managing tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-test-categories",
+      "path": "/plugins/evaluation-test-categories",
       "reason": "Developer testing guide on structuring evaluation test categories for Copilot agents.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-write-assertions",
+      "path": "/plugins/evaluation-write-assertions",
       "reason": "Developer testing guide on writing assertions for Copilot agent evaluation test cases.",
       "at": "2026-11-18"
     },
@@ -17974,31 +17974,31 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/image-generator",
+      "path": "/plugins/image-generator",
       "reason": "Developer guide on adding the image generator capability to declarative agent manifests.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/instructions-api-plugins",
+      "path": "/plugins/instructions-api-plugins",
       "reason": "Builder guide on authoring system instructions for declarative agents that call API plugins rather than administering tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/integrate-test-plugin-components",
+      "path": "/plugins/integrate-test-plugin-components",
       "reason": "Developer integration testing checklist for packaging Microsoft 365 Copilot plugin components.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/knowledge-sources",
+      "path": "/plugins/knowledge-sources",
       "reason": "Builder guide on adding knowledge sources to declarative agents rather than administering tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/localize-agents",
+      "path": "/plugins/localize-agents",
       "reason": "Developer guide on adding multi-language localization strings to agent manifests.",
       "at": "2026-11-18"
     },
@@ -18010,19 +18010,19 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/openapi-document-guidance",
+      "path": "/plugins/openapi-document-guidance",
       "reason": "Developer guide on writing OpenAPI specifications for custom Copilot API plugins.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/optimize-content-retrieval",
+      "path": "/plugins/optimize-content-retrieval",
       "reason": "Builder guide on optimizing SharePoint content retrieval for declarative agents rather than managing tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/orchestrator",
+      "path": "/plugins/orchestrator",
       "reason": "Developer guide on writing plugin descriptions and tool definitions for the Copilot orchestrator rather than managing tools in Agent 365.",
       "at": "2026-11-18"
     },
@@ -18040,109 +18040,109 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/overview-declarative-agent",
+      "path": "/plugins/overview-declarative-agent",
       "reason": "Builder overview of designing declarative agents for plugins rather than administering tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/overview-plugins",
+      "path": "/plugins/overview-plugins",
       "reason": "Builder conceptual overview of adding custom actions with MCP and API plugins rather than administering tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/overview-typespec",
+      "path": "/plugins/overview-typespec",
       "reason": "Developer overview of the TypeSpec domain-specific language for coding declarative agents and API plugins.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication",
+      "path": "/plugins/plugin-authentication",
       "reason": "Developer guide on configuring authentication in MCP and API plugins when authoring agents.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-api-key",
+      "path": "/plugins/plugin-authentication-api-key",
       "reason": "Developer guide on configuring API key authentication for custom API plugins.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-dynamic-client-registration",
+      "path": "/plugins/plugin-authentication-dynamic-client-registration",
       "reason": "Developer guide on configuring dynamic client registration for custom MCP plugins.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-entra-sso",
+      "path": "/plugins/plugin-authentication-entra-sso",
       "reason": "Developer guide on configuring Microsoft Entra single sign-on for custom MCP and API plugins.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-none",
+      "path": "/plugins/plugin-authentication-none",
       "reason": "Developer guide on configuring anonymous access in MCP and API plugin manifests.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-oauth",
+      "path": "/plugins/plugin-authentication-oauth",
       "reason": "Developer guide on configuring OAuth 2.0 authorization code flow in custom MCP and API plugins.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-troubleshooting",
+      "path": "/plugins/plugin-authentication-troubleshooting",
       "reason": "Developer troubleshooting guide for custom MCP and API plugin authentication errors.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/plugin-ci-cd",
+      "path": "/plugins/plugin-ci-cd",
       "reason": "Developer DevOps guide on running Work IQ Dev Tools validation in CI/CD pipelines.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/plugin-citations",
+      "path": "/plugins/plugin-citations",
       "reason": "Developer manifest guide on configuring response semantics for clickable plugin citations in Microsoft 365 Copilot.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/plugin-dynamic-tool-discovery",
+      "path": "/plugins/plugin-dynamic-tool-discovery",
       "reason": "Developer extensibility guide on enabling runtime MCP tool resolution in declarative agent manifests rather than administering tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/plugin-mcp-apps",
+      "path": "/plugins/plugin-mcp-apps",
       "reason": "Developer coding guide on building interactive UI widgets in declarative agents with the MCP Apps SDK.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/plugin-mcp-apps-troubleshooting",
+      "path": "/plugins/plugin-mcp-apps-troubleshooting",
       "reason": "Developer troubleshooting guide for interactive MCP app UI widget rendering and discovery issues.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/plugin-mcp-apps-ui-guidelines",
+      "path": "/plugins/plugin-mcp-apps-ui-guidelines",
       "reason": "Developer UI design guidelines for building interactive MCP app widgets in Microsoft 365 Copilot.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/prerequisites",
+      "path": "/plugins/prerequisites",
       "reason": "Developer workstation setup guide for authoring Microsoft 365 Copilot plugins rather than managing tools in Agent 365.",
       "at": "2026-11-18"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/rai-validation",
+      "path": "/plugins/responsible-ai-validation",
       "reason": "Developer reference on automated Responsible AI validation checks during manifest validation rather than managing tools in Agent 365.",
       "at": "2026-11-18"
     },
@@ -18154,7 +18154,7 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/transparency-faq-declarative-agent",
+      "path": "/plugins/transparency-faq-declarative-agent",
       "reason": "Builder Responsible AI and transparency FAQ for declarative agents rather than managing tools in Agent 365.",
       "at": "2026-11-18"
     },
@@ -18172,7 +18172,7 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/implement-and-manage-agents-in-microsoft-365-and-agent-365/manage-tools-in-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/typespec-scenarios",
+      "path": "/plugins/typespec-scenarios",
       "reason": "Developer TypeSpec coding scenarios for building declarative agents.",
       "at": "2026-11-18"
     },
@@ -18520,7 +18520,7 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/monitor-ai-services-in-microsoft-365/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/plugins-overview",
+      "path": "/plugins/overview",
       "reason": "Developer overview explaining what Microsoft 365 Copilot plugins are and how to build them, unrelated to monitoring AI costs, usage, or health.",
       "at": "2026-11-18"
     },
@@ -18616,7 +18616,7 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/secure-and-govern-agents-by-using-agent-365/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder",
+      "path": "/plugins/agent-builder",
       "reason": "Maker-oriented guide on building declarative agents with Agent Builder rather than securing and governing agents in Agent 365.",
       "at": "2026-11-18"
     },
@@ -18646,7 +18646,7 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/secure-and-govern-agents-by-using-agent-365/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/overview-typespec",
+      "path": "/plugins/overview-typespec",
       "reason": "Developer overview of the TypeSpec language for authoring declarative agents and API plugins, out of scope for Agent 365 administration.",
       "at": "2026-11-18"
     },
@@ -18700,7 +18700,7 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/secure-and-govern-agents-by-using-agent-365/monitor-agent-activity-by-using-agent-365",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-monitor-agents",
+      "path": "/plugins/agent-builder-monitor-agents",
       "reason": "Written for individual makers reviewing usage and feedback inside Agent Builder for agents they authored, not tenant-wide monitoring in Agent 365.",
       "at": "2026-11-18"
     },

@@ -1540,7 +1540,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/copilot/extensibility/overview-copilot-connector"
+                    "path": "/plugins/overview-copilot-connector"
                   },
                   "title": "Microsoft 365 Copilot connectors overview",
                   "class": "core",
@@ -1698,7 +1698,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/copilot/extensibility/plugin-type-connectors"
+                    "path": "/plugins/plugin-type-connectors"
                   },
                   "title": "Copilot connectors as plugin capabilities",
                   "class": "supporting",
@@ -2450,7 +2450,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/copilot/extensibility/copy-agent-to-copilot-studio"
+                    "path": "/plugins/copy-agent-to-copilot-studio"
                   },
                   "title": "Copy an agent from Agent Builder to Copilot Studio",
                   "class": "core",
@@ -2481,7 +2481,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/copilot/extensibility/copilot-studio-experience"
+                    "path": "/plugins/copilot-studio-experience"
                   },
                   "title": "Choose between Agent Builder and Copilot Studio to build your agent",
                   "class": "supporting",
@@ -2926,7 +2926,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/copilot/extensibility/evaluation-design-prompts"
+                    "path": "/plugins/evaluation-design-prompts"
                   },
                   "title": "Design evaluation prompts for Copilot agent evaluation",
                   "class": "supporting",
@@ -2942,7 +2942,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/copilot/extensibility/evaluation-test-categories"
+                    "path": "/plugins/evaluation-test-categories"
                   },
                   "title": "Organize test categories and iterate on Copilot agent evaluation",
                   "class": "supporting",
@@ -2958,7 +2958,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/copilot/extensibility/evaluation-write-assertions"
+                    "path": "/plugins/evaluation-write-assertions"
                   },
                   "title": "Write assertions for Copilot agent evaluation",
                   "class": "supporting",
@@ -4375,55 +4375,55 @@
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/add-tools-to-agents/configure-mcp-tools",
-      "path": "/microsoft-365/copilot/extensibility/build-reuse-mcp-servers",
+      "path": "/plugins/build-reuse-mcp-servers",
       "reason": "Builds or reuses MCP servers for a Microsoft 365 Copilot plugin, a different product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/add-tools-to-agents/configure-mcp-tools",
-      "path": "/microsoft-365/copilot/extensibility/configure-plugin-mcp-servers",
+      "path": "/plugins/configure-plugin-mcp-servers",
       "reason": "Configures remote MCP servers for Microsoft 365 Copilot plugins, a different product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/add-tools-to-agents/configure-mcp-tools",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication",
+      "path": "/plugins/plugin-authentication",
       "reason": "Authentication for MCP and API plugins in Microsoft 365 Copilot agents; a neighbouring topic in another product.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/add-tools-to-agents/configure-mcp-tools",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-dynamic-client-registration",
+      "path": "/plugins/plugin-authentication-dynamic-client-registration",
       "reason": "Dynamic client registration for Microsoft 365 Copilot plugins, a different product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/add-tools-to-agents/configure-mcp-tools",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-entra-sso",
+      "path": "/plugins/plugin-authentication-entra-sso",
       "reason": "Microsoft Entra single sign-on for Microsoft 365 Copilot plugins, a different product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/add-tools-to-agents/configure-mcp-tools",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-none",
+      "path": "/plugins/plugin-authentication-none",
       "reason": "Anonymous access for Microsoft 365 Copilot plugins, a different product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/add-tools-to-agents/configure-mcp-tools",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-oauth",
+      "path": "/plugins/plugin-authentication-oauth",
       "reason": "OAuth 2.0 for Microsoft 365 Copilot plugins, a different product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/add-tools-to-agents/configure-mcp-tools",
-      "path": "/microsoft-365/copilot/extensibility/plugin-dynamic-tool-discovery",
+      "path": "/plugins/plugin-dynamic-tool-discovery",
       "reason": "Dynamic tool discovery for Microsoft 365 Copilot plugins, a different product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/add-tools-to-agents/configure-mcp-tools",
-      "path": "/microsoft-365/copilot/extensibility/plugin-mcp-apps-troubleshooting",
+      "path": "/plugins/plugin-mcp-apps-troubleshooting",
       "reason": "Troubleshooting MCP apps in Microsoft 365 Copilot, a different product area.",
       "at": "2026-11-09"
     },
@@ -4501,13 +4501,13 @@
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder",
+      "path": "/plugins/agent-builder",
       "reason": "Building declarative agents with Agent Builder is a procedure for another product.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-overview",
+      "path": "/plugins/evaluations-cli-overview",
       "reason": "Command-line evaluation of Microsoft 365 agents; a testing tool, not base theory for this group.",
       "at": "2026-11-09"
     },
@@ -4549,13 +4549,13 @@
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/design-multi-agent-solutions-in-copilot-studio",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agents-multi-environment",
+      "path": "/plugins/declarative-agents-multi-environment",
       "reason": "Environment management for declarative agents in another product, Microsoft 365 Agents Toolkit.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/design-multi-agent-solutions-in-copilot-studio",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-multi-turn",
+      "path": "/plugins/evaluation-multi-turn",
       "reason": "Evaluation of Microsoft 365 Copilot agents, a different product area and a later testing step.",
       "at": "2026-11-09"
     },
@@ -6055,13 +6055,13 @@
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-foundry-agent",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-get-env-values",
+      "path": "/plugins/evaluations-cli-get-env-values",
       "reason": "Finds environment values for the M365 Copilot evaluations CLI, a developer task for another product.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-foundry-agent",
-      "path": "/microsoft-365/copilot/extensibility/integrate-test-plugin-components",
+      "path": "/plugins/integrate-test-plugin-components",
       "reason": "Integrates and tests Microsoft 365 Copilot plugin components, a different product from a Foundry agent.",
       "at": "2026-11-09"
     },
@@ -6133,19 +6133,19 @@
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-an-existing-agent-in-copilot-studio",
-      "path": "/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-availability",
+      "path": "/microsoft-agent-365/admin/agent-details",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-an-existing-agent-in-copilot-studio",
-      "path": "/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-copilot-studio-requested",
+      "path": "/microsoft-agent-365/admin/agent-requests",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-an-existing-agent-in-copilot-studio",
-      "path": "/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-deploy",
+      "path": "/microsoft-agent-365/admin/agent-registry-overview",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
@@ -6253,19 +6253,19 @@
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-an-existing-agent-in-copilot-studio",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-custom-skills",
+      "path": "/plugins/build-declarative-agents-add-custom-skills",
       "reason": "Adds skills to a declarative agent built with the Microsoft 365 Agents Toolkit; a different product and job.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-an-existing-agent-in-copilot-studio",
-      "path": "/microsoft-365/copilot/extensibility/choose-plugin-development-tools",
+      "path": "/plugins/choose-plugin-development-tools",
       "reason": "Compares development tools for Microsoft 365 Copilot plugins; a tool choice for another product.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-an-existing-agent-in-copilot-studio",
-      "path": "/microsoft-365/copilot/extensibility/debugging-agents-copilot-studio",
+      "path": "/plugins/debugging-agents-copilot-studio",
       "reason": "Debugging agents in Microsoft 365 Copilot developer mode; a Microsoft 365 testing topic.",
       "at": "2026-11-09"
     },
@@ -6277,7 +6277,7 @@
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-an-existing-agent-in-copilot-studio",
-      "path": "/microsoft-365/copilot/extensibility/integrate-test-plugin-components",
+      "path": "/plugins/integrate-test-plugin-components",
       "reason": "Testing Microsoft 365 Copilot plugin components; a plugin packaging topic, not integrating an existing Copilot Studio agent.",
       "at": "2026-11-09"
     },
@@ -8329,61 +8329,61 @@
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
+      "path": "/plugins/build-connectors-with-people-data",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-knowledge",
+      "path": "/plugins/build-declarative-agents-add-knowledge",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/build-reuse-connectors",
+      "path": "/plugins/build-reuse-connectors",
       "reason": "Developer guide to building or reusing connectors for a Microsoft 365 Copilot plugin, not connecting Copilot Studio agents to Copilot connectors.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/build-reuse-mcp-servers",
+      "path": "/plugins/build-reuse-mcp-servers",
       "reason": "Developer guide to building or reusing MCP servers for a Microsoft 365 Copilot plugin, a different role and product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/build-your-first-connector",
+      "path": "/plugins/build-your-first-connector",
       "reason": "A developer tutorial that builds a synced connector with the Microsoft 365 Agents Toolkit, written for a developer rather than the agent builder.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/choose-plugin-components",
+      "path": "/plugins/choose-plugin-components",
       "reason": "Helps a developer choose plugin components for a Microsoft 365 Copilot plugin, a different role and product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/connector-admin-delegation",
+      "path": "/plugins/connector-admin-delegation",
       "reason": "Explains how to delegate connector administration rights to AI administrators; an administrator's task, not the agent builder's.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-connected-agent",
+      "path": "/plugins/declarative-agent-connected-agent",
       "reason": "Declares connected worker agents in a declarative agent manifest, a different topic from connecting knowledge sources.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/integrate-test-plugin-components",
+      "path": "/plugins/integrate-test-plugin-components",
       "reason": "Integrates and tests plugin components before packaging, a developer step rather than connecting Copilot connectors.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
-      "path": "/microsoft-365/copilot/extensibility/plugin-citations",
+      "path": "/plugins/plugin-citations",
       "reason": "Shows response citations for Microsoft 365 Copilot plugins and MCP connectors, a different product surface from Copilot connectors in Copilot Studio.",
       "at": "2026-11-09"
     },
@@ -8935,19 +8935,19 @@
     },
     {
       "taskKey": "plan-and-configure-agent-solutions/configure-topics/configure-adaptive-cards",
-      "path": "/microsoft-365/copilot/extensibility/adaptive-card-dialog-box",
+      "path": "/plugins/adaptive-card-dialog-box",
       "reason": "Dialog boxes in declarative agent Adaptive Card templates for Microsoft 365 Copilot, a different product and still in preview.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "plan-and-configure-agent-solutions/configure-topics/configure-adaptive-cards",
-      "path": "/microsoft-365/copilot/extensibility/adaptive-card-edits",
+      "path": "/plugins/adaptive-card-edits",
       "reason": "Inline editing of Adaptive Card responses in Microsoft 365 Copilot agents, a different product.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "plan-and-configure-agent-solutions/configure-topics/configure-adaptive-cards",
-      "path": "/microsoft-365/copilot/extensibility/api-plugin-adaptive-cards",
+      "path": "/plugins/api-plugin-adaptive-cards",
       "reason": "Adaptive Card response templates for API plugins in Microsoft 365 Copilot, a different product.",
       "at": "2026-11-09"
     },
@@ -9127,7 +9127,7 @@
     },
     {
       "taskKey": "plan-and-configure-agent-solutions/configure-topics/manage-variables",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-get-env-values",
+      "path": "/plugins/evaluations-cli-get-env-values",
       "reason": "Environment values for the Agent Evaluations CLI, a developer tool.",
       "at": "2026-11-09"
     },
@@ -9175,7 +9175,7 @@
     },
     {
       "taskKey": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-overview",
+      "path": "/plugins/evaluation-overview",
       "reason": "Evaluation of declarative and custom engine agents for Microsoft 365 Copilot, not agent flows in Copilot Studio.",
       "at": "2026-11-09"
     },
@@ -9751,13 +9751,13 @@
     },
     {
       "taskKey": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/create-an-agent-flow",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-architecture",
+      "path": "/plugins/declarative-agent-architecture",
       "reason": "Declarative agents in Microsoft 365 Copilot; a different product.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/create-an-agent-flow",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-oauth",
+      "path": "/plugins/plugin-authentication-oauth",
       "reason": "OAuth for Microsoft 365 Copilot plugins; a different product.",
       "at": "2026-11-09"
     },
@@ -10039,7 +10039,7 @@
     },
     {
       "taskKey": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/monitor-agent-flows",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-monitor-agents",
+      "path": "/plugins/agent-builder-monitor-agents",
       "reason": "Monitoring agents built in Agent Builder for Microsoft 365 Copilot; a different product.",
       "at": "2026-11-09"
     },
@@ -10051,13 +10051,13 @@
     },
     {
       "taskKey": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/monitor-agent-flows",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-architecture",
+      "path": "/plugins/declarative-agent-architecture",
       "reason": "Declarative agent architecture in Microsoft 365 Copilot; a different product.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/monitor-agent-flows",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-oauth",
+      "path": "/plugins/plugin-authentication-oauth",
       "reason": "OAuth for Microsoft 365 Copilot plugins; a different product.",
       "at": "2026-11-09"
     },
@@ -10165,7 +10165,7 @@
     },
     {
       "taskKey": "plan-and-configure-agent-solutions/plan-an-agent-solution/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/overview-declarative-agent",
+      "path": "/plugins/overview-declarative-agent",
       "reason": "Declarative agents for Microsoft 365 Copilot; a different product area from Copilot Studio.",
       "at": "2026-11-09"
     },
@@ -10309,7 +10309,7 @@
     },
     {
       "taskKey": "plan-and-configure-agent-solutions/plan-an-agent-solution/evaluate-security-and-governance-considerations",
-      "path": "/microsoft-365/copilot/extensibility/data-privacy-security",
+      "path": "/plugins/data-privacy-security",
       "reason": "Data and privacy planning for a Microsoft 365 Copilot plugin, a different product area from Copilot Studio agents.",
       "at": "2026-11-09"
     },
@@ -10957,19 +10957,19 @@
     },
     {
       "taskKey": "plan-and-configure-agent-solutions/plan-an-agent-solution/plan-responsible-ai-strategy",
-      "path": "/microsoft-365/copilot/extensibility/data-privacy-security",
+      "path": "/plugins/data-privacy-security",
       "reason": "Data and security planning for a Microsoft 365 Copilot plugin; a different product.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "plan-and-configure-agent-solutions/plan-an-agent-solution/plan-responsible-ai-strategy",
-      "path": "/microsoft-365/copilot/extensibility/rai-validation",
+      "path": "/plugins/responsible-ai-validation",
       "reason": "Responsible AI validation checks for Microsoft 365 declarative agents, a different product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "plan-and-configure-agent-solutions/plan-an-agent-solution/plan-responsible-ai-strategy",
-      "path": "/microsoft-365/copilot/extensibility/transparency-faq-declarative-agent",
+      "path": "/plugins/transparency-faq-declarative-agent",
       "reason": "Transparency FAQ for declarative agents in Microsoft 365 Copilot; a different product.",
       "at": "2026-11-09"
     },
@@ -11323,91 +11323,91 @@
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-best-practices",
+      "path": "/plugins/declarative-agent-best-practices",
       "reason": "Best practices for building declarative agents in Microsoft 365 Copilot; a developer guide.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-design-prompts",
+      "path": "/plugins/evaluation-design-prompts",
       "reason": "A how-to for writing evaluation prompts for Microsoft 365 Copilot agents; a developer procedure.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-multi-turn",
+      "path": "/plugins/evaluation-multi-turn",
       "reason": "A developer how-to for multi-turn evaluations of Microsoft 365 Copilot agents.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-quality-signals",
+      "path": "/plugins/evaluation-quality-signals",
       "reason": "A developer how-to for quality signals of Microsoft 365 Copilot agent evaluations.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-test-categories",
+      "path": "/plugins/evaluation-test-categories",
       "reason": "Organising test suites for Microsoft 365 Copilot agents; a developer product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-write-assertions",
+      "path": "/plugins/evaluation-write-assertions",
       "reason": "A developer how-to for writing assertions in Microsoft 365 Copilot agent tests.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-create-tests",
+      "path": "/plugins/evaluations-cli-create-tests",
       "reason": "Dataset schema and test design for the Microsoft 365 Copilot evaluations CLI; a developer tool.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-custom-evaluators",
+      "path": "/plugins/evaluations-cli-custom-evaluators",
       "reason": "A developer how-to for custom evaluators in the Microsoft 365 Copilot CLI.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-evaluators",
+      "path": "/plugins/evaluations-cli-evaluators",
       "reason": "Reference of evaluator metrics for the Microsoft 365 Copilot evaluations CLI; a developer reference.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-get-env-values",
+      "path": "/plugins/evaluations-cli-get-env-values",
       "reason": "Finding environment values for the Microsoft 365 Copilot evaluations CLI; a setup step for a developer tool.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-overview",
+      "path": "/plugins/evaluations-cli-overview",
       "reason": "Overview of the Microsoft 365 Copilot Agent Evaluations CLI, a developer tool.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-reference",
+      "path": "/plugins/evaluations-cli-reference",
       "reason": "Command-line reference of the Microsoft 365 Copilot evaluations CLI.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-troubleshooting",
+      "path": "/plugins/evaluations-cli-troubleshooting",
       "reason": "Troubleshooting the Microsoft 365 Copilot evaluations CLI; a developer tool.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/overview-declarative-agent",
+      "path": "/plugins/overview-declarative-agent",
       "reason": "Declarative agents for Microsoft 365 Copilot are a developer product area, not Copilot Studio agent evaluation.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/transparency-faq-declarative-agent",
+      "path": "/plugins/transparency-faq-declarative-agent",
       "reason": "A transparency FAQ for declarative agents in Microsoft 365 Copilot; a responsible-AI document.",
       "at": "2026-11-09"
     },
@@ -11923,85 +11923,85 @@
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/choose-an-evaluation-method",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-best-practices",
+      "path": "/plugins/declarative-agent-best-practices",
       "reason": "Best practices for building declarative agents in Microsoft 365, a different product and role.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/choose-an-evaluation-method",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-design-prompts",
+      "path": "/plugins/evaluation-design-prompts",
       "reason": "Designing evaluation prompts is a test design step for Microsoft 365 Copilot agents, not choosing a method.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/choose-an-evaluation-method",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-multi-turn",
+      "path": "/plugins/evaluation-multi-turn",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/choose-an-evaluation-method",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-quality-signals",
+      "path": "/plugins/evaluation-quality-signals",
       "reason": "Deriving quality signals from evaluation results is a review task for Microsoft 365 Copilot agents.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/choose-an-evaluation-method",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-test-categories",
+      "path": "/plugins/evaluation-test-categories",
       "reason": "Organising test categories belongs to the test-set task, not choosing a method.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/choose-an-evaluation-method",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-write-assertions",
+      "path": "/plugins/evaluation-write-assertions",
       "reason": "Writing assertions is a test-case design step, not choosing an evaluation method.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/choose-an-evaluation-method",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-create-tests",
+      "path": "/plugins/evaluations-cli-create-tests",
       "reason": "Dataset schema and test design belongs to the test-set task, not choosing a method.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/choose-an-evaluation-method",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-custom-evaluators",
+      "path": "/plugins/evaluations-cli-custom-evaluators",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/choose-an-evaluation-method",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-evaluators",
+      "path": "/plugins/evaluations-cli-evaluators",
       "reason": "A reference of evaluator metrics for a command-line tool; a reference, not a method guide.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/choose-an-evaluation-method",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-get-env-values",
+      "path": "/plugins/evaluations-cli-get-env-values",
       "reason": "Finding environment variable values for a developer tool.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/choose-an-evaluation-method",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-overview",
+      "path": "/plugins/evaluations-cli-overview",
       "reason": "An overview of a developer evaluation CLI for Microsoft 365 Copilot agents.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/choose-an-evaluation-method",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-reference",
+      "path": "/plugins/evaluations-cli-reference",
       "reason": "A complete command reference for a developer tool.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/choose-an-evaluation-method",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-troubleshooting",
+      "path": "/plugins/evaluations-cli-troubleshooting",
       "reason": "Troubleshooting a command-line tool for Microsoft 365 Copilot agents.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/choose-an-evaluation-method",
-      "path": "/microsoft-365/copilot/extensibility/transparency-faq-declarative-agent",
+      "path": "/plugins/transparency-faq-declarative-agent",
       "reason": "A transparency FAQ for declarative agents, not a method guide.",
       "at": "2026-11-09"
     },
@@ -12163,67 +12163,67 @@
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "path": "/microsoft-365/copilot/extensibility/build-your-first-connector",
+      "path": "/plugins/build-your-first-connector",
       "reason": "Building a synced Microsoft 365 connector is a developer task.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "path": "/microsoft-365/copilot/extensibility/debugging-agents-copilot-studio",
+      "path": "/plugins/debugging-agents-copilot-studio",
       "reason": "Developer Mode debugging in Microsoft 365 Copilot is a developer tool, not building a test set.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "path": "/microsoft-365/copilot/extensibility/debugging-agents-vscode",
+      "path": "/plugins/debugging-agents-vscode",
       "reason": "Debugging agents in the Microsoft 365 Agents Toolkit is a developer task.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-multi-turn",
+      "path": "/plugins/evaluation-multi-turn",
       "reason": "Dropped on review: marked again after an earlier drop; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-overview",
+      "path": "/plugins/evaluations-cli-overview",
       "reason": "An overview of a command-line evaluation tool for Microsoft 365 Copilot agents, a developer tool in another product.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "path": "/microsoft-365/copilot/extensibility/improve-plugin",
+      "path": "/plugins/improve-plugin",
       "reason": "Improving and updating a plugin is a developer task in another product.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "path": "/microsoft-365/copilot/extensibility/integrate-test-plugin-components",
+      "path": "/plugins/integrate-test-plugin-components",
       "reason": "Testing plugin components before packaging is a developer task in another product.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "path": "/microsoft-365/copilot/extensibility/package-plugin",
+      "path": "/plugins/package-plugin",
       "reason": "Packaging a plugin for Microsoft 365 Copilot is a developer task.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "path": "/microsoft-365/copilot/extensibility/publish",
+      "path": "/plugins/publish",
       "reason": "Publishing or sharing a plugin is a deployment task.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "path": "/microsoft-365/copilot/extensibility/publish-plugin-organization",
+      "path": "/plugins/publish-plugin-organization",
       "reason": "Publishing a plugin to an organization is a deployment task.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "path": "/microsoft-365/copilot/extensibility/validate-plugin",
+      "path": "/plugins/validate-plugin",
       "reason": "Validating a plugin before publishing is a plugin packaging task.",
       "at": "2026-11-09"
     },
@@ -12361,7 +12361,7 @@
     },
     {
       "taskKey": "test-and-manage-agents/evaluate-agent-performance/review-test-results",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-design-prompts",
+      "path": "/plugins/evaluation-design-prompts",
       "reason": "Designing evaluation prompts for Microsoft 365 Copilot agents; a developer product area, not Copilot Studio results review.",
       "at": "2026-11-09"
     },
@@ -12403,7 +12403,7 @@
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder",
+      "path": "/plugins/agent-builder",
       "reason": "Agent Builder for Microsoft 365 Copilot is another product area.",
       "at": "2026-11-09"
     },
@@ -12415,13 +12415,13 @@
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-overview",
+      "path": "/plugins/evaluations-cli-overview",
       "reason": "The Agent Evaluations CLI is a Microsoft 365 Copilot tool.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/overview-typespec",
+      "path": "/plugins/overview-typespec",
       "reason": "TypeSpec for declarative agents is a Microsoft 365 Copilot topic.",
       "at": "2026-11-09"
     },
@@ -12613,79 +12613,79 @@
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/add-existing-agents-to-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/adaptive-card-dialog-box",
+      "path": "/plugins/adaptive-card-dialog-box",
       "reason": "Adaptive card dialogs for Microsoft 365 declarative agents is another product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/add-existing-agents-to-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-add-knowledge",
+      "path": "/plugins/agent-builder-add-knowledge",
       "reason": "Adding knowledge in Agent Builder is another product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/add-existing-agents-to-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-add-skills",
+      "path": "/plugins/agent-builder-add-skills",
       "reason": "Adding skills in Agent Builder is another product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/add-existing-agents-to-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-capabilities",
+      "path": "/plugins/build-declarative-agents-add-capabilities",
       "reason": "Capabilities for Microsoft 365 declarative agents is another product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/add-existing-agents-to-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-custom-skills",
+      "path": "/plugins/build-declarative-agents-add-custom-skills",
       "reason": "Adding skills to a Microsoft 365 declarative agent is another product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/add-existing-agents-to-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-knowledge",
+      "path": "/plugins/build-declarative-agents-add-knowledge",
       "reason": "Adding knowledge to a Microsoft 365 declarative agent is another product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/add-existing-agents-to-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-customize-behavior",
+      "path": "/plugins/build-declarative-agents-customize-behavior",
       "reason": "Instructions for Microsoft 365 declarative agents is another product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/add-existing-agents-to-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/builder-guide",
+      "path": "/plugins/builder-guide",
       "reason": "Plugin lifecycle for Microsoft 365 Copilot builders is another product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/add-existing-agents-to-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-custom-evaluators",
+      "path": "/plugins/evaluations-cli-custom-evaluators",
       "reason": "Custom evaluators for the Microsoft 365 Copilot evaluations CLI is another product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/add-existing-agents-to-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/image-generator",
+      "path": "/plugins/image-generator",
       "reason": "Image generator for Microsoft 365 declarative agents is another product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/add-existing-agents-to-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/knowledge-sources",
+      "path": "/plugins/knowledge-sources",
       "reason": "Knowledge sources for Microsoft 365 declarative agents is another product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/add-existing-agents-to-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/localize-agents",
+      "path": "/plugins/localize-agents",
       "reason": "Localizing Microsoft 365 Copilot agents is another product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/add-existing-agents-to-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/overview-plugins",
+      "path": "/plugins/overview-plugins",
       "reason": "MCP and API plugins for Microsoft 365 declarative agents is another product area.",
       "at": "2026-11-09"
     },
@@ -12805,19 +12805,19 @@
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/create-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/builder-guide",
+      "path": "/plugins/builder-guide",
       "reason": "The Microsoft 365 Copilot plugin lifecycle is a different product area.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/create-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/cost-considerations",
+      "path": "/plugins/cost-considerations",
       "reason": "Licensing and cost planning for Microsoft 365 Copilot extensibility is a licensing topic.",
       "at": "2026-11-09"
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/create-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/isv-publisher-guide",
+      "path": "/plugins/isv-publisher-guide",
       "reason": "Publishing Microsoft 365 Copilot plugins for ISVs is a different product area and role.",
       "at": "2026-11-09"
     },
@@ -12829,7 +12829,7 @@
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/create-a-solution",
-      "path": "/microsoft-365/copilot/extensibility/typespec-authentication",
+      "path": "/plugins/typespec-authentication",
       "reason": "TypeSpec authentication for Microsoft 365 Copilot is a developer topic in another product.",
       "at": "2026-11-09"
     },
@@ -13447,7 +13447,7 @@
     },
     {
       "taskKey": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/create-and-use-environment-variables",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-get-env-values",
+      "path": "/plugins/evaluations-cli-get-env-values",
       "reason": "Environment values for the Microsoft 365 Copilot evaluations CLI are another product area.",
       "at": "2026-11-09"
     },
