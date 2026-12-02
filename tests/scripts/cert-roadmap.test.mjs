@@ -768,7 +768,8 @@ test("core exams build per-exam next-step tabs without repeating exams already o
     ["AB-900", "SC-900", "AZ-900"],
   );
   assert.deepEqual(tabs[0].exams, ["AB-650", "MD-102", "MS-700", "MS-721"]);
-  assert.ok(tabs[1].exams.includes("SC-300"));
+  assert.deepEqual(tabs[1].exams, ["SC-200", "SC-300", "SC-401", "SC-500"]);
+  assert.deepEqual(tabs[1].after?.[0]?.exams, ["SC-100"]);
   assert.deepEqual(tabs[2].exams, ["AZ-104", "AI-200"]);
   assert.deepEqual(tabs[2].after?.[0]?.exams, ["AZ-305", "AZ-401"]);
   assert.deepEqual(tabs[2].after?.[1]?.exams, [

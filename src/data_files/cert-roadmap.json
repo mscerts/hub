@@ -1899,6 +1899,13 @@
     "SC-900": {
       "summary": "Role-based security operations, identity, Purview data security and cloud security exams after SC-900:",
       "exams": ["SC-200", "SC-300", "SC-401", "SC-500"],
+      "after": [
+        {
+          "label": "Then take (Expert)",
+          "summary": "After earning SC-200, SC-300 or SC-500, step up to Cybersecurity Architect Expert (SC-401 does not count as a prerequisite):",
+          "exams": ["SC-100"]
+        }
+      ],
       "to": {
         "label": "Narrow down your security role",
         "step": "security-focus"
