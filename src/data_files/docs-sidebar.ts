@@ -135,6 +135,11 @@ function voucherBadge(
 
 const voucherItems: DocsSidebarItem[] = [
   {
+    label: "Partner Certification Week",
+    href: docsPath("vouchers/partnerweek"),
+    badge: voucherBadge("partnerweek", { text: "*100%", variant: "tip" }),
+  },
+  {
     label: "Data Days",
     href: docsPath("vouchers/datadays"),
     badge: voucherBadge("datadays", { text: "*100%", variant: "tip" }),
@@ -143,11 +148,6 @@ const voucherItems: DocsSidebarItem[] = [
     label: "Partner LevelUp",
     href: docsPath("vouchers/levelup"),
     badge: { text: "2x *100%", variant: "tip" },
-  },
-  {
-    label: "Partner Certification Week",
-    href: docsPath("vouchers/partnerweek"),
-    badge: { text: "*100%", variant: "tip" },
   },
   {
     label: "South Africa AI Skills",
