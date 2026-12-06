@@ -374,7 +374,7 @@ test("every expert exam leads directly to its result page and surfaces its recor
   // when a qualifying prerequisite is already in coreCodes, it notes satisfaction instead of repeating cards
   const satisfied = buildPrerequisiteGroups(["AZ-104", "AZ-401"], prereqMap);
   assert.equal(satisfied[0].exams.length, 0);
-  assert.match(satisfied[0].summary, /AZ-104 in your core exams above/);
+  assert.match(satisfied[0].summary, /active certification from AZ-104/);
 
   // when prereqMet is set (e.g. certified-next after AZ-104), prerequisite cards are suppressed
   assert.deepEqual(
@@ -386,15 +386,15 @@ test("every expert exam leads directly to its result page and surfaces its recor
     [],
   );
 
-  // Markdown outline also lists prerequisites under direct Expert results with full certification names
+  // Markdown outline also lists prerequisites under direct Expert results with full certification names and active-certification requirement
   const copy = await serializeMdx("<CertRoadmap />\n");
   assert.match(
     copy,
-    /Prerequisite for Microsoft Certified: Agentic DevOps Engineer Expert \(pass one\)/,
+    /Prerequisite for Microsoft Certified: Agentic DevOps Engineer Expert \(hold one active\)/,
   );
   assert.match(
     copy,
-    /Prerequisite for Microsoft Certified: Cybersecurity Architect Expert \(earn one\)/,
+    /Passing an exam alone is not enough if you let its certification expire/,
   );
 
   // Every primary single-exam certification result uses the official full certification title from learn-exams.json

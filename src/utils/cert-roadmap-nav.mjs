@@ -370,20 +370,18 @@ export function buildPrerequisiteGroups(
       groups.push({
         expert: code,
         label: `Prerequisite for ${targetName}`,
-        summary: `${satisfiedBy.join(" / ")} in your core exams above satisfies the prerequisite for earning ${targetName}.`,
+        summary: `Holding an active certification from ${satisfiedBy.join(" or ")} (in your core exams above) satisfies the prerequisite for ${targetName} — keep it renewed, as an expired certification is not eligible.`,
         exams: [],
       });
       continue;
     }
     const multiple = req.hubExams.length > 1 || Boolean(req.otherNote);
-    const action = req.kind === "exam" ? "pass" : "earn";
     const label = multiple
-      ? `Prerequisite for ${targetName} (${action} one)`
+      ? `Prerequisite for ${targetName} (hold one active)`
       : `Prerequisite for ${targetName}`;
-    const summary =
-      req.kind === "exam"
-        ? `To earn ${targetName}, you must also pass ${multiple ? "at least one of these exams" : "this exam"}:`
-        : `To earn ${targetName}, you must also hold ${multiple ? "at least one of these certifications" : "this certification"}:`;
+    const summary = multiple
+      ? `To earn ${targetName}, you must hold an active certification associated with at least one of the exams below. Passing an exam alone is not enough if you let its certification expire — the prerequisite certification must be active to qualify:`
+      : `To earn ${targetName}, you must hold the active certification associated with the exam below. Passing the exam alone is not enough if you let its certification expire — the prerequisite certification must be active to qualify:`;
     groups.push({
       expert: code,
       label,

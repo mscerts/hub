@@ -860,7 +860,7 @@
     },
     "r-azure-admin": {
       "title": "Microsoft Certified: Azure Administrator Associate",
-      "summary": "AZ-104 covers implementing, managing and monitoring Azure: Entra ID, RBAC and Azure Policy, storage, VMs, containers and App Service, Bicep/ARM deployments, virtual networking, Azure Monitor and Backup/Site Recovery. It also satisfies the prerequisite for both Microsoft Certified: Azure Solutions Architect Expert (AZ-305) and Microsoft Certified: Agentic DevOps Engineer Expert (AZ-401).",
+      "summary": "AZ-104 covers implementing, managing and monitoring Azure: Entra ID, RBAC and Azure Policy, storage, VMs, containers and App Service, Bicep/ARM deployments, virtual networking, Azure Monitor and Backup/Site Recovery. Holding its active certification also satisfies the prerequisite for both Microsoft Certified: Azure Solutions Architect Expert (AZ-305) and Microsoft Certified: Agentic DevOps Engineer Expert (AZ-401).",
       "exams": [
         {
           "code": "AZ-104",
@@ -910,7 +910,7 @@
     },
     "r-devops": {
       "title": "Microsoft Certified: Agentic DevOps Engineer Expert",
-      "summary": "AZ-401 covers DevOps with AI assistance across Azure DevOps and GitHub: source control, build and release pipelines, security and monitoring (replacing AZ-400). Earning Microsoft Certified: Agentic DevOps Engineer Expert also requires passing AZ-104 or GH-300.",
+      "summary": "AZ-401 covers DevOps with AI assistance across Azure DevOps and GitHub: source control, build and release pipelines, security and monitoring, replacing AZ-400.",
       "exams": [
         {
           "code": "AZ-401",
@@ -1253,7 +1253,7 @@
     },
     "r-arch-azure": {
       "title": "Microsoft Certified: Azure Solutions Architect Expert",
-      "summary": "AZ-305 is the expert-level exam for designing Azure solutions across identity, governance, data storage, business continuity and infrastructure. Earning Microsoft Certified: Azure Solutions Architect Expert also requires holding Microsoft Certified: Azure Administrator Associate (AZ-104).",
+      "summary": "AZ-305 is the expert-level exam for designing Azure solutions across identity, governance, data storage, business continuity and infrastructure.",
       "exams": [
         {
           "code": "AZ-305",
@@ -1263,7 +1263,7 @@
     },
     "r-arch-security": {
       "title": "Microsoft Certified: Cybersecurity Architect Expert",
-      "summary": "SC-100 is the expert-level exam for designing Zero Trust security strategies across identity, devices, data, AI, applications and infrastructure. Earning Microsoft Certified: Cybersecurity Architect Expert also requires holding the certification of SC-200, SC-300 or SC-500.",
+      "summary": "SC-100 is the expert-level exam for designing Zero Trust security strategies across identity, devices, data, AI, applications and infrastructure.",
       "exams": [
         {
           "code": "SC-100",
@@ -1273,7 +1273,7 @@
     },
     "r-arch-ai": {
       "title": "Microsoft Certified: Agentic AI Business Solutions Architect Expert",
-      "summary": "AB-100 is the expert-level exam for solution architects who plan, design and deploy AI-powered business solutions and agents across Dynamics 365, Power Platform, Copilot Studio and Microsoft Foundry. Earning Microsoft Certified: Agentic AI Business Solutions Architect Expert also requires holding one of its qualifying Associate certifications.",
+      "summary": "AB-100 is the expert-level exam for solution architects who plan, design and deploy AI-powered business solutions and agents across Dynamics 365, Power Platform, Copilot Studio and Microsoft Foundry.",
       "exams": [
         {
           "code": "AB-100",
@@ -1283,7 +1283,7 @@
     },
     "r-next-az-104": {
       "title": "After AZ-104",
-      "summary": "AZ-104 counts toward two expert certifications: AZ-305 for designing Azure solutions and AZ-401 for agentic DevOps. For SAP on Azure, the AZ-120 study guide strongly recommends the certification you already hold.",
+      "summary": "While your AZ-104 certification remains active, it satisfies the prerequisite for two expert certifications: AZ-305 for designing Azure solutions and AZ-401 for agentic DevOps. For SAP on Azure, the AZ-120 study guide also strongly recommends the certification you hold.",
       "prereqMet": ["AZ-305", "AZ-401"],
       "exams": [
         {
@@ -1312,7 +1312,7 @@
     },
     "r-next-security": {
       "title": "Microsoft Certified: Cybersecurity Architect Expert",
-      "summary": "SC-100 is the expert-level exam for designing Zero Trust security strategies across identity, devices, data, AI, applications and infrastructure. Your SC-200, SC-300 or SC-500 certification already satisfies the prerequisite for Microsoft Certified: Cybersecurity Architect Expert.",
+      "summary": "SC-100 is the expert-level exam for designing Zero Trust security strategies across identity, devices, data, AI, applications and infrastructure. As long as your SC-200, SC-300 or SC-500 certification remains active, it satisfies the prerequisite for Microsoft Certified: Cybersecurity Architect Expert.",
       "prereqMet": ["SC-100"],
       "exams": [
         {
@@ -1323,7 +1323,7 @@
     },
     "r-next-ab100": {
       "title": "Microsoft Certified: Agentic AI Business Solutions Architect Expert",
-      "summary": "AB-100 is the expert-level exam for solution architects who plan, design and deploy AI-powered business solutions and agents across Dynamics 365, Power Platform, Copilot Studio and Microsoft Foundry. Your certification already satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert.",
+      "summary": "AB-100 is the expert-level exam for solution architects who plan, design and deploy AI-powered business solutions and agents across Dynamics 365, Power Platform, Copilot Studio and Microsoft Foundry. As long as your qualifying Associate certification remains active, it satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert.",
       "prereqMet": ["AB-100"],
       "exams": [
         {
@@ -1334,7 +1334,7 @@
     },
     "r-next-azure-ai": {
       "title": "After AI-103 or AI-300",
-      "summary": "Two expert certifications fit depending on your focus: AI-500 for architecting and operating production multi-agent AI systems on Azure in Python, or AB-100 (for which your certification already satisfies the prerequisite) if you design AI solutions across Dynamics 365, Power Platform, Copilot Studio and Microsoft Foundry.",
+      "summary": "Two expert certifications fit depending on your focus: AI-500 for architecting and operating production multi-agent AI systems on Azure in Python, or AB-100 (for which your active certification satisfies the prerequisite) if you design AI solutions across Dynamics 365, Power Platform, Copilot Studio and Microsoft Foundry.",
       "prereqMet": ["AB-100"],
       "exams": [
         {
@@ -1450,7 +1450,7 @@
     },
     "r-replace-pl-600": {
       "title": "After PL-600",
-      "summary": "Microsoft retired PL-600 and its certification. The hub's former PL-600 page named AB-100, the agentic AI business solutions architect exam, as a possible next step for some candidates rather than a direct replacement; earning its Expert certification also requires one of its qualifying Associate certifications.",
+      "summary": "Microsoft retired PL-600 and its certification. The hub's former PL-600 page named AB-100, the agentic AI business solutions architect exam, as a possible next step for some candidates rather than a direct replacement.",
       "exams": [
         {
           "code": "AB-100",
@@ -1501,7 +1501,7 @@
       "after": [
         {
           "label": "Then take (Expert)",
-          "summary": "After AZ-104, step up to Solutions Architect (AZ-305) or Agentic DevOps (AZ-401).",
+          "summary": "With an active AZ-104 certification, step up to Solutions Architect (AZ-305) or Agentic DevOps (AZ-401).",
           "exams": ["AZ-305", "AZ-401"]
         },
         {
@@ -1559,7 +1559,7 @@
       "after": [
         {
           "label": "Then take (Expert)",
-          "summary": "After earning SC-200, SC-300 or SC-500, step up to Microsoft Certified: Cybersecurity Architect Expert:",
+          "summary": "With an active SC-200, SC-300 or SC-500 certification, step up to Microsoft Certified: Cybersecurity Architect Expert:",
           "exams": ["SC-100"]
         },
         {
@@ -1580,7 +1580,7 @@
       "after": [
         {
           "label": "Then take (Expert)",
-          "summary": "After earning AB-410, AB-400, AB-620 or a qualifying Dynamics 365 certification, step up to Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
+          "summary": "With an active AB-410, AB-400, AB-620 or qualifying Dynamics 365 certification, step up to Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
           "exams": ["AB-100"]
         },
         {
@@ -1664,7 +1664,7 @@
     },
     "AZ-104": {
       "label": "Then take (Expert)",
-      "summary": "AZ-104 satisfies the prerequisite for both Microsoft Certified: Azure Solutions Architect Expert and Microsoft Certified: Agentic DevOps Engineer Expert:",
+      "summary": "Holding an active AZ-104 certification satisfies the prerequisite for both Microsoft Certified: Azure Solutions Architect Expert and Microsoft Certified: Agentic DevOps Engineer Expert:",
       "exams": ["AZ-305", "AZ-401"],
       "after": [
         {
@@ -1840,11 +1840,11 @@
       "exams": ["MS-700", "AB-650"]
     },
     "SC-200": {
-      "summary": "SC-200 satisfies the prerequisite for Microsoft Certified: Cybersecurity Architect Expert:",
+      "summary": "Holding an active SC-200 certification satisfies the prerequisite for Microsoft Certified: Cybersecurity Architect Expert:",
       "exams": ["SC-100"]
     },
     "SC-300": {
-      "summary": "SC-300 satisfies the prerequisite for Microsoft Certified: Cybersecurity Architect Expert:",
+      "summary": "Holding an active SC-300 certification satisfies the prerequisite for Microsoft Certified: Cybersecurity Architect Expert:",
       "exams": ["SC-100"]
     },
     "SC-401": {
@@ -1852,12 +1852,12 @@
       "exams": ["AB-650", "SC-300"]
     },
     "SC-500": {
-      "summary": "SC-500 satisfies the prerequisite for Microsoft Certified: Cybersecurity Architect Expert:",
+      "summary": "Holding an active SC-500 certification satisfies the prerequisite for Microsoft Certified: Cybersecurity Architect Expert:",
       "exams": ["SC-100"]
     },
     "AB-410": {
       "label": "Then take (Expert)",
-      "summary": "AB-410 satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
+      "summary": "Holding an active AB-410 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
       "exams": ["AB-100"],
       "after": [
         {
@@ -1869,7 +1869,7 @@
     },
     "AB-400": {
       "label": "Then take (Expert)",
-      "summary": "AB-400 satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
+      "summary": "Holding an active AB-400 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
       "exams": ["AB-100"],
       "after": [
         {
@@ -1880,23 +1880,23 @@
       ]
     },
     "AB-620": {
-      "summary": "AB-620 satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
+      "summary": "Holding an active AB-620 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
       "exams": ["AB-100"]
     },
     "AB-210": {
-      "summary": "AB-210 satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
+      "summary": "Holding an active AB-210 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
       "exams": ["AB-100"]
     },
     "AB-250": {
-      "summary": "AB-250 satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
+      "summary": "Holding an active AB-250 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
       "exams": ["AB-100"]
     },
     "MB-230": {
-      "summary": "MB-230 satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
+      "summary": "Holding an active MB-230 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
       "exams": ["AB-100"]
     },
     "MB-310": {
-      "summary": "MB-310 satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
+      "summary": "Holding an active MB-310 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
       "exams": ["AB-100"]
     },
     "AB-330": {
