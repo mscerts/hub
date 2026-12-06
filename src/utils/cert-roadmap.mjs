@@ -24,7 +24,7 @@ import {
  * @typedef {{ label: string, next: string, exclusive?: boolean }} RoadmapAnswer
  * @typedef {{ question: string, help?: string, multi?: boolean, answers: RoadmapAnswer[] }} RoadmapStep
  * @typedef {{ code: string, role: "start" | "then" | "optional" }} RoadmapExam
- * @typedef {{ title: string, summary: string, exams: RoadmapExam[], prereqMet?: string[], next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
+ * @typedef {{ title: string, summary: string, heldExam?: string, exams: RoadmapExam[], prereqMet?: string[], next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
  * @typedef {{ label: string, summary?: string, exams: string[] }} RoadmapNextStage
  * @typedef {{ label?: string, summary: string, exams: string[], after?: RoadmapNextStage[], to?: { label: string, step: string } }} RoadmapExamNext
  * @typedef {{ text: string, href?: string, children?: OutlineItem[] }} OutlineItem
@@ -188,6 +188,16 @@ export function roadmapProblems(roadmap) {
       seen.add(exam.code);
       if (!examAreaOf(exam.code))
         problems.push(`Result "${id}": no area for ${exam.code}`);
+    }
+    if (result.heldExam !== undefined) {
+      if (typeof result.heldExam !== "string" || !examAreaOf(result.heldExam))
+        problems.push(
+          `Result "${id}": heldExam "${result.heldExam}" is not a valid exam code`,
+        );
+      else if (seen.has(result.heldExam))
+        problems.push(
+          `Result "${id}": heldExam ${result.heldExam} must not also appear in exams`,
+        );
     }
     if (result.prereqMet !== undefined) {
       if (
@@ -399,11 +409,13 @@ export function roadmapOutline(
         .filter((exam) => exam.role === "start" || exam.role === "then")
         .map((exam) => exam.code),
     );
+    if (item.heldExam) shownCodes.add(item.heldExam);
     const prereqByExpert = new Map(
       buildPrerequisiteGroups(
         startCodes,
         prereqMap,
         new Set(item.prereqMet ?? []),
+        item.heldExam ? [item.heldExam] : [],
       ).map((group) => [group.expert, group]),
     );
     const nextByCode = new Map(

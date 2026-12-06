@@ -17,6 +17,15 @@ const LEGACY_STEP_REDIRECTS = {
   "sap-prereq": "r-azure-sap",
   "r-azure-sap-prereq": "r-azure-sap",
   "r-renew": "certified-goal",
+  "certified-next-ab100": "certified-ab",
+  "certified-next-specialist": "certified-next",
+  "r-next-security": "certified-sc",
+  "r-next-ab100": "certified-ab",
+  "r-next-azure-ai": "certified-ai",
+  "r-next-data": "certified-dp",
+  "r-next-m365": "certified-m365",
+  "r-next-fundamentals": "certified-next",
+  "r-next-other": "certified-next",
 };
 
 function resolvePanelId(raw, known) {
@@ -211,21 +220,58 @@ export function nextWizardState(state, chosenTargets, stepIds, resultIds) {
   return state;
 }
 
+const FUNDAMENTALS_CODES = new Set([
+  "AZ-900",
+  "AI-901",
+  "DP-900",
+  "SC-900",
+  "PL-900",
+  "AB-900",
+  "GH-900",
+]);
+const BUSINESS_ONLY_CODES = new Set(["AB-730", "AB-731", "GH-700"]);
+
+function isRedundantFundamentals(code, heldCodes) {
+  if (!FUNDAMENTALS_CODES.has(code)) return false;
+  const prefix = code.split("-")[0];
+  for (const held of heldCodes) {
+    if (FUNDAMENTALS_CODES.has(held) || BUSINESS_ONLY_CODES.has(held)) continue;
+    if (held.split("-")[0] === prefix) return true;
+  }
+  return false;
+}
+
 /**
  * Merges two or more result specs into a single deduplicated recommendation view.
  * Exam role precedence is `then > start > optional`: `then` only appears when the visitor explicitly answered that
  * they do not yet hold an expert/specialty prerequisite, while `start` promotes `optional` when an exam is also a
- * primary match for another selected answer.
+ * primary match for another selected answer. Any exam already held (`spec.heldExam`) is excluded from recommendations,
+ * and if all primary `start` exams were already held, remaining `optional` or `nextSteps` progression exams promote.
  * @param {string[]} resultIds
- * @param {Map<string, { title: string, summary: string, exams: { code: string, role: string }[], prereqMet?: string[], link?: { label: string, href: string }, next?: { label: string, to: string } }>} specsById
+ * @param {Map<string, { title: string, summary: string, heldExam?: string, exams: { code: string, role: string }[], prereqMet?: string[], link?: { label: string, href: string }, next?: { label: string, to: string } }>} specsById
  * @param {string[]} [visitedSteps]
+ * @param {Record<string, { exams: string[], after?: { exams: string[] }[] }>} [nextStepsByCode]
  */
-export function mergeResultSpecs(resultIds, specsById, visitedSteps = []) {
-  const items = [];
+export function mergeResultSpecs(
+  resultIds,
+  specsById,
+  visitedSteps = [],
+  nextStepsByCode = {},
+) {
+  /** @type {Set<string>} */
+  const heldCodes = new Set();
+  for (const id of resultIds) {
+    const spec = specsById.get(id);
+    if (spec?.heldExam) heldCodes.add(spec.heldExam);
+  }
+
+  const rawItems = [];
   /** @type {Map<string, Set<string>>} */
   const rolesByCode = new Map();
   /** @type {Map<string, boolean>} */
   const prereqMetByCode = new Map();
+  /** @type {Set<string>} */
+  const heldSatisfies = new Set();
   const links = [];
   const seenHrefs = new Set();
   const jumps = [];
@@ -235,11 +281,29 @@ export function mergeResultSpecs(resultIds, specsById, visitedSteps = []) {
     const spec = specsById.get(id);
     if (!spec) continue;
     const metSet = new Set(spec.prereqMet ?? []);
-    const codes = (spec.exams ?? [])
+    if (spec.heldExam) {
+      for (const m of metSet) heldSatisfies.add(m);
+    }
+    const allowedExams = (spec.exams ?? []).filter(
+      (exam) =>
+        !heldCodes.has(exam.code) &&
+        !isRedundantFundamentals(exam.code, heldCodes),
+    );
+    const startCodes = allowedExams
       .filter((exam) => exam.role === "start")
       .map((exam) => exam.code);
-    items.push({ id, title: spec.title, summary: spec.summary, codes });
-    for (const exam of spec.exams ?? []) {
+    const anyCodes = allowedExams.map((exam) => exam.code);
+    rawItems.push({
+      id,
+      title: spec.title,
+      summary: spec.summary,
+      codes: startCodes.length > 0 ? startCodes : anyCodes,
+      superseded:
+        heldCodes.size > 0 &&
+        (spec.exams?.length ?? 0) > 0 &&
+        anyCodes.length === 0,
+    });
+    for (const exam of allowedExams) {
       if (!rolesByCode.has(exam.code)) rolesByCode.set(exam.code, new Set());
       rolesByCode.get(exam.code)?.add(exam.role);
       if (exam.role === "start") {
@@ -261,7 +325,7 @@ export function mergeResultSpecs(resultIds, specsById, visitedSteps = []) {
     }
   }
 
-  const exams = [];
+  let exams = [];
   for (const [code, roles] of rolesByCode.entries()) {
     const role = roles.has("then")
       ? "then"
@@ -270,12 +334,93 @@ export function mergeResultSpecs(resultIds, specsById, visitedSteps = []) {
         : "optional";
     exams.push({ code, role });
   }
-  const prereqMet = new Set(
-    [...prereqMetByCode.entries()]
+  if (
+    exams.length > 0 &&
+    heldCodes.size > 0 &&
+    !exams.some((e) => e.role === "start" || e.role === "then")
+  ) {
+    exams = exams.map((e) => ({ code: e.code, role: "start" }));
+  }
+
+  if (exams.length === 0 && heldCodes.size > 0) {
+    const seen = new Set(heldCodes);
+    let frontier = [...heldCodes];
+    while (frontier.length > 0 && exams.length === 0) {
+      const nextFrontier = [];
+      const wave = [];
+      for (const cur of frontier) {
+        const entry = nextStepsByCode?.[cur];
+        if (!entry) continue;
+        const candidates = [
+          ...(entry.exams ?? []),
+          ...(entry.after ?? []).flatMap((g) => g.exams ?? []),
+        ];
+        for (const cand of candidates) {
+          if (seen.has(cand)) continue;
+          seen.add(cand);
+          if (isRedundantFundamentals(cand, heldCodes)) {
+            nextFrontier.push(cand);
+          } else {
+            wave.push(cand);
+          }
+        }
+      }
+      if (wave.length > 0) {
+        exams = wave.map((code) => ({ code, role: "start" }));
+      } else {
+        frontier = nextFrontier;
+      }
+    }
+  }
+
+  const activeItems = rawItems.filter((item) => !item.superseded);
+  const items = activeItems.map(({ id, title, summary, codes }) => ({
+    id,
+    title,
+    summary,
+    codes,
+  }));
+  if (items.length === 0 && rawItems.length > 0) {
+    if (exams.length > 0) {
+      items.push({
+        id: "__fallback__",
+        title: "Next certifications beyond what you hold",
+        summary:
+          "You already hold the direct next-step exams for your selections — these adjacent certifications build on your current credentials without repeating any exam you already hold.",
+        codes: exams.map((e) => e.code),
+      });
+    } else {
+      items.push({
+        id: "__completed__",
+        title: "You already hold every certification in this track",
+        summary:
+          "Every active certification in this track covered on the hub is already in your selection. Pick another certification area if you want to branch out into a new domain.",
+        codes: [],
+      });
+      if (!seenJumps.has("pro-area")) {
+        seenJumps.add("pro-area");
+        jumps.push({
+          label: "Explore another certification area",
+          to: "pro-area",
+        });
+      }
+      if (!seenHrefs.has("/certs/")) {
+        seenHrefs.add("/certs/");
+        links.push({
+          label: "Browse all certification exams",
+          href: "/certs/",
+        });
+      }
+    }
+  }
+
+  const prereqMet = new Set([
+    ...heldSatisfies,
+    ...[...prereqMetByCode.entries()]
       .filter(([, met]) => met)
       .map(([code]) => code),
-  );
-  return { items, exams, prereqMet, links, jumps };
+  ]);
+  return { items, exams, prereqMet, heldCodes, links, jumps };
 }
 
 /**
@@ -402,19 +547,23 @@ export function visitedStepsForResults(
  * @param {string[]} coreCodes
  * @param {Record<string, { certTitle?: string, kind: "exam" | "certification", hubExams: string[], otherNote?: string }>} prereqMap
  * @param {{ has(code: string): boolean }} [prereqMetCodes]
+ * @param {Iterable<string>} [heldCodes]
  */
 export function buildPrerequisiteGroups(
   coreCodes,
   prereqMap,
   prereqMetCodes = new Set(),
+  heldCodes = new Set(),
 ) {
   const coreSet = new Set(coreCodes);
+  const heldSet = new Set(heldCodes);
   const groups = [];
   for (const code of coreCodes) {
     if (prereqMetCodes.has(code)) continue;
     const req = prereqMap?.[code];
     if (!req || !Array.isArray(req.hubExams) || req.hubExams.length === 0)
       continue;
+    if (req.hubExams.some((p) => heldSet.has(p))) continue;
     const targetName = req.certTitle ?? `the ${code} Expert certification`;
     const satisfiedBy = req.hubExams.filter((p) => coreSet.has(p));
     if (satisfiedBy.length > 0) {

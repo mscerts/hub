@@ -281,14 +281,17 @@ const scopedNextSteps = Object.fromEntries(
     const thenCodes = result.exams
       .filter((exam) => exam.role === "then")
       .map((exam) => exam.code);
+    const heldList = result.heldExam ? [result.heldExam] : [];
     const prereqGroups = buildPrerequisiteGroups(
       startCodes,
       prereqMap,
       new Set(result.prereqMet ?? []),
+      heldList,
     );
     const nextTabs = buildNextStepTabs(
       startCodes,
       new Set([
+        ...heldList,
         ...startCodes,
         ...thenCodes,
         ...prereqGroups.flatMap((g) => g.exams),
@@ -311,6 +314,12 @@ const scopedNextSteps = Object.fromEntries(
         class="roadmap-panel"
         data-roadmap-panel={id}
         data-kind="result"
+        data-held-exam={result.heldExam}
+        data-result-exams={
+          result.exams.length
+            ? result.exams.map((e) => `${e.code}:${e.role}`).join(",")
+            : undefined
+        }
         data-prereq-met={
           result.prereqMet?.length ? result.prereqMet.join(",") : undefined
         }
@@ -1191,6 +1200,7 @@ const scopedNextSteps = Object.fromEntries(
       {
         title: string;
         summary: string;
+        heldExam?: string;
         exams: { code: string; role: string }[];
         prereqMet?: string[];
         link?: { label: string; href: string };
@@ -1207,10 +1217,18 @@ const scopedNextSteps = Object.fromEntries(
         panel.querySelector(".roadmap-heading")?.textContent?.trim() ?? id;
       const summary =
         panel.querySelector(".roadmap-summary")?.textContent?.trim() ?? "";
+      const heldExam = panel.dataset.heldExam || undefined;
       const prereqMet = (panel.dataset.prereqMet ?? "")
         .split(",")
         .filter(Boolean);
-      const exams: { code: string; role: string }[] = [];
+      const declaredExams = (panel.dataset.resultExams ?? "")
+        .split(",")
+        .filter(Boolean)
+        .map((pair) => {
+          const [code, role] = pair.split(":");
+          return { code, role: role || "start" };
+        });
+      const domExams: { code: string; role: string }[] = [];
       panel
         .querySelectorAll<HTMLElement>("[data-exam-card]")
         .forEach((card) => {
@@ -1218,16 +1236,20 @@ const scopedNextSteps = Object.fromEntries(
           const role = card.dataset.examRole ?? "start";
           if (code) {
             if (!card.closest("[data-next-panel], [data-prereq-panel]"))
-              exams.push({ code, role });
+              domExams.push({ code, role });
             if (!examCardTemplates.has(code)) examCardTemplates.set(code, card);
           }
         });
+      const exams = declaredExams.length > 0 ? declaredExams : domExams;
       const linkWrap = panel.querySelector<HTMLElement>("[data-result-link]");
       const linkAnchor = linkWrap?.querySelector<HTMLAnchorElement>("a[href]");
-      const jumpBtn = panel.querySelector<HTMLElement>("[data-roadmap-jump]");
+      const jumpBtn = panel.querySelector<HTMLElement>(
+        ".roadmap-actions [data-roadmap-jump]",
+      );
       resultSpecs.set(id, {
         title,
         summary,
+        ...(heldExam ? { heldExam } : {}),
         exams,
         ...(prereqMet.length > 0 ? { prereqMet } : {}),
         ...(linkAnchor
@@ -1375,6 +1397,7 @@ const scopedNextSteps = Object.fromEntries(
         frame.results,
         resultSpecs,
         frame.visitedSteps,
+        nextStepsData,
       );
       const summariesEl = combinedPanel.querySelector<HTMLElement>(
         "[data-combined-summaries]",
@@ -1413,8 +1436,10 @@ const scopedNextSteps = Object.fromEntries(
         startExams.map((e) => e.code),
         prereqsData,
         merged.prereqMet,
+        merged.heldCodes,
       );
       const alreadyShown = new Set([
+        ...merged.heldCodes,
         ...startExams.map((e) => e.code),
         ...thenExams.map((e) => e.code),
         ...prereqGroups.flatMap((g) => g.exams),
@@ -1642,6 +1667,19 @@ const scopedNextSteps = Object.fromEntries(
             linkNodes.push(clone);
           }
         }
+        const fallbackLinkTpl =
+          root.querySelector<HTMLElement>("[data-result-link]");
+        for (const link of merged.links) {
+          if (seen.has(link.href) || !fallbackLinkTpl) continue;
+          seen.add(link.href);
+          const clone = fallbackLinkTpl.cloneNode(true) as HTMLElement;
+          clone.className = "";
+          const anchor = clone.querySelector<HTMLAnchorElement>("a[href]");
+          const titleSpan = clone.querySelector<HTMLElement>(".font-semibold");
+          if (anchor) anchor.href = link.href;
+          if (titleSpan) titleSpan.textContent = link.label;
+          linkNodes.push(clone);
+        }
         linksEl.replaceChildren(...linkNodes);
       }
 
@@ -1660,6 +1698,18 @@ const scopedNextSteps = Object.fromEntries(
             seen.add(spec.next.to);
             jumpNodes.push(spec.jumpNode.cloneNode(true));
           }
+        }
+        const fallbackJumpTpl = root.querySelector<HTMLAnchorElement>(
+          ".roadmap-actions [data-roadmap-jump]",
+        );
+        for (const jump of merged.jumps) {
+          if (seen.has(jump.to) || !fallbackJumpTpl) continue;
+          seen.add(jump.to);
+          const clone = fallbackJumpTpl.cloneNode(true) as HTMLAnchorElement;
+          clone.href = `#${prefix}-${jump.to}`;
+          clone.dataset.roadmapJump = jump.to;
+          clone.textContent = jump.label;
+          jumpNodes.push(clone);
         }
         jumpsEl.replaceChildren(...jumpNodes);
       }

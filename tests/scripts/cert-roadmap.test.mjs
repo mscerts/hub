@@ -290,12 +290,14 @@ test("every exam page of the hub that is not retiring is recommended somewhere, 
       `${code} is never a primary "start" exam in any result`,
     );
   }
-  // at most 7 answers to a question, at most 5 questions before a result
-  for (const [id, step] of Object.entries(roadmap.steps))
+  // at most 7 answers to conceptual questions (up to 11 on per-area held-exam checklists), at most 5 questions before a result
+  for (const [id, step] of Object.entries(roadmap.steps)) {
+    const cap = id.startsWith("certified-") && id !== "certified-goal" ? 11 : 7;
     assert.ok(
-      step.answers.length <= 7,
-      `${id} has ${step.answers.length} answers`,
+      step.answers.length <= cap,
+      `${id} has ${step.answers.length} answers (max ${cap})`,
     );
+  }
   let deepest = 0;
   const walk = (id, depth) => {
     if (id in roadmap.results) {
@@ -407,12 +409,7 @@ test("every expert exam leads directly to its result page and surfaces its recor
       if (cert.title && !certTitleByExam.has(examCode))
         certTitleByExam.set(examCode, cert.title);
   for (const [id, res] of Object.entries(roadmap.results)) {
-    if (
-      id.startsWith("r-replace-") ||
-      id === "r-next-m365" ||
-      id === "r-next-gh-300"
-    )
-      continue;
+    if (id.startsWith("r-replace-") || id.startsWith("r-next-")) continue;
     if (res.exams.length === 1 && res.exams[0].role === "start") {
       const expectedTitle = certTitleByExam.get(res.exams[0].code);
       assert.equal(
@@ -747,22 +744,172 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
     "r-sec-identity",
   ]);
 
-  // merging results deduplicates exams: optional promotes to start when also primary, and prereqMet requires all matching results
+  // merging results deduplicates exams: optional promotes to start when also primary, and heldExam satisfies prereqMet
   const specs = new Map(Object.entries(roadmap.results));
   const merged = mergeResultSpecs(
-    ["r-next-data", "r-dev-sql", "r-next-az-104", "r-devops"],
+    ["r-next-dp-600", "r-dev-sql", "r-next-az-104", "r-devops"],
     specs,
     st.visitedSteps,
+    roadmap.nextSteps,
   );
   const byCode = Object.fromEntries(merged.exams.map((e) => [e.code, e.role]));
-  assert.equal(byCode["DP-600"], "start");
-  assert.equal(byCode["DP-800"], "start"); // optional in r-next-data + start in r-dev-sql -> start
+  assert.equal(byCode["DP-700"], "start");
+  assert.equal(byCode["DP-800"], "start"); // optional in r-next-dp-600 + start in r-dev-sql -> start
   assert.equal(byCode["AZ-120"], "optional");
   assert.equal(byCode["AZ-305"], "start");
   assert.equal(byCode["AZ-401"], "start");
-  assert.equal(merged.prereqMet.has("AZ-305"), true); // only in r-next-az-104 (prereqMet)
-  assert.equal(merged.prereqMet.has("AZ-401"), false); // r-devops does not assume prereqMet
-  assert.deepEqual(merged.items[0].codes, ["DP-600", "DP-700"]);
+  assert.equal(merged.prereqMet.has("AZ-305"), true);
+  assert.equal(merged.prereqMet.has("AZ-401"), true); // AZ-104 is heldExam in r-next-az-104
+  assert.deepEqual(merged.items[0].codes, ["DP-700"]);
+
+  // certified-next covers all 7 exam areas and every live hub exam, and produces valid unheld recommendations for any combination
+  assert.equal(roadmap.steps["certified-next"].answers.length, 7);
+  const certifiedLeafResults = [];
+  const collectCertified = (stepId) => {
+    for (const ans of roadmap.steps[stepId].answers) {
+      if (ans.next in roadmap.steps) collectCertified(ans.next);
+      else certifiedLeafResults.push(ans.next);
+    }
+  };
+  collectCertified("certified-next");
+  const heldCovered = new Set(
+    certifiedLeafResults
+      .map((id) => roadmap.results[id]?.heldExam)
+      .filter(Boolean),
+  );
+  for (const code of examCodesOf(roadmap)) {
+    assert.ok(
+      heldCovered.has(code),
+      `certified-next is missing a selectable held-exam option for ${code}`,
+    );
+  }
+
+  const prereqMap = activePrerequisitesMap(root);
+  const ghLeafIds = roadmap.steps["certified-gh"].answers.map((a) => a.next);
+  const nonGhLeafIds = certifiedLeafResults.filter(
+    (id) => !ghLeafIds.includes(id),
+  );
+  const techGhCodes = [
+    "GH-100",
+    "GH-200",
+    "GH-300",
+    "GH-500",
+    "GH-600",
+    "GH-700",
+  ];
+
+  const assertValidCombo = (comboIds) => {
+    const m = mergeResultSpecs(comboIds, specs, [], roadmap.nextSteps);
+    for (const ex of m.exams) {
+      assert.ok(
+        !m.heldCodes.has(ex.code),
+        `combo ${comboIds.join("+")} recommended already-held exam ${ex.code}`,
+      );
+    }
+    const onlyGh = comboIds.every((id) => ghLeafIds.includes(id));
+    const noGh = comboIds.every((id) => !ghLeafIds.includes(id));
+    if (onlyGh) {
+      for (const ex of m.exams) {
+        assert.ok(
+          ex.code.startsWith("GH-"),
+          `GitHub-only combo ${comboIds.join("+")} leaked non-GitHub exam ${ex.code}`,
+        );
+      }
+    }
+    if (noGh) {
+      for (const ex of m.exams) {
+        assert.ok(
+          !ex.code.startsWith("GH-"),
+          `non-GitHub combo ${comboIds.join("+")} leaked GitHub exam ${ex.code}`,
+        );
+      }
+    }
+    const saturatedGh =
+      onlyGh && techGhCodes.every((code) => m.heldCodes.has(code));
+    const saturatedNonGh =
+      noGh && nonGhLeafIds.every((id) => comboIds.includes(id));
+    const saturatedAll = certifiedLeafResults.every((id) =>
+      comboIds.includes(id),
+    );
+    if (saturatedGh || saturatedNonGh || saturatedAll) {
+      assert.equal(m.exams.length, 0);
+      assert.equal(m.items[0]?.id, "__completed__");
+      assert.ok(m.jumps.some((j) => j.to === "pro-area"));
+    } else {
+      assert.ok(
+        m.exams.some((e) => e.role === "start"),
+        `combo ${comboIds.join("+")} produced no primary start exam`,
+      );
+      assert.ok(m.items.length > 0);
+    }
+  };
+
+  // Every 2-exam combination across all 52 options (1,326 pairs)
+  for (let i = 0; i < certifiedLeafResults.length; i++) {
+    for (let j = i + 1; j < certifiedLeafResults.length; j++) {
+      assertValidCombo([certifiedLeafResults[i], certifiedLeafResults[j]]);
+    }
+  }
+  // Every non-empty multi-select subset (2^N - N - 1) inside every single area checklist
+  for (const areaStep of [
+    "certified-az",
+    "certified-ai",
+    "certified-dp",
+    "certified-gh",
+    "certified-ab",
+    "certified-m365",
+    "certified-sc",
+    "certified-pl",
+    "certified-mb",
+  ]) {
+    const ids = roadmap.steps[areaStep].answers.map((a) => a.next);
+    const totalMasks = 1 << ids.length;
+    for (let mask = 1; mask < totalMasks; mask++) {
+      if ((mask & (mask - 1)) === 0) continue; // single-item handled by individual result panel
+      const subset = [];
+      for (let bit = 0; bit < ids.length; bit++) {
+        if (mask & (1 << bit)) subset.push(ids[bit]);
+      }
+      assertValidCombo(subset);
+    }
+  }
+  assertValidCombo(nonGhLeafIds);
+  assertValidCombo(certifiedLeafResults);
+
+  // 150 deterministic pseudo-random combinations of sizes 3..25
+  let seed = 42;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 0x100000000;
+  };
+  for (let trial = 0; trial < 150; trial++) {
+    const size = 3 + (trial % 23);
+    const pool = [...certifiedLeafResults];
+    const pick = [];
+    for (let k = 0; k < size && pool.length > 0; k++) {
+      const idx = Math.floor(rand() * pool.length);
+      pick.push(pool.splice(idx, 1)[0]);
+    }
+    assertValidCombo(pick);
+  }
+
+  // Cross-area prerequisite satisfaction: holding GH-300 + AZ-305 satisfies AZ-401's prerequisite via heldCodes
+  const crossPrereq = mergeResultSpecs(
+    ["r-next-gh-300", "r-next-az-305"],
+    specs,
+    [],
+    roadmap.nextSteps,
+  );
+  const crossGroups = buildPrerequisiteGroups(
+    crossPrereq.exams.filter((e) => e.role === "start").map((e) => e.code),
+    prereqMap,
+    crossPrereq.prereqMet,
+    crossPrereq.heldCodes,
+  );
+  assert.equal(
+    crossGroups.some((g) => g.expert === "AZ-401"),
+    false,
+  );
 
   // shared multi-result deep links infer ancestor visitedSteps so already-narrowed area jumps are suppressed
   const edges = new Map(
