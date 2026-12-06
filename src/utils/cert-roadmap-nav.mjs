@@ -382,8 +382,8 @@ export function buildPrerequisiteGroups(
       : `Prerequisite for ${targetName}`;
     const summary =
       req.kind === "exam"
-        ? `You can sit ${code} in any order, and Microsoft awards ${targetName} once you have also passed ${multiple ? "at least one of these exams" : "this exam"}:`
-        : `You can sit ${code} in any order, and Microsoft awards ${targetName} once you also hold ${multiple ? "at least one of these certifications" : "this certification"}:`;
+        ? `To earn ${targetName}, you must also pass ${multiple ? "at least one of these exams" : "this exam"}:`
+        : `To earn ${targetName}, you must also hold ${multiple ? "at least one of these certifications" : "this certification"}:`;
     groups.push({
       expert: code,
       label,
