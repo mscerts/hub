@@ -71,6 +71,20 @@ export const GROUP_MOVE_THRESHOLD = 0.5;
 const MOVE_MIN_SHARED = 2;
 
 /**
+ * Share of the words of the longer text that two texts have in common (0 to 1): the plain overlap, without
+ * the containment boost of `similarity`. The course tooling (scripts/lib/course-next.mjs) decides with this
+ * whether a reworded task keeps its picks without a person looking at it, so a task that only gained words
+ * must not score higher there than it did when the course rules were written.
+ */
+export function wordOverlap(a, b) {
+  const A = new Set(words(a));
+  const B = new Set(words(b));
+  let shared = 0;
+  for (const word of A) if (B.has(word)) shared++;
+  return shared / Math.max(A.size, B.size, 1);
+}
+
+/**
  * Share of words two texts have in common (0 to 1). When one phrase directly expands or shortens the other
  * (at least 3 words on the shorter side and >=85% of them kept in the longer phrase, while still sharing at
  * least 35% of the longer phrase so a short bullet never swallows a long paragraph), score by containment so

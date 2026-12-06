@@ -25,7 +25,7 @@ import {
   REWRITTEN_SHARE,
   align,
   norm,
-  similarity,
+  wordOverlap,
 } from "../../src/utils/guide-changes/diff.mjs";
 import {
   foundationKey,
@@ -107,7 +107,7 @@ export function pairTasks(course, guide) {
     const score =
       norm(entry.old) === norm(entry.new)
         ? 1
-        : Math.round(similarity(entry.old, entry.new) * 100) / 100;
+        : Math.round(wordOverlap(entry.old, entry.new) * 100) / 100;
     pairs.set(now.key, {
       old,
       kind: score === 1 ? "moved" : "reworded",
@@ -142,7 +142,7 @@ export function pairTasks(course, guide) {
     // a group with the same title gives no hint that its words changed: a removed and an added task in it are
     // as likely two different tasks, so only a renamed group is trusted
     if (norm(leftOld[0].group) === norm(leftNew[0].group)) continue;
-    const scores = leftOld.map((o, i) => similarity(o.text, leftNew[i].text));
+    const scores = leftOld.map((o, i) => wordOverlap(o.text, leftNew[i].text));
     if (scores.some((score) => score <= 0)) continue;
     claimed.add(oldGroup);
     leftOld.forEach((o, i) =>
