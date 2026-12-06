@@ -115,6 +115,11 @@ export function summarise(diff, kind) {
           ? "The audience profile changed too."
           : "The audience profile changed.",
       );
+    if (
+      !parts.length &&
+      diff.domains?.some((d) => d.oldTitle || d.groups?.some((g) => g.oldTitle))
+    )
+      parts.push("Skill group headings were reworded.");
     return parts.join(" ");
   }
   if (kind === "unreadable") return "The wording of the guide changed.";

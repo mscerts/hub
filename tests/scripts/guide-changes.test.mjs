@@ -1398,3 +1398,178 @@ test("invalid hand reviews fail explicitly instead of silently replacing relatio
     );
   }
 });
+
+test("pure phrase expansions and contractions render as inline word diffs instead of remove + add", () => {
+  // AZ-104 audience bullet: adding "or Bicep files" is an inline word diff, not a removed + added bullet
+  const before = guide({
+    asOf: "2023-10-26",
+    domains: domains(),
+    audience: [
+      "### Audience profile",
+      "In addition, you should have experience with:",
+      "- Azure CLI",
+      "- Azure Resource Manager templates",
+      "- Microsoft Entra ID",
+    ],
+  });
+  const after = guide({
+    asOf: "2026-04-17",
+    domains: domains((d) => {
+      d[0].groups[0].tasks[0] = "Improve DAX performance by using DAX Studio";
+    }),
+    audience: [
+      "### Audience profile",
+      "In addition, you should have experience with:",
+      "- Azure CLI",
+      "- Azure Resource Manager templates or Bicep files",
+      "- Microsoft Entra ID",
+    ],
+  });
+  before[before.indexOf("- Configure Spark workspace settings")] =
+    "- Improve DAX performance";
+  const page = buildChangePage(
+    recordVersion(
+      recordVersion(emptyHistory("AZ-104"), before, "2026-11-02").history,
+      after,
+      "2026-11-24",
+    ).history,
+    { now: at("2026-12-06") },
+  );
+  const html = tab(page, "Changes").html;
+  assert.match(
+    html,
+    /Azure Resource Manager templates <ins [^>]*>or Bicep files<\/ins>/,
+  );
+  assert.doesNotMatch(
+    html,
+    /<del[^>]*>Azure Resource Manager templates<\/del>/,
+  );
+  assert.match(
+    html,
+    /Improve DAX performance <ins [^>]*>by using DAX Studio<\/ins>/,
+  );
+
+  // When two old bullets are subsets of a combined new bullet, the longer counterpart wins
+  const aligned = align(
+    [
+      "Configure and process revenue deferrals and recognition, including charges",
+      "Configure deferral defaults and items deferred by default",
+    ],
+    [
+      "Configure and use revenue deferrals and recognition, including for charges, deferral defaults, and items deferred by default",
+    ],
+  );
+  const reword = aligned.find((e) => e.old && e.new);
+  assert.match(reword?.old ?? "", /revenue deferrals/);
+});
+
+test("renamed skill groups in the same domain pair in place instead of duplicating all their tasks", () => {
+  const v1 = guide({
+    asOf: null,
+    domains: [
+      {
+        title: "Plan and configure agent solutions",
+        min: 100,
+        max: 100,
+        groups: [
+          {
+            title: "Deploy Contact Center",
+            tasks: [
+              "Manage and roll out agents by using the Agent hub",
+              "Create solutions for Contact Center deployments",
+            ],
+          },
+          {
+            title: "Create and monitor agent flows in Copilot Studio",
+            tasks: [
+              "Create an agent flow",
+              "Create a human-in-the-loop agent flow",
+              "Configure actions and connectors",
+              "Monitor agent flows",
+              "Add input and output parameters",
+              "Implement error handling in agent flows",
+            ],
+          },
+        ],
+      },
+    ],
+  });
+  const v2 = guide({
+    asOf: "2026-12-18",
+    domains: [
+      {
+        title: "Plan and configure agent solutions",
+        min: 100,
+        max: 100,
+        groups: [
+          {
+            title: "Administer Contact Center",
+            tasks: [
+              "Manage and roll out agents by using the Agent hub",
+              "Create solutions for Contact Center deployments",
+            ],
+          },
+          {
+            title: "Create and configure workflows",
+            tasks: [
+              "Create a workflow",
+              "Create a human-in-the-loop workflow",
+              "Configure actions and connectors",
+              "Monitor workflow runs",
+              "Add input and output parameters",
+              "Implement error handling in workflows",
+            ],
+          },
+        ],
+      },
+    ],
+  });
+  const d = diffVersions(v1, v2);
+  assert.equal(d.stats.added, 0);
+  assert.equal(d.stats.removed, 0);
+  assert.equal(d.stats.reworded, 4);
+  assert.deepEqual(
+    d.domains[0].groups.map((g) => [g.oldTitle ?? null, g.title]),
+    [
+      ["Deploy Contact Center", "Administer Contact Center"],
+      [
+        "Create and monitor agent flows in Copilot Studio",
+        "Create and configure workflows",
+      ],
+    ],
+  );
+
+  // Expanded 2-word group titles also pair across predecessor comparisons (e.g. AZ-400 -> AZ-401)
+  const cross = diffVersions(
+    guide({
+      asOf: null,
+      domains: [
+        {
+          title: "Pipelines",
+          min: 100,
+          max: 100,
+          groups: [{ title: "Maintain pipelines", tasks: ["Monitor runs"] }],
+        },
+      ],
+    }),
+    guide({
+      asOf: null,
+      domains: [
+        {
+          title: "Pipelines",
+          min: 100,
+          max: 100,
+          groups: [
+            {
+              title: "Maintain Azure DevOps pipelines and GitHub Actions",
+              tasks: ["Monitor runs"],
+            },
+          ],
+        },
+      ],
+    }),
+    { titleThreshold: 0.5 },
+  );
+  assert.equal(cross.domains[0].groups.length, 1);
+  assert.equal(cross.domains[0].groups[0].oldTitle, "Maintain pipelines");
+});

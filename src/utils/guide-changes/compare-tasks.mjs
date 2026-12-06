@@ -18,7 +18,11 @@ export const taskReviews = {
     matches: [
       [1, 1],
       [2, 2],
-      [3, 3],
+      [
+        3,
+        3,
+        "Work tracking narrows to Azure Boards; GitHub Projects and repository integration are no longer named.",
+      ],
       [
         4,
         [4, 18],
@@ -177,8 +181,16 @@ export const taskReviews = {
       ],
       [26, 16],
       [27, 17],
-      [28, 18],
-      [29, 19],
+      [
+        28,
+        18,
+        "Onboarding to Azure Arc remains, framed as implementing Azure Arc-enabled Windows Server instances rather than installing the Connected Machine Agent.",
+      ],
+      [
+        29,
+        19,
+        "Azure Machine Configuration becomes device configuration by using Azure Arc.",
+      ],
       [30, 20],
       [31, 21],
       [
@@ -668,7 +680,11 @@ export const taskReviews = {
         22,
         "Speech moves from describing the service to building an application with Azure Speech in Foundry Tools.",
       ],
-      [35, 7],
+      [
+        35,
+        7,
+        "Identifying generative AI model features becomes describing how generative AI models work.",
+      ],
       [
         [38, 39, 40],
         [8, 9, 16],
@@ -777,7 +793,11 @@ export const taskReviews = {
         30,
         "Model reflection remains and adds chain-of-thought evaluations and self-critique loops.",
       ],
-      [44, 32],
+      [
+        44,
+        32,
+        "Multi-model orchestration expands to include flows and hybrid LLM and rules engines.",
+      ],
       [
         47,
         23,

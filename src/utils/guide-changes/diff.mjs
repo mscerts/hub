@@ -6,6 +6,8 @@ import { parseGuide } from "../../../scripts/lib/course-guide.mjs";
 export const REWRITTEN_SHARE = 0.5;
 /** Word overlap (0 to 1) from which a removed and an added skill of one group are paired as a reworded skill. */
 export const REWORD_THRESHOLD = 0.55;
+/** Word overlap from which two skill-group headings in the same domain count as the same group renamed. */
+export const GROUP_TITLE_THRESHOLD = 0.55;
 /** The same overlap for lines of the audience profile, which are longer sentences. */
 const AUDIENCE_THRESHOLD = 0.7;
 
@@ -68,13 +70,24 @@ export const GROUP_MOVE_THRESHOLD = 0.5;
 /** The fewest meaningful words two skills must share to count as the same topic moved. */
 const MOVE_MIN_SHARED = 2;
 
-/** Share of words two texts have in common (0 to 1). */
+/**
+ * Share of words two texts have in common (0 to 1). When one phrase directly expands or shortens the other
+ * (at least 3 words on the shorter side and >=85% of them kept in the longer phrase, while still sharing at
+ * least 35% of the longer phrase so a short bullet never swallows a long paragraph), score by containment so
+ * pure additions like "Azure Resource Manager templates" -> "... or Bicep files" become inline word diffs.
+ */
 export function similarity(a, b) {
   const A = new Set(words(a));
   const B = new Set(words(b));
   let shared = 0;
   for (const word of A) if (B.has(word)) shared++;
-  return shared / Math.max(A.size, B.size, 1);
+  const maxSize = Math.max(A.size, B.size, 1);
+  const minSize = Math.min(A.size, B.size);
+  const base = shared / maxSize;
+  if (minSize >= 3 && shared / minSize >= 0.85 && base >= 0.35) {
+    return Math.max(base, 0.62 + 0.3 * base);
+  }
+  return base;
 }
 
 /**
@@ -285,6 +298,166 @@ function alignDomains(oldTitles, newTitles, pairs) {
   return entries;
 }
 
+/** Score how alike two group headings are, including pure expansions of a 2+ word heading ("Maintain pipelines" -> "Maintain Azure DevOps pipelines and GitHub Actions"). */
+function groupTitleSimilarity(a, b) {
+  const base = similarity(a, b);
+  const A = new Set(words(a));
+  const B = new Set(words(b));
+  const minSize = Math.min(A.size, B.size);
+  const maxSize = Math.max(A.size, B.size, 1);
+  if (minSize >= 2) {
+    let shared = 0;
+    for (const w of A) if (B.has(w)) shared++;
+    if (shared === minSize && shared / maxSize >= 0.25) {
+      return Math.max(base, 0.6);
+    }
+  }
+  return base;
+}
+
+/**
+ * Align the groups of a paired domain: first by exact title, then by similar group title, and (for versions of
+ * the same exam) by shared task continuity (>=2 aligned tasks covering at least half of the smaller group)
+ * when a group's heading was rewritten while keeping the same task list (e.g. "agent flows" -> "workflows").
+ */
+function alignDomainGroups(oldGroups, newGroups, titleThreshold, sameExam) {
+  const oldTitles = oldGroups.map((g) => g.title);
+  const newTitles = newGroups.map((g) => g.title);
+  const oldNorm = oldTitles.map(norm);
+  const newNorm = newTitles.map(norm);
+  const matchOfOld = new Array(oldGroups.length).fill(-1);
+  const matchOfNew = new Array(newGroups.length).fill(-1);
+
+  for (let j = 0; j < newGroups.length; j++)
+    for (let i = 0; i < oldGroups.length; i++)
+      if (matchOfOld[i] < 0 && oldNorm[i] === newNorm[j]) {
+        matchOfOld[i] = j;
+        matchOfNew[j] = i;
+        break;
+      }
+
+  const groupThreshold = sameExam
+    ? GROUP_TITLE_THRESHOLD
+    : Math.min(titleThreshold, GROUP_TITLE_THRESHOLD);
+  if (groupThreshold < 1) {
+    const candidates = [];
+    for (let i = 0; i < oldGroups.length; i++) {
+      if (matchOfOld[i] >= 0) continue;
+      for (let j = 0; j < newGroups.length; j++) {
+        if (matchOfNew[j] >= 0) continue;
+        const score = groupTitleSimilarity(oldTitles[i], newTitles[j]);
+        if (score >= groupThreshold) candidates.push([score, i, j]);
+      }
+    }
+    candidates.sort((x, y) => y[0] - x[0]);
+    for (const [, i, j] of candidates)
+      if (matchOfOld[i] < 0 && matchOfNew[j] < 0) {
+        matchOfOld[i] = j;
+        matchOfNew[j] = i;
+      }
+  }
+
+  if (sameExam) {
+    const taskCandidates = [];
+    for (let i = 0; i < oldGroups.length; i++) {
+      if (matchOfOld[i] >= 0) continue;
+      const oldTasks = (oldGroups[i].tasks ?? []).map((t) => t.text);
+      if (oldTasks.length < 2) continue;
+      for (let j = 0; j < newGroups.length; j++) {
+        if (matchOfNew[j] >= 0) continue;
+        const newTasks = (newGroups[j].tasks ?? []).map((t) => t.text);
+        if (newTasks.length < 2) continue;
+        const aligned = align(oldTasks, newTasks);
+        const matched = aligned.filter(
+          (e) => e.old !== undefined && e.new !== undefined,
+        ).length;
+        const minTasks = Math.min(oldTasks.length, newTasks.length);
+        const maxTasks = Math.max(oldTasks.length, newTasks.length);
+        if (matched >= 2 && matched / minTasks >= 0.5) {
+          taskCandidates.push([matched / maxTasks, matched, i, j]);
+        }
+      }
+    }
+    taskCandidates.sort((x, y) => y[0] - x[0] || y[1] - x[1]);
+    for (const [, , i, j] of taskCandidates)
+      if (matchOfOld[i] < 0 && matchOfNew[j] < 0) {
+        matchOfOld[i] = j;
+        matchOfNew[j] = i;
+      }
+  }
+
+  const entries = [];
+  const emitted = new Array(oldGroups.length).fill(false);
+  const flush = (upTo) => {
+    for (let i = 0; i < upTo; i++)
+      if (!emitted[i] && matchOfOld[i] < 0) {
+        entries.push({ old: oldGroups[i] });
+        emitted[i] = true;
+      }
+  };
+  for (let j = 0; j < newGroups.length; j++) {
+    if (matchOfNew[j] >= 0) {
+      flush(matchOfNew[j]);
+      emitted[matchOfNew[j]] = true;
+      entries.push({ old: oldGroups[matchOfNew[j]], new: newGroups[j] });
+    } else entries.push({ new: newGroups[j] });
+  }
+  flush(oldGroups.length);
+  return entries;
+}
+
+/**
+ * Align the tasks of a group. When the group heading itself was renamed (e.g. "agent flows" -> "workflows")
+ * and a single removed task and single added task sit in the exact same slot starting with the same verb
+ * ("Create an agent flow" -> "Create a workflow"), pair them in place as a reworded skill.
+ */
+function alignGroupTasks(oldGroup, newGroup) {
+  const entries = align(
+    (oldGroup?.tasks ?? []).map((t) => t.text),
+    (newGroup?.tasks ?? []).map((t) => t.text),
+  );
+  if (!oldGroup || !newGroup || norm(oldGroup.title) === norm(newGroup.title))
+    return entries;
+  const merged = [];
+  let k = 0;
+  while (k < entries.length) {
+    const a = entries[k];
+    const b = entries[k + 1];
+    const prevAnchored =
+      k === 0 ||
+      (entries[k - 1].old !== undefined && entries[k - 1].new !== undefined);
+    const nextAnchored =
+      k + 2 >= entries.length ||
+      (entries[k + 2].old !== undefined && entries[k + 2].new !== undefined);
+    if (prevAnchored && nextAnchored && b) {
+      const oldSide =
+        a.old !== undefined && a.new === undefined
+          ? a.old
+          : b.old !== undefined && b.new === undefined
+            ? b.old
+            : undefined;
+      const newSide =
+        a.new !== undefined && a.old === undefined
+          ? a.new
+          : b.new !== undefined && b.old === undefined
+            ? b.new
+            : undefined;
+      if (oldSide !== undefined && newSide !== undefined) {
+        const wOld = words(oldSide);
+        const wNew = words(newSide);
+        if (wOld.length >= 2 && wNew.length >= 2 && wOld[0] === wNew[0]) {
+          merged.push({ old: oldSide, new: newSide });
+          k += 2;
+          continue;
+        }
+      }
+    }
+    merged.push(a);
+    k++;
+  }
+  return merged;
+}
+
 /**
  * Compare two versions (their stored lines). Returns
  * `{ ok, stats, domains, audience }`; `ok` is false when either version cannot be read as a guide
@@ -378,21 +551,33 @@ export function diffVersions(
         weights.old.max !== weights.new.max)
     )
       stats.weightsChanged = true;
-    const groups = align(
-      (oldDomain?.groups ?? []).map((g) => g.title),
-      (newDomain?.groups ?? []).map((g) => g.title),
-      titleThreshold,
+    const sameExam = !pairDomains && titleThreshold >= 1;
+    const groups = (
+      oldDomain && newDomain
+        ? alignDomainGroups(
+            oldDomain.groups ?? [],
+            newDomain.groups ?? [],
+            titleThreshold,
+            sameExam,
+          )
+        : [
+            ...(newDomain?.groups ?? []).map((g) => ({ new: g })),
+            ...(oldDomain?.groups ?? []).map((g) => ({ old: g })),
+          ]
     ).map((groupEntry) => {
-      const oldGroup = oldDomain?.groups.find(
-        (g) => g.title === groupEntry.old,
-      );
-      const newGroup = newDomain?.groups.find(
-        (g) => g.title === groupEntry.new,
-      );
-      const items = align(
-        (oldGroup?.tasks ?? []).map((t) => t.text),
-        (newGroup?.tasks ?? []).map((t) => t.text),
-      ).map((entry) => ({ kind: entryKind(entry), ...entry }));
+      const oldGroup = groupEntry.old;
+      const newGroup = groupEntry.new;
+      const items = (
+        sameExam
+          ? alignGroupTasks(oldGroup, newGroup)
+          : align(
+              (oldGroup?.tasks ?? []).map((t) => t.text),
+              (newGroup?.tasks ?? []).map((t) => t.text),
+            )
+      ).map((entry) => ({
+        kind: entryKind(entry),
+        ...entry,
+      }));
       for (const item of items) if (item.kind !== "same") stats[item.kind]++;
       return {
         status: oldGroup && newGroup ? "same" : newGroup ? "added" : "removed",
@@ -439,7 +624,10 @@ export function changeKind(diff) {
     stats.reworded +
     (stats.moved ?? 0) +
     (stats.covered ?? 0);
+  const titlesChanged = Boolean(
+    diff.domains?.some((d) => d.oldTitle || d.groups?.some((g) => g.oldTitle)),
+  );
   if (stats.changedShare > REWRITTEN_SHARE) return "rewritten";
-  if (skills > 0 || audience.changed) return "topics";
+  if (skills > 0 || audience.changed || titlesChanged) return "topics";
   return stats.weightsChanged ? "weights" : "none";
 }
