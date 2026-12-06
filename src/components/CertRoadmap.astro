@@ -53,7 +53,9 @@ const results = Object.entries(roadmap.results).filter(([id]) => show.has(id));
 const idOf = (id: string) => panelId(id, prefix);
 
 const docs = await getCollection("docs");
-const docIds = new Set(docs.filter((doc) => !doc.data.draft).map((doc) => doc.id));
+const docIds = new Set(
+  docs.filter((doc) => !doc.data.draft).map((doc) => doc.id),
+);
 const statuses = activeRoadmapStatuses() as Record<
   string,
   { text: string; variant: string } | undefined
@@ -165,8 +167,8 @@ function examStages(
 const prereqMap = activePrerequisitesMap();
 const nextStepsMap = roadmap.nextSteps ?? {};
 const scopedNextSteps = Object.fromEntries(
-  Object.entries(nextStepsMap).filter(([, entry]) =>
-    !entry.to || show.has(entry.to.step),
+  Object.entries(nextStepsMap).filter(
+    ([, entry]) => !entry.to || show.has(entry.to.step),
   ),
 );
 ---
@@ -186,7 +188,12 @@ const scopedNextSteps = Object.fromEntries(
       <Icon name="ph:arrow-left" class="size-4" aria-hidden="true" />
       Back
     </button>
-    <div class="roadmap-trail" data-roadmap-trail role="list" aria-label="Your answers"></div>
+    <div
+      class="roadmap-trail"
+      data-roadmap-trail
+      role="list"
+      aria-label="Your answers"
+    ></div>
   </div>
   <p class="roadmap-live" data-roadmap-live aria-live="polite"></p>
 
@@ -518,9 +525,7 @@ const scopedNextSteps = Object.fromEntries(
                 {nextTabs.length > 1 && (
                   <p class="roadmap-next-fallback">After {tab.code}</p>
                 )}
-                {tab.label && (
-                  <p class="roadmap-stage-label">{tab.label}</p>
-                )}
+                {tab.label && <p class="roadmap-stage-label">{tab.label}</p>}
                 <p class="roadmap-next-summary">{tab.summary}</p>
                 <CardGrid class="my-2.5">
                   {tab.exams.map((code) => {
@@ -1124,7 +1129,12 @@ const scopedNextSteps = Object.fromEntries(
     selected: number[];
     label: string;
   };
-  type Saved = { roadmap: string; frames?: Frame[]; trail?: { id: string; label: string }[]; pushed: boolean };
+  type Saved = {
+    roadmap: string;
+    frames?: Frame[];
+    trail?: { id: string; label: string }[];
+    pushed: boolean;
+  };
 
   function setup(root: HTMLElement) {
     const prefix = root.dataset.prefix ?? "roadmap";
@@ -1507,7 +1517,9 @@ const scopedNextSteps = Object.fromEntries(
           labelP.textContent = hasMultipleTabs
             ? "Next steps by exam"
             : `Next steps after ${nextTabs[0].code}`;
-          const tablist = hasMultipleTabs ? document.createElement("div") : null;
+          const tablist = hasMultipleTabs
+            ? document.createElement("div")
+            : null;
           if (tablist) {
             tablist.className = "--prevent-on-load-init roadmap-tablist";
             tablist.setAttribute("role", "tablist");
@@ -1729,6 +1741,24 @@ const scopedNextSteps = Object.fromEntries(
       }
     };
 
+    const storageKey = `msfthub:roadmap:${location.pathname}:${prefix}`;
+    const saveSessionFrames = () => {
+      if (!useHistory) return;
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(frames));
+      } catch {}
+    };
+    const readSessionFrames = (): Frame[] | null => {
+      if (!useHistory) return null;
+      try {
+        const raw = sessionStorage.getItem(storageKey);
+        if (!raw) return null;
+        return validFrames(JSON.parse(raw), start, knownSingle, resultIds);
+      } catch {
+        return null;
+      }
+    };
+
     const currentHash = () => {
       const activeFrame = frames[frames.length - 1];
       return activeFrame.current === COMBINED_PANEL_ID
@@ -1754,6 +1784,7 @@ const scopedNextSteps = Object.fromEntries(
           hash,
         );
       }
+      saveSessionFrames();
     };
 
     const commitTargets = (targets: string[], labels: string[]) => {
@@ -1762,7 +1793,7 @@ const scopedNextSteps = Object.fromEntries(
       if (
         targets.length === 1 &&
         activeFrame.queue.length === 0 &&
-        activeFrame.results.length === 0
+        (activeFrame.results.length === 0 || !stepIds.has(activeFrame.current))
       ) {
         const existing = frames.findIndex((f) => f.current === targets[0]);
         if (existing >= 0) {
@@ -1977,6 +2008,25 @@ const scopedNextSteps = Object.fromEntries(
       }
     });
 
+    const framesMatchLocation = (candidate: Frame[] | null): boolean => {
+      if (!candidate || candidate.length === 0) return false;
+      const last = candidate[candidate.length - 1];
+      const multiResults = resultsFromHash(location.hash, prefix, resultIds);
+      if (multiResults) {
+        return (
+          last.current === COMBINED_PANEL_ID &&
+          last.results.length === multiResults.length &&
+          last.results.every((r, idx) => r === multiResults[idx])
+        );
+      }
+      const named = idFromHash(location.hash, prefix, knownSingle);
+      if (named) return last.current === named;
+      if (location.hash === "" || location.hash === "#") {
+        return candidate.length === 1 && last.current === start;
+      }
+      return false;
+    };
+
     const restoreFromLocation = () => {
       const multiResults = resultsFromHash(location.hash, prefix, resultIds);
       if (multiResults) return framesFromResults(multiResults);
@@ -1992,24 +2042,32 @@ const scopedNextSteps = Object.fromEntries(
           state?.roadmap === prefix
             ? validFrames(state.frames, start, knownSingle, resultIds)
             : null;
-        const legacyTrail =
+        const legacyFrames =
           !savedFrames && state?.roadmap === prefix
-            ? validTrail(state.trail, start, knownSingle)
+            ? (validTrail(state.trail, start, knownSingle)?.map((item) => ({
+                current: item.id,
+                queue: [],
+                results: resultIds.has(item.id) ? [item.id] : [],
+                visitedSteps: [start],
+                selected: [],
+                label: item.label,
+              })) ?? null)
+            : null;
+        const sessionFrames =
+          !framesMatchLocation(savedFrames) &&
+          !framesMatchLocation(legacyFrames)
+            ? readSessionFrames()
             : null;
         const fromHash = restoreFromLocation();
-        if (savedFrames) {
+        if (framesMatchLocation(savedFrames) && savedFrames) {
           frames = savedFrames;
           pushed = state?.pushed === true;
-        } else if (legacyTrail) {
-          frames = legacyTrail.map((item) => ({
-            current: item.id,
-            queue: [],
-            results: resultIds.has(item.id) ? [item.id] : [],
-            visitedSteps: [start],
-            selected: [],
-            label: item.label,
-          }));
+        } else if (framesMatchLocation(legacyFrames) && legacyFrames) {
+          frames = legacyFrames;
           pushed = state?.pushed === true;
+        } else if (framesMatchLocation(sessionFrames) && sessionFrames) {
+          frames = sessionFrames;
+          pushed = false;
         } else if (fromHash) {
           frames = fromHash;
           pushed = false;
@@ -2019,15 +2077,58 @@ const scopedNextSteps = Object.fromEntries(
         } else {
           return;
         }
+        saveSessionFrames();
         const focus = focusAfterPop;
         focusAfterPop = false;
         render(focus, !focus, focus);
       });
     }
-    const initialFromHash = restoreFromLocation();
-    if (initialFromHash) {
-      frames = initialFromHash;
+
+    const initialState = useHistory ? (history.state as Saved | null) : null;
+    const initialHistoryFrames =
+      initialState?.roadmap === prefix
+        ? validFrames(initialState.frames, start, knownSingle, resultIds)
+        : null;
+    const initialLegacyFrames =
+      !initialHistoryFrames && initialState?.roadmap === prefix
+        ? (validTrail(initialState.trail, start, knownSingle)?.map((item) => ({
+            current: item.id,
+            queue: [],
+            results: resultIds.has(item.id) ? [item.id] : [],
+            visitedSteps: [start],
+            selected: [],
+            label: item.label,
+          })) ?? null)
+        : null;
+    const initialSessionFrames =
+      !framesMatchLocation(initialHistoryFrames) &&
+      !framesMatchLocation(initialLegacyFrames)
+        ? readSessionFrames()
+        : null;
+
+    if (framesMatchLocation(initialHistoryFrames) && initialHistoryFrames) {
+      frames = initialHistoryFrames;
+      pushed = initialState?.pushed === true;
       writeHistory("replace");
+    } else if (
+      framesMatchLocation(initialLegacyFrames) &&
+      initialLegacyFrames
+    ) {
+      frames = initialLegacyFrames;
+      pushed = initialState?.pushed === true;
+      writeHistory("replace");
+    } else if (
+      framesMatchLocation(initialSessionFrames) &&
+      initialSessionFrames
+    ) {
+      frames = initialSessionFrames;
+      writeHistory("replace");
+    } else {
+      const initialFromHash = restoreFromLocation();
+      if (initialFromHash) {
+        frames = initialFromHash;
+        writeHistory("replace");
+      }
     }
 
     root.setAttribute("data-enhanced", "");

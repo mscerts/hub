@@ -783,6 +783,14 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
     ),
     ["r-azure-admin", "r-sec-identity"],
   );
+  assert.deepEqual(
+    resultsFromHash(
+      "#roadmap-r-devops-prereq+r-sec-cloud",
+      "roadmap",
+      resultIds,
+    ),
+    ["r-devops", "r-sec-cloud"],
+  );
   assert.equal(
     resultsFromHash("#roadmap-r-azure-admin", "roadmap", resultIds),
     null,
@@ -822,6 +830,98 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
     ),
     null,
   );
+
+  // saved retiring-exam replacement frames keep their exact choice trail and upgrade legacy -prereq frames cleanly
+  const retiredLegacyFrames = [
+    {
+      current: "experience",
+      queue: [],
+      results: [],
+      visitedSteps: ["experience"],
+      selected: [],
+      label: "",
+    },
+    {
+      current: "retired-area",
+      queue: [],
+      results: [],
+      visitedSteps: ["experience", "retired-area"],
+      selected: [0],
+      label: "My exam is retiring or was retired and I need its replacement",
+    },
+    {
+      current: "retired-azure",
+      queue: [],
+      results: [],
+      visitedSteps: ["experience", "retired-area", "retired-azure"],
+      selected: [1],
+      label: "Azure, data or Windows Server",
+    },
+    {
+      current: "devops-prereq",
+      queue: [],
+      results: [],
+      visitedSteps: [
+        "experience",
+        "retired-area",
+        "retired-azure",
+        "devops-prereq",
+      ],
+      selected: [],
+      label: "AZ-400 (DevOps engineer)",
+    },
+    {
+      current: "r-devops-prereq",
+      queue: [],
+      results: ["r-devops-prereq"],
+      visitedSteps: [
+        "experience",
+        "retired-area",
+        "retired-azure",
+        "devops-prereq",
+      ],
+      selected: [],
+      label: "No, show me the full path",
+    },
+  ];
+  const upgradedRetired = validFrames(
+    retiredLegacyFrames,
+    "experience",
+    knownPanels,
+    resultIds,
+  );
+  assert.deepEqual(
+    upgradedRetired?.map((f) => ({ current: f.current, label: f.label })),
+    [
+      { current: "experience", label: "" },
+      {
+        current: "retired-area",
+        label: "My exam is retiring or was retired and I need its replacement",
+      },
+      { current: "retired-azure", label: "Azure, data or Windows Server" },
+      { current: "r-devops", label: "AZ-400 (DevOps engineer)" },
+    ],
+  );
+  assert.deepEqual(upgradedRetired?.[3]?.results, ["r-devops"]);
+
+  // jumping from a completed result panel (e.g. r-retired-other -> pro-area) resets prior results
+  let jumped = nextWizardState(
+    {
+      current: "r-retired-other",
+      queue: [],
+      results: ["r-retired-other"],
+      visitedSteps: ["experience", "retired-area"],
+    },
+    ["pro-area"],
+    stepIds,
+    resultIds,
+  );
+  assert.equal(jumped.current, "pro-area");
+  assert.deepEqual(jumped.results, []);
+  jumped = nextWizardState(jumped, ["azure-focus"], stepIds, resultIds);
+  jumped = nextWizardState(jumped, ["r-devops"], stepIds, resultIds);
+  assert.equal(jumped.current, "r-devops");
+  assert.deepEqual(jumped.results, ["r-devops"]);
 
   // multi-select steps must not use single-choice wording like "first" or "fits best",
   // and follow-up steps that can be queued from the same multi-select parent must have distinct questions

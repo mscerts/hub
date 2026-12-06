@@ -18,6 +18,18 @@ const LEGACY_STEP_REDIRECTS = {
   "r-azure-sap-prereq": "r-azure-sap",
 };
 
+function resolvePanelId(raw, known) {
+  if (typeof raw !== "string" || !raw) return null;
+  if (known.has(raw)) return raw;
+  const redirected =
+    raw in LEGACY_STEP_REDIRECTS
+      ? LEGACY_STEP_REDIRECTS[
+          /** @type {keyof typeof LEGACY_STEP_REDIRECTS} */ (raw)
+        ]
+      : null;
+  return redirected && known.has(redirected) ? redirected : null;
+}
+
 /**
  * The step an address (`location.hash`, with or without the `#`) names for a roadmap with this prefix, or null
  * when it names something else. The `-title` id on a panel's heading span (`<prefix>-<step>-title`, used by
@@ -32,15 +44,7 @@ export function idFromHash(hash, prefix, known) {
   const lead = `${prefix}-`;
   if (!text.startsWith(lead)) return null;
   const raw = text.slice(lead.length).replace(/-title$/, "");
-  if (known.has(raw)) return raw;
-  const redirected =
-    raw in LEGACY_STEP_REDIRECTS
-      ? LEGACY_STEP_REDIRECTS[
-          /** @type {keyof typeof LEGACY_STEP_REDIRECTS} */ (raw)
-        ]
-      : null;
-  if (redirected && known.has(redirected)) return redirected;
-  return null;
+  return resolvePanelId(raw, known);
 }
 
 /**
@@ -55,10 +59,13 @@ export function validTrail(trail, start, known) {
   if (!Array.isArray(trail) || trail.length === 0) return null;
   const clean = [];
   for (const item of trail) {
-    if (!item || typeof item.id !== "string" || !known.has(item.id))
-      return null;
+    if (!item) return null;
+    const resolved = resolvePanelId(item.id, known);
+    if (!resolved) return null;
+    const prev = clean[clean.length - 1];
+    if (prev && prev.id === resolved) continue;
     clean.push({
-      id: item.id,
+      id: resolved,
       label: typeof item.label === "string" ? item.label : "",
     });
   }
@@ -111,8 +118,9 @@ export function resultsFromHash(hash, prefix, knownResults) {
   if (!rest.includes("+")) return null;
   const parts = [];
   for (const part of rest.split("+")) {
-    if (!part || !knownResults.has(part)) return null;
-    if (!parts.includes(part)) parts.push(part);
+    const resolved = resolvePanelId(part, knownResults);
+    if (!resolved) return null;
+    if (!parts.includes(resolved)) parts.push(resolved);
   }
   return parts.length >= 2 ? parts : null;
 }
@@ -143,6 +151,7 @@ export function toggleSelection(selected, index, exclusiveIndices) {
  * @param {{ has(id: string): boolean }} resultIds
  */
 export function nextWizardState(state, chosenTargets, stepIds, resultIds) {
+  const priorResults = stepIds.has(state.current) ? state.results : [];
   const newSteps = [];
   const newResults = [];
   for (const target of chosenTargets) {
@@ -155,14 +164,14 @@ export function nextWizardState(state, chosenTargets, stepIds, resultIds) {
       newSteps.push(target);
     } else if (
       resultIds.has(target) &&
-      !state.results.includes(target) &&
+      !priorResults.includes(target) &&
       !newResults.includes(target)
     ) {
       newResults.push(target);
     }
   }
   const mergedQueue = [...newSteps, ...state.queue];
-  const mergedResults = [...state.results, ...newResults];
+  const mergedResults = [...priorResults, ...newResults];
   if (mergedQueue.length > 0) {
     const [nextCurrent, ...restQueue] = mergedQueue;
     return {
@@ -281,26 +290,57 @@ export function validFrames(frames, start, knownPanels, knownResults) {
   for (const frame of frames) {
     if (!frame || typeof frame !== "object") return null;
     const { current, queue, results, visitedSteps, selected, label } = frame;
+    const resolvedCurrent =
+      current === COMBINED_PANEL_ID
+        ? COMBINED_PANEL_ID
+        : resolvePanelId(current, knownPanels);
+    if (!resolvedCurrent) return null;
+    if (!Array.isArray(queue) || !Array.isArray(results)) return null;
+    const cleanQueue = [];
+    const promotedResults = [];
+    for (const q of queue) {
+      const rq = resolvePanelId(q, knownPanels);
+      if (!rq) return null;
+      if (knownResults.has(rq)) {
+        if (!promotedResults.includes(rq)) promotedResults.push(rq);
+      } else if (!cleanQueue.includes(rq)) {
+        cleanQueue.push(rq);
+      }
+    }
+    const cleanResults = [...promotedResults];
+    for (const r of results) {
+      const rr = resolvePanelId(r, knownResults);
+      if (!rr) return null;
+      if (!cleanResults.includes(rr)) cleanResults.push(rr);
+    }
     if (
-      typeof current !== "string" ||
-      (current !== COMBINED_PANEL_ID && !knownPanels.has(current))
-    )
+      resolvedCurrent !== COMBINED_PANEL_ID &&
+      knownResults.has(resolvedCurrent) &&
+      !cleanResults.includes(resolvedCurrent)
+    ) {
+      cleanResults.push(resolvedCurrent);
+    }
+    const finalCurrent =
+      resolvedCurrent !== COMBINED_PANEL_ID &&
+      knownResults.has(resolvedCurrent) &&
+      cleanQueue.length === 0 &&
+      cleanResults.length >= 2
+        ? COMBINED_PANEL_ID
+        : resolvedCurrent;
+    if (finalCurrent === COMBINED_PANEL_ID && cleanResults.length < 2)
       return null;
+    const prev = clean[clean.length - 1];
     if (
-      !Array.isArray(queue) ||
-      queue.some((q) => typeof q !== "string" || !knownPanels.has(q))
-    )
-      return null;
-    if (
-      !Array.isArray(results) ||
-      results.some((r) => typeof r !== "string" || !knownResults.has(r))
-    )
-      return null;
-    if (current === COMBINED_PANEL_ID && results.length < 2) return null;
+      prev &&
+      finalCurrent !== COMBINED_PANEL_ID &&
+      prev.current === finalCurrent
+    ) {
+      continue;
+    }
     clean.push({
-      current,
-      queue: [...queue],
-      results: [...results],
+      current: finalCurrent,
+      queue: cleanQueue,
+      results: cleanResults,
       visitedSteps: Array.isArray(visitedSteps)
         ? visitedSteps.filter(
             (s) => typeof s === "string" && knownPanels.has(s),
@@ -312,7 +352,7 @@ export function validFrames(frames, start, knownPanels, knownResults) {
       label: typeof label === "string" ? label : "",
     });
   }
-  return clean[0].current === start ? clean : null;
+  return clean.length > 0 && clean[0].current === start ? clean : null;
 }
 
 /**
