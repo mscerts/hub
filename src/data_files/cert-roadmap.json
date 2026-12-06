@@ -169,15 +169,15 @@
         },
         {
           "label": "SAP workloads",
-          "next": "sap-prereq"
+          "next": "r-azure-sap"
         },
         {
           "label": "DevOps and delivery pipelines",
-          "next": "devops-prereq"
+          "next": "r-devops"
         },
         {
           "label": "Design Azure solutions as an architect",
-          "next": "arch-azure-prereq"
+          "next": "r-arch-azure"
         }
       ]
     },
@@ -343,7 +343,7 @@
         },
         {
           "label": "Design security as an architect",
-          "next": "arch-security-prereq"
+          "next": "r-arch-security"
         },
         {
           "label": "I am starting out in security, compliance and identity",
@@ -378,7 +378,7 @@
         },
         {
           "label": "Design AI business solutions as an architect",
-          "next": "arch-ai-prereq"
+          "next": "r-arch-ai"
         },
         {
           "label": "I am starting out on Power Platform",
@@ -452,72 +452,6 @@
         }
       ]
     },
-    "arch-azure-prereq": {
-      "question": "Do you already hold the Azure Administrator Associate certification (AZ-104)?",
-      "help": "Microsoft awards the expert certification of AZ-305 only to people who also hold it.",
-      "answers": [
-        {
-          "label": "Yes",
-          "next": "r-arch-azure"
-        },
-        {
-          "label": "Not yet",
-          "next": "r-arch-azure-prereq"
-        }
-      ]
-    },
-    "arch-security-prereq": {
-      "question": "Do you already hold the certification of SC-200, SC-300 or SC-500?",
-      "help": "Microsoft awards the expert certification of SC-100 only to people who also hold one of them.",
-      "answers": [
-        {
-          "label": "Yes",
-          "next": "r-arch-security"
-        },
-        {
-          "label": "Not yet",
-          "next": "r-arch-security-prereq"
-        }
-      ]
-    },
-    "arch-ai-prereq": {
-      "question": "Do you already hold a certification that AB-100 accepts?",
-      "multi": true,
-      "help": "On this hub these are the certifications of AB-210, AB-250, AB-400 (formerly PL-400), AB-410, AB-620, AI-103, AI-300, MB-230, MB-310 and MB-330. Microsoft's list also has MB-500 (Dynamics 365: Finance and Operations Apps Developer Associate), MB-800 (Dynamics 365 Business Central Functional Consultant Associate) and MB-820 (Dynamics 365 Business Central Developer Associate), which the hub has no pages for.",
-      "answers": [
-        {
-          "label": "Yes",
-          "next": "r-arch-ai",
-          "exclusive": true
-        },
-        {
-          "label": "Not yet: Dynamics 365 apps",
-          "next": "r-arch-ai-dynamics"
-        },
-        {
-          "label": "Not yet: Power Platform or Copilot Studio",
-          "next": "r-arch-ai-power"
-        },
-        {
-          "label": "Not yet: AI apps and models on Azure",
-          "next": "r-arch-ai-azure"
-        }
-      ]
-    },
-    "devops-prereq": {
-      "question": "Have you passed AZ-104 or GH-300?",
-      "help": "Microsoft requires one of these two exams for the certification that AZ-401 leads to.",
-      "answers": [
-        {
-          "label": "Yes",
-          "next": "r-devops"
-        },
-        {
-          "label": "Not yet",
-          "next": "r-devops-prereq"
-        }
-      ]
-    },
     "certified-goal": {
       "question": "What do you want to do next?",
       "answers": [
@@ -553,7 +487,7 @@
         },
         {
           "label": "SC-200, SC-300 or SC-500 (Security)",
-          "next": "r-arch-security"
+          "next": "r-next-security"
         },
         {
           "label": "A Dynamics 365, Power Platform, Copilot Studio or Azure AI certification",
@@ -581,7 +515,7 @@
       "answers": [
         {
           "label": "Dynamics 365, Power Platform or Copilot Studio (on the AB-100 list)",
-          "next": "r-arch-ai"
+          "next": "r-next-ab100"
         },
         {
           "label": "AI-103 or AI-300 (Azure AI or MLOps)",
@@ -605,20 +539,6 @@
         {
           "label": "Microsoft 365, Intune, Teams or Purview (MD-102, MS-700, MS-721, SC-401)",
           "next": "r-next-m365"
-        }
-      ]
-    },
-    "sap-prereq": {
-      "question": "Do you already administer Azure or hold AZ-104?",
-      "help": "AZ-120 has no mandatory prerequisite, but its study guide strongly recommends Azure Administrator (AZ-104) knowledge alongside SAP experience.",
-      "answers": [
-        {
-          "label": "Yes",
-          "next": "r-azure-sap"
-        },
-        {
-          "label": "Not yet",
-          "next": "r-azure-sap-prereq"
         }
       ]
     },
@@ -662,7 +582,7 @@
         },
         {
           "label": "AZ-400 (DevOps engineer)",
-          "next": "devops-prereq"
+          "next": "r-devops"
         },
         {
           "label": "AZ-800 or AZ-801 (Windows Server hybrid)",
@@ -980,53 +900,21 @@
     },
     "r-azure-sap": {
       "title": "SAP workloads on Azure",
-      "summary": "AZ-120 is the specialty exam for architects and engineers who plan, migrate and run SAP landscapes on Azure, including high availability and disaster recovery.",
+      "summary": "AZ-120 is the specialty exam for architects and engineers who plan, migrate and run SAP landscapes on Azure, including high availability and disaster recovery. It has no mandatory prerequisite certification, though its study guide strongly recommends Azure Administrator (AZ-104) knowledge alongside SAP experience.",
       "exams": [
         {
           "code": "AZ-120",
           "role": "start"
-        }
-      ]
-    },
-    "r-azure-sap-prereq": {
-      "title": "SAP workloads on Azure, starting with Azure administration",
-      "summary": "AZ-120 has no mandatory prerequisite, but its study guide strongly recommends holding the Azure Administrator Associate certification (AZ-104) first so you are comfortable with core Azure compute, storage, networking and identity before tackling SAP on Azure.",
-      "exams": [
-        {
-          "code": "AZ-104",
-          "role": "start"
-        },
-        {
-          "code": "AZ-120",
-          "role": "then"
         }
       ]
     },
     "r-devops": {
       "title": "Agentic DevOps",
-      "summary": "AZ-401 covers DevOps with AI assistance across Azure DevOps and GitHub: source control, build and release pipelines, security and monitoring. It replaces AZ-400 and leads to the Agentic DevOps Engineer Expert certification.",
+      "summary": "AZ-401 covers DevOps with AI assistance across Azure DevOps and GitHub: source control, build and release pipelines, security and monitoring (replacing AZ-400). You can sit the exam in any order, and Microsoft awards the Agentic DevOps Engineer Expert certification once you have also passed AZ-104 or GH-300.",
       "exams": [
         {
           "code": "AZ-401",
           "role": "start"
-        }
-      ]
-    },
-    "r-devops-prereq": {
-      "title": "Agentic DevOps, with its prerequisite first",
-      "summary": "To earn the certification of AZ-401 you need to have passed AZ-104 or GH-300. Take AZ-104 if you run Azure, or GH-300 if you write code with GitHub Copilot, then AZ-401.",
-      "exams": [
-        {
-          "code": "AZ-104",
-          "role": "start"
-        },
-        {
-          "code": "GH-300",
-          "role": "start"
-        },
-        {
-          "code": "AZ-401",
-          "role": "then"
         }
       ]
     },
@@ -1309,8 +1197,8 @@
         "href": "https://aka.ms/TrainCertPoster"
       },
       "next": {
-        "label": "Designing AI across Dynamics 365 as an architect?",
-        "to": "arch-ai-prereq"
+        "label": "Explore other Power Platform or Dynamics 365 roles",
+        "to": "bizapps-focus"
       }
     },
     "r-gh-admin": {
@@ -1365,139 +1253,38 @@
     },
     "r-arch-azure": {
       "title": "Azure Solutions Architect",
-      "summary": "AZ-305 is the expert-level exam for people who design Azure solutions: identity, governance, data storage, business continuity and infrastructure. With your AZ-104 certification, it earns you the Azure Solutions Architect Expert certification.",
+      "summary": "AZ-305 is the expert-level exam for designing Azure solutions across identity, governance, data storage, business continuity and infrastructure. You can sit the exam in any order, and Microsoft awards the Azure Solutions Architect Expert certification once you also hold the Azure Administrator Associate certification (AZ-104).",
       "exams": [
         {
           "code": "AZ-305",
           "role": "start"
-        }
-      ]
-    },
-    "r-arch-azure-prereq": {
-      "title": "Azure Solutions Architect, with its prerequisite first",
-      "summary": "The Azure Solutions Architect Expert certification needs both AZ-305 and the Azure Administrator Associate certification, so take AZ-104 first. AZ-305 then tests how you design identity, data, business continuity and infrastructure solutions.",
-      "exams": [
-        {
-          "code": "AZ-104",
-          "role": "start"
-        },
-        {
-          "code": "AZ-305",
-          "role": "then"
         }
       ]
     },
     "r-arch-security": {
       "title": "Cybersecurity Architect",
-      "summary": "SC-100 is the expert-level exam for people who design security strategies that follow Zero Trust across identity, devices, data, AI, applications and infrastructure. Your SC-200, SC-300 or SC-500 certification is the prerequisite it needs.",
+      "summary": "SC-100 is the expert-level exam for designing Zero Trust security strategies across identity, devices, data, AI, applications and infrastructure. You can sit the exam in any order, and Microsoft awards the Cybersecurity Architect Expert certification once you also hold the certification of SC-200, SC-300 or SC-500.",
       "exams": [
         {
           "code": "SC-100",
           "role": "start"
-        }
-      ]
-    },
-    "r-arch-security-prereq": {
-      "title": "Cybersecurity Architect, with its prerequisite first",
-      "summary": "The certification of SC-100 needs one of these: SC-200 for security operations, SC-300 for identity and access, or SC-500 for cloud and AI workload security. Take the one closest to your work, then SC-100.",
-      "exams": [
-        {
-          "code": "SC-200",
-          "role": "start"
-        },
-        {
-          "code": "SC-300",
-          "role": "start"
-        },
-        {
-          "code": "SC-500",
-          "role": "start"
-        },
-        {
-          "code": "SC-100",
-          "role": "then"
         }
       ]
     },
     "r-arch-ai": {
       "title": "Agentic AI Business Solutions Architect",
-      "summary": "AB-100 is the expert-level exam for solution architects who plan, design and deploy AI-powered business solutions and agents across Dynamics 365, Power Platform, Copilot Studio and Microsoft Foundry. You already hold a certification it accepts.",
+      "summary": "AB-100 is the expert-level exam for solution architects who plan, design and deploy AI-powered business solutions and agents across Dynamics 365, Power Platform, Copilot Studio and Microsoft Foundry. You can sit the exam in any order, and Microsoft awards the Expert certification once you also hold one of its qualifying Associate certifications.",
       "exams": [
         {
           "code": "AB-100",
           "role": "start"
-        }
-      ]
-    },
-    "r-arch-ai-dynamics": {
-      "title": "Agentic AI architect, starting from Dynamics 365",
-      "summary": "AB-100 needs one of its prerequisite certifications first. Take the exam of the Dynamics 365 app you know best: Sales (AB-210), Contact Center (AB-250), Customer Service (MB-230) or Finance (MB-310), then AB-100. Microsoft also accepts the Business Central and Finance and Operations developer certifications (MB-800, MB-820 and MB-500, not covered on this hub) and the Supply Chain Management certification.",
-      "exams": [
-        {
-          "code": "AB-210",
-          "role": "start"
-        },
-        {
-          "code": "AB-250",
-          "role": "start"
-        },
-        {
-          "code": "MB-230",
-          "role": "start"
-        },
-        {
-          "code": "MB-310",
-          "role": "start"
-        },
-        {
-          "code": "AB-100",
-          "role": "then"
-        }
-      ]
-    },
-    "r-arch-ai-power": {
-      "title": "Agentic AI architect, starting from Power Platform",
-      "summary": "AB-100 needs one of its prerequisite certifications first. Take AB-410 if you build with low code, AB-400 if you extend Power Platform with code, or AB-620 if you build agents in Copilot Studio, then AB-100.",
-      "exams": [
-        {
-          "code": "AB-410",
-          "role": "start"
-        },
-        {
-          "code": "AB-400",
-          "role": "start"
-        },
-        {
-          "code": "AB-620",
-          "role": "start"
-        },
-        {
-          "code": "AB-100",
-          "role": "then"
-        }
-      ]
-    },
-    "r-arch-ai-azure": {
-      "title": "Agentic AI architect, starting from Azure AI",
-      "summary": "AB-100 needs one of its prerequisite certifications first. Take AI-103 if you build AI apps and agents, or AI-300 if you run machine learning and generative AI in production, then AB-100.",
-      "exams": [
-        {
-          "code": "AI-103",
-          "role": "start"
-        },
-        {
-          "code": "AI-300",
-          "role": "start"
-        },
-        {
-          "code": "AB-100",
-          "role": "then"
         }
       ]
     },
     "r-next-az-104": {
       "title": "After AZ-104",
       "summary": "AZ-104 counts toward two expert certifications: AZ-305 for designing Azure solutions and AZ-401 for agentic DevOps. For SAP on Azure, the AZ-120 study guide strongly recommends the certification you already hold.",
+      "prereqMet": ["AZ-305", "AZ-401"],
       "exams": [
         {
           "code": "AZ-305",
@@ -1523,9 +1310,32 @@
         }
       ]
     },
+    "r-next-security": {
+      "title": "After SC-200, SC-300 or SC-500",
+      "summary": "SC-100 is the expert-level exam for designing Zero Trust security strategies across identity, devices, data, AI, applications and infrastructure. Your SC-200, SC-300 or SC-500 certification already satisfies the prerequisite it requires.",
+      "prereqMet": ["SC-100"],
+      "exams": [
+        {
+          "code": "SC-100",
+          "role": "start"
+        }
+      ]
+    },
+    "r-next-ab100": {
+      "title": "After a qualifying Dynamics 365, Power Platform or Copilot Studio certification",
+      "summary": "AB-100 is the expert-level exam for solution architects who plan, design and deploy AI-powered business solutions and agents across Dynamics 365, Power Platform, Copilot Studio and Microsoft Foundry. Your certification already satisfies the prerequisite it requires.",
+      "prereqMet": ["AB-100"],
+      "exams": [
+        {
+          "code": "AB-100",
+          "role": "start"
+        }
+      ]
+    },
     "r-next-azure-ai": {
       "title": "After AI-103 or AI-300",
       "summary": "Two expert certifications fit depending on your focus: AI-500 for architecting and operating production multi-agent AI systems on Azure in Python, or AB-100 (for which your certification already satisfies the prerequisite) if you design AI solutions across Dynamics 365, Power Platform, Copilot Studio and Microsoft Foundry.",
+      "prereqMet": ["AB-100"],
       "exams": [
         {
           "code": "AI-500",
@@ -1640,17 +1450,13 @@
     },
     "r-replace-pl-600": {
       "title": "After PL-600",
-      "summary": "Microsoft retired PL-600 and its certification. The hub's former PL-600 page named AB-100, the agentic AI business solutions architect exam, as a possible next step for some candidates, not as a direct replacement.",
+      "summary": "Microsoft retired PL-600 and its certification. The hub's former PL-600 page named AB-100, the agentic AI business solutions architect exam, as a possible next step for some candidates rather than a direct replacement; earning its Expert certification also requires one of its qualifying Associate certifications.",
       "exams": [
         {
           "code": "AB-100",
           "role": "start"
         }
-      ],
-      "next": {
-        "label": "Check what AB-100 needs first",
-        "to": "arch-ai-prereq"
-      }
+      ]
     },
     "r-replace-mb-280": {
       "title": "After MB-280",

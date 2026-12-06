@@ -1,8 +1,18 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { AREA_BY_PREFIX } from "../../scripts/lib/areas.mjs";
-import { visibleExamStatuses } from "../data_files/exam-status.mjs";
-import { buildNextStepTabs } from "./cert-roadmap-nav.mjs";
+import {
+  examStatuses,
+  visibleExamStatuses,
+} from "../data_files/exam-status.mjs";
+import {
+  certificationRequirements,
+  externalPrerequisites,
+} from "../data_files/related-certs.ts";
+import {
+  buildNextStepTabs,
+  buildPrerequisiteGroups,
+} from "./cert-roadmap-nav.mjs";
 
 // The certification roadmap (`/certs/guide/roadmap/`) is a decision tree kept in `src/data_files/cert-roadmap.json`:
 // `steps` are questions whose answers lead to another step or to a result, and every result names the exams
@@ -14,7 +24,7 @@ import { buildNextStepTabs } from "./cert-roadmap-nav.mjs";
  * @typedef {{ label: string, next: string, exclusive?: boolean }} RoadmapAnswer
  * @typedef {{ question: string, help?: string, multi?: boolean, answers: RoadmapAnswer[] }} RoadmapStep
  * @typedef {{ code: string, role: "start" | "then" | "optional" }} RoadmapExam
- * @typedef {{ title: string, summary: string, exams: RoadmapExam[], next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
+ * @typedef {{ title: string, summary: string, exams: RoadmapExam[], prereqMet?: string[], next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
  * @typedef {{ label: string, summary?: string, exams: string[] }} RoadmapNextStage
  * @typedef {{ label?: string, summary: string, exams: string[], after?: RoadmapNextStage[], to?: { label: string, step: string } }} RoadmapExamNext
  * @typedef {{ text: string, href?: string, children?: OutlineItem[] }} OutlineItem
@@ -179,6 +189,17 @@ export function roadmapProblems(roadmap) {
       if (!examAreaOf(exam.code))
         problems.push(`Result "${id}": no area for ${exam.code}`);
     }
+    if (result.prereqMet !== undefined) {
+      if (
+        !Array.isArray(result.prereqMet) ||
+        result.prereqMet.some(
+          (code) => typeof code !== "string" || !seen.has(code),
+        )
+      )
+        problems.push(
+          `Result "${id}": prereqMet must list exam codes present in exams`,
+        );
+    }
     if (
       result.link &&
       !/^(https:\/\/\S+|\/certs\/[a-z0-9\-/]+\/)$/.test(result.link.href ?? "")
@@ -246,18 +267,91 @@ export function roadmapProblems(roadmap) {
 }
 
 /**
+ * Active Expert certification prerequisites derived from `src/data_files/related-certs.ts`: live non-retiring
+ * hub prerequisite codes become `hubExams`, while retiring or uncovered Microsoft Learn prerequisites are
+ * summarized in `otherNote`.
+ * @returns {Record<string, { kind: "exam" | "certification", hubExams: string[], otherNote?: string }>}
+ */
+export function activePrerequisitesMap(root = process.cwd()) {
+  const flagged = new Set(
+    Object.values(examStatuses).flatMap((area) =>
+      Object.entries(area)
+        .filter(([, st]) =>
+          ["RETIRED", "RETIRING", "AT RISK", "UPCOMING"].includes(st.text),
+        )
+        .map(([code]) => code),
+    ),
+  );
+  try {
+    const tracker = JSON.parse(
+      readFileSync(
+        path.resolve(root, "src", "data_files", "retiring-exams.json"),
+        "utf8",
+      ),
+    );
+    for (const entry of tracker.exams ?? [])
+      if (entry.code) flagged.add(entry.code);
+  } catch {
+    // ignore missing tracker in synthetic roots
+  }
+  const hasLivePage = (code) => {
+    const area = examAreaOf(code);
+    return (
+      Boolean(area) &&
+      existsSync(
+        path.resolve(root, "src", "content", "docs", area, `${code}.mdx`),
+      )
+    );
+  };
+  /** @type {Record<string, { kind: "exam" | "certification", hubExams: string[], otherNote?: string }>} */
+  const out = {};
+  for (const req of certificationRequirements) {
+    if (!hasLivePage(req.expert) || flagged.has(req.expert)) continue;
+    const hubExams = [];
+    const otherLabels = [];
+    for (const code of req.prerequisites) {
+      if (hasLivePage(code) && !flagged.has(code)) {
+        hubExams.push(code);
+      } else if (externalPrerequisites[code]) {
+        otherLabels.push(`${code} (${externalPrerequisites[code].name})`);
+      } else if (hasLivePage(code) && flagged.has(code)) {
+        otherLabels.push(`${code} (retiring)`);
+      }
+    }
+    if (hubExams.length === 0) continue;
+    const otherList =
+      otherLabels.length > 1
+        ? `${otherLabels.slice(0, -1).join(", ")} and ${otherLabels.at(-1)}`
+        : otherLabels[0];
+    out[req.expert] = {
+      kind: req.kind,
+      hubExams: hubExams.sort(),
+      ...(otherList
+        ? {
+            otherNote: `Microsoft also accepts ${otherList} (not recommended as active study pages on this hub).`,
+          }
+        : {}),
+    };
+  }
+  return out;
+}
+
+/**
  * The whole roadmap as one nested list for the Markdown copy of the page: a question, its answers, and under
  * each answer the next question or the exams to take.
  * @param {Roadmap} roadmap
  * @param {(code: string) => string} [describe] the text after an exam code ("Microsoft Azure Administrator")
  * @param {string} [start] the step to start from (default: the start of the roadmap)
+ * @param {string} [root]
  * @returns {OutlineItem[]}
  */
 export function roadmapOutline(
   roadmap,
   describe = () => "",
   start = roadmap.start,
+  root = process.cwd(),
 ) {
+  const prereqMap = activePrerequisitesMap(root);
   const writtenNext = new Set();
   const examLine = (code, prefix = "") => {
     const detail = describe(code);
@@ -276,6 +370,13 @@ export function roadmapOutline(
         .filter((exam) => exam.role === "start" || exam.role === "then")
         .map((exam) => exam.code),
     );
+    const prereqByExpert = new Map(
+      buildPrerequisiteGroups(
+        startCodes,
+        prereqMap,
+        new Set(item.prereqMet ?? []),
+      ).map((group) => [group.expert, group]),
+    );
     const nextByCode = new Map(
       buildNextStepTabs(startCodes, shownCodes, roadmap.nextSteps ?? {}).map(
         (tab) => [tab.code, tab],
@@ -290,32 +391,42 @@ export function roadmapOutline(
             ? "Then: "
             : "";
       const node = examLine(exam.code, prefix);
+      const children = [];
+      const prereq =
+        exam.role === "start" ? prereqByExpert.get(exam.code) : undefined;
+      if (prereq) {
+        const prereqChildren = prereq.exams.map((code) => examLine(code));
+        if (prereq.otherNote) prereqChildren.push({ text: prereq.otherNote });
+        children.push({
+          text: `${prereq.label}: ${prereq.summary}`,
+          ...(prereqChildren.length > 0 ? { children: prereqChildren } : {}),
+        });
+      }
       const tab = exam.role === "start" ? nextByCode.get(exam.code) : undefined;
       if (tab) {
         if (writtenNext.has(exam.code)) {
-          node.children = [
-            { text: `(next steps after ${exam.code} are listed above)` },
-          ];
+          children.push({
+            text: `(next steps after ${exam.code} are listed above)`,
+          });
         } else {
           writtenNext.add(exam.code);
-          const nextChildren = [];
           if (tab.exams.length > 0) {
-            nextChildren.push({
+            children.push({
               text: `${tab.label ?? "Next steps"}: ${tab.summary}`,
               children: tab.exams.map((code) => examLine(code)),
             });
           }
           for (const group of tab.after ?? []) {
-            nextChildren.push({
+            children.push({
               text: group.summary
                 ? `${group.label}: ${group.summary}`
                 : group.label,
               children: group.exams.map((code) => examLine(code)),
             });
           }
-          if (nextChildren.length > 0) node.children = nextChildren;
         }
       }
+      if (children.length > 0) node.children = children;
       lines.push(node);
     }
     if (item.link) lines.push({ text: item.link.label, href: item.link.href });

@@ -3,6 +3,21 @@
 // shortest trail to a step. Nothing here touches the document, and nothing here imports node modules (the browser
 // bundles this file).
 
+const LEGACY_STEP_REDIRECTS = {
+  "devops-prereq": "r-devops",
+  "r-devops-prereq": "r-devops",
+  "arch-azure-prereq": "r-arch-azure",
+  "r-arch-azure-prereq": "r-arch-azure",
+  "arch-security-prereq": "r-arch-security",
+  "r-arch-security-prereq": "r-arch-security",
+  "arch-ai-prereq": "r-arch-ai",
+  "r-arch-ai-dynamics": "r-arch-ai",
+  "r-arch-ai-power": "r-arch-ai",
+  "r-arch-ai-azure": "r-arch-ai",
+  "sap-prereq": "r-azure-sap",
+  "r-azure-sap-prereq": "r-azure-sap",
+};
+
 /**
  * The step an address (`location.hash`, with or without the `#`) names for a roadmap with this prefix, or null
  * when it names something else. The `-title` id on a panel's heading span (`<prefix>-<step>-title`, used by
@@ -16,10 +31,15 @@ export function idFromHash(hash, prefix, known) {
   const text = String(hash ?? "").replace(/^#/, "");
   const lead = `${prefix}-`;
   if (!text.startsWith(lead)) return null;
-  const rest = text.slice(lead.length);
-  if (known.has(rest)) return rest;
-  if (rest.endsWith("-title") && known.has(rest.slice(0, -"-title".length)))
-    return rest.slice(0, -"-title".length);
+  const raw = text.slice(lead.length).replace(/-title$/, "");
+  if (known.has(raw)) return raw;
+  const redirected =
+    raw in LEGACY_STEP_REDIRECTS
+      ? LEGACY_STEP_REDIRECTS[
+          /** @type {keyof typeof LEGACY_STEP_REDIRECTS} */ (raw)
+        ]
+      : null;
+  if (redirected && known.has(redirected)) return redirected;
   return null;
 }
 
@@ -187,13 +207,15 @@ export function nextWizardState(state, chosenTargets, stepIds, resultIds) {
  * they do not yet hold an expert/specialty prerequisite, while `start` promotes `optional` when an exam is also a
  * primary match for another selected answer.
  * @param {string[]} resultIds
- * @param {Map<string, { title: string, summary: string, exams: { code: string, role: string }[], link?: { label: string, href: string }, next?: { label: string, to: string } }>} specsById
+ * @param {Map<string, { title: string, summary: string, exams: { code: string, role: string }[], prereqMet?: string[], link?: { label: string, href: string }, next?: { label: string, to: string } }>} specsById
  * @param {string[]} [visitedSteps]
  */
 export function mergeResultSpecs(resultIds, specsById, visitedSteps = []) {
   const items = [];
   /** @type {Map<string, Set<string>>} */
   const rolesByCode = new Map();
+  /** @type {Map<string, boolean>} */
+  const prereqMetByCode = new Map();
   const links = [];
   const seenHrefs = new Set();
   const jumps = [];
@@ -202,6 +224,7 @@ export function mergeResultSpecs(resultIds, specsById, visitedSteps = []) {
   for (const id of resultIds) {
     const spec = specsById.get(id);
     if (!spec) continue;
+    const metSet = new Set(spec.prereqMet ?? []);
     const codes = (spec.exams ?? [])
       .filter((exam) => exam.role === "start")
       .map((exam) => exam.code);
@@ -209,6 +232,14 @@ export function mergeResultSpecs(resultIds, specsById, visitedSteps = []) {
     for (const exam of spec.exams ?? []) {
       if (!rolesByCode.has(exam.code)) rolesByCode.set(exam.code, new Set());
       rolesByCode.get(exam.code)?.add(exam.role);
+      if (exam.role === "start") {
+        const prev = prereqMetByCode.get(exam.code);
+        const curMet = metSet.has(exam.code);
+        prereqMetByCode.set(
+          exam.code,
+          prev === undefined ? curMet : prev && curMet,
+        );
+      }
     }
     if (spec.link && !seenHrefs.has(spec.link.href)) {
       seenHrefs.add(spec.link.href);
@@ -229,7 +260,12 @@ export function mergeResultSpecs(resultIds, specsById, visitedSteps = []) {
         : "optional";
     exams.push({ code, role });
   }
-  return { items, exams, links, jumps };
+  const prereqMet = new Set(
+    [...prereqMetByCode.entries()]
+      .filter(([, met]) => met)
+      .map(([code]) => code),
+  );
+  return { items, exams, prereqMet, links, jumps };
 }
 
 /**
@@ -307,6 +343,55 @@ export function visitedStepsForResults(
     }
   }
   return visited;
+}
+
+/**
+ * Builds prerequisite sections for Expert exams in `coreCodes` whose prerequisite isn't already marked met.
+ * If another exam in `coreCodes` already satisfies the prerequisite, returns `satisfiedBy` instead of repeating cards.
+ * @param {string[]} coreCodes
+ * @param {Record<string, { kind: "exam" | "certification", hubExams: string[], otherNote?: string }>} prereqMap
+ * @param {{ has(code: string): boolean }} [prereqMetCodes]
+ */
+export function buildPrerequisiteGroups(
+  coreCodes,
+  prereqMap,
+  prereqMetCodes = new Set(),
+) {
+  const coreSet = new Set(coreCodes);
+  const groups = [];
+  for (const code of coreCodes) {
+    if (prereqMetCodes.has(code)) continue;
+    const req = prereqMap?.[code];
+    if (!req || !Array.isArray(req.hubExams) || req.hubExams.length === 0)
+      continue;
+    const satisfiedBy = req.hubExams.filter((p) => coreSet.has(p));
+    if (satisfiedBy.length > 0) {
+      groups.push({
+        expert: code,
+        label: `Prerequisite for ${code} certification`,
+        summary: `${satisfiedBy.join(" / ")} in your core exams above satisfies the prerequisite for earning the ${code} Expert certification.`,
+        exams: [],
+      });
+      continue;
+    }
+    const multiple = req.hubExams.length > 1 || Boolean(req.otherNote);
+    const action = req.kind === "exam" ? "pass" : "earn";
+    const label = multiple
+      ? `Prerequisite for ${code} certification (${action} one)`
+      : `Prerequisite for ${code} certification`;
+    const summary =
+      req.kind === "exam"
+        ? `You can sit ${code} in any order, and Microsoft awards the Expert certification once you have also passed ${multiple ? "at least one of these exams" : "this exam"}:`
+        : `You can sit ${code} in any order, and Microsoft awards the Expert certification once you also hold ${multiple ? "at least one of these certifications" : "this certification"}:`;
+    groups.push({
+      expert: code,
+      label,
+      summary,
+      exams: req.hubExams,
+      ...(req.otherNote ? { otherNote: req.otherNote } : {}),
+    });
+  }
+  return groups;
 }
 
 /**

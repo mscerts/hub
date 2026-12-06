@@ -10,6 +10,7 @@ import {
 import {
   COMBINED_PANEL_ID,
   buildNextStepTabs,
+  buildPrerequisiteGroups,
   idFromHash,
   mergeResultSpecs,
   nextWizardState,
@@ -22,6 +23,7 @@ import {
 } from "../../src/utils/cert-roadmap-nav.mjs";
 import { examStatuses } from "../../src/data_files/exam-status.mjs";
 import {
+  activePrerequisitesMap,
   examAreaOf,
   examCodesOf,
   examHref,
@@ -308,13 +310,13 @@ test("every exam page of the hub that is not retiring is recommended somewhere, 
 });
 
 // Every expert certification whose requirement the hub records (src/data_files/related-certs.ts) and whose exam is
-// a live, non-retiring page has a question before it; the question and the "not yet" results are checked against
-// the recorded prerequisites, not against a list written in the test.
-const ASKS = {
-  "AZ-305": { step: "arch-azure-prereq", yes: "r-arch-azure" },
-  "SC-100": { step: "arch-security-prereq", yes: "r-arch-security" },
-  "AB-100": { step: "arch-ai-prereq", yes: "r-arch-ai" },
-  "AZ-401": { step: "devops-prereq", yes: "r-devops" },
+// a live, non-retiring page leads directly to the exam's result page (no Yes/No middle step) and surfaces its
+// official prerequisites from related-certs.ts right on that result.
+const DIRECT_EXPERT_RESULTS = {
+  "AZ-305": "r-arch-azure",
+  "SC-100": "r-arch-security",
+  "AB-100": "r-arch-ai",
+  "AZ-401": "r-devops",
 };
 const livePage = (code) => {
   const area = examAreaOf(code);
@@ -324,68 +326,70 @@ const livePage = (code) => {
   );
 };
 
-test("every expert exam has a prerequisite question that matches the recorded requirements", () => {
+test("every expert exam leads directly to its result page and surfaces its recorded prerequisites", async () => {
   const retiringNow = retiringCodes();
   const experts = certificationRequirements
     .map((entry) => entry.expert)
     .filter((code) => livePage(code) && !retiringNow.has(code));
-  assert.deepEqual([...experts].sort(), Object.keys(ASKS).sort());
-  const resultsAfter = (id, found = new Set()) => {
-    if (id in roadmap.results) return found.add(id);
-    for (const answer of roadmap.steps[id].answers)
-      resultsAfter(answer.next, found);
-    return found;
-  };
-  for (const entry of certificationRequirements) {
-    const ask = ASKS[entry.expert];
-    if (!ask) continue;
-    const step = roadmap.steps[ask.step];
-    // the question names every prerequisite the hub or the requirements data knows by code
-    const help = `${step.question} ${step.help ?? ""}`;
-    for (const code of entry.prerequisites)
-      if (livePage(code) || externalPrerequisites[code])
-        assert.ok(help.includes(code), `${ask.step} does not name ${code}`);
-    const yes = step.answers.find((answer) => answer.label === "Yes");
-    const notYets = step.answers.filter((answer) =>
-      answer.label.startsWith("Not yet"),
+  assert.deepEqual(
+    [...experts].sort(),
+    Object.keys(DIRECT_EXPERT_RESULTS).sort(),
+  );
+  // no yes/no prerequisite middle steps remain
+  for (const removedStep of [
+    "devops-prereq",
+    "arch-azure-prereq",
+    "arch-security-prereq",
+    "arch-ai-prereq",
+    "sap-prereq",
+  ]) {
+    assert.ok(
+      !(removedStep in roadmap.steps),
+      `middle step "${removedStep}" should be removed`,
     );
-    assert.equal(yes?.next, ask.yes);
-    assert.ok(notYets.length > 0, `${ask.step} has no "Not yet" answer`);
-    const yesExams = roadmap.results[ask.yes].exams;
+  }
+
+  const prereqMap = activePrerequisitesMap(root);
+  for (const entry of certificationRequirements) {
+    const resId = DIRECT_EXPERT_RESULTS[entry.expert];
+    if (!resId) continue;
+    const res = roadmap.results[resId];
     assert.deepEqual(
-      yesExams.map((e) => e.code),
+      res.exams.map((e) => e.code),
       [entry.expert],
     );
-    // "not yet": the prerequisites come first, the expert exam last as `then`
-    for (const notYet of notYets)
-      for (const id of resultsAfter(notYet.next)) {
-        const exams = roadmap.results[id].exams;
+    const groups = buildPrerequisiteGroups([entry.expert], prereqMap);
+    assert.equal(groups.length, 1);
+    const groupText = `${groups[0].summary} ${groups[0].exams.join(" ")} ${groups[0].otherNote ?? ""}`;
+    for (const code of entry.prerequisites) {
+      if (livePage(code) || externalPrerequisites[code]) {
         assert.ok(
-          exams.some((e) => e.code === entry.expert && e.role === "then"),
-          `${id} does not end on ${entry.expert}`,
+          groupText.includes(code),
+          `${entry.expert} prerequisite display does not name ${code}`,
         );
-        for (const exam of exams.filter((e) => e.role === "start"))
-          assert.ok(
-            entry.prerequisites.includes(exam.code),
-            `${id} starts with ${exam.code}, which ${entry.expert} does not list`,
-          );
       }
+    }
   }
-  // an expert exam is only a first choice in the "yes" results, or where a certification the visitor holds is named
-  const allowed = new Set([
-    ...Object.values(ASKS).map((ask) => ask.yes),
-    "r-next-az-104",
-    "r-next-gh-300",
-    "r-next-azure-ai",
-    "r-replace-pl-600",
-  ]);
-  for (const [id, result] of Object.entries(roadmap.results))
-    for (const exam of result.exams)
-      if (ASKS[exam.code] && exam.role === "start")
-        assert.ok(
-          allowed.has(id),
-          `${id} starts with ${exam.code} without asking for its prerequisite`,
-        );
+
+  // when a qualifying prerequisite is already in coreCodes, it notes satisfaction instead of repeating cards
+  const satisfied = buildPrerequisiteGroups(["AZ-104", "AZ-401"], prereqMap);
+  assert.equal(satisfied[0].exams.length, 0);
+  assert.match(satisfied[0].summary, /AZ-104 in your core exams above/);
+
+  // when prereqMet is set (e.g. certified-next after AZ-104), prerequisite cards are suppressed
+  assert.deepEqual(
+    buildPrerequisiteGroups(
+      ["AZ-305", "AZ-401"],
+      prereqMap,
+      new Set(["AZ-305", "AZ-401"]),
+    ),
+    [],
+  );
+
+  // Markdown outline also lists prerequisites under direct Expert results
+  const copy = await serializeMdx("<CertRoadmap />\n");
+  assert.match(copy, /Prerequisite for AZ-401 certification \(pass one\)/);
+  assert.match(copy, /Prerequisite for SC-100 certification \(earn one\)/);
 });
 
 test("every exam of the roadmap has a built page (not a draft)", () => {
@@ -533,6 +537,15 @@ test("the wizard's address and history rules: headings, unknown ids, stale trail
     "security-focus",
   );
   assert.equal(idFromHash("roadmap-r-sec-soc", "roadmap", known), "r-sec-soc");
+  // legacy -prereq bookmarks resolve directly to the certification result
+  assert.equal(
+    idFromHash("#roadmap-devops-prereq", "roadmap", known),
+    "r-devops",
+  );
+  assert.equal(
+    idFromHash("#roadmap-arch-azure-prereq", "roadmap", known),
+    "r-arch-azure",
+  );
   // not the roadmap's: another prefix, an unknown id, the skip link, nothing
   assert.equal(idFromHash("#rm-azure-azure-focus", "roadmap", known), null);
   assert.equal(idFromHash("#roadmap-nowhere", "roadmap", known), null);
@@ -576,10 +589,7 @@ test("the wizard's address and history rules: headings, unknown ids, stale trail
 
 test("the Markdown copy keeps the help of a question, expands shared branches at their shallowest level, and labels beta and new exams", async () => {
   const copy = await serializeMdx("<CertRoadmap />\n");
-  assert.match(
-    copy,
-    /Note: On this hub these are the certifications of AB-210/,
-  );
+  assert.match(copy, /Note: AB-100 accepts the certifications of AB-210/);
   assert.match(copy, /Microsoft Azure Administrator/);
   // the beta label comes from the exam page's status, as on the page
   assert.match(copy, /AZ-401[^\n]*\(beta\)/);
@@ -655,7 +665,7 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
     /requires multi: true/,
   );
 
-  // selecting Azure + Security queues follow-ups depth-first and combines results
+  // selecting M365 + Security queues follow-ups depth-first and combines results
   const stepIds = new Set(Object.keys(roadmap.steps));
   const resultIds = new Set(Object.keys(roadmap.results));
   let st = {
@@ -666,40 +676,40 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
   };
   st = nextWizardState(
     st,
-    ["azure-focus", "security-focus"],
+    ["m365-focus", "security-focus"],
     stepIds,
     resultIds,
   );
-  assert.equal(st.current, "azure-focus");
+  assert.equal(st.current, "m365-focus");
   assert.deepEqual(st.queue, ["security-focus"]);
 
-  // picking SAP workloads (a sub-step) + Networking on Azure asks sap-prereq BEFORE security-focus
+  // picking Teams (a sub-step) + Intune on M365 asks teams-focus BEFORE security-focus
   st = nextWizardState(
     st,
-    ["r-azure-network", "sap-prereq"],
+    ["r-m365-endpoint", "teams-focus"],
     stepIds,
     resultIds,
   );
-  assert.equal(st.current, "sap-prereq");
+  assert.equal(st.current, "teams-focus");
   assert.deepEqual(st.queue, ["security-focus"]);
-  assert.deepEqual(st.results, ["r-azure-network"]);
+  assert.deepEqual(st.results, ["r-m365-endpoint"]);
 
-  st = nextWizardState(st, ["r-azure-sap-prereq"], stepIds, resultIds);
+  st = nextWizardState(st, ["r-m365-teams"], stepIds, resultIds);
   assert.equal(st.current, "security-focus");
-  assert.deepEqual(st.results, ["r-azure-network", "r-azure-sap-prereq"]);
+  assert.deepEqual(st.results, ["r-m365-endpoint", "r-m365-teams"]);
 
   st = nextWizardState(st, ["r-sec-identity"], stepIds, resultIds);
   assert.equal(st.current, COMBINED_PANEL_ID);
   assert.deepEqual(st.results, [
-    "r-azure-network",
-    "r-azure-sap-prereq",
+    "r-m365-endpoint",
+    "r-m365-teams",
     "r-sec-identity",
   ]);
 
-  // merging results deduplicates exams: optional promotes to start when also primary, and then wins when a prereq is missing
+  // merging results deduplicates exams: optional promotes to start when also primary, and prereqMet requires all matching results
   const specs = new Map(Object.entries(roadmap.results));
   const merged = mergeResultSpecs(
-    ["r-next-data", "r-dev-sql", "r-next-az-104", "r-arch-azure-prereq"],
+    ["r-next-data", "r-dev-sql", "r-next-az-104", "r-devops"],
     specs,
     st.visitedSteps,
   );
@@ -707,8 +717,10 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
   assert.equal(byCode["DP-600"], "start");
   assert.equal(byCode["DP-800"], "start"); // optional in r-next-data + start in r-dev-sql -> start
   assert.equal(byCode["AZ-120"], "optional");
-  assert.equal(byCode["AZ-104"], "start");
-  assert.equal(byCode["AZ-305"], "then"); // start in r-next-az-104 + then in r-arch-azure-prereq -> then
+  assert.equal(byCode["AZ-305"], "start");
+  assert.equal(byCode["AZ-401"], "start");
+  assert.equal(merged.prereqMet.has("AZ-305"), true); // only in r-next-az-104 (prereqMet)
+  assert.equal(merged.prereqMet.has("AZ-401"), false); // r-devops does not assume prereqMet
   assert.deepEqual(merged.items[0].codes, ["DP-600", "DP-700"]);
 
   // shared multi-result deep links infer ancestor visitedSteps so already-narrowed area jumps are suppressed

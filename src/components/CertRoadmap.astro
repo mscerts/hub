@@ -5,6 +5,7 @@ import { CardGrid, LinkButton, LinkCard } from "@components/docs";
 import { sidebarIconForHref } from "@data/docs-sidebar";
 import { guideChangeFor } from "@utils/guide-change.mjs";
 import {
+  activePrerequisitesMap,
   activeRoadmapStatuses,
   examAreaOf,
   examHref,
@@ -13,7 +14,10 @@ import {
   readRoadmap,
   roadmapProblems,
 } from "../utils/cert-roadmap.mjs";
-import { buildNextStepTabs } from "../utils/cert-roadmap-nav.mjs";
+import {
+  buildNextStepTabs,
+  buildPrerequisiteGroups,
+} from "../utils/cert-roadmap-nav.mjs";
 
 interface Props {
   /** The question to start from: a step of cert-roadmap.json (default: the first question). Shows only what can be reached from it. */
@@ -158,6 +162,7 @@ function examStages(
   return stages;
 }
 
+const prereqMap = activePrerequisitesMap();
 const nextStepsMap = roadmap.nextSteps ?? {};
 const scopedNextSteps = Object.fromEntries(
   Object.entries(nextStepsMap).filter(([, entry]) =>
@@ -173,6 +178,7 @@ const scopedNextSteps = Object.fromEntries(
   data-prefix={prefix}
   data-start={start}
   data-history={history ? "true" : "false"}
+  data-prereqs={JSON.stringify(prereqMap)}
   data-next-steps={JSON.stringify(scopedNextSteps)}
 >
   <div class="roadmap-bar" data-roadmap-bar hidden>
@@ -268,9 +274,18 @@ const scopedNextSteps = Object.fromEntries(
     const thenCodes = result.exams
       .filter((exam) => exam.role === "then")
       .map((exam) => exam.code);
+    const prereqGroups = buildPrerequisiteGroups(
+      startCodes,
+      prereqMap,
+      new Set(result.prereqMet ?? []),
+    );
     const nextTabs = buildNextStepTabs(
       startCodes,
-      new Set([...startCodes, ...thenCodes]),
+      new Set([
+        ...startCodes,
+        ...thenCodes,
+        ...prereqGroups.flatMap((g) => g.exams),
+      ]),
       scopedNextSteps,
     );
     const tabExamSet = new Set(
@@ -289,6 +304,9 @@ const scopedNextSteps = Object.fromEntries(
         class="roadmap-panel"
         data-roadmap-panel={id}
         data-kind="result"
+        data-prereq-met={
+          result.prereqMet?.length ? result.prereqMet.join(",") : undefined
+        }
         aria-labelledby={`${idOf(id)}-title`}
       >
         <p class="roadmap-kicker roadmap-kicker--result">Your roadmap</p>
@@ -365,6 +383,89 @@ const scopedNextSteps = Object.fromEntries(
                 </a>
               ))}
             </CardGrid>
+          </div>
+        ))}
+        {prereqGroups.map((prereq) => (
+          <div
+            class="roadmap-stage roadmap-prereqs"
+            data-prereq-panel={prereq.expert}
+          >
+            <p class="roadmap-stage-label">{prereq.label}</p>
+            <p class="roadmap-next-summary">{prereq.summary}</p>
+            {prereq.exams.length > 0 && (
+              <CardGrid class="my-2.5">
+                {prereq.exams.map((code) => {
+                  const exam = examMeta(code);
+                  return (
+                    <a
+                      href={exam.href}
+                      data-exam-card={exam.code}
+                      data-exam-role="optional"
+                      class="docs-link-card docs-card border-border bg-card hover:border-border-strong group hover:shadow-default flex items-center justify-between gap-3 rounded-xl border p-4 text-inherit no-underline shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:gap-4 sm:p-5"
+                    >
+                      <span class="flex min-w-0 flex-1 items-start gap-2 sm:gap-3">
+                        <span
+                          class="border-border bg-muted text-card-foreground grid size-9 shrink-0 place-items-center rounded-lg border"
+                          aria-hidden="true"
+                        >
+                          <Icon name={exam.areaIcon} class="size-4.5" />
+                        </span>
+                        <span class="min-w-0 flex-1">
+                          <span class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-card-foreground group-hover:text-primary text-base leading-snug font-semibold transition-colors">
+                              {exam.code}
+                            </span>
+                            {exam.status && (
+                              <span
+                                class:list={[
+                                  "rounded-full border px-1.5 py-0.5 text-[0.62rem] leading-none font-bold tracking-wide uppercase",
+                                  statusPillClass(exam.status),
+                                ]}
+                              >
+                                {exam.status}
+                              </span>
+                            )}
+                            {exam.changeKind && (
+                              <span class="rounded-full border border-blue-300 bg-blue-100 px-1.5 py-0.5 text-[0.62rem] leading-none font-bold tracking-wide text-blue-800 uppercase dark:border-blue-400/50 dark:bg-blue-400/15 dark:text-blue-200">
+                                {exam.changeKind === "upcoming"
+                                  ? "Study guide update soon"
+                                  : "Study guide updated"}
+                              </span>
+                            )}
+                          </span>
+                          <span class="text-muted-foreground mt-1 block text-sm leading-normal">
+                            {exam.name}
+                          </span>
+                          <span class="mt-2 flex flex-wrap items-center gap-1.5">
+                            <span class="border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium">
+                              {exam.tier}
+                            </span>
+                            {exam.hasCourse && (
+                              <span class="border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium">
+                                Study guide course available
+                              </span>
+                            )}
+                            {exam.hasLabs && (
+                              <span class="border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium">
+                                Labs available
+                              </span>
+                            )}
+                          </span>
+                        </span>
+                      </span>
+                      <Icon
+                        name="ph:caret-right"
+                        class="text-muted-foreground group-hover:text-primary size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  );
+                })}
+              </CardGrid>
+            )}
+            {prereq.otherNote && (
+              <p class="roadmap-next-summary mt-2">{prereq.otherNote}</p>
+            )}
           </div>
         ))}
         {nextTabs.length > 0 && (
@@ -1003,6 +1104,7 @@ const scopedNextSteps = Object.fromEntries(
   import {
     COMBINED_PANEL_ID,
     buildNextStepTabs,
+    buildPrerequisiteGroups,
     idFromHash,
     mergeResultSpecs,
     nextWizardState,
@@ -1028,6 +1130,20 @@ const scopedNextSteps = Object.fromEntries(
     const prefix = root.dataset.prefix ?? "roadmap";
     const start = root.dataset.start ?? "";
     const useHistory = root.dataset.history === "true";
+    const prereqsData: Record<
+      string,
+      {
+        kind: "exam" | "certification";
+        hubExams: string[];
+        otherNote?: string;
+      }
+    > = (() => {
+      try {
+        return JSON.parse(root.dataset.prereqs ?? "{}");
+      } catch {
+        return {};
+      }
+    })();
     const nextStepsData: Record<
       string,
       {
@@ -1065,6 +1181,7 @@ const scopedNextSteps = Object.fromEntries(
         title: string;
         summary: string;
         exams: { code: string; role: string }[];
+        prereqMet?: string[];
         link?: { label: string; href: string };
         linkNode?: HTMLElement;
         next?: { label: string; to: string };
@@ -1079,6 +1196,9 @@ const scopedNextSteps = Object.fromEntries(
         panel.querySelector(".roadmap-heading")?.textContent?.trim() ?? id;
       const summary =
         panel.querySelector(".roadmap-summary")?.textContent?.trim() ?? "";
+      const prereqMet = (panel.dataset.prereqMet ?? "")
+        .split(",")
+        .filter(Boolean);
       const exams: { code: string; role: string }[] = [];
       panel
         .querySelectorAll<HTMLElement>("[data-exam-card]")
@@ -1086,7 +1206,8 @@ const scopedNextSteps = Object.fromEntries(
           const code = card.dataset.examCard ?? "";
           const role = card.dataset.examRole ?? "start";
           if (code) {
-            if (!card.closest("[data-next-panel]")) exams.push({ code, role });
+            if (!card.closest("[data-next-panel], [data-prereq-panel]"))
+              exams.push({ code, role });
             if (!examCardTemplates.has(code)) examCardTemplates.set(code, card);
           }
         });
@@ -1097,6 +1218,7 @@ const scopedNextSteps = Object.fromEntries(
         title,
         summary,
         exams,
+        ...(prereqMet.length > 0 ? { prereqMet } : {}),
         ...(linkAnchor
           ? {
               link: {
@@ -1276,9 +1398,15 @@ const scopedNextSteps = Object.fromEntries(
       );
       const startExams = merged.exams.filter((e) => e.role === "start");
       const thenExams = merged.exams.filter((e) => e.role === "then");
+      const prereqGroups = buildPrerequisiteGroups(
+        startExams.map((e) => e.code),
+        prereqsData,
+        merged.prereqMet,
+      );
       const alreadyShown = new Set([
         ...startExams.map((e) => e.code),
         ...thenExams.map((e) => e.code),
+        ...prereqGroups.flatMap((g) => g.exams),
       ]);
       const nextTabs = buildNextStepTabs(
         startExams.map((e) => e.code),
@@ -1286,12 +1414,13 @@ const scopedNextSteps = Object.fromEntries(
         nextStepsData,
         frame.visitedSteps,
       );
-      const tabExamSet = new Set(
-        nextTabs.flatMap((t) => [
+      const tabExamSet = new Set([
+        ...prereqGroups.flatMap((g) => g.exams),
+        ...nextTabs.flatMap((t) => [
           ...t.exams,
           ...(t.after ?? []).flatMap((group) => group.exams),
         ]),
-      );
+      ]);
       const tabJumpSteps = new Set(
         nextTabs.map((t) => t.to?.step).filter(Boolean),
       );
@@ -1336,6 +1465,36 @@ const scopedNextSteps = Object.fromEntries(
           stageDiv.append(labelP, grid);
           return stageDiv;
         });
+
+        for (const prereq of prereqGroups) {
+          const pStage = document.createElement("div");
+          pStage.className = "roadmap-stage roadmap-prereqs";
+          pStage.dataset.prereqPanel = prereq.expert;
+          const pLabel = document.createElement("p");
+          pLabel.className = "roadmap-stage-label";
+          pLabel.textContent = prereq.label;
+          const pSum = document.createElement("p");
+          pSum.className = "roadmap-next-summary";
+          pSum.textContent = prereq.summary;
+          pStage.append(pLabel, pSum);
+          if (prereq.exams.length > 0) {
+            const grid = document.createElement("div");
+            grid.className =
+              "not-prose my-2.5 grid grid-cols-1 gap-4 sm:grid-cols-2 [&>*]:my-0";
+            for (const code of prereq.exams) {
+              const tpl = examCardTemplates.get(code);
+              if (tpl) grid.appendChild(tpl.cloneNode(true));
+            }
+            pStage.appendChild(grid);
+          }
+          if (prereq.otherNote) {
+            const noteP = document.createElement("p");
+            noteP.className = "roadmap-next-summary mt-2";
+            noteP.textContent = prereq.otherNote;
+            pStage.appendChild(noteP);
+          }
+          stageNodes.push(pStage);
+        }
 
         if (nextTabs.length > 0) {
           const hasMultipleTabs = nextTabs.length > 1;
