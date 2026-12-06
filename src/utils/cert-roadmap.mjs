@@ -270,7 +270,7 @@ export function roadmapProblems(roadmap) {
  * Active Expert certification prerequisites derived from `src/data_files/related-certs.ts`: live non-retiring
  * hub prerequisite codes become `hubExams`, while retiring or uncovered Microsoft Learn prerequisites are
  * summarized in `otherNote`.
- * @returns {Record<string, { kind: "exam" | "certification", hubExams: string[], otherNote?: string }>}
+ * @returns {Record<string, { certTitle?: string, kind: "exam" | "certification", hubExams: string[], otherNote?: string }>}
  */
 export function activePrerequisitesMap(root = process.cwd()) {
   const flagged = new Set(
@@ -294,6 +294,24 @@ export function activePrerequisitesMap(root = process.cwd()) {
   } catch {
     // ignore missing tracker in synthetic roots
   }
+  /** @type {Map<string, string>} */
+  const certTitleByExam = new Map();
+  try {
+    const learn = JSON.parse(
+      readFileSync(
+        path.resolve(root, "src", "data_files", "learn-exams.json"),
+        "utf8",
+      ),
+    );
+    for (const cert of learn.certifications ?? []) {
+      for (const examCode of cert.exams ?? []) {
+        if (cert.title && !certTitleByExam.has(examCode))
+          certTitleByExam.set(examCode, cert.title);
+      }
+    }
+  } catch {
+    // ignore missing learn-exams.json in synthetic roots
+  }
   const hasLivePage = (code) => {
     const area = examAreaOf(code);
     return (
@@ -303,7 +321,7 @@ export function activePrerequisitesMap(root = process.cwd()) {
       )
     );
   };
-  /** @type {Record<string, { kind: "exam" | "certification", hubExams: string[], otherNote?: string }>} */
+  /** @type {Record<string, { certTitle?: string, kind: "exam" | "certification", hubExams: string[], otherNote?: string }>} */
   const out = {};
   for (const req of certificationRequirements) {
     if (!hasLivePage(req.expert) || flagged.has(req.expert)) continue;
@@ -313,9 +331,16 @@ export function activePrerequisitesMap(root = process.cwd()) {
       if (hasLivePage(code) && !flagged.has(code)) {
         hubExams.push(code);
       } else if (externalPrerequisites[code]) {
-        otherLabels.push(`${code} (${externalPrerequisites[code].name})`);
+        const extName = externalPrerequisites[code].name;
+        const fullExt = extName.startsWith("Microsoft")
+          ? extName
+          : `Microsoft Certified: ${extName}`;
+        otherLabels.push(`${fullExt} (${code})`);
       } else if (hasLivePage(code) && flagged.has(code)) {
-        otherLabels.push(`${code} (retiring)`);
+        const cTitle = certTitleByExam.get(code);
+        otherLabels.push(
+          cTitle ? `${cTitle} (${code}, retiring)` : `${code} (retiring)`,
+        );
       }
     }
     if (hubExams.length === 0) continue;
@@ -323,7 +348,9 @@ export function activePrerequisitesMap(root = process.cwd()) {
       otherLabels.length > 1
         ? `${otherLabels.slice(0, -1).join(", ")} and ${otherLabels.at(-1)}`
         : otherLabels[0];
+    const certTitle = certTitleByExam.get(req.expert);
     out[req.expert] = {
+      ...(certTitle ? { certTitle } : {}),
       kind: req.kind,
       hubExams: hubExams.sort(),
       ...(otherList

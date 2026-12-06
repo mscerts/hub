@@ -349,7 +349,7 @@ export function visitedStepsForResults(
  * Builds prerequisite sections for Expert exams in `coreCodes` whose prerequisite isn't already marked met.
  * If another exam in `coreCodes` already satisfies the prerequisite, returns `satisfiedBy` instead of repeating cards.
  * @param {string[]} coreCodes
- * @param {Record<string, { kind: "exam" | "certification", hubExams: string[], otherNote?: string }>} prereqMap
+ * @param {Record<string, { certTitle?: string, kind: "exam" | "certification", hubExams: string[], otherNote?: string }>} prereqMap
  * @param {{ has(code: string): boolean }} [prereqMetCodes]
  */
 export function buildPrerequisiteGroups(
@@ -364,12 +364,13 @@ export function buildPrerequisiteGroups(
     const req = prereqMap?.[code];
     if (!req || !Array.isArray(req.hubExams) || req.hubExams.length === 0)
       continue;
+    const targetName = req.certTitle ?? `the ${code} Expert certification`;
     const satisfiedBy = req.hubExams.filter((p) => coreSet.has(p));
     if (satisfiedBy.length > 0) {
       groups.push({
         expert: code,
-        label: `Prerequisite for ${code} certification`,
-        summary: `${satisfiedBy.join(" / ")} in your core exams above satisfies the prerequisite for earning the ${code} Expert certification.`,
+        label: `Prerequisite for ${targetName}`,
+        summary: `${satisfiedBy.join(" / ")} in your core exams above satisfies the prerequisite for earning ${targetName}.`,
         exams: [],
       });
       continue;
@@ -377,12 +378,12 @@ export function buildPrerequisiteGroups(
     const multiple = req.hubExams.length > 1 || Boolean(req.otherNote);
     const action = req.kind === "exam" ? "pass" : "earn";
     const label = multiple
-      ? `Prerequisite for ${code} certification (${action} one)`
-      : `Prerequisite for ${code} certification`;
+      ? `Prerequisite for ${targetName} (${action} one)`
+      : `Prerequisite for ${targetName}`;
     const summary =
       req.kind === "exam"
-        ? `You can sit ${code} in any order, and Microsoft awards the Expert certification once you have also passed ${multiple ? "at least one of these exams" : "this exam"}:`
-        : `You can sit ${code} in any order, and Microsoft awards the Expert certification once you also hold ${multiple ? "at least one of these certifications" : "this certification"}:`;
+        ? `You can sit ${code} in any order, and Microsoft awards ${targetName} once you have also passed ${multiple ? "at least one of these exams" : "this exam"}:`
+        : `You can sit ${code} in any order, and Microsoft awards ${targetName} once you also hold ${multiple ? "at least one of these certifications" : "this certification"}:`;
     groups.push({
       expert: code,
       label,

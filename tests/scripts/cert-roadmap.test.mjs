@@ -386,10 +386,42 @@ test("every expert exam leads directly to its result page and surfaces its recor
     [],
   );
 
-  // Markdown outline also lists prerequisites under direct Expert results
+  // Markdown outline also lists prerequisites under direct Expert results with full certification names
   const copy = await serializeMdx("<CertRoadmap />\n");
-  assert.match(copy, /Prerequisite for AZ-401 certification \(pass one\)/);
-  assert.match(copy, /Prerequisite for SC-100 certification \(earn one\)/);
+  assert.match(
+    copy,
+    /Prerequisite for Microsoft Certified: Agentic DevOps Engineer Expert \(pass one\)/,
+  );
+  assert.match(
+    copy,
+    /Prerequisite for Microsoft Certified: Cybersecurity Architect Expert \(earn one\)/,
+  );
+
+  // Every primary single-exam certification result uses the official full certification title from learn-exams.json
+  const learn = JSON.parse(
+    readFileSync(join(root, "src/data_files/learn-exams.json"), "utf8"),
+  );
+  const certTitleByExam = new Map();
+  for (const cert of learn.certifications ?? [])
+    for (const examCode of cert.exams ?? [])
+      if (cert.title && !certTitleByExam.has(examCode))
+        certTitleByExam.set(examCode, cert.title);
+  for (const [id, res] of Object.entries(roadmap.results)) {
+    if (
+      id.startsWith("r-replace-") ||
+      id === "r-next-m365" ||
+      id === "r-next-gh-300"
+    )
+      continue;
+    if (res.exams.length === 1 && res.exams[0].role === "start") {
+      const expectedTitle = certTitleByExam.get(res.exams[0].code);
+      assert.equal(
+        res.title,
+        expectedTitle,
+        `result "${id}" should use full certification title "${expectedTitle}"`,
+      );
+    }
+  }
 });
 
 test("every exam of the roadmap has a built page (not a draft)", () => {
