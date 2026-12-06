@@ -846,6 +846,18 @@ const WORKFLOWS = [
       },
     ],
   },
+  {
+    file: "data-days-watch.yml",
+    issues: [
+      {
+        title: "Data Days Watch Failed",
+        raiseWhen: "failure()",
+        clearWhen: "success()",
+        errorFile: "/tmp/data-days-failure.md",
+        repeat: "--repeat-hours 24",
+      },
+    ],
+  },
 ];
 
 test("the failure issues of the workflows have a stable title, a comment per failed run, and are closed by a healthy run", () => {

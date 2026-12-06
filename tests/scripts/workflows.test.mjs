@@ -95,6 +95,7 @@ const KNOWN_PUSHERS = [
   "archive-retired-exams.yml",
   "beta-exam-monitor.yml",
   "course-videos-monitor.yml",
+  "data-days-watch.yml",
   "lab-registry-monitor.yml",
   "lab-repos-check.yml",
   "learn-content-watch.yml",

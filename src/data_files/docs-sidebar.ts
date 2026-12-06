@@ -4,6 +4,7 @@ import { examStatuses, visibleExamStatuses } from "./exam-status.mjs";
 import { docsPath } from "@utils/docs";
 import {
   isUpcomingVoucher,
+  isVoucherListed,
   readVoucherStarts,
 } from "@utils/voucher-upcoming.mjs";
 
@@ -139,11 +140,17 @@ const voucherItems: DocsSidebarItem[] = [
     href: docsPath("vouchers/partnerweek"),
     badge: voucherBadge("partnerweek", { text: "*100%", variant: "tip" }),
   },
-  {
-    label: "Data Days",
-    href: docsPath("vouchers/datadays"),
-    badge: voucherBadge("datadays", { text: "*100%", variant: "tip" }),
-  },
+  // Data Days comes in rounds. Between two of them its page is paused (no
+  // voucherCategory, scripts/pause-data-days.mjs) and leaves the sidebar by itself.
+  ...(isVoucherListed("datadays")
+    ? [
+        {
+          label: "Data Days",
+          href: docsPath("vouchers/datadays"),
+          badge: voucherBadge("datadays", { text: "*100%", variant: "tip" }),
+        } satisfies DocsSidebarItem,
+      ]
+    : []),
   {
     label: "Partner LevelUp",
     href: docsPath("vouchers/levelup"),

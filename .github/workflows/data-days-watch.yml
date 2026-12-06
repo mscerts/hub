@@ -1,0 +1,120 @@
+name: Data Days Watch
+
+on:
+  schedule:
+    # Daily 07:50 UTC. A start time of its own; that is only a convenience as runs often start hours late. The
+    # push retry below is the protection.
+    - cron: "50 7 * * *"
+  workflow_dispatch:
+    inputs:
+      force_baseline:
+        description: "Record the short links and the feed posts as they are now, silently (no issue)"
+        type: boolean
+        default: false
+
+# A run is never cancelled half way through (a newer run waits instead): the
+# issue and the commit below belong together.
+concurrency:
+  group: data-days-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    env:
+      REPORT_FILE: /tmp/data-days-report.md
+      ERROR_FILE: /tmp/data-days-error.md
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      # First, so that the check below describes the page as it is after the pause. The first UTC day after the
+      # offer's voucherEnds the page loses its voucherCategory, which takes it off the voucher index, the landing
+      # page and the sidebar (docs/monitors/data-days-watch.md).
+      - name: Pause the Data Days page once its offer has ended
+        id: pause
+        env:
+          ERROR_FILE: /tmp/data-days-pause-error.md
+        run: node scripts/pause-data-days.mjs
+
+      - name: Check the Data Days short links and the community blog feed
+        id: check
+        env:
+          FORCE_BASELINE: ${{ inputs.force_baseline && '1' || '' }}
+        run: node scripts/data-days-watch.mjs
+
+      # The issue comes BEFORE the commit on purpose. A change stays "new" until
+      # the tracker that records it is on main, so when opening the issue fails the
+      # commit below is skipped (it has no status-check function in its condition)
+      # and the next run reports the same change again. Committing first would lose
+      # the alert. The price is a possible duplicate issue when the commit fails
+      # after the issue was opened; a duplicate beats a lost alert.
+      - name: Create issue if Data Days changed
+        if: steps.check.outputs.changes_found == 'true'
+        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6
+        with:
+          title: "${{ steps.check.outputs.issue_title }}"
+          content-filepath: /tmp/data-days-report.md
+          labels: enhancement
+
+      - name: Commit the Data Days tracker and page
+        if: steps.check.outputs.baseline_updated == 'true' || steps.pause.outputs.paused == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data_files/data-days-watch.json src/content/docs/vouchers/datadays.mdx
+          git diff --cached --quiet && exit 0
+          git commit -m "Update Data Days watch tracker and page"
+          # A push can land on main between the checkout and here: retry on top of it.
+          for attempt in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 5))
+          done
+          exit 1
+
+      # Something the maintainers have to look at: the check could not read the short links or the feed for several
+      # runs, or the voucher page cannot be paused (a voucherCategory without a voucherEnds). Both scripts leave the
+      # run green until here, so the page is paused and the tracker committed anyway.
+      - name: Fail the run while something needs attention
+        if: steps.check.outputs.extraction_failed == 'true' || steps.pause.outputs.pause_problem == 'true'
+        run: |
+          echo "::error title=Data Days Watch::The check or the pause of the Data Days page needs attention. See the Data Days Watch Failed issue."
+          exit 1
+
+      # ONE issue with a stable title: a comment for every further failed run (at
+      # most one a day), closed by the next healthy run.
+      - name: Create issue if the Data Days check failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "The Data Days Watch needs attention."
+            echo
+            for file in /tmp/data-days-error.md /tmp/data-days-pause-error.md; do
+              if [ -s "$file" ]; then
+                cat "$file"
+                echo
+              fi
+            done
+            echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo
+            echo "The runbook is docs/monitors/data-days-watch.md."
+          } > /tmp/data-days-failure.md
+          node scripts/failure-issue.mjs raise --title "Data Days Watch Failed" --label bug --file /tmp/data-days-failure.md --repeat-hours 24
+
+      - name: Close the failure issue once the Data Days check runs again
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/failure-issue.mjs clear --title "Data Days Watch Failed" --label bug --comment "The Data Days Watch ran normally again. Closing this issue."
