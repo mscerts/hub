@@ -1,0 +1,363 @@
+// The navigation rules of the certification roadmap wizard (src/components/CertRoadmap.astro), kept apart from
+// the component so a test can run them: which step an address names, whether a saved trail can be trusted, and the
+// shortest trail to a step. Nothing here touches the document, and nothing here imports node modules (the browser
+// bundles this file).
+
+/**
+ * The step an address (`location.hash`, with or without the `#`) names for a roadmap with this prefix, or null
+ * when it names something else. The `-title` id on a panel's heading span (`<prefix>-<step>-title`, used by
+ * `aria-labelledby`) is resolved to its panel id too.
+ * @param {string} hash
+ * @param {string} prefix
+ * @param {{ has(id: string): boolean }} known the steps and results of the roadmap
+ * @returns {string | null}
+ */
+export function idFromHash(hash, prefix, known) {
+  const text = String(hash ?? "").replace(/^#/, "");
+  const lead = `${prefix}-`;
+  if (!text.startsWith(lead)) return null;
+  const rest = text.slice(lead.length);
+  if (known.has(rest)) return rest;
+  if (rest.endsWith("-title") && known.has(rest.slice(0, -"-title".length)))
+    return rest.slice(0, -"-title".length);
+  return null;
+}
+
+/**
+ * A trail read from the browser's history, or null when it cannot be trusted (not a list, empty, an id the page no
+ * longer has after a new deploy, a trail that does not start at `start`).
+ * @param {unknown} trail
+ * @param {string} start
+ * @param {{ has(id: string): boolean }} known
+ * @returns {{ id: string, label: string }[] | null}
+ */
+export function validTrail(trail, start, known) {
+  if (!Array.isArray(trail) || trail.length === 0) return null;
+  const clean = [];
+  for (const item of trail) {
+    if (!item || typeof item.id !== "string" || !known.has(item.id))
+      return null;
+    clean.push({
+      id: item.id,
+      label: typeof item.label === "string" ? item.label : "",
+    });
+  }
+  return clean[0].id === start ? clean : null;
+}
+
+/**
+ * The shortest trail from `start` to `target` through the answers (`edges`: step id -> [{ to, label }]), each item
+ * { id, label } with the label of the answer that led to it. A target that cannot be reached by the answers gets
+ * the start and the target; an unknown target gets just the start.
+ * @returns {{ id: string, label: string }[]}
+ * @param {Map<string, { to: string, label: string }[]>} edges
+ * @param {string} start
+ * @param {string} target
+ * @param {{ has(id: string): boolean }} known
+ */
+export function trailTo(edges, start, target, known) {
+  const first = [{ id: start, label: "" }];
+  if (target === start || !known.has(target)) return first;
+  const seen = new Set([start]);
+  const queue = [first];
+  while (queue.length > 0) {
+    const trail = queue.shift() ?? first;
+    const last = trail[trail.length - 1];
+    if (last.id === target) return trail;
+    for (const edge of edges.get(last.id) ?? []) {
+      if (seen.has(edge.to) || !known.has(edge.to)) continue;
+      seen.add(edge.to);
+      queue.push([...trail, { id: edge.to, label: edge.label }]);
+    }
+  }
+  return [...first, { id: target, label: "" }];
+}
+
+export const COMBINED_PANEL_ID = "__combined__";
+
+/**
+ * Multiple result ids encoded in a shared address (`#<prefix>-r-one+r-two`), or null when the address does not
+ * name two or more known results.
+ * @param {string} hash
+ * @param {string} prefix
+ * @param {{ has(id: string): boolean }} knownResults
+ * @returns {string[] | null}
+ */
+export function resultsFromHash(hash, prefix, knownResults) {
+  const text = String(hash ?? "").replace(/^#/, "");
+  const lead = `${prefix}-`;
+  if (!text.startsWith(lead)) return null;
+  const rest = text.slice(lead.length);
+  if (!rest.includes("+")) return null;
+  const parts = [];
+  for (const part of rest.split("+")) {
+    if (!part || !knownResults.has(part)) return null;
+    if (!parts.includes(part)) parts.push(part);
+  }
+  return parts.length >= 2 ? parts : null;
+}
+
+/**
+ * Toggles an option index on a multi-select question, enforcing `exclusive` options (such as "I am not sure yet"
+ * or "Something else") so checking an exclusive option clears specific ones and vice versa.
+ * @param {number[]} selected
+ * @param {number} index
+ * @param {{ has(index: number): boolean }} exclusiveIndices
+ * @returns {number[]}
+ */
+export function toggleSelection(selected, index, exclusiveIndices) {
+  if (selected.includes(index)) return selected.filter((i) => i !== index);
+  if (exclusiveIndices.has(index)) return [index];
+  return [...selected.filter((i) => !exclusiveIndices.has(i)), index].sort(
+    (a, b) => a - b,
+  );
+}
+
+/**
+ * Advances the wizard from `state` given one or more chosen target ids (`answer.next` or `result.next.to`).
+ * Follow-up questions from newly chosen answers are queued depth-first ahead of remaining queued steps so all
+ * sub-questions for one area finish before moving to the next selected area.
+ * @param {{ current: string, queue: string[], results: string[], visitedSteps: string[] }} state
+ * @param {string[]} chosenTargets
+ * @param {{ has(id: string): boolean }} stepIds
+ * @param {{ has(id: string): boolean }} resultIds
+ */
+export function nextWizardState(state, chosenTargets, stepIds, resultIds) {
+  const newSteps = [];
+  const newResults = [];
+  for (const target of chosenTargets) {
+    if (
+      stepIds.has(target) &&
+      !state.visitedSteps.includes(target) &&
+      !state.queue.includes(target) &&
+      !newSteps.includes(target)
+    ) {
+      newSteps.push(target);
+    } else if (
+      resultIds.has(target) &&
+      !state.results.includes(target) &&
+      !newResults.includes(target)
+    ) {
+      newResults.push(target);
+    }
+  }
+  const mergedQueue = [...newSteps, ...state.queue];
+  const mergedResults = [...state.results, ...newResults];
+  if (mergedQueue.length > 0) {
+    const [nextCurrent, ...restQueue] = mergedQueue;
+    return {
+      current: nextCurrent,
+      queue: restQueue,
+      results: mergedResults,
+      visitedSteps: [...state.visitedSteps, nextCurrent],
+    };
+  }
+  if (mergedResults.length === 1) {
+    return {
+      current: mergedResults[0],
+      queue: [],
+      results: mergedResults,
+      visitedSteps: state.visitedSteps,
+    };
+  }
+  if (mergedResults.length > 1) {
+    return {
+      current: COMBINED_PANEL_ID,
+      queue: [],
+      results: mergedResults,
+      visitedSteps: state.visitedSteps,
+    };
+  }
+  if (chosenTargets.length === 1 && stepIds.has(chosenTargets[0])) {
+    return {
+      current: chosenTargets[0],
+      queue: [],
+      results: [],
+      visitedSteps: state.visitedSteps.includes(chosenTargets[0])
+        ? state.visitedSteps
+        : [...state.visitedSteps, chosenTargets[0]],
+    };
+  }
+  return state;
+}
+
+/**
+ * Merges two or more result specs into a single deduplicated recommendation view.
+ * Exam role precedence is `then > start > optional`: `then` only appears when the visitor explicitly answered that
+ * they do not yet hold an expert/specialty prerequisite, while `start` promotes `optional` when an exam is also a
+ * primary match for another selected answer.
+ * @param {string[]} resultIds
+ * @param {Map<string, { title: string, summary: string, exams: { code: string, role: string }[], link?: { label: string, href: string }, next?: { label: string, to: string } }>} specsById
+ * @param {string[]} [visitedSteps]
+ */
+export function mergeResultSpecs(resultIds, specsById, visitedSteps = []) {
+  const items = [];
+  /** @type {Map<string, Set<string>>} */
+  const rolesByCode = new Map();
+  const links = [];
+  const seenHrefs = new Set();
+  const jumps = [];
+  const seenJumps = new Set(visitedSteps);
+
+  for (const id of resultIds) {
+    const spec = specsById.get(id);
+    if (!spec) continue;
+    const codes = (spec.exams ?? [])
+      .filter((exam) => exam.role === "start")
+      .map((exam) => exam.code);
+    items.push({ id, title: spec.title, summary: spec.summary, codes });
+    for (const exam of spec.exams ?? []) {
+      if (!rolesByCode.has(exam.code)) rolesByCode.set(exam.code, new Set());
+      rolesByCode.get(exam.code)?.add(exam.role);
+    }
+    if (spec.link && !seenHrefs.has(spec.link.href)) {
+      seenHrefs.add(spec.link.href);
+      links.push(spec.link);
+    }
+    if (spec.next && !seenJumps.has(spec.next.to)) {
+      seenJumps.add(spec.next.to);
+      jumps.push(spec.next);
+    }
+  }
+
+  const exams = [];
+  for (const [code, roles] of rolesByCode.entries()) {
+    const role = roles.has("then")
+      ? "then"
+      : roles.has("start")
+        ? "start"
+        : "optional";
+    exams.push({ code, role });
+  }
+  return { items, exams, links, jumps };
+}
+
+/**
+ * Validates saved wizard frames from `history.state` against the panels currently on the page.
+ * @param {unknown} frames
+ * @param {string} start
+ * @param {{ has(id: string): boolean }} knownPanels
+ * @param {{ has(id: string): boolean }} knownResults
+ */
+export function validFrames(frames, start, knownPanels, knownResults) {
+  if (!Array.isArray(frames) || frames.length === 0) return null;
+  const clean = [];
+  for (const frame of frames) {
+    if (!frame || typeof frame !== "object") return null;
+    const { current, queue, results, visitedSteps, selected, label } = frame;
+    if (
+      typeof current !== "string" ||
+      (current !== COMBINED_PANEL_ID && !knownPanels.has(current))
+    )
+      return null;
+    if (
+      !Array.isArray(queue) ||
+      queue.some((q) => typeof q !== "string" || !knownPanels.has(q))
+    )
+      return null;
+    if (
+      !Array.isArray(results) ||
+      results.some((r) => typeof r !== "string" || !knownResults.has(r))
+    )
+      return null;
+    if (current === COMBINED_PANEL_ID && results.length < 2) return null;
+    clean.push({
+      current,
+      queue: [...queue],
+      results: [...results],
+      visitedSteps: Array.isArray(visitedSteps)
+        ? visitedSteps.filter(
+            (s) => typeof s === "string" && knownPanels.has(s),
+          )
+        : [start],
+      selected: Array.isArray(selected)
+        ? selected.filter((n) => Number.isInteger(n) && n >= 0)
+        : [],
+      label: typeof label === "string" ? label : "",
+    });
+  }
+  return clean[0].current === start ? clean : null;
+}
+
+/**
+ * Infers all steps visited along the shortest answer paths from `start` to each result in `resultIds`,
+ * so shared multi-result URLs (`#roadmap-r-one+r-two`) suppress jump links to steps already behind those results.
+ * @param {Map<string, { to: string, label: string }[]>} edges
+ * @param {string} start
+ * @param {string[]} resultIds
+ * @param {{ has(id: string): boolean }} knownSingle
+ * @param {{ has(id: string): boolean }} stepIds
+ * @returns {string[]}
+ */
+export function visitedStepsForResults(
+  edges,
+  start,
+  resultIds,
+  knownSingle,
+  stepIds,
+) {
+  const visited = [start];
+  const seen = new Set([start]);
+  for (const id of resultIds) {
+    for (const item of trailTo(edges, start, id, knownSingle)) {
+      if (stepIds.has(item.id) && !seen.has(item.id)) {
+        seen.add(item.id);
+        visited.push(item.id);
+      }
+    }
+  }
+  return visited;
+}
+
+/**
+ * Builds the per-core-exam "Next steps" tabs for a single or combined result, omitting any exam already shown in
+ * Core (`start`) or `Then take` (`then`) on the same result screen.
+ * @param {string[]} coreCodes
+ * @param {{ has(code: string): boolean }} alreadyShownCodes
+ * @param {Record<string, { label?: string, summary: string, exams: string[], after?: { label: string, summary?: string, exams: string[] }[], to?: { label: string, step: string } }>} nextStepsMap
+ * @param {string[]} [visitedSteps]
+ */
+export function buildNextStepTabs(
+  coreCodes,
+  alreadyShownCodes,
+  nextStepsMap,
+  visitedSteps = [],
+) {
+  const visited = new Set(visitedSteps);
+  const tabs = [];
+  for (const code of coreCodes) {
+    const entry = nextStepsMap?.[code];
+    if (!entry) continue;
+    const exams = (entry.exams ?? []).filter(
+      (target) => !alreadyShownCodes.has(target),
+    );
+    const after = (entry.after ?? []).flatMap((group) => {
+      const groupExams = (group.exams ?? []).filter(
+        (target) => !alreadyShownCodes.has(target),
+      );
+      return groupExams.length > 0
+        ? [
+            {
+              label: group.label,
+              ...(group.summary ? { summary: group.summary } : {}),
+              exams: groupExams,
+            },
+          ]
+        : [];
+    });
+    if (exams.length === 0 && after.length === 0) continue;
+    const stageLabel =
+      exams.length > 0 && (entry.label || after.length > 0)
+        ? (entry.label ?? "Role-based exams")
+        : undefined;
+    tabs.push({
+      code,
+      ...(stageLabel ? { label: stageLabel } : {}),
+      summary: entry.summary,
+      exams,
+      ...(after.length > 0 ? { after } : {}),
+      ...(entry.to && !visited.has(entry.to.step) ? { to: entry.to } : {}),
+    });
+  }
+  return tabs;
+}
