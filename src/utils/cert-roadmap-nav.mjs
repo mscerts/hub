@@ -16,6 +16,7 @@ const LEGACY_STEP_REDIRECTS = {
   "r-arch-ai-azure": "r-arch-ai",
   "sap-prereq": "r-azure-sap",
   "r-azure-sap-prereq": "r-azure-sap",
+  "r-renew": "certified-goal",
 };
 
 function resolvePanelId(raw, known) {
@@ -310,8 +311,18 @@ export function validFrames(frames, start, knownPanels, knownResults) {
     const cleanResults = [...promotedResults];
     for (const r of results) {
       const rr = resolvePanelId(r, knownResults);
-      if (!rr) return null;
-      if (!cleanResults.includes(rr)) cleanResults.push(rr);
+      if (rr) {
+        if (!cleanResults.includes(rr)) cleanResults.push(rr);
+        continue;
+      }
+      if (
+        typeof r === "string" &&
+        r in LEGACY_STEP_REDIRECTS &&
+        resolvePanelId(r, knownPanels)
+      ) {
+        continue;
+      }
+      return null;
     }
     if (
       resolvedCurrent !== COMBINED_PANEL_ID &&

@@ -569,7 +569,7 @@ test("the wizard's address and history rules: headings, unknown ids, stale trail
     "security-focus",
   );
   assert.equal(idFromHash("roadmap-r-sec-soc", "roadmap", known), "r-sec-soc");
-  // legacy -prereq bookmarks resolve directly to the certification result
+  // legacy -prereq and removed non-exam result bookmarks resolve cleanly
   assert.equal(
     idFromHash("#roadmap-devops-prereq", "roadmap", known),
     "r-devops",
@@ -578,6 +578,11 @@ test("the wizard's address and history rules: headings, unknown ids, stale trail
     idFromHash("#roadmap-arch-azure-prereq", "roadmap", known),
     "r-arch-azure",
   );
+  assert.equal(
+    idFromHash("#roadmap-r-renew", "roadmap", known),
+    "certified-goal",
+  );
+  assert.equal("r-renew" in roadmap.results, false);
   // not the roadmap's: another prefix, an unknown id, the skip link, nothing
   assert.equal(idFromHash("#rm-azure-azure-focus", "roadmap", known), null);
   assert.equal(idFromHash("#roadmap-nowhere", "roadmap", known), null);

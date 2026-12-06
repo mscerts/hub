@@ -464,10 +464,6 @@
           "next": "pro-area"
         },
         {
-          "label": "Renew a certification before it expires",
-          "next": "r-renew"
-        },
-        {
           "label": "Replace an exam that is retiring or retired",
           "next": "retired-area"
         }
@@ -1407,19 +1403,6 @@
       "link": {
         "label": "How to read the certification poster",
         "href": "/certs/guide/overview/"
-      }
-    },
-    "r-renew": {
-      "title": "Renew free on Microsoft Learn before expiration",
-      "summary": "Associate, Expert and Specialty certifications are renewed each year through a free, unproctored, open-book online assessment on Microsoft Learn starting 180 days before expiration (Fundamentals and Business credentials never expire). Finish it before the expiration date, otherwise you must pay to retake the proctored exam.",
-      "exams": [],
-      "next": {
-        "label": "Want to add another certification?",
-        "to": "pro-area"
-      },
-      "link": {
-        "label": "Certification Renewal",
-        "href": "/certs/guide/certificationrenewal/"
       }
     },
     "r-partner": {
