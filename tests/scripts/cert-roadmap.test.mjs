@@ -582,6 +582,10 @@ test("the wizard's address and history rules: headings, unknown ids, stale trail
     idFromHash("#roadmap-r-renew", "roadmap", known),
     "certified-goal",
   );
+  assert.equal(
+    roadmap.results["r-partner"].link?.href,
+    "/certs/guide/partneremployees/#designation-requirements-by-solution-area",
+  );
   assert.equal("r-renew" in roadmap.results, false);
   // not the roadmap's: another prefix, an unknown id, the skip link, nothing
   assert.equal(idFromHash("#rm-azure-azure-focus", "roadmap", known), null);

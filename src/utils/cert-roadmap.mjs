@@ -202,7 +202,9 @@ export function roadmapProblems(roadmap) {
     }
     if (
       result.link &&
-      !/^(https:\/\/\S+|\/certs\/[a-z0-9\-/]+\/)$/.test(result.link.href ?? "")
+      !/^(https:\/\/\S+|\/certs\/[a-z0-9\-/]+\/(?:#[a-z0-9-]+)?)$/.test(
+        result.link.href ?? "",
+      )
     )
       problems.push(
         `Result "${id}": the link "${result.link.href}" is not an https address or a lowercase /certs/ path with a trailing slash`,
