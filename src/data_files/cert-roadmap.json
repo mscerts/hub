@@ -252,11 +252,6 @@
         {
           "label": "Develop database solutions that use AI",
           "next": "dev-db"
-        },
-        {
-          "label": "I am starting out with data in the cloud",
-          "next": "r-fund-data",
-          "exclusive": true
         }
       ]
     },
@@ -266,7 +261,7 @@
       "answers": [
         {
           "label": "Administer the tenant, Copilot and agents",
-          "next": "m365-admin-level"
+          "next": "r-m365-admin"
         },
         {
           "label": "Manage and secure devices (Intune)",
@@ -294,19 +289,6 @@
         }
       ]
     },
-    "m365-admin-level": {
-      "question": "How much Microsoft 365 administration have you done?",
-      "answers": [
-        {
-          "label": "I am starting out",
-          "next": "r-fund-m365"
-        },
-        {
-          "label": "I administer Microsoft 365 day to day",
-          "next": "r-m365-admin"
-        }
-      ]
-    },
     "security-focus": {
       "question": "What do you do in security?",
       "multi": true,
@@ -330,11 +312,6 @@
         {
           "label": "Design security as an architect",
           "next": "r-arch-security"
-        },
-        {
-          "label": "I am starting out in security, compliance and identity",
-          "next": "r-fund-security",
-          "exclusive": true
         }
       ]
     },
@@ -365,11 +342,6 @@
         {
           "label": "Design AI business solutions as an architect",
           "next": "r-arch-ai"
-        },
-        {
-          "label": "I am starting out on Power Platform",
-          "next": "r-fund-power",
-          "exclusive": true
         }
       ]
     },

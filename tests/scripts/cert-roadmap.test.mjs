@@ -584,8 +584,8 @@ test("the wizard's address and history rules: headings, unknown ids, stale trail
     "r-m365-teams",
   );
   assert.equal(
-    idFromHash("#roadmap-r-m365-calling", "roadmap", known),
-    "r-m365-teams",
+    idFromHash("#roadmap-m365-admin-level", "roadmap", known),
+    "r-m365-admin",
   );
   assert.deepEqual(
     roadmap.results["r-m365-teams"].exams.map((e) => e.code),
@@ -726,33 +726,33 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
   };
   st = nextWizardState(
     st,
-    ["m365-focus", "security-focus"],
+    ["bizapps-focus", "security-focus"],
     stepIds,
     resultIds,
   );
-  assert.equal(st.current, "m365-focus");
+  assert.equal(st.current, "bizapps-focus");
   assert.deepEqual(st.queue, ["security-focus"]);
 
-  // picking tenant admin (a sub-step) + Intune on M365 asks m365-admin-level BEFORE security-focus
+  // picking Dynamics 365 (a sub-step) + Power Apps on bizapps-focus asks dynamics-focus BEFORE security-focus
   st = nextWizardState(
     st,
-    ["r-m365-endpoint", "m365-admin-level"],
+    ["r-power-apps", "dynamics-focus"],
     stepIds,
     resultIds,
   );
-  assert.equal(st.current, "m365-admin-level");
+  assert.equal(st.current, "dynamics-focus");
   assert.deepEqual(st.queue, ["security-focus"]);
-  assert.deepEqual(st.results, ["r-m365-endpoint"]);
+  assert.deepEqual(st.results, ["r-power-apps"]);
 
-  st = nextWizardState(st, ["r-m365-admin"], stepIds, resultIds);
+  st = nextWizardState(st, ["r-dyn-sales"], stepIds, resultIds);
   assert.equal(st.current, "security-focus");
-  assert.deepEqual(st.results, ["r-m365-endpoint", "r-m365-admin"]);
+  assert.deepEqual(st.results, ["r-power-apps", "r-dyn-sales"]);
 
   st = nextWizardState(st, ["r-sec-identity"], stepIds, resultIds);
   assert.equal(st.current, COMBINED_PANEL_ID);
   assert.deepEqual(st.results, [
-    "r-m365-endpoint",
-    "r-m365-admin",
+    "r-power-apps",
+    "r-dyn-sales",
     "r-sec-identity",
   ]);
 

@@ -28,6 +28,7 @@ const LEGACY_STEP_REDIRECTS = {
   "r-next-other": "certified-next",
   "teams-focus": "r-m365-teams",
   "r-m365-calling": "r-m365-teams",
+  "m365-admin-level": "r-m365-admin",
 };
 
 function resolvePanelId(raw, known) {
