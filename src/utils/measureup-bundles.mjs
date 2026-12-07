@@ -56,7 +56,7 @@ export function readRetiredExamCodes(root = process.cwd(), today = new Date()) {
     if (
       row?.kind === "exam" &&
       row.code &&
-      (row.date ? row.date < day : row.status === "retired")
+      (row.status === "retired" || (row.date && row.date < day))
     )
       retired.add(String(row.code).toUpperCase());
   for (const entry of read("retiring-exams.json").exams ?? [])
