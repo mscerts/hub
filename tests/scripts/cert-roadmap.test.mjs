@@ -1236,6 +1236,40 @@ test("core exams build per-exam next-step tabs without repeating exams already o
     );
   }
 
+  // every single result panel's Next Steps tabs always have >= 1 exam in Stage 1 (no dangling empty stage)
+  const pmapForTabs = activePrerequisitesMap(root);
+  for (const [id, res] of Object.entries(roadmap.results)) {
+    const startCodes = res.exams
+      .filter((e) => e.role === "start")
+      .map((e) => e.code);
+    const thenCodes = res.exams
+      .filter((e) => e.role === "then")
+      .map((e) => e.code);
+    const held = res.heldExam ? [res.heldExam] : [];
+    const pgroups = buildPrerequisiteGroups(
+      startCodes,
+      pmapForTabs,
+      new Set(res.prereqMet ?? []),
+      held,
+    );
+    const rTabs = buildNextStepTabs(
+      startCodes,
+      new Set([
+        ...held,
+        ...startCodes,
+        ...thenCodes,
+        ...pgroups.flatMap((g) => g.exams),
+      ]),
+      roadmap.nextSteps ?? {},
+    );
+    for (const t of rTabs) {
+      assert.ok(
+        t.exams.length > 0,
+        `${id} -> nextSteps tab ${t.code} has an empty primary exams list`,
+      );
+    }
+  }
+
   // when AZ-305 is already shown in `Then take`, AZ-104's tab omits AZ-305
   const archTabs = buildNextStepTabs(
     ["AZ-104"],

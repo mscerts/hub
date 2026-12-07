@@ -633,6 +633,18 @@ export function buildNextStepTabs(
         : [];
     });
     if (exams.length === 0 && after.length === 0) continue;
+    if (exams.length === 0) {
+      const [promoted, ...restAfter] = after;
+      tabs.push({
+        code,
+        label: promoted.label,
+        summary: promoted.summary ?? entry.summary,
+        exams: promoted.exams,
+        ...(restAfter.length > 0 ? { after: restAfter } : {}),
+        ...(entry.to && !visited.has(entry.to.step) ? { to: entry.to } : {}),
+      });
+      continue;
+    }
     const stageLabel =
       exams.length > 0 && (entry.label || after.length > 0)
         ? (entry.label ?? "Role-based exams")
