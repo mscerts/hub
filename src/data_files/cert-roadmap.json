@@ -273,8 +273,8 @@
           "next": "r-m365-endpoint"
         },
         {
-          "label": "Run Microsoft Teams",
-          "next": "teams-focus"
+          "label": "Run Microsoft Teams, meetings, calling or Teams Rooms",
+          "next": "r-m365-teams"
         },
         {
           "label": "Manage identity and access (Microsoft Entra)",
@@ -304,20 +304,6 @@
         {
           "label": "I administer Microsoft 365 day to day",
           "next": "r-m365-admin"
-        }
-      ]
-    },
-    "teams-focus": {
-      "question": "Which parts of Teams do you run?",
-      "multi": true,
-      "answers": [
-        {
-          "label": "Teams, channels, chat, apps and policies",
-          "next": "r-m365-teams"
-        },
-        {
-          "label": "Phones, meetings, Teams Rooms and devices",
-          "next": "r-m365-calling"
         }
       ]
     },
@@ -1293,19 +1279,13 @@
       ]
     },
     "r-m365-teams": {
-      "title": "Microsoft 365 Certified: Teams Administrator Associate",
-      "summary": "MS-700 is for Teams administrators who configure and manage teams, channels, chat, apps, events and calling. If you also run phones and meeting rooms, MS-721 covers them in depth.",
+      "title": "Microsoft Teams administration & communications",
+      "summary": "Microsoft splits Microsoft Teams across two Associate certifications depending on where you spend most of your time: MS-700 (Microsoft 365 Certified: Teams Administrator Associate) covers broader day-to-day Teams administration — teams, channels, chat, external collaboration, apps, governance policies and baseline meeting/calling setup — while MS-721 (Microsoft 365 Certified: Collaboration Communications Systems Engineer Associate) goes deep into voice, meetings and room systems — Teams Phone, PSTN connectivity (Direct Routing, Operator Connect, Calling Plans), network readiness, webinars/town halls, Microsoft Teams Rooms and certified devices.",
       "exams": [
         {
           "code": "MS-700",
           "role": "start"
-        }
-      ]
-    },
-    "r-m365-calling": {
-      "title": "Microsoft 365 Certified: Collaboration Communications Systems Engineer Associate",
-      "summary": "MS-721 is for engineers who plan, deploy and troubleshoot Teams Phone, meetings, webinars, town halls, Teams Rooms and devices. MS-700 covers the wider administration of Teams.",
-      "exams": [
+        },
         {
           "code": "MS-721",
           "role": "start"

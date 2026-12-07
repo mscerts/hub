@@ -26,6 +26,8 @@ const LEGACY_STEP_REDIRECTS = {
   "r-next-m365": "certified-m365",
   "r-next-fundamentals": "certified-next",
   "r-next-other": "certified-next",
+  "teams-focus": "r-m365-teams",
+  "r-m365-calling": "r-m365-teams",
 };
 
 function resolvePanelId(raw, known) {
