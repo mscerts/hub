@@ -11,7 +11,12 @@
     },
     "scopeFingerprint": "b95ab695ac87032cfde4b062603e7b8bf6fd90ca",
     "scope": {
-      "courses": [["GH-600T00", "2026-08-27T18:30:00+00:00"]],
+      "courses": [
+        [
+          "GH-600T00",
+          "2026-08-27T18:30:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/agent-tooling-mcp-execution-environments",
@@ -740,9 +745,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/agent-id/autonomous-agent-authentication-authorization-flow"
+                    "path": "/entra/agent-id/call-api-custom"
                   },
-                  "title": "Authenticate and acquire tokens for autonomous agents",
+                  "title": "Call a custom API as an agent with ASP.NET Core - Microsoft Entra Agent ID",
                   "class": "supporting",
                   "relation": "prerequisite",
                   "source": "P4",

@@ -938,9 +938,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoftteams/devices/device-management"
+                    "path": "/microsoftteams/rooms/inventory"
                   },
-                  "title": "Manage your devices in Microsoft Teams",
+                  "title": "Inventory management for resource accounts and devices in Teams Rooms Pro Management portal - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-deploy-manage-teams-devices",
@@ -1006,9 +1006,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoftteams/rooms/rooms-manage"
+                    "path": "/microsoftteams/rooms/rooms-pro-management"
                   },
-                  "title": "Manage Microsoft Teams Rooms",
+                  "title": "Microsoft Teams Rooms Pro management - Microsoft Teams",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P2",
@@ -1032,23 +1032,6 @@
                   "via": "/training/modules/configure-deploy-manage-teams-devices",
                   "why": "Planning Microsoft Teams Rooms comes before configuring accounts and systems for them.",
                   "evidence": "Plan for Microsoft Teams Rooms",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/microsoftteams/rooms/rooms-pro-management"
-                  },
-                  "title": "Microsoft Teams Rooms Pro Management",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P2",
-                  "via": "/training/modules/plan-microsoft-teams-rooms-surface-hub",
-                  "why": "The Pro Management portal is where a professional manages Teams Rooms devices after their accounts are set up.",
-                  "evidence": "Microsoft Teams Rooms Pro Management",
                   "decision": {
                     "by": "maintainer",
                     "at": "2026-11-04"

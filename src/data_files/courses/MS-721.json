@@ -745,9 +745,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoftteams/devices/device-management"
+                    "path": "/microsoftteams/rooms/inventory"
                   },
-                  "title": "Manage your devices in Microsoft Teams",
+                  "title": "Inventory management for resource accounts and devices in Teams Rooms Pro Management portal - Microsoft Teams",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P2",
@@ -3503,20 +3503,6 @@
                     "by": "auto",
                     "at": "2026-11-04"
                   }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/microsoftteams/rooms/rooms-manage"
-                  },
-                  "title": "Manage Microsoft Teams Rooms",
-                  "class": "core",
-                  "source": "P2",
-                  "via": "/training/modules/configure-deploy-manage-teams-devices",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
                 }
               ],
               "overlaps": [
@@ -3624,9 +3610,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoftteams/alerts/device-health-status"
+                    "path": "/microsoftteams/rooms/signals"
                   },
-                  "title": "Microsoft Teams devices Monitoring and Alerting - Microsoft Teams | Microsoft Docs",
+                  "title": "Health signals - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/monitor-troubleshoot-teams-phone-system",
