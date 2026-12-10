@@ -230,20 +230,22 @@ type Stage = ReturnType<typeof stagesOf>[number];
       heldList,
     );
     const prereqExams = prereqGroups.flatMap((group) => group.exams);
+    // Every exam has one card on the panel: the stages of the result keep theirs (their text names them), and
+    // the tab of an exam adds only what the stages and the prerequisite sections do not show.
     const nextTabs = buildNextStepTabs(
       startCodes,
-      new Set([...heldList, ...startCodes, ...prereqExams]),
+      new Set([
+        ...heldList,
+        ...result.exams.map((exam) => exam.code),
+        ...prereqExams,
+      ]),
       scopedNextSteps,
       { heldCodes: heldList, tiers },
     );
-    const tabExams = nextTabs.flatMap((tab) => [
-      ...tab.exams,
-      ...(tab.after ?? []).flatMap((group) => group.exams),
-    ]);
     const tabJumpSteps = new Set(
       nextTabs.map((tab) => tab.to?.step).filter(Boolean),
     );
-    const stages = stagesOf(result, new Set([...tabExams, ...prereqExams]));
+    const stages = stagesOf(result, new Set(prereqExams));
     const mapHref = hasMap
       ? certificationMapHref(result.exams, heldList)
       : undefined;
@@ -349,7 +351,9 @@ type Stage = ReturnType<typeof stagesOf>[number];
                   <p class="roadmap-next-fallback">After {tab.code}</p>
                 )}
                 {tab.label && <p class="roadmap-stage-label">{tab.label}</p>}
-                <p class="roadmap-next-summary">{tab.summary}</p>
+                {tab.summary && (
+                  <p class="roadmap-next-summary">{tab.summary}</p>
+                )}
                 <CardGrid class="my-2.5">
                   {tab.exams.map((code) => (
                     <CertRoadmapExamCard exam={examMeta(code)} />
@@ -1296,10 +1300,12 @@ type Stage = ReturnType<typeof stagesOf>[number];
               tPanel.appendChild(stageLabelP);
             }
 
-            const sumP = document.createElement("p");
-            sumP.className = "roadmap-next-summary";
-            sumP.textContent = tab.summary;
-            tPanel.appendChild(sumP);
+            if (tab.summary) {
+              const sumP = document.createElement("p");
+              sumP.className = "roadmap-next-summary";
+              sumP.textContent = tab.summary;
+              tPanel.appendChild(sumP);
+            }
 
             if (tab.exams.length > 0)
               tPanel.appendChild(cardGrid(tab.exams, "optional"));
@@ -1345,32 +1351,34 @@ type Stage = ReturnType<typeof stagesOf>[number];
         stagesEl.replaceChildren(...stageNodes);
       }
 
+      // The links and the buttons of the merged result (mergeResultSpecs decides which ones are left), each as
+      // the node its own result panel renders, or as a copy of another one with its text and address swapped.
       const linksEl = combinedPanel.querySelector<HTMLElement>(
         "[data-combined-links]",
       );
       if (linksEl) {
-        const linkNodes: Node[] = [];
-        const seen = new Set<string>();
+        const ownLinks = new Map<string, HTMLElement>();
         for (const id of frame.results) {
           const spec = resultSpecs.get(id);
-          if (spec?.link && spec.linkNode && !seen.has(spec.link.href)) {
-            seen.add(spec.link.href);
-            const clone = spec.linkNode.cloneNode(true) as HTMLElement;
-            clone.className = "";
-            linkNodes.push(clone);
-          }
+          if (spec?.link && spec.linkNode && !ownLinks.has(spec.link.href))
+            ownLinks.set(spec.link.href, spec.linkNode);
         }
         const fallbackLinkTpl =
           root.querySelector<HTMLElement>("[data-result-link]");
+        const linkNodes: Node[] = [];
         for (const link of merged.links) {
-          if (seen.has(link.href) || !fallbackLinkTpl) continue;
-          seen.add(link.href);
-          const clone = fallbackLinkTpl.cloneNode(true) as HTMLElement;
+          const own = ownLinks.get(link.href);
+          const template = own ?? fallbackLinkTpl;
+          if (!template) continue;
+          const clone = template.cloneNode(true) as HTMLElement;
           clone.className = "";
-          const anchor = clone.querySelector<HTMLAnchorElement>("a[href]");
-          const titleSpan = clone.querySelector<HTMLElement>(".font-semibold");
-          if (anchor) anchor.href = link.href;
-          if (titleSpan) titleSpan.textContent = link.label;
+          if (!own) {
+            const anchor = clone.querySelector<HTMLAnchorElement>("a[href]");
+            const titleSpan =
+              clone.querySelector<HTMLElement>(".font-semibold");
+            if (anchor) anchor.href = link.href;
+            if (titleSpan) titleSpan.textContent = link.label;
+          }
           linkNodes.push(clone);
         }
         linksEl.replaceChildren(...linkNodes);
@@ -1380,34 +1388,32 @@ type Stage = ReturnType<typeof stagesOf>[number];
         "[data-combined-jumps]",
       );
       if (jumpsEl) {
-        const jumpNodes: Node[] = [];
-        const seen = new Set<string>([
-          ...frame.visitedSteps,
-          ...(tabJumpSteps as Set<string>),
-        ]);
+        const ownJumps = new Map<string, HTMLElement>();
         for (const id of frame.results) {
           const spec = resultSpecs.get(id);
-          if (spec?.next && spec.jumpNode && !seen.has(spec.next.to)) {
-            seen.add(spec.next.to);
-            jumpNodes.push(spec.jumpNode.cloneNode(true));
-          }
+          if (spec?.next && spec.jumpNode && !ownJumps.has(spec.next.to))
+            ownJumps.set(spec.next.to, spec.jumpNode);
         }
         const fallbackJumpTpl = root.querySelector<HTMLAnchorElement>(
           ".roadmap-actions [data-roadmap-jump]",
         );
+        const jumpNodes: Node[] = [];
         for (const jump of merged.jumps) {
-          if (seen.has(jump.to) || !fallbackJumpTpl || !stepIds.has(jump.to))
-            continue;
-          seen.add(jump.to);
-          const clone = fallbackJumpTpl.cloneNode(true) as HTMLAnchorElement;
-          clone.href = `#${prefix}-${jump.to}`;
-          clone.dataset.roadmapJump = jump.to;
-          clone.textContent = jump.label;
+          // a tab above already has the button to this question, or the page has no such question
+          if (tabJumpSteps.has(jump.to) || !stepIds.has(jump.to)) continue;
+          const own = ownJumps.get(jump.to);
+          const template = own ?? fallbackJumpTpl;
+          if (!template) continue;
+          const clone = template.cloneNode(true) as HTMLAnchorElement;
+          if (!own) {
+            clone.href = `#${prefix}-${jump.to}`;
+            clone.dataset.roadmapJump = jump.to;
+            clone.textContent = jump.label;
+          }
           jumpNodes.push(clone);
         }
         jumpsEl.replaceChildren(...jumpNodes);
       }
-
       // The certification map with the exams this selection comes to planned on it: the merged core exams,
       // so nothing the visitor holds and nothing that only one of the results would have started with.
       const mapLink = combinedPanel.querySelector<HTMLAnchorElement>(

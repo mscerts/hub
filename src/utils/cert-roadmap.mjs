@@ -36,7 +36,7 @@ export const heldResultId = (code) => `r-next-${String(code).toLowerCase()}`;
  * The roadmap with the results of the held-certification planner added. They are not written in the data file:
  * what comes after an exam is said once, in `nextSteps`, and the result for a visitor who holds that exam's
  * certification (`r-next-<code>`, `heldExam`) is that entry: its first stage are the exams to start with, its
- * later stages the optional ones.
+ * later stages the optional ones, its `to` the button to the next question.
  * @param {Roadmap} roadmap
  * @returns {Roadmap}
  */
@@ -59,6 +59,11 @@ export function withHeldResults(roadmap) {
           (stage.exams ?? []).map((exam) => ({ code: exam, role: "optional" })),
         ),
       ],
+      // the question an entry points to (a fundamentals exam: "Narrow down your Azure role") is offered to
+      // the holders of its certification too
+      ...(entry.to
+        ? { next: { label: entry.to.label, to: entry.to.step } }
+        : {}),
     };
   }
   return { ...roadmap, results };
@@ -595,13 +600,15 @@ export function roadmapOutline(
     const prereqByExpert = new Map(
       prereqGroups.map((group) => [group.expert, group]),
     );
+    const prereqExams = prereqGroups.flatMap((group) => group.exams);
+    // as on the panel: the stages of the result keep their exams, a tab adds only what they do not show
     const nextByCode = new Map(
       buildNextStepTabs(
         startCodes,
         new Set([
           ...held,
-          ...startCodes,
-          ...prereqGroups.flatMap((group) => group.exams),
+          ...item.exams.map((exam) => exam.code),
+          ...prereqExams,
         ]),
         roadmap.nextSteps ?? {},
         { heldCodes: held, tiers },
@@ -633,7 +640,9 @@ export function roadmapOutline(
           writtenNext.add(code);
           if (tab.exams.length > 0) {
             children.push({
-              text: `${tab.label ?? "Next steps"}: ${tab.summary}`,
+              text: tab.summary
+                ? `${tab.label ?? "Next steps"}: ${tab.summary}`
+                : (tab.label ?? "Next steps"),
               children: tab.exams.map((exam) => examLine(exam)),
             });
           }
@@ -652,7 +661,11 @@ export function roadmapOutline(
     };
     // A result of the held-certification planner is written stage by stage, as its panel shows it; any other
     // result lists its exams directly.
-    for (const stage of resultStages(item, roadmap.nextSteps ?? {})) {
+    for (const stage of resultStages(
+      item,
+      roadmap.nextSteps ?? {},
+      new Set(prereqExams),
+    )) {
       const nodes = stage.exams.map((code) => examNode(code, stage.role));
       if (item.heldExam)
         lines.push({

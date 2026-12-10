@@ -304,6 +304,11 @@ export function mergeResultSpecs(
       .filter((exam) => exam.role === "start")
       .map((exam) => exam.code);
     const anyCodes = allowedExams.map((exam) => exam.code);
+    // a result all of whose exams the visitor holds has nothing to say: no text, no link, no button
+    const superseded =
+      heldCodes.size > 0 &&
+      (spec.exams?.length ?? 0) > 0 &&
+      anyCodes.length === 0;
     rawItems.push({
       id,
       title: spec.title,
@@ -313,11 +318,9 @@ export function mergeResultSpecs(
           remainingStages(nextStepsByCode[spec.heldExam], wanted)) ||
         spec.summary,
       codes: startCodes.length > 0 ? startCodes : anyCodes,
-      superseded:
-        heldCodes.size > 0 &&
-        (spec.exams?.length ?? 0) > 0 &&
-        anyCodes.length === 0,
+      superseded,
     });
+    if (superseded) continue;
     for (const exam of allowedExams) {
       if (!rolesByCode.has(exam.code)) rolesByCode.set(exam.code, new Set());
       rolesByCode.get(exam.code)?.add(exam.role);
@@ -532,6 +535,8 @@ export function buildPrerequisiteGroups(
  * The per-exam "Next steps" tabs under the core exams of a single or combined result: for each core exam its
  * entry of `nextSteps`, without the exams already on the screen and without a fundamentals exam the visitor has
  * outgrown. An Expert exam gets no tab: what its holders take next is for the held-certification planner.
+ * The text of a stage is written for everyone, so it is left out when it names an exam this visitor holds
+ * (the cards under it are already without that exam).
  * @param {string[]} coreCodes
  * @param {{ has(code: string): boolean }} alreadyShownCodes
  * @param {NextSteps} nextStepsMap
@@ -548,6 +553,8 @@ export function buildNextStepTabs(
   const offered = (target) =>
     !alreadyShownCodes.has(target) &&
     !isRedundantFundamentals(target, held, nextStepsMap, tiers);
+  const forVisitor = (text) =>
+    text && ![...held].some((code) => text.includes(code)) ? text : undefined;
   const tabs = [];
   for (const code of coreCodes) {
     if (tiers[code] === "expert") continue;
@@ -556,11 +563,12 @@ export function buildNextStepTabs(
     const exams = (entry.exams ?? []).filter(offered);
     const after = (entry.after ?? []).flatMap((group) => {
       const groupExams = (group.exams ?? []).filter(offered);
+      const groupSummary = forVisitor(group.summary);
       return groupExams.length > 0
         ? [
             {
               label: group.label,
-              ...(group.summary ? { summary: group.summary } : {}),
+              ...(groupSummary ? { summary: groupSummary } : {}),
               exams: groupExams,
             },
           ]
@@ -568,11 +576,12 @@ export function buildNextStepTabs(
     });
     if (exams.length === 0 && after.length === 0) continue;
     if (exams.length === 0) {
+      // nothing of the first stage is left: the next one takes its place, with its own text
       const [first, ...restAfter] = after;
       tabs.push({
         code,
         label: first.label,
-        summary: first.summary ?? entry.summary,
+        ...(first.summary ? { summary: first.summary } : {}),
         exams: first.exams,
         ...(restAfter.length > 0 ? { after: restAfter } : {}),
         ...(entry.to && !visited.has(entry.to.step) ? { to: entry.to } : {}),
@@ -583,10 +592,11 @@ export function buildNextStepTabs(
       entry.label || after.length > 0
         ? (entry.label ?? "Role-based exams")
         : undefined;
+    const summary = forVisitor(entry.summary);
     tabs.push({
       code,
       ...(stageLabel ? { label: stageLabel } : {}),
-      summary: entry.summary,
+      ...(summary ? { summary } : {}),
       exams,
       ...(after.length > 0 ? { after } : {}),
       ...(entry.to && !visited.has(entry.to.step) ? { to: entry.to } : {}),

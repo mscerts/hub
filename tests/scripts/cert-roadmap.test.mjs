@@ -403,6 +403,11 @@ test("what comes after an exam is written once: the results of the held-certific
       `nextSteps["${code}"]: the summary introduces a list of exams and ends with a colon`,
     );
     assert.equal(result.summary, entry.summary.replace(/:$/, "."));
+    // the question an entry points to is a button on the panel of its holders too
+    assert.deepEqual(
+      result.next,
+      entry.to ? { label: entry.to.label, to: entry.to.step } : undefined,
+    );
   }
 
   // every one of them can be chosen in the planner, under an answer that starts with its code
@@ -553,6 +558,16 @@ test("a fundamentals exam is not offered to someone who holds a role-based exam 
   assert.deepEqual(both.exams, alone.exams);
   assert.deepEqual(both.items, alone.items);
   assert.ok(both.heldCodes.has("AZ-900"));
+  // not even the button of the outgrown certificate ("Narrow down your Azure role")
+  assert.equal(roadmap.results[heldResultId("AZ-900")].next?.to, "azure-focus");
+  assert.deepEqual(both.jumps, alone.jumps);
+  // someone who holds fundamentals certificates only is offered the questions that narrow each area down
+  assert.deepEqual(
+    merge([heldResultId("AZ-900"), heldResultId("SC-900")]).jumps.map(
+      (jump) => jump.to,
+    ),
+    ["azure-focus", "security-focus"],
+  );
 
   // the holder of the Business certifications is still offered the fundamentals exams their entries name...
   const business = merge([heldResultId("AB-730"), heldResultId("AB-731")]);
@@ -1386,6 +1401,15 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
         `combo ${combo}: the tab of ${tab.code} has an empty first stage`,
       );
       assert.notEqual(tiers[tab.code], "expert");
+      for (const text of [
+        tab.summary,
+        ...(tab.after ?? []).map((group) => group.summary),
+      ])
+        for (const code of m.heldCodes)
+          assert.ok(
+            !(text ?? "").includes(code),
+            `combo ${combo}: the tab of ${tab.code} says "${text}" to someone who holds ${code}`,
+          );
     }
     for (const code of [
       ...prereqExams,
@@ -1718,9 +1742,14 @@ test("core exams build per-exam next-step tabs without repeating exams already o
         !group.exams.some((code) => held.includes(code)),
         `${id}: the prerequisite section of ${group.expert} shows a held exam`,
       );
+    // every exam has one card on a panel: the stages keep theirs, a tab adds what they do not show
+    const onPanel = new Set([
+      ...res.exams.map((e) => e.code),
+      ...pgroups.flatMap((g) => g.exams),
+    ]);
     const rTabs = buildNextStepTabs(
       startCodes,
-      new Set([...held, ...startCodes, ...pgroups.flatMap((g) => g.exams)]),
+      new Set([...held, ...onPanel]),
       roadmap.nextSteps,
       { heldCodes: held, tiers },
     );
@@ -1732,13 +1761,43 @@ test("core exams build per-exam next-step tabs without repeating exams already o
       for (const code of [
         ...t.exams,
         ...(t.after ?? []).flatMap((group) => group.exams),
-      ])
+      ]) {
         assert.ok(
           !held.includes(code),
           `${id}: the tab of ${t.code} offers ${code}, which the visitor holds`,
         );
+        assert.ok(
+          !onPanel.has(code),
+          `${id}: the tab of ${t.code} repeats ${code}, which the panel already shows`,
+        );
+      }
+      for (const text of [
+        t.summary,
+        ...(t.after ?? []).map((group) => group.summary),
+      ])
+        for (const code of held)
+          assert.ok(
+            !(text ?? "").includes(code),
+            `${id}: the tab of ${t.code} says "${text}" to someone who holds ${code}`,
+          );
     }
+    // a stage of the panel shows every exam its text is about, unless a prerequisite section above has the card
+    const staged = resultStages(
+      res,
+      roadmap.nextSteps,
+      new Set(pgroups.flatMap((g) => g.exams)),
+    ).flatMap((stage) => stage.exams);
+    for (const exam of res.exams)
+      assert.ok(
+        staged.includes(exam.code) || onPanel.has(exam.code),
+        `${id}: ${exam.code} has no card`,
+      );
   }
+  assert.match(componentSource, /stagesOf\(result, new Set\(prereqExams\)\)/);
+  assert.match(
+    componentSource,
+    /\.\.\.result\.exams\.map\(\(exam\) => exam\.code\),\s+\.\.\.prereqExams,/,
+  );
 
   // an exam already on the screen is left out of a tab
   const archTabs = buildNextStepTabs(
@@ -1749,6 +1808,39 @@ test("core exams build per-exam next-step tabs without repeating exams already o
   );
   assert.ok(!archTabs[0].exams.includes("AZ-305"));
   assert.ok(archTabs[0].exams.includes("AZ-401"));
+  assert.equal(archTabs[0].summary, roadmap.nextSteps["AZ-104"].summary);
+
+  // the text of a stage is written for everyone: it is left out when it names an exam the visitor holds
+  const sc500 = roadmap.nextSteps["SC-500"];
+  const adjacent = sc500.after.find((group) => group.exams.includes("AZ-700"));
+  assert.match(adjacent.summary, /AZ-700/);
+  const [forNetworkEngineer] = buildNextStepTabs(
+    ["SC-500"],
+    new Set(["SC-500", "AZ-700"]),
+    roadmap.nextSteps,
+    { heldCodes: ["AZ-700"], tiers },
+  );
+  const sameStage = forNetworkEngineer.after.find(
+    (group) => group.label === adjacent.label,
+  );
+  assert.deepEqual(
+    sameStage.exams,
+    adjacent.exams.filter((code) => code !== "AZ-700"),
+  );
+  assert.equal(sameStage.summary, undefined);
+  assert.equal(forNetworkEngineer.summary, sc500.summary);
+  // a stage that takes the place of an emptied first stage brings its own text, not the text of the first one
+  const [promotedTab] = buildNextStepTabs(
+    ["AZ-900"],
+    new Set(["AZ-900", ...roadmap.nextSteps["AZ-900"].exams]),
+    roadmap.nextSteps,
+    { tiers },
+  );
+  assert.equal(promotedTab.label, roadmap.nextSteps["AZ-900"].after[0].label);
+  assert.equal(
+    promotedTab.summary,
+    roadmap.nextSteps["AZ-900"].after[0].summary,
+  );
 
   // roadmapProblems catches broken nextSteps entries
   assert.match(
