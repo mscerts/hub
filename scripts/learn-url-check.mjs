@@ -237,13 +237,13 @@ const USER_AGENT =
 // Scan only content that this repo owns. Generated trackers/caches and the
 // scripts that themselves contain Learn API URLs are excluded: a tracker a
 // script rewrites holds Learn addresses (pages it watches, text it stored) that
-// a person cannot fix by hand. The hand-edited watch list (watched-sources.json)
-// and the lab repository ignore list stay in, a dead address there is worth
+// a person cannot fix by hand. The hand-edited watch lists (watched-sources.json,
+// watched-channels.json) and the lab repository ignore list stay in, a dead address there is worth
 // flagging; a test keeps this list in step with the trackers the scripts write.
 const SCAN_ROOTS = ["src"];
 const SCAN_EXT = /\.(mdx?|astro|ts|tsx|js|mjs|json)$/;
 const SCAN_SKIP =
-  /(node_modules|[\\/]dist[\\/]|[\\/]\.astro[\\/]|[\\/]data_files[\\/](applied-skills-cache|course-videos|measureup-products|missing-resources|public-routes|resource-favicons|voucher-challenges|beta-exams|retiring-exams|retirement-schedule|partner-designations|learn-exams|learn-content-watch|learn-url-check|source-watch|skills-hub-posts|lab-registry|learn-courses|lab-repos|link-failures|voucher-review|data-days-watch)\.json)/;
+  /(node_modules|[\\/]dist[\\/]|[\\/]\.astro[\\/]|[\\/]data_files[\\/](applied-skills-cache|channel-videos|course-videos|measureup-products|missing-resources|public-routes|resource-favicons|voucher-challenges|beta-exams|retiring-exams|retirement-schedule|partner-designations|learn-exams|learn-content-watch|learn-url-check|source-watch|skills-hub-posts|lab-registry|learn-courses|lab-repos|link-failures|voucher-review|data-days-watch)\.json)/;
 
 // ---------------------------------------------------------------------------
 // Pure helpers (exported for tests)
