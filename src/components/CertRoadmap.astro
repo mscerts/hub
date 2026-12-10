@@ -24,6 +24,7 @@ import {
 import {
   buildNextStepTabs,
   buildPrerequisiteGroups,
+  heldWithImplied,
 } from "../utils/cert-roadmap-nav.mjs";
 
 interface Props {
@@ -219,7 +220,10 @@ type Stage = ReturnType<typeof stagesOf>[number];
     const startCodes = result.exams
       .filter((exam) => exam.role === "start")
       .map((exam) => exam.code);
-    const heldList = result.heldExam ? [result.heldExam] : [];
+    // what the visitor of this panel holds: its exam and, for an Expert, the single prerequisite behind it
+    const heldList = result.heldExam
+      ? [...heldWithImplied([result.heldExam], prereqMap)]
+      : [];
     const prereqGroups = buildPrerequisiteGroups(
       startCodes,
       prereqMap,
@@ -873,6 +877,7 @@ type Stage = ReturnType<typeof stagesOf>[number];
           kind: "exam" | "certification";
           hubExams: string[];
           otherNote?: string;
+          single?: boolean;
         }
       >
     >(root.dataset.prereqs, {});
@@ -1097,13 +1102,12 @@ type Stage = ReturnType<typeof stagesOf>[number];
 
     const renderCombined = (frame: Frame) => {
       if (!combinedPanel) return;
-      const merged = mergeResultSpecs(
-        frame.results,
-        resultSpecs,
-        frame.visitedSteps,
-        nextStepsData,
-        tiersData,
-      );
+      const merged = mergeResultSpecs(frame.results, resultSpecs, {
+        visitedSteps: frame.visitedSteps,
+        nextSteps: nextStepsData,
+        tiers: tiersData,
+        prereqs: prereqsData,
+      });
       const summariesEl = combinedPanel.querySelector<HTMLElement>(
         "[data-combined-summaries]",
       );

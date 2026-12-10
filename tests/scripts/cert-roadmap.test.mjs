@@ -11,6 +11,7 @@ import {
   buildNextStepTabs,
   buildPrerequisiteGroups,
   combinedLabels,
+  heldWithImplied,
   idFromHash,
   isRedundantFundamentals,
   mergeResultSpecs,
@@ -56,9 +57,15 @@ const componentSource = readFileSync(
   "utf8",
 );
 const tiers = examTiers(examCodesOf(roadmap), root);
+const prereqMap = activePrerequisitesMap(root);
 const specs = new Map(Object.entries(roadmap.results));
 const merge = (ids, visitedSteps = []) =>
-  mergeResultSpecs(ids, specs, visitedSteps, roadmap.nextSteps, tiers);
+  mergeResultSpecs(ids, specs, {
+    visitedSteps,
+    nextSteps: roadmap.nextSteps,
+    tiers,
+    prereqs: prereqMap,
+  });
 /** The results of the held-certification planner, in the order of its checklists. */
 const heldResultIds = Object.entries(roadmap.steps)
   .filter(([id]) => id.startsWith("certified-"))
@@ -567,6 +574,71 @@ test("a fundamentals exam is not offered to someone who holds a role-based exam 
   assert.deepEqual(tab.exams, ["AB-900"]);
 });
 
+test("the holder of an Expert certification with one prerequisite is not sent back to that prerequisite", () => {
+  // the certifications with a single recorded prerequisite: whoever holds one holds that prerequisite
+  const single = Object.keys(prereqMap)
+    .filter((code) => prereqMap[code].single)
+    .sort();
+  assert.deepEqual(
+    single,
+    certificationRequirements
+      .filter(
+        (entry) =>
+          entry.prerequisites.length === 1 && entry.expert in prereqMap,
+      )
+      .map((entry) => entry.expert)
+      .sort(),
+  );
+  assert.ok(single.includes("AZ-305") && single.includes("AI-500"));
+  assert.deepEqual(
+    [...heldWithImplied(["AZ-305"], prereqMap)],
+    ["AZ-305", "AZ-104"],
+  );
+  // with several alternatives nobody can tell which one the holder has
+  assert.ok(!single.includes("AZ-401") && !single.includes("SC-100"));
+  assert.deepEqual(
+    [...heldWithImplied(["SC-100", "AZ-401"], prereqMap)],
+    ["SC-100", "AZ-401"],
+  );
+  assert.deepEqual([...heldWithImplied([], prereqMap)], []);
+  assert.deepEqual([...heldWithImplied(["AZ-305"])], ["AZ-305"]);
+
+  // AZ-700 leads to AZ-104, but not for someone who holds AZ-305
+  assert.ok(roadmap.nextSteps["AZ-700"].exams.includes("AZ-104"));
+  const architect = merge([heldResultId("AZ-305"), heldResultId("AZ-700")]);
+  assert.deepEqual([...architect.heldCodes].sort(), [
+    "AZ-104",
+    "AZ-305",
+    "AZ-700",
+  ]);
+  assert.ok(!architect.exams.some((exam) => exam.code === "AZ-104"));
+  for (const item of architect.items)
+    assert.ok(
+      !item.summary.includes("AZ-104"),
+      `the text of ${item.id} names AZ-104`,
+    );
+  // and AZ-401 comes without its prerequisite section: the pass in AZ-104 is behind the certification they hold
+  const core = architect.exams
+    .filter((exam) => exam.role === "start")
+    .map((exam) => exam.code);
+  assert.ok(core.includes("AZ-401"));
+  assert.deepEqual(buildPrerequisiteGroups(core, prereqMap, ["AZ-305"]), []);
+  assert.equal(
+    buildPrerequisiteGroups(["AZ-401"], prereqMap, ["SC-100"]).length,
+    1,
+  );
+  // the same for AI-500 and AI-103, which AI-200 leads to
+  assert.ok(roadmap.nextSteps["AI-200"].exams.includes("AI-103"));
+  const agents = merge([heldResultId("AI-500"), heldResultId("AI-200")]);
+  assert.ok(agents.heldCodes.has("AI-103"));
+  assert.ok(!agents.exams.some((exam) => exam.code === "AI-103"));
+  // the panel of a single certification follows the same rule
+  assert.match(
+    componentSource,
+    /heldWithImplied\(\[result\.heldExam\], prereqMap\)/,
+  );
+});
+
 test("the combined result is labelled for what it is: selections, next exams, what is left, nothing left", () => {
   // areas of interest
   const interest = merge(["r-azure-admin", "r-sec-identity"]);
@@ -653,7 +725,7 @@ test("the help of the held-certification planner names answers and prerequisites
 
   // the help of the AI Business checklist lists what AB-100 accepts, as the AB-100 result shows it
   const abHelp = roadmap.steps["certified-ab"].help ?? "";
-  const accepted = activePrerequisitesMap(root)["AB-100"].hubExams;
+  const accepted = prereqMap["AB-100"].hubExams;
   assert.ok(accepted.length > 0);
   for (const code of accepted)
     assert.ok(
@@ -713,7 +785,6 @@ test("every expert exam leads directly to its result page and surfaces its recor
     );
   }
 
-  const prereqMap = activePrerequisitesMap(root);
   const today = new Date().toISOString().slice(0, 10);
   const retirementDates = new Map(
     JSON.parse(
@@ -1200,7 +1271,6 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
   assert.deepEqual([...merged.heldCodes], ["DP-600", "AZ-104"]);
   assert.deepEqual(merged.items[0].codes, ["DP-700"]);
   // AZ-104 is held, so the Expert exams it opens come without their prerequisite sections
-  const prereqMap = activePrerequisitesMap(root);
   assert.deepEqual(
     buildPrerequisiteGroups(
       merged.exams.filter((e) => e.role === "start").map((e) => e.code),
@@ -1591,7 +1661,7 @@ test("core exams build per-exam next-step tabs without repeating exams already o
   }
   assert.deepEqual(crossArea, ["GH-300>AZ-401"]);
   assert.ok(
-    activePrerequisitesMap(root)["AZ-401"].hubExams.includes("GH-300"),
+    prereqMap["AZ-401"].hubExams.includes("GH-300"),
     "GH-300 names AZ-401 because a pass in it meets the prerequisite of AZ-401",
   );
   for (const stepId of [
@@ -1628,14 +1698,26 @@ test("core exams build per-exam next-step tabs without repeating exams already o
     }
   }
 
-  // every result panel's next-step tabs have at least one exam in their first stage (no dangling empty stage)
-  const pmapForTabs = activePrerequisitesMap(root);
+  // every result panel's next-step tabs have at least one exam in their first stage (no dangling empty stage),
+  // and a panel for the holder of a certification shows nothing that holder has
   for (const [id, res] of Object.entries(roadmap.results)) {
     const startCodes = res.exams
       .filter((e) => e.role === "start")
       .map((e) => e.code);
-    const held = res.heldExam ? [res.heldExam] : [];
-    const pgroups = buildPrerequisiteGroups(startCodes, pmapForTabs, held);
+    const held = res.heldExam
+      ? [...heldWithImplied([res.heldExam], prereqMap)]
+      : [];
+    for (const code of held)
+      assert.ok(
+        !res.exams.some((e) => e.code === code),
+        `${id} recommends ${code}, which the holder of ${res.heldExam} has`,
+      );
+    const pgroups = buildPrerequisiteGroups(startCodes, prereqMap, held);
+    for (const group of pgroups)
+      assert.ok(
+        !group.exams.some((code) => held.includes(code)),
+        `${id}: the prerequisite section of ${group.expert} shows a held exam`,
+      );
     const rTabs = buildNextStepTabs(
       startCodes,
       new Set([...held, ...startCodes, ...pgroups.flatMap((g) => g.exams)]),
@@ -1647,10 +1729,14 @@ test("core exams build per-exam next-step tabs without repeating exams already o
         t.exams.length > 0,
         `${id} -> nextSteps tab ${t.code} has an empty primary exams list`,
       );
-      assert.ok(
-        !t.exams.includes(res.heldExam),
-        `${id}: the tab of ${t.code} offers the exam the visitor holds`,
-      );
+      for (const code of [
+        ...t.exams,
+        ...(t.after ?? []).flatMap((group) => group.exams),
+      ])
+        assert.ok(
+          !held.includes(code),
+          `${id}: the tab of ${t.code} offers ${code}, which the visitor holds`,
+        );
     }
   }
 

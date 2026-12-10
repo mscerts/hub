@@ -9,6 +9,7 @@
  * @typedef {{ label: string, summary?: string, exams: string[] }} NextStage
  * @typedef {{ label?: string, summary: string, exams: string[], after?: NextStage[], to?: { label: string, step: string } }} NextEntry
  * @typedef {Record<string, NextEntry>} NextSteps what comes after each exam (the `nextSteps` of the data file)
+ * @typedef {Record<string, { certTitle?: string, kind: "exam" | "certification", hubExams: string[], otherNote?: string, single?: boolean }>} Prerequisites what each Expert certification asks for (src/utils/cert-roadmap.mjs, activePrerequisitesMap)
  */
 
 /**
@@ -178,6 +179,24 @@ const targetsOf = (entry) => [
 ];
 
 /**
+ * The exams a visitor holds, with the ones that follow from them: an Expert certification with a single
+ * prerequisite cannot be earned without it, so its holder is treated as holding that prerequisite too (AZ-305
+ * and AZ-104). With several alternative prerequisites nobody can tell which one the holder has.
+ * @param {Iterable<string>} heldCodes
+ * @param {Prerequisites} [prereqMap]
+ * @returns {Set<string>}
+ */
+export function heldWithImplied(heldCodes, prereqMap = {}) {
+  const held = new Set(heldCodes);
+  // a Set also visits what is added while it is walked, so a chain of single prerequisites is followed
+  for (const code of held) {
+    const req = prereqMap?.[code];
+    if (req?.single && req.hubExams?.length === 1) held.add(req.hubExams[0]);
+  }
+  return held;
+}
+
+/**
  * Whether a fundamentals exam has nothing left to offer: the visitor holds a role-based exam that the
  * fundamentals exam itself leads to (its own entry of `nextSteps` names it in one of its stages). A Business
  * certification (AB-730, GH-700, an Office exam) is not such a step: its holder may still want the fundamentals.
@@ -231,7 +250,8 @@ function remainingStages(entry, wanted) {
  *
  * An exam is a primary one (`start`) when any selected result starts with it, else optional. For a visitor who
  * holds certifications (results with `heldExam`, derived from `nextSteps`):
- * - an exam they hold is never recommended, nor a fundamentals exam they have outgrown (isRedundantFundamentals);
+ * - an exam they hold is never recommended, nor the single prerequisite of an Expert certification they hold
+ *   (heldWithImplied), nor a fundamentals exam they have outgrown (isRedundantFundamentals);
  * - a held fundamentals certificate adds nothing once they hold a role-based exam it leads to;
  * - the text of each held certification lists what is left of its stages, so it never names an exam they hold;
  * - when every primary exam is held, the optional ones take their place (`promoted`);
@@ -239,23 +259,28 @@ function remainingStages(entry, wanted) {
  *
  * @param {string[]} resultIds
  * @param {Map<string, { title: string, summary: string, heldExam?: string, exams: { code: string, role: string }[], link?: { label: string, href: string }, next?: { label: string, to: string } }>} specsById
- * @param {string[]} [visitedSteps]
- * @param {NextSteps} [nextStepsByCode]
- * @param {ExamTiers} [tiers]
+ * @param {{ visitedSteps?: string[], nextSteps?: NextSteps, tiers?: ExamTiers, prereqs?: Prerequisites }} [context]
+ *   the steps the visitor has been through, and the data the rules read
+ * @returns {{ items: { id: string, title: string, summary: string, codes: string[] }[], exams: { code: string, role: string }[], heldCodes: Set<string>, promoted: boolean, links: { label: string, href: string }[], jumps: { label: string, to: string }[] }}
+ *   `heldCodes` are the exams the visitor holds, the implied ones included
  */
 export function mergeResultSpecs(
   resultIds,
   specsById,
-  visitedSteps = [],
-  nextStepsByCode = {},
-  tiers = {},
+  {
+    visitedSteps = [],
+    nextSteps: nextStepsByCode = {},
+    tiers = {},
+    prereqs = {},
+  } = {},
 ) {
   /** @type {Set<string>} */
-  const heldCodes = new Set();
+  const selected = new Set();
   for (const id of resultIds) {
     const spec = specsById.get(id);
-    if (spec?.heldExam) heldCodes.add(spec.heldExam);
+    if (spec?.heldExam) selected.add(spec.heldExam);
   }
+  const heldCodes = heldWithImplied(selected, prereqs);
   const outgrown = (code) =>
     isRedundantFundamentals(code, heldCodes, nextStepsByCode, tiers);
   const wanted = (code) => !heldCodes.has(code) && !outgrown(code);
@@ -451,9 +476,10 @@ export function visitedStepsForResults(
  * The prerequisite sections of the Expert exams in `coreCodes`: one for every Expert whose prerequisite the
  * visitor does not hold. `kind` says what Microsoft asks for: "certification" is an active certification of one
  * of the exams, "exam" a pass in one of them. A prerequisite that is itself among the core exams is named
- * instead of repeated as a card.
+ * instead of repeated as a card. The holder of an Expert certification with a single prerequisite counts as
+ * holding that prerequisite (heldWithImplied).
  * @param {string[]} coreCodes
- * @param {Record<string, { certTitle?: string, kind: "exam" | "certification", hubExams: string[], otherNote?: string }>} prereqMap
+ * @param {Prerequisites} prereqMap
  * @param {Iterable<string>} [heldCodes]
  */
 export function buildPrerequisiteGroups(
@@ -462,7 +488,7 @@ export function buildPrerequisiteGroups(
   heldCodes = new Set(),
 ) {
   const coreSet = new Set(coreCodes);
-  const heldSet = new Set(heldCodes);
+  const heldSet = heldWithImplied(heldCodes, prereqMap);
   const groups = [];
   for (const code of coreCodes) {
     const req = prereqMap?.[code];

@@ -9,6 +9,7 @@ import { certificationRequirements } from "../data_files/related-certs.ts";
 import {
   buildNextStepTabs,
   buildPrerequisiteGroups,
+  heldWithImplied,
 } from "./cert-roadmap-nav.mjs";
 
 // The certification roadmap (`/certs/guide/roadmap/`) is a decision tree kept in `src/data_files/cert-roadmap.json`:
@@ -478,8 +479,9 @@ export function examTiers(codes, root = process.cwd()) {
  * The prerequisites of the Expert certifications the roadmap can recommend, from `src/data_files/related-certs.ts`.
  * `hubExams` are the prerequisite exams with a live page that is neither retiring nor at risk: they are shown as
  * cards. `otherNote` names what Microsoft accepts besides them: a retiring exam (until its date) and an exam the
- * hub has no page for. A retired prerequisite is left out: it can no longer be earned.
- * @returns {Record<string, { certTitle?: string, kind: "exam" | "certification", hubExams: string[], otherNote?: string }>}
+ * hub has no page for. A retired prerequisite is left out: it can no longer be earned. `single` marks a
+ * certification with one recorded prerequisite: whoever holds it holds that prerequisite too.
+ * @returns {Record<string, { certTitle?: string, kind: "exam" | "certification", hubExams: string[], otherNote?: string, single?: true }>}
  */
 export function activePrerequisitesMap(
   root = process.cwd(),
@@ -523,7 +525,7 @@ export function activePrerequisitesMap(
     labels.length > 1
       ? `${labels.slice(0, -1).join(", ")} and ${labels.at(-1)}`
       : labels[0];
-  /** @type {Record<string, { certTitle?: string, kind: "exam" | "certification", hubExams: string[], otherNote?: string }>} */
+  /** @type {Record<string, { certTitle?: string, kind: "exam" | "certification", hubExams: string[], otherNote?: string, single?: true }>} */
   const out = {};
   for (const req of certificationRequirements) {
     if (stateOf(req.expert) !== "live") continue;
@@ -551,6 +553,7 @@ export function activePrerequisitesMap(
       kind: req.kind,
       hubExams: hubExams.sort(),
       ...(notes.length > 0 ? { otherNote: notes.join(" ") } : {}),
+      ...(req.prerequisites.length === 1 ? { single: true } : {}),
     };
   }
   return out;
@@ -585,7 +588,9 @@ export function roadmapOutline(
     const startCodes = item.exams
       .filter((exam) => exam.role === "start")
       .map((exam) => exam.code);
-    const held = item.heldExam ? [item.heldExam] : [];
+    const held = item.heldExam
+      ? [...heldWithImplied([item.heldExam], prereqMap)]
+      : [];
     const prereqGroups = buildPrerequisiteGroups(startCodes, prereqMap, held);
     const prereqByExpert = new Map(
       prereqGroups.map((group) => [group.expert, group]),
