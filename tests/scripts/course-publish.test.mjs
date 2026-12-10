@@ -184,3 +184,107 @@ test("course-publish: refuses unreviewed orange picks, publishes valid --run-dir
   );
   assert.match(examMdx, /title="GH-900 Study Guide Course"/);
 });
+
+test("course-publish: refuses unresolved queue items by default and allows publishing with --allow-queue", async () => {
+  const root = makeWorld();
+  const runDir = join(root, ".course-runs", "GH-900-queue");
+  mkdirSync(join(runDir, "build"), { recursive: true });
+  mkdirSync(join(runDir, "gates"), { recursive: true });
+
+  const builtCourse = exampleCourse().course;
+  const builtPath = join(runDir, "build", "GH-900.json");
+  writeFileSync(builtPath, JSON.stringify(builtCourse, null, 2));
+  writeFileSync(
+    join(runDir, "build", "GH-900.review.json"),
+    JSON.stringify({ kind: "review", code: "GH-900", picks: [] }),
+  );
+  writeFileSync(
+    join(runDir, "gates", "GH-900.queue.json"),
+    JSON.stringify({
+      kind: "queue",
+      code: "GH-900",
+      items: [{ id: "q001", task: "t0", target: { path: "/a" } }],
+    }),
+  );
+
+  const capBlocked = capture();
+  assert.equal(
+    await publishMain(["GH-900", "--run-dir", runDir, "--offline"], {
+      root,
+      env: {},
+      verdictsFor: verdicts(),
+      ...capBlocked,
+    }),
+    1,
+  );
+  assert.match(capBlocked.err.join("\n"), /1 unresolved queue item\(s\)/);
+
+  const capAllowed = capture();
+  assert.equal(
+    await publishMain(
+      ["GH-900", "--run-dir", runDir, "--offline", "--allow-queue"],
+      {
+        root,
+        env: {},
+        verdictsFor: verdicts(),
+        ...capAllowed,
+      },
+    ),
+    0,
+    capAllowed.err.join("\n"),
+  );
+  assert.match(
+    capAllowed.out.join("\n"),
+    /audit warning: GH-900 has \d+ bare task\(s\)/,
+  );
+});
+
+test("course-publish: checks public-routes.json paths array without false-positive warnings", async () => {
+  const root = makeWorld();
+  const runDir = join(root, ".course-runs", "GH-900-routes");
+  mkdirSync(join(runDir, "build"), { recursive: true });
+
+  const builtCourse = exampleCourse().course;
+  const builtPath = join(runDir, "build", "GH-900.json");
+  writeFileSync(builtPath, JSON.stringify(builtCourse, null, 2));
+  writeFileSync(
+    join(runDir, "build", "GH-900.review.json"),
+    JSON.stringify({ kind: "review", code: "GH-900", picks: [] }),
+  );
+
+  const routesFile = join(root, "src", "data_files", "public-routes.json");
+  writeFileSync(routesFile, JSON.stringify({ paths: ["/certs/"] }));
+  const capMissing = capture();
+  assert.equal(
+    await publishMain(["GH-900", "--run-dir", runDir, "--offline"], {
+      root,
+      env: {},
+      verdictsFor: verdicts(),
+      ...capMissing,
+    }),
+    0,
+  );
+  assert.match(
+    capMissing.out.join("\n"),
+    /\/certs\/courses\/gh-900\/ is not in src\/data_files\/public-routes\.json yet/,
+  );
+
+  writeFileSync(
+    routesFile,
+    JSON.stringify({ paths: ["/certs/", "/certs/courses/gh-900/"] }),
+  );
+  const capPresent = capture();
+  assert.equal(
+    await publishMain(["GH-900", "--run-dir", runDir, "--offline"], {
+      root,
+      env: {},
+      verdictsFor: verdicts(),
+      ...capPresent,
+    }),
+    0,
+  );
+  assert.doesNotMatch(
+    capPresent.out.join("\n"),
+    /is not in src\/data_files\/public-routes\.json yet/,
+  );
+});

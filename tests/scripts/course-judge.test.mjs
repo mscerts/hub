@@ -357,6 +357,9 @@ test("the rubric tells the judge to say when it is not sure instead of dismissin
   );
   assert.match(rubric, /a reject with `high` or `medium` confidence is final/);
   assert.match(rubric, /There is no limit to how many pages a task may have/);
+  assert.match(rubric, /single-member lookup stubs/i);
+  assert.match(rubric, /FAQs, hub\/landing pages/i);
+  assert.match(rubric, /clearly belongs to another skill group/i);
   // the old advice pushed doubtful pages down into rejects
   assert.ok(!/take the lower one/.test(rubric));
   assert.ok(!/anything you cannot place/.test(rubric));

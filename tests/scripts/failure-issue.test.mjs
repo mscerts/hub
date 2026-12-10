@@ -753,6 +753,20 @@ const WORKFLOWS = [
     ],
   },
   {
+    file: "channel-watch.yml",
+    issues: [
+      {
+        title: "YouTube Channel Watch Failed",
+        raiseWhen:
+          "${{ !cancelled() && steps.check.outputs.extraction_failed == 'true' }}",
+        clearWhen:
+          "steps.check.outputs.extraction_failed == 'false' && steps.check.outputs.feed_read == 'true'",
+        errorFile: "/tmp/channel-watch-error.md",
+        repeat: "--repeat-hours 24",
+      },
+    ],
+  },
+  {
     file: "learn-content-watch.yml",
     issues: [
       {

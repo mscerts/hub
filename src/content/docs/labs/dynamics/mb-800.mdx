@@ -1,0 +1,103 @@
+---
+title: MB-800 Hands-on Labs
+description: "Practice Business Central setup and daily operations for MB-800: companies, users, dimensions, posting groups, fixed assets, pricing, sales and purchases."
+---
+import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+
+<Tabs>
+  {/* <TabItem label="Applied Skills">
+
+:::note
+Applied Skills on Microsoft Learn are practical, hands-on exercises designed to help users build and demonstrate proficiency in specific technologies or tasks. These small labs focus on solving real-world scenarios, reinforcing learning through direct application of skills, and preparing users for industry roles or certifications.
+:::
+
+  <CardGrid>
+    <LinkCard title="" href="" />
+  </CardGrid>
+  </TabItem> */}
+
+  <TabItem label="Microsoft Learn">
+
+:::note
+Microsoft Learn labs for Dynamics 365 Business Central require you to bring your own Business Central environment or run the exercises locally on your computer.
+:::
+
+  <CardGrid>
+    <LinkCard title="Create a company with demo data" href="https://learn.microsoft.com/training/modules/create-new-companies-dynamics-365-business-central/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Add a new user" href="https://learn.microsoft.com/training/modules/users-security-dynamics-365-business-central/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a number series" href="https://learn.microsoft.com/training/modules/number-series-trail-codes-dynamics-365-business-central/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a new customer template" href="https://learn.microsoft.com/training/modules/migrate-data-dynamics-365-business-central/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Set up and assign a customer posting group" href="https://learn.microsoft.com/training/modules/posting-groups-dynamics-365-business-central/5-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Set up a dimension with dimension values" href="https://learn.microsoft.com/training/modules/dimensions-dynamics-365-business-central/8-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a financial report" href="https://learn.microsoft.com/training/modules/configure-financial-reports-dynamics-365-business-central/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Close a fiscal year in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/close-fiscal-year-dynamics-365-business-central/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a new fixed asset subclass" href="https://learn.microsoft.com/training/modules/create-classes-subclasses-locations/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Set up a main asset and an asset component" href="https://learn.microsoft.com/training/modules/set-up-main-assets-components/3-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Set up a new depreciation book" href="https://learn.microsoft.com/training/modules/configure-depreciation-books/5-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Budget a fixed asset" href="https://learn.microsoft.com/training/modules/budget-fixed-assets/5-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a new item and a new location and link them to a vendor" href="https://learn.microsoft.com/training/modules/trade-master-data-dynamics-365-business-central/5-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a location for the north warehouse" href="https://learn.microsoft.com/training/modules/get-started-warehouse-management/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a special price for a customer" href="https://learn.microsoft.com/training/modules/manage-sales-prices-dynamics-365-business-central/6-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Set up invoice discounts" href="https://learn.microsoft.com/training/modules/customer-discounts-dynamics-365-business-central/5-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Assign another role center, use the search for page icon, and find and use keyboard shortcuts" href="https://learn.microsoft.com/training/modules/user-interface-dynamics-365-business-central/8-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Personalize the customer list and clear personalization" href="https://learn.microsoft.com/training/modules/personalize-ui-dynamics-365-business-central/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Use filter criteria and filter the item list and open in Excel" href="https://learn.microsoft.com/training/modules/search-filter-sort-data-dynamics-365-business-central/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create and process a purchase order and review the posted documents" href="https://learn.microsoft.com/training/modules/create-purchase-documents-dynamics-365-business-central/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Posting prepayment invoices for sales and purchase orders in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/prepayment-invoices-dynamics-365-business-central/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a sales quote and convert it to an invoice, create a drop shipment and sell catalog items" href="https://learn.microsoft.com/training/modules/create-sales-documents-dynamics-365-business-central/9-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Invoice a customer" href="https://learn.microsoft.com/training/modules/invoicing-customers-dynamics-365-business-central/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Count items" href="https://learn.microsoft.com/training/modules/adjust-inventory/5-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Transfer items in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/transfer-items/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a Business Central web service to use as a Power BI data source" href="https://learn.microsoft.com/training/modules/configure-powerbi-excel-dynamics-365-business-central/6-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create and post a journal entry" href="https://learn.microsoft.com/training/modules/create-process-journal-entries-dynamics-365-business-central/5-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create and post a recurring journal" href="https://learn.microsoft.com/training/modules/periodic-journal-entries-dynamics-365-business-central/3-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Register a customer payment" href="https://learn.microsoft.com/training/modules/enter-payments-dynamics-365-business-central/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Purchase a fixed asset" href="https://learn.microsoft.com/training/modules/purchase-fixed-assets/5-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Calculate depreciation" href="https://learn.microsoft.com/training/modules/calculate-post-depreciations/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Challenge project - Manage customers in Business Central" href="https://learn.microsoft.com/training/modules/challenge-manage-customers-business-central/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a customer and a new office furniture item" href="https://learn.microsoft.com/training/modules/intro-dynamics-365-business-central/12-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Use mathematical expressions and date formula in a sales quote" href="https://learn.microsoft.com/training/modules/explore-modify-info-dynamics-365-business-central/6-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Change the layout currently used on a report" href="https://learn.microsoft.com/training/modules/change-documents-dynamics-365-business-central/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Set up an additional reporting currency" href="https://learn.microsoft.com/training/modules/additional-reporting-currency-dynamics-365-business-central/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Update the USD:EUR exchange rate" href="https://learn.microsoft.com/training/modules/adjust-exchange-rates-dynamics-365-business-central/3-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Process a sales invoice" href="https://learn.microsoft.com/training/modules/process-foreign-currency-payments-dynamics-365-business-central/3-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Suggest vendor payments for a single vendor" href="https://learn.microsoft.com/training/modules/suggest-vendor-payments-dynamics-365-business-central/4-exercise/?WT.mc_id=studentamb_165290" />
+  </CardGrid>
+  </TabItem>
+
+  <TabItem label="Microsoft GitHub">
+
+:::note
+Microsoft GitHub labs are series of labs designed to be used in Microsoft Instructor Lead Trainings delivered by Microsoft Certified Trainers where participants also have access to the environment to perform them. This means that for everyone else, it is necessary to bring your own environment to go through them.
+:::
+
+  <CardGrid>
+    <LinkCard title="Validate lab environment" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab00_Validate_Lab_Environment.md" />
+    <LinkCard title="Create and configure a new company" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab01_Create_company.md" />
+    <LinkCard title="Create and manage user profiles" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab02_Create_Manage_User_Profiles.md" />
+    <LinkCard title="Perform actions with Copilot" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab03_Perform_Actions_with_Copilot.md" />
+    <LinkCard title="Migrate master data to a new company" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab04_Migrate_Master_data.md" />
+    <LinkCard title="Set up and use a purchase approval workflow" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab05_Set_up_and_use_a_purchase_approval_workflow.md" />
+    <LinkCard title="Configure item costing" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab06_Configure_Item_Costing.md" />
+    <LinkCard title="Configure Chart of Accounts and Posting Groups" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab07_Configure_Chart_of_Accts.md" />
+    <LinkCard title="Set Up Accounts Payable" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab08_Set_up_Accounts_Payable.md" />
+    <LinkCard title="Set Up General Journals" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab09_Set_up_General_Journals.md" />
+    <LinkCard title="Set Up Cash Management" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab10_Set_up_Cash_Management.md" />
+    <LinkCard title="Set up dimensions" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab11_Set_up_dimensions.md" />
+    <LinkCard title="Prepare financial reporting" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab12_Prepare_Financial_Reporting.md" />
+    <LinkCard title="Manage accounting period" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab13_Manage_Accounting_Period.md" />
+    <LinkCard title="Configure Purchasing" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab14_Configure_Purchasing.md" />
+    <LinkCard title="Set Up Accounts Receivable" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab15_Set_up_Accounts_Receivable.md" />
+    <LinkCard title="Set up Inventory" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab16_Set_up_Inventory.md" />
+    <LinkCard title="Configure Sales" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab17_Configure_Sales.md" />
+    <LinkCard title="Perform Basic tasks in Business Central" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab18_Perform_Basic_Tasks.md" />
+    <LinkCard title="Process Purchase" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab19_Process_Purchase.md" />
+    <LinkCard title="Process Sales" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab20_Process_Sales.md" />
+    <LinkCard title="Suggest number series with Copilot" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab21_Suggest_Number_Series_Copilot.md" />
+    <LinkCard title="Configure Copilot and agent capabilities" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab22_Configure_Copilot_Agent_Capabilities.md" />
+    <LinkCard title="Perform finance operations" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab23_Perform_Finance_Operations.md" />
+    <LinkCard title="Reconcile customer and vendor entries" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab24_Reconcile_Customer_Vendor.md" />
+    <LinkCard title="Process Cash Management and general journal entries" href="https://github.com/MicrosoftLearning/MB-800-Business-Central-Functional-Consultant/blob/master/Instructions/Labs/Lab25_Process_Cash_Management.md" />
+  </CardGrid>
+  </TabItem>
+</Tabs>

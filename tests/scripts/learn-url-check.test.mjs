@@ -114,6 +114,7 @@ test("every tracker a script writes is skipped by the repo scan, the hand-edited
   // The data files the scripts name, minus the lists a person edits.
   const handEdited = new Set([
     "watched-sources",
+    "watched-channels",
     "lab-repos-ignore",
     "cert-roadmap",
   ]);

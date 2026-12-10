@@ -9,13 +9,21 @@ import path from "node:path";
 import matter from "gray-matter";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { assertSafeBundledContent } from "./content-safety.ts";
-import { productsForExam, readProducts } from "../../src/utils/measureup-bundles.mjs";
+import {
+  productsForExam,
+  readProducts,
+} from "../../src/utils/measureup-bundles.mjs";
 import {
   describeExam,
   readRoadmap,
   roadmapOutline,
 } from "../../src/utils/cert-roadmap.mjs";
-import type { BlogPost, ContentBundle, DocPage, ResourceLink } from "../src/types.ts";
+import type {
+  BlogPost,
+  ContentBundle,
+  DocPage,
+  ResourceLink,
+} from "../src/types.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT_ROOT = path.resolve(__dirname, "../../src/content");
@@ -107,11 +115,18 @@ export function unwrapActiveCourseVersion(
     /<CourseVersions\b([^>]*)>([\s\S]*?)<\/CourseVersions>/g,
     (_full, attrs: string, inner: string) => {
       const effective = attrVal(attrs, "effective");
-      const wanted = effective && effective <= todayIso ? "upcoming" : "current";
+      const wanted =
+        effective && effective <= todayIso ? "upcoming" : "current";
       const slotHtml = extractSlotDiv(inner, wanted) ?? inner;
       return slotHtml
-        .replace(/<div\b[^>]*\bclass=(["'])[^"']*\bcourse-legend\b[^"']*\1[^>]*>[\s\S]*?<\/div>/g, "")
-        .replace(/<span\b[^>]*\bclass=(["'])[^"']*\bcourse-mark\b[^"']*\1[^>]*>[\s\S]*?<\/span>/g, "");
+        .replace(
+          /<div\b[^>]*\bclass=(["'])[^"']*\bcourse-legend\b[^"']*\1[^>]*>[\s\S]*?<\/div>/g,
+          "",
+        )
+        .replace(
+          /<span\b[^>]*\bclass=(["'])[^"']*\bcourse-mark\b[^"']*\1[^>]*>[\s\S]*?<\/span>/g,
+          "",
+        );
     },
   );
 }
@@ -193,7 +208,7 @@ export function expandMeasureUpCard(src: string, examCode?: string): string {
 
 /** "azure/az-104" -> "AZ-104" (an exam page of one of the seven areas), else undefined. */
 function examCodeOfSlug(slug: string): string | undefined {
-  return /^(?:aibusiness|azure|dynamics|github|microsoft365|power|security)\/([a-z]{2,3}-\d{3})$/i
+  return /^(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)\/([a-z]{2,3}-\d{3})$/i
     .exec(slug)?.[1]
     ?.toUpperCase();
 }
@@ -255,45 +270,53 @@ export function cleanDocBody(
   todayIso = new Date().toISOString().slice(0, 10),
   examCode?: string,
 ): string {
-  return expandCertRoadmap(
-    expandMeasureUpCard(
-      unwrapActiveCourseVersion(stripComments(rawSrc), todayIso),
-      examCode,
-    ),
-  )
-    // Imports are MDX implementation detail, not useful content.
-    .replace(/^import\s+.*?;\s*$/gm, "")
-    // Convert plain HTML headings (used in CourseVersions) into Markdown headings before tag stripping.
-    .replace(
-      /<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g,
-      (_full, level: string, inner: string) =>
-        `${"#".repeat(Number(level))} ${inner.replace(/<\/?\w+\b[^>]*>/g, "").replace(/\s+/g, " ").trim()}`,
+  return (
+    expandCertRoadmap(
+      expandMeasureUpCard(
+        unwrapActiveCourseVersion(stripComments(rawSrc), todayIso),
+        examCode,
+      ),
     )
-    // Convert callout directives into clean Markdown blockquotes.
-    .replace(
-      /^:::(note|tip|caution|danger)(?:\[([^\]]*)\])?[ \t]*\r?\n([\s\S]*?)\r?\n:::[ \t]*$/gm,
-      (_full, kind: string, label: string | undefined, inner: string) => {
-        const heading = (label?.trim() || kind.toUpperCase());
-        const quoted = inner
-          .trim()
-          .split(/\r?\n/)
-          .map((line) => (line.trim() ? `> ${line}` : ">"))
-          .join("\n");
-        return `> **${heading}:**\n${quoted}`;
-      },
-    )
-    // LinkCards are returned as structured resources separately.
-    .replace(/<LinkCard\s[^>]*?(?:\/>|>[\s\S]*?<\/LinkCard>)/g, "")
-    // Remove common layout/component wrappers but keep inner prose.
-    .replace(/<\/?(?:CardGrid|Card|Tabs|TabItem|Aside|Steps|FileTree|LinkButton|Badge|Icon|BetaBanner|RetirementBanner|MeasureUpCard|RelatedCerts)\b[^>]*>/g, "")
-    // Drop remaining self-closing JSX/HTML widgets.
-    .replace(/<\w+\b[^>]*\/>/g, "")
-    // Drop remaining opening/closing tags while preserving inner text.
-    .replace(/<\/?\w+\b[^>]*>/g, "")
-    // Normalize whitespace without destroying markdown lists/headings.
-    .replace(/[ \t]+$/gm, "")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
+      // Imports are MDX implementation detail, not useful content.
+      .replace(/^import\s+.*?;\s*$/gm, "")
+      // Convert plain HTML headings (used in CourseVersions) into Markdown headings before tag stripping.
+      .replace(
+        /<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g,
+        (_full, level: string, inner: string) =>
+          `${"#".repeat(Number(level))} ${inner
+            .replace(/<\/?\w+\b[^>]*>/g, "")
+            .replace(/\s+/g, " ")
+            .trim()}`,
+      )
+      // Convert callout directives into clean Markdown blockquotes.
+      .replace(
+        /^:::(note|tip|caution|danger)(?:\[([^\]]*)\])?[ \t]*\r?\n([\s\S]*?)\r?\n:::[ \t]*$/gm,
+        (_full, kind: string, label: string | undefined, inner: string) => {
+          const heading = label?.trim() || kind.toUpperCase();
+          const quoted = inner
+            .trim()
+            .split(/\r?\n/)
+            .map((line) => (line.trim() ? `> ${line}` : ">"))
+            .join("\n");
+          return `> **${heading}:**\n${quoted}`;
+        },
+      )
+      // LinkCards are returned as structured resources separately.
+      .replace(/<LinkCard\s[^>]*?(?:\/>|>[\s\S]*?<\/LinkCard>)/g, "")
+      // Remove common layout/component wrappers but keep inner prose.
+      .replace(
+        /<\/?(?:CardGrid|Card|Tabs|TabItem|Aside|Steps|FileTree|LinkButton|Badge|Icon|BetaBanner|RetirementBanner|MeasureUpCard|RelatedCerts)\b[^>]*>/g,
+        "",
+      )
+      // Drop remaining self-closing JSX/HTML widgets.
+      .replace(/<\w+\b[^>]*\/>/g, "")
+      // Drop remaining opening/closing tags while preserving inner text.
+      .replace(/<\/?\w+\b[^>]*>/g, "")
+      // Normalize whitespace without destroying markdown lists/headings.
+      .replace(/[ \t]+$/gm, "")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim()
+  );
 }
 
 function formatIsoDay(value: unknown): string | undefined {
@@ -332,22 +355,24 @@ export function buildDocs(
         : undefined;
     const voucherStarts = formatIsoDay(data["voucherStarts"]);
     const voucherEnds = formatIsoDay(data["voucherEnds"]);
-    return [{
-      slug,
-      title: String(data["title"] ?? ""),
-      ...(typeof data["examName"] === "string" && data["examName"].trim()
-        ? { examName: data["examName"].trim() }
-        : {}),
-      ...(data["description"]
-        ? { description: String(data["description"]) }
-        : {}),
-      category: categoryFrom(file, docsDir),
-      ...(voucherCategory ? { voucherCategory } : {}),
-      ...(voucherStarts ? { voucherStarts } : {}),
-      ...(voucherEnds ? { voucherEnds } : {}),
-      links: extractLinks(content, todayIso, examCodeOfSlug(slug)),
-      body: cleanDocBody(content, todayIso, examCodeOfSlug(slug)),
-    }];
+    return [
+      {
+        slug,
+        title: String(data["title"] ?? ""),
+        ...(typeof data["examName"] === "string" && data["examName"].trim()
+          ? { examName: data["examName"].trim() }
+          : {}),
+        ...(data["description"]
+          ? { description: String(data["description"]) }
+          : {}),
+        category: categoryFrom(file, docsDir),
+        ...(voucherCategory ? { voucherCategory } : {}),
+        ...(voucherStarts ? { voucherStarts } : {}),
+        ...(voucherEnds ? { voucherEnds } : {}),
+        links: extractLinks(content, todayIso, examCodeOfSlug(slug)),
+        body: cleanDocBody(content, todayIso, examCodeOfSlug(slug)),
+      },
+    ];
   });
 }
 
@@ -364,19 +389,21 @@ export function buildBlog(): BlogPost[] {
     const authors = Array.isArray(data["authors"])
       ? (data["authors"] as { name: string }[]).map((a) => ({ name: a.name }))
       : [];
-    return [{
-      slug: slugFrom(file, blogDir),
-      title: String(data["title"] ?? ""),
-      description: String(data["description"] ?? ""),
-      pubDate: String(data["pubDate"] ?? ""),
-      ...(data["updatedDate"]
-        ? { updatedDate: String(data["updatedDate"]) }
-        : {}),
-      authors,
-      tags: Array.isArray(data["tags"]) ? (data["tags"] as string[]) : [],
-      readTime: Number(data["readTime"] ?? 0),
-      body: stripComments(content).trim(),
-    }];
+    return [
+      {
+        slug: slugFrom(file, blogDir),
+        title: String(data["title"] ?? ""),
+        description: String(data["description"] ?? ""),
+        pubDate: String(data["pubDate"] ?? ""),
+        ...(data["updatedDate"]
+          ? { updatedDate: String(data["updatedDate"]) }
+          : {}),
+        authors,
+        tags: Array.isArray(data["tags"]) ? (data["tags"] as string[]) : [],
+        readTime: Number(data["readTime"] ?? 0),
+        body: stripComments(content).trim(),
+      },
+    ];
   });
 }
 

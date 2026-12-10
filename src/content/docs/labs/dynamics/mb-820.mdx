@@ -1,0 +1,99 @@
+---
+title: MB-820 Hands-on Labs
+description: "Build Business Central extensions in AL for MB-820: tables, pages, reports, queries, APIs, Copilot features, tests, telemetry and source control."
+---
+import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+
+<Tabs>
+  {/* <TabItem label="Applied Skills">
+
+:::note
+Applied Skills on Microsoft Learn are practical, hands-on exercises designed to help users build and demonstrate proficiency in specific technologies or tasks. These small labs focus on solving real-world scenarios, reinforcing learning through direct application of skills, and preparing users for industry roles or certifications.
+:::
+
+  <CardGrid>
+    <LinkCard title="" href="" />
+  </CardGrid>
+  </TabItem> */}
+
+  <TabItem label="Microsoft Learn">
+
+:::note
+Microsoft Learn labs for Dynamics 365 Business Central require you to bring your own Business Central environment or run the exercises locally on your computer.
+:::
+
+  <CardGrid>
+    <LinkCard title="Assess a Business Central solution architecture" href="https://learn.microsoft.com/training/modules/assess-business-central-architecture/exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Analyze and validate a Business Central app" href="https://learn.microsoft.com/training/modules/analyze-business-central-apps/exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Configure a governed multi-project AL workspace" href="https://learn.microsoft.com/training/modules/configure-manage-business-central-development-environment/exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Complete and deploy a diagnosable extension" href="https://learn.microsoft.com/training/modules/create-debug-deploy-business-central-extension/exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Build an extension-safe work area" href="https://learn.microsoft.com/training/modules/build-extend-business-central-tables-pages/exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Build and extend a report solution" href="https://learn.microsoft.com/training/modules/build-extend-reports/exercise-build-extend-report/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Implement a codeunit-based processing service" href="https://learn.microsoft.com/training/modules/develop-codeunits/exercise-implement-codeunit-based-processing-service/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Secure and troubleshoot an extension" href="https://learn.microsoft.com/training/modules/create-manage-entitlement/exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Build and consume a query solution" href="https://learn.microsoft.com/training/modules/create-manage-queries/exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Complete a resilient AL import service" href="https://learn.microsoft.com/training/modules/extend-using-application-language/exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Test a review-policy customization" href="https://learn.microsoft.com/training/modules/implement-semiautomated-tests/exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Diagnose an instrumented extension" href="https://learn.microsoft.com/training/modules/manage-analyze-telemetry/exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Integrate Business Central with a REST service" href="https://learn.microsoft.com/training/modules/access-external-rest-services/exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Implement a secure Business Central API" href="https://learn.microsoft.com/training/modules/implement-application-programming-interfaces/implement-secure-api/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Build a Copilot-assisted record proposal" href="https://learn.microsoft.com/training/modules/build-copilot-capability-using-al/exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Sign in to Business Central" href="https://learn.microsoft.com/training/modules/trial-dynamics-365-business-central/6-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a customer and a new office furniture item" href="https://learn.microsoft.com/training/modules/intro-dynamics-365-business-central/12-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a company with demo data" href="https://learn.microsoft.com/training/modules/create-new-companies-dynamics-365-business-central/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a new customer template" href="https://learn.microsoft.com/training/modules/migrate-data-dynamics-365-business-central/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Add a new user" href="https://learn.microsoft.com/training/modules/users-security-dynamics-365-business-central/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Set up and send email" href="https://learn.microsoft.com/training/modules/email-integration-dynamics-365-business-central/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create and run an AL extension" href="https://learn.microsoft.com/training/modules/intro-development-environment/9-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a table" href="https://learn.microsoft.com/training/modules/work-with-tables/11-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Work with pages in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/work-with-pages/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Introduction to integrating Dataverse with Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/introduction-dataverse-integrate/exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Debug and deploy your extension in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/debug-deploy-extension/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a basic report" href="https://learn.microsoft.com/training/modules/add-layout-report/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a processing-only report" href="https://learn.microsoft.com/training/modules/understand-report-triggers-functions/5-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Introduction to the basics of AL programming in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/intro-basics-al-programming/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Use conditional and compound statements" href="https://learn.microsoft.com/training/modules/al-statements/5-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Use built-in functions" href="https://learn.microsoft.com/training/modules/al-built-in-functions/10-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Events and triggers" href="https://learn.microsoft.com/training/modules/events-triggers/6-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create an interface" href="https://learn.microsoft.com/training/modules/business-central-interfaces/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Manipulate data by using code in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/manipulate-data-via-code/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Multilanguage development" href="https://learn.microsoft.com/training/modules/manage-multilanguage-development/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Read and write files" href="https://learn.microsoft.com/training/modules/introduction-basics-file-management/5-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create an XMLport to export XML data" href="https://learn.microsoft.com/training/modules/work-with-xmlports/8-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Connect to external REST services" href="https://learn.microsoft.com/training/modules/access-rest-services/6-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Build a control add-in object" href="https://learn.microsoft.com/training/modules/build-control-add-ins/6-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a Role Center page with an Activity page" href="https://learn.microsoft.com/training/modules/develop-role-center/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Build a wizard page with Assisted Setup" href="https://learn.microsoft.com/training/modules/build-assisted-setup/5-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a notification" href="https://learn.microsoft.com/training/modules/send-notifications/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Add tables and pages for master data" href="https://learn.microsoft.com/training/modules/work-with-master-data-business-central/6a-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create example documents" href="https://learn.microsoft.com/training/modules/use-document-standards-business-central/4b-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create an Azure DevOps organization and project" href="https://learn.microsoft.com/training/modules/use-application-lifecycle/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Source control with Git" href="https://learn.microsoft.com/training/modules/work-source-control-git/11-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Use branching and merging with Git" href="https://learn.microsoft.com/training/modules/use-branch-merge-git/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Use Docker to test the latest Business Central version" href="https://learn.microsoft.com/training/modules/use-docker-business-central/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Use Azure Pipelines for CI/CD with Business Central" href="https://learn.microsoft.com/training/modules/use-azure-pipelines/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Work with Azure Boards" href="https://learn.microsoft.com/training/modules/work-azure-boards/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create the customer financial details app in Power Apps" href="https://learn.microsoft.com/training/modules/create-canvas-app/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a flow for sending emails when a new item is created in Power Automate" href="https://learn.microsoft.com/training/modules/use-power-automate/11-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a table in Microsoft Dataverse" href="https://learn.microsoft.com/training/modules/use-model-driven-apps-common-data-service/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a testing process" href="https://learn.microsoft.com/training/modules/create-custom-connector-power-platform/6-exercise/?WT.mc_id=studentamb_165290" />
+  </CardGrid>
+  </TabItem>
+
+  <TabItem label="Microsoft GitHub">
+
+:::note
+Microsoft GitHub labs are series of labs designed to be used in Microsoft Instructor Lead Trainings delivered by Microsoft Certified Trainers where participants also have access to the environment to perform them. This means that for everyone else, it is necessary to bring your own environment to go through them.
+:::
+
+  <CardGrid>
+    <LinkCard title="Set up your environment and software" href="https://github.com/MicrosoftLearning/MB-820-Business-Central-Developer-Certification/blob/master/Instructions/Labs/LAB_00_Setup%20your%20environment.md" />
+    <LinkCard title="Create an extension containing a table, table extension, pages and page extension" href="https://github.com/MicrosoftLearning/MB-820-Business-Central-Developer-Certification/blob/master/Instructions/Labs/LAB_01_Create_extension_containing_table.md" />
+    <LinkCard title="Implement installation and upgrade code in an extension" href="https://github.com/MicrosoftLearning/MB-820-Business-Central-Developer-Certification/blob/master/Instructions/Labs/LAB_02_Implement_installation_and_upgrade_code_extension.md" />
+    <LinkCard title="Add a Role Center and profile" href="https://github.com/MicrosoftLearning/MB-820-Business-Central-Developer-Certification/blob/master/Instructions/Labs/LAB_03_Add_a_Rolecenter_and_Profile.md" />
+    <LinkCard title="Add a column and layout to a base report" href="https://github.com/MicrosoftLearning/MB-820-Business-Central-Developer-Certification/blob/master/Instructions/Labs/LAB_04_Add_a_column_and_layout_to_base_report.md" />
+    <LinkCard title="Develop custom API pages and queries" href="https://github.com/MicrosoftLearning/MB-820-Business-Central-Developer-Certification/blob/master/Instructions/Labs/LAB_05_Develop_Custom_API_pages_and%20_queries.md" />
+    <LinkCard title="Set up source control with Git in an extension" href="https://github.com/MicrosoftLearning/MB-820-Business-Central-Developer-Certification/blob/master/Instructions/Labs/LAB_06_Setup_source_control_Git_in_an_extension.md" />
+  </CardGrid>
+  </TabItem>
+</Tabs>

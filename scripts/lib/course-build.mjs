@@ -285,12 +285,15 @@ export function routePicks({ accepted, taskKeys, rejected = new Map() }) {
     const pinned = allRows
       .filter((r) => r.item.gate?.pinned)
       .sort((a, b) => order.get(a.taskKey) - order.get(b.taskKey))[0];
-    // a module stays in the first skill group where it was accepted; the rest of the rule is within that group
+    // a module stays in the earliest skill group where it is a core pick (if any), else the earliest group where
+    // it was accepted; a loose supporting or foundation accept in an earlier group must not steal a core module
     let rows = allRows;
     if (pinned) rows = [pinned];
     else if (allRows[0].pick.target.kind === "module" && allRows.length > 1) {
+      const coreRows = allRows.filter((r) => r.pick.class === "core");
+      const pool = coreRows.length > 0 ? coreRows : allRows;
       const first = Math.min(
-        ...allRows.map((r) => groupOrder.get(groupKeyOf(r.taskKey))),
+        ...pool.map((r) => groupOrder.get(groupKeyOf(r.taskKey))),
       );
       rows = allRows.filter(
         (r) => groupOrder.get(groupKeyOf(r.taskKey)) === first,
@@ -318,13 +321,26 @@ export function routePicks({ accepted, taskKeys, rejected = new Map() }) {
           corePathsByTask.get(c.taskKey)?.delete(path);
         }
       } else {
-        const top = rows.reduce(
+        // overlaps cannot point at @foundations (course-format.mjs), so when a non-core page fits both
+        // Fundamentals and a task that has no picks of its own yet, give it to the bare task instead of hiding it
+        const hasCore = coreCompetitors.length > 0;
+        const hasFoundation = rows.some((r) => isFoundationKey(r.taskKey));
+        const bareTasks =
+          !hasCore && hasFoundation
+            ? rows.filter(
+                (r) =>
+                  !isFoundationKey(r.taskKey) &&
+                  (load.get(r.taskKey) ?? 0) === 0,
+              )
+            : [];
+        const pool = bareTasks.length > 0 ? bareTasks : rows;
+        const top = pool.reduce(
           (m, r) => (fitOrder(r, m) < 0 ? r : m),
-          rows[0],
+          pool[0],
         );
         // a module introduces the skill group's first task it fits, whatever the load; a docs page goes to the thinnest task
-        const byGuide = rows[0].pick.target.kind === "module";
-        winner = rows
+        const byGuide = pool[0].pick.target.kind === "module";
+        winner = pool
           .filter((r) => fitOrder(r, top) === 0)
           .sort(
             (a, b) =>
@@ -742,15 +758,61 @@ export function buildCourse({
   warnings.push(...checked.warnings);
   if (problems.length)
     return { ok: false, course: null, problems, warnings, stats: null };
+  const audit = auditBuiltCourse(course);
   return {
     ok: true,
     course,
     problems,
     warnings,
     stats: courseStats(course),
+    audit,
     routing,
     review,
     // how many of the maintainer's accepts became picks although they are not candidates
     addedWithoutCandidate,
   };
+}
+
+/** Default pick count above which a task is flagged as potentially overloaded during post-build audit. */
+export const DEFAULT_HEAVY_TASK_THRESHOLD = 20;
+
+/**
+ * Post-build quality check on a finished course:
+ *   - bareTasks: tasks with zero picks and zero overlap pointers (likely recall gaps or misrouted modules)
+ *   - heavyTasks: tasks exceeding `heavyTaskThreshold` picks (likely reference-stub or uncurated dumps)
+ */
+export function auditBuiltCourse(
+  course,
+  { heavyTaskThreshold = DEFAULT_HEAVY_TASK_THRESHOLD } = {},
+) {
+  const bareTasks = [];
+  const heavyTasks = [];
+  for (const domain of course?.domains ?? []) {
+    for (const group of domain.groups ?? []) {
+      for (const task of group.tasks ?? []) {
+        const count = (task.picks ?? []).length;
+        const hasOverlap =
+          (task.overlaps ?? []).length > 0 ||
+          (task.docOverlaps ?? []).length > 0;
+        if (count === 0 && !hasOverlap) {
+          bareTasks.push({
+            key: task.key,
+            text: task.text,
+            group: group.title,
+            domain: domain.title,
+          });
+        } else if (count > heavyTaskThreshold) {
+          heavyTasks.push({
+            key: task.key,
+            text: task.text,
+            group: group.title,
+            domain: domain.title,
+            count,
+          });
+        }
+      }
+    }
+  }
+  heavyTasks.sort((a, b) => b.count - a.count || byText(a.key, b.key));
+  return { bareTasks, heavyTasks };
 }

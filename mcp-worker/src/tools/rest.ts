@@ -10,6 +10,7 @@ const AREA_BY_PREFIX: Record<string, string> = {
   MB: "dynamics",
   MD: "microsoft365",
   MS: "microsoft365",
+  MO: "office",
   PL: "power",
   SC: "security",
 };
@@ -19,6 +20,7 @@ const COURSE_AREAS = [
   "aibusiness",
   "github",
   "microsoft365",
+  "office",
   "security",
   "power",
   "dynamics",
@@ -223,7 +225,8 @@ export function guideTools(bundle: ContentBundle): RegisteredTool[] {
 
 export function labTools(bundle: ContentBundle): RegisteredTool[] {
   const labs = bundle.docs.filter(
-    (d: DocPage) => d.category === "labs" && /^labs\/[^/]+\/[^/]+$/.test(d.slug),
+    (d: DocPage) =>
+      d.category === "labs" && /^labs\/[^/]+\/[^/]+$/.test(d.slug),
   );
 
   return [
@@ -299,7 +302,7 @@ export function courseTools(bundle: ContentBundle): RegisteredTool[] {
               type: "string",
               enum: [...COURSE_AREAS],
               description:
-                "Optional exam area filter: azure | aibusiness | github | microsoft365 | security | power | dynamics",
+                "Optional exam area filter: azure | aibusiness | github | microsoft365 | office | security | power | dynamics",
             },
           },
         },

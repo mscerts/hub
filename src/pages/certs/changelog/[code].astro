@@ -10,6 +10,7 @@ import { comparisonInput } from "@utils/guide-changes/compare.mjs";
 import { studyGuideHistory } from "@utils/guide-changes/load.mjs";
 import { buildChangePage } from "@utils/guide-changes/render.mjs";
 import { examCodeOfEntry } from "@utils/guide-change.mjs";
+import { OUTLINE_PREFIXES } from "@utils/guide-changes/codes.mjs";
 
 export async function getStaticPaths() {
   // One page per exam page, whether or not its guide has been recorded yet; a retired or renamed exam
@@ -32,7 +33,15 @@ const exam = docs.find((entry) => examCodeOfEntry(entry.id) === code);
 // The exams being replaced and their replacement have a tab that compares their guides.
 const compare = comparisonInput(code, studyGuideHistory, retiringExams.exams);
 const page = buildChangePage(history, compare ? { compare } : {});
-const studyGuide = `https://learn.microsoft.com/credentials/certifications/resources/study-guides/${code.toLowerCase()}?WT.mc_id=studentamb_165290`;
+// A Microsoft Office Specialist exam has an exam skills outline (a PDF) in place of a study guide: the page
+// links what the exam page's own Study Guide card links (docs/study-guide-changes.md, "Skills outlines").
+const outline = OUTLINE_PREFIXES.has(code.split("-")[0]);
+const cardHref = exam?.body?.match(
+  new RegExp(`<LinkCard title="${code} Study Guide" href="([^"]+)"`),
+)?.[1];
+const studyGuide =
+  (outline && cardHref) ||
+  `https://learn.microsoft.com/credentials/certifications/resources/study-guides/${code.toLowerCase()}?WT.mc_id=studentamb_165290`;
 const trail = exam
   ? [
       { label: `${code} Study Materials`, href: `/certs/${exam.id}/` },
@@ -65,10 +74,14 @@ const trail = exam
       effect.
     </p>
     <LinkCard
-      title={`${code} study guide on Microsoft Learn`}
+      title={outline
+        ? `${code} exam skills outline`
+        : `${code} study guide on Microsoft Learn`}
       href={studyGuide}
       target="_blank"
-      description="The official guide: skills measured, audience profile and exam details."
+      description={outline
+        ? "The official list of the skills the exam measures (PDF). Microsoft Office Specialist exams have it in place of a study guide."
+        : "The official guide: skills measured, audience profile and exam details."}
     />
     {exam && (
       <LinkCard

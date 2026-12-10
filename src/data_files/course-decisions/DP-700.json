@@ -48,7 +48,42 @@
       "at": "2026-11-04"
     },
     {
-      "task": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-row-level-column-level-object-level-and-file-level",
+      "task": "implement-and-manage-an-analytics-solution/configure-security-and-governance/apply-sensitivity-labels-to-items",
+      "target": "/training/modules/fabric-govern-analytics-data",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Covers this task directly: see \"Classify and protect data in Microsoft Fabric\".",
+      "by": "maintainer",
+      "at": "2026-11-15",
+      "pinned": true
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/configure-security-and-governance/configure-and-implement-onelake-security",
+      "target": "/fabric/security/workspace-outbound-access-protection-onelake",
+      "decision": "reject",
+      "reason": "Workspace outbound access protection is workspace network exfiltration control, not OneLake data access security (roles, RLS/CLS).",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/configure-security-and-governance/endorse-items",
+      "target": "/training/modules/fabric-govern-analytics-data",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Also covers this task; the module is shown once, under \"Apply sensitivity labels to items\".",
+      "by": "maintainer",
+      "at": "2026-11-15"
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-and-use-microsoft-fabric-audit-logs",
+      "target": "/fabric/fundamentals/workspace-monitoring-overview",
+      "decision": "reject",
+      "reason": "Workspace monitoring collects operational and performance telemetry in Eventhouse rather than Fabric audit logs, and is already in Optimize performance fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-row-level-column-level-object-level-and-folder-fil",
       "target": "/fabric/onelake/security/onelake-security-integrations-external-engines",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -155,12 +190,22 @@
       "at": "2026-11-04"
     },
     {
-      "task": "implement-and-manage-an-analytics-solution/orchestrate-processes/choose-between-a-pipeline-and-a-notebook",
+      "task": "implement-and-manage-an-analytics-solution/orchestrate-processes/choose-between-dataflow-gen-2-a-pipeline-and-a-notebook",
       "target": "/fabric/data-engineering/apache-spark-monitor-run-series",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "by": "maintainer",
       "at": "2026-11-04"
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/orchestrate-processes/choose-between-dataflow-gen-2-a-pipeline-and-a-notebook",
+      "target": "/training/modules/load-data-into-microsoft-fabric-data-warehouse",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
     },
     {
       "task": "implement-and-manage-an-analytics-solution/orchestrate-processes/design-and-implement-schedules-and-event-based-triggers",
@@ -213,7 +258,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-shortcuts-to-data",
+      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-onelake-shortcuts",
       "target": "/fabric/data-engineering/synapse-migration-hms-data",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -221,7 +266,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-shortcuts-to-data",
+      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-onelake-shortcuts",
       "target": "/fabric/mirroring/explore-onelake-shortcut",
       "decision": "reject",
       "reason": "Not part of this task; the page fits a neighbouring task, another method or product, or is a generic overview.",
@@ -229,7 +274,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-shortcuts-to-data",
+      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-onelake-shortcuts",
       "target": "/fabric/real-time-hub/add-source-azure-data-explorer",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -237,7 +282,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-shortcuts-to-data",
+      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-onelake-shortcuts",
       "target": "/fabric/real-time-intelligence/database-shortcut",
       "decision": "accept",
       "class": "supporting",
@@ -248,7 +293,7 @@
       "title": "Create a Database Shortcut"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-shortcuts-to-data",
+      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-onelake-shortcuts",
       "target": "/fabric/real-time-intelligence/onelake-shortcuts",
       "decision": "accept",
       "class": "supporting",
@@ -472,6 +517,22 @@
       "at": "2026-11-04"
     },
     {
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/choose-between-native-tables-and-onelake-shortcuts-in-real-t",
+      "target": "/fabric/real-time-intelligence/query-onelake-from-snowflake",
+      "decision": "reject",
+      "reason": "Cross-platform Snowflake Iceberg/Delta walkthrough with a copy-pasted Learn description; does not compare native KQL tables with OneLake shortcuts.",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/choose-between-query-acceleration-for-onelake-shortcuts-and",
+      "target": "/fabric/real-time-intelligence/query-onelake-from-snowflake",
+      "decision": "reject",
+      "reason": "Cross-platform Snowflake Iceberg/Delta walkthrough with a copy-pasted Learn description; does not cover query acceleration for OneLake shortcuts.",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
       "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/create-windowing-functions",
       "target": "/training/modules/work-with-data-kusto-query-language",
       "decision": "reject",
@@ -480,7 +541,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/data-engineering/load-data-lakehouse",
       "decision": "reject",
       "reason": "Not part of this task; the page fits a neighbouring task, another method or product, or is a generic overview.",
@@ -488,7 +549,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/fundamentals/decision-guide-pipeline-dataflow-spark",
       "decision": "accept",
       "class": "supporting",
@@ -499,7 +560,7 @@
       "title": "Fabric decision guide - copy activity, dataflow, Eventstream, or Spark"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/data-activator/reduce-cost-rules-apply-filters",
       "decision": "reject",
       "reason": "Not part of this task; the page fits a neighbouring task, another method or product, or is a generic overview.",
@@ -507,7 +568,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/add-source-amazon-kinesis-data-streams",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -515,7 +576,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/add-source-azure-cosmos-db-change-data-capture",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -523,7 +584,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/add-source-azure-data-explorer-database",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -531,7 +592,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/add-source-azure-event-grid",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -539,7 +600,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/add-source-azure-sql-database-change-data-capture",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -547,7 +608,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/add-source-azure-sql-managed-instance-change-data-capture",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -555,7 +616,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/add-source-fabric-onelake",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -563,7 +624,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/add-source-mongodb-change-data-capture",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -571,7 +632,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/add-source-mysql-database-change-data-capture",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -579,7 +640,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/add-source-oracle-database-change-data-capture",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -587,7 +648,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/add-source-postgresql-database-change-data-capture",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -595,7 +656,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/add-source-real-time-weather",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -603,7 +664,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/add-source-sap-datasphere",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -611,7 +672,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/add-source-sql-server-change-data-capture",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -619,7 +680,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/build-report-from-iot-hub",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -627,7 +688,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/connect-using-managed-identity",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -635,7 +696,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/preview-data-schema-aware",
       "decision": "accept",
       "class": "supporting",
@@ -646,7 +707,7 @@
       "title": "Preview Data in a Schema-Aware Eventstream (Preview) - Microsoft Fabric"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/process-events-with-classifier",
       "decision": "accept",
       "class": "supporting",
@@ -657,7 +718,7 @@
       "title": "Classify Unschematized Events in an Eventstream (Preview) - Microsoft Fabric"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/replicate-data-with-replication-flow",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -665,7 +726,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/set-up-private-endpoint",
       "decision": "accept",
       "class": "supporting",
@@ -676,7 +737,7 @@
       "title": "Connect to Azure resources securely using managed private endpoints"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/stream-oracle-data-to-eventstream",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -684,7 +745,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/stream-sql-change-events-to-eventstream",
       "decision": "reject",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
@@ -692,7 +753,7 @@
       "at": "2026-11-04"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/streaming-connector-private-network-support-guide",
       "decision": "accept",
       "class": "supporting",
@@ -703,7 +764,7 @@
       "title": "Eventstream streaming connector virtual network and on-premises support guide"
     },
     {
-      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "target": "/fabric/real-time-intelligence/event-streams/streaming-connector-private-network-support-overview",
       "decision": "accept",
       "class": "supporting",
@@ -899,7 +960,7 @@
       "title": "Eventstream Workspace Monitoring Overview (preview) - Microsoft Fabric"
     },
     {
-      "task": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-dataflow-errors",
+      "task": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-dataflow-gen2-errors",
       "target": "/fabric/data-factory/dataflow-gen2-data-destinations-validation-rules",
       "decision": "accept",
       "class": "supporting",
@@ -910,7 +971,7 @@
       "title": "Dataflow Gen2 data destinations validation rules"
     },
     {
-      "task": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-dataflow-errors",
+      "task": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-dataflow-gen2-errors",
       "target": "/fabric/data-factory/how-to-handle-schema-drift",
       "decision": "accept",
       "class": "supporting",
@@ -993,6 +1054,46 @@
       "by": "maintainer",
       "at": "2026-11-04",
       "title": "Concurrency limits and queueing in Apache Spark for Fabric - Microsoft Fabric"
+    },
+    {
+      "task": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-onelake-shortcut-errors",
+      "target": "/fabric/onelake/access-onelake-shortcuts",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-onelake-shortcut-errors",
+      "target": "/fabric/onelake/create-adls-shortcut",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-onelake-shortcut-errors",
+      "target": "/fabric/onelake/create-on-premises-shortcut",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-onelake-shortcut-errors",
+      "target": "/fabric/onelake/shortcuts/create-cross-tenant-onelake-shortcut",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
     },
     {
       "task": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-t-sql-errors",
@@ -1113,6 +1214,17 @@
       "reason": "Not part of this task; the page fits a neighbouring task, another method or product, or is a generic overview.",
       "by": "maintainer",
       "at": "2026-11-04"
+    },
+    {
+      "task": "monitor-and-optimize-an-analytics-solution/monitor-fabric-items/configure-alerts",
+      "target": "/training/modules/use-fabric-activator",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Activator is the engine behind Fabric alerts; this module shows how its rules and actions are set up.",
+      "by": "maintainer",
+      "at": "2026-11-15",
+      "pinned": true
     },
     {
       "task": "monitor-and-optimize-an-analytics-solution/monitor-fabric-items/monitor-data-ingestion",
@@ -1307,36 +1419,6 @@
       "reason": "Not part of this task; the page fits a neighbouring task, another method or product, or is a generic overview.",
       "by": "maintainer",
       "at": "2026-11-04"
-    },
-    {
-      "task": "implement-and-manage-an-analytics-solution/configure-security-and-governance/apply-sensitivity-labels-to-items",
-      "target": "/training/modules/fabric-govern-analytics-data",
-      "decision": "accept",
-      "class": "core",
-      "reason": "Covers this task directly: see \"Classify and protect data in Microsoft Fabric\".",
-      "by": "maintainer",
-      "at": "2026-11-15",
-      "pinned": true
-    },
-    {
-      "task": "implement-and-manage-an-analytics-solution/configure-security-and-governance/endorse-items",
-      "target": "/training/modules/fabric-govern-analytics-data",
-      "decision": "accept",
-      "class": "core",
-      "reason": "Also covers this task; the module is shown once, under \"Apply sensitivity labels to items\".",
-      "by": "maintainer",
-      "at": "2026-11-15"
-    },
-    {
-      "task": "monitor-and-optimize-an-analytics-solution/monitor-fabric-items/configure-alerts",
-      "target": "/training/modules/use-fabric-activator",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "Activator is the engine behind Fabric alerts; this module shows how its rules and actions are set up.",
-      "by": "maintainer",
-      "at": "2026-11-15",
-      "pinned": true
     }
   ],
   "excludedFamilies": []

@@ -121,7 +121,7 @@ import {
   warnLoud as warn,
   writeOutput,
 } from "./lib/actions.mjs";
-import { AREA_BY_PREFIX } from "./lib/areas.mjs";
+import { AREA_BY_PREFIX, UNCOVERED_CODES } from "./lib/areas.mjs";
 import { announcementState } from "./lib/beta-note.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 
@@ -1277,7 +1277,8 @@ export function classifyCodes(codes, ctx) {
   };
   for (const code of codes) {
     const prefix = code.split("-")[0];
-    if (!Object.hasOwn(AREA_BY_PREFIX, prefix)) {
+    // Outside the hub areas: an unmapped family or an exam the hub skips on purpose.
+    if (!Object.hasOwn(AREA_BY_PREFIX, prefix) || UNCOVERED_CODES.has(code)) {
       groups.other.push({ code });
       continue;
     }

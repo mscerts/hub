@@ -23,6 +23,7 @@ export const EXAM_AREAS = [
   "dynamics",
   "github",
   "microsoft365",
+  "office",
   "power",
   "security",
 ];

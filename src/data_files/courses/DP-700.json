@@ -3,15 +3,20 @@
   "code": "DP-700",
   "name": "Implementing Data Engineering Solutions Using Microsoft Fabric",
   "inputs": {
-    "guideHash": "c39f09985bb350fd02985f303c14ad9973559f69c276c7dc34bca207100fb12b",
+    "guideAsOf": "October 19, 2026",
     "guideVersion": {
-      "n": 2,
-      "asOf": null,
-      "firstSeen": "2026-11-02"
+      "n": 3,
+      "asOf": "2026-10-19",
+      "firstSeen": "2026-12-09"
     },
     "scopeFingerprint": "16cf5b464327b799b75eb856201f8a8eb0f84696",
     "scope": {
-      "courses": [["DP-700T00", "2026-06-17T19:21:00+00:00"]],
+      "courses": [
+        [
+          "DP-700T00",
+          "2026-06-17T19:21:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/create-real-time-dashboards-microsoft-fabric",
@@ -178,7 +183,7 @@
         "31488687fe0dd3730994e4475bee417ee5e0c43c"
       ]
     ],
-    "builtAt": "2026-11-04"
+    "builtAt": "2026-12-10"
   },
   "audience": {
     "intro": [
@@ -458,9 +463,40 @@
               "picks": []
             },
             {
-              "key": "implement-and-manage-an-analytics-solution/configure-microsoft-fabric-workspace-settings/configure-data-workflow-workspace-settings",
-              "text": "Configure data workflow workspace settings",
-              "picks": []
+              "key": "implement-and-manage-an-analytics-solution/configure-microsoft-fabric-workspace-settings/configure-apache-airflow-workspace-settings",
+              "text": "Configure Apache Airflow workspace settings",
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-factory/apache-airflow-jobs-workspace-settings"
+                  },
+                  "title": "Apache Airflow Job workspace settings",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article enumerates the Apache Airflow job environment run-time configurations.",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-12-10"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-factory/apache-airflow-jobs-workspace-identity"
+                  },
+                  "title": "Workspace Identity in Apache airflow jobs",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P4",
+                  "why": "Someone configuring Apache Airflow in a Fabric workspace sets up its connections and authentication, and workspace identity is how Airflow jobs authenticate to Fabric items.",
+                  "evidence": "Use Fabric connections with workspace identity in Apache Airflow jobs",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-12-10"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -963,13 +999,13 @@
                 {
                   "path": "/training/modules/secure-data-warehouse-in-microsoft-fabric",
                   "title": "Secure a Microsoft Fabric data warehouse",
-                  "shownUnder": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-row-level-column-level-object-level-and-file-level"
+                  "shownUnder": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-row-level-column-level-object-level-and-folder-fil"
                 }
               ]
             },
             {
-              "key": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-row-level-column-level-object-level-and-file-level",
-              "text": "Implement row-level, column-level, object-level, and file-level access controls",
+              "key": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-row-level-column-level-object-level-and-folder-fil",
+              "text": "Implement row-level, column-level, object-level, and folder/file-level access controls",
               "picks": [
                 {
                   "target": {
@@ -1067,7 +1103,7 @@
                 {
                   "path": "/training/modules/secure-data-warehouse-in-microsoft-fabric",
                   "title": "Secure a Microsoft Fabric data warehouse",
-                  "shownUnder": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-row-level-column-level-object-level-and-file-level"
+                  "shownUnder": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-row-level-column-level-object-level-and-folder-fil"
                 }
               ]
             },
@@ -1163,6 +1199,148 @@
                   "shownUnder": "implement-and-manage-an-analytics-solution/configure-security-and-governance/apply-sensitivity-labels-to-items"
                 }
               ]
+            },
+            {
+              "key": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-and-use-microsoft-fabric-audit-logs",
+              "text": "Implement and use Microsoft Fabric audit logs",
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/admin/service-admin-portal-audit-logs"
+                  },
+                  "title": "View audit logs",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to view Power BI audit logs in the Microsoft Purview compliance portal.",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-12-10"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/admin/track-user-activities"
+                  },
+                  "title": "Track user activities in Microsoft Fabric - Microsoft Fabric",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to track user activities in Microsoft Fabric using the audit log.",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-12-10"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-warehouse/configure-sql-audit-logs"
+                  },
+                  "title": "Configure SQL Audit Logs in Fabric Data Warehouse",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Step-by-step instructions to enable and configure SQL audit logs on Fabric Data Warehouse.",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-12-10"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-warehouse/sql-audit-logs"
+                  },
+                  "title": "SQL Audit Logs in Fabric Data Warehouse",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "SQL Audit Logs in Fabric Data Warehouse",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-12-10"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "implement-and-manage-an-analytics-solution/configure-security-and-governance/configure-and-implement-onelake-security",
+              "text": "Configure and implement OneLake security",
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/onelake/security/best-practices-secure-data-in-onelake"
+                  },
+                  "title": "Security best practices",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Best practices for securing your data in OneLake including least privilege access, workload permissions, and user permissions.",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-12-10"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/onelake/security/row-level-security-syntax"
+                  },
+                  "title": "OneLake row-level security (RLS) syntax",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Reference for OneLake row-level security syntax",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-12-10"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/onelake/security/sql-analytics-endpoint-onelake-security"
+                  },
+                  "title": "OneLake Security for SQL analytics endpoints",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how OneLake security enhances data access control with centralized governance or granular SQL-based permissions.",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-12-10"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-engineering/spark-onelake-security"
+                  },
+                  "title": "Spark support for OneLake security row-level and column-level security",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P4",
+                  "why": "A data engineer working in notebooks meets how Spark enforces the OneLake row-level and column-level policies that the task configures.",
+                  "evidence": "Learn how Fabric Spark enforces OneLake security row-level (RLS) and column-level (CLS) policies",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-12-10"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/onelake/security/troubleshoot-onelake-security-for-sql-analytics-endpoints"
+                  },
+                  "title": "Troubleshoot OneLake security for SQL analytics endpoints",
+                  "class": "supporting",
+                  "relation": "operate",
+                  "source": "P4",
+                  "why": "An engineer who implements OneLake security meets these common errors when users query through the SQL analytics endpoint and has to fix them.",
+                  "evidence": "Learn how to troubleshoot common errors with OneLake security and the SQL analytics endpoint.",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-12-10"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1217,40 +1395,14 @@
           ],
           "tasks": [
             {
-              "key": "implement-and-manage-an-analytics-solution/orchestrate-processes/choose-between-a-pipeline-and-a-notebook",
-              "text": "Choose between a pipeline and a notebook",
-              "picks": [
+              "key": "implement-and-manage-an-analytics-solution/orchestrate-processes/choose-between-dataflow-gen-2-a-pipeline-and-a-notebook",
+              "text": "Choose between Dataflow gen 2, a pipeline and a notebook",
+              "picks": [],
+              "overlaps": [
                 {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/fabric/data-engineering/load-data-lakehouse"
-                  },
-                  "title": "Data ingestion options for a lakehouse",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Lists the ways to get data into a lakehouse, including pipelines and notebook code, which is the choice a professional makes.",
-                  "evidence": "the different ways to get data into a lakehouse",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/fabric/data-factory/notebook-activity"
-                  },
-                  "title": "Notebook activity",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "A professional who chooses a notebook for a pipeline step adds it as a notebook activity, a neighbouring step.",
-                  "evidence": "add a notebook activity to a pipeline and use it to invoke a notebook",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
+                  "path": "/training/modules/load-data-into-microsoft-fabric-data-warehouse",
+                  "title": "Load data into a Microsoft Fabric data warehouse",
+                  "shownUnder": "ingest-and-transform-data/design-and-implement-loading-patterns/design-and-implement-full-and-incremental-data-loads"
                 }
               ]
             },
@@ -1581,8 +1733,8 @@
               ]
             },
             {
-              "key": "ingest-and-transform-data/ingest-and-transform-batch-data/choose-between-dataflows-notebooks-and-t-sql-for-data-transf",
-              "text": "Choose between dataflows, notebooks, and T-SQL for data transformation",
+              "key": "ingest-and-transform-data/ingest-and-transform-batch-data/choose-between-dataflows-gen2-notebooks-kql-and-t-sql-for-da",
+              "text": "Choose between Dataflows Gen2, notebooks, KQL, and T-SQL for data transformation",
               "picks": [
                 {
                   "target": {
@@ -1608,8 +1760,8 @@
               ]
             },
             {
-              "key": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-shortcuts-to-data",
-              "text": "Create and manage shortcuts to data",
+              "key": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-onelake-shortcuts",
+              "text": "Create and manage OneLake shortcuts",
               "picks": [
                 {
                   "target": {
@@ -3419,8 +3571,73 @@
               ]
             },
             {
-              "key": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
-              "text": "Process data by using eventstreams",
+              "key": "ingest-and-transform-data/ingest-and-transform-streaming-data/choose-between-native-tables-and-onelake-shortcuts-in-real-t",
+              "text": "Choose between native tables and OneLake shortcuts in Real-Time Intelligence",
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/fabric/real-time-intelligence/query-acceleration",
+                  "title": "Query acceleration over OneLake shortcuts",
+                  "shownUnder": "ingest-and-transform-data/ingest-and-transform-streaming-data/choose-between-query-acceleration-for-onelake-shortcuts-and"
+                },
+                {
+                  "path": "/fabric/real-time-intelligence/query-acceleration-overview",
+                  "title": "Query acceleration for OneLake shortcuts - overview",
+                  "shownUnder": "ingest-and-transform-data/ingest-and-transform-streaming-data/choose-between-query-acceleration-for-onelake-shortcuts-and"
+                }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/get-started-kusto-fabric",
+                  "title": "Get started with Real-Time Intelligence in Microsoft Fabric",
+                  "shownUnder": "ingest-and-transform-data/ingest-and-transform-batch-data/choose-an-appropriate-data-store"
+                }
+              ]
+            },
+            {
+              "key": "ingest-and-transform-data/ingest-and-transform-streaming-data/choose-between-query-acceleration-for-onelake-shortcuts-and",
+              "text": "Choose between Query acceleration for OneLake shortcuts and standard OneLake shortcuts in Real-Time Intelligence",
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/real-time-intelligence/query-acceleration"
+                  },
+                  "title": "Query acceleration over OneLake shortcuts",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use the query acceleration policy over OneLake shortcuts to improve query performance",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-12-10"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/real-time-intelligence/query-acceleration-overview"
+                  },
+                  "title": "Query acceleration for OneLake shortcuts - overview",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Query acceleration for OneLake shortcuts - overview",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-12-10"
+                  }
+                }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/get-started-kusto-fabric",
+                  "title": "Get started with Real-Time Intelligence in Microsoft Fabric",
+                  "shownUnder": "ingest-and-transform-data/ingest-and-transform-batch-data/choose-an-appropriate-data-store"
+                }
+              ]
+            },
+            {
+              "key": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
+              "text": "Process data by using Eventstream",
               "picks": [
                 {
                   "target": {
@@ -4273,7 +4490,7 @@
                 {
                   "path": "/training/modules/explore-event-streams-microsoft-fabric",
                   "title": "Use Eventstream in Microsoft Fabric",
-                  "shownUnder": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams"
+                  "shownUnder": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream"
                 }
               ]
             },
@@ -4691,8 +4908,8 @@
               ]
             },
             {
-              "key": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-dataflow-errors",
-              "text": "Identify and resolve dataflow errors",
+              "key": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-dataflow-gen2-errors",
+              "text": "Identify and resolve Dataflow Gen2 errors",
               "picks": [
                 {
                   "target": {
@@ -4954,7 +5171,7 @@
             },
             {
               "key": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-eventhouse-errors",
-              "text": "Identify and resolve eventhouse errors",
+              "text": "Identify and resolve Eventhouse errors",
               "picks": [
                 {
                   "target": {
@@ -5127,7 +5344,7 @@
             },
             {
               "key": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-eventstream-errors",
-              "text": "Identify and resolve eventstream errors",
+              "text": "Identify and resolve Eventstream errors",
               "picks": [
                 {
                   "target": {
@@ -5214,7 +5431,7 @@
                 {
                   "path": "/training/modules/explore-event-streams-microsoft-fabric",
                   "title": "Use Eventstream in Microsoft Fabric",
-                  "shownUnder": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams"
+                  "shownUnder": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream"
                 }
               ]
             },
@@ -5284,6 +5501,60 @@
                   "decision": {
                     "by": "maintainer",
                     "at": "2026-11-04"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-onelake-shortcut-errors",
+              "text": "Identify and resolve OneLake shortcut errors",
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/onelake/access-onelake-shortcuts"
+                  },
+                  "title": "Access OneLake shortcuts in an Apache Spark notebook",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P4",
+                  "why": "Shortcut errors often surface when a Spark notebook reads a shortcut as a folder or table, so an engineer meets this page when reproducing and checking the problem.",
+                  "evidence": "Learn how to access Microsoft OneLake shortcuts as folders and as tables in an Apache Spark notebook.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-10"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/onelake/manage-shortcut-connections"
+                  },
+                  "title": "Manage shortcut connections",
+                  "class": "supporting",
+                  "relation": "operate",
+                  "source": "P4",
+                  "why": "Expired or wrong credentials on the cloud connection behind a shortcut break it, and updating that connection is how an engineer fixes such errors.",
+                  "evidence": "How to update the shared cloud connections that are created to enable OneLake shortcuts.",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-12-10"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/onelake/shortcuts/edit-delete-shortcut"
+                  },
+                  "title": "Edit or delete a shortcut",
+                  "class": "supporting",
+                  "relation": "operate",
+                  "source": "P4",
+                  "why": "Fixing a broken shortcut often means editing its target or connection properties or recreating it, which this page covers.",
+                  "evidence": "Learn how to edit the properties of an existing shortcut in OneLake or delete a shortcut you no longer need.",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-12-10"
                   }
                 }
               ]
@@ -5358,7 +5629,7 @@
           "tasks": [
             {
               "key": "monitor-and-optimize-an-analytics-solution/optimize-performance/optimize-a-lakehouse-table",
-              "text": "Optimize a lakehouse table",
+              "text": "Optimize a Lakehouse table",
               "picks": [
                 {
                   "target": {
@@ -5566,14 +5837,14 @@
               ]
             },
             {
-              "key": "monitor-and-optimize-an-analytics-solution/optimize-performance/optimize-eventstreams-and-eventhouses",
-              "text": "Optimize eventstreams and eventhouses",
+              "key": "monitor-and-optimize-an-analytics-solution/optimize-performance/optimize-eventstream-and-eventhouse",
+              "text": "Optimize Eventstream and Eventhouse",
               "picks": [],
               "overlaps": [
                 {
                   "path": "/training/modules/explore-event-streams-microsoft-fabric",
                   "title": "Use Eventstream in Microsoft Fabric",
-                  "shownUnder": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams"
+                  "shownUnder": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream"
                 },
                 {
                   "path": "/training/modules/query-data-kql-database-microsoft-fabric",
@@ -5887,19 +6158,61 @@
       "at": "2026-11-04"
     },
     {
+      "taskKey": "implement-and-manage-an-analytics-solution/configure-security-and-governance/configure-and-implement-onelake-security",
+      "path": "/fabric/fundamentals/direct-lake-security-integration",
+      "reason": "Direct Lake security is about semantic models and reports, a data analyst and Power BI job rather than configuring OneLake security as a data engineer.",
+      "at": "2026-12-10"
+    },
+    {
+      "taskKey": "implement-and-manage-an-analytics-solution/configure-security-and-governance/configure-and-implement-onelake-security",
+      "path": "/fabric/onelake/security/authorized-access-for-principal-reference",
+      "reason": "A single API reference page for integrators, covered by the OneLake security overview and role pages.",
+      "at": "2026-12-10"
+    },
+    {
+      "taskKey": "implement-and-manage-an-analytics-solution/configure-security-and-governance/configure-and-implement-onelake-security",
+      "path": "/fabric/onelake/security/onelake-security-integrations-external-engines",
+      "reason": "Integrating a third-party engine with OneLake security is a preview developer scenario outside a data engineer configuring security in Fabric.",
+      "at": "2026-12-10"
+    },
+    {
+      "taskKey": "implement-and-manage-an-analytics-solution/configure-security-and-governance/configure-and-implement-onelake-security",
+      "path": "/fabric/onelake/security/onelake-security-integrations-overview",
+      "reason": "Integrating your own query engine or application with OneLake security is an engine developer task, not configuring OneLake security in Fabric.",
+      "at": "2026-12-10"
+    },
+    {
+      "taskKey": "implement-and-manage-an-analytics-solution/configure-security-and-governance/configure-and-implement-onelake-security",
+      "path": "/fabric/onelake/security/onelake-security-integrations-reference",
+      "reason": "API references for integrating other engines with OneLake security are for developers building integrations, not for a data engineer configuring security.",
+      "at": "2026-12-10"
+    },
+    {
+      "taskKey": "implement-and-manage-an-analytics-solution/configure-security-and-governance/configure-and-implement-onelake-security",
+      "path": "/fabric/security/workspace-outbound-access-protection-onelake",
+      "reason": "Workspace outbound access protection is workspace network exfiltration control, not OneLake data access security (roles, RLS/CLS).",
+      "at": "2026-12-10"
+    },
+    {
+      "taskKey": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-and-use-microsoft-fabric-audit-logs",
+      "path": "/fabric/fundamentals/workspace-monitoring-overview",
+      "reason": "Workspace monitoring collects operational and performance telemetry in Eventhouse rather than Fabric audit logs, and is already in Optimize performance fundamentals.",
+      "at": "2026-12-10"
+    },
+    {
       "taskKey": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-dynamic-data-masking",
       "path": "/fabric/data-factory/data-obfuscation-with-delphix",
       "reason": "Uses a third-party Delphix masking service in Data Factory, not Fabric's dynamic data masking feature.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-row-level-column-level-object-level-and-file-level",
+      "taskKey": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-row-level-column-level-object-level-and-folder-fil",
       "path": "/fabric/onelake/security/onelake-security-integrations-external-engines",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-row-level-column-level-object-level-and-file-level",
+      "taskKey": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-row-level-column-level-object-level-and-folder-fil",
       "path": "/training/modules/enforce-semantic-model-security",
       "reason": "Row-level and object-level security on Power BI semantic models is a different product area from Fabric data access controls.",
       "at": "2026-11-04"
@@ -6253,25 +6566,25 @@
       "at": "2026-11-04"
     },
     {
-      "taskKey": "implement-and-manage-an-analytics-solution/orchestrate-processes/choose-between-a-pipeline-and-a-notebook",
+      "taskKey": "implement-and-manage-an-analytics-solution/orchestrate-processes/choose-between-dataflow-gen-2-a-pipeline-and-a-notebook",
       "path": "/fabric/data-engineering/apache-spark-monitor-run-series",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "implement-and-manage-an-analytics-solution/orchestrate-processes/choose-between-a-pipeline-and-a-notebook",
+      "taskKey": "implement-and-manage-an-analytics-solution/orchestrate-processes/choose-between-dataflow-gen-2-a-pipeline-and-a-notebook",
       "path": "/fabric/security/security-workspace-private-links-example-pipeline",
       "reason": "Runs a pipeline into a notebook across private links; a networking security scenario outside choosing an orchestration tool.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "implement-and-manage-an-analytics-solution/orchestrate-processes/choose-between-a-pipeline-and-a-notebook",
+      "taskKey": "implement-and-manage-an-analytics-solution/orchestrate-processes/choose-between-dataflow-gen-2-a-pipeline-and-a-notebook",
       "path": "/training/modules/get-started-copilot-fabric-data-engineering",
       "reason": "Copilot features in data engineering items are a separate AI feature area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "implement-and-manage-an-analytics-solution/orchestrate-processes/choose-between-a-pipeline-and-a-notebook",
+      "taskKey": "implement-and-manage-an-analytics-solution/orchestrate-processes/choose-between-dataflow-gen-2-a-pipeline-and-a-notebook",
       "path": "/training/modules/implement-cicd-in-fabric",
       "reason": "CI/CD and deployment pipelines are a different use of the word pipeline, not the orchestration choice.",
       "at": "2026-11-04"
@@ -6355,19 +6668,19 @@
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-shortcuts-to-data",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-onelake-shortcuts",
       "path": "/fabric/data-engineering/synapse-migration-hms-data",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-shortcuts-to-data",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-onelake-shortcuts",
       "path": "/fabric/mirroring/explore-onelake-shortcut",
       "reason": "Not part of this task; the page fits a neighbouring task, another method or product, or is a generic overview.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-shortcuts-to-data",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/create-and-manage-onelake-shortcuts",
       "path": "/fabric/real-time-hub/add-source-azure-data-explorer",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
@@ -6625,6 +6938,18 @@
       "at": "2026-11-04"
     },
     {
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/choose-between-native-tables-and-onelake-shortcuts-in-real-t",
+      "path": "/fabric/real-time-intelligence/query-onelake-from-snowflake",
+      "reason": "Cross-platform Snowflake Iceberg/Delta walkthrough with a copy-pasted Learn description; does not compare native KQL tables with OneLake shortcuts.",
+      "at": "2026-12-10"
+    },
+    {
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/choose-between-query-acceleration-for-onelake-shortcuts-and",
+      "path": "/fabric/real-time-intelligence/query-onelake-from-snowflake",
+      "reason": "Cross-platform Snowflake Iceberg/Delta walkthrough with a copy-pasted Learn description; does not cover query acceleration for OneLake shortcuts.",
+      "at": "2026-12-10"
+    },
+    {
       "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/create-windowing-functions",
       "path": "/training/modules/dax-power-bi-modify-filter",
       "reason": "Modifying DAX filter context is a Power BI topic, not windowing.",
@@ -6655,157 +6980,157 @@
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/data-engineering/load-data-lakehouse",
       "reason": "Not part of this task; the page fits a neighbouring task, another method or product, or is a generic overview.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/data-activator/activator-assign-data-objects",
       "reason": "Assigns eventstream data to Activator objects for alerting, a different product's workflow.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/data-activator/alert-stop-events",
       "reason": "Monitors eventstreams with Activator alerts, which is the alerting product rather than eventstream processing.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/data-activator/combine-multiple-streams",
       "reason": "Combines eventstreams inside Activator rules for alerting, a different product's workflow.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/data-activator/ingestion/ingestion-event-streams",
       "reason": "Covers how Activator ingests from eventstreams, which is the alerting product rather than eventstream processing.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/data-activator/reduce-cost-rules-apply-filters",
       "reason": "Not part of this task; the page fits a neighbouring task, another method or product, or is a generic overview.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/data-activator/reduce-cost-rules-apply-summarizations",
       "reason": "Cost tuning of Activator rules by summarizing streams, outside eventstream processing.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/add-source-amazon-kinesis-data-streams",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/add-source-azure-cosmos-db-change-data-capture",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/add-source-azure-data-explorer-database",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/add-source-azure-event-grid",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/add-source-azure-sql-database-change-data-capture",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/add-source-azure-sql-managed-instance-change-data-capture",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/add-source-fabric-onelake",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/add-source-mongodb-change-data-capture",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/add-source-mysql-database-change-data-capture",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/add-source-oracle-database-change-data-capture",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/add-source-postgresql-database-change-data-capture",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/add-source-real-time-weather",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/add-source-sap-datasphere",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/add-source-sql-server-change-data-capture",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/build-report-from-iot-hub",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/connect-using-managed-identity",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/replicate-data-with-replication-flow",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/stream-oracle-data-to-eventstream",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstreams",
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
       "path": "/fabric/real-time-intelligence/event-streams/stream-sql-change-events-to-eventstream",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
@@ -6925,7 +7250,7 @@
       "at": "2026-11-04"
     },
     {
-      "taskKey": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-dataflow-errors",
+      "taskKey": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-dataflow-gen2-errors",
       "path": "/fabric/data-factory/connector-dataflows-overview",
       "reason": "Overview of the Dataflow (Power Platform) connector; a different product surface.",
       "at": "2026-11-04"
@@ -6977,6 +7302,36 @@
       "path": "/training/modules/perform-threat-hunting-sentinel-with-notebooks",
       "reason": "Threat hunting in Microsoft Sentinel; a different product and job role.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-onelake-shortcut-errors",
+      "path": "/fabric/data-engineering/synapse-migration-hms-data",
+      "reason": "Migrating Hive Metastore metadata from Synapse is a legacy migration scenario, not resolving shortcut errors.",
+      "at": "2026-12-10"
+    },
+    {
+      "taskKey": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-onelake-shortcut-errors",
+      "path": "/fabric/fundamentals/semantic-views-consume",
+      "reason": "Semantic views in reports and agents only mention shortcuts as a way to reuse definitions; the page is not about shortcut errors.",
+      "at": "2026-12-10"
+    },
+    {
+      "taskKey": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-onelake-shortcut-errors",
+      "path": "/fabric/onelake/amazon-storage-shortcut-entra-integration",
+      "reason": "Integrating Microsoft Entra with AWS S3 through service principal and OIDC is an identity setup for one external source, outside the task of resolving shortcut errors.",
+      "at": "2026-12-10"
+    },
+    {
+      "taskKey": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-onelake-shortcut-errors",
+      "path": "/fabric/onelake/shortcuts/create-salesforce-data-360-shortcut",
+      "reason": "Salesforce Data 360 per-source creation steps for one source type, not about identifying or resolving shortcut errors; the general creation, connection and security pages cover what an engineer needs when fixing errors.",
+      "at": "2026-12-10"
+    },
+    {
+      "taskKey": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-onelake-shortcut-errors",
+      "path": "/fabric/real-time-intelligence/query-onelake-from-snowflake",
+      "reason": "Querying OneLake Delta tables from Snowflake is an interoperability scenario, not resolving shortcut errors.",
+      "at": "2026-12-10"
     },
     {
       "taskKey": "monitor-and-optimize-an-analytics-solution/monitor-fabric-items/@foundations",
@@ -7073,6 +7428,12 @@
       "path": "/fabric/real-time-hub/process-data-streams-using-transformations",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "monitor-and-optimize-an-analytics-solution/monitor-fabric-items/configure-alerts",
+      "path": "/fabric/real-time-intelligence/data-activator",
+      "reason": "A landing page of the Activator documentation.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "monitor-and-optimize-an-analytics-solution/monitor-fabric-items/configure-alerts",
@@ -7457,12 +7818,6 @@
       "path": "/training/modules/fabric-transform-data-dataflows",
       "reason": "Dataflow Gen2 tuning, not Spark.",
       "at": "2026-11-04"
-    },
-    {
-      "taskKey": "monitor-and-optimize-an-analytics-solution/monitor-fabric-items/configure-alerts",
-      "path": "/fabric/real-time-intelligence/data-activator",
-      "reason": "A landing page of the Activator documentation.",
-      "at": "2026-11-14"
     }
   ]
 }

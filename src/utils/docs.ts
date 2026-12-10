@@ -34,6 +34,7 @@ export function docsSectionLabel(id: string): string {
     case "dynamics":
     case "github":
     case "microsoft365":
+    case "office":
     case "power":
     case "security":
       return "Exam Study Materials";

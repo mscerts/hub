@@ -1,0 +1,51 @@
+# YouTube Channel Watch
+
+*Runbook of the YouTube Channel Watch. Repo-wide rules live in [AGENTS.md](../../AGENTS.md); the other monitors are listed in the [index](README.md).*
+
+Watches the YouTube channels whose videos the exam pages link (today John Savill's Technical Training, the study crams and the product deep dives on the Videos tabs) and opens one issue when a new video may deserve a card on an exam page. Not rendered on the site, not part of the build.
+
+- **Workflow:** `.github/workflows/channel-watch.yml` — daily at 13:35 UTC (no other workflow that pushes to `main` starts at the same time, and `tests/scripts/workflows.test.mjs` keeps the whole set free of start-time collisions, which is only a convenience because scheduled runs often start hours late: the three-try push retry of the commit step is the protection) + manual trigger with a `force_baseline` checkbox. A run is never cancelled half way (a newer run waits).
+- **Script:** `scripts/channel-watch.mjs` — Node, no dependencies (only `node:` modules and `scripts/lib/`); run with `node scripts/channel-watch.mjs`. Tests, fully offline (a trimmed copy of the real feed of John Savill's channel in `tests/fixtures/channel-watch/feed.xml`, a local fake of the feed endpoint, a small hub of exam pages and study guides in a temp folder, and the workflow's schedule, step order and permissions), in `tests/scripts/channel-watch.test.mjs`.
+- **Watch list:** `src/data_files/watched-channels.json`, edited by hand — `{ channels: [{ id, name, url }] }`. The `id` is the channel id (`UC` and 22 characters, shown in the channel's page source as `channelId`, or in the address `youtube.com/channel/<id>`), not the `@handle`. Add a channel only when the hub links its videos; after adding one, run the workflow with `force_baseline` ticked, otherwise the first read of the new channel is its baseline anyway (a channel the tracker does not know is always recorded silently).
+- **Tracker:** `src/data_files/channel-videos.json` — `{ lastSynced, channels: { <id>: { name, problem, videos: [{ id, title, published, kind }] } } }`, the newest 100 videos per channel that the monitor has seen (`kind` is the verdict at the time: `exam`, `topic`, `news` or `other`). It is rewritten only when a new video is recorded, the `problem` counter changes or a channel leaves the watch list, so a quiet day produces no commit. A channel taken off the watch list leaves the tracker at the next run.
+- **Source:** each channel's public feed, `https://www.youtube.com/feeds/videos.xml?channel_id=<id>` (Atom, the 15 newest uploads, Shorts included; verified 2026-12-10: HTTP 200, about 30 KB, no key or sign-in). The feed's own header writes the channel id without its `UC` prefix while its entries write it in full; the script compares the ids without the prefix and refuses a feed of another channel.
+
+## What is reported
+
+Every new video gets one of four kinds, decided from its title only (the monitor never watches a video):
+
+- **news** — never reported: titles matching `NEWS_RE` (weekly and monthly updates, "State of the Union", event summaries such as "Ignite 2026", Tech in Five, Ctrl Shift) and Shorts (the feed links them as `youtube.com/shorts/`).
+- **exam** — the title names an exam code (`AZ-900`, also with a non-breaking hyphen) or matches `RELEVANCE_RE` (study cram, exam prep, exam review, certification and the like). The issue names the exam's hub page, or says that the hub has none or only an archived one.
+- **topic** — a product or feature named in the title is named in a skill line of the current version of the study guide of an exam that has a live page (`src/data_files/study-guide-history/<CODE>.json`, the last version, without the audience profile; retired exams in `src/content/archive/` are never suggested). The issue lists up to 6 suggested exams with the matching phrase, the hub page and up to 2 skill lines each. How a title is matched (`topicMatches` in the script):
+  - The title is cut into phrases of 1 to 4 words. A phrase may not start or end with a stop word ("overview", "deep dive", "using", "new", "what", ...) and may not consist only of generic words ("Azure", "security", "network", "gateway", "agents", ...).
+  - A skill line counts when it holds the phrase as whole words and names it as a product: one of the phrase's words (other than Azure, Microsoft, Windows, 365) is capitalised in the line and is not the line's first word, or the phrase has 3 or more words. A word in capitals in the line (`AKS`, but also the SQL keyword `DEFAULT`) counts only when the title writes it in capitals too.
+  - A product phrase may be named in up to 12 guides, a one-word product name in up to 5 (more says nothing about one exam). A lowercase phrase that the line does not capitalise ("availability zones") counts only in up to 3 guides; a lowercase single word never does.
+  - Measured on 2026-12-10 against the 100 video-to-exam pairs that were picked by hand for the exam pages: the matcher suggests 63 of them, and 42 videos that were not picked got suggestions. The suggestions are a starting point, not a decision.
+- **other** — not news and no guide names what the title is about ("M365 Resilience Overview"). Listed in one line each at the end of the issue, so a useful video that no study guide names is not lost.
+
+ONE GitHub issue per run (`enhancement`, no assignee) when anything but news is new, titled `New video to review: <title>` or `New videos to review (3): a; b +1 more` (exam videos first, then topic videos, then the rest; at most 200 characters). Titles are plain text: no HTML, links, `@mentions`, `#123` or `GH-123` references or emphasis (a zero-width space defuses the references).
+
+**First run** (no tracker, a channel the tracker does not know, or `force_baseline`): a silent baseline, no issue; the job summary lists the videos that would have been reported. Trigger the workflow manually once after it is on `main`; it commits the baseline itself, like the other monitors.
+
+## Failsafes
+
+- **A failed fetch is never evidence.** The tracker keeps its videos and the channel's `problem` counter counts consecutive runs without a usable feed. Definite answers (HTTP 200 that is not an Atom feed, a feed of another channel, fewer than `MIN_FEED_ITEMS` (3) usable entries, a response over `MAX_FEED_BYTES`) raise the alert on the `DEFINITE_FAILURE_RUNS`-th (2) consecutive run; a feed that merely cannot be fetched (404 and 5xx after the retries, since YouTube's feeds answer both now and then for a channel that exists; 429, timeouts, network errors, and 401, 403 or 410, which are not retried within the run) after `FETCH_FAILURE_RUNS` (4) runs, so a channel that was really deleted is reported after four days. The alert is ONE `bug` issue with the stable title `YouTube Channel Watch Failed` (`scripts/failure-issue.mjs`, a further failed run adds at most one comment a day, `--repeat-hours 24`), repeated every `REMINDER_RUNS` (7) runs while the problem lasts, and the run ends red (`feed_problem`). The first run that reads every feed and fails nothing (`feed_read`) closes it; a run that could not read a feed closes nothing.
+- **Too many new videos at once:** more than `MAX_NEW_VIDEOS` (10) new videos in one read of a channel is the feed changing shape, not news (the feed only holds 15). Nothing is written and the failure issue is raised. If the videos are real, run the workflow with `force_baseline` ticked: they are then recorded silently, so look at the channel's latest videos yourself.
+- **Old videos:** an unseen video more than `OLD_VIDEO_DAYS` (30) older than the newest one the tracker knows (a video made public again, or an older feed snapshot) is recorded but not reported.
+- **A corrupt tracker or watch list** stops the run with the failure issue and is never overwritten.
+- **Order:** the issue is opened BEFORE the tracker is committed: when the issue step fails the commit is skipped and the next run (or "Re-run failed jobs") reports the same videos again. The price is a possible duplicate issue when the commit fails after the issue was opened.
+- **Known limits:** the feed holds the 15 newest uploads, so the monitor would only miss a video if a channel uploaded 15 in a day; the verdict comes from the title alone, so a topic video with a vague title is reported as `other`, and a matched exam is only a suggestion; a video retitled after it was recorded is not reported again.
+
+## Env
+
+`FEED_BASE_URL`, `WATCH_FILE`, `TRACKER_FILE`, `HISTORY_DIR`, `DOCS_DIR`, `ARCHIVE_DIR`, `REPORT_FILE`, `ERROR_FILE`, `GITHUB_OUTPUT`, `GITHUB_STEP_SUMMARY`, `FETCH_ATTEMPTS` (3), `RETRY_BASE_MS`, `MAX_RETRY_AFTER_MS`, `FETCH_TIMEOUT_MS`, `MAX_FEED_BYTES`, `MIN_FEED_ITEMS`, `MAX_NEW_VIDEOS`, `MAX_TRACKED_VIDEOS`, `OLD_VIDEO_DAYS`, `DEFINITE_FAILURE_RUNS`, `FETCH_FAILURE_RUNS`, `REMINDER_RUNS`, `FORCE_BASELINE`; the script header lists the defaults. To try it without touching the committed tracker: `TRACKER_FILE=/tmp/channel-videos.json REPORT_FILE=/tmp/report.md ERROR_FILE=/tmp/error.md GITHUB_OUTPUT=/tmp/out node scripts/channel-watch.mjs` (the first run is the baseline; delete a few videos from the file and run it again to see an issue text).
+
+## Working the list
+
+1. Watch each video, or enough of it to know what it teaches. Nothing in the issue is verified: a suggested exam only means that a word of the title is in a skill line.
+2. A video belongs on an exam page when it teaches a skill of that exam's current study guide (`AGENTS.md > Content Rules`: directly relevant, no exam dumps). Check the skill line the issue quotes, and other exams the video fits that the matcher missed.
+3. Add the card last in the Videos tab's `CardGrid` (`AGENTS.md > Exam Page Anatomy`), with `target="_blank"` and no tracking parameter, in the form the pages already use for the creator:
+   - a study cram or exam playlist: `title="John Savill Study Cram"` with the exam, the year and the length in the description;
+   - a topic video: `title="John Savill - <video title>"` and `description="<Month YYYY>, <length>. Study guide: <the skill line it covers>."`.
+   A newer cram or deep dive of the same topic replaces the older card instead of sitting next to it.
+4. Close the issue. Nothing needs to be dismissed: every video is recorded and is not reported again.

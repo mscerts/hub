@@ -163,6 +163,7 @@ export async function verifyPublicRoutes(
     "aibusiness",
     "dynamics",
     "microsoft365",
+    "office",
     "power",
     "security",
   ]) {

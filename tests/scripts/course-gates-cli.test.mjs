@@ -691,3 +691,112 @@ test("gate: a page the maintainer accepted that is not a candidate is written to
   );
   assert.match(out, /1 pages the maintainer accepted .* no longer current/);
 });
+
+test("drop-target: rejects a target path across every accepted or queued task in the gated file", async () => {
+  const w = world();
+  await run(["gate", "NET-100", "--out", w.out], w);
+  const gated = readJson(join(w.out, "NET-100.gated.json"));
+  // find a target accepted on at least 2 tasks (or duplicate one onto a second task)
+  const sample = gated.items.find(
+    (i) => i.gate.decision === "accept" && i.gate.via !== "hands-on",
+  );
+  const otherTask = gated.items.find(
+    (i) => i.task.key !== sample.task.key,
+  ).task;
+  gated.items.push({ ...structuredClone(sample), task: otherTask });
+  write(join(w.out, "NET-100.gated.json"), gated);
+
+  const dropped = await run(
+    [
+      "drop-target",
+      "NET-100",
+      sample.target.path,
+      "--out",
+      w.out,
+      "--note",
+      "Not exam study material.",
+      "--decisions",
+      w.decisions,
+    ],
+    w,
+  );
+  assert.equal(dropped.code, 0, dropped.io.err.join("\n"));
+  assert.match(dropped.io.out.join("\n"), /across 2 task\(s\)/);
+  const store = readJson(w.decisions);
+  assert.equal(store.decisions.length, 2);
+  assert.ok(
+    store.decisions.every(
+      (d) =>
+        d.target === sample.target.path &&
+        d.decision === "reject" &&
+        d.reason === "Not exam study material.",
+    ),
+  );
+
+  // running again skips the already-rejected pairs cleanly
+  const again = await run(
+    [
+      "drop-target",
+      "NET-100",
+      sample.target.path,
+      "--out",
+      w.out,
+      "--decisions",
+      w.decisions,
+    ],
+    w,
+  );
+  assert.equal(again.code, 0);
+  assert.match(again.io.out.join("\n"), /2 already rejected/);
+});
+
+test("audit: exports a compact Markdown review sheet of accepted picks and queue items", async () => {
+  const w = world();
+  await run(["gate", "NET-100", "--out", w.out], w);
+  const auditOut = join(w.base, "audit.md");
+  const res = await run(
+    [
+      "audit",
+      "NET-100",
+      "--gated",
+      join(w.out, "NET-100.gated.json"),
+      "--out",
+      auditOut,
+    ],
+    w,
+  );
+  assert.equal(res.code, 0, res.io.err.join("\n"));
+  const text = readFileSync(auditOut, "utf8");
+  assert.match(text, /# NET-100 Course Audit Sheet/);
+  assert.match(text, /Accepted non-hands-on pairs:/);
+  assert.match(text, /Unresolved queue items:/);
+  assert.match(text, /\[A1\]/);
+});
+
+test("review --drop none warns when out-of-scope review picks are kept without dropping any", async () => {
+  const w = reviewWorld();
+  const reviewFile = w.courseFile.replace(/\.json$/, ".review.json");
+  const review = readJson(reviewFile);
+  review.picks[0].flags = ["other-role"];
+  review.picks[0].reasons = ["flagged: other-role"];
+  write(reviewFile, review);
+
+  const res = await run(
+    [
+      "review",
+      "GH-900",
+      "--course",
+      w.courseFile,
+      "--drop",
+      "none",
+      "--decisions",
+      w.decisions,
+    ],
+    w,
+  );
+  assert.equal(res.code, 0, res.io.err.join("\n"));
+  assert.match(
+    res.io.out.join("\n"),
+    /warning: 0 picks dropped although 1 marked pick\(s\) carry out-of-scope flags/,
+  );
+});

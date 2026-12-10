@@ -78,6 +78,38 @@ test("an exemption stays true: the exempt exam still lacks the resource", () => 
   }
 });
 
+test("an Exam Labs exemption stays true: the exempt exam still has no lab card or lab page", () => {
+  for (const code of Object.keys(EXEMPT["Exam Labs"] ?? {})) {
+    const { area, file } = examPage(code);
+    const titles = [
+      ...stripComments(lf(readFileSync(file, "utf8"))).matchAll(
+        /<LinkCard\s+title="([^"]*)"/g,
+      ),
+    ].map((match) => match[1]);
+    assert.ok(
+      !titles.some((title) =>
+        /^(Exam Labs|Labs and Case Studies)$/.test(title),
+      ),
+      `${code} now has an Exam Labs card: remove its exemption from scripts/lib/audit-exemptions.mjs`,
+    );
+    assert.equal(
+      existsSync(
+        join(
+          root,
+          "src",
+          "content",
+          "docs",
+          "labs",
+          area,
+          `${code.toLowerCase()}.mdx`,
+        ),
+      ),
+      false,
+      `${code} now has a lab page: remove its exemption from scripts/lib/audit-exemptions.mjs`,
+    );
+  }
+});
+
 test("an ESI exemption stays true: the exempt exam still has no ESI card of its own", () => {
   for (const code of Object.keys(EXEMPT["Microsoft ESI"] ?? {})) {
     const { file } = examPage(code);

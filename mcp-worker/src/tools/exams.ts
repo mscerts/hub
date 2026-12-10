@@ -6,6 +6,7 @@ const EXAM_CATEGORIES = [
   "aibusiness",
   "github",
   "microsoft365",
+  "office",
   "security",
   "power",
   "dynamics",
@@ -57,7 +58,7 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
               type: "string",
               enum: [...EXAM_CATEGORIES],
               description:
-                "Filter by category: azure | aibusiness | github | microsoft365 | security | power | dynamics",
+                "Filter by category: azure | aibusiness | github | microsoft365 | office | security | power | dynamics",
             },
           },
         },

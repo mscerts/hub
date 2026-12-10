@@ -37,6 +37,15 @@ export default defineConfig({
     "/wiki/privacy": "/privacy/",
     "/wiki/privacy.md": "/privacy/",
     "/guide": "/certs/guide/introduction/",
+    // The Office exams were phased out on 2025-04-26 with a notice page here; the MOS exams for Microsoft 365
+    // Apps came back as exam pages under /certs/office/<code>/, and the folder itself has no page. The
+    // generator only makes bare and /wiki/ aliases for pages, so the notice page's old ones are kept here.
+    "/certs/office/": "/certs/",
+    "/certs/office.md": "/certs/",
+    "/office": "/certs/",
+    "/office.md": "/certs/",
+    "/wiki/office": "/certs/",
+    "/wiki/office.md": "/certs/",
     "/vouchers/ab650beta/": "/certs/archive/vouchers/ab650beta/",
     "/azure/az-800": "/certs/archive/azure/az-800/",
     "/azure/az-801": "/certs/archive/azure/az-801/",

@@ -12,7 +12,12 @@
     },
     "scopeFingerprint": "6940aa35d0fb195a1600f552769e15b452f67e56",
     "scope": {
-      "courses": [["AZ-305T00", "2025-08-12T23:51:00+00:00"]],
+      "courses": [
+        [
+          "AZ-305T00",
+          "2025-08-12T23:51:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/azure-well-architected-cost-optimization",
@@ -6957,9 +6962,9 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/cloud-adoption-framework/modernize/modernization-cloud-replatform-refactor-rearchitect"
+                "path": "/azure/cloud-adoption-framework/modernize/prepare-organization-cloud-modernization"
               },
-              "title": "Modernization guidance to replatform, refactor, rearchitect - Cloud Adoption Framework",
+              "title": "Modernization preparation - Cloud Adoption Framework",
               "class": "foundation",
               "source": "P4",
               "why": "Explains the replatform, refactor and rearchitect strategies that the IaaS and PaaS migration task chooses between.",
@@ -6972,9 +6977,9 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/cloud-adoption-framework/migrate/plan-migration"
+                "path": "/azure/cloud-adoption-framework/migration/readiness-discovery-inventory"
               },
-              "title": "Plan your migration - Cloud Adoption Framework",
+              "title": "Migration readiness and discovery - Cloud Adoption Framework",
               "class": "foundation",
               "source": "P4",
               "why": "Explains the planning concepts of workload sequencing, data transfer paths and rollback strategies that the migration tasks build on.",
@@ -7018,9 +7023,9 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/cloud-adoption-framework/migrate/prepare-workloads-cloud"
+                "path": "/azure/cloud-adoption-framework/migration/preparation-compatibility"
               },
-              "title": "Prepare workloads for cloud migration to Azure - Cloud Adoption Framework",
+              "title": "Migration preparation - Cloud Adoption Framework",
               "class": "foundation",
               "source": "P4",
               "why": "Explains what validating and securing workloads before migration involves, a concept the migration tasks assume.",
@@ -7033,9 +7038,9 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/cloud-adoption-framework/migrate/migration-wave-planning"
+                "path": "/azure/cloud-adoption-framework/migration/roadmap-waves"
               },
-              "title": "Migration wave planning - Cloud Adoption Framework",
+              "title": "Migration roadmap - Cloud Adoption Framework",
               "class": "foundation",
               "source": "P4",
               "why": "Explains the concept of grouping workloads into migration waves, which the migration tasks assume.",
@@ -7096,23 +7101,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/cloud-adoption-framework/plan/migration-adoption-plan"
+                    "path": "/azure/cloud-adoption-framework/migration/rationalization-strategies"
                   },
-                  "title": "Cloud adoption plan template for migration - Cloud Adoption Framework",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Use this template to document your migration strategy",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/cloud-adoption-framework/plan/select-cloud-migration-strategy"
-                  },
-                  "title": "Select your cloud migration strategies - Cloud Adoption Framework",
+                  "title": "Migration strategies - Cloud Adoption Framework",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Select cloud migration strategies for your workloads",
@@ -7156,9 +7147,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/cloud-adoption-framework/migrate/decommission-source-workload"
+                    "path": "/azure/cloud-adoption-framework/migration/evaluation-decommission"
                   },
-                  "title": "Decommission source workloads after migration to cloud - Cloud Adoption Framework",
+                  "title": "Migration evaluation and decommissioning - Cloud Adoption Framework",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P4",
@@ -7172,9 +7163,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/cloud-adoption-framework/migrate/execute-migration"
+                    "path": "/azure/cloud-adoption-framework/migration/execution-cutover"
                   },
-                  "title": "Execute migration to cloud - Cloud Adoption Framework",
+                  "title": "Migration execution - Cloud Adoption Framework",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P4",
@@ -7188,46 +7179,14 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/cloud-adoption-framework/migrate/optimize-workloads-after-migration"
+                    "path": "/azure/cloud-adoption-framework/migration/business-case-assessment"
                   },
-                  "title": "Optimize workloads after migration - Cloud Adoption Framework",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Optimising and monitoring workloads after migration is the operating step that follows the migration.",
-                  "evidence": "post-migration workload optimization in Azure",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/cloud-adoption-framework/plan/assess-workloads-for-cloud-migration"
-                  },
-                  "title": "Assess your workloads for cloud migration - Cloud Adoption Framework",
+                  "title": "Migration assessment - Cloud Adoption Framework",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P4",
                   "why": "Workload assessment is a neighbouring step that a professional meets when evaluating a migration.",
                   "evidence": "Learn how to conduct thorough workload assessments",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/cloud-adoption-framework/plan/discover-existing-workload-inventory"
-                  },
-                  "title": "Discover your existing workload inventory - Cloud Adoption Framework",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Building a workload inventory is a neighbouring step that a professional does before choosing a migration solution.",
-                  "evidence": "Learn to use Azure Migrate and other tools to assess your infrastructure",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-05"

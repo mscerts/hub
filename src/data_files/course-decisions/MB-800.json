@@ -1,0 +1,2650 @@
+{
+  "schemaVersion": 1,
+  "code": "MB-800",
+  "decisions": [
+    {
+      "task": "configure-financials/configure-fixed-assets/create-and-modify-fixed-assets-main-assets-and-components",
+      "target": "/training/modules/purchase-fixed-assets",
+      "decision": "reject",
+      "reason": "Acquiring fixed assets belongs in Process fixed asset transactions, not fixed asset setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/configure-fixed-assets/differentiate-between-different-depreciation-methods",
+      "target": "/training/modules/calculate-post-depreciations",
+      "decision": "reject",
+      "reason": "Calculating and posting depreciation belongs in Process fixed asset transactions, not depreciation method setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/manage-the-chart-of-accounts/@foundations",
+      "target": "/dynamics365/business-central/bi-account-categories",
+      "decision": "reject",
+      "reason": "Procedural account categorization belongs under Create account categories and subcategories, not fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/manage-the-chart-of-accounts/@foundations",
+      "target": "/dynamics365/business-central/bi-how-work-account-schedule",
+      "decision": "reject",
+      "reason": "Procedural financial reporting guide belongs under Prepare financial reporting, not fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/manage-the-chart-of-accounts/create-account-categories-and-subcategories",
+      "target": "/dynamics365/business-central/bi-account-categories",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Explains how to categorize general ledger accounts into account categories and subcategories for reporting.",
+      "by": "maintainer",
+      "at": "2026-12-09",
+      "pinned": true,
+      "title": "Organize report data using account categories"
+    },
+    {
+      "task": "configure-financials/manage-the-chart-of-accounts/set-up-general-ledger-accounts",
+      "target": "/dynamics365/business-central/finance-allocate-revenue-costs",
+      "decision": "reject",
+      "reason": "Belongs under Set up general ledger allocations rather than Set up general ledger accounts.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/manage-the-chart-of-accounts/set-up-general-ledger-accounts",
+      "target": "/dynamics365/business-central/finance-powerbi-general-ledger-entries",
+      "decision": "reject",
+      "reason": "Power BI analytics report for posted transactions, not G/L account setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/manage-the-chart-of-accounts/set-up-general-ledger-accounts",
+      "target": "/training/modules/master-supplemental-personal-data-dynamics-365-business-central",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/manage-the-chart-of-accounts/set-up-general-ledger-accounts",
+      "target": "/training/modules/posting-groups-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Posting groups belong in Set up posting groups, not G/L account setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/manage-the-chart-of-accounts/set-up-general-ledger-allocations",
+      "target": "/dynamics365/business-central/finance-allocate-revenue-costs",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shows how to allocate revenue and costs across multiple accounts in the general ledger.",
+      "by": "maintainer",
+      "at": "2026-12-09",
+      "pinned": true,
+      "title": "Allocate revenue and costs to multiple general ledger accounts"
+    },
+    {
+      "task": "configure-financials/manage-the-chart-of-accounts/set-up-general-ledger-allocations",
+      "target": "/training/modules/business-central-configure-general-ledger-setup",
+      "decision": "reject",
+      "reason": "General Ledger Setup FastTabs do not cover general ledger allocations.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-accounts-payables/@foundations",
+      "target": "/training/modules/chart-accounts-dynamics-365-business-central",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-accounts-payables/create-vendor-accounts-including-payment-terms-vendor-bank-a",
+      "target": "/dynamics365/business-central/purchasing-how-register-new-vendors",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Covers registering new vendors and configuring vendor cards and templates.",
+      "by": "maintainer",
+      "at": "2026-12-09",
+      "pinned": true,
+      "title": "Register a new vendor - Business Central"
+    },
+    {
+      "task": "configure-financials/set-up-accounts-payables/create-vendor-accounts-including-payment-terms-vendor-bank-a",
+      "target": "/dynamics365/business-central/purchasing-how-set-up-vendors-bank-accounts",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Explains how to associate bank accounts, SWIFT, and IBAN details with vendors.",
+      "by": "maintainer",
+      "at": "2026-12-09",
+      "pinned": true,
+      "title": "Set up vendor bank accounts - Business Central"
+    },
+    {
+      "task": "configure-financials/set-up-accounts-payables/set-up-payment-journals",
+      "target": "/dynamics365/business-central/finance-how-record-reimburse-employee-expenses",
+      "decision": "reject",
+      "reason": "Employee expense reimbursement in general journals is a separate topic from AP payment journal setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-accounts-payables/set-up-payment-journals",
+      "target": "/dynamics365/business-central/reports/report-317",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than payment journal setup guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-accounts-payables/set-up-payment-journals",
+      "target": "/training/modules/correct-entries",
+      "decision": "reject",
+      "reason": "Correcting and reversing entries belongs in Perform Business Central operations, not payment journal setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-accounts-payables/set-up-payment-journals",
+      "target": "/training/modules/create-process-journal-entries-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Journal processing belongs in Perform Business Central operations, not payment journal setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-accounts-payables/set-up-payment-journals",
+      "target": "/training/modules/periodic-journal-entries-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Recurring journals module belongs under recurring journals, not AP payment journal setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-accounts-payables/set-up-payment-journals",
+      "target": "/training/modules/use-journals-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Using the payment reconciliation journal belongs in Perform Business Central operations, not AP payment journal setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-accounts-receivables/@foundations",
+      "target": "/dynamics365/business-central/reports/report-5",
+      "decision": "reject",
+      "reason": "Individual report catalog entry, not receivables fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-accounts-receivables/@foundations",
+      "target": "/training/modules/chart-accounts-dynamics-365-business-central",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-accounts-receivables/set-up-payment-registration",
+      "target": "/training/modules/invoicing-customers-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Customer invoicing belongs in Process sales, not payment registration setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/@foundations",
+      "target": "/training/modules/chart-accounts-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Belongs under Manage the chart of accounts, not Set up financial management fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/@foundations",
+      "target": "/training/modules/currencies-exchange-rates-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Procedural currency setup module belongs under Configure currencies including exchange rates, not group fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/configure-accounting-periods",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.foundation.period.accounting-periods",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/configure-currencies-including-exchange-rates",
+      "target": "/dynamics365/business-central/across-data-exchange",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/configure-currencies-including-exchange-rates",
+      "target": "/dynamics365/business-central/reports/report-503",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than currency configuration study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/configure-currencies-including-exchange-rates",
+      "target": "/training/modules/set-up-jobs-foreign-currencies",
+      "decision": "reject",
+      "reason": "Projects/Jobs foreign currency setup is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/configure-general-ledger-setup",
+      "target": "/dynamics365/business-central/finance-allocate-revenue-costs",
+      "decision": "reject",
+      "reason": "G/L revenue and cost allocation belongs under Set up general ledger allocations, not General Ledger Setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/configure-general-ledger-setup",
+      "target": "/training/modules/chart-accounts-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Chart of accounts setup belongs in Manage the chart of accounts, not General Ledger Setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/configure-general-ledger-setup",
+      "target": "/training/modules/enter-payments-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Payment journal entry and application belong in payment journals / operations, not General Ledger Setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/configure-general-ledger-setup",
+      "target": "/training/modules/general-journal-templates-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "General journal templates belong in Set up journals and bank accounts, not General Ledger Setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/configure-general-ledger-setup",
+      "target": "/training/modules/general-ledger-allocations",
+      "decision": "reject",
+      "reason": "General ledger allocations belong in Manage the chart of accounts, not General Ledger Setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/configure-general-ledger-setup",
+      "target": "/training/modules/posting-groups-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Posting groups belong in Set up posting groups, not General Ledger Setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/set-up-deferrals",
+      "target": "/dynamics365/business-central/finance-how-defer-revenue-expenses",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Explains how to set up deferral templates and automatically defer revenues and expenses across accounting periods.",
+      "by": "maintainer",
+      "at": "2026-12-09",
+      "pinned": true,
+      "title": "Defer revenues and expenses"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/set-up-deferrals",
+      "target": "/dynamics365/business-central/reports/report-1700",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than deferral setup study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/set-up-deferrals",
+      "target": "/dynamics365/business-central/reports/report-1701",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than deferral setup study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/set-up-deferrals",
+      "target": "/dynamics365/business-central/reports/report-1702",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than deferral setup study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/set-up-deferrals",
+      "target": "/dynamics365/business-central/srb/working-with-contracts/contract-deferrals",
+      "decision": "reject",
+      "reason": "Subscription Billing app contract deferrals are outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/set-up-deferrals",
+      "target": "/dynamics365/business-central/srb/working-with-contracts/contract-deferrals-per-contract-line",
+      "decision": "reject",
+      "reason": "Subscription Billing app contract deferrals are outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/set-up-deferrals",
+      "target": "/training/modules/create-process-journal-entries-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Journal processing belongs in Perform Business Central operations, not deferral setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/set-up-deferrals",
+      "target": "/training/modules/invoicing-customers-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Customer invoicing belongs in Process sales, not deferral setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/set-up-deferrals",
+      "target": "/training/modules/processing-invoices-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Vendor invoice processing belongs in Process purchases, not deferral setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/set-up-payment-methods",
+      "target": "/dynamics365/business-central/payables-how-post-payments-refunds",
+      "decision": "reject",
+      "reason": "Posting vendor payments belongs in Process journals and payments, not payment method setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/set-up-payment-methods",
+      "target": "/training/modules/enter-payments-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Entering and applying payments belongs in payment journals and payment processing, not payment method setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/set-up-payment-methods",
+      "target": "/training/modules/invoicing-customers-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Customer invoicing belongs in Process sales, not payment method setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/set-up-payment-terms",
+      "target": "/training/modules/cash-management-dynamics-365-business-central",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-financial-management/set-up-payment-terms",
+      "target": "/training/modules/enter-payments-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Entering and applying payments belongs in payment journals and payment operations, not payment terms setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-journals-and-bank-accounts/@foundations",
+      "target": "/dynamics365/business-central/ui-extensions-amc-banking",
+      "decision": "reject",
+      "reason": "Third-party AMC banking extension procedure is not group fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-journals-and-bank-accounts/create-batches",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.finance.generalledger.journal.general-journal-batches",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-journals-and-bank-accounts/create-templates-for-recurring-journals",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.finance.generalledger.journal.general-journal-templates",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-journals-and-bank-accounts/create-templates-for-recurring-journals",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.finance.generalledger.journal.recurring-general-journal",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-journals-and-bank-accounts/create-templates-for-recurring-journals",
+      "target": "/training/modules/create-purchase-documents-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Recurring purchase lines on documents are distinct from recurring general journal templates.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-journals-and-bank-accounts/set-up-bank-accounts",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.bank.bankaccount.bank-account-card",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-journals-and-bank-accounts/set-up-bank-accounts",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.bank.bankaccount.bank-account-posting-groups",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-journals-and-bank-accounts/set-up-bank-accounts",
+      "target": "/dynamics365/business-central/bank-how-reconcile-bank-accounts-separately",
+      "decision": "reject",
+      "reason": "Bank reconciliation belongs under Perform bank account reconciliation in operations, not bank account setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-journals-and-bank-accounts/set-up-bank-accounts",
+      "target": "/dynamics365/business-central/bank-reconciliation-with-copilot",
+      "decision": "reject",
+      "reason": "Bank reconciliation with Copilot belongs under Perform bank account reconciliation, not bank account setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-journals-and-bank-accounts/set-up-bank-accounts",
+      "target": "/dynamics365/business-central/purchasing-how-set-up-vendors-bank-accounts",
+      "decision": "reject",
+      "reason": "Vendor bank account setup belongs under Create vendor accounts in Set up accounts payables.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-journals-and-bank-accounts/set-up-bank-accounts",
+      "target": "/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts",
+      "decision": "reject",
+      "reason": "Payment application and reconciliation belong under payment/reconciliation tasks, not bank account setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-journals-and-bank-accounts/set-up-bank-accounts",
+      "target": "/training/modules/bank-reconciliation-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Bank reconciliation module belongs in Perform Business Central operations, not bank account setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-journals-and-bank-accounts/set-up-bank-accounts",
+      "target": "/training/modules/periodic-journal-entries-dynamics-365-business-central",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-posting-groups/@foundations",
+      "target": "/dynamics365/business-central/design-details-inventory-posting",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-posting-groups/allow-multiple-posting-groups",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.humanresources.employee.alt.-employee-posting-groups",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-posting-groups/allow-multiple-posting-groups",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.purchases.vendor.alt.-vendor-posting-groups",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-posting-groups/allow-multiple-posting-groups",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.sales.customer.alt.-customer-posting-groups",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-posting-groups/configure-inventory-posting-setup",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.inventory.item.inventory-posting-setup",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-posting-groups/configure-inventory-posting-setup",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.inventory.posting.inventory-posting-setup-card",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-posting-groups/configure-inventory-posting-setup",
+      "target": "/dynamics365/business-central/inventory-how-setup-general",
+      "decision": "reject",
+      "reason": "General inventory setup belongs under Configure inventory setup, not inventory posting setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-posting-groups/configure-inventory-posting-setup",
+      "target": "/dynamics365/business-central/inventory-setup-inventory",
+      "decision": "reject",
+      "reason": "General inventory setup belongs under Configure inventory setup, not inventory posting setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-posting-groups/configure-inventory-posting-setup",
+      "target": "/training/modules/trade-set-up-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Set up Trade belongs in Configure sales and purchasing (and Purchases & Payables Setup), not inventory posting setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-posting-groups/create-specific-posting-groups",
+      "target": "/dynamics365/business-central/projects-how-setup-jobs",
+      "decision": "reject",
+      "reason": "Projects/Jobs setup is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-posting-groups/create-specific-posting-groups",
+      "target": "/training/modules/enter-payments-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Entering and applying payments does not cover creating specific posting groups.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-financials/set-up-posting-groups/create-specific-posting-groups",
+      "target": "/training/modules/set-up-job-posting-groups",
+      "decision": "reject",
+      "reason": "Projects/Jobs posting groups are outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-sales-and-purchasing/configure-master-data-for-sales-and-purchasing/@foundations",
+      "target": "/dynamics365/business-central/purchasing-manage-purchasing",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-sales-and-purchasing/configure-master-data-for-sales-and-purchasing/@foundations",
+      "target": "/dynamics365/business-central/ui-document-status",
+      "decision": "reject",
+      "reason": "Document statuses belong to sales and purchase order processing, not master data fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-sales-and-purchasing/manage-pricing-and-discounts/@foundations",
+      "target": "/dynamics365/business-central/purchasing-how-record-purchase-price-discount-payment-agreements",
+      "decision": "reject",
+      "reason": "Procedural purchase pricing guide belongs under Manage vendor purchase prices, not fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-sales-and-purchasing/manage-pricing-and-discounts/@foundations",
+      "target": "/dynamics365/business-central/sales-how-record-sales-price-discount-payment-agreements",
+      "decision": "reject",
+      "reason": "Procedural sales pricing guide belongs under Manage customer sales prices, not fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-sales-and-purchasing/manage-pricing-and-discounts/manage-customer-sales-prices",
+      "target": "/dynamics365/business-central/localfunctionality/australia/how-to-determine-sales-price-by-cost-plus-percentage",
+      "decision": "reject",
+      "reason": "Australia-specific localization feature is outside global MB-800 exam scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-sales-and-purchasing/manage-pricing-and-discounts/manage-customer-sales-prices",
+      "target": "/dynamics365/business-central/localfunctionality/newzealand/how-to-determine-sales-price-by-cost-plus-percentage",
+      "decision": "reject",
+      "reason": "New Zealand-specific localization feature is outside global MB-800 exam scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-sales-and-purchasing/manage-pricing-and-discounts/manage-sales-line-and-invoice-discounts",
+      "target": "/training/modules/create-sales-documents-dynamics-365-business-central",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-sales-and-purchasing/manage-pricing-and-discounts/manage-vendor-purchase-prices",
+      "target": "/dynamics365/business-central/purchasing-how-register-new-vendors",
+      "decision": "reject",
+      "reason": "Vendor registration belongs under Create vendor accounts in Set up accounts payables.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-sales-and-purchasing/manage-pricing-and-discounts/manage-vendor-purchase-prices",
+      "target": "/dynamics365/business-central/reports/report-320",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than vendor purchase pricing study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-sales-and-purchasing/manage-pricing-and-discounts/manage-vendor-purchase-prices",
+      "target": "/dynamics365/business-central/reports/report-720",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than vendor purchase pricing study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-sales-and-purchasing/set-up-inventory/configure-inventory-setup",
+      "target": "/dynamics365/business-central/inventory-how-setup-item-tracking",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "configure-sales-and-purchasing/set-up-inventory/configure-stockkeeping-units",
+      "target": "/dynamics365/business-central/reports/report-716",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than SKU configuration study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/perform-basic-tasks-in-business-central/configure-and-use-data-analysis-mode",
+      "target": "/dynamics365/business-central/ad-hoc-analysis-projects",
+      "decision": "reject",
+      "reason": "Projects/Jobs module scenario is outside MB-800 exam scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/perform-basic-tasks-in-business-central/configure-and-use-data-analysis-mode",
+      "target": "/dynamics365/business-central/ad-hoc-analysis-sustainability",
+      "decision": "reject",
+      "reason": "Sustainability emissions ledger scenario is outside MB-800 exam scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/perform-basic-tasks-in-business-central/customize-pages",
+      "target": "/dynamics365/business-central/application/base-application/page/system.environment.configuration.profile-list",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/perform-basic-tasks-in-business-central/inspect-pages",
+      "target": "/dynamics365/business-central/dev-itpro/developer/devenv-inspecting-pages",
+      "decision": "reject",
+      "reason": "Developer-oriented page inspection doc; across-inspect-page covers page inspection for functional consultants.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-financial-documents/@foundations",
+      "target": "/dynamics365/business-central/finance-edocuments-overview",
+      "decision": "reject",
+      "reason": "E-Documents electronic exchange is a separate compliance feature outside core financial document fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-financial-documents/@foundations",
+      "target": "/dynamics365/business-central/purchasing-setup-purchasing",
+      "decision": "reject",
+      "reason": "Purchasing setup overview belongs in Configure master data / purchasing setup, not document processing fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-financial-documents/@foundations",
+      "target": "/dynamics365/business-central/sales-setup-sales",
+      "decision": "reject",
+      "reason": "Sales setup overview belongs in Process sales fundamentals, not financial document processing fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-financial-documents/correct-a-posted-sales-invoice",
+      "target": "/training/modules/correct-entries",
+      "decision": "reject",
+      "reason": "Covers cancelling ledger/FA entries and reversing journals rather than Correct/Cancel on posted sales invoices.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-financial-documents/process-purchase-credit-memos",
+      "target": "/dynamics365/business-central/finance-how-use-edocuments-purchase",
+      "decision": "reject",
+      "reason": "E-Documents electronic exchange is outside core MB-800 purchase credit memo processing.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-financial-documents/process-purchase-credit-memos",
+      "target": "/dynamics365/business-central/payables-agent",
+      "decision": "reject",
+      "reason": "Payables Agent AI automation is outside core MB-800 credit memo processing.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-financial-documents/process-purchase-credit-memos",
+      "target": "/training/modules/prepayment-invoices-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Prepayment invoices have their own task and do not cover general purchase credit memos.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-financial-documents/process-purchase-invoices",
+      "target": "/dynamics365/business-central/across-how-to-track-document-lines",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-financial-documents/process-purchase-invoices",
+      "target": "/dynamics365/business-central/finance-how-use-edocuments-purchase",
+      "decision": "reject",
+      "reason": "E-Documents electronic exchange is outside core MB-800 purchase invoice processing.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-financial-documents/process-sales-credit-memos",
+      "target": "/dynamics365/business-central/reports/report-1307",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than sales credit memo guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-financial-documents/process-sales-credit-memos",
+      "target": "/dynamics365/business-central/sales-how-to-send-electronic-documents",
+      "decision": "reject",
+      "reason": "PEPPOL electronic document exchange is a separate regional/compliance feature outside MB-800.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-financial-documents/process-sales-invoices",
+      "target": "/dynamics365/business-central/reports/report-1306",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than sales invoice processing guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-financial-documents/release-and-reopen-documents",
+      "target": "/training/modules/create-purchase-documents-dynamics-365-business-central",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-financial-documents/release-and-reopen-documents",
+      "target": "/training/modules/create-sales-documents-dynamics-365-business-central",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/@foundations",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.fixedassets.fixedasset.fixed-asset-card",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/@foundations",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.fixedassets.journal.fixed-asset-g-l-journal",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/@foundations",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.fixedassets.journal.fixed-asset-journal",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/@foundations",
+      "target": "/dynamics365/business-central/fa-analytics-overview",
+      "decision": "reject",
+      "reason": "BI and reporting overview rather than fixed asset transaction fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/@foundations",
+      "target": "/training/modules/create-classes-subclasses-locations",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-acquisitions",
+      "target": "/dynamics365/business-central/fa-how-trans-split-combine",
+      "decision": "reject",
+      "reason": "Reclassifying, splitting, or combining assets is a separate transaction type from acquisition.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-acquisitions",
+      "target": "/dynamics365/business-central/reports/report-5608",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than fixed asset acquisition guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-acquisitions",
+      "target": "/training/modules/correct-entries",
+      "decision": "reject",
+      "reason": "Fixed asset unit covers cancelling a sale/disposal rather than acquisitions.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-depreciations",
+      "target": "/dynamics365/business-central/application/base-application/report/microsoft.fixedassets.reports.fixed-asset---book-value-01",
+      "decision": "reject",
+      "reason": "Auto-generated AL report object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-depreciations",
+      "target": "/dynamics365/business-central/fa-how-trans-split-combine",
+      "decision": "reject",
+      "reason": "Reclassifying assets is a separate transaction type from running depreciation.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-depreciations",
+      "target": "/dynamics365/business-central/reports/report-4411",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than depreciation processing guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-depreciations",
+      "target": "/dynamics365/business-central/reports/report-4412",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than depreciation processing guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-depreciations",
+      "target": "/dynamics365/business-central/reports/report-4413",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than depreciation processing guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-depreciations",
+      "target": "/dynamics365/business-central/reports/report-5600",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than depreciation processing guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-depreciations",
+      "target": "/dynamics365/business-central/reports/report-5601",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than depreciation processing guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-depreciations",
+      "target": "/dynamics365/business-central/reports/report-5603",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than depreciation processing guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-depreciations",
+      "target": "/dynamics365/business-central/reports/report-5604",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than depreciation processing guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-depreciations",
+      "target": "/dynamics365/business-central/reports/report-5605",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than depreciation processing guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-depreciations",
+      "target": "/dynamics365/business-central/reports/report-5607",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than depreciation processing guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-depreciations",
+      "target": "/training/modules/correct-entries",
+      "decision": "reject",
+      "reason": "Fixed asset unit covers cancelling a sale/disposal rather than depreciation.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-disposals",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.fixedassets.journal.fixed-asset-g-l-journal",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-disposals",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.fixedassets.journal.fixed-asset-journal",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-disposals",
+      "target": "/dynamics365/business-central/application/base-application/report/microsoft.fixedassets.reports.fixed-asset---book-value-02",
+      "decision": "reject",
+      "reason": "Auto-generated AL report object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-disposals",
+      "target": "/dynamics365/business-central/application/base-application/report/microsoft.fixedassets.reports.fixed-asset---g-l-analysis",
+      "decision": "reject",
+      "reason": "Auto-generated AL report object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-disposals",
+      "target": "/dynamics365/business-central/fa-how-manage-budgets",
+      "decision": "reject",
+      "reason": "Fixed asset budgeting plans future disposals rather than processing them.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-disposals",
+      "target": "/dynamics365/business-central/reports/report-5606",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than fixed asset disposal guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-fixed-asset-transactions/process-fixed-asset-disposals",
+      "target": "/dynamics365/business-central/reports/report-5610",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than fixed asset disposal guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/@foundations",
+      "target": "/training/modules/adjust-inventory",
+      "decision": "reject",
+      "reason": "Procedural inventory adjustment module belongs under inventory tasks, not group fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/count-inventory",
+      "target": "/training/modules/trade-set-up-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "General trade setup module does not cover counting physical inventory.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/process-inventory-receipts",
+      "target": "/dynamics365/business-central/across-how-to-track-document-lines",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "operate",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/process-inventory-receipts",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.purchases.document.purchase-order-list",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/process-inventory-receipts",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.warehouse.document.warehouse-receipts",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/process-inventory-receipts",
+      "target": "/dynamics365/business-central/inventory-powerbi-scheduled-receipt",
+      "decision": "reject",
+      "reason": "Power BI analytics report rather than guidance on processing inventory receipts.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/process-inventory-receipts",
+      "target": "/dynamics365/business-central/reports/report-709",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than inventory receipt guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/process-inventory-receipts",
+      "target": "/training/modules/control-inventory-multiple-locations",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/process-inventory-shipments",
+      "target": "/dynamics365/business-central/across-how-to-track-document-lines",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "operate",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/process-inventory-shipments",
+      "target": "/dynamics365/business-central/design-details-reconciliation-with-the-general-ledger",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "deeper",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/process-inventory-shipments",
+      "target": "/dynamics365/business-central/reports/report-708",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than inventory shipment guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/process-inventory-shipments",
+      "target": "/dynamics365/business-central/reports/report-718",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than inventory shipment guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/process-inventory-shipments",
+      "target": "/dynamics365/business-central/reports/report-813",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than inventory shipment guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/process-inventory-shipments",
+      "target": "/training/modules/transfer-items",
+      "decision": "reject",
+      "reason": "Transfer orders have their own task under Transfer items between locations.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/reclassify-inventory",
+      "target": "/training/modules/trade-set-up-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "General trade setup module is too tangential to reclassifying inventory.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/transfer-items-between-locations",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.inventory.location.location-list",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/transfer-items-between-locations",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.inventory.transfer.posted-transfer-receipts",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/transfer-items-between-locations",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.inventory.transfer.posted-transfer-shipments",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/transfer-items-between-locations",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.inventory.transfer.transfer-orders",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/transfer-items-between-locations",
+      "target": "/dynamics365/business-central/inventory-powerbi-inventory-by-location",
+      "decision": "reject",
+      "reason": "Power BI analytics report rather than guidance on transferring items between locations.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-inventory-transactions/transfer-items-between-locations",
+      "target": "/training/modules/trade-master-data-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "General trade master data module is too tangential to transferring inventory between locations.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/@foundations",
+      "target": "/dynamics365/business-central/year-how-complete-period-end-processes",
+      "decision": "reject",
+      "reason": "Period-end closing overview belongs with accounting periods, not journal and payment fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/@foundations",
+      "target": "/training/modules/create-process-journal-entries-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Procedural journal processing module belongs under journal tasks rather than group fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/adjust-currency-exchange-rates",
+      "target": "/dynamics365/business-central/reports/report-503",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than exchange rate adjustment study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/perform-bank-account-reconciliation",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.bank.reconciliation.bank-acc.-reconciliation",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/perform-bank-account-reconciliation",
+      "target": "/dynamics365/business-central/bank-how-reconcile-bank-accounts-separately",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Explains how to reconcile Business Central bank ledger entries with bank statements.",
+      "by": "maintainer",
+      "at": "2026-12-09",
+      "pinned": true,
+      "title": "Reconcile bank accounts - Business Central"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/perform-bank-account-reconciliation",
+      "target": "/dynamics365/business-central/faqs-bank-reconciliation",
+      "decision": "reject",
+      "reason": "AI technology FAQ for Copilot preview rather than bank reconciliation study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/perform-bank-account-reconciliation",
+      "target": "/dynamics365/business-central/ui-extensions-yodlee-bank-feeds",
+      "decision": "reject",
+      "reason": "Outdated third-party Envestnet Yodlee bank feeds extension.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/perform-bank-account-reconciliation",
+      "target": "/training/modules/periodic-journal-entries-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Recurring journals module is tangential to performing bank account reconciliation.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/process-payment-registrations",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.bank.payment.payment-registration",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/process-payments-by-using-payment-journals",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.finance.generalledger.journal.payment-journal",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/process-payments-by-using-payment-journals",
+      "target": "/dynamics365/business-central/reports/report-317",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than payment journal processing guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/process-payments-by-using-payment-journals",
+      "target": "/training/modules/periodic-journal-entries-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Recurring journals module belongs under recurring journal tasks, not vendor payment journals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/process-receipts-by-using-the-cash-receipt-journal",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.finance.generalledger.journal.cash-receipt-journal",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/process-recurring-transactions-by-using-recurring-journals",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.finance.generalledger.journal.recurring-general-journal",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/process-recurring-transactions-by-using-recurring-journals",
+      "target": "/dynamics365/business-central/localfunctionality/newzealand/calculating-distribution-amounts",
+      "decision": "reject",
+      "reason": "New Zealand localization page is outside global MB-800 exam scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/process-recurring-transactions-by-using-recurring-journals",
+      "target": "/training/modules/create-purchase-documents-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Recurring purchase lines on documents are distinct from recurring general journals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/process-recurring-transactions-by-using-recurring-journals",
+      "target": "/training/modules/create-sales-documents-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Recurring sales lines on documents are distinct from recurring general journals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/reverse-posted-journals",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.finance.generalledger.reversal.reverse-transaction-entries",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/reverse-posted-journals",
+      "target": "/training/modules/periodic-journal-entries-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Reversing recurring journals are distinct from reversing posted general journals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-journals-and-payments/use-general-ledger-allocations",
+      "target": "/dynamics365/business-central/localfunctionality/newzealand/calculating-distribution-amounts",
+      "decision": "reject",
+      "reason": "New Zealand localization page is outside global MB-800 exam scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/@foundations",
+      "target": "/dynamics365/business-central/payables-agent",
+      "decision": "reject",
+      "reason": "AI Payables Agent feature is not part of MB-800 purchasing fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/create-a-posted-invoice-from-a-purchase-order",
+      "target": "/dynamics365/business-central/finance-how-use-edocuments-purchase",
+      "decision": "reject",
+      "reason": "E-Documents electronic exchange is a separate compliance feature outside core MB-800 purchase invoicing.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/create-a-purchase-order",
+      "target": "/dynamics365/business-central/map-edocuments-with-copilot",
+      "decision": "reject",
+      "reason": "Copilot e-document mapping is a separate feature rather than creating purchase orders.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/create-a-purchase-order",
+      "target": "/dynamics365/business-central/match-purchase-invoice-drafts-to-orders",
+      "decision": "reject",
+      "reason": "Matching purchase invoice drafts belongs under processing purchase invoices, not creating a purchase order.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/create-a-purchase-order",
+      "target": "/dynamics365/business-central/reports/report-1322",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than purchase order study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/create-a-purchase-order",
+      "target": "/dynamics365/business-central/reports/report-709",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than purchase order study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/create-a-purchase-order",
+      "target": "/training/modules/create-sales-documents-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Sales documents module belongs under Process sales, not creating purchase orders.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/create-a-purchase-order",
+      "target": "/training/modules/setup-returns-management-dynamics-365-business-central",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/manage-quotes",
+      "target": "/dynamics365/business-central/purchases-powerbi-purchase-quote-overview",
+      "decision": "reject",
+      "reason": "Power BI analytics report rather than guidance on managing purchase quotes.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/receive-items-for-a-purchase-order",
+      "target": "/dynamics365/business-central/contoso-coffee/warehousing/warehouse-mixed-flow-receive-pick-ship",
+      "decision": "reject",
+      "reason": "Contoso Coffee mixed-warehouse demo walkthrough is beyond MB-800 purchase receipt scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/receive-items-for-a-purchase-order",
+      "target": "/dynamics365/business-central/design-details-expected-cost-posting",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "deeper",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/receive-items-for-a-purchase-order",
+      "target": "/dynamics365/business-central/purchases-powerbi-purchases-overview",
+      "decision": "reject",
+      "reason": "Power BI analytics report rather than guidance on receiving purchase order items.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/receive-items-for-a-purchase-order",
+      "target": "/dynamics365/business-central/qms-purchase-receipt-testing-simple",
+      "decision": "reject",
+      "reason": "Quality Management add-on demo walkthrough is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/receive-items-for-a-purchase-order",
+      "target": "/dynamics365/business-central/reports/report-709",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than receiving study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/receive-items-for-a-purchase-order",
+      "target": "/training/modules/manage-inbound-serial-lot-numbers",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/receive-items-for-a-purchase-order",
+      "target": "/training/modules/trade-set-up-dynamics-365-business-central",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/reverse-a-receipt",
+      "target": "/training/modules/processing-invoices-dynamics-365-business-central",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/use-deferrals-with-purchasing-documents",
+      "target": "/dynamics365/business-central/reports/report-1702",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than purchasing deferral guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/use-deferrals-with-purchasing-documents",
+      "target": "/training/modules/create-process-journal-entries-dynamics-365-business-central",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "deeper",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/use-deferrals-with-purchasing-documents",
+      "target": "/training/modules/invoicing-customers-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Customer sales invoicing module belongs under sales deferrals, not purchasing documents.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/@foundations",
+      "target": "/dynamics365/business-central/across-how-to-track-document-lines",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/@foundations",
+      "target": "/dynamics365/business-central/sales-order-agent",
+      "decision": "reject",
+      "reason": "Copilot Sales Order Agent is not part of MB-800 sales fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/@foundations",
+      "target": "/dynamics365/guidance/business-processes/prospect-to-quote-introduction",
+      "decision": "reject",
+      "reason": "Generic cross-app Dynamics 365 business process guidance rather than Business Central sales fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/@foundations",
+      "target": "/dynamics365/guidance/business-processes/prospect-to-quote-overview",
+      "decision": "reject",
+      "reason": "Generic cross-app Dynamics 365 process flow diagram rather than Business Central sales fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/analyze-item-availability",
+      "target": "/dynamics365/business-central/inventory-powerbi-purchase-and-sales-qty",
+      "decision": "reject",
+      "reason": "General purchase/sales quantity Power BI report rather than item availability analysis.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/analyze-item-availability",
+      "target": "/dynamics365/business-central/reports/report-5871",
+      "decision": "reject",
+      "reason": "Individual manufacturing/BOM report catalog entry rather than item availability study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/analyze-item-availability",
+      "target": "/dynamics365/business-central/reports/report-705",
+      "decision": "reject",
+      "reason": "Individual report catalog entry; inventory-how-availability-overview covers item availability.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/analyze-item-availability",
+      "target": "/dynamics365/business-central/reports/report-707",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than item availability study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/analyze-item-availability",
+      "target": "/dynamics365/business-central/reports/report-719",
+      "decision": "reject",
+      "reason": "Individual Excel report catalog entry rather than item availability study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/analyze-item-availability",
+      "target": "/dynamics365/business-central/reports/report-99001048",
+      "decision": "reject",
+      "reason": "Manufacturing planning availability report catalog entry is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/analyze-item-availability",
+      "target": "/dynamics365/business-central/sales-order-agent-item-availability",
+      "decision": "reject",
+      "reason": "Sales Order Agent preview feature is outside MB-800 item availability scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/analyze-item-availability",
+      "target": "/training/modules/search-filter-sort-data-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "General list filtering module does not cover Business Central item availability views.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/convert-a-sales-quote-into-a-sales-order-or-sales-invoice",
+      "target": "/dynamics365/business-central/sales-manage-sales",
+      "decision": "reject",
+      "reason": "General sales overview belongs in Process sales fundamentals, not specifically quote conversion.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/create-a-sales-invoice-from-a-sales-order",
+      "target": "/dynamics365/business-central/sales-how-print-picking-list",
+      "decision": "reject",
+      "reason": "Warehouse picking list printing is a shipping step, not creating a sales invoice.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/create-a-sales-invoice-from-a-sales-order",
+      "target": "/training/modules/dimensions-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Dimensions setup belongs in Set up dimensions, not creating a sales invoice.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/manage-blanket-sales-orders",
+      "target": "/dynamics365/business-central/assembly-how-to-create-blanket-assembly-orders",
+      "decision": "reject",
+      "reason": "Assembly management (blanket assembly orders) is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/manage-quotes",
+      "target": "/dynamics365/business-central/assembly-how-to-quote-an-assemble-to-order-sale",
+      "decision": "reject",
+      "reason": "Assembly management (assemble-to-order) is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/manage-quotes",
+      "target": "/dynamics365/business-central/reports/report-1304",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than sales quote study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/manage-quotes",
+      "target": "/dynamics365/business-central/sales-order-agent-process",
+      "decision": "reject",
+      "reason": "Sales Order Agent preview automation is outside MB-800 core sales quote management.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/manage-quotes",
+      "target": "/dynamics365/business-central/sales-powerbi-sales-quote-overview",
+      "decision": "reject",
+      "reason": "Power BI analytics report rather than guidance on managing sales quotes.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/manage-quotes",
+      "target": "/training/modules/assemble-to-order-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Assembly management (assemble-to-order) is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/ship-items-for-a-sales-order",
+      "target": "/dynamics365/business-central/assembly-how-to-sell-inventory-items-in-assemble-to-order-flows",
+      "decision": "reject",
+      "reason": "Assembly management (assemble-to-order) is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/ship-items-for-a-sales-order",
+      "target": "/dynamics365/business-central/contoso-coffee/warehousing/warehouse-mixed-flow-receive-pick-ship",
+      "decision": "reject",
+      "reason": "Contoso Coffee mixed-warehouse demo walkthrough is beyond MB-800 sales shipment scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/ship-items-for-a-sales-order",
+      "target": "/dynamics365/business-central/reports/report-209",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than sales shipping guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/ship-items-for-a-sales-order",
+      "target": "/dynamics365/business-central/reports/report-708",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than sales shipping guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/ship-items-for-a-sales-order",
+      "target": "/dynamics365/business-central/reports/report-813",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than sales shipping guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/ship-items-for-a-sales-order",
+      "target": "/dynamics365/business-central/sales-how-to-create-special-orders",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/ship-items-for-a-sales-order",
+      "target": "/training/modules/ship-assemble-to-order-items",
+      "decision": "reject",
+      "reason": "Assembly management (assemble-to-order) is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/use-deferrals-with-sales-documents",
+      "target": "/dynamics365/business-central/reports/report-1701",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than sales deferral guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-sales/use-deferrals-with-sales-documents",
+      "target": "/training/modules/processing-invoices-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Vendor purchase invoicing module belongs under purchasing deferrals, not sales documents.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/@foundations",
+      "target": "/dynamics365/business-central/about-new-company",
+      "decision": "reject",
+      "reason": "Step-by-step assisted setup procedure belongs under the company creation task, not fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/@foundations",
+      "target": "/dynamics365/business-central/dev-itpro/administration/apply-company-configuration-packages",
+      "decision": "reject",
+      "reason": "Procedural configuration package steps belong under the configuration package task, not group fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/@foundations",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migration-data-replication",
+      "decision": "reject",
+      "reason": "IT-admin cloud data replication internals are beyond MB-800 functional consultant fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/@foundations",
+      "target": "/training/modules/general-journal-templates-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "General journal templates belong to the journals setup skill group in Configure financials.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/create-and-use-a-configuration-package",
+      "target": "/dynamics365/business-central/application/base-application/page/system.io.config.-packages",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers, not functional configuration guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/create-and-use-a-configuration-package",
+      "target": "/dynamics365/business-central/dev-itpro/administration/itpro-introduction-to-automation-apis",
+      "decision": "reject",
+      "reason": "Partner/developer automation APIs for tenant provisioning are outside MB-800 functional scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/create-journal-opening-balances",
+      "target": "/dynamics365/business-central/reports/report-4",
+      "decision": "reject",
+      "reason": "Individual report catalog entry for Detail Trial Balance does not teach creating journal opening balances.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/faq-migrate-data",
+      "decision": "reject",
+      "reason": "FAQ about on-premises cloud migration limits rather than functional migration study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migrate-bc14-reimplementation",
+      "decision": "reject",
+      "reason": "Legacy Business Central 14 reimplementation tooling is partner/developer upgrade work outside MB-800.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migrate-business-central-on-premises",
+      "decision": "reject",
+      "reason": "IT-admin on-premises-to-online server migration process is outside MB-800 functional scope; functional cloud migration extensions cover the user side.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migrate-companies-live-tenant",
+      "decision": "reject",
+      "reason": "Partner/admin tenant-level upgrade risk guidance for on-premises migrations is outside MB-800.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migrate-data",
+      "decision": "reject",
+      "reason": "Azure Data Factory cloud migration setup for IT admins is outside MB-800 functional consultant scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migrate-data-replication-run",
+      "decision": "reject",
+      "reason": "IT-admin cloud replication run management and error handling is outside MB-800 functional scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migrate-data-replication-run-sl",
+      "decision": "reject",
+      "reason": "Legacy Dynamics SL database replication procedure is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migrate-dynamics-gp",
+      "decision": "reject",
+      "reason": "Legacy Dynamics GP migration reference is outside MB-800 functional scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migrate-dynamics-sl",
+      "decision": "reject",
+      "reason": "Legacy Dynamics SL migration reference is outside MB-800 functional scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migrate-gp-configure-companies",
+      "decision": "reject",
+      "reason": "Legacy Dynamics GP company migration configuration is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migrate-gp-overview",
+      "decision": "reject",
+      "reason": "Legacy Dynamics GP end-to-end migration overview is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migrate-gp-validation",
+      "decision": "reject",
+      "reason": "Legacy Dynamics GP migration validation is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migrate-nav",
+      "decision": "reject",
+      "reason": "Legacy Dynamics NAV upgrade/migration path is partner/admin work outside MB-800.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migrate-sl-configure-companies",
+      "decision": "reject",
+      "reason": "Legacy Dynamics SL company migration configuration is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migrate-sl-overview",
+      "decision": "reject",
+      "reason": "Legacy Dynamics SL migration overview is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migration-finish",
+      "decision": "reject",
+      "reason": "IT-admin cloud migration completion procedure is outside MB-800 functional scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/administration/migration-setup",
+      "decision": "reject",
+      "reason": "IT-admin on-premises database connection setup for cloud migration is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/dynamics365/business-central/ui-extensions-c5-data-migration",
+      "decision": "reject",
+      "reason": "Legacy Dynamics C5 2012 regional migration extension is outside MB-800 global exam scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/create-and-configure-a-company/migrate-data-to-and-within-business-central",
+      "target": "/training/modules/trade-master-data-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Belongs to Configure sales and purchasing (inventory and trade master data), not company data migration.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-approvals-by-using-workflows/@foundations",
+      "target": "/dynamics365/business-central/across-workflow",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Business Central built-in workflow capabilities and how approval workflows connect business process tasks.",
+      "by": "maintainer",
+      "at": "2026-12-09",
+      "pinned": true,
+      "title": "Workflows in Dynamics 365 Business Central - Business Central"
+    },
+    {
+      "task": "set-up-business-central/manage-approvals-by-using-workflows/set-up-a-notification-system",
+      "target": "/dynamics365/business-central/across-how-to-specify-when-and-how-to-receive-notifications",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Covers configuring email or note delivery and notification schedules for approval workflow users.",
+      "by": "maintainer",
+      "at": "2026-12-09",
+      "pinned": true,
+      "title": "Specify when and how to receive workflow notifications"
+    },
+    {
+      "task": "set-up-business-central/manage-approvals-by-using-workflows/set-up-a-notification-system",
+      "target": "/dynamics365/business-central/across-setting-up-workflow-notifications",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Explains how to set up workflow notifications to alert users to approval events.",
+      "by": "maintainer",
+      "at": "2026-12-09",
+      "pinned": true,
+      "title": "Setting up approval workflow notifications"
+    },
+    {
+      "task": "set-up-business-central/manage-approvals-by-using-workflows/set-up-native-workflows",
+      "target": "/dynamics365/business-central/across-how-to-create-workflows",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Explains how to create native workflows that connect tasks performed across business processes.",
+      "by": "maintainer",
+      "at": "2026-12-09",
+      "pinned": true,
+      "title": "Create approval workflows to connect tasks - Business Central"
+    },
+    {
+      "task": "set-up-business-central/manage-approvals-by-using-workflows/set-up-native-workflows",
+      "target": "/dynamics365/business-central/across-how-to-create-workflows-from-workflow-templates",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shows how to create native approval workflows quickly from built-in workflow templates.",
+      "by": "maintainer",
+      "at": "2026-12-09",
+      "pinned": true,
+      "title": "How to create workflows from workflow templates"
+    },
+    {
+      "task": "set-up-business-central/manage-approvals-by-using-workflows/set-up-native-workflows",
+      "target": "/dynamics365/business-central/across-how-to-enable-workflows",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Explains how to enable a configured native workflow so it begins running.",
+      "by": "maintainer",
+      "at": "2026-12-09",
+      "pinned": true,
+      "title": "How to enable approval workflows"
+    },
+    {
+      "task": "set-up-business-central/manage-approvals-by-using-workflows/set-up-native-workflows",
+      "target": "/dynamics365/business-central/across-how-use-approval-workflows",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "operate",
+      "reason": "Shows how users request, approve, reject, or delegate documents after native approval workflows are set up.",
+      "by": "maintainer",
+      "at": "2026-12-09",
+      "pinned": true,
+      "title": "Approve or reject documents in workflows"
+    },
+    {
+      "task": "set-up-business-central/manage-approvals-by-using-workflows/set-up-native-workflows",
+      "target": "/dynamics365/business-central/across-set-up-workflows",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Covers setting up native approval workflows, workflow users, and approval users in Business Central.",
+      "by": "maintainer",
+      "at": "2026-12-09",
+      "pinned": true,
+      "title": "Set up approval workflows"
+    },
+    {
+      "task": "set-up-business-central/manage-approvals-by-using-workflows/set-up-native-workflows",
+      "target": "/training/modules/create-workflows",
+      "decision": "reject",
+      "reason": "Copilot Studio and Power Automate workflow module, not native Business Central approval workflows.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-approvals-by-using-workflows/set-up-users-for-approval-and-workflow-user-groups",
+      "target": "/dynamics365/business-central/across-how-to-set-up-approval-users",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Set up users for approval workflows by assigning approvers, setting amount limits, and defining substitutes.",
+      "by": "maintainer",
+      "at": "2026-12-09",
+      "pinned": true,
+      "title": "Set up approval users"
+    },
+    {
+      "task": "set-up-business-central/manage-approvals-by-using-workflows/set-up-users-for-approval-and-workflow-user-groups",
+      "target": "/dynamics365/business-central/across-how-to-set-up-workflow-users",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Set up users who participate in workflows before creating workflow processes.",
+      "by": "maintainer",
+      "at": "2026-12-09",
+      "pinned": true,
+      "title": "How to set up workflow users"
+    },
+    {
+      "task": "set-up-business-central/manage-approvals-by-using-workflows/set-up-users-for-approval-and-workflow-user-groups",
+      "target": "/dynamics365/business-central/expense-management/expense-management-setup",
+      "decision": "reject",
+      "reason": "Expense Agent / Expense Management preview setup is outside general Business Central approval user setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/@foundations",
+      "target": "/dynamics365/business-central/dev-itpro/developer/devenv-entitlements-and-permissionsets-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/@foundations",
+      "target": "/dynamics365/business-central/dev-itpro/upgrade/deprecated-features-user-groups",
+      "decision": "reject",
+      "reason": "Developer deprecation upgrade note for legacy user groups is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/@foundations",
+      "target": "/dynamics365/business-central/ui-define-granular-permissions",
+      "decision": "reject",
+      "reason": "Procedural permissions setup belongs under the permissions tasks, not group fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/@foundations",
+      "target": "/dynamics365/business-central/ui-security-groups",
+      "decision": "reject",
+      "reason": "Procedural security group setup belongs under the permissions assignment task, not fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/@foundations",
+      "target": "/training/modules/user-interface-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "UI navigation essentials belong in Perform basic tasks in Business Central, not security fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/apply-security-filters",
+      "target": "/training/modules/search-filter-sort-data-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "List search, filter, and analysis mode belong in Perform basic tasks in Business Central, not security filters.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/assign-user-permissions-by-using-security-groups-and-permiss",
+      "target": "/dynamics365/business-central/ui-legacy-user-groups",
+      "decision": "reject",
+      "reason": "Legacy user groups (v24 and earlier) are deprecated and replaced by security groups.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/configure-and-use-security-auditing-in-business-central",
+      "target": "/dynamics365/business-central/application/base-application/page/system.security.accesscontrol.permissions-overview",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/configure-and-use-security-auditing-in-business-central",
+      "target": "/dynamics365/business-central/dev-itpro/auditing/audit-events-in-purview",
+      "decision": "reject",
+      "reason": "Microsoft Purview integration is outside MB-800 functional Business Central security auditing scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/configure-and-use-security-auditing-in-business-central",
+      "target": "/dynamics365/business-central/finance-financial-reporting-auditing",
+      "decision": "reject",
+      "reason": "Tracking financial report definition edits is narrow reporting tracking rather than security auditing.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/configure-and-use-security-auditing-in-business-central",
+      "target": "/training/modules/number-series-trail-codes-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Accounting trail codes belong to number series setup, not security auditing.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/create-and-assign-user-profiles",
+      "target": "/training/modules/user-interface-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "General UI navigation essentials belong in Perform basic tasks in Business Central, not profile administration.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/create-permissions-and-permission-sets",
+      "target": "/dynamics365/business-central/dev-itpro/developer/devenv-entitlements-and-permissionsets-overview",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "deeper",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/create-permissions-and-permission-sets",
+      "target": "/dynamics365/business-central/dev-itpro/developer/devenv-export-permission-sets",
+      "decision": "reject",
+      "reason": "Developer XML export and VS Code workflow is outside MB-800 functional scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/create-permissions-and-permission-sets",
+      "target": "/dynamics365/business-central/dev-itpro/upgrade/how-to--import-export-permission-sets-permissions",
+      "decision": "reject",
+      "reason": "IT-pro upgrade import/export procedure is outside MB-800 functional scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/create-permissions-and-permission-sets",
+      "target": "/training/modules/create-manage-entitlement",
+      "decision": "reject",
+      "reason": "MB-820 developer module for AL entitlement and permission set objects.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/create-permissions-and-permission-sets",
+      "target": "/training/modules/work-entitlements-permission-sets",
+      "decision": "reject",
+      "reason": "MB-820 developer module for AL entitlements and inherent permissions.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/set-up-a-new-user",
+      "target": "/dynamics365/business-central/across-how-to-set-up-approval-users",
+      "decision": "reject",
+      "reason": "Approval user setup belongs under Manage approvals by using workflows, not general new-user setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/set-up-a-new-user",
+      "target": "/dynamics365/business-central/across-how-to-set-up-workflow-users",
+      "decision": "reject",
+      "reason": "Workflow user setup belongs under Manage approvals by using workflows, not general new-user setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/set-up-a-new-user",
+      "target": "/dynamics365/business-central/application/base-application/page/system.security.user.user-card",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/set-up-a-new-user",
+      "target": "/dynamics365/business-central/application/base-application/page/system.security.user.user-setup",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/set-up-a-new-user",
+      "target": "/dynamics365/business-central/application/base-application/page/system.security.user.users",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/set-up-a-new-user",
+      "target": "/training/modules/set-up-onboarding-experiences",
+      "decision": "reject",
+      "reason": "Designing welcome banners, checklists, and teaching tips is MB-820 developer onboarding work, not adding a user.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/manage-security/set-up-a-new-user",
+      "target": "/training/modules/user-interface-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "General UI navigation essentials belong in Perform basic tasks in Business Central, not user setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/@foundations",
+      "target": "/training/modules/configure-financial-reports-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Procedural financial reporting module belongs under job queues / financial reporting tasks, not fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/@foundations",
+      "target": "/training/modules/number-series-trail-codes-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Procedural number series module belongs under Set up number series, not group fundamentals.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/enable-copilot-and-agent-capabilities",
+      "target": "/dynamics365/copilot/ai-get-started",
+      "decision": "reject",
+      "reason": "Generic cross-app Dynamics 365 AI overview rather than Business Central Copilot configuration.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-and-use-job-queues",
+      "target": "/dynamics365/business-central/admin-scheduled-synchronization-using-the-synchronization-job-queue-entries",
+      "decision": "reject",
+      "reason": "Dataverse synchronization integration is outside MB-800 core job queue setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-and-use-job-queues",
+      "target": "/dynamics365/business-central/application/base-application/page/system.threading.job-queue-entries",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-and-use-job-queues",
+      "target": "/dynamics365/business-central/dev-itpro/developer/devenv-job-queue",
+      "decision": "reject",
+      "reason": "Developer architecture internals of job queues belong in MB-820, not MB-800.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-and-use-job-queues",
+      "target": "/training/modules/sync-items-shopify-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Shopify connector synchronization is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-and-use-job-queues",
+      "target": "/training/modules/synchronize-customers-shopify",
+      "decision": "reject",
+      "reason": "Shopify connector synchronization is outside MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-number-series",
+      "target": "/dynamics365/business-central/faq-suggest-number-series-with-copilot",
+      "decision": "reject",
+      "reason": "AI technology FAQ rather than number series setup study guidance.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-number-series",
+      "target": "/dynamics365/business-central/purchasing-how-register-new-vendors",
+      "decision": "reject",
+      "reason": "Vendor registration belongs to vendor setup, not general number series setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-number-series",
+      "target": "/training/modules/configure-fixed-asset-setup-pages",
+      "decision": "reject",
+      "reason": "Fixed asset setup pages belong in Configure fixed assets, not general number series setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-number-series",
+      "target": "/training/modules/configure-jobs-setup",
+      "decision": "reject",
+      "reason": "Projects/Jobs setup is a separate area outside MB-800 core number series setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-number-series",
+      "target": "/training/modules/reconciliation-journals-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Payment reconciliation journal setup belongs in Configure financials, not general number series setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-number-series",
+      "target": "/training/modules/set-up-basic-warehouse-tasks",
+      "decision": "reject",
+      "reason": "Warehouse bin and location setup belongs to inventory/warehousing, not general number series setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-reports-and-configure-report-layouts",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.shared.report.report-layouts",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-reports-and-configure-report-layouts",
+      "target": "/dynamics365/business-central/dev-itpro/developer/devenv-hyperlinks-in-word-report-layouts",
+      "decision": "reject",
+      "reason": "Niche developer detail for hyperlinks in Word report layouts, beyond MB-800 scope.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-reports-and-configure-report-layouts",
+      "target": "/dynamics365/business-central/dev-itpro/developer/devenv-using-word-to-author-your-report-layout",
+      "decision": "reject",
+      "reason": "Developer Word layout authoring guide; functional Word layout guides cover MB-800.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-reports-and-configure-report-layouts",
+      "target": "/dynamics365/business-central/finance-how-define-check-layouts",
+      "decision": "reject",
+      "reason": "North America check layout and MICR font specifics are regional payment detail, not general report setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-reports-and-configure-report-layouts",
+      "target": "/dynamics365/business-central/reports-develop-reports",
+      "decision": "reject",
+      "reason": "Developer-oriented report dataset and layout development guide belongs in MB-820, not MB-800.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-reports-and-configure-report-layouts",
+      "target": "/training/modules/add-layout-report",
+      "decision": "reject",
+      "reason": "MB-820 developer module covering AL/RDLC report development; Change how documents look covers functional layouts.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-reports-and-configure-report-layouts",
+      "target": "/training/modules/configure-financial-reports-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Financial report column definitions belong to financial reporting and job queues, not document report layouts.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-reports-and-configure-report-layouts",
+      "target": "/training/modules/configure-powerbi-excel-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Excel and Power BI configuration belongs in Perform basic tasks in Business Central, not report layouts.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-core-functionality/set-up-reports-and-configure-report-layouts",
+      "target": "/training/modules/work-with-reports",
+      "decision": "accept",
+      "class": "core",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-dimensions/set-up-blocking-combinations-of-dimensions-and-dimension-val",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.finance.dimension.dimension-combinations",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-dimensions/set-up-default-dimension-priorities",
+      "target": "/training/modules/business-central-configure-general-ledger-setup",
+      "decision": "reject",
+      "reason": "General Ledger Setup module belongs in Configure financials, not default dimension priorities.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-dimensions/set-up-default-dimensions-for-account-types",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.finance.dimension.account-type-default-dim.",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-dimensions/set-up-default-dimensions-for-master-data",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.finance.dimension.default-dimensions",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-dimensions/set-up-default-dimensions-for-master-data",
+      "target": "/training/modules/trade-master-data-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Trade master data module belongs in Configure sales and purchasing, not default dimensions.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-dimensions/set-up-dimensions-and-dimension-values",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.finance.dimension.dimension-values",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-dimensions/set-up-dimensions-and-dimension-values",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.finance.dimension.dimensions",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-dimensions/set-up-dimensions-and-dimension-values",
+      "target": "/dynamics365/business-central/reports/report-30",
+      "decision": "reject",
+      "reason": "Individual report catalog entry rather than dimension setup study material.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-dimensions/set-up-dimensions-and-dimension-values",
+      "target": "/training/modules/business-central-configure-general-ledger-setup",
+      "decision": "reject",
+      "reason": "General Ledger Setup module belongs in Configure financials (Set up financial management), not here.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-dimensions/set-up-dimensions-and-dimension-values",
+      "target": "/training/modules/create-process-journal-entries-dynamics-365-business-central",
+      "decision": "reject",
+      "reason": "Journal entry processing belongs in Perform Business Central operations, not dimension setup.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    },
+    {
+      "task": "set-up-business-central/set-up-dimensions/set-up-global-dimensions-and-shortcut-dimensions",
+      "target": "/dynamics365/business-central/application/base-application/page/microsoft.finance.dimension.change-global-dimensions",
+      "decision": "reject",
+      "reason": "Auto-generated AL page object reference for developers.",
+      "by": "maintainer",
+      "at": "2026-12-09"
+    }
+  ],
+  "excludedFamilies": []
+}

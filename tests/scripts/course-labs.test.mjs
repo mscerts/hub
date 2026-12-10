@@ -98,6 +98,16 @@ test("a hands-on page is on the lab page when the page, the same unit under anot
   assert.equal(
     onLabPage(
       entry({
+        path: "/training/modules/work-data-management/9-exercise-2",
+      }),
+      new Set([...paths, "/training/modules/work-data-management"]),
+    ),
+    true,
+    "a unit whose parent module is linked on the lab page",
+  );
+  assert.equal(
+    onLabPage(
+      entry({
         kind: "module",
         path: "/training/modules/guided-project-share-files",
       }),

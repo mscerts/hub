@@ -22,7 +22,12 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { currentFromVerdict, learnsyncVerdicts } from "./course-file.mjs";
-import { fetchCourses, loadLearnsync, readGuides } from "./course-source.mjs";
+import {
+  fetchCourses,
+  learnsyncDir,
+  loadLearnsync,
+  readGuides,
+} from "./course-source.mjs";
 import { eachPick } from "./lib/course-format.mjs";
 import { parseGuide } from "./lib/course-guide.mjs";
 import { buildScopeMap } from "./lib/course-scope.mjs";
@@ -190,11 +195,7 @@ export async function main(argv, deps = {}) {
       env.LEARN_EXAMS_FILE ||
         join(root, "src", "data_files", "learn-exams.json"),
     );
-    const dir =
-      env.LEARNSYNC_DIR ||
-      (existsSync(join(root, "..", "learnsync", "data"))
-        ? join(root, "..", "learnsync")
-        : null);
+    const dir = learnsyncDir({ root, env });
     learnsync = await loadLearnsync({ dir, fetchImpl });
     courseList = await fetchCourses(fetchImpl);
   } catch (e) {
@@ -207,7 +208,7 @@ export async function main(argv, deps = {}) {
       lookup =
         verdictsFor ??
         (await learnsyncVerdicts({
-          dir: env.LEARNSYNC_DIR || join(root, "..", "learnsync"),
+          dir: learnsyncDir({ root, env }) || join(root, "..", "learnsync"),
           live: options.live,
         }));
     } catch (e) {

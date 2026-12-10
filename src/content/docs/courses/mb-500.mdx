@@ -1,0 +1,1372 @@
+---
+title: MB-500 Study Guide Course
+description: "Follow a structured MB-500 course organized by study guide task, with Microsoft Learn training and documentation."
+---
+import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+
+:::note
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official MB-500 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/mb-500?WT.mc_id=studentamb_165290) (December 18, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [MB-500 labs page](/certs/labs/dynamics/mb-500/), not here.
+
+The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [MB-500 Study Materials](/certs/dynamics/mb-500/) page.
+:::
+
+## Audience profile
+
+You also create technical designs, specify implementation details, and implement security requirements.
+
+You should have a deep knowledge and experience using the underlying framework, data structures, and objects associated with the finance and operations solutions.
+
+You should have experience with products and services that include Microsoft Visual Studio, Azure, Power Platform, Azure DevOps (including version control tools like Team Foundation Version Control [TFVC] and Git), Lifecycle Services tools, Power Platform admin center, GitHub Copilot, Copilot Studio, Postman, GitHub, Microsoft 365, reporting tools (for example, SQL Server Reporting Services [SSRS], Power BI), Model Context Protocol (MCP), and SQL Server Management Studio.
+
+### As a candidate for this exam, you're a developer who works with finance and operations apps in Microsoft Dynamics 365 to implement and extend applications that meet the requirements of a business. You provide fully realized solutions by using
+
+- Standardized application coding patterns with AI assistance
+- Extensible features
+- External integrations
+
+### As a candidate for this exam, you do the following
+
+- Develop business logic by using X++.
+- Create and modify finance and operations app reports and workspaces.
+- Customize the UI.
+- Provide endpoints and APIs to support Microsoft Power Platform apps and external systems.
+- Perform testing.
+- Monitor performance.
+- Analyze and manipulate data.
+- Manage implementations by using application lifecycle management (ALM), including modern developer-environment tooling such as the Unified Developer Experience (UDE) and the Implementation Portal.
+
+## Plan the architecture and solution design (10–15%)
+
+### Plan for the major components of finance and operations apps
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Describe Dynamics 365 finance and operations apps" href="https://learn.microsoft.com/training/modules/describe-finance-operations-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Explore the technical architecture of finance and operations apps" href="https://learn.microsoft.com/training/modules/explore-technical-architecture-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Updates and upgrades for finance and operations apps" href="https://learn.microsoft.com/training/modules/upgrades-updates-finance-operations-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Overview of unified admin experience for finance and operations apps - Power Platform" href="https://learn.microsoft.com/power-platform/admin/unified-experience/finance-operations-apps-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Overview of Copilot capabilities in finance and operations apps" href="https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-for-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Differentiate between the cloud and on-premises versions of finance
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Explore the ecosystem and main components of finance and operations apps" href="https://learn.microsoft.com/training/modules/explore-ecosystem-main-components-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set up and work in the finance and operations apps developer environment" href="https://learn.microsoft.com/training/modules/finance-operations-developer-environment?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Differentiate AI development tools used to extend finance and operations apps
+
+:::note
+The Microsoft Learn module "Explore the ecosystem and main components of finance and operations apps" also covers this task. It is listed once, under [Differentiate between the cloud and on-premises versions of finance](#differentiate-between-the-cloud-and-on-premises-versions-of-finance).
+:::
+
+### Implement application lifecycle management (ALM)
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Explore design and deployment considerations for finance and operations apps" href="https://learn.microsoft.com/training/modules/design-deployment-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Environment lifecycle operations - Core concepts" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/power-platform/environment-lifecycle-core-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Self-service deployment overview" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/deployment/infrastructure-stack?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="One Version service updates overview - Finance & Operations | Dynamics 365" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/lifecycle-services/oneversion-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Manage environments by using Lifecycle Services tools and components
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Manage finance and operations apps implementations by using Lifecycle Services" href="https://learn.microsoft.com/training/modules/manage-lifecycle-services-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Monitoring and diagnostics tools in Lifecycle Services" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/lifecycle-services/monitoring-diagnostics?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Business process modeler (BPM) in Lifecycle Services" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/lifecycle-services/bpm-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Performance troubleshooting using tools in Lifecycle Services" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/lifecycle-services/performancetroubleshooting?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Perform activities that require asset libraries
+
+:::note
+The Microsoft Learn module "Manage finance and operations apps implementations by using Lifecycle Services" also covers this task. It is listed once, under [Manage environments by using Lifecycle Services tools and components](#manage-environments-by-using-lifecycle-services-tools-and-components).
+:::
+
+#### Manage package deployments between environments
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Set up and work in the finance and operations apps developer environment": under [Differentiate between the cloud and on-premises versions of finance](#differentiate-between-the-cloud-and-on-premises-versions-of-finance) in the skill group Plan for the major components of finance and operations apps
+- "Start developing for finance and operations apps by using Visual Studio": under [Manage metadata by using Application Explorer](#manage-metadata-by-using-application-explorer) in the skill group Customize finance and operations apps by using Visual Studio
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Apply updates to cloud environments" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/deployment/apply-deployable-package-system?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Install deployable packages from the command line" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/deployment/install-deployable-package?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Uninstall a package" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/deployment/uninstall-deployable-package?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Validate a package in Lifecycle Services" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/deployment/validate-pack?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage administration mode in a unified developer environment" href="https://learn.microsoft.com/power-platform/developer/unified-experience/finance-operations-deploy-admin-mode?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create deployable packages of models" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/deployment/create-apply-deployable-package?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Develop and deploy custom models to on-premises environments" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/deployment/develop-deploy-custom-models-on-premises?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Troubleshoot package application issues" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/deployment/deployable-package-troubleshooting?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Run custom X++ scripts with zero downtime" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/deployment/run-custom-scripts?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Manage UDE developer environments in Power Platform admin center
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Unified developer experience for finance and operations apps" href="https://learn.microsoft.com/power-platform/developer/unified-experience/finance-operations-dev-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Unified environment types and templates for finance and operations apps - Power Platform" href="https://learn.microsoft.com/power-platform/admin/unified-experience/unified-environment-types-and-templates?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Manage environments by using the Implementation Portal
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Prepare to go-live with finance and operations apps" href="https://learn.microsoft.com/training/modules/prepare-go-live-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Manage sandbox environments across implementation projects" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/deployment/manage-sandboxes-across-projects?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+## Apply developer tools (10–15%)
+
+### Customize finance and operations apps by using Visual Studio
+
+#### Create and manage extension models
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Work with class extensions in finance and operations apps": under [Create and extend classes](#create-and-extend-classes) in the skill group Develop object-oriented code and implement code extensions
+- "Extend elements in finance and operations apps": under [Create and extend forms](#create-and-extend-forms) in the skill group Create and extend UI elements
+- "Set up and work in the finance and operations apps developer environment": under [Differentiate between the cloud and on-premises versions of finance](#differentiate-between-the-cloud-and-on-premises-versions-of-finance) in the skill group Plan for the major components of finance and operations apps
+- "Explore extensions and the extension framework in finance and operations apps": under [Assess the extensibility of code and apply design patterns](#assess-the-extensibility-of-code-and-apply-design-patterns) in the skill group Develop X++ code
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Add fields to tables through extension" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/add-field-extension?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Class extension model in X++" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/class-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Customize through extension and overlayering" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/customization-overlayering-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Customize model elements through extension" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/customize-model-elements-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extensibility requests" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/extensibility-requests?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Naming guidelines for extensions" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/naming-guidelines-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Manage metadata by using Application Explorer
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Start developing for finance and operations apps by using Visual Studio" href="https://learn.microsoft.com/training/modules/customize-visual-studio-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Synchronize and troubleshoot data dictionary changes with the application database
+
+:::note
+The Microsoft Learn module "Start developing for finance and operations apps by using Visual Studio" also covers this task. It is listed once, under [Manage metadata by using Application Explorer](#manage-metadata-by-using-application-explorer).
+:::
+
+#### Create elements by using element designers
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Build extended data types and enumerations for finance and operations apps" href="https://learn.microsoft.com/training/modules/build-edt-enums-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Element designers" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-tools/element-designers?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Code editor features" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-tools/code-editor?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Perform debugging activities
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Manage finance and operations apps implementations by using Lifecycle Services": under [Manage environments by using Lifecycle Services tools and components](#manage-environments-by-using-lifecycle-services-tools-and-components) in the skill group Implement application lifecycle management (ALM)
+- "Explore the test framework and tools in finance and operations apps": under [Create unit tests by using the SysTest framework and Task recorder](#create-unit-tests-by-using-the-systest-framework-and-task-recorder) in the skill group Perform testing
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Debug X++ code by using the debugger in Visual Studio" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-tools/debug-xpp?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Debug a copy of the production database" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/database/dbmovement-scenario-debugdiag?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure one-box development environments" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-tools/configure-developer-vm?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Manage source code and artifacts by using Microsoft Azure DevOps and GitHub version control
+
+#### Create, check out, review, and check in code
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Manage source code by using version control in finance and operations apps" href="https://learn.microsoft.com/training/modules/manage-source-code-version-control-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="X++ in Git" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-tools/git-intro?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Maintain project artifacts
+
+:::note
+The Microsoft Learn module "Start developing for finance and operations apps by using Visual Studio" also covers this task. It is listed once, under [Manage metadata by using Application Explorer](#manage-metadata-by-using-application-explorer) in the skill group Customize finance and operations apps by using Visual Studio.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Navigate in Visual Studio Team Explorer - Azure DevOps" href="https://learn.microsoft.com/azure/devops/user-guide/work-team-explorer?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Compare code and resolve version conflicts
+
+:::note
+The Microsoft Learn module "Manage source code by using version control in finance and operations apps" also covers this task. It is listed once, under [Create, check out, review, and check in code](#create-check-out-review-and-check-in-code).
+:::
+
+## Design and develop AOT elements (10–15%)
+
+### Create and extend UI elements
+
+#### Create and extend forms
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Build forms and optimize form performance in finance and operations apps" href="https://learn.microsoft.com/training/modules/build-forms-optimize-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extend elements in finance and operations apps" href="https://learn.microsoft.com/training/modules/extend-elements-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Form styles and patterns" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/user-interface/form-styles-patterns?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="General form guidelines" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/user-interface/general-form-guidelines?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create and extend menus and menu items
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Build forms and optimize form performance in finance and operations apps": under [Create and extend forms](#create-and-extend-forms)
+- "Extend elements in finance and operations apps": under [Create and extend forms](#create-and-extend-forms)
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Extend report menu items to redirect user navigation" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/analytics/extend-report-menu-items?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create and use label files
+
+:::note
+The Microsoft Learn module "Start developing for finance and operations apps by using Visual Studio" also covers this task. It is listed once, under [Manage metadata by using Application Explorer](#manage-metadata-by-using-application-explorer) in the skill group Customize finance and operations apps by using Visual Studio.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Create localizable labels" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/user-interface/create-localizable-labels-client?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Customize field descriptions" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/user-interface/customize-field-help?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create custom controls and style sheets
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Build extensible controls" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/user-interface/build-extensible-control?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create and extend operational workspaces
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Build workspaces in finance and operations apps" href="https://learn.microsoft.com/training/modules/build-workspaces-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Build operational workspaces" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/user-interface/build-workspaces?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Create and extend the data model
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Behavioral properties on data entities" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/behavioral-properties-data-entities?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Cross-company behavior of data entities" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/cross-company-behavior?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create and extend tables
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Build data models in finance and operations apps" href="https://learn.microsoft.com/training/modules/build-tables-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Extend table maps that are used for versioning" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/maps-with-versioning?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="X++ extended data types" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data-edt?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extended data types" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/extensible-edts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Modify extended data types (EDTs) through extension" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/modify-edt?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create and extend views, queries, and maps
+
+:::note
+The Microsoft Learn module "Build data models in finance and operations apps" also covers this task. It is listed once, under [Create and extend tables](#create-and-extend-tables).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Table map extension" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/map-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extend table maps that are used as interfaces" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/maps-as-interfaces?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create and extend data entities
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Configure your data in finance and operations apps" href="https://learn.microsoft.com/training/modules/configure-your-data-dynamics-365-finance-operations-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Design principles and best practices for data entities" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-tools/design-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Differentiate between tables, maps, views, queries, and data entities
+
+:::note
+The Microsoft Learn module "Build data models in finance and operations apps" also covers this task. It is listed once, under [Create and extend tables](#create-and-extend-tables).
+:::
+
+## Develop and test code (20–25%)
+
+### Develop X++ code
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="X++ data selection and manipulation overview" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data/xpp-data-home-page?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement common structured programming constructs of X++
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Get started with development using X++ in finance and operations apps" href="https://learn.microsoft.com/training/modules/get-started-xpp-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create, read, update, and delete (CRUD) data
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Get started with development using X++ in finance and operations apps": under [Implement common structured programming constructs of X++](#implement-common-structured-programming-constructs-of-x)
+- "Create classes in finance and operations apps": under [Create and extend classes](#create-and-extend-classes) in the skill group Develop object-oriented code and implement code extensions
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Delete data" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data/xpp-delete?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Insert data" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data/xpp-insert?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Select statement" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data/xpp-select-statement?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Update data" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data/xpp-update?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement transaction scope, including by using exception handling
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="X++ exception handling" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-exceptions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="X++ transactional integrity" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data/xpp-transaction?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement global functions in X++
+
+:::note
+The Microsoft Learn module "Get started with development using X++ in finance and operations apps" also covers this task. It is listed once, under [Implement common structured programming constructs of X++](#implement-common-structured-programming-constructs-of-x).
+:::
+
+#### Resolve best practice warnings
+
+:::note
+The Microsoft Learn module "Explore the test framework and tools in finance and operations apps" also covers this task. It is listed once, under [Create unit tests by using the SysTest framework and Task recorder](#create-unit-tests-by-using-the-systest-framework-and-task-recorder) in the skill group Perform testing.
+:::
+
+#### Assess the extensibility of code and apply design patterns
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Explore extensions and the extension framework in finance and operations apps" href="https://learn.microsoft.com/training/modules/explore-extensions-framework-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Write extensible code" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/writing-extensible-code?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Develop object-oriented code and implement code extensions
+
+#### Create and extend classes
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Create classes in finance and operations apps" href="https://learn.microsoft.com/training/modules/create-classes-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Work with class extensions in finance and operations apps" href="https://learn.microsoft.com/training/modules/class-extensions-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Extend the RunBase class" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/extend-runbase-class?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Add methods to a class
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Create classes in finance and operations apps": under [Create and extend classes](#create-and-extend-classes)
+- "Work with class extensions in finance and operations apps": under [Create and extend classes](#create-and-extend-classes)
+- "Explore extensions and the extension framework in finance and operations apps": under [Assess the extensibility of code and apply design patterns](#assess-the-extensibility-of-code-and-apply-design-patterns) in the skill group Develop X++ code
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Classes and methods" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-classes-methods?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="X++ static class members" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-static-classes?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Add methods to tables through extension" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/add-method-table?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Add attributes or modifiers to a class
+
+:::note
+The Microsoft Learn module "Develop object-oriented code in finance and operations apps" also covers this task. It is listed once, under [Implement inheritance and abstraction concept](#implement-inheritance-and-abstraction-concept).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Attributes that make methods extensible" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/extensibility-attributes?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement variable scoping
+
+:::note
+The Microsoft Learn module "Develop object-oriented code in finance and operations apps" also covers this task. It is listed once, under [Implement inheritance and abstraction concept](#implement-inheritance-and-abstraction-concept).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="X++ variables" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-variables-data-types?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement inheritance and abstraction concept
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Develop object-oriented code in finance and operations apps" href="https://learn.microsoft.com/training/modules/develop-object-oriented-code-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="X++ inheritance" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-inheritance?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="X++ interfaces" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-interfaces?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement attribute classes
+
+:::note
+The Microsoft Learn module "Develop object-oriented code in finance and operations apps" also covers this task. It is listed once, under [Implement inheritance and abstraction concept](#implement-inheritance-and-abstraction-concept).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="X++ attribute classes" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-attribute-classes?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="SysSetupConfigAttribute attribute" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-tools/syssetupconfigattribute?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="SysTest filtering using class and method attributes" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/perf-test/systest-filtering?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement Chain of Command (CoC)
+
+:::note
+The Microsoft Learn module "Work with class extensions in finance and operations apps" also covers this task. It is listed once, under [Create and extend classes](#create-and-extend-classes).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Class extension - Method wrapping and Chain of Command" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/method-wrapping-coc?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement event handler classes and delegates
+
+:::note
+The Microsoft Learn module "Explore extensions and the extension framework in finance and operations apps" also covers this task. It is listed once, under [Assess the extensibility of code and apply design patterns](#assess-the-extensibility-of-code-and-apply-design-patterns) in the skill group Develop X++ code.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="EventHandlerResult classes in request or response scenarios" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-tools/event-handler-result-class?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Events and delegates" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-events?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Solve dependencies among models by using delegates during code migration" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/migration-upgrade/delegates-migration?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Implement finance and operations app framework functionality
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Describe shared features in Dynamics 365 finance and operations apps" href="https://learn.microsoft.com/training/modules/describe-shared-features?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement the SysOperation framework
+
+:::note
+The Microsoft Learn module "Explore extensions and the extension framework in finance and operations apps" also covers this task. It is listed once, under [Assess the extensibility of code and apply design patterns](#assess-the-extensibility-of-code-and-apply-design-patterns) in the skill group Develop X++ code.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Real async feature enhancements" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-tools/real-async?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement the SysExtensionSerializer framework
+
+:::note
+The Microsoft Learn module "Explore extensions and the extension framework in finance and operations apps" also covers this task. It is listed once, under [Assess the extensibility of code and apply design patterns](#assess-the-extensibility-of-code-and-apply-design-patterns) in the skill group Develop X++ code.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Register subclasses for factory methods" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/register-subclass-factory-methods?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement query objects and the QueryBuilder class
+
+:::note
+The Microsoft Learn module "Build reports for finance and operations apps" also covers this task. It is listed once, under [Create, modify, and deploy reports in finance and operations apps by using SSRS](#create-modify-and-deploy-reports-in-finance-and-operations-apps-by-using-ssrs) in the skill group Design, create, and revise Dynamics 365 reports.
+:::
+
+#### Implement the batch framework
+
+:::note
+The Microsoft Learn module "Apply basic performance optimization in finance and operations apps" also covers this task. It is listed once, under [Apply caching mechanisms for tables and forms](#apply-caching-mechanisms-for-tables-and-forms) in the skill group Apply fundamental performance optimization techniques.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Batch parallelism and multi-threading in Dynamics 365 finance and operations apps" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/perf-test/batch-para-multi-thread?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Batch processing overview" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/batch-processing-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement the workflow framework
+
+:::note
+The Microsoft Learn module "Explore extensions and the extension framework in finance and operations apps" also covers this task. It is listed once, under [Assess the extensibility of code and apply design patterns](#assess-the-extensibility-of-code-and-apply-design-patterns) in the skill group Develop X++ code.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Create a workflow type" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-type-create?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Workflow type checklist" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-type-checklist?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Perform testing
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Testing and validations" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/perf-test/testing-validation?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Regression suite automation tool (RSAT)" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/perf-test/rsat/rsat-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Navigation concepts for test data" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/perf-test/concepts-navigation?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Task recorder resources" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/user-interface/task-recorder?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create unit tests by using the SysTest framework and Task recorder
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Explore the test framework and tools in finance and operations apps" href="https://learn.microsoft.com/training/modules/explore-test-framework-tools-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Test projects in Visual Studio" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/perf-test/testing-support?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Run unit tests in Test Explorer
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Perform user acceptance testing in finance and operations apps" href="https://learn.microsoft.com/training/modules/perform-uat-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Unit testing" href="https://learn.microsoft.com/power-platform/developer/unified-experience/finance-operations-testing?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+## Implement reporting (5–10%)
+
+### Select reporting tools in finance and operations apps
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Describe reporting and integration capabilities in Dynamics 365 finance and operations apps" href="https://learn.microsoft.com/training/modules/describe-report-integration?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Financial reporting overview - Finance | Dynamics 365" href="https://learn.microsoft.com/dynamics365/finance/general-ledger/financial-reporting-getting-started?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create and modify report data sources and supporting classes
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Explore reporting tools in finance and operations apps" href="https://learn.microsoft.com/training/modules/explore-reporting-tools-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement reporting security requirements
+
+:::note
+The Microsoft Learn module "Explore reporting tools in finance and operations apps" also covers this task. It is listed once, under [Create and modify report data sources and supporting classes](#create-and-modify-report-data-sources-and-supporting-classes).
+:::
+
+#### Differentiate among reporting datastores
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Manage data sources with external data stores in finance and operations apps" href="https://learn.microsoft.com/training/modules/external-data-sources-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Design, create, and revise Dynamics 365 reports
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="SQL Server Reporting Services (SSRS) reports that are available - Finance & Operations | Dynamics 365" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/analytics/ssrs-report?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Determine when to use a specific reporting tool or platform
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Work with analytics and reporting in finance and operations apps" href="https://learn.microsoft.com/training/modules/work-analytics-reporting-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure electronic reporting in Dynamics 365 Finance" href="https://learn.microsoft.com/training/modules/configure-electronic-reporting-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Reporting and analytics with Power BI home page" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/analytics/bi-reporting-home-page?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Electronic reporting (ER) overview" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/analytics/general-electronic-reporting?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create, modify, and deploy reports in finance and operations apps by using SSRS
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Build reports for finance and operations apps" href="https://learn.microsoft.com/training/modules/build-reports-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Reduce long-running transactions in TempDB preprocessing SSRS reports - Finance & Operations | Dynamics 365" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/analytics/skip-report-transaction-tempdb-preprocessing?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create and modify finance and operations apps reports by using Microsoft Excel
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Implement common integration features in finance and operations apps" href="https://learn.microsoft.com/training/modules/implement-common-integration-features-finance-ops?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+## Integrate and manage data solutions (15–20%)
+
+### Evaluate data integration patterns and scenarios
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Explore finance and operations apps integration concepts" href="https://learn.microsoft.com/training/modules/explore-finance-operations-apps-integration-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Data entities overview" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-entities?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Data management and integration by using data entities overview" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-integration-data-entity?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Contrast data integration patterns
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Explore data integration concepts in finance and operations apps" href="https://learn.microsoft.com/training/modules/integration-patterns-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Integration between finance and operations apps and third-party services" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/integration-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Select an appropriate data integration API
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Prepare data for migration to finance and operations apps" href="https://learn.microsoft.com/training/modules/prepare-data-migration-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Implement the Data management package API for finance and operations apps" href="https://learn.microsoft.com/training/modules/data-package-api-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Data management package REST API" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Recurring integrations" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/recurring-integrations?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Build and consume data entities" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/build-consuming-data-entities?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Service protection API limits" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/service-protection-api-limits?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Differentiate between synchronous and asynchronous patterns
+
+:::note
+The Microsoft Learn module "Explore data integration concepts in finance and operations apps" also covers this task. It is listed once, under [Contrast data integration patterns](#contrast-data-integration-patterns).
+:::
+
+### Implement data integration concepts and solutions
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Office integration overview" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Consume external web services by using RESTful APIs and Simple Object Access Protocol (SOAP)
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Work with synchronous integrations in finance and operations apps" href="https://learn.microsoft.com/training/modules/integration-concepts-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement custom services
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Implement the Data management package API for finance and operations apps": under [Select an appropriate data integration API](#select-an-appropriate-data-integration-api) in the skill group Evaluate data integration patterns and scenarios
+- "Work with synchronous integrations in finance and operations apps": under [Consume external web services by using RESTful APIs and Simple Object Access Protocol (SOAP)](#consume-external-web-services-by-using-restful-apis-and-simple-object-access-protocol-soap)
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Custom service development" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/custom-services?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Throttling prioritization" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/priority-based-throttling?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement Batch OData API
+
+:::note
+The Microsoft Learn module "Work with synchronous integrations in finance and operations apps" also covers this task. It is listed once, under [Consume external web services by using RESTful APIs and Simple Object Access Protocol (SOAP)](#consume-external-web-services-by-using-restful-apis-and-simple-object-access-protocol-soap).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Batch OData API" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/batch-odata-api?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Implement data management
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Data management overview" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-entities-data-packages?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Copy configuration data between companies or legal entities overview" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/copy-configuration?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Data import and export jobs overview" href="https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/data-entities/data-import-export-job?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Set up a data project, including entity sequencing and recurring data jobs
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Work with asynchronous integrations in finance and operations apps" href="https://learn.microsoft.com/training/modules/data-integrations-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Generate and modify field mapping between source, staging, and target
+
+:::note
+The Microsoft Learn module "Work with synchronous integrations in finance and operations apps" also covers this task. It is listed once, under [Consume external web services by using RESTful APIs and Simple Object Access Protocol (SOAP)](#consume-external-web-services-by-using-restful-apis-and-simple-object-access-protocol-soap) in the skill group Implement data integration concepts and solutions.
+:::
+
+#### Import and export data using entities between finance and operations apps and other systems
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Work with data management in finance and operations apps" href="https://learn.microsoft.com/training/modules/work-data-management-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Data templates with multiple worksheets" href="https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/data-entities/excel-template-multiple?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Data entity export performance tips - Finance & Operations | Dynamics 365" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-export-perform?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Import and export data using composite and aggregate data entities
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Work with data management in finance and operations apps": under [Import and export data using entities between finance and operations apps and other systems](#import-and-export-data-using-entities-between-finance-and-operations-apps-and-other-systems)
+- "Implement the Data management package API for finance and operations apps": under [Select an appropriate data integration API](#select-an-appropriate-data-integration-api) in the skill group Evaluate data integration patterns and scenarios
+- "Work with asynchronous integrations in finance and operations apps": under [Set up a data project, including entity sequencing and recurring data jobs](#set-up-a-data-project-including-entity-sequencing-and-recurring-data-jobs)
+- "Work with synchronous integrations in finance and operations apps": under [Consume external web services by using RESTful APIs and Simple Object Access Protocol (SOAP)](#consume-external-web-services-by-using-restful-apis-and-simple-object-access-protocol-soap) in the skill group Implement data integration concepts and solutions
+:::
+
+#### Monitor the status and availability of entities
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Implement the Data management package API for finance and operations apps": under [Select an appropriate data integration API](#select-an-appropriate-data-integration-api) in the skill group Evaluate data integration patterns and scenarios
+- "Work with asynchronous integrations in finance and operations apps": under [Set up a data project, including entity sequencing and recurring data jobs](#set-up-a-data-project-including-entity-sequencing-and-recurring-data-jobs)
+:::
+
+#### Enable change tracking for entities
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Work with data management in finance and operations apps": under [Import and export data using entities between finance and operations apps and other systems](#import-and-export-data-using-entities-between-finance-and-operations-apps-and-other-systems)
+- "Implement the Data management package API for finance and operations apps": under [Select an appropriate data integration API](#select-an-appropriate-data-integration-api) in the skill group Evaluate data integration patterns and scenarios
+- "Work with asynchronous integrations in finance and operations apps": under [Set up a data project, including entity sequencing and recurring data jobs](#set-up-a-data-project-including-entity-sequencing-and-recurring-data-jobs)
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Enable SQL change tracking for data entities - Finance & Operations | Dynamics 365" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/entity-change-track?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Row version change tracking for tables and data entities - Finance & Operations | Dynamics 365" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/rowversion-change-track?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Table eligibility for change tracking - Finance & Operations | Dynamics 365" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/change-tracking-table-eligibility?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Integrate with Microsoft Power Platform, Microsoft 365, and Azure
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Work with extensions for finance and operations apps and Microsoft Power Platform" href="https://learn.microsoft.com/training/modules/extensions-finance-operations-power-platform?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Harmonize business concepts between finance and operations apps and Microsoft Power Platform" href="https://learn.microsoft.com/training/modules/harmonize-business-concepts-finance-operations-power-platform?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Virtual entities overview" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/power-platform/virtual-entities-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Dual-write overview" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Power Platform integration with finance and operations apps" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/power-platform/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Power Platform environments overview - Power Platform" href="https://learn.microsoft.com/power-platform/admin/environments-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Environment variables for Power Platform overview" href="https://learn.microsoft.com/power-apps/maker/data-platform/environmentvariables?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Integrate Microsoft Dataverse with finance and operations apps by using dual-write
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Connect to Microsoft Power Platform services with finance and operations apps" href="https://learn.microsoft.com/training/modules/connect-power-platform-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Work with tools and best practices to integrate finance and operations apps with Microsoft Power Platform" href="https://learn.microsoft.com/training/modules/tools-finance-operations-power-platform?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set up dual-write in finance and operations apps" href="https://learn.microsoft.com/training/modules/set-up-dual-write-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configure number sequences and autonumber columns when using dual-write" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-numseq?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Dual-write limits for live synchronization" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/sync-limits?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="General troubleshooting" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="System requirements and prerequisites" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/requirements-and-prerequisites?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Integrate Microsoft Dataverse with finance and operations apps by using virtual entities
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Set up and build mobile experiences for finance and operations apps" href="https://learn.microsoft.com/training/modules/mobile-experiences-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set up virtual entities in finance and operations apps" href="https://learn.microsoft.com/training/modules/set-up-virtual-entities-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configure Dataverse virtual entities" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/power-platform/admin-reference?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Enable Microsoft Dataverse virtual entities" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/power-platform/enable-virtual-entities?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create and refresh virtual entities automatically - Finance & Operations | Dynamics 365" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/power-platform/virtual-entities-auto-create-auto-refresh?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Track changes for finance and operations virtual tables in Dataverse - Finance & Operations | Dynamics 365" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/power-platform/track-changes-fin-ops-virtual-table?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Integrate Microsoft Power Platform with finance and operations apps
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Integrate finance and operations apps with Microsoft Azure" href="https://learn.microsoft.com/training/modules/integrate-azure-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Consume business events in finance and operations apps" href="https://learn.microsoft.com/training/modules/business-events-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Authentication and authorization" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/power-platform/authentication-and-authorization?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Enable Power Platform integration" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/power-platform/enable-power-platform-integration?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Connect finance and operations apps with an existing Microsoft Dataverse instance" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/power-platform/environment-lifecycle-connect-finops-existing-dv?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Connect finance and operations apps with a new Microsoft Dataverse instance" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/power-platform/environment-lifecycle-connect-finops-new-dv?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Building mobile experiences" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/power-platform/build-mobile-experiences?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Integrate finance and operations apps with Microsoft Excel by using OData
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Configure your data in finance and operations apps": under [Create and extend data entities](#create-and-extend-data-entities) in the skill group Create and extend the data model
+- "Implement common integration features in finance and operations apps": under [Create and modify finance and operations apps reports by using Microsoft Excel](#create-and-modify-finance-and-operations-apps-reports-by-using-microsoft-excel) in the skill group Design, create, and revise Dynamics 365 reports
+- "Build reports for finance and operations apps": under [Create, modify, and deploy reports in finance and operations apps by using SSRS](#create-modify-and-deploy-reports-in-finance-and-operations-apps-by-using-ssrs) in the skill group Design, create, and revise Dynamics 365 reports
+- "Work with synchronous integrations in finance and operations apps": under [Consume external web services by using RESTful APIs and Simple Object Access Protocol (SOAP)](#consume-external-web-services-by-using-restful-apis-and-simple-object-access-protocol-soap) in the skill group Implement data integration concepts and solutions
+:::
+
+#### Implement Azure Key Vault
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Configure and secure Azure Key Vault" href="https://learn.microsoft.com/training/modules/configure-secure-key-vault?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage application secrets with Azure Key Vault" href="https://learn.microsoft.com/training/modules/manage-app-secrets-key-vault?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage certificates and monitor Azure Key Vault" href="https://learn.microsoft.com/training/modules/manage-certificates-monitor-key-vault?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Set up the Azure Key Vault client" href="https://learn.microsoft.com/dynamics365/finance/localizations/global/setting-up-azure-key-vault-client?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Using Azure Key Vault secrets with environment variables" href="https://learn.microsoft.com/power-apps/maker/data-platform/environmentvariables-azure-key-vault-secrets?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+## Implement security and optimize performance (10–15%)
+
+### Implement security policies and requirements
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="User security governance overview" href="https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/sysadmin/security-gov-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create privileges and add permissions
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Implement role-based security in finance and operations apps" href="https://learn.microsoft.com/training/modules/role-security-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Role-based security" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/role-based-security?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create and extend duties and roles
+
+:::note
+The Microsoft Learn module "Implement role-based security in finance and operations apps" also covers this task. It is listed once, under [Create privileges and add permissions](#create-privileges-and-add-permissions).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Roles violating segregation of duties" href="https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/sysadmin/roles-violating-sod?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement security policies
+
+:::note
+The Microsoft Learn module "Implement role-based security in finance and operations apps" also covers this task. It is listed once, under [Create privileges and add permissions](#create-privileges-and-add-permissions).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Create a security policy" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/create-simple-security-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement Extensible Data Security (XDS) policies
+
+:::note
+The Microsoft Learn module "Implement role-based security in finance and operations apps" also covers this task. It is listed once, under [Create privileges and add permissions](#create-privileges-and-add-permissions).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Extensible data security policies" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/extensible-data-security-policies?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Apply fundamental performance optimization techniques
+
+#### Apply caching mechanisms for tables and forms
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Apply basic performance optimization in finance and operations apps" href="https://learn.microsoft.com/training/modules/apply-basic-performance-optimization-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Tile and list caching for workspaces" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/user-interface/tile-list-caching-workspaces?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement global cache and singleton
+
+:::note
+The Microsoft Learn module "Create classes in finance and operations apps" also covers this task. It is listed once, under [Create and extend classes](#create-and-extend-classes) in the skill group Develop object-oriented code and implement code extensions.
+:::
+
+#### Create and modify temporary tables for optimization purposes
+
+:::note
+The Microsoft Learn module "Apply basic performance optimization in finance and operations apps" also covers this task. It is listed once, under [Apply caching mechanisms for tables and forms](#apply-caching-mechanisms-for-tables-and-forms).
+:::
+
+#### Assess when to use set-based queries or row-based queries
+
+:::note
+The Microsoft Learn module "Apply basic performance optimization in finance and operations apps" also covers this task. It is listed once, under [Apply caching mechanisms for tables and forms](#apply-caching-mechanisms-for-tables-and-forms).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Conversion of operations from set-based to record-by-record" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data/xpp-data-perf?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Modify queries to optimize performance
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Build forms and optimize form performance in finance and operations apps": under [Create and extend forms](#create-and-extend-forms) in the skill group Create and extend UI elements
+- "Apply basic performance optimization in finance and operations apps": under [Apply caching mechanisms for tables and forms](#apply-caching-mechanisms-for-tables-and-forms)
+- "Build reports for finance and operations apps": under [Create, modify, and deploy reports in finance and operations apps by using SSRS](#create-modify-and-deploy-reports-in-finance-and-operations-apps-by-using-ssrs) in the skill group Design, create, and revise Dynamics 365 reports
+:::
+
+### Optimize performance
+
+#### Create and modify indexes for tables and views
+
+:::note
+The Microsoft Learn module "Build data models in finance and operations apps" also covers this task. It is listed once, under [Create and extend tables](#create-and-extend-tables) in the skill group Create and extend the data model.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Add indexes to tables through extension" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/add-index?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Capture traces, and analyze traces by using Trace Parser
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Work with performance and monitoring tools in finance and operations apps" href="https://learn.microsoft.com/training/modules/performance-monitoring-finance-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Diagnose issues and analyze performance by using Trace parser" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/perf-test/trace-parser?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Diagnose issues and analyze performance using a trace parser with the unified developer experience." href="https://learn.microsoft.com/power-platform/developer/unified-experience/finance-operations-trace-parser?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Optimize performance for data entities, data source queries, and reports
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Integrate finance and operations apps with Microsoft Azure": under [Integrate Microsoft Power Platform with finance and operations apps](#integrate-microsoft-power-platform-with-finance-and-operations-apps) in the skill group Integrate with Microsoft Power Platform, Microsoft 365, and Azure
+- "Build forms and optimize form performance in finance and operations apps": under [Create and extend forms](#create-and-extend-forms) in the skill group Create and extend UI elements
+- "Explore reporting tools in finance and operations apps": under [Create and modify report data sources and supporting classes](#create-and-modify-report-data-sources-and-supporting-classes) in the skill group Select reporting tools in finance and operations apps
+- "Manage data sources with external data stores in finance and operations apps": under [Differentiate among reporting datastores](#differentiate-among-reporting-datastores) in the skill group Select reporting tools in finance and operations apps
+- "Work with synchronous integrations in finance and operations apps": under [Consume external web services by using RESTful APIs and Simple Object Access Protocol (SOAP)](#consume-external-web-services-by-using-restful-apis-and-simple-object-access-protocol-soap) in the skill group Implement data integration concepts and solutions
+:::
+
+#### Implement Async and Sandbox frameworks
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Apply basic performance optimization in finance and operations apps": under [Apply caching mechanisms for tables and forms](#apply-caching-mechanisms-for-tables-and-forms) in the skill group Apply fundamental performance optimization techniques
+- "Explore extensions and the extension framework in finance and operations apps": under [Assess the extensibility of code and apply design patterns](#assess-the-extensibility-of-code-and-apply-design-patterns) in the skill group Develop X++ code
+:::

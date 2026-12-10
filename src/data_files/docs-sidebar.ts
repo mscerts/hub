@@ -17,6 +17,7 @@ type DocsSidebarIcon =
   | "simple-icons:github"
   | "microsoft-copilot"
   | "simple-icons:microsoftoffice"
+  | "simple-icons:microsoftword"
   | "microsoft-defender"
   | "simple-icons:powerbi"
   | "simple-icons:dynamics365";
@@ -40,6 +41,7 @@ const areaPrefixOrder: Record<string, string[]> = {
   github: ["GH"],
   aibusiness: ["AB"],
   microsoft365: ["MD", "MS"],
+  office: ["MO"],
   security: ["SC"],
   power: ["PL"],
   dynamics: ["MB"],
@@ -243,6 +245,13 @@ export const docsSidebar: DocsSidebarItem[] = [
         icon: "simple-icons:microsoftoffice",
         badge: { text: "MS MD", variant: "note" },
         children: buildExamItems("microsoft365"),
+        collapsed: true,
+      },
+      {
+        label: "Microsoft Office Specialist",
+        icon: "simple-icons:microsoftword",
+        badge: { text: "MO", variant: "note" },
+        children: buildExamItems("office"),
         collapsed: true,
       },
       {
