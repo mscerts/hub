@@ -106,7 +106,7 @@ export async function loadLearnsync({ dir, fetchImpl }) {
   };
 }
 
-/** A learnsync checkout: LEARNSYNC_DIR, else ../learnsync next to the repo, else .course-runs/learnsync inside it, else null (GitHub is used then). */
+/** A learnsync checkout: LEARNSYNC_DIR, else .course-runs/learnsync inside the repo, else ../learnsync next to it, else null (GitHub is used then). */
 export function learnsyncDir({ root = repoRoot, env = process.env } = {}) {
   if (env.LEARNSYNC_DIR) return env.LEARNSYNC_DIR;
   const localCache = join(root, ".course-runs", "learnsync");

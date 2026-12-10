@@ -5,7 +5,7 @@ description: "Follow a structured DP-700 course organized by study guide task, w
 import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official DP-700 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-700?WT.mc_id=studentamb_165290). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [DP-700 labs page](/certs/labs/azure/dp-700/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official DP-700 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-700?WT.mc_id=studentamb_165290) (October 19, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [DP-700 labs page](/certs/labs/azure/dp-700/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [DP-700 Study Materials](/certs/azure/dp-700/) page.
 :::
@@ -80,11 +80,16 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 No Learn module or documentation page covers this task yet.
 :::
 
-#### Configure data workflow workspace settings
+#### Configure Apache Airflow workspace settings
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Apache Airflow Job workspace settings" href="https://learn.microsoft.com/fabric/data-factory/apache-airflow-jobs-workspace-settings?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Workspace Identity in Apache airflow jobs" href="https://learn.microsoft.com/fabric/data-factory/apache-airflow-jobs-workspace-identity?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Implement lifecycle management in Fabric
 
@@ -186,10 +191,10 @@ No Learn module or documentation page covers this task yet.
 #### Implement item-level access controls
 
 :::note
-The Microsoft Learn module "Secure a Microsoft Fabric data warehouse" also covers this task. It is listed once, under [Implement row-level, column-level, object-level, and file-level access controls](#implement-row-level-column-level-object-level-and-file-level-access-controls).
+The Microsoft Learn module "Secure a Microsoft Fabric data warehouse" also covers this task. It is listed once, under [Implement row-level, column-level, object-level, and folder/file-level access controls](#implement-row-level-column-level-object-level-and-folderfile-level-access-controls).
 :::
 
-#### Implement row-level, column-level, object-level, and file-level access controls
+#### Implement row-level, column-level, object-level, and folder/file-level access controls
 
 <Tabs>
   <TabItem label="Learning">
@@ -209,7 +214,7 @@ The Microsoft Learn module "Secure a Microsoft Fabric data warehouse" also cover
 #### Implement dynamic data masking
 
 :::note
-The Microsoft Learn module "Secure a Microsoft Fabric data warehouse" also covers this task. It is listed once, under [Implement row-level, column-level, object-level, and file-level access controls](#implement-row-level-column-level-object-level-and-file-level-access-controls).
+The Microsoft Learn module "Secure a Microsoft Fabric data warehouse" also covers this task. It is listed once, under [Implement row-level, column-level, object-level, and folder/file-level access controls](#implement-row-level-column-level-object-level-and-folderfile-level-access-controls).
 :::
 
 <Tabs>
@@ -252,6 +257,33 @@ The Microsoft Learn module "Govern analytics data in Microsoft Fabric" also cove
   </TabItem>
 </Tabs>
 
+#### Implement and use Microsoft Fabric audit logs
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="View audit logs" href="https://learn.microsoft.com/fabric/admin/service-admin-portal-audit-logs?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Track user activities in Microsoft Fabric - Microsoft Fabric" href="https://learn.microsoft.com/fabric/admin/track-user-activities?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure SQL Audit Logs in Fabric Data Warehouse" href="https://learn.microsoft.com/fabric/data-warehouse/configure-sql-audit-logs?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="SQL Audit Logs in Fabric Data Warehouse" href="https://learn.microsoft.com/fabric/data-warehouse/sql-audit-logs?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Configure and implement OneLake security
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Security best practices" href="https://learn.microsoft.com/fabric/onelake/security/best-practices-secure-data-in-onelake?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="OneLake row-level security (RLS) syntax" href="https://learn.microsoft.com/fabric/onelake/security/row-level-security-syntax?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="OneLake Security for SQL analytics endpoints" href="https://learn.microsoft.com/fabric/onelake/security/sql-analytics-endpoint-onelake-security?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Spark support for OneLake security row-level and column-level security" href="https://learn.microsoft.com/fabric/data-engineering/spark-onelake-security?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Troubleshoot OneLake security for SQL analytics endpoints" href="https://learn.microsoft.com/fabric/onelake/security/troubleshoot-onelake-security-for-sql-analytics-endpoints?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
 ### Orchestrate processes
 
 #### Fundamentals
@@ -272,16 +304,11 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Choose between a pipeline and a notebook
+#### Choose between Dataflow gen 2, a pipeline and a notebook
 
-<Tabs>
-  <TabItem label="Documentation">
-    <CardGrid>
-      <LinkCard title="Data ingestion options for a lakehouse" href="https://learn.microsoft.com/fabric/data-engineering/load-data-lakehouse?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Notebook activity" href="https://learn.microsoft.com/fabric/data-factory/notebook-activity?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
-</Tabs>
+:::note
+The Microsoft Learn module "Load data into a Microsoft Fabric data warehouse" also covers this task. It is listed once, under [Design and implement full and incremental data loads](#design-and-implement-full-and-incremental-data-loads) in the skill group Design and implement loading patterns.
+:::
 
 #### Design and implement schedules and event-based triggers
 
@@ -371,7 +398,7 @@ No Learn module or documentation page covers this task yet.
   </TabItem>
 </Tabs>
 
-#### Choose between dataflows, notebooks, and T-SQL for data transformation
+#### Choose between Dataflows Gen2, notebooks, KQL, and T-SQL for data transformation
 
 :::note
 The Microsoft Learn module "Load data into a Microsoft Fabric data warehouse" also covers this task. It is listed once, under [Design and implement full and incremental data loads](#design-and-implement-full-and-incremental-data-loads) in the skill group Design and implement loading patterns.
@@ -385,7 +412,7 @@ The Microsoft Learn module "Load data into a Microsoft Fabric data warehouse" al
   </TabItem>
 </Tabs>
 
-#### Create and manage shortcuts to data
+#### Create and manage OneLake shortcuts
 
 <Tabs>
   <TabItem label="Documentation">
@@ -577,7 +604,35 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Process data by using eventstreams
+#### Choose between native tables and OneLake shortcuts in Real-Time Intelligence
+
+:::note
+The Microsoft Learn module "Get started with Real-Time Intelligence in Microsoft Fabric" also covers this task. It is listed once, under [Choose an appropriate data store](#choose-an-appropriate-data-store) in the skill group Ingest and transform batch data.
+:::
+
+:::note
+These Microsoft Learn documentation pages also cover this task. Each is listed once, under the task named:
+
+- "Query acceleration over OneLake shortcuts": under [Choose between Query acceleration for OneLake shortcuts and standard OneLake shortcuts in Real-Time Intelligence](#choose-between-query-acceleration-for-onelake-shortcuts-and-standard-onelake-shortcuts-in-real-time-intelligence)
+- "Query acceleration for OneLake shortcuts - overview": under [Choose between Query acceleration for OneLake shortcuts and standard OneLake shortcuts in Real-Time Intelligence](#choose-between-query-acceleration-for-onelake-shortcuts-and-standard-onelake-shortcuts-in-real-time-intelligence)
+:::
+
+#### Choose between Query acceleration for OneLake shortcuts and standard OneLake shortcuts in Real-Time Intelligence
+
+:::note
+The Microsoft Learn module "Get started with Real-Time Intelligence in Microsoft Fabric" also covers this task. It is listed once, under [Choose an appropriate data store](#choose-an-appropriate-data-store) in the skill group Ingest and transform batch data.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Query acceleration over OneLake shortcuts" href="https://learn.microsoft.com/fabric/real-time-intelligence/query-acceleration?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Query acceleration for OneLake shortcuts - overview" href="https://learn.microsoft.com/fabric/real-time-intelligence/query-acceleration-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Process data by using Eventstream
 
 <Tabs>
   <TabItem label="Learning">
@@ -702,7 +757,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
 - "Get started with data warehouses in Microsoft Fabric": under [Prepare data for loading into a dimensional model](#prepare-data-for-loading-into-a-dimensional-model) in the skill group Design and implement loading patterns
-- "Use Eventstream in Microsoft Fabric": under [Process data by using eventstreams](#process-data-by-using-eventstreams) in the skill group Ingest and transform streaming data
+- "Use Eventstream in Microsoft Fabric": under [Process data by using Eventstream](#process-data-by-using-eventstream) in the skill group Ingest and transform streaming data
 :::
 
 <Tabs>
@@ -788,7 +843,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Identify and resolve dataflow errors
+#### Identify and resolve Dataflow Gen2 errors
 
 <Tabs>
   <TabItem label="Learning">
@@ -830,7 +885,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Identify and resolve eventhouse errors
+#### Identify and resolve Eventhouse errors
 
 :::note
 The Microsoft Learn module "Work with real-time data in an Eventhouse in Microsoft Fabric" also covers this task. It is listed once, under [Choose an appropriate data store](#choose-an-appropriate-data-store) in the skill group Ingest and transform batch data.
@@ -853,10 +908,10 @@ The Microsoft Learn module "Work with real-time data in an Eventhouse in Microso
   </TabItem>
 </Tabs>
 
-#### Identify and resolve eventstream errors
+#### Identify and resolve Eventstream errors
 
 :::note
-The Microsoft Learn module "Use Eventstream in Microsoft Fabric" also covers this task. It is listed once, under [Process data by using eventstreams](#process-data-by-using-eventstreams) in the skill group Ingest and transform streaming data.
+The Microsoft Learn module "Use Eventstream in Microsoft Fabric" also covers this task. It is listed once, under [Process data by using Eventstream](#process-data-by-using-eventstream) in the skill group Ingest and transform streaming data.
 :::
 
 <Tabs>
@@ -888,6 +943,18 @@ The Microsoft Learn module "Use Eventstream in Microsoft Fabric" also covers thi
   </TabItem>
 </Tabs>
 
+#### Identify and resolve OneLake shortcut errors
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Access OneLake shortcuts in an Apache Spark notebook" href="https://learn.microsoft.com/fabric/onelake/access-onelake-shortcuts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage shortcut connections" href="https://learn.microsoft.com/fabric/onelake/manage-shortcut-connections?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Edit or delete a shortcut" href="https://learn.microsoft.com/fabric/onelake/shortcuts/edit-delete-shortcut?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
 ### Optimize performance
 
 #### Fundamentals
@@ -909,7 +976,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Optimize a lakehouse table
+#### Optimize a Lakehouse table
 
 <Tabs>
   <TabItem label="Documentation">
@@ -956,12 +1023,12 @@ The Microsoft Learn module "Load data into a Microsoft Fabric data warehouse" al
   </TabItem>
 </Tabs>
 
-#### Optimize eventstreams and eventhouses
+#### Optimize Eventstream and Eventhouse
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Use Eventstream in Microsoft Fabric": under [Process data by using eventstreams](#process-data-by-using-eventstreams) in the skill group Ingest and transform streaming data
+- "Use Eventstream in Microsoft Fabric": under [Process data by using Eventstream](#process-data-by-using-eventstream) in the skill group Ingest and transform streaming data
 - "Work with real-time data in an Eventhouse in Microsoft Fabric": under [Choose an appropriate data store](#choose-an-appropriate-data-store) in the skill group Ingest and transform batch data
 :::
 

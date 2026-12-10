@@ -17,7 +17,7 @@ No AI is part of the code. The scripts build prompts and check, verify and merge
 |---------|---------|
 | `core` | Covers the task **as the study guide words it**. |
 | `supporting` | Not in the guide, but part of the job the task belongs to. Needs a `relation` (`prerequisite`, `same-workflow`, `operate`, `deeper`; their meanings are those of `RELATIONS` in `course-format.mjs`, and the prompt is built from them). |
-| `reject` | Everything else, above all **out of scope**: another job role, product area, licensing tier or specialty, however close the keywords look (the model case is AZ-104's "Manage external users" and a page on entitlement management). Also a page that only mentions the keywords, a generic overview, a retired page. |
+| `reject` | Everything else, above all **out of scope**: another job role, product area, licensing tier or specialty, however close the keywords look (the model case is AZ-104's "Manage external users" and a page on entitlement management). Also single-member lookup stubs when a parent guide covers the topic (method overloads, 1-line property/trigger stubs, compiler/analyzer diagnostics, auto-generated object schemas, single report IDs, narrow per-signal telemetry traces outside telemetry analysis), FAQs, hub/landing pages, availability matrices, country-specific localizations, legacy product migrations, loose cross-domain `supporting` module picks, a page that only mentions the keywords, a generic overview, or a retired page. |
 
 These are the two classes of a course pick plus rejection; a rejection is what the rejected list of the course file remembers.
 

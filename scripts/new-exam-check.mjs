@@ -71,8 +71,9 @@
  *     and never counts them toward the "too many new exams" failsafe.
  *   - A "new exam" is a code that is not in the tracker; a "new certification"
  *     is a slug that is not in the tracker (even if it lists no exam yet).
- *   - A new exam is alerted unless its prefix is in IGNORED_PREFIXES (Office/MOS
- *     MO-*, legacy 77-*, 98-*, ...) or it already has a page in
+ *   - A new exam is alerted unless its prefix is in IGNORED_PREFIXES (legacy
+ *     77-*, 98-*, ...), its code is in IGNORED_CODES (the Office 2019 MOS
+ *     exams) or it already has a page in
  *     src/content/docs/<area>/<CODE>.mdx. A prefix that is neither mapped to a
  *     hub area (AREA_BY_PREFIX) nor ignored is a NEW exam family: it is alerted
  *     with a note to map or ignore the prefix, never silenced. New MOS
@@ -349,11 +350,13 @@ import {
   warnLoud as warnWithTitle,
   writeOutput,
 } from "./lib/actions.mjs";
-import { AREA_BY_PREFIX } from "./lib/areas.mjs";
+import { AREA_BY_PREFIX, UNCOVERED_CODES } from "./lib/areas.mjs";
 import { recordGuides } from "./lib/guide-history.mjs";
+import { readSkillsOutline, skillsOutlineLink } from "./lib/skills-outline.mjs";
 import { listOpenIssues, makeGh, readIssueBody } from "./lib/gh.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 import { readExamName } from "../src/utils/exam-name.mjs";
+import { OUTLINE_PREFIXES } from "../src/utils/guide-changes/codes.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -367,10 +370,15 @@ const root = join(__dirname, "..");
 // new exam family and is alerted.
 export { AREA_BY_PREFIX };
 
-// Families the hub deliberately does not cover (Office/MOS and legacy exam
-// numbers): tracked, never alerted. Anything else outside AREA_BY_PREFIX is
-// news: a new family such as AB- or GH- once was.
-export const IGNORED_PREFIXES = new Set(["MO", "77", "98", "70", "62"]);
+// Families the hub deliberately does not cover (legacy exam numbers): tracked,
+// never alerted. Anything else outside AREA_BY_PREFIX is news: a new family such
+// as AB- or GH- once was.
+export const IGNORED_PREFIXES = new Set(["77", "98", "70", "62"]);
+
+// Single exams of a covered family that the hub deliberately does not cover
+// (the Office 2019 MOS exams, UNCOVERED_CODES of scripts/lib/areas.mjs):
+// tracked, never alerted, never reported as an exam without a hub page.
+export const IGNORED_CODES = UNCOVERED_CODES;
 
 const CONCURRENCY = 2;
 const MAX_LISTING_PAGES = 10;
@@ -663,9 +671,9 @@ export function areaForCode(code) {
   return AREA_BY_PREFIX[code.split("-")[0]] ?? null;
 }
 
-/** True for the families the hub deliberately skips (MO-*, 77-*, ...). */
+/** True for the families (77-*, ...) and single exams (MO-100, ...) the hub deliberately skips. */
 export function isIgnoredCode(code) {
-  return IGNORED_PREFIXES.has(code.split("-")[0]);
+  return IGNORED_PREFIXES.has(code.split("-")[0]) || IGNORED_CODES.has(code);
 }
 
 /** A family that is neither mapped to a hub area nor ignored: new, needs a decision. */
@@ -685,9 +693,20 @@ export function certificationUrl(slug) {
   return `${PUBLIC_BASE}/credentials/certifications/${slug}/${TRACKING}`;
 }
 
-/** The study guide in the repo's URL form (no locale, tracking parameter kept). */
+// Families whose exams have an exam skills outline in place of a study guide
+// (OUTLINE_PREFIXES, src/utils/guide-changes/codes.mjs): the outline is read like
+// a study guide (scripts/lib/skills-outline.mjs).
+export { OUTLINE_PREFIXES };
+
+// The skills outline found for each such exam this run: code -> PDF address.
+const outlineUrls = new Map();
+
+/** The study guide in the repo's URL form (no locale, tracking parameter kept), or the exam's skills outline. */
 export function studyGuideUrl(code) {
-  return `${PUBLIC_BASE}/credentials/certifications/resources/study-guides/${code.toLowerCase()}${TRACKING}`;
+  return (
+    outlineUrls.get(code) ??
+    `${PUBLIC_BASE}/credentials/certifications/resources/study-guides/${code.toLowerCase()}${TRACKING}`
+  );
 }
 
 function hubPagePath(code) {
@@ -740,7 +759,7 @@ async function fetchText(
   cfg,
   url,
   deadline = null,
-  { headers = {}, notModified = false } = {},
+  { headers = {}, notModified = false, binary = false } = {},
 ) {
   let status;
   let error;
@@ -771,7 +790,9 @@ async function fetchText(
         return {
           ok: true,
           status: response.status,
-          text: await response.text(),
+          ...(binary
+            ? { bytes: Buffer.from(await response.arrayBuffer()) }
+            : { text: await response.text() }),
           url: response.url,
           lastModified: response.headers.get("last-modified") ?? "",
         };
@@ -2048,8 +2069,19 @@ function guideNotices(source, headings, blocks) {
  * section (notices alone do not make a guide), comes back with ok=false and
  * nothing to hash.
  */
+// For a time (copies the Internet Archive saved in 2025 and in the first half of 2026) Learn wrapped each heading
+// in <div class="heading-wrapper">, with its anchor link. contentEnd reads the wrapper's closing </div> as the end
+// of the section, which kept the heading and nothing under it; unwrapping first reads both markups alike.
+const HEADING_WRAPPER_RE =
+  /<div\b[^>]*\bclass\s*=\s*["'](?:[^"']*\s)?heading-wrapper(?:\s[^"']*)?["'][^>]*>\s*((?:<a\b[^>]*>[\s\S]*?<\/a>\s*)?<h([1-6])\b[\s\S]*?<\/h\2\s*>)\s*<\/div\s*>/gi;
+
+/** The page with every heading taken out of its heading-wrapper div. */
+export function unwrapHeadings(html) {
+  return html.replace(HEADING_WRAPPER_RE, (_whole, inner) => inner);
+}
+
 export function parseStudyGuide(html, code) {
-  const source = String(html ?? "");
+  const source = unwrapHeadings(String(html ?? ""));
   const named = parseExamNameFromTitle(source, code);
   const updatedAt =
     metaTags(source)
@@ -2559,22 +2591,29 @@ export function applyGuideResults({
  * `ifModifiedSince` makes it a conditional request; "notModified" is the 304.
  */
 async function readStudyGuide(cfg, code, ifModifiedSince, deadline) {
+  const outline = outlineUrls.get(code);
   const response = await fetchText(
     cfg,
-    `${cfg.baseUrl}/en-us/credentials/certifications/resources/study-guides/${code.toLowerCase()}`,
+    outline ??
+      `${cfg.baseUrl}/en-us/credentials/certifications/resources/study-guides/${code.toLowerCase()}`,
     deadline,
-    ifModifiedSince
-      ? {
-          headers: { "If-Modified-Since": ifModifiedSince },
-          notModified: true,
-        }
-      : {},
+    {
+      binary: Boolean(outline),
+      ...(ifModifiedSince
+        ? {
+            headers: { "If-Modified-Since": ifModifiedSince },
+            notModified: true,
+          }
+        : {}),
+    },
   );
   if (response.notModified) return { code, status: "notModified" };
   if (!response.ok) {
     return { code, status: "failed", reason: describeFailure(response) };
   }
-  const guide = parseStudyGuide(response.text, code);
+  const guide = outline
+    ? readSkillsOutline(response.bytes, code)
+    : parseStudyGuide(response.text, code);
   return guide.ok
     ? {
         code,
@@ -2582,6 +2621,48 @@ async function readStudyGuide(cfg, code, ifModifiedSince, deadline) {
         guide: { ...guide, lastModified: response.lastModified },
       }
     : { code, status: "unparsed", reason: guide.reason };
+}
+
+/**
+ * The exams of OUTLINE_PREFIXES that have a hub page and no study guide in the
+ * sitemap: their Learn exam page (it redirects to the certification page for
+ * some) links the skills outline, which then counts as the exam's guide. An
+ * outline has no sitemap date (""), like a guide whose sitemap entry has no
+ * <lastmod>: the conditional request on the PDF's Last-Modified decides whether
+ * it is read in full. A page that cannot be read, or
+ * that links no outline, leaves the exam out for this run (its record stays as
+ * it was) and says so in the log.
+ */
+async function findSkillsOutlines(cfg, sitemap, deadline) {
+  const found = [];
+  for (const code of listHubCodes(cfg)) {
+    if (!OUTLINE_PREFIXES.has(code.split("-")[0]) || sitemap.guides.has(code))
+      continue;
+    if (deadline.expired()) break;
+    await sleep(cfg.fetchDelayMs);
+    const page = await fetchText(
+      cfg,
+      `${cfg.baseUrl}/en-us/credentials/certifications/exams/${code.toLowerCase()}/`,
+      deadline,
+    );
+    if (!page.ok) {
+      console.log(
+        `${code}: the exam page could not be read (${describeFailure(page)}); its skills outline is not checked this run.`,
+      );
+      continue;
+    }
+    const link = skillsOutlineLink(page.text, page.url || cfg.baseUrl);
+    if (!link) {
+      console.log(`${code}: the exam page links no skills outline.`);
+      continue;
+    }
+    outlineUrls.set(code, link);
+    sitemap.guides.set(code, "");
+    found.push(code);
+  }
+  if (found.length)
+    console.log(`Skills outlines found for ${found.join(", ")}.`);
+  return found;
 }
 
 /**
@@ -5486,6 +5567,7 @@ async function main(cfg) {
   let guideRun = null;
   if (sitemap) {
     try {
+      await findSkillsOutlines(cfg, sitemap, guideDeadline);
       guideRun = await checkStudyGuides(cfg, {
         sitemap,
         previous,
@@ -5516,7 +5598,10 @@ async function main(cfg) {
   );
 
   if (silent) {
-    const inScope = next.exams.filter((exam) => areaForCode(exam.code));
+    // An exam the hub skips on purpose (IGNORED_CODES, the Office 2019 MOS exams) is not missing a page.
+    const inScope = next.exams.filter(
+      (exam) => areaForCode(exam.code) && !isIgnoredCode(exam.code),
+    );
     const uncovered = inScope.filter((exam) => !hubPage(exam.code));
     const unmappedFamilies = next.exams.filter((exam) =>
       isUnmappedFamily(exam.code),

@@ -576,3 +576,40 @@ test("input problems exit 2: usage, no course file, no stored guide, no Learn da
   );
   assert.match(down.err.join("\n"), /Cannot load the inputs: .* HTTP 503/);
 });
+
+test("course-status prefers .course-runs/learnsync over ../learnsync when LEARNSYNC_DIR is unset", async () => {
+  const w = world();
+  // poison ../learnsync (w.dir) with an empty module list so reading it would mark the course stale
+  writeFileSync(
+    join(w.dir, "data", "learn-catalog.json"),
+    JSON.stringify({ modules: [] }),
+  );
+  // put the fresh catalog in .course-runs/learnsync inside the repo root
+  const localDir = join(w.root, ".course-runs", "learnsync", "data");
+  mkdirSync(localDir, { recursive: true });
+  writeFileSync(
+    join(localDir, "learn-catalog.json"),
+    JSON.stringify({ modules: w.inputs.modules }),
+  );
+  writeFileSync(
+    join(localDir, "learn-content.json"),
+    JSON.stringify({ learningPaths: w.inputs.learningPaths }),
+  );
+  writeFileSync(
+    join(localDir, "module-links.json"),
+    JSON.stringify(w.inputs.moduleLinks),
+  );
+  const c = capture();
+  assert.equal(
+    await main(["GH-900"], {
+      root: w.root,
+      env: {},
+      fetchImpl: w.fetchImpl,
+      log: c.log,
+      error: c.error,
+    }),
+    0,
+    c.err.join("\n"),
+  );
+  assert.deepEqual(c.out, ["GH-900: CURRENT"]);
+});

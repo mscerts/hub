@@ -122,7 +122,9 @@ export const DEFAULTS = Object.freeze({
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const lower = (s) => String(s ?? "").toLowerCase();
 
-// Documentation families are the first two path segments; these roots name the service one level deeper.
+// Documentation families are the first two path segments; DEEP_ROOTS name the service one level deeper,
+// SUBDIR_ROOTS split only subdirectory sub-areas (4+ segments so flat functional articles stay together),
+// and FOUR_SEGMENT_ROOTS separate distinct role subtrees such as dev-itpro/developer vs dev-itpro/administration.
 const DEEP_ROOTS = new Set([
   "/cli/azure",
   "/rest/api",
@@ -130,12 +132,20 @@ const DEEP_ROOTS = new Set([
   "/azure/templates",
   "/azure/developer",
 ]);
+const SUBDIR_ROOTS = new Set(["/dynamics365/business-central"]);
+const FOUR_SEGMENT_ROOTS = new Set(["/dynamics365/business-central/dev-itpro"]);
 
 /** The documentation family of a Learn path: `/azure/virtual-network/x/y` -> `/azure/virtual-network`. */
 export function docFamily(path) {
   const parts = String(path).split("/").filter(Boolean);
   if (parts.length === 0) return "/";
   const two = `/${parts.slice(0, 2).join("/")}`;
+  if (parts.length >= 5) {
+    const three = `/${parts.slice(0, 3).join("/")}`;
+    if (FOUR_SEGMENT_ROOTS.has(three)) return `/${parts.slice(0, 4).join("/")}`;
+  }
+  if (parts.length >= 4 && SUBDIR_ROOTS.has(two))
+    return `/${parts.slice(0, 3).join("/")}`;
   if (parts.length > 2 && DEEP_ROOTS.has(two))
     return `/${parts.slice(0, 3).join("/")}`;
   return two;
@@ -442,6 +452,37 @@ export function buildPools({
   return pools;
 }
 
+/** Auto-generated leaf API/object/diagnostic/report lookup stubs that do not serve as study material. */
+export function isReferenceStub(path) {
+  const p = String(path ?? "");
+  return (
+    /\/dynamics365\/business-central\/application\/(base-application|system-application|system)\//i.test(
+      p,
+    ) ||
+    /\/methods-auto\/[^/]+\/.+-(method|option)$/i.test(p) ||
+    /\/triggers-auto\/.+-trigger$/i.test(p) ||
+    /\/dev-itpro\/developer\/(analyzers|diagnostics|avs-diagnostics)\/(diagnostic-al\d+|diagnostic-avs\d+|(codecop|appsourcecop|pertenantextensioncop|uicop)-)/i.test(
+      p,
+    ) ||
+    /\/dynamics365\/business-central\/reports\/report-\d+$/i.test(p)
+  );
+}
+
+/** Country- or region-specific localization documentation (excluding global localization guides). */
+export function isCountryLocalization(path) {
+  return /\/(localfunctionality|localizations)\/(?!global\/)/i.test(
+    String(path ?? ""),
+  );
+}
+
+/** Frequently asked questions pages that belong outside study courses. */
+export function isFaqPage(path, title) {
+  return (
+    /(^|[-/])faqs?([-/.]|$)/i.test(String(path ?? "")) ||
+    /\b(faq|faqs|frequently asked questions)\b/i.test(String(title ?? ""))
+  );
+}
+
 /** The hard filters. Returns the reason a page is dropped, or null. */
 export function hardFilter({ kind, path, title }, pools) {
   if (/^\/[a-z]{2}-[a-z]{2}(\/|$)/i.test(path) || nonLatinShare(title) > 0.3)
@@ -457,6 +498,9 @@ export function hardFilter({ kind, path, title }, pools) {
     if (pools.docPaths && !pools.docPaths.has(path)) return "not-in-cache";
     if (pools.movedFrom.has(path)) return "moved";
     if (pools.boilerplate.has(path)) return "boilerplate";
+    if (isReferenceStub(path)) return "reference-stub";
+    if (isCountryLocalization(path)) return "localization";
+    if (isFaqPage(path, title)) return "faq";
   }
   return null;
 }

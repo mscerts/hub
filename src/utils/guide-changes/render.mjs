@@ -514,7 +514,31 @@ function historyEntries(history) {
     const label = v.asOf
       ? `skills measured as of ${prettyDate(v.asOf)}`
       : "no date stated";
-    if (index === 0) {
+    if (v.archived) {
+      // A version read from a copy of Microsoft's page that the Internet Archive saved: its day is the day the
+      // copy was saved, not the day Microsoft published it.
+      const copy = `<p>From a <a href="${esc(v.archived)}" target="_blank" rel="noopener">copy of Microsoft's page</a> that the Internet Archive saved on ${prettyDate(v.firstSeen)}.</p>`;
+      if (index === 0) {
+        const tree = parseGuide(v.lines);
+        const counts = tree.ok
+          ? `<p>${tree.stats.domains} domains, ${tree.stats.groups} skill groups, ${tree.stats.tasks} skills.</p>`
+          : "";
+        entries.push({
+          day: v.firstSeen,
+          order: v.n * 10,
+          summary: `<strong>${prettyDate(v.firstSeen)}</strong>: oldest version we have (${label}).`,
+          body: `${copy}${counts}`,
+        });
+      } else {
+        const d = describe(versions[index - 1].lines, v.lines);
+        entries.push({
+          day: v.firstSeen,
+          order: v.n * 10,
+          summary: `<strong>${prettyDate(v.firstSeen)}</strong>: a new version (${label}) was on Microsoft's page.${d.summary ? ` ${esc(d.summary)}` : ""}`,
+          body: `${copy}${detail(d)}`,
+        });
+      }
+    } else if (index === 0) {
       const tree = parseGuide(v.lines);
       const counts = tree.ok
         ? `${tree.stats.domains} domains, ${tree.stats.groups} skill groups, ${tree.stats.tasks} skills.`
@@ -543,11 +567,16 @@ function historyEntries(history) {
         : "new version published, no date stated";
       const earlier =
         v.asOf && versions[index - 1].asOf && v.asOf < versions[index - 1].asOf;
+      // The first version we recorded ourselves after versions from the Internet Archive: we only know it was
+      // published between the last saved copy and the day we first saw it.
+      const afterArchive = versions[index - 1].archived
+        ? `<p>The version before it comes from a copy of Microsoft's page saved on ${prettyDate(versions[index - 1].firstSeen)}, and we first saw this one on ${prettyDate(v.firstSeen)}, so Microsoft published it at some point between the two.</p>`
+        : "";
       entries.push({
         day: v.firstSeen,
         order: v.n * 10,
         summary: `<strong>${prettyDate(v.firstSeen)}</strong>: ${when}.${d.summary ? ` ${esc(d.summary)}` : ""}`,
-        body: `${earlier ? "<p>Microsoft's page now shows a version whose date is earlier than the one we had recorded. We treat the page as the source of truth, so the version on it is the current one.</p>" : ""}${detail(d)}`,
+        body: `${afterArchive}${earlier ? "<p>Microsoft's page now shows a version whose date is earlier than the one we had recorded. We treat the page as the source of truth, so the version on it is the current one.</p>" : ""}${detail(d)}`,
       });
     }
     (v.corrections ?? []).forEach((c, i) => {
@@ -568,7 +597,10 @@ function historyEntries(history) {
 
 function historyTab(history) {
   const first = history.versions[0];
-  const intro = `<p>Every recorded change to this study guide, newest first. We started recording on ${prettyDate(first.firstSeen)}; earlier history is not available yet.</p>`;
+  const ownFirst = history.versions.find((v) => !v.archived) ?? first;
+  const intro = first.archived
+    ? `<p>Every recorded change to this study guide, newest first. We started recording on ${prettyDate(ownFirst.firstSeen)}. The versions before that come from copies of Microsoft's page that the Internet Archive saved, dated by the day a copy was saved; earlier history is not available.</p>`
+    : `<p>Every recorded change to this study guide, newest first. We started recording on ${prettyDate(first.firstSeen)}; earlier history is not available yet.</p>`;
   const entries = historyEntries(history);
   const list = entries
     .map(
@@ -610,6 +642,13 @@ function changesTab(history, st) {
     note = effective
       ? `<p><strong>Microsoft's page itself lists the version before this one.</strong> The change took effect on ${prettyDate(effective.date)}, which is before we started recording. The differences are below for reference.</p>`
       : "<p><strong>Microsoft's page itself lists the version before this one</strong>, but states no date for the change. The differences are below for reference.</p>";
+  } else if (
+    effective.basis === "seen" &&
+    (pair.from.archived || pair.to.archived)
+  ) {
+    note = pair.to.archived
+      ? `<p><strong>A copy of Microsoft's page that the Internet Archive saved on ${prettyDate(pair.to.firstSeen)} shows the new version.</strong> Microsoft states no effective date for it, and the copy before it was saved on ${prettyDate(pair.from.firstSeen)}.</p>`
+      : `<p><strong>The study guide changed between ${prettyDate(pair.from.firstSeen)} and ${prettyDate(pair.to.firstSeen)}.</strong> The older version comes from a copy of Microsoft's page that the Internet Archive saved on ${prettyDate(pair.from.firstSeen)}, and we first saw the new one on ${prettyDate(pair.to.firstSeen)}.${pair.to.asOf ? "" : " Microsoft states no effective date for the new version."}</p>`;
   } else if (effective.basis === "seen") {
     note = `<p><strong>We saw the study guide change on ${prettyDate(effective.date)}.</strong>${pair.to.asOf ? "" : " Microsoft states no effective date for the new version, and it is already on Microsoft's page."}${change.regressed ? ` Microsoft's page now shows a version dated ${prettyDate(pair.to.asOf)}, earlier than the ${prettyDate(pair.from.asOf)} version it replaced. We treat the page as the source of truth, so the new version is the current one.` : ""}</p>`;
   } else {
@@ -1084,10 +1123,13 @@ export function buildChangePage(
       html: `<p>Applies to exams taken from ${prettyDate(st.upcoming.asOf)}. First seen on ${prettyDate(st.upcoming.firstSeen)}. This is the version on Microsoft's page today.</p>${plainDoc(st.upcoming.lines)}`,
     });
   if (st.previous) {
+    const next = st.current ?? st.upcoming;
     const intro =
       st.previousSource === "onPage"
         ? `The version Microsoft's page lists as "prior to ${st.previous.asOf ? prettyDate(st.previous.asOf) : "the current version"}".`
-        : `${st.previous.asOf ? `Dated ${prettyDate(st.previous.asOf)}. ` : ""}First recorded on ${prettyDate(st.previous.firstSeen)}; replaced on ${prettyDate((st.current ?? st.upcoming).firstSeen)}.`;
+        : st.previous.archived
+          ? `${st.previous.asOf ? `Dated ${prettyDate(st.previous.asOf)}. ` : ""}From a <a href="${esc(st.previous.archived)}" target="_blank" rel="noopener">copy of Microsoft's page</a> that the Internet Archive saved on ${prettyDate(st.previous.firstSeen)}; ${next.archived ? "a copy saved" : "we first saw the next version"} on ${prettyDate(next.firstSeen)}${next.archived ? " shows the next version" : ""}.`
+          : `${st.previous.asOf ? `Dated ${prettyDate(st.previous.asOf)}. ` : ""}First recorded on ${prettyDate(st.previous.firstSeen)}; replaced on ${prettyDate(next.firstSeen)}.`;
     tabs.push({
       label: "Previous",
       html: `<p>${intro}</p>${plainDoc(st.previous.lines)}`,

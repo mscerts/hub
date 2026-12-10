@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import test from "node:test";
 import { EXAM_AREAS } from "../../scripts/lib/areas.mjs";
@@ -19,6 +19,7 @@ function examPages() {
   const pages = [];
   for (const area of EXAM_AREAS) {
     const dir = join(root, "src", "content", "docs", area);
+    if (!existsSync(dir)) continue;
     for (const name of readdirSync(dir)) {
       const code = name.match(/^([A-Z]{2,3}-\d{3})\.mdx$/)?.[1];
       if (!code) continue;

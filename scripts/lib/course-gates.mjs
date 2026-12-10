@@ -782,6 +782,281 @@ export function answersFromReview(code, numbered, drop, { note = "" } = {}) {
   };
 }
 
+/** Count how many numbered review picks carry an out-of-scope flag (other-role, other-sub-product, licensing-tier). */
+export function countOutOfScopeReviewMarks(numbered) {
+  let count = 0;
+  for (const m of numbered ?? []) {
+    const hasFlag = (m.flags ?? []).some((f) => OUT_OF_SCOPE_FLAGS.includes(f));
+    const hasReason = (m.reasons ?? []).some((r) =>
+      OUT_OF_SCOPE_FLAGS.some((f) => r.includes(f)),
+    );
+    if (hasFlag || hasReason) count++;
+  }
+  return count;
+}
+
+/**
+ * Build a queue file that rejects one or more target paths across EVERY task where the gated file accepted or
+ * queued them (so dropping an unsuitable page cannot bounce back onto a sibling task at the next build).
+ * Already-rejected pairs in `existing` are skipped unless `replace` is true.
+ */
+export function answersForTargetDrop(
+  code,
+  gated,
+  targets,
+  { note = "", existing = null, replace = false } = {},
+) {
+  const wanted = new Set(Array.isArray(targets) ? targets : [targets]);
+  const existingMap = new Map(
+    (existing?.decisions ?? []).map((d) => [pairKey(d.task, d.target), d]),
+  );
+  const items = [];
+  const seen = new Set();
+  let skippedExisting = 0;
+  for (const item of gated?.items ?? []) {
+    const path = item.target?.path;
+    if (!wanted.has(path)) continue;
+    if (!["accept", "queue"].includes(item.gate?.decision)) continue;
+    const key = pairKey(item.task.key, path);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const prev = existingMap.get(key);
+    if (prev && prev.decision === "reject" && !replace) {
+      skippedExisting++;
+      continue;
+    }
+    items.push({
+      id: `d${String(items.length + 1).padStart(3, "0")}`,
+      task: item.task.key,
+      target: { kind: item.target.kind, path },
+      proposal: { verdict: "reject" },
+      decision: "reject",
+      class: null,
+      relation: null,
+      excludeFamily: false,
+      note: present(note)
+        ? note.trim()
+        : "rejected across all tasks by the maintainer",
+    });
+  }
+  return {
+    queue: {
+      schemaVersion: GATES_SCHEMA_VERSION,
+      kind: "queue",
+      code,
+      items,
+    },
+    matchedTasks: items.length,
+    skippedExisting,
+  };
+}
+
+/**
+ * Render a compact, domain-grouped Markdown audit sheet of every accepted non-hands-on pick and every queued item
+ * in a gated file, enriched with optional built-course placement (`SHOWN` vs `dedup->...`), bare/heavy task
+ * warnings, and batch evidence snippets (`evidenceByPair`: Map<"<task>|<path>", evidence[]>).
+ */
+export function formatAuditSheet({
+  code,
+  gated,
+  course = null,
+  evidenceByPair = null,
+  heavyTaskThreshold = 20,
+}) {
+  const targetTasks = new Map();
+  const byTaskAcc = new Map();
+  const byTaskQ = new Map();
+  let totalAcc = 0;
+  let totalQ = 0;
+  for (const item of gated?.items ?? []) {
+    if (item.gate?.decision === "accept" && item.gate.via !== "hands-on") {
+      totalAcc++;
+      const p = item.target.path;
+      if (!targetTasks.has(p)) targetTasks.set(p, []);
+      targetTasks.get(p).push(item.task.key);
+      const list = byTaskAcc.get(item.task.key) ?? [];
+      list.push(item);
+      byTaskAcc.set(item.task.key, list);
+    } else if (item.gate?.decision === "queue") {
+      totalQ++;
+      const list = byTaskQ.get(item.task.key) ?? [];
+      list.push(item);
+      byTaskQ.set(item.task.key, list);
+    }
+  }
+
+  const shownAt = new Map();
+  const bareTasks = [];
+  const heavyTasks = [];
+  const sections = [];
+  if (course?.domains?.length) {
+    for (const dom of course.domains) {
+      const domEntry = { title: dom.title, groups: [] };
+      for (const grp of dom.groups ?? []) {
+        const groupKey = grp.tasks?.[0]?.key
+          ? grp.tasks[0].key.split("/").slice(0, 2).join("/")
+          : grp.title;
+        const fKey = `${groupKey}/@foundations`;
+        for (const f of grp.foundations ?? []) shownAt.set(f.target.path, fKey);
+        const tasks = [
+          { key: fKey, text: "@foundations (Fundamentals)" },
+          ...(grp.tasks ?? []).map((t) => ({ key: t.key, text: t.text })),
+        ];
+        for (const t of grp.tasks ?? []) {
+          for (const p of t.picks ?? []) shownAt.set(p.target.path, t.key);
+          const count = (t.picks ?? []).length;
+          const hasOverlap =
+            (t.overlaps ?? []).length > 0 || (t.docOverlaps ?? []).length > 0;
+          if (count === 0 && !hasOverlap)
+            bareTasks.push({ group: grp.title, text: t.text, key: t.key });
+          else if (count > heavyTaskThreshold)
+            heavyTasks.push({
+              group: grp.title,
+              text: t.text,
+              key: t.key,
+              count,
+            });
+        }
+        domEntry.groups.push({ title: grp.title, groupKey, tasks });
+      }
+      sections.push(domEntry);
+    }
+  } else {
+    const groups = new Map();
+    for (const item of gated?.items ?? []) {
+      if (
+        !(item.gate?.decision === "accept" && item.gate.via !== "hands-on") &&
+        item.gate?.decision !== "queue"
+      )
+        continue;
+      const gKey = item.task.key.split("/").slice(0, 2).join("/");
+      if (!groups.has(gKey))
+        groups.set(gKey, {
+          title: item.task.group || gKey,
+          groupKey: gKey,
+          tasks: new Map(),
+        });
+      groups.get(gKey).tasks.set(item.task.key, item.task.text);
+    }
+    sections.push({
+      title: code,
+      groups: [...groups.values()].map((g) => ({
+        title: g.title,
+        groupKey: g.groupKey,
+        tasks: [...g.tasks.entries()]
+          .sort((a, b) => byText(a[0], b[0]))
+          .map(([key, text]) => ({ key, text })),
+      })),
+    });
+  }
+
+  const lines = [
+    `# ${code} Course Audit Sheet`,
+    "",
+    `- Accepted non-hands-on pairs: **${totalAcc}** (${targetTasks.size} unique targets)`,
+    `- Unresolved queue items: **${totalQ}**`,
+  ];
+  if (course) {
+    lines.push(
+      `- Bare tasks (0 picks, 0 overlaps): **${bareTasks.length}**`,
+      `- Heavy tasks (>${heavyTaskThreshold} picks): **${heavyTasks.length}**`,
+    );
+    if (bareTasks.length) {
+      lines.push("", "## Bare tasks");
+      for (const t of bareTasks)
+        lines.push(`- ${t.group} > ${t.text} (\`${t.key}\`)`);
+    }
+    if (heavyTasks.length) {
+      lines.push("", `## Heavy tasks (>${heavyTaskThreshold} picks)`);
+      for (const t of heavyTasks.sort((a, b) => b.count - a.count))
+        lines.push(
+          `- **${t.count} picks**: ${t.group} > ${t.text} (\`${t.key}\`)`,
+        );
+    }
+  }
+
+  let seq = 0;
+  for (const dom of sections) {
+    lines.push("", `## Domain: ${dom.title}`);
+    for (const grp of dom.groups) {
+      lines.push("", `### Group: ${grp.title} (${grp.groupKey})`);
+      for (const task of grp.tasks) {
+        const acc = (byTaskAcc.get(task.key) ?? []).sort((a, b) =>
+          byText(a.target.path, b.target.path),
+        );
+        const qs = (byTaskQ.get(task.key) ?? []).sort((a, b) =>
+          byText(a.target.path, b.target.path),
+        );
+        if (acc.length === 0 && qs.length === 0) continue;
+        lines.push(
+          "",
+          `#### ${task.text} [${task.key}] (acc=${acc.length}, queue=${qs.length})`,
+        );
+        for (const item of acc) {
+          seq++;
+          const ev =
+            evidenceByPair?.get(pairKey(task.key, item.target.path)) ?? [];
+          const desc =
+            ev.find((e) => e.where === "page description")?.text ??
+            ev
+              .filter((e) => e.where === "unit title")
+              .slice(0, 6)
+              .map((e) => e.text)
+              .join(" | ");
+          const where = course
+            ? shownAt.get(item.target.path) === task.key
+              ? "SHOWN"
+              : `dedup->${shownAt.get(item.target.path)?.split("/").pop() ?? "none"}`
+            : "ACCEPTED";
+          const multi =
+            (targetTasks.get(item.target.path)?.length ?? 0) > 1
+              ? ` [x${targetTasks.get(item.target.path).length} tasks]`
+              : "";
+          const reviewTag =
+            item.judge?.confidence === "low" ||
+            (item.flags ?? []).some((f) => OUT_OF_SCOPE_FLAGS.includes(f))
+              ? " *WAS_REVIEW*"
+              : "";
+          const cls =
+            item.gate.class +
+            (item.gate.relation ? `/${item.gate.relation}` : "");
+          const flagsStr = (item.flags ?? []).length
+            ? ` flags=${item.flags.join(",")}`
+            : "";
+          lines.push(
+            `- [A${seq}] (${where}${multi}${reviewTag}) [${cls}|${item.source}|${item.judge?.confidence ?? "?"}${flagsStr}] ${item.target.path}`,
+            `  Title: ${item.title}`,
+            `  Why: ${item.judge?.why ?? ""}`,
+          );
+          if (desc) lines.push(`  Desc/Units: ${desc.slice(0, 260)}`);
+        }
+        for (const item of qs) {
+          seq++;
+          const ev =
+            evidenceByPair?.get(pairKey(task.key, item.target.path)) ?? [];
+          const desc =
+            ev.find((e) => e.where === "page description")?.text ??
+            ev
+              .filter((e) => e.where === "unit title")
+              .slice(0, 6)
+              .map((e) => e.text)
+              .join(" | ");
+          const flagsStr = (item.flags ?? []).length
+            ? ` flags=${item.flags.join(",")}`
+            : "";
+          lines.push(
+            `- [Q${seq}] (QUEUE low-reject) [${item.source}|${item.judge?.confidence ?? "?"}${flagsStr}] ${item.target.path}`,
+            `  Title: ${item.title}`,
+            `  JudgeRejWhy: ${item.judge?.why ?? ""}`,
+          );
+          if (desc) lines.push(`  Desc/Units: ${desc.slice(0, 260)}`);
+        }
+      }
+    }
+  }
+  return `${lines.join("\n")}\n`;
+}
+
 /** Days since an ISO timestamp or day, or null when it is not one. */
 export function ageInDays(stamp, today) {
   if (!present(stamp)) return null;

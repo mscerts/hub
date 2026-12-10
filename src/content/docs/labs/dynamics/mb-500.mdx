@@ -1,0 +1,74 @@
+---
+title: MB-500 Hands-on Labs
+description: "Practice finance and operations development for MB-500: Visual Studio projects, tables, forms, X++ classes, security, reports, data entities and dual-write."
+---
+import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+
+<Tabs>
+  {/* <TabItem label="Applied Skills">
+
+:::note
+Applied Skills on Microsoft Learn are practical, hands-on exercises designed to help users build and demonstrate proficiency in specific technologies or tasks. These small labs focus on solving real-world scenarios, reinforcing learning through direct application of skills, and preparing users for industry roles or certifications.
+:::
+
+  <CardGrid>
+    <LinkCard title="" href="" />
+  </CardGrid>
+  </TabItem> */}
+
+  <TabItem label="Microsoft Learn">
+
+:::note
+Microsoft Learn labs for Dynamics 365 finance and operations apps require you to bring your own environment, including a developer environment for the development exercises.
+:::
+
+  <CardGrid>
+    <LinkCard title="Use the Environment monitoring tool in Lifecycle Services" href="https://learn.microsoft.com/training/modules/performance-monitoring-finance-operations/6-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Set authorization requirements on database tables" href="https://learn.microsoft.com/training/modules/explore-reporting-tools-finance-operations/05-lab/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Set up and work in the finance and operations apps developer environment" href="https://learn.microsoft.com/training/modules/finance-operations-developer-environment/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a project and add an element" href="https://learn.microsoft.com/training/modules/customize-visual-studio-finance-operations/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a base enumeration, add elements, and update properties" href="https://learn.microsoft.com/training/modules/build-edt-enums-finance-operations/4-lab/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a table, add fields, and create field groups" href="https://learn.microsoft.com/training/modules/build-tables-finance-operations/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a form" href="https://learn.microsoft.com/training/modules/build-forms-optimize-finance-operations/9-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Insert records by using a runnable class" href="https://learn.microsoft.com/training/modules/create-classes-finance-operations/5-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a new security role and add duties" href="https://learn.microsoft.com/training/modules/role-security-finance-operations/6-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create and deploy a report" href="https://learn.microsoft.com/training/modules/build-reports-finance-operations/04-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a workspace and add a tile, list, link, and Power BI element" href="https://learn.microsoft.com/training/modules/build-workspaces-finance-operations/5-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Extend an EDT" href="https://learn.microsoft.com/training/modules/explore-extensions-framework-finance-operations/5-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Extend a form and add controls" href="https://learn.microsoft.com/training/modules/extend-elements-finance-operations/4-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a data project and recurring data job" href="https://learn.microsoft.com/training/modules/data-integrations-finance-operations/6-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create a data entity" href="https://learn.microsoft.com/training/modules/external-data-sources-finance-operations/5-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Work with data management in finance and operations apps" href="https://learn.microsoft.com/training/modules/work-data-management-finance-operations/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Build test scripts to test business functionality" href="https://learn.microsoft.com/training/modules/perform-uat-finance-operations/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Work with reports" href="https://learn.microsoft.com/training/modules/work-analytics-reporting-finance-operations/6-exercise-1/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Generate electronic documents for payments" href="https://learn.microsoft.com/training/modules/configure-electronic-reporting-finance-operations/4f-exercise-6/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Get started with Lifecycle Services for finance and operations apps" href="https://learn.microsoft.com/training/modules/get-started-lifecycle-services-finance-operations/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create an extension by using Chain of Command" href="https://learn.microsoft.com/training/modules/develop-object-oriented-code-finance-operations/7-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Create runnable classes in Visual Studio to test code" href="https://learn.microsoft.com/training/modules/apply-basic-performance-optimization-finance-operations/10-exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Configure your data in finance and operations apps" href="https://learn.microsoft.com/training/modules/configure-your-data-dynamics-365-finance-operations-apps/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Install dual-write" href="https://learn.microsoft.com/training/modules/set-up-dual-write-finance-operations/exercise/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Add the Segment column in the Customers V3 (accounts) table map" href="https://learn.microsoft.com/training/modules/extensions-finance-operations-power-platform/exercise-add-segment/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Troubleshoot dual-write integration" href="https://learn.microsoft.com/training/modules/tools-finance-operations-power-platform/exercise-troubleshoot/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Capture a trace" href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/perf-test/trace-trace-tutorial?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Manage secrets with Azure Key Vault" href="https://learn.microsoft.com/training/modules/manage-app-secrets-key-vault/6-exercise-manage-secrets/?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Install the Finance and Operations Provisioning app" href="https://learn.microsoft.com/power-platform/admin/unified-experience/tutorial-install-finance-operations-provisioning-app?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Provision a new environment with an ERP-based template" href="https://learn.microsoft.com/power-platform/admin/unified-experience/tutorial-deploy-new-environment-with-erp-template?WT.mc_id=studentamb_165290" />
+    <LinkCard title="Update the Finance and Operations Provisioning app" href="https://learn.microsoft.com/power-platform/admin/unified-experience/tutorial-update-finance-operations-provisioning-app?WT.mc_id=studentamb_165290" />
+  </CardGrid>
+  </TabItem>
+
+  <TabItem label="Microsoft GitHub">
+
+:::note
+Microsoft GitHub labs are series of labs designed to be used in Microsoft Instructor Lead Trainings delivered by Microsoft Certified Trainers where participants also have access to the environment to perform them. This means that for everyone else, it is necessary to bring your own environment to go through them.
+:::
+
+  <CardGrid>
+    <LinkCard title="Work with trace and import it into the Trace Parser tool" href="https://github.com/MicrosoftLearning/MB-500-Microsoft-Dynamics-365-Finance-and-Operations-Apps-Developer/blob/master/Instructions/Labs/Lab%20-%201%20-%20Work%20with%20trace%20and%20import%20it%20to%20Trace%20Parser.md" />
+    <LinkCard title="Create a data entity with a computed column" href="https://github.com/MicrosoftLearning/MB-500-Microsoft-Dynamics-365-Finance-and-Operations-Apps-Developer/blob/master/Instructions/Labs/Lab%20-%202%20-%20Create%20a%20data%20entity%20with%20a%20computed%20column.md" />
+    <LinkCard title="Implement the SysExtensionSerializer framework" href="https://github.com/MicrosoftLearning/MB-500-Microsoft-Dynamics-365-Finance-and-Operations-Apps-Developer/blob/master/Instructions/Labs/Lab%20-%203%20-%20Implement%20the%20SysExtensionSerializer%20framework.md" />
+    <LinkCard title="Create an aggregate data entity" href="https://github.com/MicrosoftLearning/MB-500-Microsoft-Dynamics-365-Finance-and-Operations-Apps-Developer/blob/master/Instructions/Labs/Lab%20-%204%20-%20Create%20aggregate%20entity.md" />
+    <LinkCard title="Import data using Data Management" href="https://github.com/MicrosoftLearning/MB-500-Microsoft-Dynamics-365-Finance-and-Operations-Apps-Developer/blob/master/Instructions/Labs/Lab%20-%205%20-%20Data%20management.md" />
+  </CardGrid>
+  </TabItem>
+</Tabs>

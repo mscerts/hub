@@ -13,6 +13,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test, { after } from "node:test";
+import { outlineLines, outlinePdf } from "./helpers/outline-pdf.mjs";
 import {
   AREA_BY_PREFIX,
   DRIFT_FAILED_ISSUE_TITLE,
@@ -118,16 +119,25 @@ test("exam codes come from uids and the area comes from the code prefix", () => 
   assert.equal(areaForCode("MS-700"), "microsoft365");
   assert.equal(areaForCode("PL-400"), "power");
   assert.equal(areaForCode("SC-200"), "security");
-  assert.equal(areaForCode("MO-110"), null);
+  assert.equal(areaForCode("MO-110"), "office");
   assert.equal(areaForCode("77-726"), null);
 });
 
 test("ignored families are known-irrelevant; any other unmapped prefix is a new family", () => {
-  for (const code of ["MO-110", "77-726", "98-366", "70-740", "62-193"]) {
+  // The Office 2019 MOS exams are ignored one by one: the hub covers the MOS
+  // exams for Microsoft 365 Apps, so the MO family itself is mapped.
+  for (const code of [
+    "MO-100",
+    "MO-500",
+    "77-726",
+    "98-366",
+    "70-740",
+    "62-193",
+  ]) {
     assert.ok(isIgnoredCode(code), code);
     assert.ok(!isUnmappedFamily(code), code);
   }
-  for (const code of ["AZ-104", "AB-650", "GH-300"]) {
+  for (const code of ["AZ-104", "AB-650", "GH-300", "MO-110", "MO-210"]) {
     assert.ok(!isIgnoredCode(code), code);
     assert.ok(!isUnmappedFamily(code), code);
   }
@@ -979,14 +989,14 @@ test("alert selection skips hub pages, other families and MOS certifications", (
   const scan = {
     certs: new Map([
       ["covered", cert(["AZ-904"])],
-      ["mos", cert(["MO-904"], ["certification", "mos"])],
-      ["office", cert(["MO-905"])],
+      ["mos", cert(["MO-101"], ["certification", "mos"])],
+      ["office", cert(["MO-201"])],
       ["empty", cert([])],
       ["real", cert(["AZ-903"])],
     ]),
   };
   const result = selectAlerts({
-    newExamCodes: ["AZ-903", "AZ-904", "MO-904", "77-900"],
+    newExamCodes: ["AZ-903", "AZ-904", "MO-101", "77-900"],
     newCertSlugs: ["covered", "mos", "office", "empty", "real"],
     scan,
     hubPage: (code) => code === "AZ-904",
@@ -994,7 +1004,7 @@ test("alert selection skips hub pages, other families and MOS certifications", (
   assert.deepEqual(result.alertExams, ["AZ-903"]);
   assert.deepEqual(
     result.silentExams.map((entry) => entry.code),
-    ["AZ-904", "MO-904", "77-900"],
+    ["AZ-904", "MO-101", "77-900"],
   );
   assert.deepEqual(result.alertCerts, ["covered", "empty", "real"]);
   assert.deepEqual(
@@ -1401,6 +1411,22 @@ test("a guide served with CRLF line ends reads exactly like the same guide with 
     assert.deepEqual(crlf.lines, lf.lines, name);
     assert.equal(crlf.hash, lf.hash, name);
   }
+});
+
+test("a guide whose headings sit in heading-wrapper divs (Learn's markup of 2025 and early 2026) reads the same", () => {
+  const html = guideHtml("AZ-901", guideSpec());
+  const wrapped = html.replace(
+    /<(h[23])\b([^>]*\bid="([^"]+)"[^>]*)>([\s\S]*?)<\/\1>/g,
+    (_m, tag, attrs, id, text) =>
+      `<div class="heading-wrapper" data-heading-level="${tag}"><a class="anchor-link docon docon-link" href="#${id}" aria-label="Section titled: ${text}"></a><${tag}${attrs} class="heading-anchor">${text}</${tag}></div>`,
+  );
+  assert.notEqual(wrapped, html);
+  const plain = parseStudyGuide(html, "AZ-901");
+  const read = parseStudyGuide(wrapped, "AZ-901");
+  assert.equal(read.ok, true, read.reason);
+  assert.deepEqual(read.lines, plain.lines);
+  assert.equal(read.hash, plain.hash);
+  assert.ok(read.lines.length > 5);
 });
 
 test("a notice box is hashed wherever the guide text has one, but not under study resources, the change log or in the page chrome", () => {
@@ -3051,7 +3077,8 @@ function baseWorld() {
     );
   }
   certs.push(
-    cert("mos-word-2099", [exam("MO-901", "Word 2099")], {
+    // An Office 2019 MOS exam: the hub ignores it by code (IGNORED_CODES).
+    cert("mos-word-2019", [exam("MO-100", "Word 2019")], {
       layout: "new",
       types: ["mos"],
     }),
@@ -3428,6 +3455,12 @@ async function startLearn(world) {
       }
     }
 
+    // Any other address a test serves itself (the exam page and the skills
+    // outline of a MOS exam): path -> (request, response) => void.
+    if (world.routes?.[url.pathname]) {
+      return world.routes[url.pathname](request, response);
+    }
+
     response.statusCode = 404;
     response.end("not found");
   });
@@ -3595,7 +3628,7 @@ test("a baseline lists what it swallowed in the job summary", async () => {
     assert.match(text, /without a hub page[^\n]*`AZ-902`/);
     assert.doesNotMatch(text, /without a hub page[^\n]*`AZ-901`/); // has a page
     assert.match(text, /neither maps nor ignores[^\n]*`CP-901`/);
-    assert.doesNotMatch(text, /`77-901`|`MO-901`/); // ignored families
+    assert.doesNotMatch(text, /`77-901`|`MO-100`/); // ignored families and codes
     assert.doesNotMatch(text, INTERNAL_WORDS);
   } finally {
     await learn.close();
@@ -3934,17 +3967,17 @@ test("exams that already have a hub page are tracked without an alert", async ()
   }
 });
 
-test("Office and legacy exams are tracked but never alerted", async () => {
+test("Office 2019 and legacy exams are tracked but never alerted", async () => {
   const { world, learn, box } = await baselined();
   try {
     world.certs.push(
-      cert("mos-excel-2099", [exam("MO-950", "Excel 2099")], {
+      cert("mos-excel-2019", [exam("MO-200", "Excel 2019")], {
         layout: "new",
         types: ["mos"],
       }),
     );
     world.certs.push(
-      cert("office-other", [exam("MO-951", "Other")], { layout: "new" }),
+      cert("office-other", [exam("MO-201", "Other")], { layout: "new" }),
     );
     world.standalone.push(exam("98-950", "Old Thing"));
     const result = await runMonitor(box, learn);
@@ -3953,7 +3986,7 @@ test("Office and legacy exams are tracked but never alerted", async () => {
     assert.equal(result.outputs.baseline_updated, "true");
     assert.equal(await exists(box.report), false);
     const codes = (await readTracker(box)).exams.map((e) => e.code);
-    for (const code of ["MO-950", "MO-951", "98-950"])
+    for (const code of ["MO-200", "MO-201", "98-950"])
       assert.ok(codes.includes(code), code);
   } finally {
     await learn.close();
@@ -4069,11 +4102,12 @@ test("only exams that would be alerted count toward MAX_NEW_EXAMS: a bunch of Of
   const { world, learn, box } = await baselined();
   try {
     const before = (await readTracker(box)).exams.length;
-    // 20 Office certifications with an MO exam each, 3 legacy exams and 5 exams
-    // that already have a hub page: 28 new exams, none of them alerted.
+    // 20 MOS certifications with an exam of an ignored family each, 3 legacy
+    // exams and 5 exams that already have a hub page: 28 new exams, none of
+    // them alerted.
     for (let i = 0; i < 20; i++) {
       world.certs.push(
-        cert(`mos-app-${i}`, [exam(`MO-9${i + 10}`, `Office ${i}`)], {
+        cert(`mos-app-${i}`, [exam(`62-9${i + 10}`, `Office ${i}`)], {
           layout: "new",
           types: ["mos"],
         }),
@@ -4100,7 +4134,7 @@ test("only exams that would be alerted count toward MAX_NEW_EXAMS: a bunch of Of
     // Every one of them is tracked, and the report names the real one only.
     const tracker = await readTracker(box);
     assert.equal(tracker.exams.length, before + 29);
-    for (const code of ["MO-910", "MO-929", "98-902", "70-901", "AZ-955"]) {
+    for (const code of ["62-910", "62-929", "98-902", "70-901", "AZ-955"]) {
       assert.ok(
         tracker.exams.some((entry) => entry.code === code),
         code,
@@ -4108,9 +4142,9 @@ test("only exams that would be alerted count toward MAX_NEW_EXAMS: a bunch of Of
     }
     assert.doesNotMatch(
       await readFile(box.report, "utf8"),
-      /MO-9|98-90|70-90|AZ-95/,
+      /62-9|98-90|70-90|AZ-95/,
     );
-    assert.match(result.stdout, /New exam MO-910 tracked without an alert/);
+    assert.match(result.stdout, /New exam 62-910 tracked without an alert/);
 
     // The exams that would be alerted still count: five of them are over a
     // limit of three, however many Office exams arrive next to them.
@@ -4119,7 +4153,7 @@ test("only exams that would be alerted count toward MAX_NEW_EXAMS: a bunch of Of
       world.standalone.push(exam(`SC-97${i}`, `New ${i}`));
     }
     for (let i = 0; i < 6; i++) {
-      world.standalone.push(exam(`MO-95${i}`, `More Office ${i}`));
+      world.standalone.push(exam(`62-95${i}`, `More Office ${i}`));
     }
     const flood = await runMonitor(box, learn, { MAX_NEW_EXAMS: "3" });
     assert.equal(flood.code, 1);
@@ -9905,6 +9939,116 @@ test("the monitor records every covered study guide in the study guide history, 
     assert.equal(forced.code, 0, forced.stderr);
     assert.equal((await history("AZ-902")).versions.length, 1);
     assert.doesNotMatch(forced.stdout, /Study guide history: AZ-902/);
+  } finally {
+    await learn.close();
+  }
+});
+
+test("a MOS exam page's skills outline is read like a study guide: recorded silently, then reported when it changes", async () => {
+  const { world, learn, box } = await guideWorld();
+  const historyFile = join(box.dir, "study-guide-history", "MO-901.json");
+  let pdf = outlinePdf(outlineLines("MO-901"));
+  let modified = new Date("2026-09-01T10:00:00Z");
+  world.routes = {
+    // Learn's exam page of a MOS exam links the outline (some redirect to the certification page).
+    "/en-us/credentials/certifications/exams/mo-901/": (request, response) => {
+      response.setHeader("content-type", "text/html");
+      response.end(
+        '<a href="/files/choose.pdf">Choose your Microsoft Credential</a> <a href="/files/MO-901_OD.pdf">Download exam skills outline</a>',
+      );
+    },
+    "/files/MO-901_OD.pdf": (request, response) => {
+      const since = Date.parse(request.headers["if-modified-since"] ?? "");
+      if (since >= modified.getTime()) {
+        response.statusCode = 304;
+        return response.end();
+      }
+      response.setHeader("content-type", "application/pdf");
+      response.setHeader("last-modified", modified.toUTCString());
+      response.end(pdf);
+    },
+  };
+  try {
+    await mkdir(join(box.docs, "office"), { recursive: true });
+    await writeFile(
+      join(box.docs, "office", "MO-901.mdx"),
+      "---\ntitle: MO-901 Study Materials\n---\n",
+    );
+    const first = await runMonitor(box, learn);
+    assert.equal(first.code, 0, first.stderr);
+    assert.match(first.stdout, /Skills outlines found for MO-901\./);
+    // A new MOS exam is no longer silent because of its family: it has a hub page here, which keeps it quiet.
+    assert.equal(first.outputs.changes_found, "false");
+    const record = (await readTracker(box)).studyGuides.find(
+      (g) => g.code === "MO-901",
+    );
+    assert.equal(record.name, "Microsoft Word 2099 (Microsoft 365 Apps)");
+    assert.equal(record.lastmod, "");
+    assert.deepEqual(record.missing, ["updates"]);
+    const { versions } = JSON.parse(await readFile(historyFile, "utf8"));
+    assert.deepEqual(
+      versions.map((v) => [
+        v.n,
+        v.asOf,
+        v.firstSeen,
+        v.lines[0],
+        v.lines.at(-1),
+      ]),
+      [
+        [
+          1,
+          null,
+          "2026-10-09",
+          "## Skills measured",
+          "- Switch rows and columns",
+        ],
+      ],
+    );
+
+    // Unchanged: a conditional request, answered 304.
+    const quiet = await runMonitor(box, learn, { TODAY: "2026-10-10" });
+    assert.equal(quiet.code, 0, quiet.stderr);
+    assert.equal(quiet.outputs.changes_found, "false");
+
+    // Microsoft publishes a new outline: reported with a link to the PDF, and version 2 in the history.
+    pdf = outlinePdf(outlineLines("MO-901", { extraTask: "Insert footnotes" }));
+    modified = new Date("2026-10-11T10:00:00Z");
+    const changed = await runMonitor(box, learn, { TODAY: "2026-10-12" });
+    assert.equal(changed.code, 0, changed.stderr);
+    assert.equal(changed.outputs.changes_found, "true");
+    const report = await readFile(box.report, "utf8");
+    assert.match(report, /MO-901/);
+    assert.match(report, /\/files\/MO-901_OD\.pdf/);
+    assert.match(report, /Insert footnotes/);
+    assert.equal(
+      JSON.parse(await readFile(historyFile, "utf8")).versions.length,
+      2,
+    );
+  } finally {
+    await learn.close();
+  }
+});
+
+test("an outline that names another exam is reported as unreadable and never recorded", async () => {
+  const { world, learn, box } = await guideWorld();
+  world.routes = {
+    "/en-us/credentials/certifications/exams/mo-901/": (request, response) => {
+      response.end('<a href="/files/other.pdf">Exam MO-901 skills outline</a>');
+    },
+    "/files/other.pdf": (request, response) => {
+      response.end(outlinePdf(outlineLines("MO-310")));
+    },
+  };
+  try {
+    await mkdir(join(box.docs, "office"), { recursive: true });
+    await writeFile(join(box.docs, "office", "MO-901.mdx"), "---\n---\n");
+    const result = await runMonitor(box, learn);
+    assert.equal(result.code, 0, result.stderr);
+    assert.match(result.stdout, /1 unparsable/);
+    assert.equal(
+      await exists(join(box.dir, "study-guide-history", "MO-901.json")),
+      false,
+    );
   } finally {
     await learn.close();
   }

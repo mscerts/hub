@@ -313,6 +313,24 @@ export async function main(argv, deps = {}) {
   log(
     `${routing.handsOn.length} accepted hands-on pages are not in the course: the lab page collects them (node scripts/course-labs.mjs ${code} --routing ${routingFile}); ${routing.repeats.length} pages fitted several tasks and are shown once.`,
   );
+  if (result.audit?.bareTasks.length) {
+    log(
+      `audit warning: ${result.audit.bareTasks.length} bare task(s) have 0 picks and 0 overlaps (check for recall gaps or misrouted modules):`,
+    );
+    for (const t of result.audit.bareTasks.slice(0, 10))
+      log(`  - ${t.group} > ${t.text} (${t.key})`);
+    if (result.audit.bareTasks.length > 10)
+      log(`  ... and ${result.audit.bareTasks.length - 10} more`);
+  }
+  if (result.audit?.heavyTasks.length) {
+    log(
+      `audit warning: ${result.audit.heavyTasks.length} overloaded task(s) have more than 20 picks (check for reference-stub dumps):`,
+    );
+    for (const t of result.audit.heavyTasks.slice(0, 10))
+      log(`  - ${t.count} picks: ${t.group} > ${t.text} (${t.key})`);
+    if (result.audit.heavyTasks.length > 10)
+      log(`  ... and ${result.audit.heavyTasks.length - 10} more`);
+  }
   log(
     `To use it: move it to src/data_files/courses/${code}.json, then node scripts/course-file.mjs validate ${code} --live`,
   );

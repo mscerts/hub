@@ -10,6 +10,18 @@
 
 // Resource type (the key of the JSON) -> exam code -> why it has no such resource.
 export const EXEMPT = Object.freeze({
+  "Exam Labs": Object.freeze({
+    "MO-110":
+      "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
+    "MO-111":
+      "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
+    "MO-210":
+      "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
+    "MO-211":
+      "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
+    "MO-310":
+      "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
+  }),
   "GitHub Labs": Object.freeze({
     "AB-100":
       "design/architect-tier exam with no lab page by design (AGENTS.md, Lab Pages)",
@@ -25,6 +37,16 @@ export const EXEMPT = Object.freeze({
       "the course repository's labs are the Learn exercise units that wrap them, already on the Microsoft Learn tab (checked 2026-10-16)",
     "AI-901":
       "the labs of mslearn-ai-fundamentals and mslearn-ai-concepts are the Learn exercise units that wrap them (each unit opens the lab through a go.microsoft.com link), all on the Microsoft Learn tab; the GitHub cards were replaced by them on 2026-10-21 (AGENTS.md, Lab Page Workflow)",
+    "MO-110":
+      "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
+    "MO-111":
+      "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
+    "MO-210":
+      "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
+    "MO-211":
+      "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
+    "MO-310":
+      "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
   }),
   "Microsoft ESI": Object.freeze({
     "AB-210":

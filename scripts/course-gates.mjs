@@ -42,10 +42,13 @@ import { learnsyncDir } from "./course-source.mjs";
 import { numberReview } from "./lib/course-render.mjs";
 import {
   ageInDays,
+  answersForTargetDrop,
   answersFromReview,
   applyAnswers,
   buildQueue,
+  countOutOfScopeReviewMarks,
   emptyDecisions,
+  formatAuditSheet,
   gateJudged,
   parseNumbers,
   validateDecisions,
@@ -54,15 +57,19 @@ import {
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const USAGE = `Usage: node scripts/course-gates.mjs gate <CODE> [--judged DIR] [--out DIR] [--run-dir DIR] [--decisions FILE] [--today YYYY-MM-DD] [--urls [--live]] [--force] [--queue-unsure]
        node scripts/course-gates.mjs show <CODE> [--out DIR] [--run-dir DIR]
-       node scripts/course-gates.mjs review <CODE> [--course FILE] --drop NUMBERS [--review FILE] [--run-dir DIR] [--note TEXT] [--decisions FILE] [--today YYYY-MM-DD] [--replace]
-       node scripts/course-gates.mjs resolve <CODE> [--out DIR] [--run-dir DIR] [--decisions FILE] [--today YYYY-MM-DD] [--replace]`;
-const COMMANDS = ["gate", "show", "review", "resolve"];
+       node scripts/course-gates.mjs review <CODE> [--course FILE] --drop NUMBERS|none [--review FILE] [--run-dir DIR] [--note TEXT] [--decisions FILE] [--today YYYY-MM-DD] [--replace]
+       node scripts/course-gates.mjs resolve <CODE> [--out DIR] [--run-dir DIR] [--decisions FILE] [--today YYYY-MM-DD] [--replace]
+       node scripts/course-gates.mjs drop-target <CODE> <TARGET_PATH> [--gated FILE] [--run-dir DIR] [--note TEXT] [--decisions FILE] [--today YYYY-MM-DD] [--replace]
+       node scripts/course-gates.mjs audit <CODE> [--run-dir DIR] [--gated FILE] [--course FILE] [--judged DIR] [--out FILE]`;
+const COMMANDS = ["gate", "show", "review", "resolve", "drop-target", "audit"];
 
 function parseArgs(argv) {
   const options = {
     command: null,
     code: null,
+    targets: [],
     judged: null,
+    gated: null,
     out: null,
     runDir: null,
     decisions: null,
@@ -88,6 +95,7 @@ function parseArgs(argv) {
     else if (
       [
         "--judged",
+        "--gated",
         "--out",
         "--run-dir",
         "--decisions",
@@ -108,9 +116,13 @@ function parseArgs(argv) {
   if (!COMMANDS.includes(positional[0]))
     throw new Error(`Unknown command ${positional[0]}`);
   if (positional.length < 2) throw new Error("An exam code is required");
-  if (positional.length > 2) throw new Error("Too many arguments");
   options.command = positional[0];
   options.code = positional[1].toUpperCase();
+  if (options.command === "drop-target") {
+    if (positional.length < 3)
+      throw new Error("drop-target requires at least one target path");
+    options.targets = positional.slice(2);
+  } else if (positional.length > 2) throw new Error("Too many arguments");
   if (options.today && !/^\d{4}-\d{2}-\d{2}$/.test(options.today))
     throw new Error("--today must be a YYYY-MM-DD day");
   return options;
@@ -235,10 +247,19 @@ export async function main(argv, deps = {}) {
       }
       let drop;
       try {
-        drop = parseNumbers(options.drop, numbered.length);
+        drop =
+          options.drop.trim().toLowerCase() === "none"
+            ? []
+            : parseNumbers(options.drop, numbered.length);
       } catch (e) {
         error(`--drop: ${e.message}`);
         return 2;
+      }
+      const outOfScopeMarks = countOutOfScopeReviewMarks(numbered);
+      if (drop.length === 0 && outOfScopeMarks > 0) {
+        log(
+          `warning: 0 picks dropped although ${outOfScopeMarks} marked pick(s) carry out-of-scope flags (other-role, other-sub-product, licensing-tier); double-check none were rubber-stamped.`,
+        );
       }
       const result = applyAnswers(
         store ?? emptyDecisions(code),
@@ -254,6 +275,96 @@ export async function main(argv, deps = {}) {
       log(
         `${code}: ${result.applied.length} marked picks decided (${result.applied.length - drop.length} kept, ${drop.length} dropped). Wrote ${decisionsFile}; run gate and build again.`,
       );
+      return 0;
+    }
+
+    if (options.command === "drop-target") {
+      const gatedFile = resolve(
+        options.gated ?? join(outDir, `${code}.gated.json`),
+      );
+      const gated = readJson(gatedFile, "the gated file");
+      if (gated.kind !== "gated" || gated.code !== code) {
+        error(`${gatedFile} is not a gated file of ${code}.`);
+        return 2;
+      }
+      const baseStore = store ?? emptyDecisions(code);
+      const { queue, matchedTasks, skippedExisting } = answersForTargetDrop(
+        code,
+        gated,
+        options.targets,
+        {
+          note: options.note ?? "",
+          existing: baseStore,
+          replace: options.replace,
+        },
+      );
+      if (matchedTasks === 0) {
+        log(
+          `${code}: no accepted or queued tasks matched ${options.targets.join(", ")}${skippedExisting ? ` (${skippedExisting} already rejected)` : ""}.`,
+        );
+        return 0;
+      }
+      const result = applyAnswers(baseStore, queue, {
+        today: day,
+        replace: options.replace,
+      });
+      if (result.problems.length) {
+        error("The target drop cannot be applied; nothing was written:");
+        for (const p of result.problems) error(`  ${p}`);
+        return 1;
+      }
+      write(decisionsFile, result.store);
+      log(
+        `${code}: rejected ${options.targets.join(", ")} across ${result.applied.length} task(s)${skippedExisting ? ` (${skippedExisting} already rejected)` : ""}. Wrote ${decisionsFile}; run gate and build again.`,
+      );
+      return 0;
+    }
+
+    if (options.command === "audit") {
+      const gatedFile = resolve(
+        options.gated ??
+          (options.runDir
+            ? join(options.runDir, "gates", `${code}.gated.json`)
+            : join(tmp, "course-gates", `${code}.gated.json`)),
+      );
+      const gated = readJson(gatedFile, "the gated file");
+      if (gated.kind !== "gated" || gated.code !== code) {
+        error(`${gatedFile} is not a gated file of ${code}.`);
+        return 2;
+      }
+      const courseCandidate = options.course
+        ? resolve(options.course)
+        : options.runDir
+          ? resolve(join(options.runDir, "build", `${code}.json`))
+          : resolve(join(root, "src", "data_files", "courses", `${code}.json`));
+      const course = existsSync(courseCandidate)
+        ? readJson(courseCandidate, "the course file")
+        : null;
+      const judgeDir =
+        options.judged ??
+        (options.runDir
+          ? join(options.runDir, "judge")
+          : join(tmp, "course-judge"));
+      const evidenceByPair = new Map();
+      if (existsSync(judgeDir)) {
+        for (const fn of readdirSync(judgeDir)
+          .filter((f) => f.startsWith(`${code}.`) && f.endsWith(".batch.json"))
+          .sort()) {
+          const batch = readJson(join(judgeDir, fn), fn);
+          for (const t of batch.tasks ?? [])
+            for (const c of t.candidates ?? [])
+              evidenceByPair.set(`${t.key}|${c.target.path}`, c.evidence ?? []);
+        }
+      }
+      const sheet = formatAuditSheet({ code, gated, course, evidenceByPair });
+      if (options.out) {
+        const outPath = resolve(options.out);
+        mkdirSync(dirname(outPath), { recursive: true });
+        writeFileSync(outPath, sheet);
+        log(`Wrote audit sheet to ${outPath}`);
+      } else {
+        log(sheet.trimEnd());
+      }
       return 0;
     }
 

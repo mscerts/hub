@@ -43,7 +43,7 @@ For the links a page itself puts in its article (and its topic type: concept, ho
 
 ## The product constraint
 
-A task has an **anchor**: the best `P1` modules for it (at most 3, each covering at least half of the task and scoring at least half of the best), the products they carry and the documentation **families** their last units list. A family is the first two path segments of a Learn page (`/azure/virtual-network`, `/entra/id-governance`; three for `/cli/azure`, `/rest/api`, `/powershell/module`, `/azure/templates`, `/azure/developer`, which name the service one level deeper). Only families that hold at least 10% of the anchor's links count, so one licensing link in an identity module does not make `/microsoft-365/admin` part of the task. A link that more than 25 modules list is boilerplate (a community blog, `aka.ms/FindATrainer`) and counts for nothing.
+A task has an **anchor**: the best `P1` modules for it (at most 3, each covering at least half of the task and scoring at least half of the best), the products they carry and the documentation **families** their last units list. A family is the first two path segments of a Learn page (`/azure/virtual-network`, `/entra/id-governance`; three for `/cli/azure`, `/rest/api`, `/powershell/module`, `/azure/templates`, `/azure/developer`, which name the service one level deeper; for `/dynamics365/business-central`, flat functional pages stay in `/dynamics365/business-central`, subdirectory sub-areas split at 3 segments such as `/dynamics365/business-central/srb`, and `/dynamics365/business-central/dev-itpro/<area>` splits at 4 segments so developer and administration docs stay distinct). Only families that hold at least 10% of the anchor's links count, so one licensing link in an identity module does not make `/microsoft-365/admin` part of the task. A link that more than 25 modules list is boilerplate (a community blog, `aka.ms/FindATrainer`) and counts for nothing.
 
 What is kept out is decided at the level of the **exam**, what ranks first at the level of the task:
 
@@ -67,6 +67,9 @@ A page that fails one is counted per task (`dropped`, with up to three samples e
 | `retired` | `/previous-versions/` or `/archive/` in the path, or `(retired)` / `[deprecated]` / `Retired:` in the title |
 | `classic` | The title has the word "classic", or an address segment does (`create-classic-file-share`, `/classic/`): the old way of doing something, which a course does not teach (`scripts/lib/course-classic.mjs`) |
 | `boilerplate` | A documentation page that more than 25 modules list |
+| `reference-stub` | Auto-generated leaf lookup stubs: Base/System App object API pages, individual `methods-auto/*-method` / `*-option` and `triggers-auto/*-trigger` stubs (container overviews like `*-data-type` and `devenv-triggers` stay), individual analyzer/compiler diagnostics (`CodeCop`, `AppSourceCop`, `PTECop`, `ALxxxx`, `AVSxxxx`), and individual built-in `reports/report-NNNN` catalog entries |
+| `localization` | Country- or region-specific localization docs (`/localfunctionality/`, `/localizations/` except `/localizations/global/`) |
+| `faq` | Documentation FAQ pages (`faq`/`faqs` in path or title) |
 | `out-of-scope-product` | The product constraint above |
 
 ## How a page is scored

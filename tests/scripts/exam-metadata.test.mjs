@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import test from "node:test";
 import { readExamName } from "../../src/utils/exam-name.mjs";
@@ -12,6 +12,7 @@ const areas = [
   "aibusiness",
   "github",
   "microsoft365",
+  "office",
   "dynamics",
   "power",
   "security",
@@ -47,7 +48,9 @@ test("published exam, lab and course metadata is distinct, concise and free of e
       assert.ok(readExamName(source), `${filename} needs examName`);
       pages.push({ source, path: `${area}/${filename}` });
     }
-    for (const filename of readdirSync(join(root, "labs", area))) {
+    // An area may have no lab pages at all (office: the MOS exams).
+    const labs = join(root, "labs", area);
+    for (const filename of existsSync(labs) ? readdirSync(labs) : []) {
       const source = readFileSync(join(root, "labs", area, filename), "utf8");
       assert.match(
         field(source, "title"),

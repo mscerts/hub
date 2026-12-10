@@ -445,7 +445,7 @@ test("a hub page has the practice card only for a title that starts with the can
   }
 });
 
-test("a draft page is skipped and the scan covers only the seven areas", async () => {
+test("a draft page is skipped and the scan covers only the exam areas", async () => {
   const dir = await mkdtemp(join(tmpdir(), "learn-content-watch-scan-"));
   tempDirs.push(dir);
   writeHub(join(dir, "docs"), {

@@ -10,6 +10,7 @@ export const EXAM_AREAS = Object.freeze([
   "dynamics",
   "github",
   "microsoft365",
+  "office",
   "power",
   "security",
 ]);
@@ -26,6 +27,24 @@ export const AREA_BY_PREFIX = Object.freeze({
   GH: "github",
   MS: "microsoft365",
   MD: "microsoft365",
+  MO: "office",
   PL: "power",
   SC: "security",
 });
+
+// Single exams of a mapped family that the hub deliberately does not cover.
+// The hub covers the Microsoft Office Specialist exams for Microsoft 365 Apps
+// (MO-110, MO-111, MO-210, MO-211, MO-310); these are the Office 2019
+// versions, which Learn still lists. The New Exam Monitor tracks them without
+// an alert and the Skills Hub Watch treats them as codes outside the hub areas.
+export const UNCOVERED_CODES = Object.freeze(
+  new Set([
+    "MO-100",
+    "MO-101",
+    "MO-200",
+    "MO-201",
+    "MO-300",
+    "MO-400",
+    "MO-500",
+  ]),
+);

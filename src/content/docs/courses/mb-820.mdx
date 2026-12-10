@@ -1,0 +1,1540 @@
+---
+title: MB-820 Study Guide Course
+description: "Follow a structured MB-820 course organized by study guide task, with Microsoft Learn training and documentation."
+---
+import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+
+:::note
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official MB-820 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/mb-820?WT.mc_id=studentamb_165290) (November 20, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [MB-820 labs page](/certs/labs/dynamics/mb-820/), not here.
+
+The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [MB-820 Study Materials](/certs/dynamics/mb-820/) page.
+:::
+
+## Audience profile
+
+As a candidate for this exam, you're responsible for designing, developing, testing, deploying, supporting, and extending solutions based on Microsoft Dynamics 365 Business Central. You may develop extensions, design and deploy solutions, troubleshoot and debug application issues, monitor performance, and manage application lifecycle processes.
+
+### You may be responsible for
+
+- Integrating Business Central with Microsoft Power Platform, Microsoft 365, Azure services, and other business applications.
+- Troubleshooting and debugging the application, performance, security, and user-access issues.
+- Optimizing system performance through telemetry analysis, code improvements, and monitoring.
+- Managing application lifecycle management (ALM) processes, including source control, continuous integration and continuous delivery (CI/CD), testing, deployments, and upgrades.
+- Planning and supporting upgrade, deployment, release management, and cloud readiness activities.
+- Building, extending, testing, and customizing AI-enabled features, agents, and Copilot capabilities within Business Central applications.
+
+### You should have applied knowledge of Business Central, application language (AL), development tools, and related technologies used to build, support, and manage Business Central solutions. You should also understand
+
+- Industry terminology and business processes.
+- The role of Business Central within the Microsoft business applications ecosystem.
+- Extensibility, integration, security, and upgrade concepts.
+- Microsoft Marketplace and Business Central-related technologies, frameworks, and services.
+- Technologies for ALM, including source control management (SCM) and CI/CD.
+
+## Design Business Central solutions (5–10%)
+
+### Assess the Business Central architecture
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Component and System Topology" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/product-and-architecture-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Deployment overview for Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/deployment?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Service overview for Business Central online - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/service-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Extend the Business Central core solution
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Customize Microsoft Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/customize-dynamics-365-business-central?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Plan the update lifecycle for customizations of Business Central
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Prepare for an easy application upgrade experience in Business Central" href="https://learn.microsoft.com/training/modules/easy-application-upgrade?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use Application Lifecycle Management for Business Central" href="https://learn.microsoft.com/training/modules/use-application-lifecycle?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Update Lifecycle for Tenant Customizations - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-customization-update-lifecycle?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Lifecycle of Apps and Extensions - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-app-life-cycle?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Software lifecycle policy and on-premises updates" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/terms/lifecycle-policy-on-premises?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Differentiate Business Central online and Business Central on-premises features
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Administer Dynamics 365 Business Central online" href="https://learn.microsoft.com/training/modules/admin-online-dynamics-365-business-central?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Migrate on-premises data to Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/connect-intelligent-cloud-dynamics-365-business-central?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Analyze Business Central apps
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Understand App Identity for AL Apps - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-app-identity?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Differentiate between the base application and system applications
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Introduction to the development environment for Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/intro-development-environment?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Analyze Business Central apps" href="https://learn.microsoft.com/training/modules/analyze-business-central-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Differentiate between types of apps, including connect, add-on, library, and dependency applications
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Introduction to application types in Business Central" href="https://learn.microsoft.com/training/modules/application-types?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Validate an app for Microsoft Marketplace submission
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Understand the process of bringing an app to AppSource in Business Central" href="https://learn.microsoft.com/training/modules/bring-app-appsource?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Technical Validation Checklist - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-checklist-submission?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+## Install, develop, and deploy for Business Central (10–15%)
+
+### Configure and manage a Business Central development environment
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Work with source control using Git in Visual Studio Code for Business Central" href="https://learn.microsoft.com/training/modules/work-source-control-git?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Sandbox environments for Dynamics 365 Business Central development" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-sandbox-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="The Microsoft_Application.app File - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-application-app-file?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Install and configure the development environment
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Use Docker in your Business Central development process" href="https://learn.microsoft.com/training/modules/use-docker-business-central?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure and manage a Business Central development environment" href="https://learn.microsoft.com/training/modules/configure-manage-business-central-development-environment?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Use GitHub Codespaces for AL development - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-code-spaces-al?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Get started with AL - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-get-started?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Running a container-based development environment" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-running-container-development?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Keyboard shortcuts for AL in Visual Studio Code" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-keyboard-shortcuts?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Manage configuration files for an AL extension
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Configure and manage a Business Central development environment": under [Install and configure the development environment](#install-and-configure-the-development-environment)
+- "Introduction to the development environment for Dynamics 365 Business Central": under [Differentiate between the base application and system applications](#differentiate-between-the-base-application-and-system-applications) in the skill group Analyze Business Central apps
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Directory.app.props.json file" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-directory-app-json?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="JSON Files for AL Extension Projects - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-json-files?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="AL Language extension configuration - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-al-extension-configuration?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Launch JSON Settings for Business Central AL - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-json-launch-file?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Choose an AL Runtime Version for Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-choosing-runtime?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Manage AL extensions within a workspace
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Configure and manage a Business Central development environment": under [Install and configure the development environment](#install-and-configure-the-development-environment)
+- "Introduction to the development environment for Dynamics 365 Business Central": under [Differentiate between the base application and system applications](#differentiate-between-the-base-application-and-system-applications) in the skill group Analyze Business Central apps
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Work with multiple AL project folders within one workspace - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-multiroot-workspaces?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Work with multiple projects and project references" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-work-workspace-projects-references?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Manage namespaces and cross-app dependencies
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Introduction to application types in Business Central": under [Differentiate between types of apps, including connect, add-on, library, and dependency applications](#differentiate-between-types-of-apps-including-connect-add-on-library-and-dependency-applications) in the skill group Analyze Business Central apps
+- "Configure and manage a Business Central development environment": under [Install and configure the development environment](#install-and-configure-the-development-environment)
+- "Introduction to the development environment for Dynamics 365 Business Central": under [Differentiate between the base application and system applications](#differentiate-between-the-base-application-and-system-applications) in the skill group Analyze Business Central apps
+:::
+
+#### Enable code analysis
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Introduction to application types in Business Central": under [Differentiate between types of apps, including connect, add-on, library, and dependency applications](#differentiate-between-types-of-apps-including-connect-add-on-library-and-dependency-applications) in the skill group Analyze Business Central apps
+- "Configure and manage a Business Central development environment": under [Install and configure the development environment](#install-and-configure-the-development-environment)
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Ruleset for the code analysis tool" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-rule-set-syntax-for-code-analysis-tools?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Using the code analysis tool - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-using-code-analysis-tool?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Using the code analysis tools with the ruleset" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-using-code-analysis-tool-with-rule-set?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="AL Code Analysis Performance Configuration - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-code-analysis-performance-configuration?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Create, debug, and deploy an extension
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Compilation scope overview" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-compilation-scope-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extension Objects Overview in AL - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-extension-object-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Translations Overview" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-translations-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extension Development Lifecycle Overview" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-ext-dev-lifecycle-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Debug an extension by using Visual Studio Code
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Debug and deploy your extension in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/debug-deploy-extension?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Debug Upgrade and Install Code in AL - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-debug-upgrade-install-code?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Debug AL Code in Visual Studio Code - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-debugging?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Deploy an extension
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Create, debug, and deploy a Business Central extension" href="https://learn.microsoft.com/training/modules/create-debug-deploy-business-central-extension?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Publishing and Installing an Extension" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-how-publish-and-install-an-extension-v2?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Adding data for Extensions" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-export-data-for-extension?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Writing Extension Installation Code - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-extension-install-code?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Moving between extension scopes" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-extension-moving-scope?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extension types and scope" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-extension-types-and-scope?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Synchronizing extension test data" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-retaining-data-after-publishing?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="How to Unpublish and Uninstall an Extension" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-unpublish-and-uninstall-extension-v2?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Upgrading Extensions in Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-upgrading-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Upgrading Per-Tenant Extensions that conflicts with other extensions" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/upgrade/upgrade-pte-merge-conflict?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Publishing, Upgrading, and Installing Extensions During Upgrade" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/upgrade/upgrade-publish-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create or modify an extension
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Debug and deploy your extension in Dynamics 365 Business Central": under [Debug an extension by using Visual Studio Code](#debug-an-extension-by-using-visual-studio-code)
+- "Introduction to the development environment for Dynamics 365 Business Central": under [Differentiate between the base application and system applications](#differentiate-between-the-base-application-and-system-applications) in the skill group Analyze Business Central apps
+:::
+
+:::note
+The Microsoft Learn documentation page "Profile extension object" also covers this task. It is listed once, under [Create profiles](#create-profiles) in the skill group Customize the UI experience, and implement onboarding techniques.
+:::
+
+#### Manage multilanguage development
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Manage multilanguage development in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/manage-multilanguage-development?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Work with XLIFF Translation Files - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-work-with-translation-files?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Maintain extensions
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Create, debug, and deploy a Business Central extension": under [Deploy an extension](#deploy-an-extension)
+- "Debug and deploy your extension in Dynamics 365 Business Central": under [Debug an extension by using Visual Studio Code](#debug-an-extension-by-using-visual-studio-code)
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Maintain Marketplace apps and per-tenant extensions - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/app-maintain?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement debug configuration, including snapshot and attach
+
+:::note
+The Microsoft Learn module "Debug and deploy your extension in Dynamics 365 Business Central" also covers this task. It is listed once, under [Debug an extension by using Visual Studio Code](#debug-an-extension-by-using-visual-studio-code).
+:::
+
+## Develop objects by using AL (30–35%)
+
+### Build and extend tables and pages
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Page Actions Overview in Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-actions-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Page Parts Overview for Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-designing-parts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Pages overview" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-pages-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Tables overview" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-tables-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Develop Role Center pages
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Develop a Role Center in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/develop-role-center?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Build and extend Business Central tables and pages" href="https://learn.microsoft.com/training/modules/build-extend-business-central-tables-pages?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Develop a Sales Rep Role Center for the Tablet Client - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-walkthrough-developing-sales-rep-rolecenter-business-central-tablet-client?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Add Menus to Role Center Navigation - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-adding-menus-to-navigation-pane?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Role Center Design in Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-designing-role-centers?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Simple Role Center Code Example in AL - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-simple-role-center-example?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="CardPart Pages in Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-designing-cardparts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="ListPart Pages in Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-designing-listparts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Designing the User Interface in Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-designing-user-interfaces?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Role Center Behaviors on Tablet and Phone" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-role-center-behaviors?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Role-Based Customization in Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-role-customization?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Build and extend page objects
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Extend and modify an existing page in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/extend-modify-existing-pages?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Work with pages in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/work-with-pages?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extend existing table and page objects in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/extend-tables-page-objects?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Add new objects to Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/add-new-objects?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Page extension object" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-page-ext-object?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Actions in the user interface" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-actions-user-interface?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extend Pages Based on the Date Virtual Table" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-extend-pages-based-on-date-virtual-table?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Build and extend tables
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Extend and modify an existing table in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/extend-modify-existing-table?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Work with tables in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/work-with-tables?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Extensible property - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/properties/devenv-extensible-property?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Build and extend enums
+
+:::note
+The Microsoft Learn module "Build and extend Business Central tables and pages" also covers this task. It is listed once, under [Develop Role Center pages](#develop-role-center-pages).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Extensible Enums" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-extensible-enums?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Develop control add-ins
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Build control add-in objects in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/build-control-add-ins?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Asynchronous Considerations for Control Add-ins - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-control-addin-asynchronous-considerations?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Control Add-in Style Guide for Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-control-addin-style?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Control add-in resiliency in Business Central" href="https://learn.microsoft.com/dynamics365/business-central/across-controladdin-resiliency?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Control add-in performance best practices" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-control-addin-bestpractices?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title=".NET control add-ins" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-dotnet-controladdins?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Build and extend reports
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Introduction to report components in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/introduction-report-components?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Report Design Overview" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-report-design-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Reports overview" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-reports?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Substitute a report
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Add reports to Tell Me and substitute a report in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/add-reports-tell-me?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Substituting Reports in Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-substituting-reports?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create a report layout
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Add a layout to a report in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/add-layout-report?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Build and extend reports in Business Central" href="https://learn.microsoft.com/training/modules/build-extend-reports?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Work with reports in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/work-with-reports?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use the report design process in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/understand-report-design-process?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Creating an Excel layout report" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-howto-excel-report-layout?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Creating an RDL layout report" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-howto-rdl-report-layout?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Creating a Word layout report - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-howto-report-layout?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Defining multiple report layouts" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-multiple-report-layouts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Define Report Layouts in AL for Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-report-layout-declaration?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Tips for Using Word to Author Your Report Layout" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-using-word-to-author-your-report-layout?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Develop Business Central Report Layouts and Datasets - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/reports-develop-reports?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Design Word Layouts with the Business Central Add-in - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/ui-design-word-layouts-business-central-add-in?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create Excel Report Layouts in Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/ui-excel-report-layouts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Map Data Fields in Word Layouts - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/ui-how-add-fields-word-report-layout?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Working with RDLC Layouts" href="https://learn.microsoft.com/dynamics365/business-central/ui-rdlc-report-layouts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Setting up Hyperlinks in Word Report Layouts" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-hyperlinks-in-word-report-layouts?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create document reports
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Build and extend reports in Business Central": under [Create a report layout](#create-a-report-layout)
+- "Complete the report request page in Dynamics 365 Business Central": under [Develop the report request page](#develop-the-report-request-page)
+- "Add a layout to a report in Dynamics 365 Business Central": under [Create a report layout](#create-a-report-layout)
+- "Extend reports in Dynamics 365 Business Central": under [Extend reports by using report extension objects](#extend-reports-by-using-report-extension-objects)
+- "Use the report design process in Dynamics 365 Business Central": under [Create a report layout](#create-a-report-layout)
+- "Use report triggers, functions, and processing-only reports in Dynamics 365 Business Central": under [Create report triggers, functions, and processing-only reports](#create-report-triggers-functions-and-processing-only-reports)
+- "Design the data model of a report in Dynamics 365 Business Central": under [Design the data model of a report](#design-the-data-model-of-a-report)
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Report Selection for Documents in Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/across-report-selections?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Design the data model of a report
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Design the data model of a report in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/design-data-model-report?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Report dataset" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-report-dataset?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="DataItemLink Property for Reports - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/properties/devenv-dataitemlink-reports-property?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Formatting the data in a field" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-format-field-data?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Formatting field values in report datasets" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-format-report-field-data?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Analyze Report Datasets with Excel and XML - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/report-analyze-excel?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement multilanguage reports
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Implement multilingual reports in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/implement-multilanguage-reports?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create report triggers, functions, and processing-only reports
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Use report triggers, functions, and processing-only reports in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/understand-report-triggers-functions?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Develop the report request page
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Complete the report request page in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/complete-report-request-page?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Using request pages with reports" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-request-pages-for-reports?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Get Report Parameters using Virtual Tables" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-get-report-parameters-with-virtual-tables?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Report Property Reference in AL - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/properties/devenv-report-properties?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Extend reports by using report extension objects
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Extend reports in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/report-extensibility?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Report extension object" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-report-ext-object?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Report, Report fields, and Report extension properties - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/properties/devenv-report-property-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Develop codeunits
+
+#### Create and access codeunits
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Work with codeunits in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/work-with-codeunits?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extend functionality by using events in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/extend-functionality-using-events?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Develop codeunits in Business Central" href="https://learn.microsoft.com/training/modules/develop-codeunits?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create events and triggers
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Use events and triggers in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/events-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Event types" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-event-types?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Events in Microsoft Dynamics 365 Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-events-in-al?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement interfaces
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Implement interfaces in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/business-central-interfaces?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Interfaces in AL - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-interfaces-in-al?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extend interfaces in AL" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-interfaces-in-al-extend?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Type testing and casting operators for interfaces in AL" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-interfaces-in-al-operators?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Implementation property - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/properties/devenv-implementation-property?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Interface method lifecycle - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-interface-method-lifecycle?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create installation and upgrade codeunits
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Initialize data during extension installation in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/initialize-data-extension-installation?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="MethodType Property (Upgrade Codeunits)" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-methodtype-property-upgrade-codeunits?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create and manage scheduled tasks
+
+:::note
+The Microsoft Learn module "Develop codeunits in Business Central" also covers this task. It is listed once, under [Create and access codeunits](#create-and-access-codeunits).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Task scheduler" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-task-scheduler?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="TaskScheduler data type - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/methods-auto/taskscheduler/taskscheduler-data-type?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Schedule jobs to run automatically" href="https://learn.microsoft.com/dynamics365/business-central/admin-job-queues-schedule-tasks?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Asynchronous Processing in AL for Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-async-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Create and manage entitlement and permission set objects
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Entitlements and permission sets overview" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-entitlements-and-permissionsets-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Inherent Permissions" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-inherent-permissions?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create and extend permission sets
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Work with entitlements and permission sets in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/work-entitlements-permission-sets?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create and manage entitlement and permission set objects in Business Central" href="https://learn.microsoft.com/training/modules/create-manage-entitlement?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Composing Permission Sets from Other Permission Sets - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-permissionset-composing?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Permission Set Extension Object - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-permissionset-ext-object?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Permission set object" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-permissionset-object?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Special permission sets" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/administration-special-permission-sets?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Export Permission Sets to XML Files - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-export-permission-sets?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Migrate from User Groups to Permission Sets or Security Groups" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/upgrade/deprecated-features-user-groups?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Upgrading Permission Sets and Permissions" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/upgrade/upgrade-permissions?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Override entitlements by using inherent permissions
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Create and manage entitlement and permission set objects in Business Central": under [Create and extend permission sets](#create-and-extend-permission-sets)
+- "Work with entitlements and permission sets in Dynamics 365 Business Central": under [Create and extend permission sets](#create-and-extend-permission-sets)
+:::
+
+#### Troubleshoot permission sets
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Create and manage entitlement and permission set objects in Business Central": under [Create and extend permission sets](#create-and-extend-permission-sets)
+- "Work with entitlements and permission sets in Dynamics 365 Business Central": under [Create and extend permission sets](#create-and-extend-permission-sets)
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="AccessByPermission property - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/properties/devenv-accessbypermission-property?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Permissions property - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/properties/devenv-permissions-property?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Create and manage queries
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Query Overview" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-query-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Link and join data items
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Work with queries in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/work-with-queries?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create and manage queries in Business Central" href="https://learn.microsoft.com/training/modules/create-manage-queries?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="DataItemLink Property for Queries - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/properties/devenv-dataitemlink-query-property?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="SqlJoinType property - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/properties/devenv-sqljointype-property?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Apply filters to query objects
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Create and manage queries in Business Central": under [Link and join data items](#link-and-join-data-items)
+- "Work with queries in Dynamics 365 Business Central": under [Link and join data items](#link-and-join-data-items)
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Filtering in Query objects" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-query-filters?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Retrieve data from multiple tables by using queries
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Design the data model of a report in Dynamics 365 Business Central": under [Design the data model of a report](#design-the-data-model-of-a-report) in the skill group Build and extend reports
+- "Work with queries in Dynamics 365 Business Central": under [Link and join data items](#link-and-join-data-items)
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Data Item Links" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-query-links-joins?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Query data type - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/methods-auto/query/query-data-type?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Aggregate data by using query objects
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Create and manage queries in Business Central": under [Link and join data items](#link-and-join-data-items)
+- "Work with queries in Dynamics 365 Business Central": under [Link and join data items](#link-and-join-data-items)
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Aggregating data in query objects" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-query-totals-grouping?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Use a query to create a report
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Add a layout to a report in Dynamics 365 Business Central": under [Create a report layout](#create-a-report-layout) in the skill group Build and extend reports
+- "Use the report design process in Dynamics 365 Business Central": under [Create a report layout](#create-a-report-layout) in the skill group Build and extend reports
+- "Use report triggers, functions, and processing-only reports in Dynamics 365 Business Central": under [Create report triggers, functions, and processing-only reports](#create-report-triggers-functions-and-processing-only-reports) in the skill group Build and extend reports
+- "Create and manage queries in Business Central": under [Link and join data items](#link-and-join-data-items)
+- "Design the data model of a report in Dynamics 365 Business Central": under [Design the data model of a report](#design-the-data-model-of-a-report) in the skill group Build and extend reports
+- "Work with queries in Dynamics 365 Business Central": under [Link and join data items](#link-and-join-data-items)
+:::
+
+#### Create query objects
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Create and manage queries in Business Central": under [Link and join data items](#link-and-join-data-items)
+- "Design the data model of a report in Dynamics 365 Business Central": under [Design the data model of a report](#design-the-data-model-of-a-report) in the skill group Build and extend reports
+- "Work with queries in Dynamics 365 Business Central": under [Link and join data items](#link-and-join-data-items)
+- "Introduction to the development environment for Dynamics 365 Business Central": under [Differentiate between the base application and system applications](#differentiate-between-the-base-application-and-system-applications) in the skill group Analyze Business Central apps
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Query object" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-query-object?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Query Object and Element Properties - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/properties/devenv-query-properties?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Query Objects and Performance" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/optimize-sql-query-objects-and-performance?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+## Develop user experiences and logic by using AL (15–20%)
+
+### Customize the UI experience, and implement onboarding techniques
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Implement SaaSification techniques in Business Central" href="https://learn.microsoft.com/training/modules/implement-saas-techniques?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set up onboarding experiences in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/set-up-onboarding-experiences?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Customize Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/ui-customizing-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create profiles
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Customize the UI experience in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/customize-ui-experience?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Customize the Business Central UI and implement onboarding" href="https://learn.microsoft.com/training/modules/customize-interface-implement-onboarding?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Designing Profiles in Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-design-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Using the Client to Create Profiles - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-design-profiles-using-client?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Profile extension object" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-profile-ext-object?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Profile object" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-profile-object?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Assign a User Profile in Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-assign-user-profile?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Profile Object Properties in AL - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/properties/devenv-profile-properties?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="RoleCenter Property in Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/properties/devenv-rolecenter-property?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Use and create views
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Customize the UI experience in Dynamics 365 Business Central": under [Create profiles](#create-profiles)
+- "Customize the Business Central UI and implement onboarding": under [Create profiles](#create-profiles)
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Views" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-views?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Export and Package Analysis Views - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-analysis-view-package?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Migrating to modern list views" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-views-legacy?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Page View Property Reference in AL - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/properties/devenv-view-properties?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Develop the UI by using the user assistance model
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Customize the UI experience in Dynamics 365 Business Central": under [Create profiles](#create-profiles)
+- "Customize the Business Central UI and implement onboarding": under [Create profiles](#create-profiles)
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="User assistance model" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/user-assistance?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Integrate assisted setup
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Build an Assisted Setup in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/build-assisted-setup?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Designing Assisted Setup Guides - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-designing-navigate-pages?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Implement essential development standards
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Introduction to the capabilities of Microsoft Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/intro-dynamics-365-business-central?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement the data process model
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Implement the data process model in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/implement-data-process-model-business-central?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Implement essential Business Central development standards" href="https://learn.microsoft.com/training/modules/implement-essential-development-standards?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Differentiate functional table types and characteristics
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Identify functional table types and characteristics in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/identify-table-types?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Apply document patterns
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Use document standards in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/use-document-standards-business-central?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement master data standards and design patterns
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Work with master data in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/work-with-master-data-business-central?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Extend Business Central by using AL
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Developing extensions in AL - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-dev-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extensibility overview - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-extensibility-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Triggers overview - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/triggers-auto/devenv-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create custom procedures
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Create custom procedures in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/create-custom-functions?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Declare data types
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Introduction to the basics of AL programming in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/intro-basics-al-programming?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Manage files
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Introduction to the basics of file management in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/introduction-basics-file-management?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extend Business Central by using AL" href="https://learn.microsoft.com/training/modules/extend-using-application-language?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="File handling and text encoding" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-file-handling-and-text-encoding?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="File data type - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/methods-auto/file/file-data-type?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Manipulate data by using code
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Manipulate data by using code in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/manipulate-data-via-code?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Programming in AL" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-programming-in-al?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement the basics of AL programming
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Implement interfaces in Dynamics 365 Business Central": under [Implement interfaces](#implement-interfaces) in the skill group Develop codeunits
+- "Extend functionality by using events in Dynamics 365 Business Central": under [Create and access codeunits](#create-and-access-codeunits) in the skill group Develop codeunits
+- "Introduction to the basics of AL programming in Dynamics 365 Business Central": under [Declare data types](#declare-data-types)
+- "Debug and deploy your extension in Dynamics 365 Business Central": under [Debug an extension by using Visual Studio Code](#debug-an-extension-by-using-visual-studio-code) in the skill group Create, debug, and deploy an extension
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Working with AL methods" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-al-methods?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Essential AL Methods" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-essential-al-methods?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Developer productivity tips" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-dev-productivity-tips?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement built-in functions
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Work with AL built-in functions in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/al-built-in-functions?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Declare variables
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Work with AL built-in functions in Dynamics 365 Business Central": under [Implement built-in functions](#implement-built-in-functions)
+- "Create custom procedures in Dynamics 365 Business Central": under [Create custom procedures](#create-custom-procedures)
+- "Introduction to the basics of AL programming in Dynamics 365 Business Central": under [Declare data types](#declare-data-types)
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="System-defined variables" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-system-defined-variables?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Manage errors
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Handle errors by using application language in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/handle-errors?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="AL error handling" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-al-error-handling?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Collecting Errors" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-error-collection?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Collectible errors API" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-error-collection-api?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Handling errors using try methods" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-handling-errors-using-try-methods?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Progress Windows, Message, Error, and Confirm Methods" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-progress-windows-message-error-and-confirm-methods?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Actionable errors" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-actionable-errors?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="User experience guidelines for errors" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-error-handling-guidelines?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extending Error Messages with Recommendations - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-extension-errors-recommendations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Limit access by using access modifiers
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Using Access Modifiers in AL" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-using-access-modifiers?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement statements
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Learn the AL statements in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/al-statements?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="AL control statements - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-al-control-statements?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="AL simple statements" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-al-simple-statements?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Deprecating explicit and implicit with statements" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-deprecating-with-statements-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+## Test and monitor AL code (10–15%)
+
+### Implement semiautomated test processes, and run standard Business Central tests
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Testing the application overview" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-testing-application?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Test applications
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Introduction to test automation in Business Central" href="https://learn.microsoft.com/training/modules/introduction-test-automation?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Implement test automation techniques in Business Central" href="https://learn.microsoft.com/training/modules/test-automation?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Create Handler Methods for Automated Tests" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-creating-handler-methods?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Application Testing Example: Testing Purchase Invoice Discounts" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-test-application-example-purchase-invoice-discounts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use the page scripting tool for acceptance testing - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-page-scripting?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Test Codeunits and Test Methods in AL - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-test-codeunits-and-test-methods?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Run AL Tests in Visual Studio Code" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-test-explorer-vscode?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Test Pages for Automated Business Central Tests - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-testing-pages?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Random Test Data for Application Tests" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-random-test-data?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Preparing test environments of Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/test-environment?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Testing your extension" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/compliance/apptest-testingyourextension?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Test the advanced sample extension - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-extension-advanced-example-test?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Mock outbound HttpClient web service calls during testing" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-httpclient-mock-outbound-calls?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Performance Toolkit extension" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-performance-toolkit?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Test Report Datasets with AL Test Codeunits - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-testing-reports?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create Test Runner Codeunits in AL" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-testrunner-codeunits?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Install and run the Test Toolkit
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Introduction to test automation in Business Central": under [Test applications](#test-applications)
+- "Use Docker in your Business Central development process": under [Install and configure the development environment](#install-and-configure-the-development-environment) in the skill group Configure and manage a Business Central development environment
+- "Debug and deploy your extension in Dynamics 365 Business Central": under [Debug an extension by using Visual Studio Code](#debug-an-extension-by-using-visual-studio-code) in the skill group Create, debug, and deploy an extension
+- "Introduction to the development environment for Dynamics 365 Business Central": under [Differentiate between the base application and system applications](#differentiate-between-the-base-application-and-system-applications) in the skill group Analyze Business Central apps
+:::
+
+#### Develop test codeunits and procedures
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Introduction to test automation in Business Central": under [Test applications](#test-applications)
+- "Work with codeunits in Dynamics 365 Business Central": under [Create and access codeunits](#create-and-access-codeunits) in the skill group Develop codeunits
+:::
+
+### Manage and analyze telemetry
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Business Central Telemetry Area Overview - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/telemetry-area-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Monitoring and Analyzing Telemetry - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/telemetry-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Adding Telemetry to Your Business Central Application - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-instrument-application-for-telemetry?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Monitor and analyze telemetry
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Manage and analyze Business Central telemetry" href="https://learn.microsoft.com/training/modules/manage-analyze-telemetry?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Analyze and Monitor Telemetry with KQL - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/telemetry-analyze-with-kql?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Available Business Central Telemetry - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/telemetry-available-telemetry?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Analyze and Monitor Telemetry with Power BI - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/telemetry-power-bi-app?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Web Service Telemetry in Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/webservices/web-service-telemetry?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Analyzing Long Running AL Methods Telemetry - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/telemetry-al-method-trace?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Analyzing Database Deadlock Telemetry - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/telemetry-database-deadlocks-trace?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Analyzing Database Lock Timeout Trace Telemetry - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/telemetry-database-locks-trace?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Analyzing Error Method Trace Telemetry - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/telemetry-error-method-trace?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Analyzing Extension Lifecycle Trace Telemetry - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/telemetry-extension-lifecycle-trace?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Analyzing Long Running Operation (SQL Query) Telemetry" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/telemetry-long-running-sql-query-trace?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Configure telemetry
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Administer Dynamics 365 Business Central online": under [Differentiate Business Central online and Business Central on-premises features](#differentiate-business-central-online-and-business-central-on-premises-features) in the skill group Assess the Business Central architecture
+- "Manage and analyze Business Central telemetry": under [Monitor and analyze telemetry](#monitor-and-analyze-telemetry)
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Turn Off or Limit Telemetry Trace Events" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/disable-limit-telemetry-events?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Turn Business Central Environment Telemetry On or Off - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/telemetry-enable-application-insights?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set Up Extension Telemetry in Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-application-insights-for-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set Up Business Central Telemetry Alerts - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/telemetry-alert?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Control Business Central Telemetry Costs - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/telemetry-control-cost?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Feature telemetry - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/telemetry-feature-telemetry?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Environment Telemetry in Business Central Admin Center - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/tenant-admin-center-telemetry?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extension Telemetry Data in Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-application-insights-for-extensions-data?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create custom telemetry events
+
+:::note
+The Microsoft Learn module "Manage and analyze Business Central telemetry" also covers this task. It is listed once, under [Monitor and analyze telemetry](#monitor-and-analyze-telemetry).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Creating Custom Telemetry Events for Azure Application Insights - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-instrument-application-for-telemetry-app-insights?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Creating Custom Telemetry Events for the Event Log - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-instrument-application-for-telemetry-event-log?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+## Integrate Business Central with other applications (15–20%)
+
+### Access external REST services
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Work with web services in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/work-with-web-services?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Integration Overview for Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/integration-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Apply HTTP classes and their functions
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Access REST services from within Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/access-rest-services?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Get data from and send data to an external REST service
+
+:::note
+The Microsoft Learn module "Access REST services from within Dynamics 365 Business Central" also covers this task. It is listed once, under [Apply HTTP classes and their functions](#apply-http-classes-and-their-functions).
+:::
+
+#### Create and parse JSON files
+
+:::note
+The Microsoft Learn module "Access REST services from within Dynamics 365 Business Central" also covers this task. It is listed once, under [Apply HTTP classes and their functions](#apply-http-classes-and-their-functions).
+:::
+
+### Implement APIs by using AL
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="REST API web services - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/webservices/api-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Develop APIs
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Work with the API in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/work-with-api?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create a dataset for a Power BI report in Dynamics 365 Business Central" href="https://learn.microsoft.com/training/modules/create-data-set?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Develop APIs with Pages and Queries - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-api?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Developing a custom API" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-develop-custom-api?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Get started developing Connect apps for Dynamics 365 Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-develop-connect-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="OData/API web service client performance" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/webservices/odata-client-performance?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create and manage OData bound and unbound actions
+
+:::note
+The Microsoft Learn module "Work with the API in Dynamics 365 Business Central" also covers this task. It is listed once, under [Develop APIs](#develop-apis).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="OData V4 Unbound Actions in Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-creating-and-interacting-with-odatav4-unbound-action?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Creating and Interacting with an OData V4 Bound Action - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-creating-and-interacting-with-odatav4-bound-action?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Improve API performance by using Read Scale-Out
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Using Read Scale-Out for Better Performance" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/database-read-scale-out-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Protect sensitive data by using Isolated Storage
+
+:::note
+The Microsoft Learn module "Debug and deploy your extension in Dynamics 365 Business Central" also covers this task. It is listed once, under [Debug an extension by using Visual Studio Code](#debug-an-extension-by-using-visual-studio-code) in the skill group Create, debug, and deploy an extension.
+:::
+
+### Build Copilot capability by using AL
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="What is considered an extension to Copilot? - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/ai-extend-copilot-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What are the developer tools for Copilot? - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/developer-tools-for-copilot-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Introduction to developing generative AI experiences for your extensions" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/ai-build-experience-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Coding agents in AL (preview) - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-agent-sdk-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Designing and coding agents (preview) - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-development-toolkit-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Build Copilot capability
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Build a Copilot capability in Business Central by using AL" href="https://learn.microsoft.com/training/modules/build-copilot-capability-using-al?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Build the Copilot capability in AL - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/ai-build-capability-in-al?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Test the Copilot Capability in AL - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/ai-test-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Best Practices for Testing the Copilot Capability in AL - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/ai-test-copilot-bestpractices?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Build Copilot user experiences
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Work with pages in Dynamics 365 Business Central": under [Build and extend page objects](#build-and-extend-page-objects) in the skill group Build and extend tables and pages
+- "Build a Copilot capability in Business Central by using AL": under [Build Copilot capability](#build-copilot-capability)
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Build a Copilot user experience with the PromptDialog page" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/ai-build-experience?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Error handling in prompt dialogs - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/devenv-page-prompt-error-handling?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create agents
+
+:::note
+The Microsoft Learn module "Build a Copilot capability in Business Central by using AL" also covers this task. It is listed once, under [Build Copilot capability](#build-copilot-capability).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configure agents programmatically (preview) - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-agent-sdk-configuration?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Convert an agent to AL code (preview)" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-agent-sdk-convert-agent?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Define and register an agent programmatically (preview) - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-agent-sdk-define-register?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create agent setup pages (preview) - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-agent-sdk-setup-page?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Managing agent tasks programmatically (preview) - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-agent-sdk-tasks?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create and activate an agent (preview) - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-development-toolkit-agent-create?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Write effective instructions for an agent (preview) - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-development-toolkit-instructions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Run an agent (preview) - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-development-toolkit-run-agent?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="AI Models for Agents (preview) - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-agent-models?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Best practices for designing an agent (preview) - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-development-toolkit-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Iterate and manage an agent (preview) - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-development-toolkit-iterate?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Agent permissions (preview) - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-development-toolkit-permissions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Integrate with the Tasks AL API (preview) - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-development-toolkit-tasks-api?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Write agent tests - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/ai-test-copilot-agent-tests?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Datasets - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/ai-test-copilot-datasets?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Evaluation - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/ai-test-copilot-testtool?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Influence Copilot and agents without extending them - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/copilot-and-agents-influence-without-extending?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>

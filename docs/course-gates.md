@@ -105,10 +105,14 @@ node scripts/course-gates.mjs gate AZ-104 [--urls [--live]]     # gated + queue 
 node scripts/course-gates.mjs show AZ-104                       # read the queue
 # edit <tmp>/course-gates/AZ-104.queue.json: decision, class, relation, excludeFamily, note
 node scripts/course-gates.mjs resolve AZ-104                    # writes src/data_files/course-decisions/AZ-104.json
+node scripts/course-gates.mjs drop-target AZ-104 /path --run-dir DIR --note "reason"  # reject a target across every task where it was accepted/queued
+node scripts/course-gates.mjs audit AZ-104 --run-dir DIR [--out audit.md]             # export a full-course Markdown audit sheet (accepted + queue + bare/heavy warnings)
 node scripts/course-gates.mjs gate AZ-104                       # the answered items are gone from the queue
 ```
 
-`gate` reads `<CODE>.*.judged.json` from `<tmp>/course-judge` (`--judged DIR`), never overwrites a queue file that has answers not yet applied (run `resolve`, or `--force`), and takes the day from `--today` (default: today, UTC). Ages and URL freshness need a learnsync checkout (`LEARNSYNC_DIR`, else `../learnsync`); without one the age of a page is simply not checked (a warning says so), and `--urls` stops with a message. Exit code 0 done, 1 an answer or the decisions file is not valid, 2 usage or input error.
+`review` also accepts `--drop none` (keep every marked pick) and prints a warning when 0 picks are dropped even though out-of-scope flags (`other-role`, `other-sub-product`, `licensing-tier`) are present.
+
+`gate` reads `<CODE>.*.judged.json` from `<tmp>/course-judge` (`--judged DIR`), never overwrites a queue file that has answers not yet applied (run `resolve`, or `--force`), and takes the day from `--today` (default: today, UTC). Ages and URL freshness need a learnsync checkout (`LEARNSYNC_DIR`, else `.course-runs/learnsync`, else `../learnsync`); without one the age of a page is simply not checked (a warning says so), and `--urls` stops with a message. Exit code 0 done, 1 an answer or the decisions file is not valid, 2 usage or input error.
 
 ## Not covered here
 

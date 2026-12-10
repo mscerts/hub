@@ -143,7 +143,9 @@ export function checkContentLink({
 }
 
 export function expectedPrepareTier(code, examName) {
-  if (["AB-730", "AB-731", "GH-700"].includes(code)) return "business";
+  // The Microsoft Office Specialist exams are business-user certifications ("Role: Business User" on Learn).
+  if (["AB-730", "AB-731", "GH-700"].includes(code) || code.startsWith("MO-"))
+    return "business";
   if (
     examName.includes("Fundamentals") ||
     code === "GH-900" ||
@@ -244,7 +246,7 @@ test("all content files use normalized URLs, canonical internal routes and ::: c
       }
 
       const isExamPage =
-        /^src\/content\/docs\/(?:aibusiness|azure|dynamics|github|microsoft365|power|security)\/[A-Z]{2,3}-\d{3}\.mdx$/.test(
+        /^src\/content\/docs\/(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)\/[A-Z]{2,3}-\d{3}\.mdx$/.test(
           rel,
         );
       const isActiveDocs = collection === "docs";

@@ -347,7 +347,7 @@ test("cardCovers: the card of a course is its short link, its playlist, or the s
   assert.ok(!cardCovers(short("AI-901"), "AI-900", "", courses));
 });
 
-test("findExamPages maps the exam pages of the seven areas and nothing else", async () => {
+test("findExamPages maps the exam pages of the exam areas and nothing else", async () => {
   const dir = await tempDir();
   await writeDocs(dir, {
     "azure/AZ-104.mdx": "x",

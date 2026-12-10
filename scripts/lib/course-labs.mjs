@@ -35,10 +35,16 @@ export function tabLabels(mdx) {
 /** A unit address without the position Learn puts in front of its name: /training/modules/a/3-x -> /training/modules/a/x. */
 const unnumbered = (path) => path.replace(/\/\d+-([^/]+)$/, "/$1");
 
-/** Whether the lab page already has a hands-on page: the page itself, the same unit, or (a project module) any unit of it. */
+/** Whether the lab page already has a hands-on page: the page itself, the same unit, its parent module, or (a project module) any unit of it. */
 export function onLabPage(entry, paths) {
   if (paths.has(entry.path)) return true;
   if (entry.kind === "unit") {
+    const parentModule =
+      entry.module ??
+      (entry.path.startsWith("/training/modules/")
+        ? entry.path.replace(/\/[^/]+$/, "")
+        : null);
+    if (parentModule && paths.has(parentModule)) return true;
     const wanted = unnumbered(entry.path);
     return [...paths].some((p) => unnumbered(p) === wanted);
   }

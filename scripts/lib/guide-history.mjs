@@ -144,6 +144,73 @@ export function recordVersion(history, lines, today) {
 }
 
 // ---------------------------------------------------------------------------
+// Older versions from the Internet Archive
+// ---------------------------------------------------------------------------
+
+/** The address of a saved copy as a visitor opens it: https://web.archive.org/web/<14 digits>/<Learn address>. */
+export const ARCHIVED_COPY =
+  /^https:\/\/web\.archive\.org\/web\/\d{14}\/https:\/\/learn\.microsoft\.com\/\S+$/;
+
+/**
+ * Put the versions read from saved copies of Microsoft's page in front of the versions the hub recorded itself.
+ * `snapshots` is `[{ day, url, lines }]`: the day the Internet Archive saved the copy, the copy's address
+ * (`ARCHIVED_COPY`) and the guide lines read from it, as the monitor stores them. They go through `recordVersion`
+ * oldest first, with the day of the copy as `firstSeen`, and every version they make carries `archived`, the
+ * copy it was first read from. Copies saved on or after the first day of the hub's own record are left out. The
+ * newest archived version is dropped when it is the hub's first own version again (the same lines, or the same
+ * date): the hub's own record wins. Versions an earlier import added are replaced, so running it again is safe.
+ *
+ * Returns `{ history, renumber }`: `renumber` maps the `n` of each own version before the import to its `n`
+ * after it (courses name a version by `n`, see scripts/lib/course-version.mjs).
+ */
+export function withArchivedVersions(history, snapshots) {
+  const own = history.versions.filter((v) => !v.archived);
+  if (!own.length)
+    throw new Error(
+      `${history.code} has no version of its own to put archived versions in front of`,
+    );
+  const start = own[0].firstSeen;
+  let archived = emptyHistory(history.code);
+  const ordered = [...snapshots]
+    .filter((s) => s.day < start)
+    .sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0));
+  for (const snapshot of ordered) {
+    if (!ARCHIVED_COPY.test(snapshot.url))
+      throw new Error(`not a saved copy address: ${snapshot.url}`);
+    const { history: next, event } = recordVersion(
+      archived,
+      snapshot.lines,
+      snapshot.day,
+    );
+    archived = next;
+    if (event && event.kind !== "corrected")
+      archived.versions.at(-1).archived = snapshot.url;
+  }
+  const versions = archived.versions;
+  const last = versions.at(-1);
+  if (
+    last &&
+    ((last.asOf !== null && last.asOf === own[0].asOf) ||
+      sameLines(last.lines, own[0].lines))
+  )
+    versions.pop();
+  const renumber = new Map();
+  own.forEach((version) => {
+    const n = versions.length + 1;
+    renumber.set(version.n, n);
+    versions.push({ ...structuredClone(version), n });
+  });
+  return {
+    history: {
+      schemaVersion: history.schemaVersion,
+      code: history.code,
+      versions,
+    },
+    renumber,
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Files
 // ---------------------------------------------------------------------------
 
@@ -158,6 +225,9 @@ export function serializeHistory(history) {
       `      "n": ${v.n}`,
       `      "asOf": ${JSON.stringify(v.asOf)}`,
       `      "firstSeen": ${JSON.stringify(v.firstSeen)}`,
+      ...(v.archived
+        ? [`      "archived": ${JSON.stringify(v.archived)}`]
+        : []),
       `      "lines": ${lineArray(v.lines, "      ")}`,
     ];
     if (v.priorOnPage)
@@ -200,6 +270,12 @@ export function validateHistory(history, where = "history") {
       fail(`version ${v.n} asOf`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(v.firstSeen ?? ""))
       fail(`version ${v.n} firstSeen`);
+    if (v.archived !== undefined) {
+      if (!ARCHIVED_COPY.test(String(v.archived)))
+        fail(`version ${v.n} archived is not a saved copy address`);
+      if (index > 0 && !history.versions[index - 1].archived)
+        fail(`version ${v.n} is archived but comes after a version of our own`);
+    }
     if (
       !Array.isArray(v.lines) ||
       !v.lines.length ||
@@ -207,6 +283,8 @@ export function validateHistory(history, where = "history") {
     )
       fail(`version ${v.n} lines do not start with a Skills measured heading`);
   });
+  if (history.versions.at(-1)?.archived)
+    fail("the newest version is archived, not one of our own");
   return history;
 }
 
