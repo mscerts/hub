@@ -1,47 +1,15 @@
-// The navigation rules of the certification roadmap wizard (src/components/CertRoadmap.astro), kept apart from
-// the component so a test can run them: which step an address names, whether a saved trail can be trusted, and the
-// shortest trail to a step. Nothing here touches the document, and nothing here imports node modules (the browser
-// bundles this file).
+// The rules of the certification roadmap wizard (src/components/CertRoadmap.astro), kept apart from the component
+// so a test can run them: which step an address names, the shortest trail to a step, how an answer advances the
+// wizard, and how several results merge into one recommendation. Nothing here touches the document, and nothing
+// here imports node modules (the browser bundles this file).
 
-const LEGACY_STEP_REDIRECTS = {
-  "devops-prereq": "r-devops",
-  "r-devops-prereq": "r-devops",
-  "arch-azure-prereq": "r-arch-azure",
-  "r-arch-azure-prereq": "r-arch-azure",
-  "arch-security-prereq": "r-arch-security",
-  "r-arch-security-prereq": "r-arch-security",
-  "arch-ai-prereq": "r-arch-ai",
-  "r-arch-ai-dynamics": "r-arch-ai",
-  "r-arch-ai-power": "r-arch-ai",
-  "r-arch-ai-azure": "r-arch-ai",
-  "sap-prereq": "r-azure-sap",
-  "r-azure-sap-prereq": "r-azure-sap",
-  "r-renew": "certified-goal",
-  "certified-next-ab100": "certified-ab",
-  "certified-next-specialist": "certified-next",
-  "r-next-security": "certified-sc",
-  "r-next-ab100": "certified-ab",
-  "r-next-azure-ai": "certified-ai",
-  "r-next-data": "certified-dp",
-  "r-next-m365": "certified-m365",
-  "r-next-fundamentals": "certified-next",
-  "r-next-other": "certified-next",
-  "teams-focus": "r-m365-teams",
-  "r-m365-calling": "r-m365-teams",
-  "m365-admin-level": "r-m365-admin",
-};
-
-function resolvePanelId(raw, known) {
-  if (typeof raw !== "string" || !raw) return null;
-  if (known.has(raw)) return raw;
-  const redirected =
-    raw in LEGACY_STEP_REDIRECTS
-      ? LEGACY_STEP_REDIRECTS[
-          /** @type {keyof typeof LEGACY_STEP_REDIRECTS} */ (raw)
-        ]
-      : null;
-  return redirected && known.has(redirected) ? redirected : null;
-}
+/**
+ * @typedef {"fundamentals" | "business" | "associate" | "expert" | "specialty" | "role-based"} ExamTier
+ * @typedef {Record<string, ExamTier>} ExamTiers the tier of every exam of the roadmap (src/utils/cert-roadmap.mjs, examTiers)
+ * @typedef {{ label: string, summary?: string, exams: string[] }} NextStage
+ * @typedef {{ label?: string, summary: string, exams: string[], after?: NextStage[], to?: { label: string, step: string } }} NextEntry
+ * @typedef {Record<string, NextEntry>} NextSteps what comes after each exam (the `nextSteps` of the data file)
+ */
 
 /**
  * The step an address (`location.hash`, with or without the `#`) names for a roadmap with this prefix, or null
@@ -56,33 +24,8 @@ export function idFromHash(hash, prefix, known) {
   const text = String(hash ?? "").replace(/^#/, "");
   const lead = `${prefix}-`;
   if (!text.startsWith(lead)) return null;
-  const raw = text.slice(lead.length).replace(/-title$/, "");
-  return resolvePanelId(raw, known);
-}
-
-/**
- * A trail read from the browser's history, or null when it cannot be trusted (not a list, empty, an id the page no
- * longer has after a new deploy, a trail that does not start at `start`).
- * @param {unknown} trail
- * @param {string} start
- * @param {{ has(id: string): boolean }} known
- * @returns {{ id: string, label: string }[] | null}
- */
-export function validTrail(trail, start, known) {
-  if (!Array.isArray(trail) || trail.length === 0) return null;
-  const clean = [];
-  for (const item of trail) {
-    if (!item) return null;
-    const resolved = resolvePanelId(item.id, known);
-    if (!resolved) return null;
-    const prev = clean[clean.length - 1];
-    if (prev && prev.id === resolved) continue;
-    clean.push({
-      id: resolved,
-      label: typeof item.label === "string" ? item.label : "",
-    });
-  }
-  return clean[0].id === start ? clean : null;
+  const id = text.slice(lead.length).replace(/-title$/, "");
+  return known.has(id) ? id : null;
 }
 
 /**
@@ -115,6 +58,12 @@ export function trailTo(edges, start, target, known) {
 
 export const COMBINED_PANEL_ID = "__combined__";
 
+/** The id of the one item a combined result has when the visitor holds everything their selection leads to. */
+export const COMPLETED_ITEM_ID = "__completed__";
+
+/** The step the completed outcome offers next: the question that lists every area. */
+export const COMPLETED_JUMP_STEP = "pro-area";
+
 /**
  * Multiple result ids encoded in a shared address (`#<prefix>-r-one+r-two`), or null when the address does not
  * name two or more known results.
@@ -131,9 +80,8 @@ export function resultsFromHash(hash, prefix, knownResults) {
   if (!rest.includes("+")) return null;
   const parts = [];
   for (const part of rest.split("+")) {
-    const resolved = resolvePanelId(part, knownResults);
-    if (!resolved) return null;
-    if (!parts.includes(resolved)) parts.push(resolved);
+    if (!knownResults.has(part)) return null;
+    if (!parts.includes(part)) parts.push(part);
   }
   return parts.length >= 2 ? parts : null;
 }
@@ -223,43 +171,84 @@ export function nextWizardState(state, chosenTargets, stepIds, resultIds) {
   return state;
 }
 
-const FUNDAMENTALS_CODES = new Set([
-  "AZ-900",
-  "AI-901",
-  "DP-900",
-  "SC-900",
-  "PL-900",
-  "AB-900",
-  "GH-900",
-]);
-const BUSINESS_ONLY_CODES = new Set(["AB-730", "AB-731", "GH-700"]);
+/** Every exam an entry of `nextSteps` leads to, across its stages. */
+const targetsOf = (entry) => [
+  ...(entry?.exams ?? []),
+  ...(entry?.after ?? []).flatMap((stage) => stage.exams ?? []),
+];
 
-function isRedundantFundamentals(code, heldCodes) {
-  if (!FUNDAMENTALS_CODES.has(code)) return false;
-  const prefix = code.split("-")[0];
-  for (const held of heldCodes) {
-    if (FUNDAMENTALS_CODES.has(held) || BUSINESS_ONLY_CODES.has(held)) continue;
-    if (held.split("-")[0] === prefix) return true;
-  }
-  return false;
+/**
+ * Whether a fundamentals exam has nothing left to offer: the visitor holds a role-based exam that the
+ * fundamentals exam itself leads to (its own entry of `nextSteps` names it in one of its stages). A Business
+ * certification (AB-730, GH-700, an Office exam) is not such a step: its holder may still want the fundamentals.
+ * @param {string} code
+ * @param {{ has(code: string): boolean }} heldCodes
+ * @param {NextSteps} [nextStepsByCode]
+ * @param {ExamTiers} [tiers]
+ */
+export function isRedundantFundamentals(
+  code,
+  heldCodes,
+  nextStepsByCode = {},
+  tiers = {},
+) {
+  if (tiers[code] !== "fundamentals") return false;
+  return targetsOf(nextStepsByCode[code]).some(
+    (target) =>
+      heldCodes.has(target) &&
+      tiers[target] !== "fundamentals" &&
+      tiers[target] !== "business",
+  );
 }
 
 /**
- * Merges two or more result specs into a single deduplicated recommendation view.
- * Exam role precedence is `then > start > optional`: `then` only appears when the visitor explicitly answered that
- * they do not yet hold an expert/specialty prerequisite, while `start` promotes `optional` when an exam is also a
- * primary match for another selected answer. Any exam already held (`spec.heldExam`) is excluded from recommendations,
- * and if all primary `start` exams were already held, remaining `optional` or `nextSteps` progression exams promote.
+ * What an entry of `nextSteps` still offers this visitor, stage by stage, as a sentence:
+ * "Then take (Expert): AZ-401. Adjacent & specialist exams: AZ-700, AZ-802." Undefined when nothing is left.
+ * @param {NextEntry | undefined} entry
+ * @param {(code: string) => boolean} wanted
+ */
+function remainingStages(entry, wanted) {
+  if (!entry) return undefined;
+  const stages = [
+    { label: entry.label, exams: entry.exams ?? [] },
+    ...(entry.after ?? []),
+  ]
+    .map((stage) => {
+      const exams = (stage.exams ?? []).filter(wanted);
+      return {
+        label: stage.label ?? (exams.length > 1 ? "Next exams" : "Next exam"),
+        exams,
+      };
+    })
+    .filter((stage) => stage.exams.length > 0);
+  return stages.length > 0
+    ? `${stages.map((stage) => `${stage.label}: ${stage.exams.join(", ")}`).join(". ")}.`
+    : undefined;
+}
+
+/**
+ * Merges two or more result specs into a single deduplicated recommendation.
+ *
+ * An exam is a primary one (`start`) when any selected result starts with it, else optional. For a visitor who
+ * holds certifications (results with `heldExam`, derived from `nextSteps`):
+ * - an exam they hold is never recommended, nor a fundamentals exam they have outgrown (isRedundantFundamentals);
+ * - a held fundamentals certificate adds nothing once they hold a role-based exam it leads to;
+ * - the text of each held certification lists what is left of its stages, so it never names an exam they hold;
+ * - when every primary exam is held, the optional ones take their place (`promoted`);
+ * - when nothing is left at all, the outcome says so and offers another area.
+ *
  * @param {string[]} resultIds
- * @param {Map<string, { title: string, summary: string, heldExam?: string, exams: { code: string, role: string }[], prereqMet?: string[], link?: { label: string, href: string }, next?: { label: string, to: string } }>} specsById
+ * @param {Map<string, { title: string, summary: string, heldExam?: string, exams: { code: string, role: string }[], link?: { label: string, href: string }, next?: { label: string, to: string } }>} specsById
  * @param {string[]} [visitedSteps]
- * @param {Record<string, { exams: string[], after?: { exams: string[] }[] }>} [nextStepsByCode]
+ * @param {NextSteps} [nextStepsByCode]
+ * @param {ExamTiers} [tiers]
  */
 export function mergeResultSpecs(
   resultIds,
   specsById,
   visitedSteps = [],
   nextStepsByCode = {},
+  tiers = {},
 ) {
   /** @type {Set<string>} */
   const heldCodes = new Set();
@@ -267,14 +256,13 @@ export function mergeResultSpecs(
     const spec = specsById.get(id);
     if (spec?.heldExam) heldCodes.add(spec.heldExam);
   }
+  const outgrown = (code) =>
+    isRedundantFundamentals(code, heldCodes, nextStepsByCode, tiers);
+  const wanted = (code) => !heldCodes.has(code) && !outgrown(code);
 
   const rawItems = [];
   /** @type {Map<string, Set<string>>} */
   const rolesByCode = new Map();
-  /** @type {Map<string, boolean>} */
-  const prereqMetByCode = new Map();
-  /** @type {Set<string>} */
-  const heldSatisfies = new Set();
   const links = [];
   const seenHrefs = new Set();
   const jumps = [];
@@ -283,15 +271,10 @@ export function mergeResultSpecs(
   for (const id of resultIds) {
     const spec = specsById.get(id);
     if (!spec) continue;
-    const metSet = new Set(spec.prereqMet ?? []);
-    if (spec.heldExam) {
-      for (const m of metSet) heldSatisfies.add(m);
-    }
-    const allowedExams = (spec.exams ?? []).filter(
-      (exam) =>
-        !heldCodes.has(exam.code) &&
-        !isRedundantFundamentals(exam.code, heldCodes),
-    );
+    const allowedExams =
+      spec.heldExam && outgrown(spec.heldExam)
+        ? []
+        : (spec.exams ?? []).filter((exam) => wanted(exam.code));
     const startCodes = allowedExams
       .filter((exam) => exam.role === "start")
       .map((exam) => exam.code);
@@ -299,7 +282,11 @@ export function mergeResultSpecs(
     rawItems.push({
       id,
       title: spec.title,
-      summary: spec.summary,
+      summary:
+        (spec.heldExam &&
+          anyCodes.length > 0 &&
+          remainingStages(nextStepsByCode[spec.heldExam], wanted)) ||
+        spec.summary,
       codes: startCodes.length > 0 ? startCodes : anyCodes,
       superseded:
         heldCodes.size > 0 &&
@@ -309,14 +296,6 @@ export function mergeResultSpecs(
     for (const exam of allowedExams) {
       if (!rolesByCode.has(exam.code)) rolesByCode.set(exam.code, new Set());
       rolesByCode.get(exam.code)?.add(exam.role);
-      if (exam.role === "start") {
-        const prev = prereqMetByCode.get(exam.code);
-        const curMet = metSet.has(exam.code);
-        prereqMetByCode.set(
-          exam.code,
-          prev === undefined ? curMet : prev && curMet,
-        );
-      }
     }
     if (spec.link && !seenHrefs.has(spec.link.href)) {
       seenHrefs.add(spec.link.href);
@@ -328,106 +307,79 @@ export function mergeResultSpecs(
     }
   }
 
-  let exams = [];
-  for (const [code, roles] of rolesByCode.entries()) {
-    const role = roles.has("then")
-      ? "then"
-      : roles.has("start")
-        ? "start"
-        : "optional";
-    exams.push({ code, role });
-  }
-  if (
+  let exams = [...rolesByCode].map(([code, roles]) => ({
+    code,
+    role: roles.has("start") ? "start" : "optional",
+  }));
+  // Every primary exam is held already: what was optional is what is left to take.
+  const promoted =
     exams.length > 0 &&
     heldCodes.size > 0 &&
-    !exams.some((e) => e.role === "start" || e.role === "then")
-  ) {
-    exams = exams.map((e) => ({ code: e.code, role: "start" }));
-  }
+    !exams.some((exam) => exam.role === "start");
+  if (promoted) exams = exams.map((exam) => ({ ...exam, role: "start" }));
 
-  if (exams.length === 0 && heldCodes.size > 0) {
-    const seen = new Set(heldCodes);
-    let frontier = [...heldCodes];
-    while (frontier.length > 0 && exams.length === 0) {
-      const nextFrontier = [];
-      const wave = [];
-      for (const cur of frontier) {
-        const entry = nextStepsByCode?.[cur];
-        if (!entry) continue;
-        const candidates = [
-          ...(entry.exams ?? []),
-          ...(entry.after ?? []).flatMap((g) => g.exams ?? []),
-        ];
-        for (const cand of candidates) {
-          if (seen.has(cand)) continue;
-          seen.add(cand);
-          if (isRedundantFundamentals(cand, heldCodes)) {
-            nextFrontier.push(cand);
-          } else {
-            wave.push(cand);
-          }
-        }
-      }
-      if (wave.length > 0) {
-        exams = wave.map((code) => ({ code, role: "start" }));
-      } else {
-        frontier = nextFrontier;
-      }
-    }
-  }
-
-  const activeItems = rawItems.filter((item) => !item.superseded);
-  const items = activeItems.map(({ id, title, summary, codes }) => ({
-    id,
-    title,
-    summary,
-    codes,
-  }));
+  const items = rawItems
+    .filter((item) => !item.superseded)
+    .map(({ id, title, summary, codes }) => ({ id, title, summary, codes }));
   if (items.length === 0 && rawItems.length > 0) {
-    if (exams.length > 0) {
-      items.push({
-        id: "__fallback__",
-        title: "Next certifications beyond what you hold",
-        summary:
-          "You already hold the direct next-step exams for your selections — these adjacent certifications build on your current credentials without repeating any exam you already hold.",
-        codes: exams.map((e) => e.code),
+    items.push({
+      id: COMPLETED_ITEM_ID,
+      title: "You already hold every certification in this track",
+      summary:
+        "Every certification that follows from your selection is already in it. Pick another certification area if you want to branch out into a new domain.",
+      codes: [],
+    });
+    if (!seenJumps.has(COMPLETED_JUMP_STEP)) {
+      seenJumps.add(COMPLETED_JUMP_STEP);
+      jumps.push({
+        label: "Explore another certification area",
+        to: COMPLETED_JUMP_STEP,
       });
-    } else {
-      items.push({
-        id: "__completed__",
-        title: "You already hold every certification in this track",
-        summary:
-          "Every active certification in this track covered on the hub is already in your selection. Pick another certification area if you want to branch out into a new domain.",
-        codes: [],
-      });
-      if (!seenJumps.has("pro-area")) {
-        seenJumps.add("pro-area");
-        jumps.push({
-          label: "Explore another certification area",
-          to: "pro-area",
-        });
-      }
-      if (!seenHrefs.has("/certs/")) {
-        seenHrefs.add("/certs/");
-        links.push({
-          label: "Browse all certification exams",
-          href: "/certs/",
-        });
-      }
+    }
+    if (!seenHrefs.has("/certs/")) {
+      seenHrefs.add("/certs/");
+      links.push({ label: "Browse all certification exams", href: "/certs/" });
     }
   }
 
-  const prereqMet = new Set([
-    ...heldSatisfies,
-    ...[...prereqMetByCode.entries()]
-      .filter(([, met]) => met)
-      .map(([code]) => code),
-  ]);
-  return { items, exams, prereqMet, heldCodes, links, jumps };
+  return { items, exams, heldCodes, promoted, links, jumps };
 }
 
 /**
- * Validates saved wizard frames from `history.state` against the panels currently on the page.
+ * The heading of a combined result and the label over its primary exams. A visitor who holds certifications is
+ * shown what comes next, not "core exams"; when all of that is held too, the exams that were optional are offered
+ * as what they are; when nothing is left, the heading says so.
+ * @param {{ items: { id: string }[], heldCodes: { size: number }, promoted: boolean }} merged a result of mergeResultSpecs
+ * @param {number} coreCount how many primary exams the result shows
+ */
+export function combinedLabels(merged, coreCount) {
+  const several = coreCount > 1;
+  const held = merged.heldCodes.size > 0;
+  const completed = merged.items.some((item) => item.id === COMPLETED_ITEM_ID);
+  return {
+    heading: completed
+      ? "No further exams for your certifications"
+      : held
+        ? "Next steps after your certifications"
+        : "Recommended certifications for your selections",
+    core: merged.promoted
+      ? several
+        ? "More exams to consider"
+        : "Another exam to consider"
+      : held
+        ? several
+          ? "Recommended next exams"
+          : "Recommended next exam"
+        : several
+          ? "Core exams for your selections"
+          : "Start here",
+  };
+}
+
+/**
+ * The wizard frames read from `history.state` or the session, or null when they cannot be trusted: not a list,
+ * an id the page no longer has after a new deploy, a combined frame without two results, a first frame that is
+ * not the start.
  * @param {unknown} frames
  * @param {string} start
  * @param {{ has(id: string): boolean }} knownPanels
@@ -439,70 +391,21 @@ export function validFrames(frames, start, knownPanels, knownResults) {
   for (const frame of frames) {
     if (!frame || typeof frame !== "object") return null;
     const { current, queue, results, visitedSteps, selected, label } = frame;
-    const resolvedCurrent =
-      current === COMBINED_PANEL_ID
-        ? COMBINED_PANEL_ID
-        : resolvePanelId(current, knownPanels);
-    if (!resolvedCurrent) return null;
+    const combined = current === COMBINED_PANEL_ID;
+    if (!combined && !knownPanels.has(current)) return null;
     if (!Array.isArray(queue) || !Array.isArray(results)) return null;
-    const cleanQueue = [];
-    const promotedResults = [];
-    for (const q of queue) {
-      const rq = resolvePanelId(q, knownPanels);
-      if (!rq) return null;
-      if (knownResults.has(rq)) {
-        if (!promotedResults.includes(rq)) promotedResults.push(rq);
-      } else if (!cleanQueue.includes(rq)) {
-        cleanQueue.push(rq);
-      }
-    }
-    const cleanResults = [...promotedResults];
-    for (const r of results) {
-      const rr = resolvePanelId(r, knownResults);
-      if (rr) {
-        if (!cleanResults.includes(rr)) cleanResults.push(rr);
-        continue;
-      }
-      if (
-        typeof r === "string" &&
-        r in LEGACY_STEP_REDIRECTS &&
-        resolvePanelId(r, knownPanels)
-      ) {
-        continue;
-      }
+    if (queue.some((id) => !knownPanels.has(id) || knownResults.has(id)))
       return null;
-    }
-    if (
-      resolvedCurrent !== COMBINED_PANEL_ID &&
-      knownResults.has(resolvedCurrent) &&
-      !cleanResults.includes(resolvedCurrent)
-    ) {
-      cleanResults.push(resolvedCurrent);
-    }
-    const finalCurrent =
-      resolvedCurrent !== COMBINED_PANEL_ID &&
-      knownResults.has(resolvedCurrent) &&
-      cleanQueue.length === 0 &&
-      cleanResults.length >= 2
-        ? COMBINED_PANEL_ID
-        : resolvedCurrent;
-    if (finalCurrent === COMBINED_PANEL_ID && cleanResults.length < 2)
-      return null;
-    const prev = clean[clean.length - 1];
-    if (
-      prev &&
-      finalCurrent !== COMBINED_PANEL_ID &&
-      prev.current === finalCurrent
-    ) {
-      continue;
-    }
+    if (results.some((id) => !knownResults.has(id))) return null;
+    if (combined && results.length < 2) return null;
+    if (knownResults.has(current) && !results.includes(current)) return null;
     clean.push({
-      current: finalCurrent,
-      queue: cleanQueue,
-      results: cleanResults,
+      current,
+      queue: [...queue],
+      results: [...results],
       visitedSteps: Array.isArray(visitedSteps)
         ? visitedSteps.filter(
-            (s) => typeof s === "string" && knownPanels.has(s),
+            (id) => typeof id === "string" && knownPanels.has(id),
           )
         : [start],
       selected: Array.isArray(selected)
@@ -511,7 +414,7 @@ export function validFrames(frames, start, knownPanels, knownResults) {
       label: typeof label === "string" ? label : "",
     });
   }
-  return clean.length > 0 && clean[0].current === start ? clean : null;
+  return clean[0].current === start ? clean : null;
 }
 
 /**
@@ -545,50 +448,53 @@ export function visitedStepsForResults(
 }
 
 /**
- * Builds prerequisite sections for Expert exams in `coreCodes` whose prerequisite isn't already marked met.
- * If another exam in `coreCodes` already satisfies the prerequisite, returns `satisfiedBy` instead of repeating cards.
+ * The prerequisite sections of the Expert exams in `coreCodes`: one for every Expert whose prerequisite the
+ * visitor does not hold. `kind` says what Microsoft asks for: "certification" is an active certification of one
+ * of the exams, "exam" a pass in one of them. A prerequisite that is itself among the core exams is named
+ * instead of repeated as a card.
  * @param {string[]} coreCodes
  * @param {Record<string, { certTitle?: string, kind: "exam" | "certification", hubExams: string[], otherNote?: string }>} prereqMap
- * @param {{ has(code: string): boolean }} [prereqMetCodes]
  * @param {Iterable<string>} [heldCodes]
  */
 export function buildPrerequisiteGroups(
   coreCodes,
   prereqMap,
-  prereqMetCodes = new Set(),
   heldCodes = new Set(),
 ) {
   const coreSet = new Set(coreCodes);
   const heldSet = new Set(heldCodes);
   const groups = [];
   for (const code of coreCodes) {
-    if (prereqMetCodes.has(code)) continue;
     const req = prereqMap?.[code];
     if (!req || !Array.isArray(req.hubExams) || req.hubExams.length === 0)
       continue;
     if (req.hubExams.some((p) => heldSet.has(p))) continue;
     const targetName = req.certTitle ?? `the ${code} Expert certification`;
+    const byExam = req.kind === "exam";
     const satisfiedBy = req.hubExams.filter((p) => coreSet.has(p));
     if (satisfiedBy.length > 0) {
       groups.push({
         expert: code,
         label: `Prerequisite for ${targetName}`,
-        summary: `Holding an active certification from ${satisfiedBy.join(" or ")} (in your core exams above) satisfies the prerequisite for ${targetName} — keep it renewed, as an expired certification is not eligible.`,
+        summary: byExam
+          ? `Passing ${satisfiedBy.join(" or ")} (in your core exams above) meets the exam prerequisite for ${targetName}.`
+          : `Holding an active certification from ${satisfiedBy.join(" or ")} (in your core exams above) satisfies the prerequisite for ${targetName} — keep it renewed, as an expired certification is not eligible.`,
         exams: [],
       });
       continue;
     }
     const multiple = req.hubExams.length > 1 || Boolean(req.otherNote);
-    const label = multiple
-      ? `Prerequisite for ${targetName} (hold one active)`
-      : `Prerequisite for ${targetName}`;
-    const summary = multiple
-      ? `To earn ${targetName}, you must hold an active certification associated with at least one of the exams below. Passing an exam alone is not enough if you let its certification expire — the prerequisite certification must be active to qualify:`
-      : `To earn ${targetName}, you must hold the active certification associated with the exam below. Passing the exam alone is not enough if you let its certification expire — the prerequisite certification must be active to qualify:`;
+    const which = multiple
+      ? "at least one of the exams below"
+      : "the exam below";
     groups.push({
       expert: code,
-      label,
-      summary,
+      label: `Prerequisite for ${targetName}${multiple ? (byExam ? " (pass one)" : " (hold one active)") : ""}`,
+      summary: byExam
+        ? `To earn ${targetName}, you must also pass ${which}:`
+        : multiple
+          ? `To earn ${targetName}, you must hold an active certification associated with at least one of the exams below. Passing an exam alone is not enough if you let its certification expire — the prerequisite certification must be active to qualify:`
+          : `To earn ${targetName}, you must hold the active certification associated with the exam below. Passing the exam alone is not enough if you let its certification expire — the prerequisite certification must be active to qualify:`,
       exams: req.hubExams,
       ...(req.otherNote ? { otherNote: req.otherNote } : {}),
     });
@@ -597,31 +503,33 @@ export function buildPrerequisiteGroups(
 }
 
 /**
- * Builds the per-core-exam "Next steps" tabs for a single or combined result, omitting any exam already shown in
- * Core (`start`) or `Then take` (`then`) on the same result screen.
+ * The per-exam "Next steps" tabs under the core exams of a single or combined result: for each core exam its
+ * entry of `nextSteps`, without the exams already on the screen and without a fundamentals exam the visitor has
+ * outgrown. An Expert exam gets no tab: what its holders take next is for the held-certification planner.
  * @param {string[]} coreCodes
  * @param {{ has(code: string): boolean }} alreadyShownCodes
- * @param {Record<string, { label?: string, summary: string, exams: string[], after?: { label: string, summary?: string, exams: string[] }[], to?: { label: string, step: string } }>} nextStepsMap
- * @param {string[]} [visitedSteps]
+ * @param {NextSteps} nextStepsMap
+ * @param {{ visitedSteps?: string[], heldCodes?: Iterable<string>, tiers?: ExamTiers }} [options]
  */
 export function buildNextStepTabs(
   coreCodes,
   alreadyShownCodes,
   nextStepsMap,
-  visitedSteps = [],
+  { visitedSteps = [], heldCodes = [], tiers = {} } = {},
 ) {
   const visited = new Set(visitedSteps);
+  const held = new Set(heldCodes);
+  const offered = (target) =>
+    !alreadyShownCodes.has(target) &&
+    !isRedundantFundamentals(target, held, nextStepsMap, tiers);
   const tabs = [];
   for (const code of coreCodes) {
+    if (tiers[code] === "expert") continue;
     const entry = nextStepsMap?.[code];
     if (!entry) continue;
-    const exams = (entry.exams ?? []).filter(
-      (target) => !alreadyShownCodes.has(target),
-    );
+    const exams = (entry.exams ?? []).filter(offered);
     const after = (entry.after ?? []).flatMap((group) => {
-      const groupExams = (group.exams ?? []).filter(
-        (target) => !alreadyShownCodes.has(target),
-      );
+      const groupExams = (group.exams ?? []).filter(offered);
       return groupExams.length > 0
         ? [
             {
@@ -634,19 +542,19 @@ export function buildNextStepTabs(
     });
     if (exams.length === 0 && after.length === 0) continue;
     if (exams.length === 0) {
-      const [promoted, ...restAfter] = after;
+      const [first, ...restAfter] = after;
       tabs.push({
         code,
-        label: promoted.label,
-        summary: promoted.summary ?? entry.summary,
-        exams: promoted.exams,
+        label: first.label,
+        summary: first.summary ?? entry.summary,
+        exams: first.exams,
         ...(restAfter.length > 0 ? { after: restAfter } : {}),
         ...(entry.to && !visited.has(entry.to.step) ? { to: entry.to } : {}),
       });
       continue;
     }
     const stageLabel =
-      exams.length > 0 && (entry.label || after.length > 0)
+      entry.label || after.length > 0
         ? (entry.label ?? "Role-based exams")
         : undefined;
     tabs.push({

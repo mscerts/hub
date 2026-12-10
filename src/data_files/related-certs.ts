@@ -1,4 +1,4 @@
-// Official certification requirements, verified October 28, 2026.
+// Official certification requirements, verified October 28, 2026 (AI-500: December 10, 2026).
 // PL-400 is now AB-400, earning the same Power Platform Developer certification.
 export const certificationRequirements = [
   {
@@ -35,6 +35,13 @@ export const certificationRequirements = [
     source:
       "https://techcommunity.microsoft.com/blog/skills-hub-blog/new-microsoft-certified-agentic-devops-engineer-expert/4528356",
     kind: "exam",
+  },
+  {
+    expert: "AI-500",
+    prerequisites: ["AI-103"],
+    source:
+      "https://learn.microsoft.com/credentials/certifications/multi-agent-ai-solutions-expert/",
+    kind: "certification",
   },
   {
     expert: "AB-100",

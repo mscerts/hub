@@ -3,42 +3,67 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import test from "node:test";
 import { EXAM_AREAS } from "../../scripts/lib/areas.mjs";
-import {
-  certificationRequirements,
-  externalPrerequisites,
-} from "../../src/data_files/related-certs.ts";
+import { certificationRequirements } from "../../src/data_files/related-certs.ts";
 import {
   COMBINED_PANEL_ID,
+  COMPLETED_ITEM_ID,
+  COMPLETED_JUMP_STEP,
   buildNextStepTabs,
   buildPrerequisiteGroups,
+  combinedLabels,
   idFromHash,
+  isRedundantFundamentals,
   mergeResultSpecs,
   nextWizardState,
   resultsFromHash,
   toggleSelection,
   trailTo,
   validFrames,
-  validTrail,
   visitedStepsForResults,
 } from "../../src/utils/cert-roadmap-nav.mjs";
 import { examStatuses } from "../../src/data_files/exam-status.mjs";
 import {
+  CERTIFICATION_MAP_HREF,
+  EXAM_TIER_NAMES,
   activePrerequisitesMap,
+  certificationMapHref,
+  certificationTitles,
+  describeExam,
   examAreaOf,
   examCodesOf,
   examHref,
+  examTiers,
+  heldResultId,
   panelId,
   reachableIds,
   readRoadmap,
-  describeExam,
+  resultStages,
   roadmapOutline,
   roadmapProblems,
+  withHeldResults,
 } from "../../src/utils/cert-roadmap.mjs";
 import { readRetiredExamCodes } from "../../src/utils/measureup-bundles.mjs";
 import { serializeMdx } from "../../src/utils/markdown/serializeMdx.ts";
 
 const root = resolve(import.meta.dirname, "../..");
 const roadmap = readRoadmap(root);
+// the data file as it is written, without the results readRoadmap derives from it
+const dataFile = JSON.parse(
+  readFileSync(join(root, "src/data_files/cert-roadmap.json"), "utf8"),
+);
+const componentSource = readFileSync(
+  join(root, "src/components/CertRoadmap.astro"),
+  "utf8",
+);
+const tiers = examTiers(examCodesOf(roadmap), root);
+const specs = new Map(Object.entries(roadmap.results));
+const merge = (ids, visitedSteps = []) =>
+  mergeResultSpecs(ids, specs, visitedSteps, roadmap.nextSteps, tiers);
+/** The results of the held-certification planner, in the order of its checklists. */
+const heldResultIds = Object.entries(roadmap.steps)
+  .filter(([id]) => id.startsWith("certified-"))
+  .flatMap(([, step]) => step.answers.map((answer) => answer.next))
+  .filter((id) => roadmap.results[id]?.heldExam);
 
 const retiringCodes = () => {
   const tracker = JSON.parse(
@@ -46,6 +71,8 @@ const retiringCodes = () => {
   );
   return new Set((tracker.exams ?? []).map((entry) => entry.code));
 };
+const statusTextOf = (code) =>
+  Object.values(examStatuses).find((area) => code in area)?.[code]?.text;
 
 test("the roadmap is sound: every answer leads somewhere, nothing is unreachable, no path loops", () => {
   assert.deepEqual(roadmapProblems(roadmap), []);
@@ -166,6 +193,7 @@ test("the areas of the first questions all lead somewhere", () => {
       "Power Platform",
       "Dynamics 365",
       "GitHub",
+      "Office apps",
     ])
       assert.ok(
         labels.some((label) => label.includes(area)),
@@ -175,11 +203,7 @@ test("the areas of the first questions all lead somewhere", () => {
 });
 
 test("the page shows every step and result as a section the answers can link to", () => {
-  const source = readFileSync(
-    join(root, "src/components/CertRoadmap.astro"),
-    "utf8",
-  );
-  assert.match(source, /idOf\(id\)/);
+  assert.match(componentSource, /idOf\(id\)/);
   assert.equal(panelId("x"), "roadmap-x");
   const page = readFileSync(
     join(root, "src/content/docs/guide/roadmap.mdx"),
@@ -227,10 +251,6 @@ test("two roadmaps on one page get ids that cannot clash", () => {
 });
 
 test("the component is a wizard that can sit on any page: props, the answer markers and the script it needs", () => {
-  const source = readFileSync(
-    join(root, "src/components/CertRoadmap.astro"),
-    "utf8",
-  );
   for (const needle of [
     "start?: string",
     "prefix?: string",
@@ -242,7 +262,10 @@ test("the component is a wizard that can sit on any page: props, the answer mark
     "<script>",
     "pushState",
   ])
-    assert.ok(source.includes(needle), `CertRoadmap.astro lacks ${needle}`);
+    assert.ok(
+      componentSource.includes(needle),
+      `CertRoadmap.astro lacks ${needle}`,
+    );
   // the page with the roadmap in the address and the history: one per page
   const page = readFileSync(
     join(root, "src/content/docs/guide/roadmap.mdx"),
@@ -258,7 +281,7 @@ test("the Markdown copy follows the start of a roadmap placed on another page", 
   assert.doesNotMatch(copy, /What do you do on Azure\?/);
 });
 
-test("every exam page of the hub that is not retiring is recommended somewhere, and no question is too long or too deep", () => {
+test("every exam page of the hub that is not retiring is recommended to someone without a certification, and no question is too long or too deep", () => {
   const live = EXAM_AREAS.flatMap((area) =>
     readdirSync(join(root, "src", "content", "docs", area)).map((file) =>
       file.replace(/\.mdx$/, ""),
@@ -274,23 +297,30 @@ test("every exam page of the hub that is not retiring is recommended somewhere, 
         .map(([code]) => code),
     ),
   );
-  const recommended = new Set(examCodesOf(roadmap));
+  // the results the questions lead to, not the ones for a visitor who already holds a certification
   const startedWith = new Set(
-    Object.values(roadmap.results).flatMap((result) =>
-      result.exams
-        .filter((exam) => exam.role === "start")
-        .map((exam) => exam.code),
-    ),
+    Object.values(roadmap.results)
+      .filter((result) => !result.heldExam)
+      .flatMap((result) =>
+        result.exams
+          .filter((exam) => exam.role === "start")
+          .map((exam) => exam.code),
+      ),
   );
   for (const code of live) {
     if (retiring.has(code) || flagged.has(code)) continue;
-    assert.ok(recommended.has(code), `${code} is not in any result`);
     assert.ok(
       startedWith.has(code),
-      `${code} is never a primary "start" exam in any result`,
+      `${code} is not a primary "start" exam of any result the questions lead to`,
+    );
+    // and the planner knows what comes after it
+    assert.ok(
+      roadmap.nextSteps[code],
+      `${code} has no nextSteps entry, so the planner cannot say what comes after it`,
     );
   }
-  // at most 7 answers to conceptual questions (up to 11 on per-area held-exam checklists), at most 5 questions before a result
+  // at most 7 answers to a question about interests or a role; the questions of the held-certification planner
+  // (which areas, then which certifications of an area) list what exists, up to 11
   for (const [id, step] of Object.entries(roadmap.steps)) {
     const cap = id.startsWith("certified-") && id !== "certified-goal" ? 11 : 7;
     assert.ok(
@@ -298,6 +328,7 @@ test("every exam page of the hub that is not retiring is recommended somewhere, 
       `${id} has ${step.answers.length} answers (max ${cap})`,
     );
   }
+  // at most 5 questions before a result
   let deepest = 0;
   const walk = (id, depth) => {
     if (id in roadmap.results) {
@@ -311,6 +342,336 @@ test("every exam page of the hub that is not retiring is recommended somewhere, 
   assert.ok(deepest <= 5, `the longest path has ${deepest} questions`);
 });
 
+test("what comes after an exam is written once: the results of the held-certification planner are derived from nextSteps", () => {
+  // nothing of the planner is written as a result
+  for (const [id, result] of Object.entries(dataFile.results)) {
+    assert.ok(
+      !id.startsWith("r-next-"),
+      `"${id}" is written in the data file; it is derived from nextSteps`,
+    );
+    assert.equal(result.heldExam, undefined, `"${id}" has a heldExam`);
+    assert.equal(result.prereqMet, undefined, `"${id}" has a prereqMet`);
+    for (const exam of result.exams ?? [])
+      assert.ok(
+        ["start", "optional"].includes(exam.role),
+        `"${id}": ${exam.code} has the role "${exam.role}"`,
+      );
+  }
+  assert.throws(
+    () =>
+      withHeldResults({
+        ...dataFile,
+        results: {
+          ...dataFile.results,
+          [heldResultId("AZ-104")]: { title: "T", summary: "S", exams: [] },
+        },
+      }),
+    /derived from nextSteps/,
+  );
+
+  // every exam of the roadmap has an entry, and the result for its holders is that entry
+  assert.deepEqual(
+    Object.keys(dataFile.nextSteps).sort(),
+    examCodesOf(roadmap),
+  );
+  assert.equal(heldResultId("AZ-104"), "r-next-az-104");
+  for (const [code, entry] of Object.entries(dataFile.nextSteps)) {
+    const result = roadmap.results[heldResultId(code)];
+    assert.equal(result.heldExam, code);
+    assert.equal(result.title, `After ${code}`);
+    assert.deepEqual(
+      result.exams,
+      [
+        ...entry.exams.map((exam) => ({ code: exam, role: "start" })),
+        ...(entry.after ?? []).flatMap((stage) =>
+          stage.exams.map((exam) => ({ code: exam, role: "optional" })),
+        ),
+      ],
+      `the result for holders of ${code} is not its nextSteps entry`,
+    );
+    // the summary introduces the exams on a tab and is a sentence on the panel of its own
+    assert.match(
+      entry.summary,
+      /:$/,
+      `nextSteps["${code}"]: the summary introduces a list of exams and ends with a colon`,
+    );
+    assert.equal(result.summary, entry.summary.replace(/:$/, "."));
+  }
+
+  // every one of them can be chosen in the planner, under an answer that starts with its code
+  const options = new Map(
+    Object.entries(roadmap.steps)
+      .filter(([id]) => id.startsWith("certified-"))
+      .flatMap(([, step]) =>
+        step.answers.map((answer) => [answer.next, answer.label]),
+      ),
+  );
+  for (const code of examCodesOf(roadmap)) {
+    const label = options.get(heldResultId(code));
+    assert.ok(label, `the planner has no option for holders of ${code}`);
+    assert.ok(
+      label.startsWith(`${code} (`),
+      `the option "${label}" should start with ${code}`,
+    );
+  }
+  assert.equal(heldResultIds.length, examCodesOf(roadmap).length);
+});
+
+test("a result's panel shows its exams in stages: what to start with, then what its entry lists", async () => {
+  // a result the questions lead to: its exams, with a label only when there is a choice
+  assert.deepEqual(
+    resultStages(roadmap.results["r-azure-admin"], roadmap.nextSteps),
+    [{ role: "start", exams: ["AZ-104"] }],
+  );
+  assert.deepEqual(
+    resultStages(roadmap.results["r-dyn-bc"], roadmap.nextSteps),
+    [
+      {
+        role: "start",
+        label: "Start with one of these",
+        exams: ["MB-800", "MB-820"],
+      },
+    ],
+  );
+  assert.deepEqual(
+    resultStages({
+      title: "T",
+      summary: "S",
+      exams: [
+        { code: "AZ-104", role: "start" },
+        { code: "AZ-700", role: "optional" },
+      ],
+    }),
+    [
+      { role: "start", label: "Start here", exams: ["AZ-104"] },
+      { role: "optional", label: "Optional next step", exams: ["AZ-700"] },
+    ],
+  );
+
+  // a result of the planner keeps the stages of its entry, with their labels and summaries
+  const held = roadmap.results[heldResultId("GH-300")];
+  const entry = roadmap.nextSteps["GH-300"];
+  const stages = resultStages(held, roadmap.nextSteps);
+  assert.deepEqual(
+    stages.map((stage) => [stage.role, stage.label, stage.exams]),
+    [
+      ["start", entry.label, entry.exams],
+      ...entry.after.map((stage) => ["optional", stage.label, stage.exams]),
+    ],
+  );
+  assert.equal(stages[0].summary, undefined);
+  assert.equal(stages[1].summary, entry.after[0].summary);
+  // an entry without a label of its own
+  for (const [code, own] of Object.entries(roadmap.nextSteps)) {
+    if (own.label) continue;
+    assert.equal(
+      resultStages(roadmap.results[heldResultId(code)], roadmap.nextSteps)[0]
+        .label,
+      own.exams.length > 1 ? "Next exams" : "Next exam",
+    );
+  }
+  // exams the panel shows elsewhere are left out, and a stage that empties goes with them
+  const crossPlatform = entry.after.find((stage) =>
+    stage.exams.includes("AZ-401"),
+  );
+  assert.deepEqual(crossPlatform.exams, ["AZ-401"]);
+  const trimmed = resultStages(held, roadmap.nextSteps, new Set(["AZ-401"]));
+  assert.equal(trimmed.length, stages.length - 1);
+  assert.ok(!trimmed.some((stage) => stage.exams.includes("AZ-401")));
+
+  // the Markdown copy writes a result of the planner stage by stage too
+  const copy = await serializeMdx("<CertRoadmap />\n");
+  assert.ok(
+    copy.includes(`${crossPlatform.label}: ${crossPlatform.summary}`),
+    "the Markdown copy lacks the stage of AZ-401 under GH-300",
+  );
+  // and the component renders the same stages
+  assert.match(componentSource, /resultStages\(result, nextStepsMap, hidden\)/);
+});
+
+test("an exam's tier comes from its page and its certification, and its card names it", () => {
+  const ofTier = (tier) =>
+    Object.keys(tiers)
+      .filter((code) => tiers[code] === tier)
+      .sort();
+  // Fundamentals and Business are the hub's own classification: the How to Prepare guide the exam page links
+  assert.deepEqual(
+    ofTier("fundamentals"),
+    roadmap.results["r-fund-unsure"].exams.map((exam) => exam.code).sort(),
+  );
+  for (const code of ["AB-730", "AB-731", "GH-700", "MO-110", "MO-211"])
+    assert.equal(tiers[code], "business", `${code} is a Business exam`);
+  // the level a certification's title ends with
+  assert.equal(tiers["AZ-104"], "associate");
+  assert.equal(tiers["AZ-120"], "specialty");
+  assert.equal(tiers["AZ-140"], "specialty");
+  // the Expert exams are the ones whose requirements the hub records
+  assert.deepEqual(
+    ofTier("expert"),
+    certificationRequirements
+      .map((entry) => entry.expert)
+      .filter((code) => code in tiers)
+      .sort(),
+  );
+  // GitHub's role-based certifications name no level
+  assert.ok(ofTier("role-based").length > 0);
+  for (const code of ofTier("role-based"))
+    assert.match(code, /^GH-/, `${code} has no tier`);
+  // a card says "Expert" or "Associate", not "Role-Based", for an exam whose level is known
+  for (const tier of new Set(Object.values(tiers)))
+    assert.ok(EXAM_TIER_NAMES[tier], `no name for the tier ${tier}`);
+  assert.equal(EXAM_TIER_NAMES.expert, "Expert");
+  assert.match(componentSource, /tier: EXAM_TIER_NAMES\[tiers\[code\]/);
+});
+
+test("a fundamentals exam is not offered to someone who holds a role-based exam it leads to", () => {
+  const redundant = (code, ...held) =>
+    isRedundantFundamentals(code, new Set(held), roadmap.nextSteps, tiers);
+  assert.equal(redundant("AZ-900", "AZ-104"), true);
+  // an Expert the fundamentals exam names in a later stage counts too
+  assert.equal(redundant("AZ-900", "AZ-305"), true);
+  // another area, another fundamentals exam, or nothing held
+  assert.equal(redundant("AZ-900", "SC-200"), false);
+  assert.equal(redundant("AZ-900", "DP-900"), false);
+  assert.equal(redundant("AZ-900"), false);
+  // a Business certification is not a step up from a fundamentals exam
+  assert.equal(redundant("PL-900", "AB-730"), false);
+  assert.equal(redundant("GH-900", "GH-700"), false);
+  // only a fundamentals exam can be outgrown
+  assert.equal(redundant("AZ-104", "AZ-305"), false);
+
+  // holding AZ-900 next to AZ-104 changes nothing about what comes next
+  const alone = merge([heldResultId("AZ-104")]);
+  const both = merge([heldResultId("AZ-900"), heldResultId("AZ-104")]);
+  assert.deepEqual(both.exams, alone.exams);
+  assert.deepEqual(both.items, alone.items);
+  assert.ok(both.heldCodes.has("AZ-900"));
+
+  // the holder of the Business certifications is still offered the fundamentals exams their entries name...
+  const business = merge([heldResultId("AB-730"), heldResultId("AB-731")]);
+  assert.deepEqual(business.exams.map((exam) => exam.code).sort(), [
+    "AB-900",
+    "PL-900",
+  ]);
+  // ...but not the one of an area they hold a role-based certification in
+  const grown = merge([heldResultId("AB-730"), heldResultId("AB-410")]);
+  assert.ok(grown.exams.some((exam) => exam.code === "AB-900"));
+  assert.ok(!grown.exams.some((exam) => exam.code === "PL-900"));
+  // and a tab under a recommended exam leaves it out as well
+  const tab = buildNextStepTabs(
+    ["AB-731"],
+    new Set(["AB-731", "AB-730"]),
+    roadmap.nextSteps,
+    { heldCodes: ["AB-410"], tiers },
+  )[0];
+  assert.deepEqual(tab.exams, ["AB-900"]);
+});
+
+test("the combined result is labelled for what it is: selections, next exams, what is left, nothing left", () => {
+  // areas of interest
+  const interest = merge(["r-azure-admin", "r-sec-identity"]);
+  assert.deepEqual(combinedLabels(interest, 2), {
+    heading: "Recommended certifications for your selections",
+    core: "Core exams for your selections",
+  });
+  assert.equal(combinedLabels(interest, 1).core, "Start here");
+  // certifications held
+  const held = merge([heldResultId("AZ-104"), heldResultId("SC-200")]);
+  assert.equal(held.promoted, false);
+  assert.deepEqual(combinedLabels(held, 3), {
+    heading: "Next steps after your certifications",
+    core: "Recommended next exams",
+  });
+  assert.equal(combinedLabels(held, 1).core, "Recommended next exam");
+  // every GitHub certification held: the one exam that was optional is what is left, and it is not called a core exam
+  const github = merge(
+    roadmap.steps["certified-gh"].answers.map((answer) => answer.next),
+  );
+  assert.equal(github.promoted, true);
+  assert.deepEqual(github.exams, [{ code: "AZ-401", role: "start" }]);
+  assert.equal(combinedLabels(github, 1).core, "Another exam to consider");
+  assert.equal(combinedLabels(github, 2).core, "More exams to consider");
+  // everything held: the result says so and offers another area
+  const everything = merge(heldResultIds);
+  assert.deepEqual(everything.exams, []);
+  assert.deepEqual(
+    everything.items.map((item) => item.id),
+    [COMPLETED_ITEM_ID],
+  );
+  assert.equal(
+    combinedLabels(everything, 0).heading,
+    "No further exams for your certifications",
+  );
+  assert.deepEqual(
+    everything.jumps.map((jump) => jump.to),
+    [COMPLETED_JUMP_STEP],
+  );
+  assert.ok(
+    COMPLETED_JUMP_STEP in roadmap.steps,
+    `the step "${COMPLETED_JUMP_STEP}" the completed result offers does not exist`,
+  );
+  assert.ok(everything.links.some((link) => link.href === "/certs/"));
+  // someone who arrives from that step is not sent back to it
+  assert.deepEqual(merge(heldResultIds, [COMPLETED_JUMP_STEP]).jumps, []);
+  // the component takes its heading and its label from these rules
+  assert.match(componentSource, /combinedLabels\(merged, coreCodes\.length\)/);
+  assert.match(componentSource, /titleEl\.textContent = labels\.heading/);
+});
+
+test("the help of the held-certification planner names answers and prerequisites that exist", () => {
+  // a certification Microsoft retired is not offered as held: its holder is sent to the retired branch,
+  // which has an answer for every exam the help names
+  const help = roadmap.steps["certified-next"].help ?? "";
+  const retiredLabels = Object.entries(roadmap.steps)
+    .filter(([id]) => id.startsWith("retired-"))
+    .flatMap(([, step]) => step.answers.map((answer) => answer.label));
+  const named = help.match(/\b[A-Z]{2}-\d{3}\b/g) ?? [];
+  assert.ok(named.length > 0, "the help names no retired exam");
+  const recommended = new Set(examCodesOf(roadmap));
+  for (const code of named) {
+    assert.ok(
+      retiredLabels.some((label) => label.includes(code)),
+      `the help of certified-next names ${code}, which no answer of the retired branch covers`,
+    );
+    assert.ok(!recommended.has(code), `${code} is an exam of the roadmap`);
+  }
+  const quoted = /"([^"]+)"/.exec(help)?.[1];
+  const goal = roadmap.steps["certified-goal"].answers.find(
+    (answer) => answer.label === quoted,
+  );
+  assert.ok(goal, `the help quotes "${quoted}", which is not an answer`);
+  assert.equal(goal.next, "retired-area");
+  for (const [id, step] of Object.entries(roadmap.steps)) {
+    if (!id.startsWith("certified-")) continue;
+    for (const answer of step.answers)
+      assert.doesNotMatch(
+        answer.label,
+        /\bor active\b/i,
+        `${id}: "${answer.label}" offers a retired certification as held`,
+      );
+  }
+
+  // the help of the AI Business checklist lists what AB-100 accepts, as the AB-100 result shows it
+  const abHelp = roadmap.steps["certified-ab"].help ?? "";
+  const accepted = activePrerequisitesMap(root)["AB-100"].hubExams;
+  assert.ok(accepted.length > 0);
+  for (const code of accepted)
+    assert.ok(
+      abHelp.includes(code),
+      `the help of certified-ab does not name ${code}, which AB-100 accepts`,
+    );
+  const recorded = certificationRequirements.find(
+    (entry) => entry.expert === "AB-100",
+  ).prerequisites;
+  for (const code of abHelp.match(/\b[A-Z]{2}-\d{3}\b/g) ?? []) {
+    if (code === "AB-100" || code === "PL-400") continue; // the exam itself, and the former code of AB-400
+    assert.ok(
+      recorded.includes(code),
+      `the help of certified-ab names ${code}, which is not a recorded prerequisite of AB-100`,
+    );
+  }
+});
+
 // Every expert certification whose requirement the hub records (src/data_files/related-certs.ts) and whose exam is
 // a live, non-retiring page leads directly to the exam's result page (no Yes/No middle step) and surfaces its
 // official prerequisites from related-certs.ts right on that result.
@@ -319,6 +680,7 @@ const DIRECT_EXPERT_RESULTS = {
   "SC-100": "r-arch-security",
   "AB-100": "r-arch-ai",
   "AZ-401": "r-devops",
+  "AI-500": "r-azure-multi-agent",
 };
 const livePage = (code) => {
   const area = examAreaOf(code);
@@ -337,7 +699,7 @@ test("every expert exam leads directly to its result page and surfaces its recor
     [...experts].sort(),
     Object.keys(DIRECT_EXPERT_RESULTS).sort(),
   );
-  // no yes/no prerequisite middle steps remain
+  // no yes/no prerequisite middle steps
   for (const removedStep of [
     "devops-prereq",
     "arch-azure-prereq",
@@ -352,6 +714,17 @@ test("every expert exam leads directly to its result page and surfaces its recor
   }
 
   const prereqMap = activePrerequisitesMap(root);
+  const today = new Date().toISOString().slice(0, 10);
+  const retirementDates = new Map(
+    JSON.parse(
+      readFileSync(join(root, "src/data_files/retiring-exams.json"), "utf8"),
+    ).exams.map((entry) => [entry.code, entry.retirementDate]),
+  );
+  // a prerequisite someone can still earn: a live page, not retired and not past its retirement date
+  const earnable = (code) =>
+    livePage(code) &&
+    !["RETIRED", "UPCOMING"].includes(statusTextOf(code)) &&
+    !(retirementDates.get(code) < today);
   for (const entry of certificationRequirements) {
     const resId = DIRECT_EXPERT_RESULTS[entry.expert];
     if (!resId) continue;
@@ -362,62 +735,101 @@ test("every expert exam leads directly to its result page and surfaces its recor
     );
     const groups = buildPrerequisiteGroups([entry.expert], prereqMap);
     assert.equal(groups.length, 1);
+    assert.equal(prereqMap[entry.expert].kind, entry.kind);
     const groupText = `${groups[0].summary} ${groups[0].exams.join(" ")} ${groups[0].otherNote ?? ""}`;
     for (const code of entry.prerequisites) {
-      if (livePage(code) || externalPrerequisites[code]) {
+      if (earnable(code))
         assert.ok(
           groupText.includes(code),
           `${entry.expert} prerequisite display does not name ${code}`,
         );
-      }
     }
+    // a card is only for an exam of the roadmap: live, not retiring, not at risk
+    for (const code of groups[0].exams)
+      assert.ok(
+        examCodesOf(roadmap).includes(code),
+        `${entry.expert}: the prerequisite card ${code} is not an exam of the roadmap`,
+      );
   }
 
-  // when a qualifying prerequisite is already in coreCodes, it notes satisfaction instead of repeating cards
-  const satisfied = buildPrerequisiteGroups(["AZ-104", "AZ-401"], prereqMap);
-  assert.equal(satisfied[0].exams.length, 0);
-  assert.match(satisfied[0].summary, /active certification from AZ-104/);
+  // what Microsoft asks for decides the wording: an active certification, or a pass in an exam
+  const [az305] = buildPrerequisiteGroups(["AZ-305"], prereqMap);
+  assert.equal(
+    az305.label,
+    "Prerequisite for Microsoft Certified: Azure Solutions Architect Expert",
+  );
+  assert.deepEqual(az305.exams, ["AZ-104"]);
+  assert.match(
+    az305.summary,
+    /you must hold the active certification associated with the exam below/,
+  );
+  const [sc100] = buildPrerequisiteGroups(["SC-100"], prereqMap);
+  assert.match(sc100.label, /\(hold one active\)$/);
+  assert.deepEqual(sc100.exams, ["SC-200", "SC-300", "SC-500"]);
+  const [az401] = buildPrerequisiteGroups(["AZ-401"], prereqMap);
+  assert.match(az401.label, /\(pass one\)$/);
+  assert.deepEqual(az401.exams, ["AZ-104", "GH-300"]);
+  assert.match(
+    az401.summary,
+    /you must also pass at least one of the exams below/,
+  );
+  assert.doesNotMatch(az401.summary, /active certification/);
+  const [ai500] = buildPrerequisiteGroups(["AI-500"], prereqMap);
+  assert.deepEqual(ai500.exams, ["AI-103"]);
 
-  // when prereqMet is set (e.g. certified-next after AZ-104), prerequisite cards are suppressed
-  assert.deepEqual(
-    buildPrerequisiteGroups(
-      ["AZ-305", "AZ-401"],
-      prereqMap,
-      new Set(["AZ-305", "AZ-401"]),
-    ),
-    [],
+  // when a qualifying prerequisite is already among the core exams, it is named instead of repeated as a card
+  const [byExam] = buildPrerequisiteGroups(["AZ-104", "AZ-401"], prereqMap);
+  assert.equal(byExam.expert, "AZ-401");
+  assert.deepEqual(byExam.exams, []);
+  assert.match(byExam.summary, /^Passing AZ-104 \(in your core exams above\)/);
+  const [byCertification] = buildPrerequisiteGroups(
+    ["AZ-104", "AZ-305"],
+    prereqMap,
+  );
+  assert.deepEqual(byCertification.exams, []);
+  assert.match(
+    byCertification.summary,
+    /active certification from AZ-104 \(in your core exams above\)/,
   );
 
-  // Markdown outline also lists prerequisites under direct Expert results with full certification names and active-certification requirement
+  // a visitor who holds a prerequisite is not told about it again
+  assert.deepEqual(
+    buildPrerequisiteGroups(["AZ-305", "AZ-401"], prereqMap, ["AZ-104"]),
+    [],
+  );
+  assert.deepEqual(
+    buildPrerequisiteGroups(["AZ-401"], prereqMap, new Set(["GH-300"])),
+    [],
+  );
+  assert.equal(
+    buildPrerequisiteGroups(["AZ-305", "AZ-401"], prereqMap, ["GH-300"]).length,
+    1,
+  );
+
+  // the Markdown outline lists the prerequisites under an Expert result, with the full certification name
   const copy = await serializeMdx("<CertRoadmap />\n");
   assert.match(
     copy,
-    /Prerequisite for Microsoft Certified: Agentic DevOps Engineer Expert \(hold one active\)/,
+    /Prerequisite for Microsoft Certified: Agentic DevOps Engineer Expert \(pass one\)/,
   );
   assert.match(
     copy,
     /Passing an exam alone is not enough if you let its certification expire/,
   );
 
-  // Every primary single-exam certification result uses the official full certification title from learn-exams.json
-  const learn = JSON.parse(
-    readFileSync(join(root, "src/data_files/learn-exams.json"), "utf8"),
-  );
-  const certTitleByExam = new Map();
-  for (const cert of learn.certifications ?? [])
-    for (const examCode of cert.exams ?? [])
-      if (cert.title && !certTitleByExam.has(examCode))
-        certTitleByExam.set(examCode, cert.title);
+  // a result with one exam is titled with the full name of its certification, as Microsoft Learn writes it
+  const certTitleByExam = certificationTitles(root);
   for (const [id, res] of Object.entries(roadmap.results)) {
-    if (id.startsWith("r-replace-") || id.startsWith("r-next-")) continue;
-    if (res.exams.length === 1 && res.exams[0].role === "start") {
-      const expectedTitle = certTitleByExam.get(res.exams[0].code);
-      assert.equal(
-        res.title,
-        expectedTitle,
-        `result "${id}" should use full certification title "${expectedTitle}"`,
-      );
-    }
+    if (id.startsWith("r-replace-") || res.heldExam) continue;
+    if (res.exams.length !== 1 || res.exams[0].role !== "start") continue;
+    const expectedTitle = certTitleByExam.get(res.exams[0].code);
+    // Learn lists no certification of its own for some Office Specialist exams
+    if (!expectedTitle) continue;
+    assert.equal(
+      res.title,
+      expectedTitle,
+      `result "${id}" should use full certification title "${expectedTitle}"`,
+    );
   }
 });
 
@@ -462,6 +874,24 @@ test("roadmapProblems also reports bad roles, repeated answers, a missing exam l
   assert.match(problems, /role "optinal"/);
   assert.match(problems, /answer "same" twice/);
   assert.match(problems, /Result "r2" has no exams list/);
+  // the role the first version of the roadmap had for a second stage is not a role any more
+  assert.match(
+    roadmapProblems({
+      ...broken,
+      results: {
+        ...broken.results,
+        r1: {
+          title: "R1",
+          summary: "S",
+          exams: [
+            { code: "AZ-104", role: "start" },
+            { code: "AZ-305", role: "then" },
+          ],
+        },
+      },
+    }).join("\n"),
+    /AZ-305 has the role "then"/,
+  );
   // a result that only a "next" button leads to counts as reached
   const viaNext = {
     start: "a",
@@ -551,7 +981,7 @@ test("roadmapProblems also reports bad roles, repeated answers, a missing exam l
   );
 });
 
-test("the wizard's address and history rules: headings, unknown ids, stale trails, trails to a step", () => {
+test("the wizard's address and history rules: headings, unknown ids, stale frames, trails to a step", () => {
   const known = new Set([
     ...Object.keys(roadmap.steps),
     ...Object.keys(roadmap.results),
@@ -566,26 +996,10 @@ test("the wizard's address and history rules: headings, unknown ids, stale trail
     "security-focus",
   );
   assert.equal(idFromHash("roadmap-r-sec-soc", "roadmap", known), "r-sec-soc");
-  // legacy -prereq and removed non-exam result bookmarks resolve cleanly
+  // the result for holders of a certification has an address like any other
   assert.equal(
-    idFromHash("#roadmap-devops-prereq", "roadmap", known),
-    "r-devops",
-  );
-  assert.equal(
-    idFromHash("#roadmap-arch-azure-prereq", "roadmap", known),
-    "r-arch-azure",
-  );
-  assert.equal(
-    idFromHash("#roadmap-r-renew", "roadmap", known),
-    "certified-goal",
-  );
-  assert.equal(
-    idFromHash("#roadmap-teams-focus", "roadmap", known),
-    "r-m365-teams",
-  );
-  assert.equal(
-    idFromHash("#roadmap-m365-admin-level", "roadmap", known),
-    "r-m365-admin",
+    idFromHash(`#roadmap-${heldResultId("AZ-104")}`, "roadmap", known),
+    "r-next-az-104",
   );
   assert.deepEqual(
     roadmap.results["r-m365-teams"].exams.map((e) => e.code),
@@ -595,30 +1009,14 @@ test("the wizard's address and history rules: headings, unknown ids, stale trail
     roadmap.results["r-partner"].link?.href,
     "/certs/guide/partneremployees/#designation-requirements-by-solution-area",
   );
-  assert.equal("r-renew" in roadmap.results, false);
   // not the roadmap's: another prefix, an unknown id, the skip link, nothing
   assert.equal(idFromHash("#rm-azure-azure-focus", "roadmap", known), null);
   assert.equal(idFromHash("#roadmap-nowhere", "roadmap", known), null);
   assert.equal(idFromHash("#roadmap-nowhere-title", "roadmap", known), null);
   assert.equal(idFromHash("#main-content", "roadmap", known), null);
   assert.equal(idFromHash("", "roadmap", known), null);
-  // a saved trail is trusted only when every id still exists and it starts at the start
-  const ok = [
-    { id: "experience", label: "" },
-    { id: "pro-area", label: "I work with it in my job" },
-  ];
-  assert.deepEqual(validTrail(ok, "experience", known), ok);
-  assert.equal(
-    validTrail(
-      [{ id: "experience" }, { id: "renamed-later" }],
-      "experience",
-      known,
-    ),
-    null,
-  );
-  assert.equal(validTrail([{ id: "pro-area" }], "experience", known), null);
-  assert.equal(validTrail([], "experience", known), null);
-  assert.equal(validTrail("pro-area", "experience", known), null);
+  // the roadmap has not been published before, so no address of an earlier draft is kept alive
+  assert.equal(idFromHash("#roadmap-devops-prereq", "roadmap", known), null);
   // the shortest trail to a step, only through known ids
   const edges = new Map(
     Object.entries(roadmap.steps).map(([id, step]) => [
@@ -635,6 +1033,36 @@ test("the wizard's address and history rules: headings, unknown ids, stale trail
   ]);
   for (const item of trailTo(edges, "experience", "r-fund-unsure", known))
     assert.ok(known.has(item.id));
+
+  // saved frames are trusted only when every id still exists and they start at the start
+  const resultIds = new Set(Object.keys(roadmap.results));
+  const frame = (current, extra = {}) => ({
+    current,
+    queue: [],
+    results: resultIds.has(current) ? [current] : [],
+    visitedSteps: ["experience"],
+    selected: [],
+    label: "",
+    ...extra,
+  });
+  const saved = [frame("experience"), frame("pro-area"), frame("r-devops")];
+  assert.deepEqual(
+    validFrames(saved, "experience", known, resultIds)?.map(
+      (item) => item.current,
+    ),
+    ["experience", "pro-area", "r-devops"],
+  );
+  for (const stale of [
+    [frame("experience"), frame("renamed-later")],
+    [frame("pro-area")],
+    [frame("experience"), frame("pro-area", { queue: ["renamed-later"] })],
+    [frame("experience"), frame("r-devops", { results: [] })],
+    [frame("experience"), frame("r-devops", { results: ["r-gone"] })],
+    [],
+    "pro-area",
+    null,
+  ])
+    assert.equal(validFrames(stale, "experience", known, resultIds), null);
 });
 
 test("the Markdown copy keeps the help of a question, expands shared branches at their shallowest level, and labels beta and new exams", async () => {
@@ -667,17 +1095,16 @@ test("the Markdown copy keeps the help of a question, expands shared branches at
     (workInJob?.children?.[0]?.children?.length ?? 0) > 5,
     "pro-area should expand directly under 'I want to validate skills I already use at work'",
   );
-  const source = readFileSync(
-    join(root, "src/components/CertRoadmap.astro"),
-    "utf8",
-  );
   for (const needle of [
     "data-roadmap-rewind",
     "data-roadmap-copy",
     "data-roadmap-continue",
     'dataset.kind === "step"',
   ])
-    assert.ok(source.includes(needle), `CertRoadmap.astro lacks ${needle}`);
+    assert.ok(
+      componentSource.includes(needle),
+      `CertRoadmap.astro lacks ${needle}`,
+    );
 });
 
 test("multi-select questions: exclusive toggles, depth-first queueing, deduplicated combined results and hashes", () => {
@@ -715,7 +1142,7 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
     /requires multi: true/,
   );
 
-  // selecting M365 + Security queues follow-ups depth-first and combines results
+  // selecting Power Platform/Dynamics 365 + Security queues follow-ups depth-first and combines results
   const stepIds = new Set(Object.keys(roadmap.steps));
   const resultIds = new Set(Object.keys(roadmap.results));
   let st = {
@@ -756,75 +1183,81 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
     "r-sec-identity",
   ]);
 
-  // merging results deduplicates exams: optional promotes to start when also primary, and heldExam satisfies prereqMet
-  const specs = new Map(Object.entries(roadmap.results));
-  const merged = mergeResultSpecs(
+  // merging results deduplicates exams: an exam that is optional in one result and primary in another is primary,
+  // and an exam the visitor holds is not recommended at all
+  const merged = merge(
     ["r-next-dp-600", "r-dev-sql", "r-next-az-104", "r-devops"],
-    specs,
     st.visitedSteps,
-    roadmap.nextSteps,
   );
   const byCode = Object.fromEntries(merged.exams.map((e) => [e.code, e.role]));
   assert.equal(byCode["DP-700"], "start");
-  assert.equal(byCode["DP-800"], "start"); // optional in r-next-dp-600 + start in r-dev-sql -> start
+  assert.equal(byCode["DP-800"], "start"); // optional after DP-600 + start in r-dev-sql -> start
   assert.equal(byCode["AZ-120"], "optional");
   assert.equal(byCode["AZ-305"], "start");
   assert.equal(byCode["AZ-401"], "start");
-  assert.equal(merged.prereqMet.has("AZ-305"), true);
-  assert.equal(merged.prereqMet.has("AZ-401"), true); // AZ-104 is heldExam in r-next-az-104
+  assert.equal(byCode["AZ-104"], undefined);
+  assert.equal(byCode["DP-600"], undefined);
+  assert.deepEqual([...merged.heldCodes], ["DP-600", "AZ-104"]);
   assert.deepEqual(merged.items[0].codes, ["DP-700"]);
-
-  // certified-next covers all 7 exam areas and every live hub exam, and produces valid unheld recommendations for any combination
-  assert.equal(roadmap.steps["certified-next"].answers.length, 7);
-  const certifiedLeafResults = [];
-  const collectCertified = (stepId) => {
-    for (const ans of roadmap.steps[stepId].answers) {
-      if (ans.next in roadmap.steps) collectCertified(ans.next);
-      else certifiedLeafResults.push(ans.next);
-    }
-  };
-  collectCertified("certified-next");
-  const heldCovered = new Set(
-    certifiedLeafResults
-      .map((id) => roadmap.results[id]?.heldExam)
-      .filter(Boolean),
-  );
-  for (const code of examCodesOf(roadmap)) {
-    assert.ok(
-      heldCovered.has(code),
-      `certified-next is missing a selectable held-exam option for ${code}`,
-    );
-  }
-
+  // AZ-104 is held, so the Expert exams it opens come without their prerequisite sections
   const prereqMap = activePrerequisitesMap(root);
-  const ghLeafIds = roadmap.steps["certified-gh"].answers.map((a) => a.next);
-  const nonGhLeafIds = certifiedLeafResults.filter(
-    (id) => !ghLeafIds.includes(id),
+  assert.deepEqual(
+    buildPrerequisiteGroups(
+      merged.exams.filter((e) => e.role === "start").map((e) => e.code),
+      prereqMap,
+      merged.heldCodes,
+    ),
+    [],
   );
-  const techGhCodes = [
-    "GH-100",
-    "GH-200",
-    "GH-300",
-    "GH-500",
-    "GH-600",
-    "GH-700",
-  ];
+  // the text of a held certification lists what is left of its stages, not the exams the visitor holds
+  const security = merge([
+    heldResultId("SC-900"),
+    heldResultId("SC-200"),
+    heldResultId("SC-300"),
+  ]);
+  assert.deepEqual(
+    security.items.map((item) => item.id),
+    [heldResultId("SC-200"), heldResultId("SC-300")],
+  );
+  assert.equal(
+    security.items[0].summary,
+    "Then take (Expert): SC-100. Adjacent security exams: SC-500, SC-401.",
+  );
+  assert.deepEqual(
+    security.exams.filter((e) => e.role === "start"),
+    [{ code: "SC-100", role: "start" }],
+  );
 
+  // the planner produces a sound recommendation for any combination of held certifications
+  const ghLeafIds = roadmap.steps["certified-gh"].answers.map((a) => a.next);
+  const nonGhLeafIds = heldResultIds.filter((id) => !ghLeafIds.includes(id));
   const assertValidCombo = (comboIds) => {
-    const m = mergeResultSpecs(comboIds, specs, [], roadmap.nextSteps);
+    const combo = comboIds.join("+");
+    const m = merge(comboIds);
     for (const ex of m.exams) {
       assert.ok(
         !m.heldCodes.has(ex.code),
-        `combo ${comboIds.join("+")} recommended already-held exam ${ex.code}`,
+        `combo ${combo} recommended already-held exam ${ex.code}`,
+      );
+      assert.ok(
+        !isRedundantFundamentals(
+          ex.code,
+          m.heldCodes,
+          roadmap.nextSteps,
+          tiers,
+        ),
+        `combo ${combo} recommended the fundamentals exam ${ex.code} to someone past it`,
       );
     }
+    // GitHub stays its own track, apart from the one Expert a pass in GH-300 counts toward
     const onlyGh = comboIds.every((id) => ghLeafIds.includes(id));
     const noGh = comboIds.every((id) => !ghLeafIds.includes(id));
     if (onlyGh) {
       for (const ex of m.exams) {
         assert.ok(
-          ex.code.startsWith("GH-"),
-          `GitHub-only combo ${comboIds.join("+")} leaked non-GitHub exam ${ex.code}`,
+          ex.code.startsWith("GH-") ||
+            (ex.code === "AZ-401" && m.heldCodes.has("GH-300")),
+          `GitHub-only combo ${combo} leaked non-GitHub exam ${ex.code}`,
         );
       }
     }
@@ -832,52 +1265,91 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
       for (const ex of m.exams) {
         assert.ok(
           !ex.code.startsWith("GH-"),
-          `non-GitHub combo ${comboIds.join("+")} leaked GitHub exam ${ex.code}`,
+          `non-GitHub combo ${combo} leaked GitHub exam ${ex.code}`,
         );
       }
     }
-    const saturatedGh =
-      onlyGh && techGhCodes.every((code) => m.heldCodes.has(code));
-    const saturatedNonGh =
-      noGh && nonGhLeafIds.every((id) => comboIds.includes(id));
-    const saturatedAll = certifiedLeafResults.every((id) =>
-      comboIds.includes(id),
-    );
-    if (saturatedGh || saturatedNonGh || saturatedAll) {
-      assert.equal(m.exams.length, 0);
-      assert.equal(m.items[0]?.id, "__completed__");
-      assert.ok(m.jumps.some((j) => j.to === "pro-area"));
-    } else {
-      assert.ok(
-        m.exams.some((e) => e.role === "start"),
-        `combo ${comboIds.join("+")} produced no primary start exam`,
-      );
-      assert.ok(m.items.length > 0);
+    // the text of a held certification never names an exam the visitor holds
+    for (const item of m.items) {
+      if (!specs.get(item.id)?.heldExam) continue;
+      for (const code of m.heldCodes)
+        assert.ok(
+          !item.summary.includes(code),
+          `combo ${combo}: the text of ${item.id} names ${code}, which is held`,
+        );
     }
+    if (m.exams.length === 0) {
+      // nothing left to take: the result says so and offers another area
+      assert.deepEqual(
+        m.items.map((item) => item.id),
+        [COMPLETED_ITEM_ID],
+        `combo ${combo} recommends no exam`,
+      );
+      assert.ok(m.jumps.some((j) => j.to === COMPLETED_JUMP_STEP));
+      return m;
+    }
+    assert.ok(
+      m.exams.some((e) => e.role === "start"),
+      `combo ${combo} produced no primary start exam`,
+    );
+    assert.ok(m.items.length > 0);
+    assert.ok(m.items.every((item) => item.id !== COMPLETED_ITEM_ID));
+    // the rest of the screen: no prerequisite section for a prerequisite that is held, no held exam on a card,
+    // no tab with an empty first stage
+    const core = m.exams.filter((e) => e.role === "start").map((e) => e.code);
+    const groups = buildPrerequisiteGroups(core, prereqMap, m.heldCodes);
+    for (const group of groups)
+      assert.ok(
+        !prereqMap[group.expert].hubExams.some((p) => m.heldCodes.has(p)),
+        `combo ${combo}: a prerequisite of ${group.expert} is held`,
+      );
+    const prereqExams = groups.flatMap((group) => group.exams);
+    const tabs = buildNextStepTabs(
+      core,
+      new Set([...m.heldCodes, ...core, ...prereqExams]),
+      roadmap.nextSteps,
+      { heldCodes: m.heldCodes, tiers },
+    );
+    for (const tab of tabs) {
+      assert.ok(
+        tab.exams.length > 0,
+        `combo ${combo}: the tab of ${tab.code} has an empty first stage`,
+      );
+      assert.notEqual(tiers[tab.code], "expert");
+    }
+    for (const code of [
+      ...prereqExams,
+      ...tabs.flatMap((tab) => [
+        ...tab.exams,
+        ...(tab.after ?? []).flatMap((group) => group.exams),
+      ]),
+    ])
+      assert.ok(
+        !m.heldCodes.has(code),
+        `combo ${combo} shows the held exam ${code} on a card`,
+      );
+    return m;
   };
 
-  // Every 2-exam combination across all 52 options (1,326 pairs)
-  for (let i = 0; i < certifiedLeafResults.length; i++) {
-    for (let j = i + 1; j < certifiedLeafResults.length; j++) {
-      assertValidCombo([certifiedLeafResults[i], certifiedLeafResults[j]]);
+  // every pair of held certifications
+  for (let i = 0; i < heldResultIds.length; i++) {
+    for (let j = i + 1; j < heldResultIds.length; j++) {
+      assertValidCombo([heldResultIds[i], heldResultIds[j]]);
     }
   }
-  // Every non-empty multi-select subset (2^N - N - 1) inside every single area checklist
-  for (const areaStep of [
-    "certified-az",
-    "certified-ai",
-    "certified-dp",
-    "certified-gh",
-    "certified-ab",
-    "certified-m365",
-    "certified-sc",
-    "certified-pl",
-    "certified-mb",
-  ]) {
+  // every multi-select subset (2^N - N - 1) inside every checklist of one area
+  const checklists = roadmap.steps["certified-next"].answers.map(
+    (answer) => answer.next,
+  );
+  assert.deepEqual(
+    checklists.flatMap((id) => roadmap.steps[id].answers.map((a) => a.next)),
+    heldResultIds,
+  );
+  for (const areaStep of checklists) {
     const ids = roadmap.steps[areaStep].answers.map((a) => a.next);
     const totalMasks = 1 << ids.length;
     for (let mask = 1; mask < totalMasks; mask++) {
-      if ((mask & (mask - 1)) === 0) continue; // single-item handled by individual result panel
+      if ((mask & (mask - 1)) === 0) continue; // a single certification has its own result panel
       const subset = [];
       for (let bit = 0; bit < ids.length; bit++) {
         if (mask & (1 << bit)) subset.push(ids[bit]);
@@ -885,8 +1357,9 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
       assertValidCombo(subset);
     }
   }
-  assertValidCombo(nonGhLeafIds);
-  assertValidCombo(certifiedLeafResults);
+  // someone who holds everything outside GitHub, or everything, has nothing left
+  assert.deepEqual(assertValidCombo(nonGhLeafIds).exams, []);
+  assert.deepEqual(assertValidCombo(heldResultIds).exams, []);
 
   // 150 deterministic pseudo-random combinations of sizes 3..25
   let seed = 42;
@@ -896,7 +1369,7 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
   };
   for (let trial = 0; trial < 150; trial++) {
     const size = 3 + (trial % 23);
-    const pool = [...certifiedLeafResults];
+    const pool = [...heldResultIds];
     const pick = [];
     for (let k = 0; k < size && pool.length > 0; k++) {
       const idx = Math.floor(rand() * pool.length);
@@ -905,22 +1378,15 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
     assertValidCombo(pick);
   }
 
-  // Cross-area prerequisite satisfaction: holding GH-300 + AZ-305 satisfies AZ-401's prerequisite via heldCodes
-  const crossPrereq = mergeResultSpecs(
-    ["r-next-gh-300", "r-next-az-305"],
-    specs,
+  // a prerequisite held in another area counts: GH-300 + AZ-305 leads to AZ-401 without its prerequisite section
+  const crossPrereq = merge([heldResultId("GH-300"), heldResultId("AZ-305")]);
+  const crossCore = crossPrereq.exams
+    .filter((e) => e.role === "start")
+    .map((e) => e.code);
+  assert.ok(crossCore.includes("AZ-401"));
+  assert.deepEqual(
+    buildPrerequisiteGroups(crossCore, prereqMap, crossPrereq.heldCodes),
     [],
-    roadmap.nextSteps,
-  );
-  const crossGroups = buildPrerequisiteGroups(
-    crossPrereq.exams.filter((e) => e.role === "start").map((e) => e.code),
-    prereqMap,
-    crossPrereq.prereqMet,
-    crossPrereq.heldCodes,
-  );
-  assert.equal(
-    crossGroups.some((g) => g.expert === "AZ-401"),
-    false,
   );
 
   // shared multi-result deep links infer ancestor visitedSteps so already-narrowed area jumps are suppressed
@@ -953,11 +1419,11 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
   );
   assert.deepEqual(
     resultsFromHash(
-      "#roadmap-r-devops-prereq+r-sec-cloud",
+      "#roadmap-r-next-az-104+r-next-sc-200+r-next-az-104",
       "roadmap",
       resultIds,
     ),
-    ["r-devops", "r-sec-cloud"],
+    ["r-next-az-104", "r-next-sc-200"],
   );
   assert.equal(
     resultsFromHash("#roadmap-r-azure-admin", "roadmap", resultIds),
@@ -998,79 +1464,6 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
     ),
     null,
   );
-
-  // saved retiring-exam replacement frames keep their exact choice trail and upgrade legacy -prereq frames cleanly
-  const retiredLegacyFrames = [
-    {
-      current: "experience",
-      queue: [],
-      results: [],
-      visitedSteps: ["experience"],
-      selected: [],
-      label: "",
-    },
-    {
-      current: "retired-area",
-      queue: [],
-      results: [],
-      visitedSteps: ["experience", "retired-area"],
-      selected: [0],
-      label: "My exam is retiring or was retired and I need its replacement",
-    },
-    {
-      current: "retired-azure",
-      queue: [],
-      results: [],
-      visitedSteps: ["experience", "retired-area", "retired-azure"],
-      selected: [1],
-      label: "Azure, data or Windows Server",
-    },
-    {
-      current: "devops-prereq",
-      queue: [],
-      results: [],
-      visitedSteps: [
-        "experience",
-        "retired-area",
-        "retired-azure",
-        "devops-prereq",
-      ],
-      selected: [],
-      label: "AZ-400 (DevOps engineer)",
-    },
-    {
-      current: "r-devops-prereq",
-      queue: [],
-      results: ["r-devops-prereq"],
-      visitedSteps: [
-        "experience",
-        "retired-area",
-        "retired-azure",
-        "devops-prereq",
-      ],
-      selected: [],
-      label: "No, show me the full path",
-    },
-  ];
-  const upgradedRetired = validFrames(
-    retiredLegacyFrames,
-    "experience",
-    knownPanels,
-    resultIds,
-  );
-  assert.deepEqual(
-    upgradedRetired?.map((f) => ({ current: f.current, label: f.label })),
-    [
-      { current: "experience", label: "" },
-      {
-        current: "retired-area",
-        label: "My exam is retiring or was retired and I need its replacement",
-      },
-      { current: "retired-azure", label: "Azure, data or Windows Server" },
-      { current: "r-devops", label: "AZ-400 (DevOps engineer)" },
-    ],
-  );
-  assert.deepEqual(upgradedRetired?.[3]?.results, ["r-devops"]);
 
   // jumping from a completed result panel (e.g. r-retired-other -> pro-area) resets prior results
   let jumped = nextWizardState(
@@ -1122,7 +1515,9 @@ test("core exams build per-exam next-step tabs without repeating exams already o
     "PL-900",
     "GH-900",
   ];
-  const tabs = buildNextStepTabs(core, new Set(core), roadmap.nextSteps ?? {});
+  const tabs = buildNextStepTabs(core, new Set(core), roadmap.nextSteps, {
+    tiers,
+  });
   assert.deepEqual(
     tabs.map((t) => t.code),
     core,
@@ -1171,23 +1566,36 @@ test("core exams build per-exam next-step tabs without repeating exams already o
   ]);
   assert.deepEqual(tabs[6].after?.[0]?.exams, ["GH-700"]);
 
-  // GitHub exams stay self-contained in their own area: GH-* nextSteps only list GH-* exams and vice versa
-  for (const [code, entry] of Object.entries(roadmap.nextSteps ?? {})) {
+  // an Expert exam gets no tab: what its holders take next is for the planner
+  assert.deepEqual(
+    buildNextStepTabs(["AZ-305"], new Set(["AZ-305"]), roadmap.nextSteps, {
+      tiers,
+    }),
+    [],
+  );
+  assert.ok(roadmap.nextSteps["AZ-305"].exams.length > 0);
+
+  // GitHub exams stay in their own area: a GitHub entry lists only GitHub exams and the others list none. The one
+  // exception is the Expert a pass in GH-300 counts toward (AZ-401), which GH-300 names in a later stage.
+  const crossArea = [];
+  for (const [code, entry] of Object.entries(roadmap.nextSteps)) {
     const isGh = code.startsWith("GH-");
-    const targets = [
-      ...entry.exams,
-      ...(entry.after ?? []).flatMap((g) => g.exams),
-    ];
-    for (const target of targets) {
-      assert.equal(
-        target.startsWith("GH-"),
-        isGh,
-        `nextSteps["${code}"] mixes GitHub and non-GitHub exam ${target}`,
-      );
-    }
+    assert.ok(
+      entry.exams.every((target) => target.startsWith("GH-") === isGh),
+      `nextSteps["${code}"] mixes GitHub and non-GitHub exams in its first stage`,
+    );
+    for (const group of entry.after ?? [])
+      for (const target of group.exams)
+        if (target.startsWith("GH-") !== isGh)
+          crossArea.push(`${code}>${target}`);
   }
+  assert.deepEqual(crossArea, ["GH-300>AZ-401"]);
+  assert.ok(
+    activePrerequisitesMap(root)["AZ-401"].hubExams.includes("GH-300"),
+    "GH-300 names AZ-401 because a pass in it meets the prerequisite of AZ-401",
+  );
   for (const stepId of [
-    "new-business",
+    "business-focus",
     "azure-focus",
     "build-focus",
     "data-focus",
@@ -1204,7 +1612,7 @@ test("core exams build per-exam next-step tabs without repeating exams already o
   }
 
   // PL-300 is always placed in an Adjacent stage whenever suggested in nextSteps
-  for (const [code, entry] of Object.entries(roadmap.nextSteps ?? {})) {
+  for (const [code, entry] of Object.entries(roadmap.nextSteps)) {
     assert.ok(
       !entry.exams.includes("PL-300"),
       `nextSteps["${code}"].exams must not include PL-300 directly; place it in an Adjacent after stage`,
@@ -1220,61 +1628,38 @@ test("core exams build per-exam next-step tabs without repeating exams already o
     }
   }
 
-  // every active non-expert exam has nextSteps coverage
-  const expertCodes = new Set([
-    "AZ-305",
-    "AZ-401",
-    "SC-100",
-    "AB-100",
-    "AI-500",
-  ]);
-  for (const code of examCodesOf(roadmap)) {
-    if (expertCodes.has(code)) continue;
-    assert.ok(
-      roadmap.nextSteps?.[code],
-      `non-expert exam ${code} is missing a nextSteps entry`,
-    );
-  }
-
-  // every single result panel's Next Steps tabs always have >= 1 exam in Stage 1 (no dangling empty stage)
+  // every result panel's next-step tabs have at least one exam in their first stage (no dangling empty stage)
   const pmapForTabs = activePrerequisitesMap(root);
   for (const [id, res] of Object.entries(roadmap.results)) {
     const startCodes = res.exams
       .filter((e) => e.role === "start")
       .map((e) => e.code);
-    const thenCodes = res.exams
-      .filter((e) => e.role === "then")
-      .map((e) => e.code);
     const held = res.heldExam ? [res.heldExam] : [];
-    const pgroups = buildPrerequisiteGroups(
-      startCodes,
-      pmapForTabs,
-      new Set(res.prereqMet ?? []),
-      held,
-    );
+    const pgroups = buildPrerequisiteGroups(startCodes, pmapForTabs, held);
     const rTabs = buildNextStepTabs(
       startCodes,
-      new Set([
-        ...held,
-        ...startCodes,
-        ...thenCodes,
-        ...pgroups.flatMap((g) => g.exams),
-      ]),
-      roadmap.nextSteps ?? {},
+      new Set([...held, ...startCodes, ...pgroups.flatMap((g) => g.exams)]),
+      roadmap.nextSteps,
+      { heldCodes: held, tiers },
     );
     for (const t of rTabs) {
       assert.ok(
         t.exams.length > 0,
         `${id} -> nextSteps tab ${t.code} has an empty primary exams list`,
       );
+      assert.ok(
+        !t.exams.includes(res.heldExam),
+        `${id}: the tab of ${t.code} offers the exam the visitor holds`,
+      );
     }
   }
 
-  // when AZ-305 is already shown in `Then take`, AZ-104's tab omits AZ-305
+  // an exam already on the screen is left out of a tab
   const archTabs = buildNextStepTabs(
     ["AZ-104"],
     new Set(["AZ-104", "AZ-305"]),
-    roadmap.nextSteps ?? {},
+    roadmap.nextSteps,
+    { tiers },
   );
   assert.ok(!archTabs[0].exams.includes("AZ-305"));
   assert.ok(archTabs[0].exams.includes("AZ-401"));
@@ -1311,15 +1696,14 @@ test("core exams build per-exam next-step tabs without repeating exams already o
   );
 });
 
-test("a result links the certification map with the exams to take, without the one already held", async () => {
-  const { certificationMapHref, CERTIFICATION_MAP_HREF } =
-    await import("../../src/utils/cert-roadmap.mjs");
+test("a result links the certification map with the exams to take, once the map exists", () => {
+  // the exams to start with, each once, without the ones the visitor holds
   assert.equal(
     certificationMapHref([
       { code: "AZ-104", role: "start" },
-      { code: "AZ-305", role: "then" },
+      { code: "AZ-305", role: "start" },
       { code: "AZ-900", role: "optional" },
-      { code: "az-104", role: "then" },
+      { code: "az-104", role: "start" },
     ]),
     `${CERTIFICATION_MAP_HREF}?exams=AZ-104,AZ-305`,
   );
@@ -1327,7 +1711,7 @@ test("a result links the certification map with the exams to take, without the o
     certificationMapHref(
       [
         { code: "AZ-104", role: "start" },
-        { code: "AZ-305", role: "then" },
+        { code: "AZ-305", role: "start" },
       ],
       ["AZ-104"],
     ),
@@ -1336,5 +1720,20 @@ test("a result links the certification map with the exams to take, without the o
   assert.equal(
     certificationMapHref([{ code: "AZ-900", role: "optional" }]),
     undefined,
+  );
+  // The map is a page of its own: the buttons to it are rendered only when the site has that page, so the
+  // roadmap never links an address that does not exist.
+  assert.match(componentSource, /const hasMap = docIds\.has\(/);
+  assert.match(componentSource, /const mapHref = hasMap\s*\?/);
+  assert.match(componentSource, /\{hasMap && \(/);
+  assert.equal(
+    (componentSource.match(/data-roadmap-map/g) ?? []).length,
+    2,
+    "a button to the map that is not behind hasMap",
+  );
+  // the combined result plans the exams it comes to, not the exams of each result it merged
+  assert.match(
+    componentSource,
+    /url\.search = coreCodes\.length \? `\?exams=\$\{coreCodes\.join\(","\)\}` : "";/,
   );
 });

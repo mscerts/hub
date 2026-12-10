@@ -5,41 +5,75 @@ import {
   examStatuses,
   visibleExamStatuses,
 } from "../data_files/exam-status.mjs";
-import {
-  certificationRequirements,
-  externalPrerequisites,
-} from "../data_files/related-certs.ts";
+import { certificationRequirements } from "../data_files/related-certs.ts";
 import {
   buildNextStepTabs,
   buildPrerequisiteGroups,
 } from "./cert-roadmap-nav.mjs";
 
 // The certification roadmap (`/certs/guide/roadmap/`) is a decision tree kept in `src/data_files/cert-roadmap.json`:
-// `steps` are questions whose answers lead to another step or to a result, and every result names the exams
-// to take. Nothing here makes up an exam, an address or a status: a code is turned into the address of the
-// hub's own exam page, and `tests/scripts/cert-roadmap.test.mjs` fails when a code has no page or the exam is
-// retired or retiring.
+// `steps` are questions whose answers lead to another step or to a result, every result names the exams to
+// take, and `nextSteps` says what comes after each exam. Nothing here makes up an exam, an address or a status:
+// a code is turned into the address of the hub's own exam page, and `tests/scripts/cert-roadmap.test.mjs` fails
+// when a code has no page or the exam is retired or retiring.
 
 /**
  * @typedef {{ label: string, next: string, exclusive?: boolean }} RoadmapAnswer
  * @typedef {{ question: string, help?: string, multi?: boolean, answers: RoadmapAnswer[] }} RoadmapStep
- * @typedef {{ code: string, role: "start" | "then" | "optional" }} RoadmapExam
- * @typedef {{ title: string, summary: string, heldExam?: string, exams: RoadmapExam[], prereqMet?: string[], next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
+ * @typedef {{ code: string, role: "start" | "optional" }} RoadmapExam
+ * @typedef {{ title: string, summary: string, heldExam?: string, exams: RoadmapExam[], next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
  * @typedef {{ label: string, summary?: string, exams: string[] }} RoadmapNextStage
  * @typedef {{ label?: string, summary: string, exams: string[], after?: RoadmapNextStage[], to?: { label: string, step: string } }} RoadmapExamNext
  * @typedef {{ text: string, href?: string, children?: OutlineItem[] }} OutlineItem
  * @typedef {{ start: string, steps: Record<string, RoadmapStep>, results: Record<string, RoadmapResult>, nextSteps?: Record<string, RoadmapExamNext> }} Roadmap
  */
 
+/** The id of the result for a visitor who holds the certification of an exam, "AZ-104" -> "r-next-az-104". */
+export const heldResultId = (code) => `r-next-${String(code).toLowerCase()}`;
+
 /**
- * The roadmap of the data file.
+ * The roadmap with the results of the held-certification planner added. They are not written in the data file:
+ * what comes after an exam is said once, in `nextSteps`, and the result for a visitor who holds that exam's
+ * certification (`r-next-<code>`, `heldExam`) is that entry: its first stage are the exams to start with, its
+ * later stages the optional ones.
+ * @param {Roadmap} roadmap
+ * @returns {Roadmap}
+ */
+export function withHeldResults(roadmap) {
+  const results = { ...roadmap.results };
+  for (const [code, entry] of Object.entries(roadmap.nextSteps ?? {})) {
+    const id = heldResultId(code);
+    if (id in results)
+      throw new Error(
+        `cert-roadmap.json: "${id}" is derived from nextSteps and must not be written as a result`,
+      );
+    results[id] = {
+      title: `After ${code}`,
+      // an entry's summary introduces its exams; on a panel of its own it is a sentence
+      summary: String(entry.summary ?? "").replace(/:\s*$/, "."),
+      heldExam: code,
+      exams: [
+        ...(entry.exams ?? []).map((exam) => ({ code: exam, role: "start" })),
+        ...(entry.after ?? []).flatMap((stage) =>
+          (stage.exams ?? []).map((exam) => ({ code: exam, role: "optional" })),
+        ),
+      ],
+    };
+  }
+  return { ...roadmap, results };
+}
+
+/**
+ * The roadmap of the data file, with the results derived from `nextSteps` (withHeldResults).
  * @returns {Roadmap}
  */
 export function readRoadmap(root = process.cwd()) {
-  return JSON.parse(
-    readFileSync(
-      path.resolve(root, "src", "data_files", "cert-roadmap.json"),
-      "utf8",
+  return withHeldResults(
+    JSON.parse(
+      readFileSync(
+        path.resolve(root, "src", "data_files", "cert-roadmap.json"),
+        "utf8",
+      ),
     ),
   );
 }
@@ -60,19 +94,19 @@ export function examHref(code) {
 export const CERTIFICATION_MAP_HREF = "/certs/guide/certification-map/";
 
 /**
- * The certification map with a result's exams planned on it: the exams to start with and to take
- * next (each once, in order), without the exam the visitor already holds. The map itself points
- * out a planned certification's missing prerequisite, so the prerequisites are not added here.
- * Undefined when there is no exam to plan.
+ * The certification map with a result's exams planned on it: the exams to start with (each once, in
+ * order), without the exams the visitor already holds. The map itself points out a planned
+ * certification's missing prerequisite, so the prerequisites are not added here. Undefined when there
+ * is no exam to plan.
  * @param {RoadmapExam[]} exams
- * @param {string[]} [held]
+ * @param {Iterable<string>} [held]
  */
 export function certificationMapHref(exams, held = []) {
-  const skip = new Set(held.map((code) => code.toUpperCase()));
+  const skip = new Set([...held].map((code) => code.toUpperCase()));
   const codes = [
     ...new Set(
       exams
-        .filter((exam) => exam.role === "start" || exam.role === "then")
+        .filter((exam) => exam.role === "start")
         .map((exam) => exam.code.toUpperCase())
         .filter((code) => !skip.has(code)),
     ),
@@ -84,6 +118,77 @@ export function certificationMapHref(exams, held = []) {
 
 /** The id an HTML element of a step or result carries; `prefix` keeps the ids of two roadmaps on one page apart. */
 export const panelId = (id, prefix = "roadmap") => `${prefix}-${id}`;
+
+/**
+ * The exams of a result as the stages its panel and the Markdown copy show, without the optional exams in
+ * `hidden` (the ones a panel shows elsewhere: in a next-steps tab or as a prerequisite). A result of the
+ * held-certification planner keeps the stages of its exam's entry of `nextSteps`, with their labels and
+ * summaries; any other result has the exams to start with and, if it names any, the optional ones.
+ * @param {RoadmapResult} result
+ * @param {Record<string, RoadmapExamNext>} [nextSteps]
+ * @param {{ has(code: string): boolean }} [hidden]
+ * @returns {{ role: "start" | "optional", label?: string, summary?: string, exams: string[] }[]}
+ */
+export function resultStages(result, nextSteps = {}, hidden = new Set()) {
+  const entry = result.heldExam ? nextSteps[result.heldExam] : undefined;
+  if (entry)
+    return [
+      {
+        role: "start",
+        label:
+          entry.label ?? (entry.exams.length > 1 ? "Next exams" : "Next exam"),
+        exams: [...entry.exams],
+      },
+      ...(entry.after ?? []).flatMap((stage) => {
+        const exams = stage.exams.filter((code) => !hidden.has(code));
+        return exams.length > 0
+          ? [
+              {
+                role: "optional",
+                label: stage.label,
+                ...(stage.summary ? { summary: stage.summary } : {}),
+                exams,
+              },
+            ]
+          : [];
+      }),
+    ];
+  const start = result.exams
+    .filter((exam) => exam.role === "start")
+    .map((exam) => exam.code);
+  const optional = result.exams
+    .filter((exam) => exam.role === "optional" && !hidden.has(exam.code))
+    .map((exam) => exam.code);
+  const startLabel =
+    start.length > 1
+      ? "Start with one of these"
+      : optional.length > 0
+        ? "Start here"
+        : undefined;
+  return [
+    ...(start.length > 0
+      ? [
+          {
+            role: "start",
+            ...(startLabel ? { label: startLabel } : {}),
+            exams: start,
+          },
+        ]
+      : []),
+    ...(optional.length > 0
+      ? [
+          {
+            role: "optional",
+            label:
+              optional.length === 1
+                ? "Optional next step"
+                : "Optional next steps",
+            exams: optional,
+          },
+        ]
+      : []),
+  ];
+}
 
 /**
  * The steps and results a roadmap that starts at `start` can reach: through the answers and through the
@@ -205,7 +310,7 @@ export function roadmapProblems(roadmap) {
       problems.push(`Result "${id}" has no exam to start with`);
     const seen = new Set();
     for (const exam of result.exams) {
-      if (!["start", "then", "optional"].includes(exam.role))
+      if (!["start", "optional"].includes(exam.role))
         problems.push(
           `Result "${id}": ${exam.code} has the role "${exam.role}"`,
         );
@@ -223,17 +328,6 @@ export function roadmapProblems(roadmap) {
       else if (seen.has(result.heldExam))
         problems.push(
           `Result "${id}": heldExam ${result.heldExam} must not also appear in exams`,
-        );
-    }
-    if (result.prereqMet !== undefined) {
-      if (
-        !Array.isArray(result.prereqMet) ||
-        result.prereqMet.some(
-          (code) => typeof code !== "string" || !seen.has(code),
-        )
-      )
-        problems.push(
-          `Result "${id}": prereqMet must list exam codes present in exams`,
         );
     }
     if (
@@ -304,103 +398,163 @@ export function roadmapProblems(roadmap) {
   return problems;
 }
 
+/** A data file of src/data_files as JSON, or `fallback` when it cannot be read (a test's made-up root). */
+function readData(root, name, fallback) {
+  try {
+    return JSON.parse(
+      readFileSync(path.resolve(root, "src", "data_files", name), "utf8"),
+    );
+  } catch {
+    return fallback;
+  }
+}
+
+/** The source of an exam's hub page, or "" when the exam has no live page. */
+function readExamPage(code, root) {
+  const area = examAreaOf(code);
+  if (!area) return "";
+  try {
+    return readFileSync(
+      path.resolve(root, "src", "content", "docs", area, `${code}.mdx`),
+      "utf8",
+    );
+  } catch {
+    return "";
+  }
+}
+
 /**
- * Active Expert certification prerequisites derived from `src/data_files/related-certs.ts`: live non-retiring
- * hub prerequisite codes become `hubExams`, while retiring or uncovered Microsoft Learn prerequisites are
- * summarized in `otherNote`.
+ * The certification each exam earns, as Microsoft Learn titles it: exam code -> the title of the first
+ * certification of `learn-exams.json` (New Exam Monitor) that lists the exam.
+ * @returns {Map<string, string>}
+ */
+export function certificationTitles(root = process.cwd()) {
+  const titles = new Map();
+  for (const cert of readData(root, "learn-exams.json", {}).certifications ??
+    [])
+    for (const code of cert.exams ?? [])
+      if (cert.title && !titles.has(code)) titles.set(code, cert.title);
+  return titles;
+}
+
+/** How a card names the tier of its exam. */
+export const EXAM_TIER_NAMES = Object.freeze({
+  fundamentals: "Fundamentals",
+  business: "Business",
+  associate: "Associate",
+  expert: "Expert",
+  specialty: "Specialty",
+  "role-based": "Role-based",
+});
+
+/**
+ * The tier of each exam: Business or Fundamentals when its page links that How to Prepare guide (the hub's own
+ * classification, AGENTS.md > How to Prepare LinkCard), else the level the title of its certification ends
+ * with (Associate, Expert, Specialty), else "role-based" (GitHub's role-based certifications name no level).
+ * @param {Iterable<string>} codes
+ * @returns {Record<string, "fundamentals" | "business" | "associate" | "expert" | "specialty" | "role-based">}
+ */
+export function examTiers(codes, root = process.cwd()) {
+  const titles = certificationTitles(root);
+  /** @type {Record<string, "fundamentals" | "business" | "associate" | "expert" | "specialty" | "role-based">} */
+  const tiers = {};
+  for (const code of codes) {
+    const page = readExamPage(code, root);
+    const level = /\b(associate|expert|specialty)\s*$/i
+      .exec(titles.get(code) ?? "")?.[1]
+      .toLowerCase();
+    tiers[code] = page.includes("/certs/prepare/business/")
+      ? "business"
+      : page.includes("/certs/prepare/fundamentals/")
+        ? "fundamentals"
+        : level === "associate" || level === "expert" || level === "specialty"
+          ? level
+          : "role-based";
+  }
+  return tiers;
+}
+
+/**
+ * The prerequisites of the Expert certifications the roadmap can recommend, from `src/data_files/related-certs.ts`.
+ * `hubExams` are the prerequisite exams with a live page that is neither retiring nor at risk: they are shown as
+ * cards. `otherNote` names what Microsoft accepts besides them: a retiring exam (until its date) and an exam the
+ * hub has no page for. A retired prerequisite is left out: it can no longer be earned.
  * @returns {Record<string, { certTitle?: string, kind: "exam" | "certification", hubExams: string[], otherNote?: string }>}
  */
-export function activePrerequisitesMap(root = process.cwd()) {
-  const flagged = new Set(
+export function activePrerequisitesMap(
+  root = process.cwd(),
+  today = new Date(),
+) {
+  const day = today.toISOString().slice(0, 10);
+  const statusOf = new Map(
     Object.values(examStatuses).flatMap((area) =>
-      Object.entries(area)
-        .filter(([, st]) =>
-          ["RETIRED", "RETIRING", "AT RISK", "UPCOMING"].includes(st.text),
-        )
-        .map(([code]) => code),
+      Object.entries(area).map(([code, status]) => [code, status.text]),
     ),
   );
-  try {
-    const tracker = JSON.parse(
-      readFileSync(
-        path.resolve(root, "src", "data_files", "retiring-exams.json"),
-        "utf8",
-      ),
-    );
-    for (const entry of tracker.exams ?? [])
-      if (entry.code) flagged.add(entry.code);
-  } catch {
-    // ignore missing tracker in synthetic roots
-  }
-  /** @type {Map<string, string>} */
-  const certTitleByExam = new Map();
-  try {
-    const learn = JSON.parse(
-      readFileSync(
-        path.resolve(root, "src", "data_files", "learn-exams.json"),
-        "utf8",
-      ),
-    );
-    for (const cert of learn.certifications ?? []) {
-      for (const examCode of cert.exams ?? []) {
-        if (cert.title && !certTitleByExam.has(examCode))
-          certTitleByExam.set(examCode, cert.title);
-      }
-    }
-  } catch {
-    // ignore missing learn-exams.json in synthetic roots
-  }
-  const hasLivePage = (code) => {
+  const retiresOn = new Map(
+    (readData(root, "retiring-exams.json", {}).exams ?? [])
+      .filter((entry) => entry.code)
+      .map((entry) => [entry.code, entry.retirementDate ?? ""]),
+  );
+  const titles = certificationTitles(root);
+  const hasPage = (code, base) => {
     const area = examAreaOf(code);
     return (
       Boolean(area) &&
       existsSync(
-        path.resolve(root, "src", "content", "docs", area, `${code}.mdx`),
+        path.resolve(root, "src", "content", base, area, `${code}.mdx`),
       )
     );
   };
+  /** "live": a card; "retiring": accepted until its date; "other": accepted, no card; "gone": retired or not out yet. */
+  const stateOf = (code) => {
+    const status = statusOf.get(code);
+    const date = retiresOn.get(code);
+    if (status === "RETIRED" || status === "UPCOMING") return "gone";
+    if (date !== undefined && date < day) return "gone";
+    if (!hasPage(code, "docs"))
+      return hasPage(code, "archive") ? "gone" : "other";
+    if (status === "RETIRING" || date !== undefined) return "retiring";
+    return status === "AT RISK" ? "other" : "live";
+  };
+  const named = (code) =>
+    titles.has(code) ? `${titles.get(code)} (${code})` : code;
+  const listed = (labels) =>
+    labels.length > 1
+      ? `${labels.slice(0, -1).join(", ")} and ${labels.at(-1)}`
+      : labels[0];
   /** @type {Record<string, { certTitle?: string, kind: "exam" | "certification", hubExams: string[], otherNote?: string }>} */
   const out = {};
   for (const req of certificationRequirements) {
-    if (!hasLivePage(req.expert) || flagged.has(req.expert)) continue;
+    if (stateOf(req.expert) !== "live") continue;
     const hubExams = [];
-    const otherLabels = [];
+    const retiring = [];
+    const other = [];
     for (const code of req.prerequisites) {
-      if (hasLivePage(code) && !flagged.has(code)) {
-        hubExams.push(code);
-      } else if (externalPrerequisites[code]) {
-        const extName = externalPrerequisites[code].name;
-        const fullExt = extName.startsWith("Microsoft")
-          ? extName
-          : `Microsoft Certified: ${extName}`;
-        otherLabels.push(`${fullExt} (${code})`);
-      } else if (hasLivePage(code) && flagged.has(code)) {
-        const cTitle = certTitleByExam.get(code);
-        otherLabels.push(
-          cTitle ? `${cTitle} (${code}, retiring)` : `${code} (retiring)`,
-        );
-      }
+      const state = stateOf(code);
+      if (state === "live") hubExams.push(code);
+      else if (state === "retiring") retiring.push(named(code));
+      else if (state === "other") other.push(named(code));
     }
     if (hubExams.length === 0) continue;
-    const otherList =
-      otherLabels.length > 1
-        ? `${otherLabels.slice(0, -1).join(", ")} and ${otherLabels.at(-1)}`
-        : otherLabels[0];
-    const certTitle = certTitleByExam.get(req.expert);
+    const notes = [
+      ...(retiring.length > 0
+        ? [
+            `Microsoft also accepts ${listed(retiring)} until ${retiring.length > 1 ? "they retire" : "it retires"}.`,
+          ]
+        : []),
+      ...(other.length > 0 ? [`Microsoft also accepts ${listed(other)}.`] : []),
+    ];
+    const certTitle = titles.get(req.expert);
     out[req.expert] = {
       ...(certTitle ? { certTitle } : {}),
       kind: req.kind,
       hubExams: hubExams.sort(),
-      ...(otherList
-        ? {
-            otherNote: `Microsoft also accepts ${otherList} (not recommended as active study pages on this hub).`,
-          }
-        : {}),
+      ...(notes.length > 0 ? { otherNote: notes.join(" ") } : {}),
     };
   }
   return out;
 }
-
 /**
  * The whole roadmap as one nested list for the Markdown copy of the page: a question, its answers, and under
  * each answer the next question or the exams to take.
@@ -417,6 +571,7 @@ export function roadmapOutline(
   root = process.cwd(),
 ) {
   const prereqMap = activePrerequisitesMap(root);
+  const tiers = examTiers(examCodesOf(roadmap), root);
   const writtenNext = new Set();
   const examLine = (code, prefix = "") => {
     const detail = describe(code);
@@ -430,57 +585,51 @@ export function roadmapOutline(
     const startCodes = item.exams
       .filter((exam) => exam.role === "start")
       .map((exam) => exam.code);
-    const shownCodes = new Set(
-      item.exams
-        .filter((exam) => exam.role === "start" || exam.role === "then")
-        .map((exam) => exam.code),
-    );
-    if (item.heldExam) shownCodes.add(item.heldExam);
+    const held = item.heldExam ? [item.heldExam] : [];
+    const prereqGroups = buildPrerequisiteGroups(startCodes, prereqMap, held);
     const prereqByExpert = new Map(
-      buildPrerequisiteGroups(
-        startCodes,
-        prereqMap,
-        new Set(item.prereqMet ?? []),
-        item.heldExam ? [item.heldExam] : [],
-      ).map((group) => [group.expert, group]),
+      prereqGroups.map((group) => [group.expert, group]),
     );
     const nextByCode = new Map(
-      buildNextStepTabs(startCodes, shownCodes, roadmap.nextSteps ?? {}).map(
-        (tab) => [tab.code, tab],
-      ),
+      buildNextStepTabs(
+        startCodes,
+        new Set([
+          ...held,
+          ...startCodes,
+          ...prereqGroups.flatMap((group) => group.exams),
+        ]),
+        roadmap.nextSteps ?? {},
+        { heldCodes: held, tiers },
+      ).map((tab) => [tab.code, tab]),
     );
     const lines = [{ text: `${item.title}: ${item.summary}` }];
-    for (const exam of item.exams) {
-      const prefix =
-        exam.role === "optional"
-          ? "Optional: "
-          : exam.role === "then"
-            ? "Then: "
-            : "";
-      const node = examLine(exam.code, prefix);
+    const examNode = (code, role) => {
+      const node = examLine(
+        code,
+        role === "optional" && !item.heldExam ? "Optional: " : "",
+      );
       const children = [];
-      const prereq =
-        exam.role === "start" ? prereqByExpert.get(exam.code) : undefined;
+      const prereq = role === "start" ? prereqByExpert.get(code) : undefined;
       if (prereq) {
-        const prereqChildren = prereq.exams.map((code) => examLine(code));
+        const prereqChildren = prereq.exams.map((exam) => examLine(exam));
         if (prereq.otherNote) prereqChildren.push({ text: prereq.otherNote });
         children.push({
           text: `${prereq.label}: ${prereq.summary}`,
           ...(prereqChildren.length > 0 ? { children: prereqChildren } : {}),
         });
       }
-      const tab = exam.role === "start" ? nextByCode.get(exam.code) : undefined;
+      const tab = role === "start" ? nextByCode.get(code) : undefined;
       if (tab) {
-        if (writtenNext.has(exam.code)) {
+        if (writtenNext.has(code)) {
           children.push({
-            text: `(next steps after ${exam.code} are listed above)`,
+            text: `(next steps after ${code} are listed above)`,
           });
         } else {
-          writtenNext.add(exam.code);
+          writtenNext.add(code);
           if (tab.exams.length > 0) {
             children.push({
               text: `${tab.label ?? "Next steps"}: ${tab.summary}`,
-              children: tab.exams.map((code) => examLine(code)),
+              children: tab.exams.map((exam) => examLine(exam)),
             });
           }
           for (const group of tab.after ?? []) {
@@ -488,13 +637,26 @@ export function roadmapOutline(
               text: group.summary
                 ? `${group.label}: ${group.summary}`
                 : group.label,
-              children: group.exams.map((code) => examLine(code)),
+              children: group.exams.map((exam) => examLine(exam)),
             });
           }
         }
       }
       if (children.length > 0) node.children = children;
-      lines.push(node);
+      return node;
+    };
+    // A result of the held-certification planner is written stage by stage, as its panel shows it; any other
+    // result lists its exams directly.
+    for (const stage of resultStages(item, roadmap.nextSteps ?? {})) {
+      const nodes = stage.exams.map((code) => examNode(code, stage.role));
+      if (item.heldExam)
+        lines.push({
+          text: stage.summary
+            ? `${stage.label}: ${stage.summary}`
+            : (stage.label ?? "Next exams"),
+          children: nodes,
+        });
+      else lines.push(...nodes);
     }
     if (item.link) lines.push({ text: item.link.label, href: item.link.href });
     if (item.next)
@@ -564,17 +726,8 @@ export function activeRoadmapStatuses(today = new Date()) {
  * @returns {string}
  */
 export function describeExam(code, root = process.cwd(), today = new Date()) {
-  const area = examAreaOf(code);
-  if (!area) return "";
-  let text;
-  try {
-    text = readFileSync(
-      path.resolve(root, "src", "content", "docs", area, `${code}.mdx`),
-      "utf8",
-    );
-  } catch {
-    return "";
-  }
+  const text = readExamPage(code, root);
+  if (!text) return "";
   const name = /^examName:\s*"?(.*?)"?\s*$/m.exec(text)?.[1] ?? "";
   const status = activeRoadmapStatuses(today)[code]?.text;
   const word = ROADMAP_STATUS_WORDS[status ?? ""];
