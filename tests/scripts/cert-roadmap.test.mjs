@@ -1310,3 +1310,31 @@ test("core exams build per-exam next-step tabs without repeating exams already o
     /lists itself[\s\S]*not a valid step/,
   );
 });
+
+test("a result links the certification map with the exams to take, without the one already held", async () => {
+  const { certificationMapHref, CERTIFICATION_MAP_HREF } =
+    await import("../../src/utils/cert-roadmap.mjs");
+  assert.equal(
+    certificationMapHref([
+      { code: "AZ-104", role: "start" },
+      { code: "AZ-305", role: "then" },
+      { code: "AZ-900", role: "optional" },
+      { code: "az-104", role: "then" },
+    ]),
+    `${CERTIFICATION_MAP_HREF}?exams=AZ-104,AZ-305`,
+  );
+  assert.equal(
+    certificationMapHref(
+      [
+        { code: "AZ-104", role: "start" },
+        { code: "AZ-305", role: "then" },
+      ],
+      ["AZ-104"],
+    ),
+    `${CERTIFICATION_MAP_HREF}?exams=AZ-305`,
+  );
+  assert.equal(
+    certificationMapHref([{ code: "AZ-900", role: "optional" }]),
+    undefined,
+  );
+});

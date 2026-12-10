@@ -7,6 +7,8 @@ import { guideChangeFor } from "@utils/guide-change.mjs";
 import {
   activePrerequisitesMap,
   activeRoadmapStatuses,
+  certificationMapHref,
+  CERTIFICATION_MAP_HREF,
   examAreaOf,
   examHref,
   panelId,
@@ -308,6 +310,7 @@ const scopedNextSteps = Object.fromEntries(
       nextTabs.map((tab) => tab.to?.step).filter(Boolean),
     );
     const stages = examStages(result.exams, tabExamSet);
+    const mapHref = certificationMapHref(result.exams, heldList);
     return (
       <section
         id={idOf(id)}
@@ -714,6 +717,16 @@ const scopedNextSteps = Object.fromEntries(
               {result.next.label}
             </LinkButton>
           )}
+          {mapHref && (
+            <LinkButton
+              href={mapHref}
+              variant="secondary"
+              size="sm"
+              data-roadmap-map
+            >
+              See it on the certification map
+            </LinkButton>
+          )}
           <LinkButton
             href={`#${idOf(start)}`}
             variant="secondary"
@@ -754,6 +767,15 @@ const scopedNextSteps = Object.fromEntries(
     <div class="mt-3 space-y-3" data-combined-links></div>
     <p class="roadmap-actions mt-4 flex flex-wrap items-center gap-2">
       <span class="contents" data-combined-jumps></span>
+      <LinkButton
+        href={CERTIFICATION_MAP_HREF}
+        variant="secondary"
+        size="sm"
+        data-roadmap-map
+        data-combined-map
+      >
+        See it on the certification map
+      </LinkButton>
       <LinkButton
         href={`#${idOf(start)}`}
         variant="secondary"
@@ -1712,6 +1734,28 @@ const scopedNextSteps = Object.fromEntries(
           jumpNodes.push(clone);
         }
         jumpsEl.replaceChildren(...jumpNodes);
+      }
+
+      // The certification map with the exams of every result of the selection planned on it.
+      const mapLink = combinedPanel.querySelector<HTMLAnchorElement>(
+        "[data-combined-map]",
+      );
+      if (mapLink) {
+        const codes = new Set<string>();
+        for (const resultId of frame.results) {
+          const resultPanel = panels.get(resultId);
+          const held = resultPanel?.dataset.heldExam;
+          for (const entry of (resultPanel?.dataset.resultExams ?? "").split(
+            ",",
+          )) {
+            const [code, role] = entry.split(":");
+            if (code && code !== held && (role === "start" || role === "then"))
+              codes.add(code);
+          }
+        }
+        const url = new URL(mapLink.getAttribute("href") ?? "", location.href);
+        url.search = codes.size ? `?exams=${[...codes].join(",")}` : "";
+        mapLink.href = `${url.pathname}${url.search}`;
       }
 
       const copyBtn = combinedPanel.querySelector<HTMLElement>(

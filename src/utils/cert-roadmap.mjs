@@ -56,6 +56,32 @@ export function examHref(code) {
   return `/certs/${area}/${String(code).toLowerCase()}/`;
 }
 
+/** The address of the certification map. */
+export const CERTIFICATION_MAP_HREF = "/certs/guide/certification-map/";
+
+/**
+ * The certification map with a result's exams planned on it: the exams to start with and to take
+ * next (each once, in order), without the exam the visitor already holds. The map itself points
+ * out a planned certification's missing prerequisite, so the prerequisites are not added here.
+ * Undefined when there is no exam to plan.
+ * @param {RoadmapExam[]} exams
+ * @param {string[]} [held]
+ */
+export function certificationMapHref(exams, held = []) {
+  const skip = new Set(held.map((code) => code.toUpperCase()));
+  const codes = [
+    ...new Set(
+      exams
+        .filter((exam) => exam.role === "start" || exam.role === "then")
+        .map((exam) => exam.code.toUpperCase())
+        .filter((code) => !skip.has(code)),
+    ),
+  ];
+  return codes.length
+    ? `${CERTIFICATION_MAP_HREF}?exams=${codes.join(",")}`
+    : undefined;
+}
+
 /** The id an HTML element of a step or result carries; `prefix` keeps the ids of two roadmaps on one page apart. */
 export const panelId = (id, prefix = "roadmap") => `${prefix}-${id}`;
 
