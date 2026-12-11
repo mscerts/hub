@@ -409,26 +409,39 @@ const fillersOf = (rowId: string, rowIndex: number) =>
         autocomplete="off"
       />
     </label>
-    <label class="max-w-full text-xs font-medium">
-      Job role
-      <select
-        name="role"
-        class="border-border bg-background mt-1 block max-w-full rounded-lg text-sm"
-      >
-        <option value="">All roles</option>
-        {roles.map((role) => (
-          <option value={role}>{role}</option>
-        ))}
-      </select>
-    </label>
-    <label class="inline-flex items-center gap-2 pb-2 text-sm">
-      <input type="checkbox" name="retiring" class="rounded" checked />
-      Show retiring
-    </label>
-    <label class="inline-flex items-center gap-2 pb-2 text-sm">
-      <input type="checkbox" name="retired" class="rounded" />
-      Show retired
-    </label>
+    <button
+      type="button"
+      class="cert-filters-toggle border-border bg-background hover:bg-muted items-center gap-1.5 rounded-lg border px-3 text-sm font-medium"
+      data-filters-toggle
+      aria-expanded="false"
+      aria-controls="cert-filters"
+    >
+      <Icon name="ph:funnel" class="size-4" aria-hidden="true" />
+      Filters
+      <span class="cert-filters-count" data-filters-count hidden></span>
+    </button>
+    <div class="cert-filters" id="cert-filters" data-filters>
+      <label class="max-w-full text-xs font-medium">
+        Job role
+        <select
+          name="role"
+          class="border-border bg-background mt-1 block max-w-full rounded-lg text-sm"
+        >
+          <option value="">All roles</option>
+          {roles.map((role) => (
+            <option value={role}>{role}</option>
+          ))}
+        </select>
+      </label>
+      <label class="inline-flex items-center gap-2 pb-2 text-sm">
+        <input type="checkbox" name="retiring" class="rounded" checked />
+        Show retiring
+      </label>
+      <label class="inline-flex items-center gap-2 pb-2 text-sm">
+        <input type="checkbox" name="retired" class="rounded" />
+        Show retired
+      </label>
+    </div>
     <div
       class="cert-view-switch border-border bg-background items-stretch overflow-hidden rounded-lg border text-sm font-medium"
       role="group"
@@ -621,7 +634,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     </details>
     <button
       type="button"
-      class="border-border bg-background hover:border-border-strong inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium"
+      class="cert-poster-only border-border bg-background hover:border-border-strong inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium"
       data-poster-explain
       aria-pressed="true"
       title="The introduction and the legend, on the page, in print and in downloads"
@@ -662,14 +675,24 @@ const fillersOf = (rowId: string, rowIndex: number) =>
         Keep my previous poster
       </button>
     </p>
-    <div class="flex flex-wrap items-start justify-between gap-3">
+    <div class="cert-draft-top flex flex-wrap items-start justify-between gap-3">
       <div class="min-w-64 flex-1">
-        <p class="font-semibold">
-          My poster{" "}
-          <span
-            class="text-muted-foreground font-normal"
-            data-draft-count
-          ></span>
+        <p class="cert-draft-title font-semibold">
+          <span>
+            My poster{" "}
+            <span
+              class="text-muted-foreground font-normal"
+              data-draft-count
+            ></span>
+          </span>
+          <button
+            type="button"
+            class="cert-draft-fold border-border bg-background hover:bg-muted rounded-lg border px-3 text-sm font-medium"
+            data-draft-fold
+            aria-expanded="true"
+          >
+            Hide details
+          </button>
         </p>
         <p class="text-muted-foreground mt-1 text-xs" data-draft-help>
           Select{" "}
@@ -1535,9 +1558,17 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     </div>
   </div>
   <div class="cert-list" data-cert-list>
+    <nav class="cert-list-jump" aria-label="Jump to an area">
+      {listColumns.map(({ column }) => (
+        <a href={`#list-${column.id}`} data-list-jump={column.id}>
+          {column.name}
+        </a>
+      ))}
+    </nav>
     {listColumns.map(({ column, rows }) => (
       <section
         class="cert-list-column"
+        id={`list-${column.id}`}
         data-list-column
         data-columns={column.id}
       >
@@ -2764,6 +2795,42 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     background: rgb(0 0 0 / 0.35);
   }
 
+  /* The phone-only parts: the Filters button, the fold of "My poster" and the labels of the list's
+     edit buttons. On a wider screen the filters sit in the toolbar's row. */
+  .cert-filters {
+    display: contents;
+  }
+  .cert-filters-toggle,
+  .cert-draft-fold,
+  :global(.cert-draft-label) {
+    display: none;
+  }
+  .cert-filters-count {
+    min-width: 1.25rem;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    background: var(--link-color, #2f6fe0);
+    color: #fff;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+  .cert-draft-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  /* Dragging works with a mouse; a touch screen reorders with the arrows. */
+  @media (pointer: coarse) {
+    .cert-plan-paths :global(.cert-plan-grip) {
+      display: none;
+    }
+    .cert-plan-paths :global(.cert-plan-badges) {
+      padding-left: 0;
+    }
+  }
+
   /* Small screens: a list in place of the poster, which stays one tap away (List / Poster). */
   .cert-list,
   .cert-view-switch,
@@ -2776,6 +2843,155 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   @media (max-width: 47.99rem) {
     .cert-view-switch {
       display: inline-flex;
+    }
+    /* The toolbar: the search next to a Filters button, the filters folded out below it. */
+    .cert-poster-toolbar {
+      gap: 0.5rem;
+    }
+    .cert-poster-toolbar > label:first-child {
+      flex: 1 1 10rem;
+      min-width: 0;
+      font-size: 0;
+    }
+    .cert-poster-toolbar > label:first-child input {
+      height: 2.5rem;
+      margin-top: 0;
+    }
+    .cert-filters-toggle {
+      display: inline-flex;
+      height: 2.5rem;
+    }
+    .cert-filters {
+      display: none;
+      flex-basis: 100%;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1.25rem;
+    }
+    .cert-filters.is-open {
+      display: flex;
+    }
+    .cert-filters > label:first-child {
+      flex-basis: 100%;
+    }
+    .cert-filters select {
+      width: 100%;
+      height: 2.5rem;
+    }
+    .cert-filters > label:not(:first-child) {
+      padding-bottom: 0;
+      min-height: 2.5rem;
+    }
+    .cert-poster-toolbar :global(button),
+    .cert-poster-toolbar :global(summary) {
+      min-height: 2.5rem;
+    }
+
+    /* "My poster" folds to its title; the buttons a thumb presses are 2.5rem high. */
+    .cert-draft-fold {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
+    }
+    .cert-draft.is-folded > :not(.cert-draft-top):not([data-draft-notice]),
+    .cert-draft.is-folded .cert-draft-top > :not(:first-child),
+    .cert-draft.is-folded [data-draft-help] {
+      display: none;
+    }
+    .cert-draft :global(button:not(.cert-area-chip):not(.cert-next-add)) {
+      min-height: 2.25rem;
+    }
+    .cert-plan-paths :global(.cert-plan-move button) {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+    .cert-plan-paths :global(.cert-plan-date) {
+      height: 2.5rem;
+    }
+
+    /* The list: a bar to jump to an area, big enough buttons and exam codes. */
+    .cert-list-jump {
+      position: sticky;
+      top: 3.8rem;
+      z-index: 5;
+      display: flex;
+      gap: 0.4rem;
+      margin: 0 0 0.75rem;
+      padding: 0.5rem 0;
+      overflow-x: auto;
+      /* The page's own background, so the list slides under the bar. */
+      background: var(--color-neutral-50, #fafafa);
+      scrollbar-width: none;
+    }
+    :global(.dark) .cert-list-jump {
+      background: var(--color-neutral-900, #171717);
+    }
+    .cert-list-jump a {
+      flex: none;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--poster-line);
+      border-radius: 999px;
+      background: var(--tile-bg);
+      color: var(--tile-fg) !important;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none !important;
+      white-space: nowrap;
+    }
+    .cert-list-jump a.is-current {
+      border-color: transparent;
+      background: var(--link-color);
+      color: #fff !important;
+    }
+    .cert-list-column {
+      scroll-margin-top: 7.5rem;
+    }
+    .cert-list-name {
+      padding: 0.2rem 0;
+    }
+    .cert-list-exams a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.85rem;
+    }
+    .cert-list-item :global(.cert-draft-controls) {
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .cert-list-item :global(.cert-draft-controls button) {
+      gap: 0.35rem;
+      width: auto;
+      height: 2.25rem;
+      padding: 0 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .cert-list-item :global(.cert-draft-label:not(.cert-draft-restore-icon)),
+    .cert-list-item.is-removed
+      :global(.cert-draft-label.cert-draft-restore-icon) {
+      display: inline;
+    }
+    .cert-list-item.is-removed :global(.cert-draft-label.cert-draft-hide-icon) {
+      display: none;
+    }
+
+    /* A certification's details slide up from the bottom, the width of the screen. */
+    .cert-dialog {
+      width: 100%;
+      max-width: none;
+      margin: auto 0 0;
+      border-bottom: 0;
+      border-radius: 1rem 1rem 0 0;
+    }
+    .cert-dialog [data-dialog-close] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      margin: -0.5rem;
     }
     .cert-poster-wrap:not(.show-poster) .cert-list {
       display: block;

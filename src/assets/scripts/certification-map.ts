@@ -638,8 +638,22 @@ function setUpPoster(root: HTMLElement) {
   };
   const nameOf = (tile: HTMLElement) =>
     tile.querySelector("[data-tile-open]")?.textContent?.trim() ?? "";
+  // On a phone the "My poster" panel folds to its title, so the list is near; editing unfolds it.
+  const narrow = window.matchMedia("(max-width: 47.99rem)");
+  const fold = draftPanel.querySelector<HTMLButtonElement>("[data-draft-fold]");
+  const setFolded = (on: boolean) => {
+    draftPanel.classList.toggle("is-folded", on);
+    if (!fold) return;
+    fold.setAttribute("aria-expanded", String(!on));
+    fold.textContent = on ? "Show details" : "Hide details";
+  };
+  fold?.addEventListener("click", () =>
+    setFolded(!draftPanel.classList.contains("is-folded")),
+  );
+  setFolded(narrow.matches);
   const setEditing = (on: boolean) => {
     editing = on;
+    if (on) setFolded(false);
     root.classList.toggle("is-editing", on);
     draftToggle.setAttribute("aria-pressed", String(on));
     const label = draftToggle.querySelector("[data-label]");
@@ -945,11 +959,64 @@ function setUpPoster(root: HTMLElement) {
       group.hidden = !group.querySelector("[data-list-item]:not([hidden])");
     const empty = root.querySelector<HTMLElement>("[data-list-empty]");
     if (empty) empty.hidden = listItems.some((item) => !item.hidden);
+    // The jump bar leaves out the areas the list no longer shows; the Filters button counts the
+    // filters that are not at their default.
+    for (const link of root.querySelectorAll<HTMLElement>("[data-list-jump]"))
+      link.hidden = Boolean(
+        root.querySelector(`#list-${link.dataset.listJump}[hidden]`),
+      );
+    const active =
+      Number(Boolean(role.value)) +
+      Number(!retiring.checked) +
+      Number(retired.checked);
+    const count = toolbar.querySelector<HTMLElement>("[data-filters-count]");
+    if (count) {
+      count.hidden = !active;
+      count.textContent = String(active);
+    }
     placeBridges();
     renderDraft();
   };
   toolbar.addEventListener("input", filter);
   toolbar.addEventListener("change", filter);
+  const filtersToggle = toolbar.querySelector<HTMLElement>(
+    "[data-filters-toggle]",
+  );
+  filtersToggle?.addEventListener("click", () => {
+    const filters = toolbar.querySelector<HTMLElement>("[data-filters]");
+    const open = filters?.classList.toggle("is-open") ?? false;
+    filtersToggle.setAttribute("aria-expanded", String(open));
+  });
+  // The jump bar marks the area being read (the last one whose heading has passed the top third of
+  // the screen), and keeps its link in view.
+  const jump = root.querySelector<HTMLElement>(".cert-list-jump");
+  let jumpFrame = 0;
+  const markJump = () => {
+    jumpFrame = 0;
+    if (!jump || !jump.offsetParent) return;
+    const line = window.innerHeight / 3;
+    let current: HTMLElement | undefined;
+    for (const column of root.querySelectorAll<HTMLElement>(
+      "[data-list-column]",
+    ))
+      if (!column.hidden && column.getBoundingClientRect().top <= line)
+        current = column;
+    for (const link of jump.querySelectorAll<HTMLElement>("[data-list-jump]")) {
+      const on = `list-${link.dataset.listJump}` === current?.id;
+      if (on === link.classList.contains("is-current")) continue;
+      link.classList.toggle("is-current", on);
+      if (on)
+        jump.scrollLeft =
+          link.offsetLeft - (jump.clientWidth - link.offsetWidth) / 2;
+    }
+  };
+  window.addEventListener(
+    "scroll",
+    () => {
+      jumpFrame ||= requestAnimationFrame(markJump);
+    },
+    { passive: true },
+  );
 
   // Selecting a certification: its prerequisites and what it counts toward stay lit.
   const clearFocus = () => {
@@ -1968,6 +2035,8 @@ ${wrap.outerHTML}
         String(button.dataset.posterView === view),
       );
     if (view === "list" && !wide.matches) setFullscreen(false);
+    // Fitted to a phone the poster is too small to read: it opens at half size and scrolls.
+    if (view === "poster" && !wide.matches && level === null) level = STEPS[0];
     fit();
   };
   for (const button of root.querySelectorAll<HTMLElement>("[data-poster-view]"))

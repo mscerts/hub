@@ -19,6 +19,9 @@ const { name } = Astro.props;
     title="Add to my plan"
   >
     <Icon name="ph:flag-fill" class="size-3" aria-hidden="true" />
+    <span class="cert-draft-label" aria-hidden="true">
+      Plan
+    </span>
   </button>
   <button
     type="button"
@@ -28,6 +31,9 @@ const { name } = Astro.props;
     title="I have this certification"
   >
     <Icon name="ph:seal-check-fill" class="size-3" aria-hidden="true" />
+    <span class="cert-draft-label" aria-hidden="true">
+      I have it
+    </span>
   </button>
   <button
     type="button"
@@ -46,5 +52,11 @@ const { name } = Astro.props;
       class="cert-draft-restore-icon size-3"
       aria-hidden="true"
     />
+    <span class="cert-draft-label cert-draft-hide-icon" aria-hidden="true">
+      Hide
+    </span>
+    <span class="cert-draft-label cert-draft-restore-icon" aria-hidden="true">
+      Show
+    </span>
   </button>
 </span>
