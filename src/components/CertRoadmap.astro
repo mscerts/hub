@@ -90,7 +90,7 @@ function examMeta(code: string) {
         : entry.data.title,
     status: statuses[code]?.text,
     changeKind: guideChangeFor(code)?.state?.kind,
-    tier: EXAM_TIER_NAMES[tiers[code] ?? "role-based"],
+    tier: EXAM_TIER_NAMES[tiers[code] ?? "associate"],
     hasCourse: docIds.has(`courses/${codeLower}`),
     hasLabs: Boolean(area && docIds.has(`labs/${area}/${codeLower}`)),
     areaIcon: sidebarIconForHref(href) ?? "ph:book-open-text",
@@ -855,12 +855,7 @@ type Stage = ReturnType<typeof stagesOf>[number];
     pushed: boolean;
   };
   type Tier =
-    | "fundamentals"
-    | "business"
-    | "associate"
-    | "expert"
-    | "specialty"
-    | "role-based";
+    "fundamentals" | "business" | "associate" | "expert" | "specialty";
 
   function setup(root: HTMLElement) {
     const prefix = root.dataset.prefix ?? "roadmap";

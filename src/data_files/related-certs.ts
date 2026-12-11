@@ -65,22 +65,3 @@ export const certificationRequirements = [
     kind: "certification",
   },
 ] as const;
-
-// These prerequisite certifications do not have study-material pages on the hub.
-export const externalPrerequisites: Record<
-  string,
-  { name: string; href: string }
-> = {
-  "MB-500": {
-    name: "Dynamics 365: Finance and Operations Apps Developer Associate",
-    href: "https://learn.microsoft.com/credentials/certifications/d365-finance-and-operations-apps-developer-associate/",
-  },
-  "MB-800": {
-    name: "Dynamics 365 Business Central Functional Consultant Associate",
-    href: "https://learn.microsoft.com/credentials/certifications/d365-business-central-functional-consultant-associate/",
-  },
-  "MB-820": {
-    name: "Dynamics 365 Business Central Developer Associate",
-    href: "https://learn.microsoft.com/credentials/certifications/d365-business-central-developer-associate/",
-  },
-};

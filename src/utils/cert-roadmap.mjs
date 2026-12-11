@@ -6,6 +6,9 @@ import {
   visibleExamStatuses,
 } from "../data_files/exam-status.mjs";
 import { certificationRequirements } from "../data_files/related-certs.ts";
+import { certMapOverlay } from "../data_files/cert-map-overlay.mjs";
+import { posterRowsByExam } from "./cert-map.mjs";
+import { loadCertMap } from "./cert-map-data.mjs";
 import {
   buildNextStepTabs,
   buildPrerequisiteGroups,
@@ -453,33 +456,25 @@ export const EXAM_TIER_NAMES = Object.freeze({
   associate: "Associate",
   expert: "Expert",
   specialty: "Specialty",
-  "role-based": "Role-based",
 });
 
 /**
- * The tier of each exam: Business or Fundamentals when its page links that How to Prepare guide (the hub's own
- * classification, AGENTS.md > How to Prepare LinkCard), else the level the title of its certification ends
- * with (Associate, Expert, Specialty), else "role-based" (GitHub's role-based certifications name no level).
+ * The tier of each exam, as the certification map shows it: the poster row of the first live certification
+ * that lists the exam (posterRowsByExam in src/utils/cert-map.mjs). One classifier for both pages; the map's
+ * tests check it against the How to Prepare card of every exam page. An exam that is on no certification of
+ * the map (the map's own tests fail for a live exam page like that) is shown as Associate.
  * @param {Iterable<string>} codes
- * @returns {Record<string, "fundamentals" | "business" | "associate" | "expert" | "specialty" | "role-based">}
+ * @returns {Record<string, "fundamentals" | "business" | "associate" | "expert" | "specialty">}
  */
 export function examTiers(codes, root = process.cwd()) {
-  const titles = certificationTitles(root);
-  /** @type {Record<string, "fundamentals" | "business" | "associate" | "expert" | "specialty" | "role-based">} */
+  const rows = posterRowsByExam(
+    loadCertMap(root).certifications,
+    certMapOverlay,
+  );
+  /** @type {Record<string, "fundamentals" | "business" | "associate" | "expert" | "specialty">} */
   const tiers = {};
-  for (const code of codes) {
-    const page = readExamPage(code, root);
-    const level = /\b(associate|expert|specialty)\s*$/i
-      .exec(titles.get(code) ?? "")?.[1]
-      .toLowerCase();
-    tiers[code] = page.includes("/certs/prepare/business/")
-      ? "business"
-      : page.includes("/certs/prepare/fundamentals/")
-        ? "fundamentals"
-        : level === "associate" || level === "expert" || level === "specialty"
-          ? level
-          : "role-based";
-  }
+  for (const code of codes)
+    tiers[code] = /** @type {any} */ (rows.get(code) ?? "associate");
   return tiers;
 }
 

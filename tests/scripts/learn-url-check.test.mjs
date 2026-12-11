@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import test, { after } from "node:test";
+import { after } from "node:test";
 import { pathToFileURL } from "node:url";
 import {
   DEFAULT_IDLE_WAIT_MINUTES,
@@ -53,6 +53,10 @@ import {
   syncWaitPlan,
   toFindings,
 } from "../../scripts/learn-url-check.mjs";
+import { concurrentTests } from "./helpers/concurrent-tests.mjs";
+
+// Independent end-to-end tests, run side by side (see the helper).
+const { test, register } = concurrentTests("Learn URL check");
 
 // stand-in for learnsync's canonicalPath (the real one is covered in learnsync)
 const canonical = (raw) => {
@@ -4103,10 +4107,12 @@ test("--check then --publish does exactly what one run does: the same issues in 
   });
   assert.equal(published.status, 0, published.stderr + published.stdout);
   assert.deepEqual(published.ghCommands, whole.ghCommands);
-  // two runs of the scenario differ only by the folders they use and the time they were made
+  // two runs of the scenario differ only by the folders they use and the time they
+  // were made (each makes its own learnsync data, so a minute can pass in between)
   const same = (text) =>
     String(text ?? "")
       .replace(/\d{4}-\d{2}-\d{2}T[\d:.]+Z/g, "<time>")
+      .replace(/\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC/g, "<time>")
       .replace(/\S*learn-url-e2e-\w+[\\/]/g, "<dir>/");
   assert.deepEqual(
     published.ghCalls.map((c) => [same(c.args.join(" ")), same(c.body)]),
@@ -4205,3 +4211,5 @@ test("--publish with no plan says so and publishes nothing; a plan of another ve
   assert.match(wrong.error, /has version 99, this script reads version 1/);
   assert.deepEqual(wrong.ghCommands, []);
 });
+
+register();

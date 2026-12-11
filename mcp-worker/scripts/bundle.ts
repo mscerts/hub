@@ -229,6 +229,7 @@ export function expandCertRoadmap(src: string): string {
         roadmap,
         (code: string) => describeExam(code, REPO_ROOT),
         /(?:^|\s)start="([^"]*)"/.exec(attrs)?.[1] ?? roadmap.start,
+        REPO_ROOT,
       ),
       0,
     ).join("\n"),

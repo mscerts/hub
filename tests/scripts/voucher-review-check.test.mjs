@@ -6,7 +6,7 @@ import { register } from "node:module";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import test, { after } from "node:test";
+import { after } from "node:test";
 import * as monitor from "../../scripts/voucher-review-check.mjs";
 import {
   FAILED_ISSUE_LABEL,
@@ -44,6 +44,12 @@ import {
   voucherDate,
   voucherReviewFields,
 } from "../../src/utils/voucher-fields.ts";
+import { concurrentTests } from "./helpers/concurrent-tests.mjs";
+
+// Independent end-to-end tests, run side by side (see the helper).
+const { test, register: registerTests } = concurrentTests(
+  "voucher review monitor",
+);
 
 const root = resolve(import.meta.dirname, "../..");
 const script = join(root, "scripts", "voucher-review-check.mjs");
@@ -3802,3 +3808,5 @@ test("the old pull-request based expiry check is gone and nothing refers to it",
   })(root);
   assert.deepEqual(hits, []);
 });
+
+registerTests();

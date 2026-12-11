@@ -12,7 +12,7 @@ import {
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import test, { after } from "node:test";
+import { after } from "node:test";
 import { outlineLines, outlinePdf } from "./helpers/outline-pdf.mjs";
 import {
   AREA_BY_PREFIX,
@@ -56,6 +56,7 @@ import {
   parseExamNameFromTitle,
   parseHubPage,
   parseListing,
+  certificationKind,
   parseSitemapIndex,
   parseStudyGuide,
   guideProbeTargets,
@@ -84,6 +85,10 @@ import {
   rejectFirstPushes,
   runBash,
 } from "./helpers/git-remote.mjs";
+import { concurrentTests } from "./helpers/concurrent-tests.mjs";
+
+// Independent end-to-end tests, run side by side (see the helper).
+const { test, register } = concurrentTests("new exam monitor");
 
 const root = resolve(import.meta.dirname, "../..");
 const fixtureDir = join(root, "tests", "fixtures", "new-exam");
@@ -204,6 +209,42 @@ test("a trailing (beta) marker is split off names and titles", () => {
     text: "Microsoft 365 Certified: Admin Associate",
     beta: false,
   });
+});
+
+test("a certification records its type, levels and roles as the listing files them", () => {
+  // Shape of the real listing item (Learn contentbrowser, 2026-12-10).
+  const item = {
+    uid: "certification.azure-administrator",
+    title: "Microsoft Certified: Azure Administrator Associate",
+    url: "/credentials/certifications/azure-administrator/",
+    credential_types: ["certification", "role-based"],
+    levels: ["intermediate"],
+    roles: ["administrator"],
+    display_roles: ["Administrator"],
+    display_levels: ["Intermediate"],
+    products: ["azure"],
+    display_products: ["Azure"],
+    exams: [],
+  };
+  assert.deepEqual(certificationKind(item), {
+    type: "role-based",
+    levels: ["intermediate"],
+    roles: ["Administrator"],
+  });
+  const [cert] = parseListing([item]).certifications;
+  assert.equal(cert.type, "role-based");
+  assert.deepEqual(cert.levels, ["intermediate"]);
+  assert.deepEqual(cert.roles, ["Administrator"]);
+  // Raw roles when no display names are given; nothing at all is no error.
+  assert.deepEqual(
+    certificationKind({
+      credential_types: ["certification", "MOS"],
+      levels: ["Advanced"],
+      roles: ["business-user"],
+    }),
+    { type: "mos", levels: ["advanced"], roles: ["business-user"] },
+  );
+  assert.deepEqual(certificationKind({}), { type: "", levels: [], roles: [] });
 });
 
 test("the listing keeps certifications and standalone exams and ignores the rest", () => {
@@ -10053,3 +10094,5 @@ test("an outline that names another exam is reported as unreadable and never rec
     await learn.close();
   }
 });
+
+register();

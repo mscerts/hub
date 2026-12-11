@@ -44,6 +44,9 @@ import {
   withHeldResults,
 } from "../../src/utils/cert-roadmap.mjs";
 import { readRetiredExamCodes } from "../../src/utils/measureup-bundles.mjs";
+import { certMapOverlay } from "../../src/data_files/cert-map-overlay.mjs";
+import { posterRowsByExam } from "../../src/utils/cert-map.mjs";
+import { loadCertMap } from "../../src/utils/cert-map-data.mjs";
 import { serializeMdx } from "../../src/utils/markdown/serializeMdx.ts";
 
 const root = resolve(import.meta.dirname, "../..");
@@ -501,7 +504,7 @@ test("a result's panel shows its exams in stages: what to start with, then what 
   assert.match(componentSource, /resultStages\(result, nextStepsMap, hidden\)/);
 });
 
-test("an exam's tier comes from its page and its certification, and its card names it", () => {
+test("an exam's tier is the one the certification map shows, and its card names it", () => {
   const ofTier = (tier) =>
     Object.keys(tiers)
       .filter((code) => tiers[code] === tier)
@@ -525,11 +528,24 @@ test("an exam's tier comes from its page and its certification, and its card nam
       .filter((code) => code in tiers)
       .sort(),
   );
-  // GitHub's role-based certifications name no level
-  assert.ok(ofTier("role-based").length > 0);
-  for (const code of ofTier("role-based"))
-    assert.match(code, /^GH-/, `${code} has no tier`);
-  // a card says "Expert" or "Associate", not "Role-Based", for an exam whose level is known
+  // GitHub's role-based certifications name no level: the map shows them as Associate
+  for (const code of ["GH-100", "GH-200", "GH-300", "GH-500", "GH-600"])
+    if (code in tiers) assert.equal(tiers[code], "associate", code);
+  assert.equal(tiers["GH-900"], "fundamentals");
+  // one classifier: every exam of the roadmap has the tier of its row on the certification map
+  const rows = posterRowsByExam(
+    loadCertMap(root).certifications,
+    certMapOverlay,
+  );
+  for (const code of Object.keys(tiers)) {
+    assert.ok(rows.has(code), `${code} is on no certification of the map`);
+    assert.equal(
+      tiers[code],
+      rows.get(code),
+      `${code}: roadmap and map disagree`,
+    );
+  }
+  // every tier has a name on the card
   for (const tier of new Set(Object.values(tiers)))
     assert.ok(EXAM_TIER_NAMES[tier], `no name for the tier ${tier}`);
   assert.equal(EXAM_TIER_NAMES.expert, "Expert");

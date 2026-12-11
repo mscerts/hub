@@ -18,6 +18,7 @@
     "typecheck": "astro check",
     "lint": "bash -n scripts/*.sh scripts/pnpm-sandbox && pnpm typecheck",
     "test:scripts": "node --test tests/scripts/*.test.mjs",
+    "check:all": "node scripts/check-all.mjs",
     "test:mcp": "pnpm --dir mcp-worker test",
     "test": "pnpm test:scripts && pnpm test:mcp",
     "astro": "astro"
