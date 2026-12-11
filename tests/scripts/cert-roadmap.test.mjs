@@ -1893,8 +1893,17 @@ test("a result links the certification map with the exams to take, once the map 
       ],
       ["AZ-104"],
     ),
-    `${CERTIFICATION_MAP_HREF}?exams=AZ-305`,
+    `${CERTIFICATION_MAP_HREF}?exams=AZ-305&held=AZ-104`,
   );
+  // the held exams go along so the map marks them as earned, not as a missing prerequisite
+  assert.equal(
+    certificationMapHref(
+      [{ code: "AZ-305", role: "start" }],
+      ["az-900", "AZ-104"],
+    ),
+    `${CERTIFICATION_MAP_HREF}?exams=AZ-305&held=AZ-104,AZ-900`,
+  );
+  assert.match(componentSource, /&held=\$\{heldCodes\.join\(","\)\}/);
   assert.equal(
     certificationMapHref([{ code: "AZ-900", role: "optional" }]),
     undefined,
@@ -1912,6 +1921,6 @@ test("a result links the certification map with the exams to take, once the map 
   // the combined result plans the exams it comes to, not the exams of each result it merged
   assert.match(
     componentSource,
-    /url\.search = coreCodes\.length \? `\?exams=\$\{coreCodes\.join\(","\)\}` : "";/,
+    /url\.search = coreCodes\.length\s*\? `\?exams=\$\{coreCodes\.join\(","\)\}\$\{heldCodes\.length/,
   );
 });

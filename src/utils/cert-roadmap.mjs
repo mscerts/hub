@@ -101,25 +101,28 @@ export const CERTIFICATION_MAP_HREF = "/certs/guide/certification-map/";
 
 /**
  * The certification map with a result's exams planned on it: the exams to start with (each once, in
- * order), without the exams the visitor already holds. The map itself points out a planned
- * certification's missing prerequisite, so the prerequisites are not added here. Undefined when there
- * is no exam to plan.
+ * order), without the exams the visitor already holds. The held exams go along as `held=`, so the map
+ * marks those certifications as earned and does not ask for them as a missing prerequisite of a
+ * planned one (it points out the other missing prerequisites itself, so they are not added here).
+ * Undefined when there is no exam to plan.
  * @param {RoadmapExam[]} exams
  * @param {Iterable<string>} [held]
  */
 export function certificationMapHref(exams, held = []) {
-  const skip = new Set([...held].map((code) => code.toUpperCase()));
+  const heldCodes = [...new Set([...held].map((code) => code.toUpperCase()))];
   const codes = [
     ...new Set(
       exams
         .filter((exam) => exam.role === "start")
         .map((exam) => exam.code.toUpperCase())
-        .filter((code) => !skip.has(code)),
+        .filter((code) => !heldCodes.includes(code)),
     ),
   ];
-  return codes.length
-    ? `${CERTIFICATION_MAP_HREF}?exams=${codes.join(",")}`
-    : undefined;
+  if (!codes.length) return undefined;
+  const heldPart = heldCodes.length
+    ? `&held=${heldCodes.sort().join(",")}`
+    : "";
+  return `${CERTIFICATION_MAP_HREF}?exams=${codes.join(",")}${heldPart}`;
 }
 
 /** The id an HTML element of a step or result carries; `prefix` keeps the ids of two roadmaps on one page apart. */

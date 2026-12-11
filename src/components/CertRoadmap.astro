@@ -1415,13 +1415,17 @@ type Stage = ReturnType<typeof stagesOf>[number];
         jumpsEl.replaceChildren(...jumpNodes);
       }
       // The certification map with the exams this selection comes to planned on it: the merged core exams,
-      // so nothing the visitor holds and nothing that only one of the results would have started with.
+      // so nothing the visitor holds and nothing that only one of the results would have started with. What
+      // the visitor holds goes along as held=, so the map marks it as earned instead of missing.
       const mapLink = combinedPanel.querySelector<HTMLAnchorElement>(
         "[data-combined-map]",
       );
       if (mapLink) {
         const url = new URL(mapLink.getAttribute("href") ?? "", location.href);
-        url.search = coreCodes.length ? `?exams=${coreCodes.join(",")}` : "";
+        const heldCodes = [...merged.heldCodes].sort();
+        url.search = coreCodes.length
+          ? `?exams=${coreCodes.join(",")}${heldCodes.length ? `&held=${heldCodes.join(",")}` : ""}`
+          : "";
         mapLink.href = `${url.pathname}${url.search}`;
         mapLink.hidden = coreCodes.length === 0;
       }
