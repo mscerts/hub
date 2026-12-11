@@ -17,6 +17,7 @@ import {
   diffCourses,
   diffHubState,
   evaluateHubCards,
+  checkPlaylist,
   fetchPlaylistTitle,
   findExamPages,
   findLinkCards,
@@ -683,6 +684,8 @@ async function startSite() {
     replies: new Map(),
     titles: new Map(),
     oembed: null,
+    // playlists whose YouTube page says "The playlist does not exist."
+    missing: new Set(),
   };
   const server = createServer((request, response) => {
     const url = new URL(request.url, "http://127.0.0.1");
@@ -708,6 +711,16 @@ async function startSite() {
             body: JSON.stringify({ title, author_name: "Microsoft Learn" }),
           })
         : send({ status: 404 });
+    }
+    if (url.pathname === "/playlist") {
+      const id = url.searchParams.get("list");
+      site.pageHits = [...(site.pageHits ?? []), id];
+      return send({
+        type: "text/html",
+        body: site.missing.has(id)
+          ? '<div class="message">The playlist does not exist.</div>'
+          : `<title>${id} - YouTube</title>`,
+      });
     }
     const code = /^\/([A-Z]{1,4}-\d{3,4})onYouTube$/.exec(url.pathname)?.[1];
     if (code) {
@@ -775,6 +788,7 @@ async function run(site, dir, env = {}) {
       CATALOG_URL: `${site.origin}/catalog`,
       AKAMS_ORIGIN: site.origin,
       OEMBED_URL: `${site.origin}/oembed`,
+      PLAYLIST_PAGE_URL: `${site.origin}/playlist`,
       BASELINE_FILE: files.baseline,
       DOCS_DIR: files.docs,
       REPORT_FILE: files.report,
@@ -1196,6 +1210,111 @@ test("the playlist title is a courtesy: a refused oEmbed leaves a dash, a title 
     /playlist of AZ-401 is titled "Some other playlist", which does not start with the code/,
   );
   assert.match(wrong.report, /Some other playlist/);
+});
+
+test("a short link to a playlist YouTube says does not exist is not news until the playlist exists", async () => {
+  const { site, dir } = await started("course-videos-missing-");
+  await run(site, dir);
+  site.courses.set("AZ-401", "PLshort401");
+  site.missing.add("PLshort401");
+  const typo = await run(site, dir);
+  assert.equal(typo.code, 0, typo.stderr);
+  assert.equal(typo.output.changes_found, "false");
+  assert.equal(typo.report, null);
+  assert.deepEqual(typo.baseline.courses["AZ-401"], {
+    playlist: "PLshort401",
+    since: TODAY,
+    missing: true,
+  });
+  assert.match(
+    typo.stderr,
+    /aka\.ms\/AZ-401onYouTube points at the playlist PLshort401, which YouTube says does not exist/,
+  );
+  // Asked again every run, and said once.
+  const again = await run(site, dir);
+  assert.equal(again.output.changes_found, "false");
+  assert.equal(again.baseline.courses["AZ-401"].missing, true);
+  assert.doesNotMatch(again.stderr, /says does not exist/);
+  // Microsoft corrects the link to the real playlist: now it is a new course video.
+  site.courses.set("AZ-401", pl("401"));
+  site.titles.set(pl("401"), "AZ-401: Agentic DevOps");
+  const fixed = await run(site, dir, { TODAY: "2026-10-21" });
+  assert.equal(fixed.code, 0, fixed.stderr);
+  assert.equal(fixed.output.changes_found, "true");
+  assert.equal(fixed.output.new_courses, "1");
+  assert.match(fixed.report, /\| AZ-401 \| .*AZ-401: Agentic DevOps/);
+  assert.doesNotMatch(fixed.report, /Playlist changed|PLshort401/);
+  assert.deepEqual(fixed.baseline.courses["AZ-401"], {
+    playlist: pl("401"),
+    since: "2026-10-21",
+  });
+});
+
+test("a missing playlist that starts to exist under the same id is reported then", async () => {
+  const { site, dir } = await started("course-videos-missing-same-");
+  await run(site, dir);
+  site.courses.set("AZ-401", pl("401"));
+  site.missing.add(pl("401"));
+  await run(site, dir);
+  site.missing.delete(pl("401"));
+  site.titles.set(pl("401"), "AZ-401: Agentic DevOps");
+  const live = await run(site, dir, { TODAY: "2026-10-22" });
+  assert.equal(live.output.new_courses, "1");
+  assert.equal(live.baseline.courses["AZ-401"].missing, undefined);
+  assert.equal(live.baseline.courses["AZ-401"].since, "2026-10-22");
+});
+
+test("a course recorded on an earlier day of the last 30 days is checked again, which catches one recorded before the rule", async () => {
+  const { site, dir } = await started("course-videos-recheck-");
+  await run(site, dir, { TODAY: "2026-10-01" });
+  site.courses.set("AZ-401", "PLshort401");
+  // Recorded and reported as new the day it appeared (oEmbed refuses, the page does not say missing yet).
+  const reported = await run(site, dir, { TODAY: "2026-10-05" });
+  assert.equal(reported.output.new_courses, "1");
+  site.missing.add("PLshort401");
+  site.oembedHits = [];
+  const caught = await run(site, dir, { TODAY: "2026-10-20" });
+  assert.equal(caught.output.changes_found, "false");
+  assert.equal(caught.baseline.courses["AZ-401"].missing, true);
+  // Recorded on an earlier day of the last 30 days, so YouTube was asked about it again.
+  assert.ok(site.oembedHits.includes("PLshort401"));
+  // Past the window only the missing one is asked: a course that exists is not asked any more.
+  site.oembedHits = [];
+  site.pageHits = [];
+  await run(site, dir, { TODAY: "2026-12-01" });
+  assert.deepEqual(
+    site.oembedHits.filter((id) => id !== "PLshort401"),
+    [],
+  );
+});
+
+test("checkPlaylist: a title, the page's own words, or nothing decided", async () => {
+  const site = scenario(await startSite());
+  after(() => site.close());
+  site.titles.set(pl("104"), "AZ-104: Azure Administrator");
+  site.missing.add("PLgone");
+  const cfg = loadConfig({
+    OEMBED_URL: `${site.origin}/oembed`,
+    PLAYLIST_PAGE_URL: `${site.origin}/playlist`,
+    FETCH_ATTEMPTS: "1",
+    RETRY_BASE_MS: "0",
+  });
+  assert.deepEqual(await checkPlaylist(cfg, pl("104")), {
+    state: "ok",
+    title: "AZ-104: Azure Administrator",
+  });
+  assert.deepEqual(await checkPlaylist(cfg, "PLgone"), { state: "missing" });
+  // Refused by oEmbed but the page does not say it is missing (private, embedding off): undecided.
+  assert.deepEqual(await checkPlaylist(cfg, "PLprivate"), {
+    state: "unreadable",
+    status: 404,
+  });
+  const dead = loadConfig({
+    OEMBED_URL: `${site.origin}/oembed`,
+    PLAYLIST_PAGE_URL: "http://127.0.0.1:9/playlist",
+    FETCH_ATTEMPTS: "1",
+  });
+  assert.equal((await checkPlaylist(dead, "PLgone")).state, "unreadable");
 });
 
 test("fetchPlaylistTitle and probeCode answer for themselves and never throw", async () => {
