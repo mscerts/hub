@@ -668,6 +668,84 @@ export function posterRowsByExam(certifications, overlay = {}) {
   return rows;
 }
 
+// An exam code in running text ("AZ-104").
+const EXAM_CODE = /\b[A-Z]{2}-\d{3}\b/g;
+
+/**
+ * What comes after each certification, for the map's suggested next steps: the Certification
+ * Roadmap's `nextSteps` (by exam: the next exams, then later stages) turned into certifications.
+ * An exam stands for its most specific live certification (the one with the fewest exams), so a
+ * Microsoft Office Specialist exam leads to its own certification, not to a combined one.
+ * @param {{ slug: string, retired?: boolean, exams: { code: string }[] }[]} certifications
+ * @param {Record<string, { label?: string, summary?: string, exams: string[], after?: { label?: string, summary?: string, exams: string[] }[] }>} [nextSteps]
+ * @returns {Record<string, { label: string, summary?: string, direct: boolean, slugs: string[], mentioned?: string[] }[]>}
+ */
+export function certNextSteps(certifications, nextSteps = {}) {
+  const live = certifications
+    .filter((cert) => !cert.retired)
+    .sort((a, b) => a.exams.length - b.exams.length);
+  const certOf = new Map();
+  for (const cert of live)
+    for (const exam of cert.exams)
+      if (!certOf.has(exam.code)) certOf.set(exam.code, cert.slug);
+  /** @type {Record<string, { label: string, summary?: string, direct: boolean, slugs: string[], mentioned?: string[] }[]>} */
+  const result = {};
+  for (const cert of live) {
+    const groups = [];
+    for (const exam of cert.exams) {
+      const entry = nextSteps[exam.code];
+      if (!entry) continue;
+      const stages = [
+        {
+          label: entry.label || "Next steps",
+          summary: entry.summary,
+          direct: true,
+          exams: entry.exams,
+        },
+        ...(entry.after ?? []).map((stage) => ({
+          label: stage.label || "Later",
+          summary: stage.summary,
+          direct: false,
+          exams: stage.exams,
+        })),
+      ];
+      for (const stage of stages) {
+        const slugs = [
+          ...new Set(
+            stage.exams
+              .map((code) => certOf.get(code))
+              .filter((slug) => slug && slug !== cert.slug),
+          ),
+        ];
+        // The other certifications the explanation names (a prerequisite of a next step, the exam
+        // that leads to it): the panel shows them with the stage, so the text names no exam that has
+        // no button.
+        const own = new Set(cert.exams.map((e) => e.code));
+        const mentioned = [
+          ...new Set(
+            (stage.summary?.match(EXAM_CODE) ?? [])
+              .filter((code) => !own.has(code))
+              .map((code) => certOf.get(code))
+              .filter(
+                (slug) => slug && slug !== cert.slug && !slugs.includes(slug),
+              ),
+          ),
+        ];
+        if (slugs.length)
+          groups.push({
+            label: stage.label,
+            ...(stage.summary ? { summary: stage.summary } : {}),
+            direct: stage.direct,
+            slugs,
+            ...(mentioned.length ? { mentioned } : {}),
+          });
+      }
+    }
+    if (groups.length) result[cert.slug] = groups;
+  }
+  return result;
+}
+
 /** The poster column of a certification: the overlay, then its hub area and exam prefix. */
 export function posterColumn(cert, overlay = {}) {
   const forced = overlay.posterColumns?.[cert.slug];

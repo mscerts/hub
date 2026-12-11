@@ -15,6 +15,7 @@ import {
   posterColumn,
   posterRow,
   posterRowsByExam,
+  certNextSteps,
   certTier,
   examHref,
   partnerDesignations,
@@ -963,4 +964,110 @@ test("certifications carry the partner designations the hub's partner guide list
   // Not in any designation.
   assert.deepEqual(designations("AZ-900"), []);
   assert.ok(bySlug.size > 0);
+});
+
+test("certNextSteps turns the roadmap's next exams into certifications", () => {
+  const certifications = [
+    { slug: "fundamentals", exams: [{ code: "XX-900" }] },
+    { slug: "admin", exams: [{ code: "XX-104" }] },
+    { slug: "architect", exams: [{ code: "XX-305" }] },
+    { slug: "combined", exams: [{ code: "XX-104" }, { code: "XX-305" }] },
+    { slug: "gone", retired: true, exams: [{ code: "XX-200" }] },
+  ];
+  const next = certNextSteps(certifications, {
+    "XX-900": {
+      label: "Role-based exams",
+      summary: "Start with XX-104 (XX-900 is optional):",
+      exams: ["XX-104", "XX-200"],
+      after: [
+        {
+          label: "Then take (Expert)",
+          summary: "XX-305 needs XX-104 first.",
+          exams: ["XX-305", "XX-900"],
+        },
+      ],
+    },
+    "XX-104": { exams: ["XX-305"] },
+  });
+  // An exam stands for its most specific live certification; a retired one and the certification
+  // itself are left out; a stage without a label gets one; the other certifications an
+  // explanation names (not the certification itself) are kept as mentioned.
+  assert.deepEqual(next.fundamentals, [
+    {
+      label: "Role-based exams",
+      summary: "Start with XX-104 (XX-900 is optional):",
+      direct: true,
+      slugs: ["admin"],
+    },
+    {
+      label: "Then take (Expert)",
+      summary: "XX-305 needs XX-104 first.",
+      direct: false,
+      slugs: ["architect"],
+      mentioned: ["admin"],
+    },
+  ]);
+  assert.deepEqual(next.admin, [
+    { label: "Next steps", direct: true, slugs: ["architect"] },
+  ]);
+  assert.deepEqual(next.combined, [
+    { label: "Next steps", direct: true, slugs: ["architect"] },
+  ]);
+  assert.equal(next.architect, undefined);
+  assert.equal(next.gone, undefined);
+});
+
+test("every next step of the roadmap is a certification on the map", () => {
+  const { certifications } = realMap();
+  const roadmap = JSON.parse(
+    readFileSync(join(root, "src/data_files/cert-roadmap.json"), "utf8"),
+  );
+  const onMap = new Set(
+    certifications.flatMap((cert) =>
+      cert.retired ? [] : cert.exams.map((exam) => exam.code),
+    ),
+  );
+  const missing = Object.entries(roadmap.nextSteps ?? {}).flatMap(
+    ([code, entry]) =>
+      [...entry.exams, ...(entry.after ?? []).flatMap((stage) => stage.exams)]
+        .filter((next) => !onMap.has(next))
+        .map((next) => `${code} -> ${next}`),
+  );
+  assert.deepEqual(missing, []);
+  const next = certNextSteps(certifications, roadmap.nextSteps);
+  // The panel shows a button for every certification a stage lists or its explanation names, so
+  // the text names no exam without one, whatever the visitor holds, plans or hides.
+  const codesOf = new Map(
+    certifications.map((cert) => [
+      cert.slug,
+      cert.exams.map((exam) => exam.code),
+    ]),
+  );
+  const unbuttoned = Object.entries(next).flatMap(([slug, groups]) =>
+    groups.flatMap((group) => {
+      const buttons = new Set(
+        [...group.slugs, ...(group.mentioned ?? [])].flatMap(
+          (other) => codesOf.get(other) ?? [],
+        ),
+      );
+      return (group.summary?.match(/\b[A-Z]{2}-\d{3}\b/g) ?? [])
+        .filter(
+          (code) => !buttons.has(code) && !codesOf.get(slug).includes(code),
+        )
+        .map((code) => `${slug} / ${group.label}: ${code}`);
+    }),
+  );
+  assert.deepEqual(unbuttoned, []);
+  assert.deepEqual(
+    next["azure-administrator"].map((group) => group.slugs),
+    [
+      ["azure-solutions-architect", "agentic-devops-engineer-expert"],
+      [
+        "azure-network-engineer-associate",
+        "windows-server-hybrid-administrator",
+        "azure-virtual-desktop-specialty",
+        "azure-for-sap-workloads-specialty",
+      ],
+    ],
+  );
 });

@@ -24,8 +24,12 @@ import {
   PARTNER_GUIDE_HREF,
   buildCertMap,
   buildPoster,
+  certNextSteps,
   partnerDesignations,
 } from "@utils/cert-map.mjs";
+import certRoadmap from "@data/cert-roadmap.json";
+import betaExams from "@data/beta-exams.json";
+import { guideChangeFor } from "@utils/guide-change.mjs";
 
 const areaIds = new Set(AREAS.map((area) => area.id));
 const pages = new Map();
@@ -77,7 +81,96 @@ const { certifications, unplaced } = buildCertMap({
   partners: partnerDesignations(partnerGuide),
 });
 const poster = buildPoster(certifications, certMapOverlay);
+// What comes after each certification, from the Certification Roadmap: a plan on the poster shows
+// these as its next steps.
+const nextSteps = certNextSteps(certifications, certRoadmap.nextSteps ?? {});
 type Cert = (typeof certifications)[number];
+
+// What a plan shows under each of its exams (examBadges in cert-map-plan.mjs): its status, the
+// retirement and its replacement, the start of a beta, and a study guide change.
+const examInfo = Object.fromEntries(
+  [
+    ...new Map(
+      certifications
+        .filter((cert) => !cert.retired)
+        .flatMap((cert) => cert.exams)
+        .filter((exam) => !exam.archived)
+        .map((exam) => [exam.code, exam]),
+    ).values(),
+  ].map((exam) => {
+    const beta = betaExams.exams.find((entry) => entry.code === exam.code);
+    const change = guideChangeFor(exam.code);
+    const kind = change?.state?.kind;
+    return [
+      exam.code,
+      {
+        ...(exam.status ? { status: exam.status } : {}),
+        ...(exam.status === "RETIRING" && exam.retirementDate
+          ? { retires: exam.retirementDate }
+          : {}),
+        ...(exam.status === "RETIRING" && exam.replacementCode
+          ? { replacement: exam.replacementCode }
+          : {}),
+        ...(exam.status === "BETA" && beta?.betaStart
+          ? { betaStart: beta.betaStart }
+          : {}),
+        ...(kind === "upcoming" || kind === "recent"
+          ? {
+              guideChange: kind,
+              ...(change?.state?.effective
+                ? { guideChangeDate: change.state.effective }
+                : {}),
+              guideChangeHref: change?.href,
+            }
+          : {}),
+      },
+    ];
+  }),
+);
+// The hub's voucher offers a plan can point to (vouchersForPlan): a live offer page (one with a
+// voucherCategory that has not ended) and the exams it names (linkedExam) or links; the Beta Exams
+// page goes with every beta exam.
+const buildDay = new Date().toISOString().slice(0, 10);
+const voucherOffers = collections
+  .filter(
+    ({ entry, archived }) =>
+      !archived &&
+      entry.id.startsWith("vouchers/") &&
+      (entry.data as { voucherCategory?: string }).voucherCategory,
+  )
+  .map(({ entry }) => {
+    const data = entry.data as {
+      title: string;
+      voucherCategory: string;
+      linkedExam?: string;
+      voucherEnds?: Date;
+      voucherStarts?: Date;
+    };
+    const exams = new Set(
+      [
+        ...String(entry.body ?? "").matchAll(
+          /\/certs\/[a-z0-9]+\/([a-z]{2,3}-\d{3,4})\//g,
+        ),
+      ].map((match) => match[1].toUpperCase()),
+    );
+    if (data.linkedExam) exams.add(data.linkedExam);
+    const day = (date?: Date) => date?.toISOString().slice(0, 10);
+    return {
+      href: `/certs/${entry.id}/`,
+      title: data.title,
+      label:
+        day(data.voucherStarts) && day(data.voucherStarts)! > buildDay
+          ? "Upcoming"
+          : data.voucherCategory,
+      exams: [...exams],
+      beta: entry.id === "vouchers/betaexams",
+      ended: Boolean(
+        day(data.voucherEnds) && day(data.voucherEnds)! < buildDay,
+      ),
+    };
+  })
+  .filter((offer) => !offer.ended)
+  .map(({ ended, ...offer }) => offer);
 
 const byslug = new Map(certifications.map((cert) => [cert.slug, cert]));
 const roles = [...new Set(certifications.flatMap((cert) => cert.roles))].sort(
@@ -131,6 +224,12 @@ const checked = learnExams.lastSynced
   : null;
 
 // The colour of a tile's exam bar, as on Microsoft's poster, plus one for the Office exams.
+// A certification whose every exam is RETIRING (AZ-400's DevOps Engineer Expert): "Show retiring"
+// takes it off the poster. One that keeps another exam is not retiring.
+const isRetiring = (cert: Cert) =>
+  !cert.retired &&
+  cert.exams.length > 0 &&
+  cert.exams.every((exam) => exam.status === "RETIRING");
 const kindOf = (cert: Cert) =>
   cert.area === "office"
     ? "mos"
@@ -165,7 +264,7 @@ const STATUS_MEANINGS: [string, string][] = [
   ["BETA", "Still in beta"],
   ["NEW", "Out of beta in the last 90 days"],
   ["AT RISK", "A change is signalled, not confirmed"],
-  ["RETIRING", "Retirement date announced"],
+  ["RETIRING", "Retirement date announced (Show retiring)"],
   ["RETIRED", "Retired in the last year (Show retired)"],
 ];
 const today = new Date().toISOString().slice(0, 10);
@@ -288,7 +387,13 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     }));
 ---
 
-<div class="cert-poster-wrap not-prose" data-cert-poster>
+<div
+  class="cert-poster-wrap not-prose"
+  data-cert-poster
+  data-next-steps={JSON.stringify(nextSteps)}
+  data-exam-info={JSON.stringify(examInfo)}
+  data-vouchers={JSON.stringify(voucherOffers)}
+>
   <div
     class="cert-poster-toolbar border-border bg-card mb-3 flex flex-wrap items-end gap-3 rounded-xl border p-3"
     data-poster-toolbar
@@ -315,6 +420,10 @@ const fillersOf = (rowId: string, rowIndex: number) =>
           <option value={role}>{role}</option>
         ))}
       </select>
+    </label>
+    <label class="inline-flex items-center gap-2 pb-2 text-sm">
+      <input type="checkbox" name="retiring" class="rounded" checked />
+      Show retiring
     </label>
     <label class="inline-flex items-center gap-2 pb-2 text-sm">
       <input type="checkbox" name="retired" class="rounded" />
@@ -441,6 +550,50 @@ const fillersOf = (rowId: string, rowIndex: number) =>
             ink or toner. For a paper copy, choose Light.
           </p>
         </Aside>
+        <fieldset class="cert-download-parts">
+          <legend class="text-muted-foreground text-xs font-medium">
+            Include
+          </legend>
+          <label>
+            <input
+              type="checkbox"
+              name="download-part"
+              value="poster"
+              class="rounded"
+              checked
+            />
+            The poster
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              name="download-part"
+              value="plan"
+              class="rounded"
+              checked
+            />
+            My plan
+            <span class="text-muted-foreground text-xs" data-part-empty="plan">
+              (nothing planned or earned yet)
+            </span>
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              name="download-part"
+              value="next"
+              class="rounded"
+              checked
+            />
+            Next steps
+            <span class="text-muted-foreground text-xs" data-part-empty="next">
+              (none to suggest yet)
+            </span>
+          </label>
+          <p class="cert-download-none text-xs" data-part-none hidden>
+            Choose at least one part to download.
+          </p>
+        </fieldset>
         <button type="button" data-download="pdf">
           <span class="font-medium">PDF</span>
           <span class="text-muted-foreground text-xs">
@@ -552,6 +705,10 @@ const fillersOf = (rowId: string, rowIndex: number) =>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <label class="inline-flex items-center gap-2 text-sm">
+          <input type="checkbox" name="next-steps" class="rounded" checked />
+          Show my path and next steps
+        </label>
+        <label class="inline-flex items-center gap-2 text-sm">
           <input type="checkbox" name="plan-only" class="rounded" />
           Highlight only my plan
         </label>
@@ -631,12 +788,53 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     </div>
     <div class="mt-3" data-draft-plan-summary hidden>
       <div data-draft-exams-block>
-        <p class="text-xs font-semibold">Exams to take, in order</p>
-        <ol class="cert-draft-exams" data-draft-exams></ol>
+        <div class="flex flex-wrap items-baseline gap-x-3">
+          <p class="text-xs font-semibold">Exams to take, in order</p>
+          <button
+            type="button"
+            class="cert-plan-reset text-xs"
+            data-draft-order-reset
+            hidden
+          >
+            Reset order
+          </button>
+          <button
+            type="button"
+            class="cert-plan-reset text-xs"
+            data-draft-calendar
+            hidden
+          >
+            Add the dates to my calendar
+          </button>
+        </div>
+        <p class="text-muted-foreground text-xs">
+          One path for each area of the poster. Drag an exam, or use its arrows,
+          to change the order, and give it a target date if you like: the
+          calendar file has an event for each date.
+        </p>
+        <div class="cert-plan-paths" data-draft-exams></div>
+      </div>
+      <div class="mt-3" data-draft-vouchers hidden>
+        <p class="text-xs font-semibold">Voucher offers for your exams</p>
+        <ul class="cert-plan-vouchers" data-draft-voucher-list></ul>
+        <p class="text-muted-foreground text-xs">
+          Offers change often: check each page for its terms and dates, and see{" "}
+          <a href="/certs/vouchers/">all voucher offers</a>.
+        </p>
       </div>
       <div class="mt-3" data-draft-earned hidden>
         <p class="text-xs font-semibold">Already earned</p>
         <ul class="cert-draft-exams is-earned-list" data-draft-earned-list></ul>
+      </div>
+      <div class="mt-3" data-draft-next hidden>
+        <p class="text-xs font-semibold">Next steps</p>
+        <p class="text-muted-foreground text-xs">
+          The certifications that usually follow the ones you hold or plan, as
+          the Certification Roadmap recommends them. On the poster they have a
+          dashed green outline, and green arrows show the order. Select one to
+          find it on the poster, or + to add it to your plan.
+        </p>
+        <div class="cert-next-groups" data-draft-next-groups></div>
       </div>
       <ul class="cert-draft-missing" data-draft-missing></ul>
     </div>
@@ -910,6 +1108,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
                             : undefined
                         }
                         data-retired={cert.retired ? "true" : undefined}
+                        data-retiring={isRetiring(cert) ? "true" : undefined}
                         data-tier={cert.tier}
                         hidden={cert.retired}
                       >
@@ -1293,7 +1492,21 @@ const fillersOf = (rowId: string, rowIndex: number) =>
           >
             <path d="M0 0 L10 5 L0 10 z"></path>
           </marker>
+          <marker
+            id="cert-path-arrow"
+            class="cert-path-head"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerUnits="userSpaceOnUse"
+            markerWidth="10"
+            markerHeight="10"
+            orient="auto"
+          >
+            <path d="M0 0 L10 5 L0 10 z"></path>
+          </marker>
         </defs>
+        <g class="cert-path-layer" data-poster-path></g>
         <g data-poster-links-paths></g>
       </svg>
 
@@ -1315,7 +1528,9 @@ const fillersOf = (rowId: string, rowIndex: number) =>
           </a>
           .
         </span>
-        <span>msfthub.com/certs/guide/certification-map/</span>
+        <a href="https://msfthub.com/certs/guide/certification-map/">
+          msfthub.com/certs/guide/certification-map/
+        </a>
       </div>
     </div>
   </div>
@@ -1339,6 +1554,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
                   data-roles={cert.roles.join("|")}
                   data-search={searchText(cert)}
                   data-retired={cert.retired ? "true" : undefined}
+                  data-retiring={isRetiring(cert) ? "true" : undefined}
                   hidden={cert.retired}
                 >
                   <CertDraftControls name={cert.name} />
@@ -1397,11 +1613,15 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     <h2>My plan</h2>
     <div data-print-plan-exams-block>
       <p class="cert-print-plan-label">Exams to take, in order</p>
-      <ol class="cert-draft-exams" data-print-plan-exams></ol>
+      <div class="cert-plan-paths" data-print-plan-exams></div>
     </div>
     <div data-print-plan-earned-block>
       <p class="cert-print-plan-label">Already earned</p>
       <ul class="cert-draft-exams is-earned-list" data-print-plan-earned></ul>
+    </div>
+    <div data-print-plan-next-block>
+      <p class="cert-print-plan-label">Next steps</p>
+      <div class="cert-next-groups" data-print-plan-next></div>
     </div>
   </section>
   <p class="text-muted-foreground mt-2 text-xs" data-poster-hint>
@@ -1980,6 +2200,53 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   .cert-link-replaced-head path {
     fill: var(--replace-color);
   }
+  /* The visitor's path: from what they hold, through their plan, to the suggested next steps. */
+  .cert-poster-links :global(path.cert-path) {
+    fill: none;
+    stroke: var(--plan-color);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .cert-poster-links :global(path.cert-path.is-next) {
+    stroke-dasharray: 5 5;
+    stroke-width: 2;
+  }
+  .cert-path-head path {
+    fill: var(--plan-color);
+  }
+  .cert-poster.has-hover .cert-path-layer {
+    opacity: 0;
+  }
+  .cert-tile.is-suggested {
+    --ring-width: 2px;
+    --ring: dashed var(--plan-color);
+  }
+  .cert-tile.is-located {
+    z-index: 4;
+    animation: cert-locate 0.55s ease-in-out 3;
+  }
+  .cert-list-item.is-located {
+    animation: cert-locate-list 0.55s ease-in-out 3;
+  }
+  @keyframes cert-locate {
+    50% {
+      transform: scale(1.1);
+    }
+  }
+  @keyframes cert-locate-list {
+    50% {
+      background: color-mix(in srgb, var(--plan-color) 25%, transparent);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cert-tile.is-located,
+    .cert-list-item.is-located {
+      animation: none;
+      --ring-width: 4px;
+      --ring: solid var(--plan-color);
+    }
+  }
   .cert-tile.is-replacement-linked {
     --ring-width: 2px;
     --ring: dashed var(--replace-color);
@@ -2119,8 +2386,11 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     --ring: dashed var(--poster-line);
   }
   .cert-poster.has-plan-focus
-    .cert-tile:not(.is-planned, .is-earned, .cert-tile-example) {
+    .cert-tile:not(.is-planned, .is-earned, .is-suggested, .cert-tile-example) {
     opacity: 0.3;
+  }
+  .cert-poster.has-plan-focus .cert-tile.is-suggested {
+    opacity: 0.8;
   }
   .cert-draft-notice {
     margin-bottom: 0.6rem;
@@ -2179,6 +2449,108 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     font-weight: 700;
     color: var(--earned-color, #2f6fe0);
   }
+  .cert-draft-exams :global(button.cert-plan-chip) {
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cert-next-groups :global(.cert-next-section) {
+    margin-top: 0.6rem;
+  }
+  .cert-next-groups :global(.cert-next-section + .cert-next-section) {
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--color-border, #d4d4d8);
+  }
+  .cert-next-groups :global(.cert-next-source) {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .cert-next-groups :global(.cert-next-label) {
+    margin: 0.45rem 0 0.1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .cert-next-groups :global(.cert-next-summary) {
+    max-width: 48rem;
+    margin: 0 0 0.35rem;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    opacity: 0.8;
+  }
+  .cert-next-groups :global(ul) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cert-next-groups :global(li) {
+    display: inline-flex;
+    align-items: stretch;
+  }
+  .cert-next-groups :global(li .cert-plan-chip) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .cert-next-groups :global(.cert-plan-chip) {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border: 1px dashed var(--plan-color, #15803d);
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+  .cert-next-groups :global(.cert-plan-chip:hover) {
+    border-style: solid;
+  }
+  .cert-next-groups :global(li[data-state="held"] .cert-plan-chip) {
+    border: 1px solid var(--earned-color, #2f6fe0);
+    border-radius: 999px;
+  }
+  .cert-next-groups :global(li[data-state="planned"] .cert-plan-chip) {
+    border-style: solid;
+    border-radius: 999px;
+  }
+  .cert-next-groups :global(li[data-state="hidden"] .cert-plan-chip) {
+    opacity: 0.6;
+  }
+  .cert-next-groups :global(.cert-next-state) {
+    font-weight: 400;
+    font-style: italic;
+    opacity: 0.8;
+  }
+  .cert-next-groups :global(.cert-next-codes) {
+    font-weight: 400;
+    opacity: 0.75;
+  }
+  .cert-next-groups :global(.cert-next-add) {
+    padding: 0 0.5rem;
+    border: 1px dashed var(--plan-color, #15803d);
+    border-left: 0;
+    border-radius: 0 999px 999px 0;
+    background: none;
+    color: var(--plan-color, #15803d);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .cert-next-groups :global(.cert-next-add:hover) {
+    background: color-mix(in srgb, var(--plan-color, #15803d) 18%, transparent);
+  }
+  .cert-print-plan :global(.cert-next-add) {
+    display: none;
+  }
   .cert-print-plan-label {
     margin: 0.6rem 0 0;
     font-size: 0.8rem;
@@ -2186,6 +2558,184 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   }
   .cert-draft-exams :global(a:hover) {
     text-decoration: underline;
+  }
+  /* The exams of the plan: one path for each area, each numbered and in the visitor's order. */
+  .cert-plan-paths {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 0.45rem;
+  }
+  .cert-plan-paths :global(.cert-plan-path-name) {
+    margin: 0 0 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .cert-plan-paths :global(ol) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: exam;
+  }
+  .cert-plan-paths :global(li) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0;
+    list-style: none;
+    counter-increment: exam;
+  }
+  .cert-plan-paths :global(li.is-dragging) {
+    opacity: 0.45;
+  }
+  .cert-plan-paths :global(.cert-plan-grip) {
+    font-size: 0.85rem;
+    opacity: 0.45;
+    cursor: grab;
+    user-select: none;
+  }
+  .cert-plan-paths :global(li > a) {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--plan-color, #15803d);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    /* Over the docs' link underline. */
+    text-decoration: none !important;
+  }
+  .cert-plan-paths :global(li > a)::before {
+    content: counter(exam) ".";
+    margin-right: 0.35rem;
+    font-weight: 400;
+    opacity: 0.6;
+  }
+  .cert-plan-paths :global(li > a:hover) {
+    text-decoration: underline !important;
+  }
+  .cert-plan-paths :global(.cert-plan-exam-name) {
+    font-weight: 400;
+  }
+  .cert-plan-paths :global(.cert-plan-move) {
+    display: inline-flex;
+    gap: 0.15rem;
+  }
+  .cert-plan-paths :global(.cert-plan-move button) {
+    width: 1.45rem;
+    height: 1.45rem;
+    padding: 0;
+    border: 1px solid var(--color-border, #d4d4d8);
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font-size: 0.75rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .cert-plan-paths :global(.cert-plan-move button:hover:not(:disabled)) {
+    border-color: var(--plan-color, #15803d);
+  }
+  .cert-plan-paths :global(.cert-plan-move button:disabled) {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .cert-plan-paths :global(.cert-plan-warn) {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #b45309;
+  }
+  :global(.dark) .cert-plan-paths :global(.cert-plan-warn) {
+    color: #fbbf24;
+  }
+  .cert-print-plan :global(.cert-plan-move),
+  .cert-print-plan :global(.cert-plan-grip) {
+    display: none;
+  }
+  .cert-plan-paths :global(.cert-plan-date) {
+    padding: 0.05rem 0.35rem;
+    border: 1px solid var(--color-border, #d4d4d8);
+    border-radius: 0.4rem;
+    background: transparent;
+    color: inherit;
+    font-size: 0.75rem;
+  }
+  :global(.dark) .cert-plan-paths :global(.cert-plan-date) {
+    color-scheme: dark;
+  }
+  .cert-plan-paths :global(.cert-plan-date:placeholder-shown),
+  .cert-plan-paths :global(.cert-plan-date:invalid) {
+    opacity: 0.7;
+  }
+  /* What the hub knows about each exam of the plan (examBadges). */
+  .cert-plan-paths :global(.cert-plan-badges) {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding-left: 1.2rem;
+  }
+  .cert-plan-paths :global(.cert-plan-badge) {
+    padding: 0 0.45rem;
+    border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    text-decoration: none !important;
+  }
+  .cert-plan-paths :global(a.cert-plan-badge:hover) {
+    text-decoration: underline !important;
+  }
+  .cert-plan-paths :global(.cert-plan-badge.is-retiring) {
+    border-color: #dc2626;
+    color: #b91c1c;
+  }
+  .cert-plan-paths :global(.cert-plan-badge.is-beta),
+  .cert-plan-paths :global(.cert-plan-badge.is-change) {
+    border-color: #d97706;
+    color: #b45309;
+  }
+  :global(.dark) .cert-plan-paths :global(.cert-plan-badge.is-retiring) {
+    color: #f87171;
+  }
+  :global(.dark) .cert-plan-paths :global(.cert-plan-badge.is-beta),
+  :global(.dark) .cert-plan-paths :global(.cert-plan-badge.is-change) {
+    color: #fbbf24;
+  }
+  .cert-plan-paths :global(.cert-plan-target) {
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .cert-plan-vouchers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin: 0.35rem 0;
+    padding: 0 !important;
+    list-style: none !important;
+    font-size: 0.8rem;
+  }
+  .cert-plan-vouchers :global(a) {
+    font-weight: 600;
+  }
+  .cert-plan-vouchers :global(.cert-plan-voucher-meta) {
+    opacity: 0.75;
+  }
+  .cert-next-groups :global(.cert-next-show) {
+    font-size: 0.75rem;
+  }
+  .cert-plan-reset {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--plan-color, #15803d);
+    text-decoration: underline;
+    cursor: pointer;
   }
   .cert-draft-missing {
     margin: 0.5rem 0 0;
@@ -2354,6 +2904,24 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   .cert-list-item.is-earned {
     box-shadow: 0 0 0 2px var(--earned-color);
   }
+  /* A next step of the plan in the list: a dashed outline and a tag, like its tile on the poster. */
+  .cert-list-item.is-suggested {
+    outline: 2px dashed var(--plan-color);
+    outline-offset: 1px;
+  }
+  .cert-list-item.is-suggested::after {
+    content: "Next step";
+    position: absolute;
+    top: -0.55rem;
+    right: 0.6rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: var(--plan-color);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1.1rem;
+  }
   .is-editing .cert-list-item.is-removed {
     opacity: 0.45;
     border-style: dashed;
@@ -2424,6 +2992,40 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     padding: 0.5rem 0.6rem;
     border-radius: 0.4rem;
     text-align: left;
+  }
+  .cert-download-parts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin: 0 0 0.25rem;
+    padding: 0.35rem 0.5rem 0.5rem;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  }
+  .cert-download-parts legend {
+    float: left;
+    margin-bottom: 0.15rem;
+  }
+  .cert-download-parts label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.45rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .cert-download-parts label:has(:disabled) {
+    opacity: 0.6;
+    cursor: default;
+  }
+  .cert-download-none {
+    margin: 0.15rem 0 0;
+    color: #b45309;
+    font-weight: 600;
+  }
+  .cert-download-menu button[data-download]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
   .cert-download-theme {
     display: flex;
@@ -2619,1407 +3221,5 @@ const fillersOf = (rowId: string, rowIndex: number) =>
 </style>
 
 <script>
-  function setUpPoster(root: HTMLElement) {
-    const toolbar = root.querySelector<HTMLElement>("[data-poster-toolbar]");
-    const poster = root.querySelector<HTMLElement>(".cert-poster");
-    const dialog = root.querySelector<HTMLDialogElement>(
-      "[data-poster-dialog]",
-    );
-    const fullscreen = root.querySelector<HTMLButtonElement>(
-      "[data-poster-fullscreen]",
-    );
-    if (!toolbar || !poster || !dialog) return;
-    const tiles = [...root.querySelectorAll<HTMLElement>("[data-tile]")];
-    // The list shown in place of the poster on small screens, one item per certification and column.
-    const certList = root.querySelector<HTMLElement>("[data-cert-list]");
-    const listItems = [
-      ...root.querySelectorAll<HTMLElement>("[data-list-item]"),
-    ];
-    const tileBySlug = new Map(tiles.map((tile) => [tile.dataset.slug, tile]));
-    const search = toolbar.querySelector<HTMLInputElement>('[name="q"]')!;
-    const role = toolbar.querySelector<HTMLSelectElement>('[name="role"]')!;
-    const retired =
-      toolbar.querySelector<HTMLInputElement>('[name="retired"]')!;
-    toolbar.hidden = false;
-
-    // Draft mode: a visitor's own poster. Certifications in the plan are highlighted and the hidden
-    // ones leave the poster; both are kept in this browser and can be shared as a link. The link
-    // takes certification slugs (?plan=...&hide=...&earned=...) or exam codes (?exams=AZ-305 for the
-    // plan, ?held=AZ-104 for what the visitor already has), which is how another page, such as the
-    // certification roadmap, hands its result to the poster. An earned certification counts as met
-    // when a planned one needs it.
-    const STORE = "msfthub.certMap.draft.v1";
-    const draftPanel = root.querySelector<HTMLElement>("[data-poster-draft]")!;
-    const draftToggle = root.querySelector<HTMLButtonElement>(
-      "[data-draft-toggle]",
-    )!;
-    const planOnly =
-      draftPanel.querySelector<HTMLInputElement>('[name="plan-only"]')!;
-    const known = new Set(tiles.map((tile) => tile.dataset.slug ?? ""));
-    type Draft = {
-      plan: Set<string>;
-      hide: Set<string>;
-      held: Set<string>;
-    };
-    const emptyDraft = (): Draft => ({
-      plan: new Set(),
-      hide: new Set(),
-      held: new Set(),
-    });
-    const isEmpty = (value: Draft) =>
-      !value.plan.size && !value.hide.size && !value.held.size;
-    const colheads = [
-      ...root.querySelectorAll<HTMLElement>(".cert-poster-colhead"),
-    ];
-    const knownAreas = new Set(
-      colheads.map((head) => head.dataset.column ?? ""),
-    );
-    // An area (a poster column) is a set of certifications: taking it off hides them, the same as
-    // the eye button on each tile does, so any one of them can be brought back. A tile across the
-    // line between two areas goes with the second of them to be taken off.
-    const cellSlugs = new Map<string, string[]>();
-    for (const cell of root.querySelectorAll<HTMLElement>(
-      ".cert-poster-cell[data-columns]",
-    ))
-      cellSlugs.set(cell.dataset.columns ?? "", [
-        ...(cellSlugs.get(cell.dataset.columns ?? "") ?? []),
-        ...[...cell.querySelectorAll<HTMLElement>("[data-tile]")].map(
-          (tile) => tile.dataset.slug ?? "",
-        ),
-      ]);
-    const bridgeSlugs = [
-      ...root.querySelectorAll<HTMLElement>(
-        ".cert-poster-bridge[data-columns]",
-      ),
-    ].map((bridge) => ({
-      columns: (bridge.dataset.columns ?? "").split(" ").filter(Boolean),
-      slugs: [...bridge.querySelectorAll<HTMLElement>("[data-tile]")].map(
-        (tile) => tile.dataset.slug ?? "",
-      ),
-    }));
-    // Planned and earned certifications are kept when their area is taken off.
-    const kept = (value: Draft, slug: string) =>
-      value.plan.has(slug) || value.held.has(slug);
-    // Off: every certification of the area that is not kept is hidden.
-    const areaOff = (id: string, value: Draft = draft) => {
-      const slugs = (cellSlugs.get(id) ?? []).filter(
-        (slug) => !kept(value, slug),
-      );
-      return slugs.length > 0 && slugs.every((slug) => value.hide.has(slug));
-    };
-    // Gone from the poster (once editing is done): every certification in the area's cells hidden,
-    // and each tile across its line either hidden or kept by the neighbouring area.
-    const cellsHidden = (id: string) =>
-      (cellSlugs.get(id) ?? []).every((slug) => draft.hide.has(slug));
-    const areaGone = (id: string) =>
-      cellsHidden(id) &&
-      bridgeSlugs
-        .filter((bridge) => bridge.columns.includes(id))
-        .every(
-          (bridge) =>
-            bridge.slugs.every((slug) => draft.hide.has(slug)) ||
-            bridge.columns.some((other) => other !== id && !cellsHidden(other)),
-        );
-    const setArea = (id: string, off: boolean, value: Draft = draft) => {
-      for (const slug of cellSlugs.get(id) ?? [])
-        if (!off) value.hide.delete(slug);
-        else if (!kept(value, slug)) value.hide.add(slug);
-      for (const bridge of bridgeSlugs) {
-        if (!bridge.columns.includes(id)) continue;
-        if (!off) for (const slug of bridge.slugs) value.hide.delete(slug);
-        else if (
-          bridge.columns.every((other) => other === id || areaOff(other, value))
-        )
-          for (const slug of bridge.slugs)
-            if (!kept(value, slug)) value.hide.add(slug);
-      }
-    };
-    const cleanAreas = (value: unknown) =>
-      Array.isArray(value)
-        ? value.filter((id): id is string => knownAreas.has(id))
-        : [];
-    const cleanList = (value: unknown) =>
-      Array.isArray(value)
-        ? value.filter((slug): slug is string => known.has(slug))
-        : [];
-    const readStored = (): Draft => {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORE) ?? "{}");
-        const stored: Draft = {
-          plan: new Set(cleanList(saved.plan)),
-          hide: new Set(cleanList(saved.hide)),
-          held: new Set(cleanList(saved.held)),
-        };
-        // Saved before areas were hidden certifications: their areas become hidden ones.
-        for (const id of cleanAreas(saved.areas)) setArea(id, true, stored);
-        return stored;
-      } catch {
-        return emptyDraft();
-      }
-    };
-    let draft = readStored();
-    let editing = false;
-    const save = () => {
-      try {
-        if (!isEmpty(draft))
-          localStorage.setItem(
-            STORE,
-            JSON.stringify({
-              plan: [...draft.plan],
-              hide: [...draft.hide],
-              held: [...draft.held],
-            }),
-          );
-        else localStorage.removeItem(STORE);
-      } catch {
-        // Storage can be blocked; the draft still works until the page is left.
-      }
-    };
-    // The certifications a list of exam codes earns: those whose exams are all in the list, or else
-    // every certification that has the exam.
-    const certsForExams = (codes: string[]) => {
-      const wanted = new Set(codes.map((code) => code.trim().toUpperCase()));
-      const examsOf = (tile: HTMLElement) =>
-        [...tile.querySelectorAll(".cert-tile-bar a")].map(
-          (link) => link.textContent?.trim() ?? "",
-        );
-      const full = tiles.filter((tile) => {
-        const exams = examsOf(tile);
-        return exams.length > 0 && exams.every((code) => wanted.has(code));
-      });
-      const slugs = new Set(full.map((tile) => tile.dataset.slug ?? ""));
-      for (const code of wanted)
-        if (!full.some((tile) => examsOf(tile).includes(code)))
-          for (const tile of tiles)
-            if (examsOf(tile).includes(code))
-              slugs.add(tile.dataset.slug ?? "");
-      return slugs;
-    };
-    const tierOrder = [
-      "fundamentals",
-      "associate",
-      "specialty",
-      "business",
-      "expert",
-    ];
-    const renderDraft = () => {
-      const planned = tiles.filter((tile) =>
-        draft.plan.has(tile.dataset.slug ?? ""),
-      );
-      draftPanel.hidden = !editing && isEmpty(draft);
-      poster.classList.toggle(
-        "has-plan-focus",
-        planOnly.checked && draft.plan.size > 0,
-      );
-      certList?.classList.toggle(
-        "has-plan-focus",
-        planOnly.checked && draft.plan.size > 0,
-      );
-      const count = draftPanel.querySelector("[data-draft-count]");
-      if (count)
-        count.textContent = [
-          `${draft.plan.size} planned`,
-          draft.held.size ? `${draft.held.size} earned` : "",
-          draft.hide.size ? `${draft.hide.size} hidden` : "",
-        ]
-          .filter(Boolean)
-          .join(", ");
-      const summary = draftPanel.querySelector<HTMLElement>(
-        "[data-draft-plan-summary]",
-      )!;
-      summary.hidden = planned.length === 0 && draft.held.size === 0;
-      const earned = draftPanel.querySelector<HTMLElement>(
-        "[data-draft-earned]",
-      )!;
-      const earnedNames = tiles
-        .filter((tile) => draft.held.has(tile.dataset.slug ?? ""))
-        .map(nameOf);
-      earned.hidden = earnedNames.length === 0;
-      // The same chips as the exams, one per certification already earned.
-      earned.querySelector("[data-draft-earned-list]")!.replaceChildren(
-        ...earnedNames.map((name) => {
-          const item = document.createElement("li");
-          const chip = document.createElement("span");
-          chip.className = "cert-plan-chip";
-          chip.textContent = name;
-          item.append(chip);
-          return item;
-        }),
-      );
-      draftPanel.querySelector<HTMLElement>(
-        "[data-draft-exams-block]",
-      )!.hidden = planned.length === 0;
-      // The exams of the plan, from Fundamentals to Expert, each once.
-      const list = draftPanel.querySelector("[data-draft-exams]")!;
-      const seen = new Set<string>();
-      list.replaceChildren(
-        ...planned
-          .sort(
-            (a, b) =>
-              tierOrder.indexOf(a.dataset.tier ?? "") -
-              tierOrder.indexOf(b.dataset.tier ?? ""),
-          )
-          .flatMap((tile) =>
-            [...tile.querySelectorAll<HTMLAnchorElement>(".cert-tile-bar a")]
-              .filter((link) => {
-                const code = link.textContent?.trim() ?? "";
-                if (seen.has(code)) return false;
-                seen.add(code);
-                return true;
-              })
-              .map((link) => {
-                const item = document.createElement("li");
-                const anchor = document.createElement("a");
-                anchor.href = link.href;
-                const code = link.textContent?.trim() ?? "";
-                const strong = document.createElement("strong");
-                // The exam's name, from the tile link's "CODE: name" tooltip.
-                const name = link.title.startsWith(`${code}: `)
-                  ? link.title.slice(code.length + 2)
-                  : "";
-                strong.textContent = name ? `${code}:` : code;
-                anchor.append(strong);
-                if (name) {
-                  const label = document.createElement("span");
-                  label.className = "cert-plan-exam-name";
-                  label.textContent = name;
-                  anchor.append(" ", label);
-                }
-                item.append(anchor);
-                return item;
-              }),
-          ),
-      );
-      // Planned certifications whose prerequisite is neither in the plan nor already earned.
-      const missing = draftPanel.querySelector("[data-draft-missing]")!;
-      missing.replaceChildren(
-        ...planned.flatMap((tile) => {
-          const options = slugsOf(tile, "prerequisites")
-            .map((slug) => tileBySlug.get(slug))
-            .filter(
-              (other): other is HTMLElement =>
-                Boolean(other) && !other!.dataset.retired,
-            );
-          // All of them needed (a certification earned by collecting others): the missing ones.
-          if (tile.dataset.prerequisitesAll) {
-            const left = options.filter(
-              (other) =>
-                !draft.plan.has(other.dataset.slug ?? "") &&
-                !draft.held.has(other.dataset.slug ?? ""),
-            );
-            if (!left.length) return [];
-            const item = document.createElement("li");
-            item.append(
-              `${nameOf(tile)} needs ${left.length > 1 ? "these" : "this"} first: `,
-            );
-            left.forEach((other, index) => {
-              const add = document.createElement("button");
-              add.type = "button";
-              add.dataset.draftAdd = other.dataset.slug;
-              add.textContent = `Add ${nameOf(other)}`;
-              if (index) item.append(" and ");
-              item.append(add);
-            });
-            return [item];
-          }
-          if (
-            !options.length ||
-            options.some(
-              (other) =>
-                draft.plan.has(other.dataset.slug ?? "") ||
-                draft.held.has(other.dataset.slug ?? ""),
-            )
-          )
-            return [];
-          const item = document.createElement("li");
-          item.append(
-            `${nameOf(tile)} needs ${options.length > 1 ? "one of these" : "this"} first: `,
-          );
-          options.forEach((other, index) => {
-            const add = document.createElement("button");
-            add.type = "button";
-            add.dataset.draftAdd = other.dataset.slug;
-            add.textContent = `Add ${nameOf(other)}`;
-            if (index) item.append(" or ");
-            item.append(add);
-          });
-          return [item];
-        }),
-      );
-    };
-    const nameOf = (tile: HTMLElement) =>
-      tile.querySelector("[data-tile-open]")?.textContent?.trim() ?? "";
-    const setEditing = (on: boolean) => {
-      editing = on;
-      root.classList.toggle("is-editing", on);
-      draftToggle.setAttribute("aria-pressed", String(on));
-      const label = draftToggle.querySelector("[data-label]");
-      if (label) label.textContent = on ? "Done editing" : "Edit my poster";
-      filter();
-    };
-    const update = () => {
-      save();
-      filter();
-    };
-
-    // The areas taken off: their columns leave the poster (a track of no width, so the grid lines of
-    // the other columns stay put), a solution area's heading goes with its last column, and a tile
-    // across two columns stays while one of them is on the poster.
-    let refit: (() => void) | null = null;
-    const areasBox =
-      draftPanel.querySelector<HTMLElement>("[data-draft-areas]");
-    const applyAreas = () => {
-      // The checklist shows while editing, or while an area is off so it can come back.
-      const gone = new Set(
-        editing ? [] : [...knownAreas].filter((id) => areaGone(id)),
-      );
-      const anyOff = [...knownAreas].some((id) => areaOff(id));
-      if (areasBox) areasBox.hidden = !editing && !anyOff;
-      const off = (ids: string) =>
-        ids
-          .split(" ")
-          .filter(Boolean)
-          .every((id) => gone.has(id));
-      for (const element of root.querySelectorAll<HTMLElement>(
-        "[data-columns]",
-      ))
-        element.hidden = off(element.dataset.columns ?? "");
-      for (const head of colheads)
-        head.hidden = gone.has(head.dataset.column ?? "");
-      for (const head of root.querySelectorAll<HTMLElement>(
-        ".cert-poster-grouphead",
-      ))
-        head.hidden = colheads
-          .filter((column) => column.dataset.group === head.dataset.group)
-          .every((column) => column.hidden);
-      const columns = `2.75rem ${colheads
-        .map((head) => (head.hidden ? "0px" : head.dataset.width))
-        .join(" ")}`;
-      // With few areas left the poster is narrow: its heading and legend wrap.
-      poster.classList.toggle(
-        "is-narrow",
-        colheads.some((head) => head.hidden),
-      );
-      if (poster.style.gridTemplateColumns !== columns) {
-        poster.style.gridTemplateColumns = columns;
-        requestAnimationFrame(() => refit?.());
-      }
-      for (const chip of root.querySelectorAll<HTMLElement>("[data-area]"))
-        chip.setAttribute(
-          "aria-pressed",
-          String(!areaOff(chip.dataset.area ?? "")),
-        );
-      for (const label of root.querySelectorAll<HTMLElement>(
-        "[data-area-group]",
-      )) {
-        const parts = areaParts(label.dataset.areaGroup ?? "");
-        const on = parts.filter((id) => !areaOff(id)).length;
-        label.setAttribute(
-          "aria-pressed",
-          on === parts.length ? "true" : on ? "mixed" : "false",
-        );
-      }
-      root
-        .querySelector<HTMLElement>("[data-area-all]")
-        ?.toggleAttribute("hidden", !anyOff);
-    };
-    const areaParts = (group: string) =>
-      [...root.querySelectorAll<HTMLElement>(`[data-area-of="${group}"]`)].map(
-        (chip) => chip.dataset.area ?? "",
-      );
-    // A chip shows or hides one area; a solution area's name hides all of its areas, or shows them
-    // all again when any is off.
-    draftPanel.addEventListener("click", (event) => {
-      const button = (event.target as HTMLElement).closest<HTMLElement>(
-        "[data-area], [data-area-group]",
-      );
-      if (!button) return;
-      if (button.dataset.area) {
-        const id = button.dataset.area;
-        setArea(id, !areaOff(id));
-      } else {
-        const parts = areaParts(button.dataset.areaGroup ?? "");
-        const allOn = parts.every((id) => !areaOff(id));
-        for (const id of parts) setArea(id, allOn);
-      }
-      update();
-    });
-    draftPanel
-      .querySelector("[data-area-all]")
-      ?.addEventListener("click", () => {
-        for (const id of knownAreas) if (areaOff(id)) setArea(id, false);
-        update();
-      });
-    // A tile across the line between two columns sits in a lane under its poster row (where it stays
-    // without JavaScript); lifted to just under the taller of its two columns, with a negative margin
-    // so the lane shrinks with it.
-    const placeBridges = () => {
-      const scale =
-        poster.getBoundingClientRect().width / (poster.offsetWidth || 1) || 1;
-      const bridges = [
-        ...poster.querySelectorAll<HTMLElement>(".cert-poster-bridge"),
-      ];
-      for (const bridge of bridges) bridge.style.marginTop = "";
-      for (const bridge of bridges) {
-        const tile = bridge.querySelector<HTMLElement>(
-          "[data-tile]:not([hidden])",
-        );
-        if (!tile) continue;
-        const columns = (bridge.dataset.columns ?? "").split(" ");
-        const cells = [
-          ...poster.querySelectorAll<HTMLElement>(
-            `.cert-poster-cell[data-row="${bridge.dataset.row}"]`,
-          ),
-        ].filter((cell) => columns.includes(cell.dataset.columns ?? ""));
-        if (!cells.length) continue;
-        const top = Math.min(
-          ...cells.map((cell) => cell.getBoundingClientRect().top),
-        );
-        const bottom = Math.max(
-          top,
-          ...cells.flatMap((cell) =>
-            [
-              ...cell.querySelectorAll<HTMLElement>(
-                "[data-tile]:not([hidden])",
-              ),
-            ].map((other) => other.getBoundingClientRect().bottom),
-          ),
-        );
-        // A tile's gap (0.65rem) under the taller column, and the cell's top padding when the two
-        // columns are empty in this row.
-        const room = bottom === top ? 14.4 : 10.4;
-        const lift = (tile.getBoundingClientRect().top - bottom) / scale - room;
-        if (lift > 0) bridge.style.marginTop = `${-lift}px`;
-      }
-    };
-    const filter = () => {
-      const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-      const matches = (element: HTMLElement) =>
-        words.every((word) => (element.dataset.search ?? "").includes(word)) &&
-        (!role.value ||
-          (element.dataset.roles ?? "").split("|").includes(role.value));
-      const mark = (element: HTMLElement) => {
-        const slug = element.dataset.slug ?? "";
-        const gone =
-          (Boolean(element.dataset.retired) && !retired.checked) ||
-          (draft.hide.has(slug) && !editing);
-        element.classList.toggle("is-removed", draft.hide.has(slug));
-        element.classList.toggle("is-planned", draft.plan.has(slug));
-        element.classList.toggle("is-earned", draft.held.has(slug));
-        for (const [name, set] of [
-          ["plan", draft.plan],
-          ["held", draft.held],
-          ["hide", draft.hide],
-        ] as const)
-          element
-            .querySelector(`[data-draft-${name}]`)
-            ?.setAttribute("aria-pressed", String(set.has(slug)));
-        return gone;
-      };
-      applyAreas();
-      const offArea = (element: HTMLElement) =>
-        Boolean(element.closest("[data-columns][hidden]"));
-      for (const tile of tiles) {
-        tile.hidden = mark(tile) || offArea(tile);
-        tile.classList.toggle("is-dimmed", !matches(tile));
-      }
-      // The list leaves out what does not match instead of dimming it, and the headings left empty.
-      for (const item of listItems)
-        item.hidden = mark(item) || !matches(item) || offArea(item);
-      for (const group of root.querySelectorAll<HTMLElement>(
-        "[data-list-row], [data-list-column]",
-      ))
-        group.hidden = !group.querySelector("[data-list-item]:not([hidden])");
-      const empty = root.querySelector<HTMLElement>("[data-list-empty]");
-      if (empty) empty.hidden = listItems.some((item) => !item.hidden);
-      placeBridges();
-      renderDraft();
-    };
-    toolbar.addEventListener("input", filter);
-    toolbar.addEventListener("change", filter);
-
-    // Selecting a certification: its prerequisites and what it counts toward stay lit.
-    const clearFocus = () => {
-      poster.classList.remove("has-focus");
-      for (const tile of tiles)
-        tile.classList.remove("is-selected", "is-related");
-    };
-    const focusTile = (tile: HTMLElement) => {
-      clearFocus();
-      poster.classList.add("has-focus");
-      tile.classList.add("is-selected");
-      for (const slug of (tile.dataset.related ?? "")
-        .split(" ")
-        .filter(Boolean))
-        tileBySlug.get(slug)?.classList.add("is-related");
-      // A certification that names this one as a prerequisite lights up too.
-      for (const other of tiles)
-        if (
-          (other.dataset.related ?? "")
-            .split(" ")
-            .includes(tile.dataset.slug ?? "")
-        )
-          other.classList.add("is-related");
-    };
-    // Hovering or focusing a certification draws a line from each prerequisite to it and from it to
-    // each Expert it counts toward, in the poster's own (unzoomed) coordinates.
-    const links = poster.querySelector<SVGGElement>(
-      "[data-poster-links-paths]",
-    );
-    type Box = { left: number; top: number; right: number; bottom: number };
-    const slugsOf = (tile: HTMLElement, key: string) =>
-      (tile.dataset[key] ?? "").split(" ").filter(Boolean);
-    let hovered: HTMLElement | null = null;
-    const clearHover = () => {
-      hovered = null;
-      poster.classList.remove("has-hover");
-      for (const tile of tiles)
-        tile.classList.remove(
-          "is-hovered",
-          "is-linked",
-          "is-replacement-linked",
-        );
-      links?.replaceChildren();
-    };
-    const boxOf = (tile: HTMLElement, origin: DOMRect, scale: number): Box => {
-      const rect = tile.getBoundingClientRect();
-      return {
-        left: (rect.left - origin.left) * scale,
-        top: (rect.top - origin.top) * scale,
-        right: (rect.right - origin.left) * scale,
-        bottom: (rect.bottom - origin.top) * scale,
-      };
-    };
-    // An arrow from one tile to another drawn like a circuit: out of a side, along the gutter beside
-    // the target, and into the target's side, with rounded corners. The arrows of one tile share
-    // their trunk, so a certification with several Experts reads as one branching line.
-    // An arrow starts and ends just outside the highlight outline of its tiles (3px at a 2px
-    // offset), and the head sits on a straight piece of line between the gutter and the target.
-    const CLEAR = 7;
-    const STUB = 14; // px from that point to the line that runs along the gutter
-    const RADIUS = 6;
-    const inflate = (box: Box): Box => ({
-      left: box.left - CLEAR,
-      top: box.top - CLEAR,
-      right: box.right + CLEAR,
-      bottom: box.bottom + CLEAR,
-    });
-    const route = (
-      tileFrom: Box,
-      tileTo: Box,
-      cell: { left: number; right: number } = {
-        left: -Infinity,
-        right: Infinity,
-      },
-      others: Box[] = [],
-    ) => {
-      const from = inflate(tileFrom);
-      const to = inflate(tileTo);
-      const fy = (from.top + from.bottom) / 2;
-      const ty = (to.top + to.bottom) / 2;
-      let points: [number, number][];
-      // Side by side (two stacks of one cell): straight across the part of their height they share.
-      const top = Math.max(tileFrom.top, tileTo.top);
-      const bottom = Math.min(tileFrom.bottom, tileTo.bottom);
-      if (
-        bottom - top >= 12 &&
-        (to.left >= from.right || to.right <= from.left)
-      ) {
-        const y = (top + bottom) / 2;
-        return roundedPath(
-          to.left >= from.right
-            ? [
-                [from.right, y],
-                [to.left, y],
-              ]
-            : [
-                [from.left, y],
-                [to.right, y],
-              ],
-        );
-      }
-      if (to.left >= from.right) {
-        // To the right: across at the source's height, then down or up the gutter left of the target.
-        const x = to.left - Math.min(STUB, to.left - from.right);
-        points = [
-          [from.right, fy],
-          [x, fy],
-          [x, ty],
-          [to.left, ty],
-        ];
-      } else if (to.right <= from.left) {
-        const x = to.right + Math.min(STUB, from.left - to.right);
-        points = [
-          [from.left, fy],
-          [x, fy],
-          [x, ty],
-          [to.right, ty],
-        ];
-      } else {
-        // Above or below (one column, or a tile across two columns): down the gutter on the left, a
-        // stub's length from the tiles so the arrowhead has room, but not past the edge of the cell
-        // (a line never runs over the row headings) or into a tile beside them.
-        const spanTop = Math.min(tileFrom.top, tileTo.top);
-        const spanBottom = Math.max(tileFrom.bottom, tileTo.bottom);
-        const innerLeft = Math.min(tileFrom.left, tileTo.left);
-        let leftEdge = cell.left;
-        for (const other of others) {
-          if (other.bottom <= spanTop || other.top >= spanBottom) continue;
-          if (other.right <= innerLeft)
-            leftEdge = Math.max(leftEdge, other.right);
-        }
-        const x = Math.max(leftEdge, Math.min(from.left, to.left) - STUB);
-        points = [
-          [from.left, fy],
-          [x, fy],
-          [x, ty],
-          [to.left, ty],
-        ];
-      }
-      return roundedPath(points);
-    };
-    // A path through the points with each corner rounded; a corner without room is left sharp.
-    const roundedPath = (points: [number, number][]) => {
-      const kept = points.filter(
-        (point, index) =>
-          index === 0 ||
-          Math.hypot(
-            point[0] - points[index - 1][0],
-            point[1] - points[index - 1][1],
-          ) > 0.5,
-      );
-      let d = `M ${kept[0][0]} ${kept[0][1]}`;
-      for (let index = 1; index < kept.length; index++) {
-        const [x, y] = kept[index];
-        const next = kept[index + 1];
-        if (!next) {
-          d += ` L ${x} ${y}`;
-          break;
-        }
-        const [px, py] = kept[index - 1];
-        const inLength = Math.hypot(x - px, y - py);
-        const outLength = Math.hypot(next[0] - x, next[1] - y);
-        const r = Math.min(RADIUS, inLength / 2, outLength / 2);
-        const before: [number, number] = [
-          x - ((x - px) / inLength) * r,
-          y - ((y - py) / inLength) * r,
-        ];
-        const after: [number, number] = [
-          x + ((next[0] - x) / outLength) * r,
-          y + ((next[1] - y) / outLength) * r,
-        ];
-        d += ` L ${before[0]} ${before[1]} Q ${x} ${y} ${after[0]} ${after[1]}`;
-      }
-      return d;
-    };
-    const hoverTile = (tile: HTMLElement) => {
-      if (tile === hovered) return;
-      clearHover();
-      hovered = tile;
-      if (!links || tile.hidden) return;
-      const slug = tile.dataset.slug ?? "";
-      const before = new Set(slugsOf(tile, "prerequisites"));
-      const after = new Set(slugsOf(tile, "toward"));
-      for (const other of tiles) {
-        if (slugsOf(other, "prerequisites").includes(slug))
-          after.add(other.dataset.slug ?? "");
-        if (slugsOf(other, "toward").includes(slug))
-          before.add(other.dataset.slug ?? "");
-      }
-      // A retiring or retired certification and its replacement: a dashed arrow to the new one.
-      const replacedBy = new Set(slugsOf(tile, "replacedBy"));
-      const replaces = new Set(
-        tiles
-          .filter((other) => slugsOf(other, "replacedBy").includes(slug))
-          .map((other) => other.dataset.slug ?? ""),
-      );
-      const shown = (
-        pair: (HTMLElement | undefined)[],
-      ): pair is [HTMLElement, HTMLElement] =>
-        Boolean(pair[0] && pair[1]) &&
-        pair[0] !== pair[1] &&
-        !pair[0]!.hidden &&
-        !pair[1]!.hidden;
-      const pairs: [HTMLElement, HTMLElement, boolean][] = [
-        ...[...before].map((other) => [tileBySlug.get(other), tile]),
-        ...[...after].map((other) => [tile, tileBySlug.get(other)]),
-      ]
-        .filter(shown)
-        // A retired certification is not a path to take any more: it only leads to its replacement.
-        .filter(
-          ([from, to]) =>
-            from.dataset.retired === undefined &&
-            to.dataset.retired === undefined,
-        )
-        .map(([from, to]) => [from, to, false]);
-      pairs.push(
-        ...[
-          ...[...replaces].map((other) => [tileBySlug.get(other), tile]),
-          ...[...replacedBy].map((other) => [tile, tileBySlug.get(other)]),
-        ]
-          .filter(shown)
-          .map(([from, to]): [HTMLElement, HTMLElement, boolean] => [
-            from,
-            to,
-            true,
-          ]),
-      );
-      if (!pairs.length) return;
-      const origin = poster.getBoundingClientRect();
-      const scale = origin.width ? poster.offsetWidth / origin.width : 1;
-      poster.classList.add("has-hover");
-      tile.classList.add("is-hovered");
-      for (const [from, to, replacement] of pairs) {
-        (from === tile ? to : from).classList.add(
-          replacement ? "is-replacement-linked" : "is-linked",
-        );
-        const path = document.createElementNS(
-          "http://www.w3.org/2000/svg",
-          "path",
-        );
-        path.setAttribute(
-          "class",
-          replacement ? "cert-link is-replacement" : "cert-link",
-        );
-        path.setAttribute(
-          "d",
-          route(
-            boxOf(from, origin, scale),
-            boxOf(to, origin, scale),
-            cellBounds(from, to, origin, scale),
-            tiles
-              .filter(
-                (other) =>
-                  other !== from &&
-                  other !== to &&
-                  !other.hidden &&
-                  !other.classList.contains("is-removed") &&
-                  other.offsetParent !== null,
-              )
-              .map((other) => boxOf(other, origin, scale)),
-          ),
-        );
-        path.setAttribute(
-          "marker-end",
-          replacement
-            ? "url(#cert-link-arrow-replaced)"
-            : "url(#cert-link-arrow)",
-        );
-        links.append(path);
-      }
-    };
-    // The cells of two tiles, as one band (a tile across two columns has no cell: the band of the
-    // other tile's cell, or none).
-    const cellBounds = (
-      from: HTMLElement,
-      to: HTMLElement,
-      origin: DOMRect,
-      scale: number,
-    ) => {
-      const cells = [from, to]
-        .map((tile) => tile.closest<HTMLElement>(".cert-poster-cell"))
-        .filter((cell): cell is HTMLElement => cell !== null)
-        .map((cell) => boxOf(cell, origin, scale));
-      if (!cells.length) return { left: -Infinity, right: Infinity };
-      return {
-        left: Math.min(...cells.map((cell) => cell.left)) + 3,
-        right: Math.max(...cells.map((cell) => cell.right)) - 3,
-      };
-    };
-    const tileAt = (target: EventTarget | null) =>
-      target instanceof Element
-        ? target.closest<HTMLElement>("[data-tile]")
-        : null;
-    poster.addEventListener("pointerover", (event) => {
-      const tile = tileAt(event.target);
-      if (tile) hoverTile(tile);
-      else if (hovered) clearHover();
-    });
-    poster.addEventListener("pointerleave", clearHover);
-    poster.addEventListener("focusin", (event) => {
-      const tile = tileAt(event.target);
-      if (tile) hoverTile(tile);
-    });
-    poster.addEventListener("focusout", (event) => {
-      if (!tileAt(event.relatedTarget)) clearHover();
-    });
-
-    const openTile = (tile: HTMLElement) => {
-      const template = tile.querySelector<HTMLTemplateElement>(
-        "template[data-tile-details]",
-      );
-      const title = dialog.querySelector<HTMLElement>("[data-dialog-title]")!;
-      const body = dialog.querySelector<HTMLElement>("[data-dialog-body]")!;
-      title.textContent =
-        tile.querySelector("[data-tile-open]")?.textContent?.trim() ?? "";
-      body.replaceChildren(template ? template.content.cloneNode(true) : "");
-      focusTile(tile);
-      if (!dialog.open) dialog.showModal();
-    };
-
-    root.addEventListener("click", (event) => {
-      const target = event.target as HTMLElement;
-      const control = target.closest<HTMLElement>(
-        "[data-draft-plan], [data-draft-held], [data-draft-hide], [data-draft-add]",
-      );
-      if (control) {
-        event.preventDefault();
-        event.stopPropagation();
-        const slug =
-          control.dataset.draftAdd ??
-          control.closest<HTMLElement>("[data-tile], [data-list-item]")?.dataset
-            .slug ??
-          "";
-        if (control.matches("[data-draft-hide]")) {
-          if (draft.hide.has(slug)) draft.hide.delete(slug);
-          else {
-            draft.hide.add(slug);
-            draft.plan.delete(slug);
-          }
-        } else if (control.matches("[data-draft-held]")) {
-          if (draft.held.has(slug)) draft.held.delete(slug);
-          else {
-            draft.held.add(slug);
-            draft.plan.delete(slug);
-            draft.hide.delete(slug);
-          }
-        } else if (
-          control.matches("[data-draft-add]") ||
-          !draft.plan.has(slug)
-        ) {
-          draft.plan.add(slug);
-          draft.hide.delete(slug);
-          draft.held.delete(slug);
-        } else draft.plan.delete(slug);
-        update();
-        return;
-      }
-      const listOpener = target.closest<HTMLElement>("[data-list-open]");
-      if (listOpener) {
-        const tile = tileBySlug.get(
-          listOpener.closest<HTMLElement>("[data-list-item]")?.dataset.slug ??
-            "",
-        );
-        if (tile) openTile(tile);
-        return;
-      }
-      const opener = target.closest<HTMLElement>("[data-tile-open]");
-      if (opener) {
-        event.preventDefault();
-        openTile(opener.closest<HTMLElement>("[data-tile]")!);
-        return;
-      }
-      const jump = target.closest<HTMLElement>("[data-tile-jump]");
-      if (jump?.dataset.tileJump) {
-        const tile = tileBySlug.get(jump.dataset.tileJump);
-        if (tile) {
-          event.preventDefault();
-          if (draft.hide.delete(tile.dataset.slug ?? "")) update();
-          if (tile.hidden) {
-            retired.checked = true;
-            filter();
-          }
-          tile.scrollIntoView({ block: "center", inline: "center" });
-          openTile(tile);
-        }
-      }
-    });
-
-    // The address of this poster: what is planned, earned and hidden, and the areas taken off.
-    const shareUrl = () => {
-      const url = new URL(location.pathname, location.origin);
-      if (draft.plan.size)
-        url.searchParams.set("plan", [...draft.plan].join(","));
-      if (draft.hide.size)
-        url.searchParams.set("hide", [...draft.hide].join(","));
-      if (draft.held.size)
-        url.searchParams.set("earned", [...draft.held].join(","));
-      return url;
-    };
-    draftToggle.addEventListener("click", () => setEditing(!editing));
-    planOnly.addEventListener("change", renderDraft);
-    draftPanel
-      .querySelector("[data-draft-reset]")
-      ?.addEventListener("click", () => {
-        draft = emptyDraft();
-        planOnly.checked = false;
-        draftPanel
-          .querySelector<HTMLElement>("[data-draft-notice]")
-          ?.setAttribute("hidden", "");
-        update();
-      });
-    draftPanel
-      .querySelector<HTMLButtonElement>("[data-draft-copy]")
-      ?.addEventListener("click", async (event) => {
-        const url = shareUrl();
-        const label = (event.currentTarget as HTMLElement).querySelector(
-          "[data-label]",
-        );
-        try {
-          await navigator.clipboard.writeText(url.toString());
-          if (label) label.textContent = "Link copied";
-        } catch {
-          window.prompt("Copy this link", url.toString());
-        }
-        setTimeout(() => {
-          if (label) label.textContent = "Copy link";
-        }, 2000);
-      });
-
-    // A plan handed over in the address replaces the saved one; the saved one can be kept instead.
-    const params = new URLSearchParams(location.search);
-    const handed = ["plan", "hide", "earned", "exams", "held", "areas"];
-    if (handed.some((name) => params.has(name))) {
-      const previous = draft;
-      const listOf = (name: string) =>
-        (params.get(name) ?? "").split(",").filter((slug) => known.has(slug));
-      const codesOf = (name: string) =>
-        (params.get(name) ?? "").split(",").filter(Boolean);
-      draft = {
-        plan: new Set([...listOf("plan"), ...certsForExams(codesOf("exams"))]),
-        hide: new Set(listOf("hide")),
-        held: new Set([...listOf("earned"), ...certsForExams(codesOf("held"))]),
-      };
-      // Links from before areas were hidden certifications: their areas become hidden ones.
-      for (const id of cleanAreas(codesOf("areas"))) setArea(id, true);
-      for (const slug of draft.held) draft.plan.delete(slug);
-      for (const slug of [...draft.plan, ...draft.held])
-        draft.hide.delete(slug);
-      planOnly.checked = draft.plan.size > 0;
-      const notice = draftPanel.querySelector<HTMLElement>(
-        "[data-draft-notice]",
-      )!;
-      const text = notice.querySelector("[data-draft-notice-text]");
-      if (text)
-        text.textContent = `This link opened a poster with ${draft.plan.size} planned certification${draft.plan.size === 1 ? "" : "s"}${draft.held.size ? ` and ${draft.held.size} you already have` : ""}.`;
-      const undo = notice.querySelector<HTMLElement>("[data-draft-undo]")!;
-      undo.hidden = isEmpty(previous);
-      notice.hidden = false;
-      undo.addEventListener("click", () => {
-        draft = previous;
-        planOnly.checked = false;
-        notice.hidden = true;
-        update();
-      });
-      save();
-      for (const name of handed) params.delete(name);
-      const rest = params.toString();
-      history.replaceState(
-        history.state,
-        "",
-        `${location.pathname}${rest ? `?${rest}` : ""}${location.hash}`,
-      );
-    }
-    dialog
-      .querySelector("[data-dialog-close]")
-      ?.addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
-    });
-    // Closing keeps the path lit until the next click on the poster's background.
-    poster.addEventListener("click", (event) => {
-      if (!(event.target as HTMLElement).closest("[data-tile]")) clearFocus();
-    });
-
-    // The poster is scaled to fit the page column, or the window in full screen. The zoom buttons
-    // enlarge it in steps up to its real size; beyond the fitted size it scrolls sideways.
-    const scroller = root.querySelector<HTMLElement>("[data-poster-scroll]");
-    const hint = root.querySelector<HTMLElement>("[data-poster-hint]");
-    const zoomLabel = root.querySelector<HTMLElement>("[data-zoom-label]");
-    const STEPS = [0.5, 0.65, 0.8, 1];
-    let level: number | null = null; // null: fitted
-    let fitted = 1;
-    const fit = () => {
-      clearHover();
-      refit = fit;
-      poster.style.zoom = "";
-      placeBridges();
-      const room = root.classList.contains("is-fullscreen")
-        ? root.clientWidth - 24
-        : (scroller?.clientWidth ?? root.clientWidth);
-      fitted = Math.min(1, room / poster.scrollWidth);
-      if (level !== null && level <= fitted + 0.01) level = null;
-      const scale = level ?? fitted;
-      poster.style.zoom = String(scale);
-      if (zoomLabel)
-        zoomLabel.textContent =
-          level === null
-            ? `Fit · ${Math.round(fitted * 100)}%`
-            : `${Math.round(scale * 100)}%`;
-      if (hint) hint.hidden = level === null;
-      root
-        .querySelector<HTMLButtonElement>('[data-poster-zoom="out"]')
-        ?.toggleAttribute("disabled", level === null);
-      root
-        .querySelector<HTMLButtonElement>('[data-poster-zoom="in"]')
-        ?.toggleAttribute("disabled", scale >= 1);
-    };
-    root.addEventListener("click", (event) => {
-      const button = (event.target as HTMLElement).closest<HTMLElement>(
-        "[data-poster-zoom]",
-      );
-      if (!button) return;
-      const current = level ?? fitted;
-      const step = button.dataset.posterZoom;
-      if (step === "fit") level = null;
-      else if (step === "in")
-        level = STEPS.find((value) => value > current + 0.01) ?? 1;
-      else {
-        const smaller = [...STEPS]
-          .reverse()
-          .find((value) => value < current - 0.01);
-        level = smaller === undefined || smaller <= fitted ? null : smaller;
-      }
-      fit();
-    });
-    const setFullscreen = (on: boolean) => {
-      root.classList.toggle("is-fullscreen", on);
-      document.documentElement.style.overflow = on ? "hidden" : "";
-      if (fullscreen) {
-        fullscreen.setAttribute("aria-pressed", String(on));
-        const label = fullscreen.querySelector("[data-label]");
-        if (label) label.textContent = on ? "Exit full screen" : "Full screen";
-      }
-      fit();
-    };
-    fullscreen?.addEventListener("click", () =>
-      setFullscreen(!root.classList.contains("is-fullscreen")),
-    );
-    document.addEventListener("keydown", (event) => {
-      if (
-        event.key === "Escape" &&
-        !dialog.open &&
-        root.classList.contains("is-fullscreen")
-      )
-        setFullscreen(false);
-    });
-    // Refit whenever the room for the poster changes (window, sidebar, full screen).
-    new ResizeObserver(() => fit()).observe(scroller ?? root);
-    // "About this poster" leaves full screen for the page around the poster (its introduction).
-    root.querySelector("[data-poster-about]")?.addEventListener("click", () => {
-      setFullscreen(false);
-      window.scrollTo({ top: 0 });
-    });
-    // The explanations (the introduction and the legend) can be taken off the poster: on the page,
-    // in print and in the downloads, which copy the poster as it is. Kept in the browser.
-    const EXPLAIN_STORE = "msfthub.certMap.explanations";
-    const explain = root.querySelector<HTMLButtonElement>(
-      "[data-poster-explain]",
-    );
-    const showExplanations = (on: boolean) => {
-      for (const element of poster.querySelectorAll<HTMLElement>(
-        "[data-explanation]",
-      ))
-        element.hidden = !on;
-      if (explain) {
-        explain.setAttribute("aria-pressed", String(on));
-        const label = explain.querySelector("[data-label]");
-        if (label)
-          label.textContent = on ? "Hide explanations" : "Show explanations";
-        explain
-          .querySelector('[data-explain-icon="hide"]')
-          ?.classList.toggle("hidden", !on);
-        explain
-          .querySelector('[data-explain-icon="show"]')
-          ?.classList.toggle("hidden", on);
-      }
-    };
-    try {
-      showExplanations(localStorage.getItem(EXPLAIN_STORE) !== "hidden");
-    } catch {
-      showExplanations(true);
-    }
-    explain?.addEventListener("click", () => {
-      const on = explain.getAttribute("aria-pressed") !== "true";
-      showExplanations(on);
-      try {
-        if (on) localStorage.removeItem(EXPLAIN_STORE);
-        else localStorage.setItem(EXPLAIN_STORE, "hidden");
-      } catch {
-        // Private browsing without storage: the choice lasts for this visit.
-      }
-      fit();
-    });
-    // Downloads: the poster as the visitor sees it (planned, earned, hidden certifications and the
-    // areas taken off), without the editing controls and hover lines. The PDF goes through the
-    // browser's print dialog, scaled to a landscape page; the HTML file is a page of its own with
-    // the poster's styles, which opens offline.
-    const download = root.querySelector<HTMLDetailsElement>(
-      "[data-poster-download]",
-    );
-    const printPlan = root.querySelector<HTMLElement>("[data-print-plan]")!;
-    const fillPrintPlan = () => {
-      const exams = draftPanel.querySelector("[data-draft-exams]");
-      const earned = draftPanel.querySelector("[data-draft-earned-list]");
-      printPlan.querySelector("[data-print-plan-exams]")!.innerHTML = draft.plan
-        .size
-        ? (exams?.innerHTML ?? "")
-        : "";
-      printPlan.querySelector<HTMLElement>(
-        "[data-print-plan-exams-block]",
-      )!.hidden = !draft.plan.size;
-      printPlan.querySelector("[data-print-plan-earned]")!.innerHTML = draft
-        .held.size
-        ? (earned?.innerHTML ?? "")
-        : "";
-      printPlan.querySelector<HTMLElement>(
-        "[data-print-plan-earned-block]",
-      )!.hidden = !draft.held.size;
-      printPlan.hidden = !draft.plan.size && !draft.held.size;
-    };
-    const CLEAN_CLASSES = [
-      "is-hovered",
-      "is-linked",
-      "is-replacement-linked",
-      "is-selected",
-      "is-related",
-      "is-dimmed",
-      "has-hover",
-      "has-focus",
-    ];
-    // The downloaded page (and the PDF, which is printed from it): the visitor's poster without the
-    // edit controls, hidden certifications and hidden areas, in the colours they picked, on one
-    // page the size of the poster when printed.
-    const posterHtml = (theme: "light" | "dark") => {
-      // Editing done first, so the areas taken off leave the poster that is saved.
-      if (editing) setEditing(false);
-      fillPrintPlan();
-      const wrap = document.createElement("div");
-      for (const attribute of root.attributes)
-        if (attribute.name.startsWith("data-astro-cid"))
-          wrap.setAttribute(attribute.name, attribute.value);
-      wrap.className =
-        "cert-poster-wrap cert-poster-sheet not-prose show-poster";
-      const copy = scroller!.cloneNode(true) as HTMLElement;
-      copy
-        .querySelectorAll("[hidden], .is-removed, [data-poster-links]")
-        .forEach((element) => element.remove());
-      copy
-        .querySelectorAll(".cert-draft-controls")
-        .forEach((element) => element.remove());
-      for (const element of [copy, ...copy.querySelectorAll<HTMLElement>("*")])
-        element.classList.remove(...CLEAN_CLASSES);
-      const copyPoster = copy.querySelector<HTMLElement>(".cert-poster");
-      copyPoster?.style.removeProperty("zoom");
-      copy.removeAttribute("tabindex");
-      for (const link of copy.querySelectorAll<HTMLAnchorElement>("a[href]"))
-        link.setAttribute("href", link.href);
-      wrap.append(copy);
-      if (!printPlan.hidden) {
-        const plan = printPlan.cloneNode(true) as HTMLElement;
-        plan.removeAttribute("hidden");
-        for (const link of plan.querySelectorAll<HTMLAnchorElement>("a[href]"))
-          link.setAttribute("href", link.href);
-        wrap.append(plan);
-      }
-      // Every rule of the page, with @import first (it only works there) and site addresses made
-      // absolute, so the file finds the fonts when it is opened elsewhere.
-      const imports: string[] = [];
-      const rules: string[] = [];
-      for (const sheet of document.styleSheets) {
-        try {
-          for (const rule of sheet.cssRules)
-            (rule instanceof CSSImportRule ? imports : rules).push(
-              rule.cssText,
-            );
-        } catch {
-          // A sheet from another site that the browser does not let the page read.
-        }
-      }
-      const css = [...imports, ...rules]
-        .join("\n")
-        .replace(/url\((["']?)\/(?!\/)/g, `url($1${location.origin}/`);
-      const escape = (text: string) =>
-        text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-      const link = shareUrl().toString();
-      const day = new Date().toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      });
-      const fitScript = `(() => {
-  const html = document.documentElement;
-  const poster = document.querySelector(".cert-poster");
-  const sheet = document.querySelector(".cert-poster-sheet");
-  const pageSize = document.getElementById("page-size");
-  const themeButton = document.querySelector("[data-theme-switch]");
-  // One page as big as the poster (and the plan under it), so the PDF is the whole poster.
-  const size = () => {
-    poster.style.zoom = "1";
-    // The exact size, rounded up with a few pixels to spare: a page even a fraction of a pixel
-    // shorter than the sheet sends its last line to a second page.
-    const box = sheet.getBoundingClientRect();
-    const width = Math.ceil(Math.max(sheet.scrollWidth, box.width)) + 4;
-    const height = Math.ceil(Math.max(sheet.scrollHeight, box.height)) + 4;
-    pageSize.textContent = "@page { size: " + width + "px " + height + "px; margin: 0; }";
-  };
-  const fit = () => {
-    poster.style.zoom = "1";
-    poster.style.zoom = String(Math.max(0.1, Math.min(1, (html.clientWidth - 48) / poster.scrollWidth)));
-  };
-  const label = () => {
-    themeButton.textContent = html.classList.contains("dark") ? "Light colours" : "Dark colours";
-  };
-  themeButton.addEventListener("click", () => {
-    html.classList.toggle("dark");
-    label();
-  });
-  document.querySelector("[data-print]").addEventListener("click", () => print());
-  addEventListener("resize", fit);
-  addEventListener("beforeprint", size);
-  addEventListener("afterprint", fit);
-  size();
-  label();
-  fit();
-  document.fonts.ready.then(() => {
-    size();
-    fit();
-  });
-})();`;
-      return `<!doctype html>
-<html lang="en" class="${theme === "dark" ? "dark" : ""}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My certification poster</title>
-<style>${css.replace(/<\/style/gi, "<\\/style")}</style>
-<style>
-  html { background: #eef2f6; color: #0f172a; }
-  html.dark { background: #0e0f11; color: #e5e7eb; color-scheme: dark; }
-  body { margin: 0; padding: 24px; }
-  .cert-download-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 16px; font: 14px/1.5 "IBM Plex Sans", system-ui, sans-serif; }
-  .cert-download-head h1 { margin: 0; font-family: inherit; font-size: 20px; font-weight: 600; }
-  .cert-download-head p { flex: 1 1 24rem; margin: 0; }
-  .cert-download-head a { color: inherit; }
-  .cert-download-head button { padding: 6px 12px; border: 1px solid currentColor; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
-  .cert-poster-sheet { width: max-content; }
-  .cert-poster-scroll { overflow: visible !important; border-radius: 1rem; }
-  .cert-poster-sheet, .cert-poster-sheet * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .cert-poster-sheet .cert-print-plan.cert-print-plan { display: block !important; margin: 0; padding: 16px 24px 20px; background: #e6ebf1; color: #0f172a; }
-  html.dark .cert-poster-sheet .cert-print-plan.cert-print-plan { background: #17181b; color: #ececec; }
-  .cert-print-plan a { color: inherit; }
-  @media print {
-    html, html.dark { background: none; }
-    body { padding: 0; }
-    .cert-download-head { display: none; }
-    .cert-poster-sheet .cert-poster.cert-poster { zoom: 1 !important; border-radius: 0 !important; }
-    .cert-poster-scroll { border-radius: 0; }
-  }
-</style>
-<style id="page-size"></style>
-</head>
-<body>
-<header class="cert-download-head">
-<h1>My certification poster</h1>
-<p>Made with the Certification Map of the Microsoft Certification Hub on ${escape(day)}. <a href="${escape(link)}">Open it there again</a> to change it. For a PDF of the whole poster on one page, choose Save as PDF as the destination in the print dialog.</p>
-<button type="button" data-theme-switch>Dark colours</button>
-<button type="button" data-print>Print or save as PDF</button>
-</header>
-${wrap.outerHTML}
-<script>${fitScript}<\/script>
-</body>
-</html>`;
-    };
-    download?.addEventListener("click", (event) => {
-      const button = (event.target as HTMLElement).closest<HTMLElement>(
-        "[data-download]",
-      );
-      if (!button) return;
-      download.open = false;
-      const theme =
-        download.querySelector<HTMLInputElement>(
-          '[name="download-theme"]:checked',
-        )?.value === "dark"
-          ? "dark"
-          : "light";
-      if (button.dataset.download === "pdf") {
-        // Printed from a frame holding the downloaded page: the dialog shows only the poster.
-        const frame = document.createElement("iframe");
-        frame.className = "cert-print-frame";
-        frame.setAttribute("aria-hidden", "true");
-        frame.addEventListener("load", () => {
-          const view = frame.contentWindow;
-          if (!view) return;
-          view.addEventListener("afterprint", () =>
-            setTimeout(() => frame.remove(), 100),
-          );
-          // Give the fonts a moment, then print.
-          (view.document.fonts?.ready ?? Promise.resolve()).then(() => {
-            view.focus();
-            view.print();
-          });
-        });
-        frame.srcdoc = posterHtml(theme);
-        document.body.append(frame);
-        return;
-      }
-      const blob = new Blob([posterHtml(theme)], { type: "text/html" });
-      const url = URL.createObjectURL(blob);
-      const anchor = document.createElement("a");
-      anchor.href = url;
-      anchor.download = "certification-poster.html";
-      document.body.append(anchor);
-      anchor.click();
-      anchor.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    });
-    // The menu opens on the colours the visitor is looking at.
-    download?.addEventListener("toggle", () => {
-      if (!download.open) return;
-      const current = document.documentElement.classList.contains("dark")
-        ? "dark"
-        : "light";
-      const radio = download.querySelector<HTMLInputElement>(
-        `[name="download-theme"][value="${current}"]`,
-      );
-      if (radio) radio.checked = true;
-    });
-    document.addEventListener("click", (event) => {
-      if (download?.open && !download.contains(event.target as Node))
-        download.open = false;
-    });
-    // Small screens show the list; the switch shows the poster instead.
-    const wide = window.matchMedia("(min-width: 48rem)");
-    const setView = (view: "list" | "poster") => {
-      root.classList.toggle("show-poster", view === "poster");
-      for (const button of root.querySelectorAll<HTMLElement>(
-        "[data-poster-view]",
-      ))
-        button.setAttribute(
-          "aria-pressed",
-          String(button.dataset.posterView === view),
-        );
-      if (view === "list" && !wide.matches) setFullscreen(false);
-      fit();
-    };
-    for (const button of root.querySelectorAll<HTMLElement>(
-      "[data-poster-view]",
-    ))
-      button.addEventListener("click", () =>
-        setView(button.dataset.posterView === "poster" ? "poster" : "list"),
-      );
-    // On a wide screen the page opens on the poster in full screen; Esc or "Exit full screen" shows the
-    // page around it. A small screen opens on the list.
-    if (wide.matches) setFullscreen(true);
-
-    // A link to a certification (#azure-administrator) opens it.
-    const openHash = () => {
-      const tile = tileBySlug.get(decodeURIComponent(location.hash.slice(1)));
-      if (!tile) return;
-      if (tile.hidden) {
-        retired.checked = true;
-        filter();
-      }
-      tile.scrollIntoView({ block: "center", inline: "center" });
-      openTile(tile);
-    };
-    window.addEventListener("hashchange", openHash);
-    filter();
-    openHash();
-  }
-
-  for (const root of document.querySelectorAll<HTMLElement>(
-    "[data-cert-poster]",
-  ))
-    setUpPoster(root);
+  import "@scripts/certification-map";
 </script>
