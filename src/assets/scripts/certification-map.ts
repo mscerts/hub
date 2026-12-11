@@ -10,6 +10,8 @@ import {
   cleanTargets,
   examBadges,
   orderWarnings,
+  planProgress,
+  undoMessage,
   planCalendar,
   planExams,
   planFromParams,
@@ -241,7 +243,51 @@ function setUpPoster(root: HTMLElement) {
   };
   let draft = readStored();
   let editing = false;
+  // Every change to the draft can be undone (the Undo notice, or Ctrl+Z): each saved state is kept,
+  // and a change that takes something away says so in the notice.
+  const serialize = (value: Draft) =>
+    JSON.stringify({
+      plan: [...value.plan].sort(),
+      hide: [...value.hide].sort(),
+      held: [...value.held].sort(),
+      order: value.order,
+      targets: value.targets,
+    });
+  const parseDraft = (text: string): Draft => {
+    const value = JSON.parse(text);
+    return {
+      plan: new Set(value.plan),
+      hide: new Set(value.hide),
+      held: new Set(value.held),
+      order: value.order,
+      targets: value.targets,
+    };
+  };
+  const undoStack: string[] = [];
+  let lastSaved = serialize(draft);
+  const toast = root.querySelector<HTMLElement>("[data-undo-toast]");
+  let toastTimer = 0;
+  const showUndo = (message: string | null) => {
+    if (!toast) return;
+    window.clearTimeout(toastTimer);
+    toast.hidden = !message;
+    if (!message) return;
+    toast.querySelector("[data-undo-text]")!.textContent = message;
+    toastTimer = window.setTimeout(() => (toast.hidden = true), 8000);
+  };
+  const record = () => {
+    const now = serialize(draft);
+    if (now === lastSaved) return;
+    const before = parseDraft(lastSaved);
+    undoStack.push(lastSaved);
+    if (undoStack.length > 50) undoStack.shift();
+    lastSaved = now;
+    showUndo(
+      undoMessage(before, draft, (slug) => certs.get(slug)?.name ?? slug),
+    );
+  };
   const save = () => {
+    record();
     try {
       if (!isEmpty(draft))
         localStorage.setItem(
@@ -448,6 +494,24 @@ function setUpPoster(root: HTMLElement) {
     );
     draftPanel.querySelector<HTMLElement>("[data-draft-exams-block]")!.hidden =
       planned.length === 0;
+    // How far the visitor is: earned out of all held or planned, overall and for each path.
+    const progress = planProgress({
+      certs,
+      plan: draft.plan,
+      held: draft.held,
+    });
+    const progressBox = draftPanel.querySelector<HTMLElement>(
+      "[data-draft-progress]",
+    );
+    if (progressBox) {
+      progressBox.hidden = progress.total < 2 || !draft.plan.size;
+      progressBox.querySelector("[data-draft-progress-text]")!.textContent =
+        `Progress: ${progress.earned} of ${progress.total} certifications earned`;
+      progressBox.querySelector<HTMLElement>(
+        "[data-draft-progress-fill]",
+      )!.style.width =
+        `${progress.total ? (progress.earned / progress.total) * 100 : 0}%`;
+    }
     // The exams of the plan, each once, in one path for each area (poster column) of the poster:
     // from Fundamentals to Expert, or in the order the visitor gave them (draft.order); under each
     // exam what the hub knows about it, and a field for its target date.
@@ -479,6 +543,13 @@ function setUpPoster(root: HTMLElement) {
         const heading = document.createElement("p");
         heading.className = "cert-plan-path-name";
         heading.textContent = columnName(column);
+        const counted = progress.columns[column];
+        if (counted && counted.earned) {
+          const note = document.createElement("span");
+          note.className = "cert-plan-path-progress";
+          note.textContent = `· ${counted.earned} of ${counted.total} earned`;
+          heading.append(note);
+        }
         const list = document.createElement("ol");
         list.append(
           ...inPath.map(({ code }, index) => {
@@ -974,11 +1045,45 @@ function setUpPoster(root: HTMLElement) {
       count.hidden = !active;
       count.textContent = String(active);
     }
+    // While searching or choosing a role: how many certifications match (Enter opens the first),
+    // and a word on the poster when none does.
+    const searching = words.length > 0 || Boolean(role.value);
+    const found = (
+      narrow.matches
+        ? listItems.filter((item) => !item.hidden)
+        : tiles.filter(
+            (tile) => !tile.hidden && !tile.classList.contains("is-dimmed"),
+          )
+    ).length;
+    const counter = toolbar.querySelector<HTMLElement>("[data-search-count]");
+    if (counter) {
+      counter.hidden = !searching;
+      counter.textContent = found
+        ? `${found} certification${found === 1 ? "" : "s"} match${found === 1 ? "es" : ""}${words.length ? ". Press Enter to open the first." : "."}`
+        : "No certification matches.";
+    }
+    const posterEmpty = root.querySelector<HTMLElement>("[data-poster-empty]");
+    if (posterEmpty) posterEmpty.hidden = !searching || found > 0;
     placeBridges();
     renderDraft();
   };
   toolbar.addEventListener("input", filter);
   toolbar.addEventListener("change", filter);
+  // Enter in the search box brings the first match into view and opens it.
+  search.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    const first = narrow.matches
+      ? listItems.find((item) => !item.hidden)
+      : tiles.find(
+          (tile) => !tile.hidden && !tile.classList.contains("is-dimmed"),
+        );
+    if (!first) return;
+    first.scrollIntoView({ block: "center", inline: "center" });
+    first
+      .querySelector<HTMLElement>("[data-tile-open], [data-list-open]")
+      ?.click();
+  });
   const filtersToggle = toolbar.querySelector<HTMLElement>(
     "[data-filters-toggle]",
   );
@@ -1283,20 +1388,35 @@ function setUpPoster(root: HTMLElement) {
     target instanceof Element
       ? target.closest<HTMLElement>("[data-tile]")
       : null;
+  // When the pointer or focus leaves a tile, a selected certification (one whose details were
+  // opened) gets its own arrows back, until the poster's background is clicked.
+  const restHover = () => {
+    const selected = tiles.find((tile) =>
+      tile.classList.contains("is-selected"),
+    );
+    if (selected && !selected.hidden) {
+      if (hovered !== selected) {
+        clearHover();
+        hoverTile(selected);
+      }
+    } else if (hovered) clearHover();
+  };
   poster.addEventListener("pointerover", (event) => {
     const tile = tileAt(event.target);
     if (tile) hoverTile(tile);
-    else if (hovered) clearHover();
+    else restHover();
   });
-  poster.addEventListener("pointerleave", clearHover);
+  poster.addEventListener("pointerleave", restHover);
   poster.addEventListener("focusin", (event) => {
     const tile = tileAt(event.target);
     if (tile) hoverTile(tile);
   });
   poster.addEventListener("focusout", (event) => {
-    if (!tileAt(event.relatedTarget)) clearHover();
+    if (!tileAt(event.relatedTarget)) restHover();
   });
 
+  // Once the details are closed, the selected certification shows its arrows.
+  dialog.addEventListener("close", () => restHover());
   const openTile = (tile: HTMLElement) => {
     const template = tile.querySelector<HTMLTemplateElement>(
       "template[data-tile-details]",
@@ -1307,6 +1427,7 @@ function setUpPoster(root: HTMLElement) {
       tile.querySelector("[data-tile-open]")?.textContent?.trim() ?? "";
     body.replaceChildren(template ? template.content.cloneNode(true) : "");
     focusTile(tile);
+    if (!hovered) restHover();
     if (!dialog.open) dialog.showModal();
   };
 
@@ -1428,34 +1549,59 @@ function setUpPoster(root: HTMLElement) {
         ?.setAttribute("hidden", "");
       update();
     });
-  draftPanel
-    .querySelector<HTMLButtonElement>("[data-draft-copy]")
-    ?.addEventListener("click", async (event) => {
-      const url = shareUrl();
-      const label = (event.currentTarget as HTMLElement).querySelector(
-        "[data-label]",
-      );
-      const long = url.toString().length > LONG_LINK;
+  const copyButton =
+    draftPanel.querySelector<HTMLButtonElement>("[data-draft-copy]");
+  const copyWord = () =>
+    narrow.matches && typeof navigator.share === "function"
+      ? "Share link"
+      : "Copy link";
+  const copyLabel = copyButton?.querySelector("[data-label]");
+  if (copyLabel) copyLabel.textContent = copyWord();
+  copyButton?.addEventListener("click", async (event) => {
+    const url = shareUrl();
+    const label = (event.currentTarget as HTMLElement).querySelector(
+      "[data-label]",
+    );
+    const long = url.toString().length > LONG_LINK;
+    // A phone opens its own share sheet (messages, mail, notes); a computer copies the link.
+    if (narrow.matches && typeof navigator.share === "function") {
       try {
-        await navigator.clipboard.writeText(url.toString());
-        if (label)
-          label.textContent = long
-            ? "Link copied (it is long: some apps may cut it off)"
-            : "Link copied";
-      } catch {
-        window.prompt("Copy this link", url.toString());
+        await navigator.share({
+          title: "My certification poster",
+          url: url.toString(),
+        });
+        return;
+      } catch (error) {
+        // Closing the share sheet is not a failure; anything else falls back to copying.
+        if ((error as DOMException)?.name === "AbortError") return;
       }
-      setTimeout(
-        () => {
-          if (label) label.textContent = "Copy link";
-        },
-        long ? 5000 : 2000,
-      );
-    });
+    }
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      if (label)
+        label.textContent = long
+          ? "Link copied (it is long: some apps may cut it off)"
+          : "Link copied";
+    } catch {
+      window.prompt("Copy this link", url.toString());
+    }
+    setTimeout(
+      () => {
+        if (label) label.textContent = copyWord();
+      },
+      long ? 5000 : 2000,
+    );
+  });
 
   // A plan handed over in the address replaces the saved one; the saved one can be kept instead.
   const params = new URLSearchParams(location.search);
   const handed = PLAN_PARAMS;
+  // The undo history starts after the link is read.
+  const forgetHistory = () => {
+    undoStack.length = 0;
+    lastSaved = serialize(draft);
+    showUndo(null);
+  };
   if (handed.some((name) => params.has(name))) {
     const previous = draft;
     // planFromParams (cert-map-plan.mjs) reads the plan; an older link's areas become hidden ones.
@@ -1480,6 +1626,7 @@ function setUpPoster(root: HTMLElement) {
       update();
     });
     save();
+    forgetHistory();
     for (const name of handed) params.delete(name);
     const rest = params.toString();
     history.replaceState(
@@ -1496,7 +1643,9 @@ function setUpPoster(root: HTMLElement) {
   });
   // Closing keeps the path lit until the next click on the poster's background.
   poster.addEventListener("click", (event) => {
-    if (!(event.target as HTMLElement).closest("[data-tile]")) clearFocus();
+    if ((event.target as HTMLElement).closest("[data-tile]")) return;
+    clearFocus();
+    clearHover();
   });
 
   // The poster is scaled to fit the page column, or the window in full screen. The zoom buttons
@@ -1507,6 +1656,9 @@ function setUpPoster(root: HTMLElement) {
   const STEPS = [0.5, 0.65, 0.8, 1];
   let level: number | null = null; // null: fitted
   let fitted = 1;
+  // What scrolls the poster: the full-screen view itself, or the strip around the poster.
+  const scrollBox = () =>
+    root.classList.contains("is-fullscreen") ? root : (scroller ?? root);
   const fit = () => {
     clearHover();
     refit = fit;
@@ -1519,6 +1671,7 @@ function setUpPoster(root: HTMLElement) {
     if (level !== null && level <= fitted + 0.01) level = null;
     const scale = level ?? fitted;
     poster.style.zoom = String(scale);
+    restHover();
     schedulePath();
     if (zoomLabel)
       zoomLabel.textContent =
@@ -1526,6 +1679,14 @@ function setUpPoster(root: HTMLElement) {
           ? `Fit · ${Math.round(fitted * 100)}%`
           : `${Math.round(scale * 100)}%`;
     if (hint) hint.hidden = level === null;
+    // A poster bigger than its room can be dragged around with the mouse.
+    const box = scrollBox();
+    root.classList.toggle(
+      "can-pan",
+      box.scrollWidth > box.clientWidth + 1 ||
+        (root.classList.contains("is-fullscreen") &&
+          box.scrollHeight > box.clientHeight + 1),
+    );
     root
       .querySelector<HTMLButtonElement>('[data-poster-zoom="out"]')
       ?.toggleAttribute("disabled", level === null);
@@ -1533,23 +1694,145 @@ function setUpPoster(root: HTMLElement) {
       .querySelector<HTMLButtonElement>('[data-poster-zoom="in"]')
       ?.toggleAttribute("disabled", scale >= 1);
   };
+  // Zooms to a level (null: fitted), keeping the point under the pointer (or the middle of the
+  // view) where it is.
+  const zoomTo = (next: number | null, anchor?: { x: number; y: number }) => {
+    const box = scrollBox();
+    const view = box.getBoundingClientRect();
+    const x = anchor?.x ?? view.left + box.clientWidth / 2;
+    const y = anchor?.y ?? view.top + box.clientHeight / 2;
+    const before = poster.getBoundingClientRect();
+    const scaleBefore = level ?? fitted;
+    const px = (x - before.left) / scaleBefore;
+    const py = (y - before.top) / scaleBefore;
+    level = next;
+    fit();
+    const after = poster.getBoundingClientRect();
+    const scaleAfter = level ?? fitted;
+    box.scrollLeft += after.left + px * scaleAfter - x;
+    box.scrollTop += after.top + py * scaleAfter - y;
+  };
+  const stepZoom = (step: string | undefined) => {
+    const current = level ?? fitted;
+    if (step === "fit") return zoomTo(null);
+    if (step === "in")
+      return zoomTo(STEPS.find((value) => value > current + 0.01) ?? 1);
+    const smaller = [...STEPS]
+      .reverse()
+      .find((value) => value < current - 0.01);
+    zoomTo(smaller === undefined || smaller <= fitted ? null : smaller);
+  };
   root.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement).closest<HTMLElement>(
       "[data-poster-zoom]",
     );
-    if (!button) return;
-    const current = level ?? fitted;
-    const step = button.dataset.posterZoom;
-    if (step === "fit") level = null;
-    else if (step === "in")
-      level = STEPS.find((value) => value > current + 0.01) ?? 1;
-    else {
-      const smaller = [...STEPS]
-        .reverse()
-        .find((value) => value < current - 0.01);
-      level = smaller === undefined || smaller <= fitted ? null : smaller;
+    if (button) stepZoom(button.dataset.posterZoom);
+  });
+  // + and - zoom in and out and 0 fits, while the poster is shown and no field has the focus;
+  // Ctrl (or a pinch on a touchpad) with the wheel zooms smoothly around the pointer.
+  document.addEventListener("keydown", (event) => {
+    const target = event.target as HTMLElement;
+    if (
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey ||
+      dialog.open ||
+      poster.offsetParent === null ||
+      target.closest("input, textarea, select, [contenteditable]")
+    )
+      return;
+    const step =
+      event.key === "+" || event.key === "="
+        ? "in"
+        : event.key === "-"
+          ? "out"
+          : event.key === "0"
+            ? "fit"
+            : null;
+    if (!step) return;
+    event.preventDefault();
+    stepZoom(step);
+  });
+  let wheelDelta = 0;
+  let wheelAt = { x: 0, y: 0 };
+  let wheelFrame = 0;
+  (scroller ?? root).addEventListener(
+    "wheel",
+    (event) => {
+      if (!event.ctrlKey) return;
+      event.preventDefault();
+      wheelDelta += event.deltaY;
+      wheelAt = { x: event.clientX, y: event.clientY };
+      if (wheelFrame) return;
+      wheelFrame = requestAnimationFrame(() => {
+        wheelFrame = 0;
+        const next = Math.min(
+          1,
+          (level ?? fitted) * Math.exp(-wheelDelta * 0.0025),
+        );
+        wheelDelta = 0;
+        zoomTo(next <= fitted + 0.01 ? null : next, wheelAt);
+      });
+    },
+    { passive: false },
+  );
+  // Dragging the poster with the mouse moves it around when it is bigger than its room.
+  let pan: {
+    x: number;
+    y: number;
+    left: number;
+    top: number;
+    moved: boolean;
+  } | null = null;
+  (scroller ?? root).addEventListener("pointerdown", (event) => {
+    if (
+      event.pointerType !== "mouse" ||
+      event.button !== 0 ||
+      !root.classList.contains("can-pan") ||
+      (event.target as HTMLElement).closest(
+        "a, button, input, select, label, summary, textarea",
+      )
+    )
+      return;
+    const box = scrollBox();
+    pan = {
+      x: event.clientX,
+      y: event.clientY,
+      left: box.scrollLeft,
+      top: box.scrollTop,
+      moved: false,
+    };
+  });
+  window.addEventListener("pointermove", (event) => {
+    if (!pan) return;
+    const dx = event.clientX - pan.x;
+    const dy = event.clientY - pan.y;
+    if (!pan.moved && Math.hypot(dx, dy) < 5) return;
+    if (!pan.moved) {
+      pan.moved = true;
+      root.classList.add("is-panning");
+      clearHover();
     }
-    fit();
+    event.preventDefault();
+    const box = scrollBox();
+    box.scrollLeft = pan.left - dx;
+    box.scrollTop = pan.top - dy;
+  });
+  window.addEventListener("pointerup", () => {
+    if (!pan) return;
+    if (pan.moved) {
+      // The click that ends a drag selects nothing.
+      window.addEventListener(
+        "click",
+        (event) => {
+          event.stopPropagation();
+          event.preventDefault();
+        },
+        { capture: true, once: true },
+      );
+      setTimeout(() => root.classList.remove("is-panning"), 0);
+    }
+    pan = null;
   });
   const setFullscreen = (on: boolean) => {
     root.classList.toggle("is-fullscreen", on);
@@ -1572,6 +1855,27 @@ function setUpPoster(root: HTMLElement) {
     )
       setFullscreen(false);
   });
+  // While the cookie banner is up, the full-screen poster keeps room under it, so its bottom row
+  // can be scrolled above the banner instead of staying behind it.
+  const consent = document.getElementById("cookie-consent-banner");
+  const consentRoom = () => {
+    const shown =
+      consent !== null &&
+      consent.style.visibility !== "hidden" &&
+      getComputedStyle(consent).visibility !== "hidden";
+    root.style.setProperty(
+      "--consent-room",
+      shown ? `${consent!.offsetHeight}px` : "0px",
+    );
+  };
+  if (consent) {
+    new MutationObserver(consentRoom).observe(consent, {
+      attributes: true,
+      attributeFilter: ["style", "class"],
+    });
+    new ResizeObserver(consentRoom).observe(consent);
+    consentRoom();
+  }
   // Refit whenever the room for the poster changes (window, sidebar, full screen).
   new ResizeObserver(() => fit()).observe(scroller ?? root);
   // "About this poster" leaves full screen for the page around the poster (its introduction).
@@ -1895,11 +2199,136 @@ ${wrap.outerHTML}
 </body>
 </html>`;
   };
+  // A checklist of the plan on ordinary paper: what is earned, each path's exams to tick off with
+  // their target date and status, and the next steps; printed from a hidden frame.
+  const escapeHtml = (text: string) =>
+    text.replace(
+      /[&<>"]/g,
+      (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c,
+    );
+  const checklistHtml = () => {
+    const columnIds = colheads.map((head) => head.dataset.column ?? "");
+    const columnName = (id: string) =>
+      colheads
+        .find((head) => head.dataset.column === id)
+        ?.textContent?.trim() ?? id;
+    const paths = planExams({
+      certs,
+      plan: draft.plan,
+      order: draft.order,
+      columns: columnIds,
+    });
+    const progress = planProgress({
+      certs,
+      plan: draft.plan,
+      held: draft.held,
+    });
+    const date = (value: string) =>
+      new Date(`${value}T00:00:00Z`).toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC",
+      });
+    const name = (slug: string) => escapeHtml(certs.get(slug)?.name ?? slug);
+    const held = [...draft.held].filter((slug) => certs.has(slug));
+    // Each next step once, under the first stage that names it.
+    const listed = new Set([...draft.plan, ...draft.held]);
+    const steps = pathOf().sections.flatMap((section) =>
+      section.stages
+        .map((stage) => ({
+          source: section.source,
+          label: stage.label,
+          slugs: stage.slugs.filter(
+            (slug) => !listed.has(slug) && Boolean(listed.add(slug)),
+          ),
+        }))
+        .filter((stage) => stage.slugs.length),
+    );
+    const link = shareUrl().toString();
+    const body = [
+      `<h1>My certification checklist</h1>`,
+      `<p class="meta">${escapeHtml(new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }))} · ${progress.earned} of ${progress.total} certifications earned</p>`,
+      held.length
+        ? `<h2>Already earned</h2><ul class="done">${held.map((slug) => `<li><span class="box">✓</span>${name(slug)}</li>`).join("")}</ul>`
+        : "",
+      ...paths.map(
+        ({ column, exams }) =>
+          `<h2>${escapeHtml(columnName(column))}</h2><ol>${exams
+            .map(({ code, slug }) => {
+              const exam = examNameOf(code);
+              const badges = examBadges(examInfo[code]).map((badge) =>
+                escapeHtml(badge.text),
+              );
+              const target = draft.targets[code];
+              return `<li><span class="box"></span><div><strong>${escapeHtml(code)}${exam ? `: ${escapeHtml(exam)}` : ""}</strong><span class="sub">For ${name(slug)}</span><span class="sub">Target date: ${target ? escapeHtml(date(target)) : "____________"}</span>${badges.length ? `<span class="sub note">${badges.join(" · ")}</span>` : ""}</div></li>`;
+            })
+            .join("")}</ol>`,
+      ),
+      steps.length
+        ? `<h2>Next steps to consider</h2><ul class="next">${steps
+            .map(
+              (stage) =>
+                `<li><span class="sub">After ${name(stage.source)}${stage.label ? ` · ${escapeHtml(stage.label)}` : ""}</span>${stage.slugs
+                  .map(
+                    (slug) =>
+                      `<span class="opt"><span class="box"></span>${name(slug)} (${escapeHtml((certs.get(slug)?.exams ?? []).join(", "))})</span>`,
+                  )
+                  .join("")}</li>`,
+            )
+            .join("")}</ul>`
+        : "",
+      `<p class="foot">Your plan on the Certification Map: <a href="${escapeHtml(link)}">${escapeHtml(link)}</a></p>`,
+    ].join("");
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>My certification checklist</title><style>
+@page { margin: 14mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #111827; font: 11pt/1.4 system-ui, "Segoe UI", sans-serif; }
+h1 { margin: 0 0 2pt; font-size: 18pt; }
+h2 { margin: 14pt 0 4pt; padding-bottom: 2pt; border-bottom: 1pt solid #cbd5e1; font-size: 12pt; break-after: avoid; }
+.meta { margin: 0; color: #4b5563; }
+ol, ul { margin: 0; padding: 0; list-style: none; }
+li { display: flex; gap: 8pt; padding: 4pt 0; break-inside: avoid; }
+.box { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 11pt; height: 11pt; margin-top: 2pt; border: 1pt solid #374151; border-radius: 2pt; font-size: 8pt; }
+.done li { color: #374151; }
+.sub { display: block; color: #4b5563; font-size: 9.5pt; }
+.note { color: #92400e; }
+.next li { display: block; }
+.opt { display: flex; gap: 8pt; margin: 3pt 0 0 0; }
+.foot { margin-top: 16pt; color: #4b5563; font-size: 9pt; word-break: break-all; }
+a { color: inherit; }
+</style></head><body>${body}</body></html>`;
+  };
+  const printChecklist = () => {
+    const frame = document.createElement("iframe");
+    frame.className = "cert-print-frame";
+    frame.setAttribute("aria-hidden", "true");
+    frame.addEventListener("load", () => {
+      const view = frame.contentWindow;
+      if (!view) return;
+      view.addEventListener("afterprint", () =>
+        setTimeout(() => frame.remove(), 100),
+      );
+      view.focus();
+      view.print();
+    });
+    frame.srcdoc = checklistHtml();
+    document.body.append(frame);
+  };
+  draftPanel
+    .querySelector("[data-draft-checklist]")
+    ?.addEventListener("click", printChecklist);
   download?.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement).closest<HTMLElement>(
       "[data-download]",
     );
     if (!button) return;
+    if (button.dataset.download === "checklist") {
+      download.open = false;
+      printChecklist();
+      return;
+    }
     const parts = chosenParts();
     if (!parts.poster && !parts.plan && !parts.next) return;
     download.open = false;
@@ -1991,7 +2420,10 @@ ${wrap.outerHTML}
     for (const button of download?.querySelectorAll<HTMLButtonElement>(
       "[data-download]",
     ) ?? [])
-      button.disabled = none;
+      button.disabled =
+        button.dataset.download === "checklist"
+          ? !draft.plan.size && !draft.held.size
+          : none;
   };
   for (const box of partBoxes)
     box.addEventListener("change", () => {
@@ -2046,6 +2478,30 @@ ${wrap.outerHTML}
   // On a wide screen the page opens on the poster in full screen; Esc or "Exit full screen" shows the
   // page around it. A small screen opens on the list.
   if (wide.matches) setFullscreen(true);
+
+  const undo = () => {
+    const previous = undoStack.pop();
+    if (previous === undefined) return false;
+    draft = parseDraft(previous);
+    lastSaved = previous;
+    showUndo(null);
+    update();
+    return true;
+  };
+  toast
+    ?.querySelector("[data-undo]")
+    ?.addEventListener("click", () => void undo());
+  document.addEventListener("keydown", (event) => {
+    const target = event.target as HTMLElement;
+    if (
+      (event.ctrlKey || event.metaKey) &&
+      !event.shiftKey &&
+      event.key.toLowerCase() === "z" &&
+      !target.closest("input, textarea, select, [contenteditable]") &&
+      undo()
+    )
+      event.preventDefault();
+  });
 
   // A link to a certification (#azure-administrator) opens it.
   const openHash = () => {

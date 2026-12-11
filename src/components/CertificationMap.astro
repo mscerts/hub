@@ -442,6 +442,12 @@ const fillersOf = (rowId: string, rowIndex: number) =>
         Show retired
       </label>
     </div>
+    <p
+      class="cert-search-count text-muted-foreground basis-full text-xs"
+      data-search-count
+      aria-live="polite"
+      hidden
+    ></p>
     <div
       class="cert-view-switch border-border bg-background items-stretch overflow-hidden rounded-lg border text-sm font-medium"
       role="group"
@@ -630,6 +636,13 @@ const fillersOf = (rowId: string, rowIndex: number) =>
             same way
           </span>
         </button>
+        <button type="button" data-download="checklist" data-checklist-download>
+          <span class="font-medium">Checklist</span>
+          <span class="text-muted-foreground text-xs">
+            Your plan as a list to tick off, on ordinary paper, without the
+            poster
+          </span>
+        </button>
       </div>
     </details>
     <button
@@ -810,6 +823,12 @@ const fillersOf = (rowId: string, rowIndex: number) =>
       </div>
     </div>
     <div class="mt-3" data-draft-plan-summary hidden>
+      <div class="cert-progress" data-draft-progress hidden>
+        <p class="text-xs font-semibold" data-draft-progress-text></p>
+        <span class="cert-progress-bar" aria-hidden="true">
+          <span data-draft-progress-fill></span>
+        </span>
+      </div>
       <div data-draft-exams-block>
         <div class="flex flex-wrap items-baseline gap-x-3">
           <p class="text-xs font-semibold">Exams to take, in order</p>
@@ -828,6 +847,13 @@ const fillersOf = (rowId: string, rowIndex: number) =>
             hidden
           >
             Add the dates to my calendar
+          </button>
+          <button
+            type="button"
+            class="cert-plan-reset text-xs"
+            data-draft-checklist
+          >
+            Print a checklist
           </button>
         </div>
         <p class="text-muted-foreground text-xs">
@@ -863,6 +889,14 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     </div>
   </section>
 
+  <p
+    class="cert-poster-empty border-border bg-card mb-3 rounded-xl border p-3 text-sm"
+    data-poster-empty
+    hidden
+  >
+    No certification matches. Clear the search or the job role to see the whole
+    poster again.
+  </p>
   <div
     class="cert-poster-scroll"
     data-poster-scroll
@@ -1656,7 +1690,8 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     </div>
   </section>
   <p class="text-muted-foreground mt-2 text-xs" data-poster-hint>
-    Scroll sideways to see the whole poster, or select Fit.
+    Drag the poster or scroll to move around it. + and - zoom, 0 or Fit shows
+    the whole poster again.
   </p>
 
   {unplaced.length > 0 && (
@@ -1682,6 +1717,17 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     </section>
   )}
 
+  <div
+    class="cert-undo border-border bg-card text-card-foreground rounded-lg border shadow-lg"
+    data-undo-toast
+    role="status"
+    hidden
+  >
+    <span data-undo-text></span>
+    <button type="button" class="cert-undo-button" data-undo>
+      Undo
+    </button>
+  </div>
   <dialog
     class="cert-dialog border-border bg-card text-card-foreground rounded-xl border p-0 shadow-xl"
     data-poster-dialog
@@ -1706,6 +1752,16 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     overflow-x: auto;
     border-radius: 1rem;
     outline-offset: 2px;
+  }
+  @media (pointer: fine) {
+    .cert-poster-wrap.can-pan .cert-poster-scroll {
+      cursor: grab;
+    }
+  }
+  .cert-poster-wrap.is-panning,
+  .cert-poster-wrap.is-panning * {
+    cursor: grabbing !important;
+    user-select: none;
   }
   .cert-poster {
     --poster-bg: #e6ebf1;
@@ -2174,8 +2230,9 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     text-decoration: underline;
   }
 
-  /* Selection and search. */
-  .cert-poster.has-focus .cert-tile:not(.is-selected, .is-related),
+  /* Selection and search. A hovered tile's own path wins over the selection's while it is hovered. */
+  .cert-poster.has-focus:not(.has-hover)
+    .cert-tile:not(.is-selected, .is-related),
   .cert-tile.is-dimmed {
     opacity: 0.25;
   }
@@ -2302,6 +2359,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     z-index: 60;
     overflow: auto;
     padding: 0.75rem;
+    padding-bottom: calc(0.75rem + var(--consent-room, 0px));
     background: var(--color-background, #fff);
   }
   :global(.dark) .cert-poster-wrap.is-fullscreen {
@@ -2783,6 +2841,61 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     cursor: default;
   }
 
+  /* How far the visitor is: the whole plan, and each path. */
+  .cert-progress {
+    margin-bottom: 0.75rem;
+  }
+  .cert-progress-bar {
+    display: block;
+    height: 0.4rem;
+    margin-top: 0.3rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--earned-color) 15%, transparent);
+  }
+  .cert-progress-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--earned-color);
+  }
+  :global(.cert-plan-path-progress) {
+    margin-left: 0.4rem;
+    font-weight: 400;
+    opacity: 0.75;
+  }
+  /* The notice after a change that took something away, with its Undo button. */
+  .cert-undo {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: max-content;
+    max-width: calc(100vw - 1.5rem);
+    padding: 0.5rem 0.5rem 0.5rem 0.9rem;
+    font-size: 0.875rem;
+    transform: translateX(-50%);
+  }
+  .cert-undo[hidden] {
+    display: none;
+  }
+  .cert-undo-button {
+    flex: none;
+    min-height: 2.25rem;
+    padding: 0 0.85rem;
+    border-radius: 0.4rem;
+    background: var(--link-color, #2f6fe0);
+    color: #fff;
+    font-weight: 600;
+  }
+  @media print {
+    .cert-undo {
+      display: none !important;
+    }
+  }
   .cert-dialog {
     width: min(32rem, calc(100vw - 2rem));
     margin: auto;
@@ -2984,6 +3097,17 @@ const fillersOf = (rowId: string, rowIndex: number) =>
       margin: auto 0 0;
       border-bottom: 0;
       border-radius: 1rem 1rem 0 0;
+    }
+    /* The Download menu rises from the bottom of the screen, its full width. */
+    .cert-poster-wrap .cert-download-menu {
+      position: fixed;
+      top: auto;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      width: auto;
+      max-height: calc(100dvh - 5rem);
+      overflow-y: auto;
     }
     .cert-dialog [data-dialog-close] {
       display: inline-flex;

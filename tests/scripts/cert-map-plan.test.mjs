@@ -19,8 +19,10 @@ import {
   planFromParams,
   planPath,
   planToParams,
+  planProgress,
   roundedPath,
   routePoints,
+  undoMessage,
   vouchersForPlan,
 } from "../../src/utils/cert-map-plan.mjs";
 import { loadCertMap } from "../../src/utils/cert-map-data.mjs";
@@ -523,4 +525,73 @@ test("on the real poster, a plan for AZ-900 climbs to AZ-104 and on to its Exper
       level[certs.get(edge.to).tier] >= level[certs.get(edge.from).tier],
       `${edge.from} -> ${edge.to}`,
     );
+});
+
+// --- Undo and progress ----------------------------------------------------------------------------
+
+test("the undo notice says what a change took away, and nothing for a change that only adds", () => {
+  const draft = (plan = [], hide = [], held = [], order = []) => ({
+    plan: new Set(plan),
+    hide: new Set(hide),
+    held: new Set(held),
+    order,
+  });
+  const nameOf = (slug) => slug.toUpperCase();
+  assert.equal(
+    undoMessage(draft(["a"], [], ["b"]), draft(), nameOf),
+    "Cleared your poster",
+  );
+  assert.equal(undoMessage(draft(), draft(), nameOf), null);
+  assert.equal(
+    undoMessage(draft(["a"]), draft([], ["a"]), nameOf),
+    "Took A off the poster",
+  );
+  assert.equal(
+    undoMessage(draft(["a"]), draft(["a"], ["x", "y", "z"]), nameOf),
+    "Took 3 certifications off the poster",
+  );
+  assert.equal(
+    undoMessage(draft(["a", "b"]), draft(["b"]), nameOf),
+    "Removed A from your plan",
+  );
+  // Moving a planned certification to earned removes nothing.
+  assert.equal(undoMessage(draft(["a"]), draft([], [], ["a"]), nameOf), null);
+  assert.equal(
+    undoMessage(draft(["c"], [], ["a"]), draft(["c"]), nameOf),
+    "A is no longer marked as earned",
+  );
+  assert.equal(
+    undoMessage(draft(["c"], [], [], ["X-1"]), draft(["c"]), nameOf),
+    "Reset the order",
+  );
+  assert.equal(undoMessage(draft(["a"]), draft(["a", "b"]), nameOf), null);
+});
+
+test("progress counts the earned certifications out of all held or planned, by column", () => {
+  const certs = new Map([
+    ["fun", { column: "azure", exams: ["XX-900"] }],
+    ["admin", { column: "azure", exams: ["XX-104"] }],
+    ["arch", { column: "azure", exams: ["XX-305"] }],
+    ["sec", { column: "security", exams: ["SC-1"] }],
+  ]);
+  assert.deepEqual(
+    planProgress({
+      certs,
+      plan: new Set(["arch", "sec", "gone"]),
+      held: new Set(["fun", "admin"]),
+    }),
+    {
+      earned: 2,
+      total: 4,
+      columns: {
+        azure: { earned: 2, total: 3 },
+        security: { earned: 0, total: 1 },
+      },
+    },
+  );
+  assert.deepEqual(planProgress({ certs, plan: new Set(), held: new Set() }), {
+    earned: 0,
+    total: 0,
+    columns: {},
+  });
 });

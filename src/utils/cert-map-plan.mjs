@@ -412,6 +412,74 @@ export function planFromParams(params, certs) {
 }
 
 /** Over this many characters some apps cut a link off, so the page warns before copying it. */
+/**
+ * What the visitor's last change took away, for the notice with its Undo button; null for a change
+ * that only adds (nothing to warn about, though Undo still reverses it).
+ * @param {{ plan: Set<string>, hide: Set<string>, held: Set<string>, order: string[] }} before
+ * @param {{ plan: Set<string>, hide: Set<string>, held: Set<string>, order: string[] }} after
+ * @param {(slug: string) => string} nameOf
+ * @returns {string | null}
+ */
+export function undoMessage(before, after, nameOf) {
+  const gone = (from, ...into) =>
+    [...from].filter((slug) => !into.some((set) => set.has(slug)));
+  const said = (slugs, one, many) =>
+    slugs.length === 1 ? one(nameOf(slugs[0])) : many(slugs.length);
+  const wasEmpty = !before.plan.size && !before.hide.size && !before.held.size;
+  if (!wasEmpty && !after.plan.size && !after.hide.size && !after.held.size)
+    return "Cleared your poster";
+  const hidden = gone(after.hide, before.hide);
+  if (hidden.length)
+    return said(
+      hidden,
+      (name) => `Took ${name} off the poster`,
+      (count) => `Took ${count} certifications off the poster`,
+    );
+  const unplanned = gone(before.plan, after.plan, after.held, after.hide);
+  if (unplanned.length)
+    return said(
+      unplanned,
+      (name) => `Removed ${name} from your plan`,
+      (count) => `Removed ${count} certifications from your plan`,
+    );
+  const unheld = gone(before.held, after.held, after.plan);
+  if (unheld.length)
+    return said(
+      unheld,
+      (name) => `${name} is no longer marked as earned`,
+      (count) => `${count} certifications are no longer marked as earned`,
+    );
+  if (before.order.length && !after.order.length) return "Reset the order";
+  return null;
+}
+
+/**
+ * How far the visitor is: the certifications they hold out of all they hold or plan, overall and
+ * for each poster column.
+ * @param {object} input
+ * @param {Map<string, PlanCert>} input.certs
+ * @param {Set<string>} input.plan
+ * @param {Set<string>} input.held
+ * @returns {{ earned: number, total: number, columns: Record<string, { earned: number, total: number }> }}
+ */
+export function planProgress({ certs, plan, held }) {
+  const columns = {};
+  let earned = 0;
+  let total = 0;
+  for (const slug of new Set([...held, ...plan])) {
+    const cert = certs.get(slug);
+    if (!cert) continue;
+    const column = (columns[cert.column ?? ""] ??= { earned: 0, total: 0 });
+    column.total += 1;
+    total += 1;
+    if (held.has(slug)) {
+      column.earned += 1;
+      earned += 1;
+    }
+  }
+  return { earned, total, columns };
+}
+
 export const LONG_LINK = 2000;
 
 // --- Arrows ---------------------------------------------------------------------------------------
