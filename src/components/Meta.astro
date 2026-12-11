@@ -10,6 +10,7 @@ const {
   noindex = false,
   customDescription = null,
   customOgTitle = null,
+  socialImage: pageImage = null,
 } = Astro.props;
 
 const description = customDescription || meta;
@@ -44,9 +45,12 @@ const socialImageRes = await getImage({
   height: 600,
   format: "png",
 });
-const socialImage = socialImageRes.src.startsWith("http")
-  ? socialImageRes.src
-  : new URL(socialImageRes.src, `${siteUrl}/`).href;
+// A page's own image (a site path) wins over the site's.
+const socialImage = pageImage
+  ? new URL(pageImage, `${siteUrl}/`).href
+  : socialImageRes.src.startsWith("http")
+    ? socialImageRes.src
+    : new URL(socialImageRes.src, `${siteUrl}/`).href;
 
 const languages: { [key: string]: string } = {
   en: "",
@@ -116,7 +120,7 @@ const appleTouchIcon = await getImage({
 <meta property="og:description" content={ogDescription} />
 <meta property="og:image" content={socialImage} />
 <meta content="1200" property="og:image:width" />
-<meta content="600" property="og:image:height" />
+<meta content={pageImage ? "630" : "600"} property="og:image:height" />
 <meta content="image/png" property="og:image:type" />
 
 {/* Twitter Meta Tags */}

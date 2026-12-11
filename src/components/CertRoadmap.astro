@@ -1,0 +1,1865 @@
+---
+import { Icon } from "astro-icon/components";
+import { getCollection } from "astro:content";
+import { CardGrid, LinkButton, LinkCard } from "@components/docs";
+import { sidebarIconForHref } from "@data/docs-sidebar";
+import { guideChangeFor } from "@utils/guide-change.mjs";
+import CertRoadmapExamCard from "./CertRoadmapExamCard.astro";
+import {
+  EXAM_TIER_NAMES,
+  activePrerequisitesMap,
+  activeRoadmapStatuses,
+  certificationMapHref,
+  CERTIFICATION_MAP_HREF,
+  examAreaOf,
+  examCodesOf,
+  examHref,
+  examTiers,
+  panelId,
+  reachableIds,
+  readRoadmap,
+  resultStages,
+  roadmapProblems,
+} from "../utils/cert-roadmap.mjs";
+import {
+  buildNextStepTabs,
+  buildPrerequisiteGroups,
+  heldWithImplied,
+} from "../utils/cert-roadmap-nav.mjs";
+
+interface Props {
+  /** The question to start from: a step of cert-roadmap.json (default: the first question). Shows only what can be reached from it. */
+  start?: string;
+  /** Keeps the ids of two roadmaps on one page apart. */
+  prefix?: string;
+  /** Put each step in the address (`#<prefix>-<step>`) and in the browser history, so the back button and links to a step work. Use it for one roadmap per page. */
+  history?: boolean;
+}
+
+// The certification roadmap, a wizard that sits on the page: one question at a time, a back button, the answers
+// given so far and the exams to take at the end. It is rendered whole on the server: every question and every
+// result is a section and every answer a link to its section (`#<prefix>-<id>`), so without JavaScript the page
+// still works (the CSS shows the section the address points at). The script adds the wizard: it shows one
+// section at a time without a jump, keeps the trail, the back button and the history, and moves the focus to the
+// new question. The decision logic is the data file `src/data_files/cert-roadmap.json`; the exam pages, names,
+// tiers and statuses come from the content.
+const roadmap = readRoadmap();
+const problems = roadmapProblems(roadmap);
+if (problems.length > 0)
+  throw new Error(`cert-roadmap.json is not sound: ${problems.join("; ")}`);
+
+const {
+  start = roadmap.start,
+  prefix = "roadmap",
+  history = false,
+} = Astro.props;
+if (!(start in roadmap.steps))
+  throw new Error(`CertRoadmap: "${start}" is not a step of cert-roadmap.json`);
+const show = reachableIds(roadmap, start);
+const steps = Object.entries(roadmap.steps).filter(([id]) => show.has(id));
+const results = Object.entries(roadmap.results).filter(([id]) => show.has(id));
+const idOf = (id: string) => panelId(id, prefix);
+
+const docs = await getCollection("docs");
+const docIds = new Set(
+  docs.filter((doc) => !doc.data.draft).map((doc) => doc.id),
+);
+const statuses = activeRoadmapStatuses() as Record<
+  string,
+  { text: string; variant: string } | undefined
+>;
+const tiers = examTiers(examCodesOf(roadmap));
+// The certification map plans a result's exams (`?exams=`). The button to it is rendered once that page exists,
+// so the roadmap never links a page the site does not have.
+const hasMap = docIds.has(
+  CERTIFICATION_MAP_HREF.replace(/^\/certs\/|\/$/g, ""),
+);
+
+function examMeta(code: string) {
+  const area = examAreaOf(code);
+  const codeLower = code.toLowerCase();
+  const entry = docs.find((doc) => doc.id === `${area}/${codeLower}`);
+  if (!entry) throw new Error(`The roadmap names ${code}, which has no page`);
+  const href = examHref(code);
+  return {
+    code,
+    href,
+    name:
+      typeof entry.data.examName === "string"
+        ? entry.data.examName
+        : entry.data.title,
+    status: statuses[code]?.text,
+    changeKind: guideChangeFor(code)?.state?.kind,
+    tier: EXAM_TIER_NAMES[tiers[code] ?? "associate"],
+    hasCourse: docIds.has(`courses/${codeLower}`),
+    hasLabs: Boolean(area && docIds.has(`labs/${area}/${codeLower}`)),
+    areaIcon: sidebarIconForHref(href) ?? "ph:book-open-text",
+  };
+}
+
+const prereqMap = activePrerequisitesMap();
+const nextStepsMap = roadmap.nextSteps ?? {};
+const scopedNextSteps = Object.fromEntries(
+  Object.entries(nextStepsMap).filter(
+    ([, entry]) => !entry.to || show.has(entry.to.step),
+  ),
+);
+
+/** The stages of a result's panel (resultStages), each with what a card needs to know about its exams. */
+const stagesOf = (result: (typeof results)[number][1], hidden: Set<string>) =>
+  resultStages(result, nextStepsMap, hidden).map((stage) => ({
+    ...stage,
+    items: stage.exams.map(examMeta),
+  }));
+type Stage = ReturnType<typeof stagesOf>[number];
+---
+
+<div
+  class="roadmap border-border bg-card/40 not-prose my-6 rounded-xl border p-4 sm:p-6"
+  data-roadmap
+  data-pagefind-ignore
+  data-prefix={prefix}
+  data-start={start}
+  data-history={history ? "true" : "false"}
+  data-prereqs={JSON.stringify(prereqMap)}
+  data-next-steps={JSON.stringify(scopedNextSteps)}
+  data-tiers={JSON.stringify(tiers)}
+>
+  <div class="roadmap-bar" data-roadmap-bar hidden>
+    <button type="button" class="roadmap-back" data-roadmap-back disabled>
+      <Icon name="ph:arrow-left" class="size-4" aria-hidden="true" />
+      Back
+    </button>
+    <div
+      class="roadmap-trail"
+      data-roadmap-trail
+      role="list"
+      aria-label="Your answers"
+    ></div>
+  </div>
+  <p class="roadmap-live" data-roadmap-live aria-live="polite"></p>
+
+  {steps.map(([id, step]) => (
+    <section
+      id={idOf(id)}
+      class="roadmap-panel"
+      data-roadmap-panel={id}
+      data-kind="step"
+      data-multi={step.multi ? "true" : undefined}
+      data-start={id === start ? "" : undefined}
+      aria-labelledby={`${idOf(id)}-title`}
+    >
+      <p class="roadmap-kicker" data-roadmap-kicker></p>
+      <h2 class="roadmap-heading" tabindex="-1">
+        <span id={`${idOf(id)}-title`}>{step.question}</span>
+      </h2>
+      {step.help && <p class="roadmap-help">{step.help}</p>}
+      {step.multi && (
+        <p class="roadmap-multi-hint">
+          Select one or more options, then continue.
+        </p>
+      )}
+      <CardGrid>
+        {step.answers.map((answer, index) => (
+          <a
+            href={`#${idOf(answer.next)}`}
+            class="roadmap-option docs-card border-border bg-card hover:border-border-strong group hover:shadow-default flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-inherit no-underline shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:px-5 sm:py-4"
+            data-roadmap-answer={answer.next}
+            data-label={answer.label}
+            data-option-index={String(index)}
+            data-exclusive={answer.exclusive ? "true" : undefined}
+          >
+            <span class="flex min-w-0 items-center gap-3">
+              {step.multi && (
+                <span class="roadmap-checkbox" aria-hidden="true">
+                  <Icon
+                    name="ph:check-bold"
+                    class="roadmap-checkbox-icon size-3"
+                  />
+                </span>
+              )}
+              <span class="text-card-foreground group-hover:text-primary text-base leading-snug font-semibold transition-colors">
+                {answer.label}
+              </span>
+            </span>
+            <Icon
+              name="ph:caret-right"
+              class="roadmap-option-chevron text-muted-foreground group-hover:text-primary size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </a>
+        ))}
+      </CardGrid>
+      {step.multi && (
+        <div class="roadmap-multi-footer mt-4 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            class="roadmap-continue"
+            data-roadmap-continue
+            disabled
+          >
+            Continue
+          </button>
+        </div>
+      )}
+      {id !== start && (
+        <p class="roadmap-restart mt-4">
+          <LinkButton
+            href={`#${idOf(start)}`}
+            variant="ghost"
+            size="sm"
+            data-roadmap-reset
+          >
+            Start over
+          </LinkButton>
+        </p>
+      )}
+    </section>
+  ))}
+  {results.map(([id, result]) => {
+    const startCodes = result.exams
+      .filter((exam) => exam.role === "start")
+      .map((exam) => exam.code);
+    // what the visitor of this panel holds: its exam and, for an Expert, the single prerequisite behind it
+    const heldList = result.heldExam
+      ? [...heldWithImplied([result.heldExam], prereqMap)]
+      : [];
+    const prereqGroups = buildPrerequisiteGroups(
+      startCodes,
+      prereqMap,
+      heldList,
+    );
+    const prereqExams = prereqGroups.flatMap((group) => group.exams);
+    // Every exam has one card on the panel: the stages of the result keep theirs (their text names them), and
+    // the tab of an exam adds only what the stages and the prerequisite sections do not show.
+    const nextTabs = buildNextStepTabs(
+      startCodes,
+      new Set([
+        ...heldList,
+        ...result.exams.map((exam) => exam.code),
+        ...prereqExams,
+      ]),
+      scopedNextSteps,
+      { heldCodes: heldList, tiers },
+    );
+    const tabJumpSteps = new Set(
+      nextTabs.map((tab) => tab.to?.step).filter(Boolean),
+    );
+    const stages = stagesOf(result, new Set(prereqExams));
+    const mapHref = hasMap
+      ? certificationMapHref(result.exams, heldList)
+      : undefined;
+    const stageBlock = (stage: Stage) => (
+      <div class="roadmap-stage">
+        {stage.label && <p class="roadmap-stage-label">{stage.label}</p>}
+        {stage.summary && <p class="roadmap-next-summary">{stage.summary}</p>}
+        <CardGrid class="my-2.5">
+          {stage.items.map((exam) => (
+            <CertRoadmapExamCard exam={exam} role={stage.role} />
+          ))}
+        </CardGrid>
+      </div>
+    );
+    return (
+      <section
+        id={idOf(id)}
+        class="roadmap-panel"
+        data-roadmap-panel={id}
+        data-kind="result"
+        data-held-exam={result.heldExam}
+        data-result-exams={
+          result.exams.length
+            ? result.exams.map((e) => `${e.code}:${e.role}`).join(",")
+            : undefined
+        }
+        aria-labelledby={`${idOf(id)}-title`}
+      >
+        <p class="roadmap-kicker roadmap-kicker--result">Your roadmap</p>
+        <h2 class="roadmap-heading" tabindex="-1">
+          <span id={`${idOf(id)}-title`}>{result.title}</span>
+        </h2>
+        <p class="roadmap-summary">{result.summary}</p>
+        {stages.filter((stage) => stage.role === "start").map(stageBlock)}
+        {prereqGroups.map((prereq) => (
+          <div
+            class="roadmap-stage roadmap-prereqs"
+            data-prereq-panel={prereq.expert}
+          >
+            <p class="roadmap-stage-label">{prereq.label}</p>
+            <p class="roadmap-next-summary">{prereq.summary}</p>
+            {prereq.exams.length > 0 && (
+              <CardGrid class="my-2.5">
+                {prereq.exams.map((code) => (
+                  <CertRoadmapExamCard exam={examMeta(code)} />
+                ))}
+              </CardGrid>
+            )}
+            {prereq.otherNote && (
+              <p class="roadmap-next-summary mt-2">{prereq.otherNote}</p>
+            )}
+          </div>
+        ))}
+        {stages.filter((stage) => stage.role !== "start").map(stageBlock)}
+        {nextTabs.length > 0 && (
+          <div class="roadmap-stage roadmap-next-tabs" data-next-tabs>
+            <p class="roadmap-stage-label">
+              {nextTabs.length > 1
+                ? "Next steps by exam"
+                : `Next steps after ${nextTabs[0].code}`}
+            </p>
+            {nextTabs.length > 1 && (
+              <div
+                class="--prevent-on-load-init roadmap-tablist"
+                role="tablist"
+                aria-label="Next steps by exam"
+                data-next-tablist
+              >
+                {nextTabs.map((tab, tIdx) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    id={`${idOf(id)}-ntab-${tab.code.toLowerCase()}`}
+                    aria-controls={`${idOf(id)}-npanel-${tab.code.toLowerCase()}`}
+                    aria-selected={tIdx === 0 ? "true" : "false"}
+                    tabindex={tIdx === 0 ? 0 : -1}
+                    class="roadmap-tab"
+                    data-next-tab={tab.code}
+                  >
+                    {tab.code}
+                  </button>
+                ))}
+              </div>
+            )}
+            {nextTabs.map((tab, tIdx) => (
+              <div
+                role={nextTabs.length > 1 ? "tabpanel" : undefined}
+                id={
+                  nextTabs.length > 1
+                    ? `${idOf(id)}-npanel-${tab.code.toLowerCase()}`
+                    : undefined
+                }
+                aria-labelledby={
+                  nextTabs.length > 1
+                    ? `${idOf(id)}-ntab-${tab.code.toLowerCase()}`
+                    : undefined
+                }
+                class="roadmap-tabpanel"
+                data-next-panel={tab.code}
+                hidden={tIdx !== 0}
+              >
+                {nextTabs.length > 1 && (
+                  <p class="roadmap-next-fallback">After {tab.code}</p>
+                )}
+                {tab.label && <p class="roadmap-stage-label">{tab.label}</p>}
+                {tab.summary && (
+                  <p class="roadmap-next-summary">{tab.summary}</p>
+                )}
+                <CardGrid class="my-2.5">
+                  {tab.exams.map((code) => (
+                    <CertRoadmapExamCard exam={examMeta(code)} />
+                  ))}
+                </CardGrid>
+                {(tab.after ?? []).map((group) => (
+                  <div class="roadmap-stage">
+                    <p class="roadmap-stage-label">{group.label}</p>
+                    {group.summary && (
+                      <p class="roadmap-next-summary">{group.summary}</p>
+                    )}
+                    <CardGrid class="my-2.5">
+                      {group.exams.map((code) => (
+                        <CertRoadmapExamCard exam={examMeta(code)} />
+                      ))}
+                    </CardGrid>
+                  </div>
+                ))}
+                {tab.to && (
+                  <p class="mt-2">
+                    <LinkButton
+                      href={`#${idOf(tab.to.step)}`}
+                      variant="secondary"
+                      size="sm"
+                      data-roadmap-jump={tab.to.step}
+                    >
+                      {tab.to.label}
+                    </LinkButton>
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+        {result.link && (
+          <div class="mt-3" data-result-link>
+            <LinkCard title={result.link.label} href={result.link.href} />
+          </div>
+        )}
+        <p class="roadmap-actions mt-4 flex flex-wrap items-center gap-2">
+          {result.next && !tabJumpSteps.has(result.next.to) && (
+            <LinkButton
+              href={`#${idOf(result.next.to)}`}
+              variant="primary"
+              size="sm"
+              data-roadmap-jump={result.next.to}
+            >
+              {result.next.label}
+            </LinkButton>
+          )}
+          {mapHref && (
+            <LinkButton
+              href={mapHref}
+              variant="secondary"
+              size="sm"
+              data-roadmap-map
+            >
+              See it on the certification map
+            </LinkButton>
+          )}
+          <LinkButton
+            href={`#${idOf(start)}`}
+            variant="secondary"
+            size="sm"
+            data-roadmap-reset
+          >
+            Start over
+          </LinkButton>
+          {history && (
+            <button
+              type="button"
+              class="roadmap-copy"
+              data-roadmap-copy={idOf(id)}
+            >
+              <Icon name="ph:link" class="size-3.5" aria-hidden="true" />
+              <span data-roadmap-copy-label>Copy link</span>
+            </button>
+          )}
+        </p>
+      </section>
+    );
+  })}
+  <section
+    id={`${prefix}-combined`}
+    class="roadmap-panel"
+    data-roadmap-panel="__combined__"
+    data-kind="result"
+    aria-labelledby={`${prefix}-combined-title`}
+  >
+    <p class="roadmap-kicker roadmap-kicker--result">Your combined roadmap</p>
+    <h2 class="roadmap-heading" tabindex="-1">
+      <span id={`${prefix}-combined-title`} data-combined-title>
+        Recommended certifications for your selections
+      </span>
+    </h2>
+    <div class="roadmap-combined-summaries" data-combined-summaries></div>
+    <div data-combined-stages></div>
+    <div class="mt-3 space-y-3" data-combined-links></div>
+    <p class="roadmap-actions mt-4 flex flex-wrap items-center gap-2">
+      <span class="contents" data-combined-jumps></span>
+      {hasMap && (
+        <LinkButton
+          href={CERTIFICATION_MAP_HREF}
+          variant="secondary"
+          size="sm"
+          data-roadmap-map
+          data-combined-map
+        >
+          See it on the certification map
+        </LinkButton>
+      )}
+      <LinkButton
+        href={`#${idOf(start)}`}
+        variant="secondary"
+        size="sm"
+        data-roadmap-reset
+      >
+        Start over
+      </LinkButton>
+      {history && (
+        <button
+          type="button"
+          class="roadmap-copy"
+          data-roadmap-copy={`${prefix}-combined`}
+        >
+          <Icon name="ph:link" class="size-3.5" aria-hidden="true" />
+          <span data-roadmap-copy-label>Copy link</span>
+        </button>
+      )}
+    </p>
+  </section>
+</div>
+
+<style>
+  .roadmap-panel {
+    display: none;
+    scroll-margin-top: 6rem;
+  }
+  /* Without the script: the section the address points at (or its heading span), else the first question */
+  .roadmap:not([data-enhanced]) .roadmap-panel:is(:target, :has(:target)) {
+    display: block;
+  }
+  .roadmap:not([data-enhanced]):not(
+      :has(.roadmap-panel:is(:target, :has(:target)))
+    )
+    .roadmap-panel[data-start] {
+    display: block;
+  }
+  /* With the script: the section the wizard is on */
+  .roadmap[data-enhanced] .roadmap-panel[data-active] {
+    display: block;
+  }
+  .roadmap-bar,
+  .roadmap:not([data-enhanced]) .roadmap-kicker:not(.roadmap-kicker--result),
+  .roadmap:not([data-enhanced]) .roadmap-copy,
+  .roadmap:not([data-enhanced]) .roadmap-multi-hint,
+  .roadmap:not([data-enhanced]) .roadmap-checkbox,
+  .roadmap:not([data-enhanced]) .roadmap-multi-footer {
+    display: none;
+  }
+  .roadmap[data-enhanced] [data-multi="true"] .roadmap-option-chevron {
+    display: none;
+  }
+  .roadmap[data-enhanced] .roadmap-bar:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    min-height: 2rem;
+  }
+  .roadmap[data-enhanced] .roadmap-restart {
+    display: none;
+  }
+  .roadmap-multi-hint {
+    margin: -0.375rem 0 1rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-muted-foreground);
+  }
+  .roadmap-checkbox {
+    display: inline-grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    border-radius: 0.375rem;
+    border: 1.5px solid var(--color-border-strong);
+    background: var(--color-card);
+    color: var(--color-primary-foreground);
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease;
+  }
+  .roadmap-checkbox-icon {
+    opacity: 0;
+    transition: opacity 120ms ease;
+  }
+  .roadmap-option[data-checked] {
+    border-color: var(--color-primary);
+    background: color-mix(in oklch, var(--color-primary) 7%, var(--color-card));
+  }
+  .roadmap-option[data-checked] .roadmap-checkbox {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+  }
+  .roadmap-option[data-checked] .roadmap-checkbox-icon {
+    opacity: 1;
+  }
+  .roadmap-continue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.25rem;
+    padding: 0 1rem;
+    border-radius: 0.5rem;
+    border: 0;
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      opacity 120ms ease;
+  }
+  .roadmap-continue:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+  }
+  .roadmap-continue:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .roadmap-combined-summaries {
+    display: grid;
+    gap: 0.625rem;
+    margin-bottom: 1.25rem;
+  }
+  .roadmap-combined-summaries :global(.roadmap-combined-item) {
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-card);
+  }
+  .roadmap-combined-summaries :global(.roadmap-combined-item-title) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    margin: 0 0 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-card-foreground);
+  }
+  .roadmap-combined-summaries :global(.roadmap-combined-code) {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.0625rem 0.4375rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-muted);
+    color: var(--color-card-foreground);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .roadmap-combined-summaries :global(.roadmap-combined-item-body) {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-muted-foreground);
+  }
+  .roadmap-back,
+  .roadmap-copy {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.375rem;
+    height: 2rem;
+    padding: 0 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-card);
+    color: var(--color-card-foreground);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .roadmap-back:hover:not(:disabled),
+  .roadmap-copy:hover {
+    background: var(--color-muted);
+  }
+  .roadmap-back:focus-visible,
+  .roadmap-copy:focus-visible,
+  .roadmap-continue:focus-visible,
+  .roadmap-trail :global(.roadmap-trail-step:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  .roadmap-back:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .roadmap-trail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--color-muted-foreground);
+  }
+  .roadmap-trail :global(.roadmap-trail-item) {
+    display: inline-flex;
+    align-items: center;
+  }
+  .roadmap-trail :global(.roadmap-trail-item + .roadmap-trail-item)::before {
+    content: "\203A" / "";
+    margin-right: 0.5rem;
+  }
+  .roadmap-trail :global(.roadmap-trail-step) {
+    padding: 0.125rem 0.375rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease;
+  }
+  .roadmap-trail :global(.roadmap-trail-step:hover) {
+    background: var(--color-muted);
+    color: var(--color-card-foreground);
+    text-decoration: underline;
+  }
+  .roadmap-trail :global(.roadmap-trail-last) {
+    color: var(--color-card-foreground);
+    font-weight: 600;
+  }
+  .roadmap-live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .roadmap-kicker {
+    margin: 0 0 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-muted-foreground);
+  }
+  .roadmap-heading {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    font-weight: 700;
+    outline: none;
+  }
+  .roadmap-help {
+    margin: 0 0 1rem;
+    font-size: 0.875rem;
+    color: var(--color-muted-foreground);
+  }
+  .roadmap-summary {
+    margin: 0 0 1rem;
+    line-height: 1.6;
+  }
+  .roadmap :global(.roadmap-stage + .roadmap-stage) {
+    margin-top: 1rem;
+  }
+  .roadmap :global(.roadmap-stage-label) {
+    margin: 0.75rem 0 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+  }
+  .roadmap :global(.roadmap-tablist) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0.375rem 0 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .roadmap :global(.roadmap-tab) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2rem;
+    padding: 0 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-card);
+    color: var(--color-muted-foreground);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      color 120ms ease;
+  }
+  .roadmap :global(.roadmap-tab:hover) {
+    background: var(--color-muted);
+    color: var(--color-card-foreground);
+  }
+  .roadmap :global(.roadmap-tab[aria-selected="true"]) {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+  .roadmap :global(.roadmap-tab:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  .roadmap :global(.roadmap-tabpanel[hidden]) {
+    display: none;
+  }
+  .roadmap :global(.roadmap-next-summary) {
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-muted-foreground);
+  }
+  .roadmap :global(.roadmap-next-fallback) {
+    margin: 0.75rem 0 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-card-foreground);
+  }
+  .roadmap[data-enhanced] :global(.roadmap-next-fallback) {
+    display: none;
+  }
+  .roadmap:not([data-enhanced]) :global(.roadmap-tablist) {
+    display: none;
+  }
+  .roadmap:not([data-enhanced]) :global(.roadmap-tabpanel[hidden]) {
+    display: block;
+  }
+  .roadmap-option,
+  .roadmap-option :global(*),
+  .roadmap :global(.docs-link-card),
+  .roadmap :global(.docs-link-card *) {
+    text-decoration: none !important;
+  }
+  @media print {
+    .roadmap-bar,
+    .roadmap-restart,
+    .roadmap-multi-hint,
+    .roadmap-multi-footer,
+    .roadmap :global(.roadmap-tablist),
+    .roadmap-actions {
+      display: none !important;
+    }
+    .roadmap :global(.roadmap-tabpanel[hidden]),
+    .roadmap :global(.roadmap-next-fallback) {
+      display: block !important;
+    }
+  }
+</style>
+
+<script>
+  // The wizard. Single-choice questions advance in one click; multi-choice questions (`[data-multi="true"]`) let
+  // the visitor check one or more options, queue any follow-up questions in order, and merge multiple results into a
+  // deduplicated combined roadmap (`__combined__`). Pure navigation and merging helpers live in
+  // src/utils/cert-roadmap-nav.mjs, which has unit tests.
+  import {
+    COMBINED_PANEL_ID,
+    buildNextStepTabs,
+    buildPrerequisiteGroups,
+    combinedLabels,
+    idFromHash,
+    mergeResultSpecs,
+    nextWizardState,
+    resultsFromHash,
+    toggleSelection,
+    trailTo,
+    validFrames,
+    visitedStepsForResults,
+  } from "../utils/cert-roadmap-nav.mjs";
+
+  type Frame = {
+    current: string;
+    queue: string[];
+    results: string[];
+    visitedSteps: string[];
+    selected: number[];
+    label: string;
+  };
+  type Saved = {
+    roadmap: string;
+    frames?: Frame[];
+    pushed: boolean;
+  };
+  type Tier =
+    "fundamentals" | "business" | "associate" | "expert" | "specialty";
+
+  function setup(root: HTMLElement) {
+    const prefix = root.dataset.prefix ?? "roadmap";
+    const start = root.dataset.start ?? "";
+    const useHistory = root.dataset.history === "true";
+    const readData = <T,>(text: string | undefined, fallback: T): T => {
+      try {
+        return JSON.parse(text ?? "") as T;
+      } catch {
+        return fallback;
+      }
+    };
+    const prereqsData = readData<
+      Record<
+        string,
+        {
+          certTitle?: string;
+          kind: "exam" | "certification";
+          hubExams: string[];
+          otherNote?: string;
+          single?: boolean;
+        }
+      >
+    >(root.dataset.prereqs, {});
+    const nextStepsData = readData<
+      Record<
+        string,
+        {
+          label?: string;
+          summary: string;
+          exams: string[];
+          after?: { label: string; summary?: string; exams: string[] }[];
+          to?: { label: string; step: string };
+        }
+      >
+    >(root.dataset.nextSteps, {});
+    const tiersData = readData<Record<string, Tier>>(root.dataset.tiers, {});
+    const panels = new Map<string, HTMLElement>();
+    const stepIds = new Set<string>();
+    const resultIds = new Set<string>();
+    root
+      .querySelectorAll<HTMLElement>("[data-roadmap-panel]")
+      .forEach((panel) => {
+        const id = panel.dataset.roadmapPanel ?? "";
+        panels.set(id, panel);
+        if (panel.dataset.kind === "step") stepIds.add(id);
+        else if (id !== COMBINED_PANEL_ID) resultIds.add(id);
+      });
+    if (!stepIds.has(start)) return;
+
+    // Index exam card templates and result metadata directly from the server-rendered DOM.
+    const examCardTemplates = new Map<string, HTMLElement>();
+    const resultSpecs = new Map<
+      string,
+      {
+        title: string;
+        summary: string;
+        heldExam?: string;
+        exams: { code: string; role: string }[];
+        link?: { label: string; href: string };
+        linkNode?: HTMLElement;
+        next?: { label: string; to: string };
+        jumpNode?: HTMLElement;
+      }
+    >();
+
+    resultIds.forEach((id) => {
+      const panel = panels.get(id);
+      if (!panel) return;
+      const title =
+        panel.querySelector(".roadmap-heading")?.textContent?.trim() ?? id;
+      const summary =
+        panel.querySelector(".roadmap-summary")?.textContent?.trim() ?? "";
+      const heldExam = panel.dataset.heldExam || undefined;
+      const declaredExams = (panel.dataset.resultExams ?? "")
+        .split(",")
+        .filter(Boolean)
+        .map((pair) => {
+          const [code, role] = pair.split(":");
+          return { code, role: role || "start" };
+        });
+      const domExams: { code: string; role: string }[] = [];
+      panel
+        .querySelectorAll<HTMLElement>("[data-exam-card]")
+        .forEach((card) => {
+          const code = card.dataset.examCard ?? "";
+          const role = card.dataset.examRole ?? "start";
+          if (code) {
+            if (!card.closest("[data-next-panel], [data-prereq-panel]"))
+              domExams.push({ code, role });
+            if (!examCardTemplates.has(code)) examCardTemplates.set(code, card);
+          }
+        });
+      const exams = declaredExams.length > 0 ? declaredExams : domExams;
+      const linkWrap = panel.querySelector<HTMLElement>("[data-result-link]");
+      const linkAnchor = linkWrap?.querySelector<HTMLAnchorElement>("a[href]");
+      const jumpBtn = panel.querySelector<HTMLElement>(
+        ".roadmap-actions [data-roadmap-jump]",
+      );
+      resultSpecs.set(id, {
+        title,
+        summary,
+        ...(heldExam ? { heldExam } : {}),
+        exams,
+        ...(linkAnchor
+          ? {
+              link: {
+                label: linkAnchor.textContent?.trim() ?? "",
+                href: linkAnchor.getAttribute("href") ?? "",
+              },
+              linkNode: linkWrap ?? undefined,
+            }
+          : {}),
+        ...(jumpBtn
+          ? {
+              next: {
+                label: (jumpBtn.textContent ?? "").replace(/\s+/g, " ").trim(),
+                to: jumpBtn.dataset.roadmapJump ?? "",
+              },
+              jumpNode: jumpBtn,
+            }
+          : {}),
+      });
+    });
+
+    // Enhance multi-select options with checkbox ARIA semantics and build shortest-path edges.
+    const edges = new Map<string, { to: string; label: string }[]>();
+    const exclusiveByStep = new Map<string, Set<number>>();
+    panels.forEach((panel, id) => {
+      const answers = [
+        ...panel.querySelectorAll<HTMLElement>("[data-roadmap-answer]"),
+      ];
+      if (panel.dataset.multi === "true") {
+        const exc = new Set<number>();
+        answers.forEach((answer, idx) => {
+          answer.setAttribute("role", "checkbox");
+          answer.setAttribute("aria-checked", "false");
+          if (answer.dataset.exclusive === "true") exc.add(idx);
+        });
+        exclusiveByStep.set(id, exc);
+      }
+      const answerEdges = answers.map((answer) => ({
+        to: answer.dataset.roadmapAnswer ?? "",
+        label: answer.dataset.label ?? "",
+      }));
+      const jumpEdges = [
+        ...panel.querySelectorAll<HTMLElement>("[data-roadmap-jump]"),
+      ].map((jump) => ({
+        to: jump.dataset.roadmapJump ?? "",
+        label: (jump.textContent ?? "").replace(/\s+/g, " ").trim(),
+      }));
+      edges.set(id, [...answerEdges, ...jumpEdges]);
+    });
+
+    const knownSingle = new Set([...stepIds, ...resultIds]);
+    const framesFromTarget = (target: string): Frame[] => {
+      const trail = trailTo(edges, start, target, knownSingle);
+      const visited: string[] = [];
+      return trail.map((item) => {
+        if (stepIds.has(item.id)) visited.push(item.id);
+        return {
+          current: item.id,
+          queue: [],
+          results: resultIds.has(item.id) ? [item.id] : [],
+          visitedSteps: [...visited],
+          selected: [],
+          label: item.label,
+        };
+      });
+    };
+    const framesFromResults = (ids: string[]): Frame[] => [
+      {
+        current: start,
+        queue: [],
+        results: [],
+        visitedSteps: [start],
+        selected: [],
+        label: "",
+      },
+      {
+        current: COMBINED_PANEL_ID,
+        queue: [],
+        results: ids,
+        visitedSteps: visitedStepsForResults(
+          edges,
+          start,
+          ids,
+          knownSingle,
+          stepIds,
+        ),
+        selected: [],
+        label: `${ids.length} selections`,
+      },
+    ];
+
+    const barWrap = root.querySelector<HTMLElement>("[data-roadmap-bar]");
+    const bar = root.querySelector<HTMLElement>("[data-roadmap-trail]");
+    const back = root.querySelector<HTMLButtonElement>("[data-roadmap-back]");
+    const live = root.querySelector<HTMLElement>("[data-roadmap-live]");
+    const combinedPanel = panels.get(COMBINED_PANEL_ID);
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    const initialFrame = (): Frame => ({
+      current: start,
+      queue: [],
+      results: [],
+      visitedSteps: [start],
+      selected: [],
+      label: "",
+    });
+    let frames: Frame[] = [initialFrame()];
+    let pushed = false;
+    let focusAfterPop = false;
+    let copyResetTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const syncMultiControls = (panel: HTMLElement, selected: number[]) => {
+      if (panel.dataset.multi !== "true") return;
+      const selSet = new Set(selected);
+      panel
+        .querySelectorAll<HTMLElement>("[data-roadmap-answer]")
+        .forEach((opt, idx) => {
+          if (selSet.has(idx)) {
+            opt.setAttribute("data-checked", "");
+            opt.setAttribute("aria-checked", "true");
+          } else {
+            opt.removeAttribute("data-checked");
+            opt.setAttribute("aria-checked", "false");
+          }
+        });
+      const cont = panel.querySelector<HTMLButtonElement>(
+        "[data-roadmap-continue]",
+      );
+      if (cont) {
+        cont.disabled = selected.length === 0;
+        cont.textContent =
+          selected.length > 1
+            ? `Continue (${selected.length} selected)`
+            : "Continue";
+      }
+    };
+
+    const renderCombined = (frame: Frame) => {
+      if (!combinedPanel) return;
+      const merged = mergeResultSpecs(frame.results, resultSpecs, {
+        visitedSteps: frame.visitedSteps,
+        nextSteps: nextStepsData,
+        tiers: tiersData,
+        prereqs: prereqsData,
+      });
+      const summariesEl = combinedPanel.querySelector<HTMLElement>(
+        "[data-combined-summaries]",
+      );
+      if (summariesEl) {
+        summariesEl.replaceChildren(
+          ...merged.items.map((item) => {
+            const box = document.createElement("div");
+            box.className = "roadmap-combined-item";
+            const h = document.createElement("p");
+            h.className = "roadmap-combined-item-title";
+            for (const code of item.codes ?? []) {
+              const badge = document.createElement("span");
+              badge.className = "roadmap-combined-code";
+              badge.textContent = code;
+              h.appendChild(badge);
+            }
+            const titleText = document.createElement("span");
+            titleText.textContent = item.title;
+            h.appendChild(titleText);
+            const p = document.createElement("p");
+            p.className = "roadmap-combined-item-body";
+            p.textContent = item.summary;
+            box.append(h, p);
+            return box;
+          }),
+        );
+      }
+
+      const stagesEl = combinedPanel.querySelector<HTMLElement>(
+        "[data-combined-stages]",
+      );
+      const coreCodes = merged.exams
+        .filter((e) => e.role === "start")
+        .map((e) => e.code);
+      const prereqGroups = buildPrerequisiteGroups(
+        coreCodes,
+        prereqsData,
+        merged.heldCodes,
+      );
+      const prereqExams = prereqGroups.flatMap((g) => g.exams);
+      const nextTabs = buildNextStepTabs(
+        coreCodes,
+        new Set([...merged.heldCodes, ...coreCodes, ...prereqExams]),
+        nextStepsData,
+        {
+          visitedSteps: frame.visitedSteps,
+          heldCodes: merged.heldCodes,
+          tiers: tiersData,
+        },
+      );
+      const shownElsewhere = new Set([
+        ...prereqExams,
+        ...nextTabs.flatMap((t) => [
+          ...t.exams,
+          ...(t.after ?? []).flatMap((group) => group.exams),
+        ]),
+      ]);
+      const tabJumpSteps = new Set(
+        nextTabs.map((t) => t.to?.step).filter(Boolean),
+      );
+      const optionalCodes = merged.exams
+        .filter((e) => e.role === "optional" && !shownElsewhere.has(e.code))
+        .map((e) => e.code);
+      const labels = combinedLabels(merged, coreCodes.length);
+      const titleEl = combinedPanel.querySelector<HTMLElement>(
+        "[data-combined-title]",
+      );
+      if (titleEl) titleEl.textContent = labels.heading;
+
+      if (stagesEl) {
+        const cardGrid = (codes: string[], role: "start" | "optional") => {
+          const grid = document.createElement("div");
+          grid.className =
+            "not-prose my-2.5 grid grid-cols-1 gap-4 sm:grid-cols-2 [&>*]:my-0";
+          for (const code of codes) {
+            const card = examCardTemplates.get(code)?.cloneNode(true);
+            if (!(card instanceof HTMLElement)) continue;
+            card.dataset.examRole = role;
+            grid.appendChild(card);
+          }
+          return grid;
+        };
+        const examStage = (
+          label: string,
+          codes: string[],
+          role: "start" | "optional",
+        ) => {
+          const stageDiv = document.createElement("div");
+          stageDiv.className = "roadmap-stage";
+          const labelP = document.createElement("p");
+          labelP.className = "roadmap-stage-label";
+          labelP.textContent = label;
+          stageDiv.append(labelP, cardGrid(codes, role));
+          return stageDiv;
+        };
+
+        // The exams to take, what an Expert among them asks for, then what is optional.
+        const stageNodes: HTMLElement[] = [];
+        if (coreCodes.length > 0)
+          stageNodes.push(examStage(labels.core, coreCodes, "start"));
+        for (const prereq of prereqGroups) {
+          const pStage = document.createElement("div");
+          pStage.className = "roadmap-stage roadmap-prereqs";
+          pStage.dataset.prereqPanel = prereq.expert;
+          const pLabel = document.createElement("p");
+          pLabel.className = "roadmap-stage-label";
+          pLabel.textContent = prereq.label;
+          const pSum = document.createElement("p");
+          pSum.className = "roadmap-next-summary";
+          pSum.textContent = prereq.summary;
+          pStage.append(pLabel, pSum);
+          if (prereq.exams.length > 0)
+            pStage.appendChild(cardGrid(prereq.exams, "optional"));
+          if (prereq.otherNote) {
+            const noteP = document.createElement("p");
+            noteP.className = "roadmap-next-summary mt-2";
+            noteP.textContent = prereq.otherNote;
+            pStage.appendChild(noteP);
+          }
+          stageNodes.push(pStage);
+        }
+        if (optionalCodes.length > 0)
+          stageNodes.push(
+            examStage(
+              optionalCodes.length === 1
+                ? "Optional next step"
+                : "Optional next steps",
+              optionalCodes,
+              "optional",
+            ),
+          );
+
+        if (nextTabs.length > 0) {
+          const hasMultipleTabs = nextTabs.length > 1;
+          const tabsStage = document.createElement("div");
+          tabsStage.className = "roadmap-stage roadmap-next-tabs";
+          tabsStage.setAttribute("data-next-tabs", "");
+          const labelP = document.createElement("p");
+          labelP.className = "roadmap-stage-label";
+          labelP.textContent = hasMultipleTabs
+            ? "Next steps by exam"
+            : `Next steps after ${nextTabs[0].code}`;
+          const tablist = hasMultipleTabs
+            ? document.createElement("div")
+            : null;
+          if (tablist) {
+            tablist.className = "--prevent-on-load-init roadmap-tablist";
+            tablist.setAttribute("role", "tablist");
+            tablist.setAttribute("aria-label", "Next steps by exam");
+            tablist.setAttribute("data-next-tablist", "");
+          }
+
+          const tabPanels: HTMLElement[] = [];
+          nextTabs.forEach((tab, tIdx) => {
+            const codeSlug = tab.code.toLowerCase();
+            const tabId = `${prefix}-combined-ntab-${codeSlug}`;
+            const panelId = `${prefix}-combined-npanel-${codeSlug}`;
+            if (tablist) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "roadmap-tab";
+              btn.id = tabId;
+              btn.setAttribute("role", "tab");
+              btn.setAttribute("aria-controls", panelId);
+              btn.setAttribute("aria-selected", tIdx === 0 ? "true" : "false");
+              btn.tabIndex = tIdx === 0 ? 0 : -1;
+              btn.dataset.nextTab = tab.code;
+              btn.textContent = tab.code;
+              tablist.appendChild(btn);
+            }
+
+            const tPanel = document.createElement("div");
+            tPanel.className = "roadmap-tabpanel";
+            if (hasMultipleTabs) {
+              tPanel.id = panelId;
+              tPanel.setAttribute("role", "tabpanel");
+              tPanel.setAttribute("aria-labelledby", tabId);
+            }
+            tPanel.dataset.nextPanel = tab.code;
+            tPanel.hidden = tIdx !== 0;
+
+            if (tab.label) {
+              const stageLabelP = document.createElement("p");
+              stageLabelP.className = "roadmap-stage-label";
+              stageLabelP.textContent = tab.label;
+              tPanel.appendChild(stageLabelP);
+            }
+
+            if (tab.summary) {
+              const sumP = document.createElement("p");
+              sumP.className = "roadmap-next-summary";
+              sumP.textContent = tab.summary;
+              tPanel.appendChild(sumP);
+            }
+
+            if (tab.exams.length > 0)
+              tPanel.appendChild(cardGrid(tab.exams, "optional"));
+
+            for (const group of tab.after ?? []) {
+              if (group.exams.length === 0) continue;
+              const afterStage = document.createElement("div");
+              afterStage.className = "roadmap-stage";
+              const afterLabel = document.createElement("p");
+              afterLabel.className = "roadmap-stage-label";
+              afterLabel.textContent = group.label;
+              afterStage.appendChild(afterLabel);
+              if (group.summary) {
+                const afterSum = document.createElement("p");
+                afterSum.className = "roadmap-next-summary";
+                afterSum.textContent = group.summary;
+                afterStage.appendChild(afterSum);
+              }
+              afterStage.appendChild(cardGrid(group.exams, "optional"));
+              tPanel.appendChild(afterStage);
+            }
+
+            if (tab.to) {
+              const jumpWrap = document.createElement("p");
+              jumpWrap.className = "mt-2";
+              const jumpA = document.createElement("a");
+              jumpA.href = `#${prefix}-${tab.to.step}`;
+              jumpA.dataset.roadmapJump = tab.to.step;
+              jumpA.className =
+                "group not-prose inline-flex h-8 max-w-full min-w-0 items-center justify-center gap-1 rounded-lg border border-border bg-card px-3 text-center text-xs font-medium text-card-foreground no-underline shadow-sm transition hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2";
+              jumpA.textContent = tab.to.label;
+              jumpWrap.appendChild(jumpA);
+              tPanel.appendChild(jumpWrap);
+            }
+            tabPanels.push(tPanel);
+          });
+
+          if (tablist) tabsStage.append(labelP, tablist, ...tabPanels);
+          else tabsStage.append(labelP, ...tabPanels);
+          stageNodes.push(tabsStage);
+        }
+
+        stagesEl.replaceChildren(...stageNodes);
+      }
+
+      // The links and the buttons of the merged result (mergeResultSpecs decides which ones are left), each as
+      // the node its own result panel renders, or as a copy of another one with its text and address swapped.
+      const linksEl = combinedPanel.querySelector<HTMLElement>(
+        "[data-combined-links]",
+      );
+      if (linksEl) {
+        const ownLinks = new Map<string, HTMLElement>();
+        for (const id of frame.results) {
+          const spec = resultSpecs.get(id);
+          if (spec?.link && spec.linkNode && !ownLinks.has(spec.link.href))
+            ownLinks.set(spec.link.href, spec.linkNode);
+        }
+        const fallbackLinkTpl =
+          root.querySelector<HTMLElement>("[data-result-link]");
+        const linkNodes: Node[] = [];
+        for (const link of merged.links) {
+          const own = ownLinks.get(link.href);
+          const template = own ?? fallbackLinkTpl;
+          if (!template) continue;
+          const clone = template.cloneNode(true) as HTMLElement;
+          clone.className = "";
+          if (!own) {
+            const anchor = clone.querySelector<HTMLAnchorElement>("a[href]");
+            const titleSpan =
+              clone.querySelector<HTMLElement>(".font-semibold");
+            if (anchor) anchor.href = link.href;
+            if (titleSpan) titleSpan.textContent = link.label;
+          }
+          linkNodes.push(clone);
+        }
+        linksEl.replaceChildren(...linkNodes);
+      }
+
+      const jumpsEl = combinedPanel.querySelector<HTMLElement>(
+        "[data-combined-jumps]",
+      );
+      if (jumpsEl) {
+        const ownJumps = new Map<string, HTMLElement>();
+        for (const id of frame.results) {
+          const spec = resultSpecs.get(id);
+          if (spec?.next && spec.jumpNode && !ownJumps.has(spec.next.to))
+            ownJumps.set(spec.next.to, spec.jumpNode);
+        }
+        const fallbackJumpTpl = root.querySelector<HTMLAnchorElement>(
+          ".roadmap-actions [data-roadmap-jump]",
+        );
+        const jumpNodes: Node[] = [];
+        for (const jump of merged.jumps) {
+          // a tab above already has the button to this question, or the page has no such question
+          if (tabJumpSteps.has(jump.to) || !stepIds.has(jump.to)) continue;
+          const own = ownJumps.get(jump.to);
+          const template = own ?? fallbackJumpTpl;
+          if (!template) continue;
+          const clone = template.cloneNode(true) as HTMLAnchorElement;
+          if (!own) {
+            clone.href = `#${prefix}-${jump.to}`;
+            clone.dataset.roadmapJump = jump.to;
+            clone.textContent = jump.label;
+          }
+          jumpNodes.push(clone);
+        }
+        jumpsEl.replaceChildren(...jumpNodes);
+      }
+      // The certification map with the exams this selection comes to planned on it: the merged core exams,
+      // so nothing the visitor holds and nothing that only one of the results would have started with. What
+      // the visitor holds goes along as held=, so the map marks it as earned instead of missing.
+      const mapLink = combinedPanel.querySelector<HTMLAnchorElement>(
+        "[data-combined-map]",
+      );
+      if (mapLink) {
+        const url = new URL(mapLink.getAttribute("href") ?? "", location.href);
+        const heldCodes = [...merged.heldCodes].sort();
+        url.search = coreCodes.length
+          ? `?exams=${coreCodes.join(",")}${heldCodes.length ? `&held=${heldCodes.join(",")}` : ""}`
+          : "";
+        mapLink.href = `${url.pathname}${url.search}`;
+        mapLink.hidden = coreCodes.length === 0;
+      }
+
+      const copyBtn = combinedPanel.querySelector<HTMLElement>(
+        "[data-roadmap-copy]",
+      );
+      if (copyBtn) {
+        copyBtn.dataset.roadmapCopy = `${prefix}-${frame.results.join("+")}`;
+      }
+    };
+
+    const render = (focus: boolean, announce = false, defer = false) => {
+      const activeFrame = frames[frames.length - 1];
+      const current = activeFrame.current;
+      const panel = panels.get(current);
+      if (!panel) return;
+      if (current === COMBINED_PANEL_ID) renderCombined(activeFrame);
+
+      panels.forEach((other, id) => {
+        if (id === current) other.setAttribute("data-active", "");
+        else other.removeAttribute("data-active");
+      });
+      syncMultiControls(panel, activeFrame.selected);
+
+      const stepCount = frames.filter(
+        (item) => panels.get(item.current)?.dataset.kind === "step",
+      ).length;
+      const kicker = panel.querySelector<HTMLElement>(
+        ".roadmap-kicker:not(.roadmap-kicker--result)",
+      );
+      if (kicker) {
+        const queued = activeFrame.queue.length;
+        kicker.textContent =
+          queued > 0
+            ? `Question ${stepCount} · ${queued} follow-up${queued === 1 ? "" : "s"} queued`
+            : `Question ${stepCount}`;
+      }
+      if (barWrap) barWrap.hidden = frames.length < 2;
+      if (back) back.disabled = frames.length < 2;
+      if (bar) {
+        const answered: { index: number; label: string }[] = [];
+        for (let i = 1; i < frames.length; i++) {
+          if (frames[i].label)
+            answered.push({ index: i, label: frames[i].label });
+        }
+        bar.replaceChildren(
+          ...answered.map((item, pos) => {
+            const wrapper = document.createElement("span");
+            wrapper.className = "roadmap-trail-item";
+            wrapper.setAttribute("role", "listitem");
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className =
+              pos === answered.length - 1
+                ? "roadmap-trail-step roadmap-trail-last"
+                : "roadmap-trail-step";
+            btn.dataset.roadmapRewind = String(item.index);
+            btn.setAttribute("aria-label", `Change answer: ${item.label}`);
+            btn.textContent = item.label;
+            wrapper.appendChild(btn);
+            return wrapper;
+          }),
+        );
+      }
+      const heading = panel.querySelector<HTMLElement>(".roadmap-heading");
+      if (live)
+        live.textContent =
+          announce && heading ? (heading.textContent ?? "") : "";
+      if (focus && heading) {
+        if (defer) setTimeout(() => heading.focus({ preventScroll: true }), 0);
+        else heading.focus({ preventScroll: true });
+        const top = root.getBoundingClientRect().top;
+        if (top < 0 || top > window.innerHeight * 0.5)
+          root.scrollIntoView({
+            block: "start",
+            behavior: reduceMotion ? "auto" : "smooth",
+          });
+      }
+    };
+
+    const storageKey = `msfthub:roadmap:${location.pathname}:${prefix}`;
+    const saveSessionFrames = () => {
+      if (!useHistory) return;
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(frames));
+      } catch {}
+    };
+    const readSessionFrames = (): Frame[] | null => {
+      if (!useHistory) return null;
+      try {
+        const raw = sessionStorage.getItem(storageKey);
+        if (!raw) return null;
+        return validFrames(JSON.parse(raw), start, knownSingle, resultIds);
+      } catch {
+        return null;
+      }
+    };
+
+    const currentHash = () => {
+      const activeFrame = frames[frames.length - 1];
+      return activeFrame.current === COMBINED_PANEL_ID
+        ? `#${prefix}-${activeFrame.results.join("+")}`
+        : `#${prefix}-${activeFrame.current}`;
+    };
+
+    const writeHistory = (mode: "push" | "replace") => {
+      if (!useHistory) return;
+      const hash = currentHash();
+      if (mode === "push") {
+        pushed = true;
+        history.pushState(
+          { roadmap: prefix, frames, pushed } as Saved,
+          "",
+          hash,
+        );
+      } else {
+        const was = (history.state as Saved | null)?.pushed === true;
+        history.replaceState(
+          { roadmap: prefix, frames, pushed: was } as Saved,
+          "",
+          hash,
+        );
+      }
+      saveSessionFrames();
+    };
+
+    const commitTargets = (targets: string[], labels: string[]) => {
+      if (targets.length === 0) return;
+      const activeFrame = frames[frames.length - 1];
+      if (
+        targets.length === 1 &&
+        activeFrame.queue.length === 0 &&
+        (activeFrame.results.length === 0 || !stepIds.has(activeFrame.current))
+      ) {
+        const existing = frames.findIndex((f) => f.current === targets[0]);
+        if (existing >= 0) {
+          frames = frames.slice(0, existing + 1);
+          writeHistory("push");
+          render(true);
+          return;
+        }
+      }
+      const summaryLabel =
+        labels.length <= 2
+          ? labels.join(" + ")
+          : `${labels[0]} + ${labels.length - 1} more`;
+      const next = nextWizardState(activeFrame, targets, stepIds, resultIds);
+      if (next === activeFrame) return;
+      frames = [
+        ...frames,
+        {
+          ...next,
+          selected: [],
+          label: summaryLabel,
+        },
+      ];
+      writeHistory("push");
+      render(true);
+    };
+
+    const toggleMultiOption = (panel: HTMLElement, optionEl: HTMLElement) => {
+      const activeFrame = frames[frames.length - 1];
+      const stepId = panel.dataset.roadmapPanel ?? "";
+      const idx = Number(optionEl.dataset.optionIndex);
+      if (!Number.isInteger(idx)) return;
+      const exc = exclusiveByStep.get(stepId) ?? new Set<number>();
+      activeFrame.selected = toggleSelection(activeFrame.selected, idx, exc);
+      syncMultiControls(panel, activeFrame.selected);
+      writeHistory("replace");
+    };
+
+    const submitMultiStep = (panel: HTMLElement) => {
+      const activeFrame = frames[frames.length - 1];
+      if (activeFrame.selected.length === 0) return;
+      const options = [
+        ...panel.querySelectorAll<HTMLElement>("[data-roadmap-answer]"),
+      ];
+      const targets: string[] = [];
+      const labels: string[] = [];
+      for (const idx of activeFrame.selected) {
+        const opt = options[idx];
+        if (!opt) continue;
+        targets.push(opt.dataset.roadmapAnswer ?? "");
+        labels.push(opt.dataset.label ?? "");
+      }
+      commitTargets(targets, labels);
+    };
+
+    const rewind = (index: number) => {
+      if (!Number.isInteger(index) || index < 1 || index >= frames.length)
+        return;
+      frames = frames.slice(0, index);
+      writeHistory("push");
+      render(true);
+    };
+    const reset = () => {
+      frames = [initialFrame()];
+      writeHistory("push");
+      render(true);
+    };
+    const goBack = () => {
+      if (frames.length < 2) return;
+      if (useHistory && (history.state as Saved | null)?.pushed) {
+        focusAfterPop = true;
+        history.back();
+        return;
+      }
+      frames = frames.slice(0, -1);
+      writeHistory("replace");
+      render(true);
+    };
+
+    const activateNextTab = (
+      tabsRoot: HTMLElement,
+      code: string,
+      moveFocus = false,
+    ) => {
+      const tabs = [
+        ...tabsRoot.querySelectorAll<HTMLButtonElement>("[data-next-tab]"),
+      ];
+      tabs.forEach((tab) => {
+        const active = tab.dataset.nextTab === code;
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.tabIndex = active ? 0 : -1;
+        if (active && moveFocus) tab.focus();
+      });
+      tabsRoot
+        .querySelectorAll<HTMLElement>("[data-next-panel]")
+        .forEach((panelEl) => {
+          panelEl.hidden = panelEl.dataset.nextPanel !== code;
+        });
+    };
+
+    root.addEventListener("keydown", (event) => {
+      const target = event.target as Element | null;
+      const tabBtn = target?.closest<HTMLButtonElement>("[data-next-tab]");
+      if (
+        tabBtn &&
+        ["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)
+      ) {
+        const tabsRoot = tabBtn.closest<HTMLElement>("[data-next-tabs]");
+        if (!tabsRoot) return;
+        const tabs = [
+          ...tabsRoot.querySelectorAll<HTMLButtonElement>("[data-next-tab]"),
+        ];
+        const idx = tabs.indexOf(tabBtn);
+        if (idx < 0 || tabs.length < 2) return;
+        event.preventDefault();
+        const nextIdx =
+          event.key === "Home"
+            ? 0
+            : event.key === "End"
+              ? tabs.length - 1
+              : event.key === "ArrowRight"
+                ? (idx + 1) % tabs.length
+                : (idx - 1 + tabs.length) % tabs.length;
+        const nextTab = tabs[nextIdx];
+        if (nextTab?.dataset.nextTab)
+          activateNextTab(tabsRoot, nextTab.dataset.nextTab, true);
+        return;
+      }
+      if (event.key !== " ") return;
+      const answer = target?.closest<HTMLElement>("[data-roadmap-answer]");
+      const panel = answer?.closest<HTMLElement>("[data-roadmap-panel]");
+      if (answer && panel?.dataset.multi === "true") {
+        event.preventDefault();
+        toggleMultiOption(panel, answer);
+      }
+    });
+
+    root.addEventListener("click", (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      const target = event.target as Element | null;
+      const nextTab = target?.closest<HTMLButtonElement>("[data-next-tab]");
+      if (nextTab) {
+        event.preventDefault();
+        const tabsRoot = nextTab.closest<HTMLElement>("[data-next-tabs]");
+        if (tabsRoot && nextTab.dataset.nextTab)
+          activateNextTab(tabsRoot, nextTab.dataset.nextTab);
+        return;
+      }
+      const answer = target?.closest<HTMLElement>("[data-roadmap-answer]");
+      const cont = target?.closest<HTMLElement>("[data-roadmap-continue]");
+      const restart = target?.closest<HTMLElement>("[data-roadmap-reset]");
+      const next = target?.closest<HTMLElement>("[data-roadmap-jump]");
+      const chip = target?.closest<HTMLElement>("[data-roadmap-rewind]");
+      const copy = target?.closest<HTMLElement>("[data-roadmap-copy]");
+      if (answer) {
+        event.preventDefault();
+        const panel = answer.closest<HTMLElement>("[data-roadmap-panel]");
+        if (panel?.dataset.multi === "true") {
+          toggleMultiOption(panel, answer);
+        } else {
+          commitTargets(
+            [answer.dataset.roadmapAnswer ?? ""],
+            [answer.dataset.label ?? ""],
+          );
+        }
+      } else if (cont) {
+        event.preventDefault();
+        const panel = cont.closest<HTMLElement>("[data-roadmap-panel]");
+        if (panel) submitMultiStep(panel);
+      } else if (restart) {
+        event.preventDefault();
+        if (frames.length > 1) reset();
+      } else if (next) {
+        event.preventDefault();
+        const jumpTarget = next.dataset.roadmapJump ?? "";
+        const jumpLabel = (next.textContent ?? "").replace(/\s+/g, " ").trim();
+        commitTargets([jumpTarget], [jumpLabel]);
+      } else if (chip) {
+        event.preventDefault();
+        rewind(Number(chip.dataset.roadmapRewind));
+      } else if (copy) {
+        event.preventDefault();
+        const url = new URL(`#${copy.dataset.roadmapCopy ?? ""}`, location.href)
+          .href;
+        navigator.clipboard?.writeText(url).then(
+          () => {
+            const labelEl = copy.querySelector<HTMLElement>(
+              "[data-roadmap-copy-label]",
+            );
+            if (labelEl) {
+              labelEl.textContent = "Copied";
+              if (copyResetTimer) clearTimeout(copyResetTimer);
+              copyResetTimer = setTimeout(() => {
+                labelEl.textContent = "Copy link";
+              }, 2000);
+            }
+            if (live) live.textContent = "Link copied to clipboard";
+          },
+          () => {},
+        );
+      } else if (target?.closest("[data-roadmap-back]")) {
+        event.preventDefault();
+        goBack();
+      }
+    });
+
+    const framesMatchLocation = (candidate: Frame[] | null): boolean => {
+      if (!candidate || candidate.length === 0) return false;
+      const last = candidate[candidate.length - 1];
+      const multiResults = resultsFromHash(location.hash, prefix, resultIds);
+      if (multiResults) {
+        return (
+          last.current === COMBINED_PANEL_ID &&
+          last.results.length === multiResults.length &&
+          last.results.every((r, idx) => r === multiResults[idx])
+        );
+      }
+      const named = idFromHash(location.hash, prefix, knownSingle);
+      if (named) return last.current === named;
+      if (location.hash === "" || location.hash === "#") {
+        return candidate.length === 1 && last.current === start;
+      }
+      return false;
+    };
+
+    const restoreFromLocation = () => {
+      const multiResults = resultsFromHash(location.hash, prefix, resultIds);
+      if (multiResults) return framesFromResults(multiResults);
+      const named = idFromHash(location.hash, prefix, knownSingle);
+      if (named) return framesFromTarget(named);
+      return null;
+    };
+
+    // The frames of a history entry, if they are for this roadmap and still fit the page.
+    const framesOfState = (state: Saved | null) =>
+      state?.roadmap === prefix
+        ? validFrames(state.frames, start, knownSingle, resultIds)
+        : null;
+
+    if (useHistory) {
+      window.addEventListener("popstate", () => {
+        const state = history.state as Saved | null;
+        const savedFrames = framesOfState(state);
+        const sessionFrames = framesMatchLocation(savedFrames)
+          ? null
+          : readSessionFrames();
+        const fromHash = restoreFromLocation();
+        if (framesMatchLocation(savedFrames) && savedFrames) {
+          frames = savedFrames;
+          pushed = state?.pushed === true;
+        } else if (framesMatchLocation(sessionFrames) && sessionFrames) {
+          frames = sessionFrames;
+          pushed = false;
+        } else if (fromHash) {
+          frames = fromHash;
+          pushed = false;
+        } else if (location.hash === "" || location.hash === "#") {
+          frames = [initialFrame()];
+          pushed = false;
+        } else {
+          return;
+        }
+        saveSessionFrames();
+        const focus = focusAfterPop;
+        focusAfterPop = false;
+        render(focus, !focus, focus);
+      });
+    }
+
+    const initialState = useHistory ? (history.state as Saved | null) : null;
+    const initialHistoryFrames = framesOfState(initialState);
+    const initialSessionFrames = framesMatchLocation(initialHistoryFrames)
+      ? null
+      : readSessionFrames();
+
+    if (framesMatchLocation(initialHistoryFrames) && initialHistoryFrames) {
+      frames = initialHistoryFrames;
+      pushed = initialState?.pushed === true;
+      writeHistory("replace");
+    } else if (
+      framesMatchLocation(initialSessionFrames) &&
+      initialSessionFrames
+    ) {
+      frames = initialSessionFrames;
+      writeHistory("replace");
+    } else {
+      const initialFromHash = restoreFromLocation();
+      if (initialFromHash) {
+        frames = initialFromHash;
+        writeHistory("replace");
+      }
+    }
+    root.setAttribute("data-enhanced", "");
+    render(false);
+  }
+
+  document
+    .querySelectorAll<HTMLElement>("[data-roadmap]")
+    .forEach((root) => setup(root));
+</script>

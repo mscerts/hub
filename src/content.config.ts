@@ -62,6 +62,8 @@ export const collections = {
       next: z.union([z.string(), z.boolean()]).optional(),
       prev: z.union([z.string(), z.boolean()]).optional(),
       tableOfContents: z.boolean().optional(),
+      // The page's own social preview image, a site path (the Certification Map draws its poster).
+      socialImage: z.string().startsWith("/").optional(),
       template: z.enum(["doc", "splash"]).optional(),
       hero: z
         .strictObject({

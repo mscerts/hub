@@ -208,8 +208,8 @@
  * an issue it closes itself so a relapse after that opens one at once.
  *
  * Tracker (src/data_files/learn-exams.json), sorted by code / slug:
- *   { lastSynced, certifications: [{ slug, title, beta, products, exams,
- *     firstSeen, lastSeen }], exams: [{ code, name, beta, betaEvidence,
+ *   { lastSynced, certifications: [{ slug, title, beta, products, type,
+ *     levels, roles, exams, firstSeen, lastSeen }], exams: [{ code, name, beta, betaEvidence,
  *     certifications, products, url, announcements, firstSeen, lastSeen }],
  *     studyGuides: [{ code, name?, headingName?, lastmod, hash, updatedAt,
  *     lastModified?, firstSeen, lastChanged, missing?, lines? }],
@@ -870,6 +870,37 @@ async function mapPool(
 // ---------------------------------------------------------------------------
 // Step 1: the credentials listing
 // ---------------------------------------------------------------------------
+/**
+ * What kind of certification a listing item is, as Learn files it: `type` is
+ * its credential type other than "certification" (role-based, fundamentals,
+ * specialty, business, mos), `levels` its levels (beginner, intermediate,
+ * advanced) and `roles` the job roles it is for, by their display names.
+ * Read by the certification map of the site, not by the monitor's alerts.
+ */
+export function certificationKind(item) {
+  const types = Array.isArray(item?.credential_types)
+    ? item.credential_types
+    : [];
+  const type =
+    types
+      .map((value) => collapse(value).toLowerCase())
+      .find((value) => value && value !== "certification") ?? "";
+  const levels = sortedStrings(
+    (Array.isArray(item?.levels) ? item.levels : []).map((value) =>
+      collapse(value).toLowerCase(),
+    ),
+  ).filter(Boolean);
+  const roles = sortedStrings(
+    (item?.display_roles?.length
+      ? item.display_roles
+      : Array.isArray(item?.roles)
+        ? item.roles
+        : []
+    ).map(collapse),
+  ).filter(Boolean);
+  return { type, levels, roles };
+}
+
 export function parseListing(results) {
   const certifications = [];
   const examinations = [];
@@ -908,6 +939,7 @@ export function parseListing(results) {
         beta,
         products,
         types,
+        ...certificationKind(item),
         examCodes: sortedStrings(examCodes),
       });
     } else if (types.includes("examination")) {
@@ -1291,6 +1323,9 @@ function normalizeCertification(cert, today) {
     title: collapse(cert.title),
     beta: cert.beta === true,
     products: sortedStrings(cert.products ?? []),
+    type: typeof cert.type === "string" ? cert.type : "",
+    levels: sortedStrings(Array.isArray(cert.levels) ? cert.levels : []),
+    roles: sortedStrings(Array.isArray(cert.roles) ? cert.roles : []),
     exams: sortedStrings(cert.exams ?? []),
     firstSeen: cert.firstSeen ?? today,
     lastSeen: cert.lastSeen ?? cert.firstSeen ?? today,
@@ -1473,6 +1508,9 @@ export function buildScan({
       beta,
       products: item.products,
       types: item.types,
+      type: item.type ?? "",
+      levels: item.levels ?? [],
+      roles: item.roles ?? [],
       exams: codes,
       pageRead: Boolean(page),
     });
@@ -1632,6 +1670,14 @@ export function mergeTracker(previous, scan, today) {
       title: seen.title,
       beta: seen.beta,
       products: sortedStrings(seen.products),
+      // An item that came without them (an older listing shape) keeps what was known.
+      type: seen.type || before?.type || "",
+      levels: seen.levels?.length
+        ? sortedStrings(seen.levels)
+        : (before?.levels ?? []),
+      roles: seen.roles?.length
+        ? sortedStrings(seen.roles)
+        : (before?.roles ?? []),
       exams: sortedStrings(seen.exams),
       firstSeen: before?.firstSeen ?? today,
       lastSeen: today,

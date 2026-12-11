@@ -13,10 +13,19 @@ import {
   productsForExam,
   readProducts,
 } from "../../src/utils/measureup-bundles.mjs";
+import {
+  describeExam,
+  readRoadmap,
+  roadmapOutline,
+} from "../../src/utils/cert-roadmap.mjs";
+import { loadCertMap } from "../../src/utils/cert-map-data.mjs";
+import { certNextSteps, posterColumn } from "../../src/utils/cert-map.mjs";
+import { certMapOverlay } from "../../src/data_files/cert-map-overlay.mjs";
 import type {
   BlogPost,
   ContentBundle,
   DocPage,
+  MapCertification,
   ResourceLink,
 } from "../src/types.ts";
 
@@ -208,6 +217,29 @@ function examCodeOfSlug(slug: string): string | undefined {
     ?.toUpperCase();
 }
 
+/** The certification roadmap component is a decision tree in a data file: the body gets it as a nested list. */
+export function expandCertRoadmap(src: string): string {
+  if (!/<CertRoadmap\b[^>]*\/>/.test(src)) return src;
+  type Item = { text: string; href?: string; children?: Item[] };
+  const lines = (items: Item[], depth: number): string[] =>
+    items.flatMap((item) => [
+      `${"  ".repeat(depth)}- ${item.href ? `[${item.text}](${item.href})` : item.text}`,
+      ...lines(item.children ?? [], depth + 1),
+    ]);
+  const roadmap = readRoadmap(REPO_ROOT);
+  return src.replace(/<CertRoadmap\b([^>]*)\/>/g, (_tag, attrs: string) =>
+    lines(
+      roadmapOutline(
+        roadmap,
+        (code: string) => describeExam(code, REPO_ROOT),
+        /(?:^|\s)start="([^"]*)"/.exec(attrs)?.[1] ?? roadmap.start,
+        REPO_ROOT,
+      ),
+      0,
+    ).join("\n"),
+  );
+}
+
 export function extractLinks(
   rawSrc: string,
   todayIso = new Date().toISOString().slice(0, 10),
@@ -244,9 +276,11 @@ export function cleanDocBody(
   examCode?: string,
 ): string {
   return (
-    expandMeasureUpCard(
-      unwrapActiveCourseVersion(stripComments(rawSrc), todayIso),
-      examCode,
+    expandCertRoadmap(
+      expandMeasureUpCard(
+        unwrapActiveCourseVersion(stripComments(rawSrc), todayIso),
+        examCode,
+      ),
     )
       // Imports are MDX implementation detail, not useful content.
       .replace(/^import\s+.*?;\s*$/gm, "")
@@ -378,6 +412,63 @@ export function buildBlog(): BlogPost[] {
   });
 }
 
+// ─── Certification Map ───────────────────────────────────────────────────────
+
+/**
+ * The certifications of the Certification Map page (src/utils/cert-map.mjs), with their prerequisites,
+ * what they count toward and the Certification Roadmap's next steps (certNextSteps), so an assistant
+ * can answer "what does this need, and what comes after it?" the way the poster does.
+ */
+export function buildCertifications(root = REPO_ROOT): MapCertification[] {
+  const { certifications } = loadCertMap(root);
+  const roadmap = JSON.parse(
+    fs.readFileSync(
+      path.join(root, "src/data_files/cert-roadmap.json"),
+      "utf8",
+    ),
+  );
+  const next = certNextSteps(certifications, roadmap.nextSteps ?? {});
+  const site = (href: string) =>
+    href.startsWith("/") ? `https://msfthub.com${href}` : href;
+  return certifications.map((cert) => ({
+    slug: cert.slug,
+    title: cert.title,
+    name: cert.name,
+    area: cert.area,
+    column: posterColumn(cert, certMapOverlay),
+    tier: cert.tier,
+    retired: Boolean(cert.retired),
+    ...(cert.learnUrl ? { learnUrl: cert.learnUrl } : {}),
+    roles: cert.roles ?? [],
+    exams: cert.exams.map((exam) => ({
+      code: exam.code,
+      name: exam.name,
+      url: site(exam.href),
+      ...(exam.status ? { status: exam.status } : {}),
+      ...(exam.retirementDate ? { retirementDate: exam.retirementDate } : {}),
+      ...(exam.replacementCode
+        ? { replacementCode: exam.replacementCode }
+        : {}),
+    })),
+    prerequisites: [
+      ...new Set(
+        cert.prerequisiteCertifications?.length
+          ? cert.prerequisiteCertifications
+          : cert.prerequisites.flatMap((item) => item.certifications),
+      ),
+    ],
+    prerequisitesAll: Boolean(cert.prerequisiteCertifications?.length),
+    qualifiesToward: cert.qualifiesToward ?? [],
+    replacedBy: cert.replacedBy ?? [],
+    partnerDesignations: cert.partner ?? [],
+    nextSteps: (next[cert.slug] ?? []).map((group) => ({
+      label: group.label,
+      ...(group.summary ? { summary: group.summary } : {}),
+      certifications: group.slugs,
+    })),
+  }));
+}
+
 // ─── Main ────────────────────────────────────────────────────────────────────
 
 if (
@@ -387,6 +478,7 @@ if (
   const bundle: ContentBundle = {
     docs: buildDocs(),
     blog: buildBlog(),
+    certifications: buildCertifications(),
     generatedAt: new Date().toISOString(),
     contentTrust: "untrusted",
   };
@@ -400,6 +492,6 @@ if (
 
   console.log(`✓ content-bundle.json written (${sizeKb} KB)`);
   console.log(
-    `  ${docCount} docs | ${blogCount} blog posts | ${totalLinks} total links`,
+    `  ${docCount} docs | ${blogCount} blog posts | ${totalLinks} total links | ${bundle.certifications?.length ?? 0} certifications`,
   );
 }

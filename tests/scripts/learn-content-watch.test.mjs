@@ -11,7 +11,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import test, { after } from "node:test";
+import { after } from "node:test";
 import {
   asnAddress,
   availabilityDate,
@@ -51,6 +51,10 @@ import {
   rejectFirstPushes,
   runBash,
 } from "./helpers/git-remote.mjs";
+import { concurrentTests } from "./helpers/concurrent-tests.mjs";
+
+// Independent end-to-end tests, run side by side (see the helper).
+const { test, register } = concurrentTests("Learn content watch");
 
 const root = resolve(import.meta.dirname, "../..");
 const script = join(root, "scripts/learn-content-watch.mjs");
@@ -3424,3 +3428,5 @@ test("the Learn Content Watch runbook documents the monitor and the files it own
   }
   assert.doesNotMatch(runbook, INTERNAL_WORDS);
 });
+
+register();

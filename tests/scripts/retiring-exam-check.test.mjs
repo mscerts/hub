@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import test, { after } from "node:test";
+import { after } from "node:test";
 import { pathToFileURL } from "node:url";
 import {
   BUG_LABEL,
@@ -76,6 +76,10 @@ import {
   titleWithCodes,
   updateFailures,
 } from "../../scripts/retiring-exam-check.mjs";
+import { concurrentTests } from "./helpers/concurrent-tests.mjs";
+
+// Independent end-to-end tests, run side by side (see the helper).
+const { test, register } = concurrentTests("retiring exam monitor");
 
 const root = resolve(import.meta.dirname, "../..");
 const script = join(root, "scripts", "retiring-exam-check.mjs");
@@ -4850,3 +4854,5 @@ test("reading a fixture back: the stored rows round-trip through the tracker for
   assert.equal(readFileSync(script, "utf8").includes("readFile("), false);
   assert.equal(typeof readFile, "function");
 });
+
+register();

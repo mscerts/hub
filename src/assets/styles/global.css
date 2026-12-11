@@ -217,6 +217,15 @@ h6 {
   background-color: var(--nb-border-strong);
 }
 
+/* Pointer over the panel: keep the bar visible so it can be grabbed. */
+.subtle-scrollbar:hover {
+  scrollbar-color: var(--nb-border-strong) transparent;
+}
+
+.subtle-scrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: var(--nb-border-strong);
+}
+
 .subtle-scrollbar[data-scrolling="true"]:hover {
   scrollbar-color: var(--nb-info) transparent;
 }

@@ -1,0 +1,1073 @@
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import test from "node:test";
+import { certMapOverlay } from "../../src/data_files/cert-map-overlay.mjs";
+import {
+  AREAS,
+  TIERS,
+  POSTER_COLUMNS,
+  POSTER_ROWS,
+  buildCertMap,
+  buildPoster,
+  orderCell,
+  packTracks,
+  posterColumn,
+  posterRow,
+  posterRowsByExam,
+  certNextSteps,
+  certTier,
+  examHref,
+  partnerDesignations,
+  partnerName,
+  shortTitle,
+} from "../../src/utils/cert-map.mjs";
+import { EXAM_AREAS } from "../../scripts/lib/areas.mjs";
+import { hubPages, loadCertMap } from "../../src/utils/cert-map-data.mjs";
+
+const root = resolve(import.meta.dirname, "../..");
+const readJson = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
+
+const realMap = () => loadCertMap(root);
+
+// --- Rules --------------------------------------------------------------------------------------------------------
+
+test("the tier comes from the overlay, then Learn's type, then its level, then the title", () => {
+  const overlay = { tiers: { forced: "business" } };
+  assert.equal(
+    certTier(
+      { slug: "forced", type: "fundamentals", levels: ["intermediate"] },
+      overlay,
+    ),
+    "business",
+  );
+  assert.equal(
+    certTier({ type: "specialty", levels: ["intermediate"] }),
+    "specialty",
+  );
+  assert.equal(
+    certTier({ type: "business", levels: ["beginner"] }),
+    "business",
+  );
+  assert.equal(
+    certTier({ type: "fundamentals", levels: ["beginner"] }),
+    "fundamentals",
+  );
+  assert.equal(
+    certTier({ type: "role-based", levels: ["advanced"] }),
+    "expert",
+  );
+  assert.equal(
+    certTier({ type: "role-based", levels: ["intermediate"] }),
+    "associate",
+  );
+  // GitHub's certifications are "fundamentals" at the intermediate level on Learn.
+  assert.equal(
+    certTier({ type: "fundamentals", levels: ["intermediate"] }),
+    "associate",
+  );
+  assert.equal(certTier({ type: "mos", levels: ["advanced"] }), "expert");
+  // A tracker without levels: the title decides.
+  assert.equal(
+    certTier({ title: "Microsoft Certified: Azure Fundamentals" }),
+    "fundamentals",
+  );
+  assert.equal(
+    certTier({ title: "Microsoft Certified: DevOps Engineer Expert" }),
+    "expert",
+  );
+  assert.equal(
+    certTier({ title: "Microsoft Certified: Azure Virtual Desktop Specialty" }),
+    "specialty",
+  );
+  assert.equal(
+    certTier({ title: "GitHub Certified: GitHub Copilot" }),
+    "associate",
+  );
+});
+
+test("titles lose their program prefix, and exam links point at the live page or the archive", () => {
+  assert.equal(
+    shortTitle("Microsoft Certified: Azure Administrator Associate"),
+    "Azure Administrator Associate",
+  );
+  assert.equal(
+    shortTitle("GitHub Certified: GitHub Copilot"),
+    "GitHub Copilot",
+  );
+  assert.equal(
+    shortTitle(
+      "Microsoft Office Specialist: Excel Associate (Microsoft 365 Apps)",
+    ),
+    "Excel Associate (Microsoft 365 Apps)",
+  );
+  // A title left with only its level keeps its prefix.
+  assert.equal(
+    shortTitle("Microsoft Office Specialist: Expert (Microsoft 365 Apps)"),
+    "Microsoft Office Specialist: Expert (Microsoft 365 Apps)",
+  );
+  assert.equal(
+    examHref("AZ-104", { area: "azure", archived: false }),
+    "/certs/azure/az-104/",
+  );
+  assert.equal(
+    examHref("AZ-800", { area: "azure", archived: true }),
+    "/certs/archive/azure/az-800/",
+  );
+});
+
+test("a map is built from the tracker, the pages and the requirements, and reports what does not fit", () => {
+  const tracker = {
+    certifications: [
+      {
+        slug: "admin",
+        title: "Microsoft Certified: Admin Associate",
+        type: "role-based",
+        levels: ["intermediate"],
+        roles: ["Administrator"],
+        exams: ["AZ-104"],
+      },
+      {
+        slug: "architect",
+        title: "Microsoft Certified: Architect Expert",
+        type: "role-based",
+        levels: ["advanced"],
+        exams: ["AZ-305"],
+      },
+      {
+        slug: "old",
+        title: "Microsoft Certified: Old Associate",
+        levels: ["intermediate"],
+        exams: ["AZ-800"],
+      },
+      // No exam the hub covers: not on the map.
+      {
+        slug: "educator",
+        title: "Microsoft Certified Educator",
+        levels: ["intermediate"],
+        exams: [],
+      },
+      {
+        slug: "word",
+        title:
+          "Microsoft Office Specialist: Word Associate (Microsoft 365 Apps)",
+        type: "mos",
+        levels: ["intermediate"],
+        exams: [],
+      },
+    ],
+    exams: [{ code: "AZ-104", name: "Microsoft Azure Administrator" }],
+  };
+  const pages = new Map([
+    ["AZ-104", { area: "azure", archived: false }],
+    [
+      "AZ-305",
+      {
+        area: "azure",
+        archived: false,
+        name: "Designing Microsoft Azure Infrastructure Solutions",
+      },
+    ],
+    ["AZ-800", { area: "azure", archived: true }],
+    ["MO-110", { area: "office", archived: false }],
+    ["XX-999", { area: "azure", archived: false }],
+  ]);
+  const { certifications, unplaced, problems } = buildCertMap({
+    tracker,
+    pages,
+    statuses: { azure: { "AZ-104": { text: "NEW", variant: "success" } } },
+    retiring: [
+      {
+        code: "AZ-305",
+        retirementDate: "2027-01-01",
+        replacementCode: "AZ-306",
+      },
+    ],
+    requirements: [{ expert: "AZ-305", prerequisites: ["AZ-104", "AZ-999"] }],
+    overlay: {
+      exams: { word: ["MO-110"], ghost: ["AZ-104"] },
+      notes: { word: "Pass it." },
+    },
+  });
+  assert.deepEqual(
+    certifications.map((cert) => cert.slug),
+    ["admin", "old", "architect", "word"],
+  );
+  const admin = certifications.find((cert) => cert.slug === "admin");
+  assert.equal(admin.tier, "associate");
+  assert.equal(admin.name, "Admin Associate");
+  assert.deepEqual(admin.roles, ["Administrator"]);
+  assert.deepEqual(admin.exams[0], {
+    code: "AZ-104",
+    name: "Microsoft Azure Administrator",
+    href: "/certs/azure/az-104/",
+    archived: false,
+    status: "NEW",
+    retirementDate: null,
+    replacementCode: null,
+  });
+  assert.deepEqual(admin.qualifiesToward, ["architect"]);
+  assert.match(
+    admin.learnUrl,
+    /^https:\/\/learn\.microsoft\.com\/credentials\/certifications\/admin\/\?WT\.mc_id=studentamb_165290$/,
+  );
+  const architect = certifications.find((cert) => cert.slug === "architect");
+  assert.equal(architect.tier, "expert");
+  assert.deepEqual(architect.prerequisites, [
+    {
+      code: "AZ-104",
+      href: "/certs/azure/az-104/",
+      archived: false,
+      certifications: ["admin"],
+    },
+    { code: "AZ-999", href: null, archived: false, certifications: [] },
+  ]);
+  assert.equal(
+    architect.exams[0].name,
+    "Designing Microsoft Azure Infrastructure Solutions",
+  );
+  assert.equal(architect.exams[0].retirementDate, "2027-01-01");
+  assert.equal(architect.exams[0].replacementCode, "AZ-306");
+  const old = certifications.find((cert) => cert.slug === "old");
+  assert.equal(old.exams[0].status, "RETIRED");
+  assert.equal(old.exams[0].href, "/certs/archive/azure/az-800/");
+  assert.equal(old.retired, true);
+  assert.deepEqual(unplaced, [
+    {
+      code: "XX-999",
+      name: "",
+      href: "/certs/azure/xx-999/",
+      area: "azure",
+      status: null,
+    },
+  ]);
+  const word = certifications.find((cert) => cert.slug === "word");
+  assert.equal(word.area, "office");
+  assert.equal(word.note, "Pass it.");
+  assert.deepEqual(
+    problems.sort(),
+    [
+      'overlay: "ghost" is not a certification in learn-exams.json',
+      "related-certs: AZ-999 has neither a certification on the map nor a hub page",
+    ].sort(),
+  );
+});
+
+// --- The real data ------------------------------------------------------------------------------------------------
+
+test("the real map places every live exam page and has nothing to report", () => {
+  const { certifications, unplaced, problems } = realMap();
+  assert.deepEqual(problems, []);
+  // Today every live exam page is on a certification; a new one may wait for Learn to list it.
+  assert.deepEqual(
+    unplaced.map((exam) => exam.code),
+    [],
+  );
+  assert.ok(
+    certifications.length >= 50,
+    `${certifications.length} certifications`,
+  );
+  const areaIds = new Set(AREAS.map((area) => area.id));
+  const tierIds = new Set(TIERS.map((tier) => tier.id));
+  for (const cert of certifications) {
+    assert.ok(areaIds.has(cert.area), `${cert.slug}: area ${cert.area}`);
+    assert.ok(tierIds.has(cert.tier), `${cert.slug}: tier ${cert.tier}`);
+    assert.ok(cert.exams.length > 0, cert.slug);
+  }
+  // The sidebar areas and the map's areas are the same set.
+  assert.deepEqual([...areaIds].sort(), [...EXAM_AREAS].sort());
+});
+
+test("the real map files the certifications where the hub expects them", () => {
+  const { certifications } = realMap();
+  const of = (code) =>
+    certifications.filter((cert) =>
+      cert.exams.some((exam) => exam.code === code),
+    );
+  const one = (code) => {
+    const found = of(code);
+    assert.ok(found.length >= 1, `no certification for ${code}`);
+    return found[0];
+  };
+  assert.equal(one("AZ-900").tier, "fundamentals");
+  assert.equal(one("AZ-104").tier, "associate");
+  // Learn files DP-420's certification as a specialty, but renamed it to an Associate.
+  assert.equal(one("DP-420").tier, "associate");
+  assert.equal(one("AZ-140").tier, "specialty");
+  assert.equal(one("AZ-305").tier, "expert");
+  assert.deepEqual(
+    one("AZ-305").prerequisites.map((item) => item.code),
+    ["AZ-104"],
+  );
+  // A retired prerequisite links its archived page and its retired certification (Azure Developer,
+  // from Learn's table of recently retired certifications).
+  const az204 = one("AZ-400").prerequisites.find(
+    (item) => item.code === "AZ-204",
+  );
+  assert.deepEqual(az204, {
+    code: "AZ-204",
+    href: "/certs/archive/azure/az-204/",
+    archived: true,
+    certifications: ["azure-developer"],
+  });
+  assert.ok(one("AZ-104").qualifiesToward.includes(one("AZ-305").slug));
+  assert.equal(one("AB-730").tier, "business");
+  assert.equal(one("GH-700").tier, "business");
+  assert.equal(one("GH-900").tier, "fundamentals");
+  assert.equal(one("GH-300").tier, "associate");
+  assert.equal(one("GH-300").area, "github");
+  // A retiring exam keeps its date and replacement.
+  const az400 = one("AZ-400").exams.find((exam) => exam.code === "AZ-400");
+  assert.equal(az400.status, "RETIRING");
+  assert.equal(az400.replacementCode, "AZ-401");
+  // MOS: each exam earns its own certification and counts toward a combined one.
+  for (const code of ["MO-110", "MO-111", "MO-210", "MO-211", "MO-310"]) {
+    const certs = of(code);
+    assert.equal(certs.length, 2, `${code}: ${certs.map((cert) => cert.slug)}`);
+    assert.ok(
+      certs.every((cert) => cert.area === "office"),
+      code,
+    );
+  }
+  assert.equal(one("MO-211").tier, "expert");
+  assert.equal(one("MO-210").tier, "associate");
+  assert.ok(of("MO-110").some((cert) => cert.note));
+  // The Office 2019 MOS certifications and the Educator certification are not on the map.
+  assert.ok(!certifications.some((cert) => /2019|educator/.test(cert.slug)));
+});
+
+test("no exam is shown as current once it is retired", () => {
+  const { certifications } = realMap();
+  for (const cert of certifications)
+    for (const exam of cert.exams)
+      if (exam.archived)
+        assert.equal(exam.status, "RETIRED", `${cert.slug} ${exam.code}`);
+});
+
+// --- The poster -----------------------------------------------------------------------------------
+
+const tile = (code, extra = {}) => ({
+  slug: code.toLowerCase(),
+  area: "azure",
+  tier: "associate",
+  exams: [{ code }],
+  prerequisites: [],
+  ...extra,
+});
+
+test("a certification's poster row and column follow its tier and area, with overlay exceptions", () => {
+  assert.equal(
+    posterRow({ tier: "fundamentals", area: "azure" }),
+    "fundamentals",
+  );
+  assert.equal(posterRow({ tier: "expert", area: "azure" }), "expert");
+  assert.equal(posterRow({ tier: "associate", area: "azure" }), "associate");
+  assert.equal(posterRow({ tier: "specialty", area: "azure" }), "specialty");
+  // GitHub has a column of its own, so its certifications keep the row of their tier.
+  assert.equal(
+    posterRow({ tier: "fundamentals", area: "github" }),
+    "fundamentals",
+  );
+  assert.equal(posterRow({ tier: "business", area: "github" }), "business");
+  // The MOS certifications are Business at every level.
+  assert.equal(posterRow({ tier: "expert", area: "office" }), "business");
+  assert.equal(
+    posterRow(
+      { slug: "x", tier: "associate", area: "azure" },
+      { posterRows: { x: "specialty" } },
+    ),
+    "specialty",
+  );
+  assert.equal(posterColumn({ area: "dynamics" }), "dynamics");
+  assert.equal(posterColumn({ area: "github" }), "github");
+  // Azure is split by exam prefix.
+  const azure = (code) => posterColumn({ area: "azure", exams: [{ code }] });
+  assert.equal(azure("AZ-104"), "azure-infrastructure");
+  assert.equal(azure("AI-103"), "azure-ai");
+  assert.equal(azure("DP-700"), "azure-data");
+  // An Azure exam with another prefix falls back to the area's first column.
+  assert.equal(azure("XX-100"), "azure-infrastructure");
+  assert.equal(
+    posterColumn(
+      { slug: "x", area: "github" },
+      { posterColumns: { x: "security" } },
+    ),
+    "security",
+  );
+  for (const area of EXAM_AREAS)
+    assert.ok(
+      POSTER_COLUMNS.some((column) => column.areas.includes(area)),
+      `${area} has no poster column`,
+    );
+});
+
+test("a cell keeps exam families together, with each Expert after its prerequisite", () => {
+  const families = orderCell([
+    tile("AZ-700"),
+    tile("AZ-400", { tier: "expert", prerequisites: [{ code: "AZ-104" }] }),
+    tile("DP-300"),
+    tile("AZ-104"),
+    tile("AZ-305", { tier: "expert", prerequisites: [{ code: "AZ-104" }] }),
+    tile("AI-500", { tier: "expert" }),
+    tile("AI-103"),
+    tile("MD-102", { area: "microsoft365" }),
+    tile("MS-700", { area: "microsoft365" }),
+  ]);
+  assert.deepEqual(
+    families.map((family) => family.map((cert) => cert.exams[0].code)),
+    [
+      ["AI-103", "AI-500"],
+      ["AZ-104", "AZ-305", "AZ-400", "AZ-700"],
+      ["DP-300"],
+      ["MD-102", "MS-700"],
+    ],
+  );
+});
+
+test("families are packed into stacks without splitting one when a little more height avoids it", () => {
+  const codes = (stacks) =>
+    stacks.map((stack) => stack.map((cert) => cert.exams[0].code));
+  const family = (prefix, count) =>
+    Array.from({ length: count }, (_, index) =>
+      tile(`${prefix}-${100 + index}`),
+    );
+  // 4 + 6 + 6 + 1 tiles in 4 stacks: one family per stack.
+  assert.deepEqual(
+    codes(
+      packTracks(
+        [family("AI", 4), family("AZ", 6), family("DP", 6), family("PL", 1)],
+        4,
+      ),
+    ).map((stack) => stack.length),
+    [4, 6, 6, 1],
+  );
+  // More tiles than fit without splitting: the tallest family is split, never the order.
+  const stacks = codes(
+    packTracks([family("AB", 8), family("MB", 6), family("MS", 3)], 4),
+  );
+  assert.ok(stacks.length <= 4);
+  assert.deepEqual(
+    stacks.flat(),
+    [...family("AB", 8), ...family("MB", 6), ...family("MS", 3)].map(
+      (cert) => cert.exams[0].code,
+    ),
+  );
+  assert.deepEqual(packTracks([], 4), []);
+});
+
+test("the real poster places every certification once and matches Microsoft's poster where it should", () => {
+  const { certifications } = realMap();
+  const { groups, rows, columns, cells, bridges, problems } = buildPoster(
+    certifications,
+    certMapOverlay,
+  );
+  assert.deepEqual(problems, []);
+  // The solution-area headings span exactly their columns.
+  for (const group of groups)
+    assert.equal(
+      group.span,
+      columns.filter((column) => column.group === group.id).length,
+    );
+  const placed = new Map();
+  for (const row of POSTER_ROWS)
+    for (const column of columns) {
+      const stacks = cells[`${row.id}|${column.id}`];
+      assert.ok(
+        stacks.length <= column.tracks,
+        `${row.id}|${column.id}: ${stacks.length} stacks`,
+      );
+      for (const cert of stacks.flat()) {
+        assert.ok(!placed.has(cert.slug), `${cert.slug} placed twice`);
+        placed.set(cert.slug, `${row.id}|${column.id}`);
+      }
+    }
+  for (const bridge of bridges)
+    for (const cert of bridge.certs) {
+      assert.ok(!placed.has(cert.slug), `${cert.slug} placed twice`);
+      placed.set(cert.slug, `${bridge.row}|${bridge.left}+${bridge.right}`);
+    }
+  assert.equal(placed.size, certifications.length);
+  assert.ok(rows.length > 0 && columns.length > 0);
+  const at = (code) =>
+    placed.get(
+      certifications.find((cert) =>
+        cert.exams.some((exam) => exam.code === code),
+      ).slug,
+    );
+  assert.equal(at("AZ-900"), "fundamentals|azure-infrastructure");
+  assert.equal(at("AZ-104"), "associate|azure-infrastructure");
+  assert.equal(at("AZ-305"), "expert|azure-infrastructure");
+  // Tiles across the line between two columns (overlay posterBridges).
+  assert.equal(at("AZ-401"), "expert|azure-infrastructure+azure-ai");
+  assert.equal(at("AI-200"), "associate|azure-infrastructure+azure-ai");
+  assert.equal(at("DP-800"), "associate|azure-ai+azure-data");
+  assert.equal(at("AZ-140"), "specialty|azure-infrastructure");
+  assert.equal(at("AI-500"), "expert|azure-ai");
+  assert.equal(at("DP-420"), "associate|azure-ai+azure-data");
+  assert.equal(at("MS-700"), "associate|microsoft365");
+  assert.equal(at("PL-900"), "fundamentals|power");
+  assert.equal(at("PL-300"), "associate|power");
+  assert.equal(at("MB-820"), "associate|dynamics");
+  // The AB certifications go to the product family they certify (overlay posterColumns).
+  assert.equal(at("AB-900"), "fundamentals|microsoft365");
+  assert.equal(at("AB-650"), "associate|microsoft365+aibusiness");
+  assert.equal(at("AB-400"), "associate|power");
+  assert.equal(at("AB-620"), "associate|aibusiness");
+  assert.equal(at("AB-330"), "associate|dynamics");
+  assert.equal(at("AB-100"), "expert|aibusiness");
+  assert.equal(at("AB-730"), "business|aibusiness");
+  assert.equal(at("SC-100"), "expert|security");
+  assert.equal(at("GH-900"), "fundamentals|github");
+  assert.equal(at("GH-500"), "associate|github");
+  assert.equal(at("GH-700"), "business|github");
+  assert.equal(at("MO-210"), "business|office");
+  assert.equal(at("MO-211"), "business|office");
+});
+
+test("a bridge must join two neighbouring poster columns", () => {
+  const cert = (slug, code) => ({
+    slug,
+    area: "azure",
+    tier: "associate",
+    exams: [{ code }],
+  });
+  const certs = [cert("a", "AZ-1"), cert("b", "AI-1"), cert("c", "DP-1")];
+  const good = buildPoster(certs, {
+    posterBridges: { b: ["azure-ai", "azure-infrastructure"] },
+  });
+  assert.deepEqual(good.problems, []);
+  assert.deepEqual(
+    good.bridges.map((bridge) => [bridge.row, bridge.left, bridge.right]),
+    [["associate", "azure-infrastructure", "azure-ai"]],
+  );
+  assert.ok(
+    !good.cells["associate|azure-ai"].flat().some((c) => c.slug === "b"),
+  );
+  const bad = buildPoster(certs, {
+    posterBridges: { b: ["azure-infrastructure", "azure-data"] },
+  });
+  assert.equal(bad.problems.length, 1);
+  assert.match(bad.problems[0], /two neighbouring poster columns/);
+});
+
+test("Learn's retirement tables add the retired certifications and the earlier exams of the live ones", () => {
+  const tracker = {
+    certifications: [
+      {
+        slug: "fundamentals",
+        title: "Microsoft Certified: Cloud Fundamentals",
+        exams: ["AZ-901"],
+      },
+      {
+        slug: "server",
+        title: "Microsoft Certified: Server Administrator Associate",
+        exams: ["AZ-802"],
+      },
+    ],
+    exams: [],
+  };
+  const pages = new Map([
+    ["AZ-901", { area: "azure", archived: false }],
+    ["AZ-802", { area: "azure", archived: false }],
+    ["AZ-900", { area: "azure", archived: true }],
+    ["AZ-800", { area: "azure", archived: true }],
+    ["AZ-204", { area: "azure", archived: true }],
+  ]);
+  const row = (fields) => ({ status: "retired", ...fields });
+  const { certifications, problems } = buildCertMap({
+    tracker,
+    pages,
+    retiring: [
+      {
+        code: "AZ-800",
+        retirementDate: "2026-09-30",
+        replacementCode: "AZ-802",
+      },
+    ],
+    retirements: [
+      row({
+        source: "credentials",
+        kind: "certification",
+        slug: "developer",
+        name: "Microsoft Certified: Developer Associate",
+        date: "2026-07-31",
+      }),
+      row({
+        source: "credentials",
+        kind: "certification",
+        slug: "no-page",
+        name: "Microsoft Certified: Gone Associate",
+        date: "2026-06-30",
+      }),
+      row({
+        source: "exams",
+        kind: "exam",
+        code: "AZ-204",
+        slug: "developer",
+        name: "Microsoft Certified: Developer Associate",
+        date: "2026-07-31",
+      }),
+      row({
+        source: "exams",
+        kind: "exam",
+        code: "DP-100",
+        slug: "no-page",
+        name: "Microsoft Certified: Gone Associate",
+        date: "2026-06-30",
+      }),
+      // by title
+      row({
+        source: "exams",
+        kind: "exam",
+        code: "AZ-900",
+        name: "Microsoft Certified: Cloud Fundamentals",
+        date: "2026-06-30",
+      }),
+      // by the replacement exam
+      row({
+        source: "exams",
+        kind: "exam",
+        code: "AZ-800",
+        name: "Microsoft Certified: Server Hybrid Administrator Associate",
+        date: "2026-09-30",
+      }),
+      {
+        source: "credentials",
+        kind: "certification",
+        status: "scheduled",
+        slug: "later",
+        name: "Microsoft Certified: Later Expert",
+        date: "2027-02-01",
+      },
+    ],
+  });
+  assert.deepEqual(problems, []);
+  const bySlug = new Map(certifications.map((cert) => [cert.slug, cert]));
+  // A retired certification needs a hub page for one of its exams; a scheduled one is not retired.
+  assert.deepEqual([...bySlug.keys()].sort(), [
+    "developer",
+    "fundamentals",
+    "server",
+  ]);
+  const developer = bySlug.get("developer");
+  assert.equal(developer.retired, true);
+  assert.equal(developer.retirementDate, "2026-07-31");
+  assert.equal(developer.tier, "associate");
+  assert.equal(developer.exams[0].retirementDate, "2026-07-31");
+  assert.deepEqual(
+    bySlug.get("fundamentals").earlierExams.map((exam) => exam.code),
+    ["AZ-900"],
+  );
+  assert.equal(bySlug.get("fundamentals").retired, false);
+  assert.deepEqual(
+    bySlug
+      .get("server")
+      .earlierExams.map((exam) => [exam.code, exam.retirementDate]),
+    [["AZ-800", "2026-09-30"]],
+  );
+});
+
+test("every certification Learn retired in the last year is on the map when the hub has one of its exams", () => {
+  const { certifications } = realMap();
+  const rows = readJson("src/data_files/retirement-schedule.json").rows;
+  const pages = hubPages(root);
+  const bySlug = new Map(certifications.map((cert) => [cert.slug, cert]));
+  for (const row of rows.filter(
+    (r) =>
+      r.source === "credentials" &&
+      r.kind === "certification" &&
+      r.status === "retired",
+  )) {
+    const codes = rows
+      .filter((r) => r.source === "exams" && r.slug === row.slug && r.code)
+      .map((r) => r.code);
+    if (!codes.some((code) => pages.has(code))) continue;
+    assert.equal(
+      bySlug.get(row.slug)?.retired,
+      true,
+      `${row.name} is not on the map as retired`,
+    );
+  }
+  // Retired exams whose certification goes on with a newer exam are listed with it.
+  for (const code of ["AI-900", "AZ-800", "AZ-801"])
+    if (pages.has(code))
+      assert.ok(
+        certifications.some((cert) =>
+          cert.earlierExams.some((exam) => exam.code === code),
+        ),
+        `${code} is not an earlier exam of any certification`,
+      );
+});
+
+// --- The tier of an exam, shared with the Certification Roadmap -------------------------------------------
+
+test("an exam's tier is the poster row of its first live certification", () => {
+  const cert = (slug, codes, extra = {}) => ({
+    slug,
+    area: "azure",
+    tier: "associate",
+    exams: codes.map((code) => ({ code })),
+    ...extra,
+  });
+  const rows = posterRowsByExam(
+    [
+      cert("old-expert", ["XX-200"], { tier: "expert", retired: true }),
+      cert("admin", ["XX-100", "XX-200"]),
+      cert("mos", ["MO-999"], { area: "office", tier: "expert" }),
+      cert("forced", ["XX-300"], { tier: "specialty" }),
+    ],
+    { posterRows: { forced: "business" } },
+  );
+  assert.equal(rows.get("XX-100"), "associate");
+  assert.equal(
+    rows.get("XX-200"),
+    "associate",
+    "a live certification wins over a retired one",
+  );
+  assert.equal(
+    rows.get("MO-999"),
+    "business",
+    "the Office Specialist certifications are in Business",
+  );
+  assert.equal(rows.get("XX-300"), "business", "the overlay's row wins");
+});
+
+test("every exam page's How to Prepare card matches the poster row of its exam", () => {
+  const rows = posterRowsByExam(realMap().certifications, certMapOverlay);
+  const cardFor = (row) =>
+    row === "business"
+      ? "business"
+      : row === "fundamentals"
+        ? "fundamentals"
+        : "role-based";
+  const wrong = [];
+  for (const area of EXAM_AREAS) {
+    const dir = join(root, "src/content/docs", area);
+    if (!existsSync(dir)) continue;
+    for (const file of readdirSync(dir)) {
+      const code = file.match(/^([A-Z]{2,3}-\d{3,4})\.mdx$/)?.[1];
+      if (!code) continue;
+      const source = readFileSync(join(dir, file), "utf8");
+      if (/^draft:\s*true\s*$/m.test(source)) continue;
+      const card = source.match(
+        /href="\/certs\/prepare\/(business|fundamentals|role-based)\/"/,
+      )?.[1];
+      const row = rows.get(code);
+      assert.ok(row, `${code} has no tier on the map`);
+      if (card !== cardFor(row))
+        wrong.push(
+          `${code}: How to Prepare card ${card ?? "(none)"}, poster row ${row}`,
+        );
+    }
+  }
+  assert.deepEqual(wrong, []);
+});
+
+// --- Certification prerequisites that share exams (overlay prerequisiteCertifications) -----------------------
+
+test("the combined MOS certifications are earned by collecting the single ones, and come last in their stacks", () => {
+  const { certifications, problems } = realMap();
+  assert.deepEqual(problems, []);
+  const bySlug = new Map(certifications.map((cert) => [cert.slug, cert]));
+  for (const [slug, parts] of Object.entries(
+    certMapOverlay.prerequisiteCertifications,
+  )) {
+    assert.deepEqual(bySlug.get(slug).prerequisiteCertifications, [...parts]);
+    for (const part of parts)
+      assert.ok(
+        bySlug.get(part).qualifiesToward.includes(slug),
+        `${part} does not count toward ${slug}`,
+      );
+  }
+  const associate = "microsoft-office-specialist-associate-m365-apps";
+  const expert = "microsoft-office-specialist-expert-m365-apps";
+  assert.ok(bySlug.get(expert).prerequisiteCertifications.includes(associate));
+  const poster = buildPoster(certifications, certMapOverlay);
+  assert.deepEqual(
+    poster.cells["business|office"].map((stack) =>
+      stack.map((cert) => cert.slug),
+    ),
+    [
+      [
+        "mos-word-associate-m365-apps",
+        "mos-excel-associate-m365-apps",
+        "mos-powerpoint-associate-m365-apps",
+        associate,
+      ],
+      ["mos-word-expert-m365-apps", "mos-excel-expert-m365-apps", expert],
+    ],
+    "each level of the Office Specialist certifications is a stack, the combined certification at its bottom",
+  );
+});
+
+test("a certification prerequisite that names a certification the map does not have is a problem", () => {
+  const { problems } = buildCertMap({
+    tracker: {
+      certifications: [
+        { slug: "first", title: "First Associate", exams: ["XX-100"] },
+      ],
+    },
+    pages: new Map([
+      ["XX-100", { area: "azure", archived: false, name: "First" }],
+    ]),
+    overlay: {
+      prerequisiteCertifications: { first: ["ghost"], nowhere: ["first"] },
+    },
+  });
+  assert.ok(
+    problems.some((p) => /names "ghost"/.test(p)),
+    problems.join("\n"),
+  );
+  assert.ok(problems.some((p) => /"nowhere" is not a certification/.test(p)));
+});
+
+// --- Replacements --------------------------------------------------------------------------------------------
+
+test("a retiring or retired certification leads to the certification of its replacement exam", () => {
+  const { certifications, problems } = realMap();
+  assert.deepEqual(problems, []);
+  const bySlug = new Map(certifications.map((cert) => [cert.slug, cert]));
+  const replaced = Object.fromEntries(
+    certifications
+      .filter((cert) => cert.replacedBy.length)
+      .map((cert) => [
+        cert.exams.map((exam) => exam.code).join("+"),
+        cert.replacedBy.map((slug) => bySlug.get(slug).exams[0].code),
+      ]),
+  );
+  for (const [from, to] of [
+    ["AZ-204", "AI-200"],
+    ["AZ-500", "SC-500"],
+    ["AI-102", "AI-103"],
+    ["PL-200", "AB-410"],
+    ["MB-280", "AB-210"],
+    ["AZ-400", "AZ-401"],
+    ["MS-102", "AB-650"],
+    ["MB-330", "AB-330"],
+  ])
+    assert.deepEqual(replaced[from], [to], `${from} → ${to}`);
+  // Microsoft named no direct replacement for these.
+  for (const code of ["MB-240", "PL-500", "PL-600"])
+    assert.equal(replaced[code], undefined);
+  for (const cert of certifications)
+    for (const slug of cert.replacedBy) {
+      assert.ok(
+        !bySlug.get(slug).retired,
+        `${cert.slug} leads to a retired certification`,
+      );
+      assert.ok(bySlug.get(slug).replaces.includes(cert.slug));
+    }
+});
+
+test("a replacement that names an exam without a hub page is a problem", () => {
+  const { problems } = buildCertMap({
+    tracker: {
+      certifications: [{ slug: "a", title: "A Associate", exams: ["XX-100"] }],
+    },
+    pages: new Map([["XX-100", { area: "azure", archived: false, name: "A" }]]),
+    overlay: { replacements: { "XX-100": "XX-999" } },
+  });
+  assert.ok(
+    problems.some((p) => /XX-100 → XX-999/.test(p)),
+    problems.join("\n"),
+  );
+});
+
+test("the partner guide's designation tabs give each exam its designations", () => {
+  const guide = [
+    "## Partner designations",
+    "### Designation requirements by solution area",
+    "<Tabs>",
+    '  <TabItem label="Cloud & AI">',
+    "    <Tabs>",
+    '      <TabItem label="Infrastructure">',
+    "        <Tabs>",
+    '          <TabItem label="Enterprise">',
+    "            - Intermediate required certification: 0 points",
+    "            Required (mandatory, no points):",
+    "            - 2+ people: [Azure Administrator Associate](/certs/azure/az-104/)",
+    "            Scored (4 points per person):",
+    "            - [Azure Network Engineer Associate](/certs/azure/az-700/)",
+    "            - Windows Server Hybrid Administrator Associate ([AZ-800](/certs/archive/azure/az-800/) and [AZ-801](/certs/archive/azure/az-801/)) *(retired September 30, 2026)*",
+    "          </TabItem>",
+    '          <TabItem label="SMB">',
+    "            Scored (4 points per person):",
+    "            - [Azure Administrator Associate](/certs/azure/az-104/)",
+    "          </TabItem>",
+    "        </Tabs>",
+    "      </TabItem>",
+    "    </Tabs>",
+    "  </TabItem>",
+    '  <TabItem label="Modern Work">',
+    "    **Intermediate certifications** (max 10 points from 4 people):",
+    "    - Dynamics 365 Business Central Developer Associate",
+    "    - [Microsoft 365 Certified: Teams Administrator Associate](/certs/microsoft365/ms-700/)",
+    "  </TabItem>",
+    "</Tabs>",
+    "## Next section",
+    "- [Not a designation](/certs/azure/az-900/)",
+  ].join("\n");
+  const { byCode, byName } = partnerDesignations(guide);
+  // Required in the Enterprise tab: required for the designation, whatever the SMB tab says.
+  assert.deepEqual(byCode.get("AZ-104"), [
+    { designation: "Infrastructure", required: true },
+  ]);
+  assert.deepEqual(byCode.get("AZ-700"), [
+    { designation: "Infrastructure", required: false },
+  ]);
+  // A certification of two exams (both linked) and an archived page count.
+  assert.ok(byCode.has("AZ-800") && byCode.has("AZ-801"));
+  // A list under an "Intermediate certifications" heading counts; an unlinked one by its name.
+  assert.deepEqual(byCode.get("MS-700"), [
+    { designation: "Modern Work", required: false },
+  ]);
+  assert.deepEqual(
+    byName.get(
+      partnerName(
+        "Microsoft Certified: Dynamics 365 Business Central Developer Associate",
+      ),
+    ),
+    [{ designation: "Modern Work", required: false }],
+  );
+  // The lines outside the designation tabs, and the point summaries, are not certifications.
+  assert.equal(byCode.has("AZ-900"), false);
+  assert.equal(
+    [...byName.keys()].some((name) => /points/.test(name)),
+    false,
+  );
+});
+
+test("certifications carry the partner designations the hub's partner guide lists", () => {
+  const { certifications } = loadCertMap();
+  const bySlug = new Map(certifications.map((cert) => [cert.slug, cert]));
+  const designations = (code) =>
+    certifications
+      .find((cert) => cert.exams.some((exam) => exam.code === code))
+      ?.partner.map((entry) => entry.designation)
+      .sort() ?? [];
+  assert.deepEqual(designations("AZ-104"), [
+    "Data and AI",
+    "Digital and App Innovation",
+    "Infrastructure",
+  ]);
+  assert.ok(
+    certifications
+      .find((cert) => cert.exams.some((exam) => exam.code === "AZ-104"))
+      .partner.every((entry) => entry.required),
+  );
+  assert.deepEqual(designations("SC-401"), ["Security"]);
+  assert.deepEqual(designations("MS-700"), ["Modern Work"]);
+  // Named in the guide without a link: matched by the certification's name.
+  assert.deepEqual(designations("MB-820"), ["Business Applications"]);
+  // Through an earlier exam: Windows Server Hybrid Administrator counts with AZ-800 and AZ-801.
+  assert.deepEqual(designations("AZ-802"), ["Infrastructure"]);
+  // Not in any designation.
+  assert.deepEqual(designations("AZ-900"), []);
+  assert.ok(bySlug.size > 0);
+});
+
+test("certNextSteps turns the roadmap's next exams into certifications", () => {
+  const certifications = [
+    { slug: "fundamentals", exams: [{ code: "XX-900" }] },
+    { slug: "admin", exams: [{ code: "XX-104" }] },
+    { slug: "architect", exams: [{ code: "XX-305" }] },
+    { slug: "combined", exams: [{ code: "XX-104" }, { code: "XX-305" }] },
+    { slug: "gone", retired: true, exams: [{ code: "XX-200" }] },
+  ];
+  const next = certNextSteps(certifications, {
+    "XX-900": {
+      label: "Role-based exams",
+      summary: "Start with XX-104 (XX-900 is optional):",
+      exams: ["XX-104", "XX-200"],
+      after: [
+        {
+          label: "Then take (Expert)",
+          summary: "XX-305 needs XX-104 first.",
+          exams: ["XX-305", "XX-900"],
+        },
+      ],
+    },
+    "XX-104": { exams: ["XX-305"] },
+  });
+  // An exam stands for its most specific live certification; a retired one and the certification
+  // itself are left out; a stage without a label gets one; the other certifications an
+  // explanation names (not the certification itself) are kept as mentioned.
+  assert.deepEqual(next.fundamentals, [
+    {
+      label: "Role-based exams",
+      summary: "Start with XX-104 (XX-900 is optional):",
+      direct: true,
+      slugs: ["admin"],
+    },
+    {
+      label: "Then take (Expert)",
+      summary: "XX-305 needs XX-104 first.",
+      direct: false,
+      slugs: ["architect"],
+      mentioned: ["admin"],
+    },
+  ]);
+  assert.deepEqual(next.admin, [
+    { label: "Next steps", direct: true, slugs: ["architect"] },
+  ]);
+  assert.deepEqual(next.combined, [
+    { label: "Next steps", direct: true, slugs: ["architect"] },
+  ]);
+  assert.equal(next.architect, undefined);
+  assert.equal(next.gone, undefined);
+});
+
+test("every next step of the roadmap is a certification on the map", () => {
+  const { certifications } = realMap();
+  const roadmap = JSON.parse(
+    readFileSync(join(root, "src/data_files/cert-roadmap.json"), "utf8"),
+  );
+  const onMap = new Set(
+    certifications.flatMap((cert) =>
+      cert.retired ? [] : cert.exams.map((exam) => exam.code),
+    ),
+  );
+  const missing = Object.entries(roadmap.nextSteps ?? {}).flatMap(
+    ([code, entry]) =>
+      [...entry.exams, ...(entry.after ?? []).flatMap((stage) => stage.exams)]
+        .filter((next) => !onMap.has(next))
+        .map((next) => `${code} -> ${next}`),
+  );
+  assert.deepEqual(missing, []);
+  const next = certNextSteps(certifications, roadmap.nextSteps);
+  // The panel shows a button for every certification a stage lists or its explanation names, so
+  // the text names no exam without one, whatever the visitor holds, plans or hides.
+  const codesOf = new Map(
+    certifications.map((cert) => [
+      cert.slug,
+      cert.exams.map((exam) => exam.code),
+    ]),
+  );
+  const unbuttoned = Object.entries(next).flatMap(([slug, groups]) =>
+    groups.flatMap((group) => {
+      const buttons = new Set(
+        [...group.slugs, ...(group.mentioned ?? [])].flatMap(
+          (other) => codesOf.get(other) ?? [],
+        ),
+      );
+      return (group.summary?.match(/\b[A-Z]{2}-\d{3}\b/g) ?? [])
+        .filter(
+          (code) => !buttons.has(code) && !codesOf.get(slug).includes(code),
+        )
+        .map((code) => `${slug} / ${group.label}: ${code}`);
+    }),
+  );
+  assert.deepEqual(unbuttoned, []);
+  assert.deepEqual(
+    next["azure-administrator"].map((group) => group.slugs),
+    [
+      ["azure-solutions-architect", "agentic-devops-engineer-expert"],
+      [
+        "azure-network-engineer-associate",
+        "windows-server-hybrid-administrator",
+        "azure-virtual-desktop-specialty",
+        "azure-for-sap-workloads-specialty",
+      ],
+    ],
+  );
+});
