@@ -9,6 +9,7 @@ import {
   cleanOrder,
   cleanTargets,
   examBadges,
+  levelOf,
   orderWarnings,
   planProgress,
   undoMessage,
@@ -18,6 +19,7 @@ import {
   planPath,
   planTree,
   planToParams,
+  treeAttachments,
   roundedPath,
   routePoints,
   vouchersForPlan,
@@ -31,6 +33,8 @@ type PlanCert = {
   prerequisites: string[];
   prerequisitesAll: boolean;
   retired: boolean;
+  retiring: boolean;
+  replacedBy: string[];
   column: string;
 };
 
@@ -64,6 +68,8 @@ function setUpPoster(root: HTMLElement) {
           .filter(Boolean),
         prerequisitesAll: Boolean(tile.dataset.prerequisitesAll),
         retired: Boolean(tile.dataset.retired),
+        retiring: Boolean(tile.dataset.retiring),
+        replacedBy: (tile.dataset.replacedBy ?? "").split(" ").filter(Boolean),
         // A tile across two columns goes with the first of them.
         column:
           tile
@@ -227,78 +233,126 @@ function setUpPoster(root: HTMLElement) {
       const rows = [
         ...track.querySelectorAll<HTMLElement>(":scope > ul.cert-tree-row"),
       ];
-      for (let i = 1; i < rows.length; i++) {
-        // The certification above: in the row before or, past a row of steps recommended
-        // before the next certification, the row before that.
-        let above = i - 1;
-        while (
-          above > 0 &&
-          !rows[above].querySelector(":scope > li.is-path > .cert-tree-node")
-        )
-          above--;
-        const parent = rows[above].querySelector(
-          ":scope > li.is-path > .cert-tree-node",
-        );
-        if (!parent) continue;
-        const from = rectOf(parent);
-        const px = centreOf(from);
-        // (A step recommended before the next certification sits beside the one it follows and
-        // has its own lines, below.)
-        const boxes = [...rows[i].children].flatMap((item) => {
-          if ("via" in (item as HTMLElement).dataset) return [];
-          const box = item.querySelector(
-            ":scope > .cert-tree-node, :scope > .cert-tree-step",
-          );
-          return box
-            ? [{ rect: rectOf(box), step: !item.classList.contains("is-path") }]
-            : [];
+      // A specialty certification beside the one it follows: a line out of that one's side.
+      for (const item of track.querySelectorAll<HTMLElement>(
+        ":scope > ul.cert-tree-row > li[data-beside]",
+      )) {
+        const before = item.previousElementSibling;
+        const a = before?.querySelector(":scope > .cert-tree-node");
+        const b = item.querySelector(":scope > .cert-tree-node");
+        if (!a || !b) continue;
+        const from = rectOf(a);
+        const to = rectOf(b);
+        const fy = Math.min(from.top + 22, (from.top + from.bottom) / 2);
+        treeLines.push({
+          d: `M ${from.right} ${fy} H ${to.left}`,
+          step: false,
         });
-        if (!boxes.length) continue;
-        const rowTop = rectOf(rows[i]).top;
-        const barY = Math.round(
-          (rowTop + Math.min(...boxes.map((box) => box.rect.top))) / 2,
-        );
-        treeLines.push({ d: `M ${px} ${from.bottom} V ${barY}`, step: false });
-        soften(px - 3, from.bottom, px + 3, barY, 9);
-        for (const { rect, step } of boxes) {
-          // Straight down when the box is under the line, else to its centre.
-          const cx =
-            px >= rect.left + 12 && px <= rect.right - 12 ? px : centreOf(rect);
-          treeLines.push({
-            d: `M ${px} ${barY} H ${cx} V ${rect.top}`,
-            step,
-          });
-          soften(Math.min(px, cx), barY - 8, Math.max(px, cx), barY + 8, 9);
-          soften(cx - 3, barY, cx + 3, rect.top, 9);
+      }
+      for (let i = 1; i < rows.length; i++) {
+        // The items of the row by the certification they hang from: a row of one tree hangs from one
+        // certification, the shared row of steps under several trees from each of them (data-parent).
+        const groups = new Map<string, HTMLElement[]>();
+        for (const item of rows[i].children) {
+          const key = (item as HTMLElement).dataset.parent ?? "";
+          groups.set(key, [...(groups.get(key) ?? []), item as HTMLElement]);
         }
-        // From a step recommended before this row's certification (GH-700 before GH-300): it
-        // sits beside the certification above, joined by a line out of that one's side, and a
-        // dashed line runs down from it into the side of this row's certification, as it is
-        // optional.
-        const pathBox = rows[i].querySelector(
-          ":scope > li.is-path > .cert-tree-node",
-        );
-        const target = pathBox ? rectOf(pathBox) : null;
-        if (target)
-          for (const item of rows[above].querySelectorAll<HTMLElement>(
-            ":scope > li[data-via]",
-          )) {
-            const box = item.querySelector(
-              ":scope > .cert-tree-step, :scope > .cert-tree-node",
+        for (const [key, items] of groups) {
+          // The certification above: in the row before or, past a row of steps recommended
+          // before the next certification, the row before that.
+          let above = i - 1;
+          let parent: Element | null = null;
+          if (key) {
+            // A row of a tree that hangs under a certification: under that certification's box.
+            parent = track.querySelector(
+              `.cert-tree-node[data-locate="${CSS.escape(key)}"]`,
             );
-            if (!box) continue;
-            const rect = rectOf(box);
-            const fy = Math.min(from.top + 22, (from.top + from.bottom) / 2);
-            treeLines.push({
-              d: `M ${from.right} ${fy} H ${rect.left}`,
-              step: true,
-            });
-            treeLines.push({
-              d: `M ${centreOf(rect)} ${rect.bottom} V ${Math.min(target.top + 22, (target.top + target.bottom) / 2)} H ${target.right}`,
-              step: true,
-              optional: true,
-            });
+            above = rows.findIndex((row) => parent && row.contains(parent));
+          } else {
+            while (
+              above > 0 &&
+              !rows[above].querySelector(
+                ":scope > li.is-path > .cert-tree-node",
+              )
+            )
+              above--;
+            parent = rows[above].querySelector(
+              ":scope > li.is-path > .cert-tree-node",
+            );
           }
+          if (!parent || above < 0) continue;
+          const from = rectOf(parent);
+          const px = centreOf(from);
+          // (A step recommended before the next certification sits beside the one it follows and
+          // has its own lines, below.)
+          const boxes = items.flatMap((item) => {
+            if ("via" in item.dataset) return [];
+            if ("beside" in item.dataset) return [];
+            const box = item.querySelector(
+              ":scope > .cert-tree-node, :scope > .cert-tree-step",
+            );
+            return box
+              ? [
+                  {
+                    rect: rectOf(box),
+                    step: !item.classList.contains("is-path"),
+                  },
+                ]
+              : [];
+          });
+          if (!boxes.length) continue;
+          const rowTop = rectOf(rows[i]).top;
+          const barY = Math.round(
+            (rowTop + Math.min(...boxes.map((box) => box.rect.top))) / 2,
+          );
+          treeLines.push({
+            d: `M ${px} ${from.bottom} V ${barY}`,
+            step: false,
+          });
+          soften(px - 3, from.bottom, px + 3, barY, 9);
+          for (const { rect, step } of boxes) {
+            // Straight down when the box is under the line, else to its centre.
+            const cx =
+              px >= rect.left + 12 && px <= rect.right - 12
+                ? px
+                : centreOf(rect);
+            treeLines.push({
+              d: `M ${px} ${barY} H ${cx} V ${rect.top}`,
+              step,
+            });
+            soften(Math.min(px, cx), barY - 8, Math.max(px, cx), barY + 8, 9);
+            soften(cx - 3, barY, cx + 3, rect.top, 9);
+          }
+          if (key) continue;
+          // From a step recommended before this row's certification (GH-700 before GH-300): it
+          // sits beside the certification above, joined by a line out of that one's side, and a
+          // dashed line runs down from it into the side of this row's certification, as it is
+          // optional.
+          const pathBox = rows[i].querySelector(
+            ":scope > li.is-path > .cert-tree-node",
+          );
+          const target = pathBox ? rectOf(pathBox) : null;
+          if (target)
+            for (const item of rows[above].querySelectorAll<HTMLElement>(
+              ":scope > li[data-via]",
+            )) {
+              const box = item.querySelector(
+                ":scope > .cert-tree-step, :scope > .cert-tree-node",
+              );
+              if (!box) continue;
+              const rect = rectOf(box);
+              const fy = Math.min(from.top + 22, (from.top + from.bottom) / 2);
+              treeLines.push({
+                d: `M ${from.right} ${fy} H ${rect.left}`,
+                step: true,
+              });
+              treeLines.push({
+                d: `M ${centreOf(rect)} ${rect.bottom} V ${Math.min(target.top + 22, (target.top + target.bottom) / 2)} H ${target.right}`,
+                step: true,
+                optional: true,
+              });
+            }
+        }
       }
     }
     const STEPS = [
@@ -1206,9 +1260,12 @@ function setUpPoster(root: HTMLElement) {
       held: draft.held,
       sections: path.sections,
     });
+    // Trees of the plan that belong under another (AZ-700, AZ-802 and AZ-120 after AZ-104).
+    const attached = treeAttachments({ certs, nextSteps, tracks: built });
+    const hostOf = (index: number) => attached.get(index)?.track ?? index;
     const trackOf = new Map<string, number>();
     built.forEach((track, index) =>
-      track.nodes.forEach(({ slug }) => trackOf.set(slug, index)),
+      track.nodes.forEach(({ slug }) => trackOf.set(slug, hostOf(index))),
     );
     const linked = built.map(() => new Set<number>());
     built.forEach((track, index) =>
@@ -1216,9 +1273,10 @@ function setUpPoster(root: HTMLElement) {
         steps.forEach((step) =>
           step.also.forEach((other) => {
             const at = trackOf.get(other);
-            if (at === undefined || at === index) return;
-            linked[index].add(at);
-            linked[at].add(index);
+            const here = hostOf(index);
+            if (at === undefined || at === here) return;
+            linked[here].add(at);
+            linked[at].add(here);
           }),
         ),
       ),
@@ -1230,34 +1288,48 @@ function setUpPoster(root: HTMLElement) {
       [...linked[index]].sort((x, y) => x - y).forEach(visit);
     };
     built.forEach((_, index) => visit(index));
-    const tracks = order
-      .map((index) => built[index])
-      .flatMap((track) => {
-        const nodes = track.nodes.filter(({ slug }) => tileBySlug.has(slug));
-        if (!nodes.length) return [];
-        const element = document.createElement("div");
-        element.className = "cert-tree-track";
-        const heading = document.createElement("p");
-        heading.className = "cert-tree-heading";
-        heading.textContent = `Starting from ${nameOf(tileBySlug.get(nodes[0].slug)!)}`;
-        element.append(heading);
-        // Each row and the item of the path in it (the spine runs through those items). A
-        // certification's steps go to the left of the next one on the path when there are one or
-        // two of them, else to its right; the rows are then lined up on the spine.
-        const first = branch(planBox(nodes[0].slug), [], "path");
-        const rows: { items: HTMLElement[]; spine: number }[] = [
-          { items: [first], spine: 0 },
-        ];
-        nodes.forEach(({ slug, steps }, index) => {
-          const following = nodes[index + 1];
-          const all = stepItems(slug, steps);
-          const next = following
-            ? branch(planBox(following.slug), [], "path")
-            : null;
-          // A step that itself leads to the next certification of the path (GH-700, then
-          // GH-300) is recommended before it: a row of its own between the two, to the right of
-          // the line down, with a dashed line on into the next certification.
-          const via = following
+    type TreeRow = {
+      items: HTMLElement[];
+      spine: number;
+      beside?: string;
+      parent?: string;
+      start?: number;
+    };
+    // The rows of one tree: each row and the item of the path in it (the spine runs through those
+    // items). A certification's steps go to the left of the next one on the path when there are one
+    // or two of them, else to its right; the rows are then lined up on the spine.
+    const buildRows = (nodes: TreeNode[], allowBefore: boolean) => {
+      // Each row and the item of the path in it (the spine runs through those items). A
+      // certification's steps go to the left of the next one on the path when there are one or
+      // two of them, else to its right; the rows are then lined up on the spine.
+      const first = branch(planBox(nodes[0].slug), [], "path");
+      const rows: TreeRow[] = [{ items: [first], spine: 0 }];
+      // The row holding each certification's steps, for the trees that hang under it.
+      const stepRowOf = new Map<string, TreeRow>();
+      nodes.forEach(({ slug, steps }, index) => {
+        const following = nodes[index + 1];
+        const all = stepItems(slug, steps);
+        const next = following
+          ? branch(planBox(following.slug), [], "path")
+          : null;
+        // A specialty certification is an add-on, not a step up: it sits beside the certification
+        // it follows (AZ-140 beside AZ-802), joined by a line out of that one's side, and its
+        // steps share the row of steps below them.
+        // A certification of the same level (AZ-401 after AZ-305, both Experts) is no step up either:
+        // it sits next to it, hanging from the same certification above, with no line between.
+        const nextSibling =
+          Boolean(following) &&
+          certs.get(following!.slug)?.tier !== "specialty" &&
+          levelOf(certs, following!.slug) <= levelOf(certs, slug);
+        const nextBeside =
+          Boolean(following) &&
+          (certs.get(following!.slug)?.tier === "specialty" || nextSibling);
+        const besideNow = index > 0 && rows.at(-1)!.beside === slug;
+        // A step that itself leads to the next certification of the path (GH-700, then
+        // GH-300) is recommended before it: a row of its own between the two, to the right of
+        // the line down, with a dashed line on into the next certification.
+        const via =
+          following && !nextBeside
             ? all.filter((item) => {
                 const step = item.dataset.slug ?? "";
                 // (Not one of its prerequisites: that is required, not only recommended.)
@@ -1272,43 +1344,168 @@ function setUpPoster(root: HTMLElement) {
                 );
               })
             : [];
-          const stepsHere = all.filter((item) => !via.includes(item));
-          if (via.length && following) {
-            for (const item of via) {
-              item.dataset.via = "";
-              const why = item.querySelector(".cert-tree-why");
-              why?.append(
-                ` Recommended before ${codesText(following.slug)}, but not required.`,
-              );
-            }
-            // Beside the certification it follows, in its row.
-            const previous = rows.at(-1)!;
-            const at = previous.items.findIndex((item) =>
+        const stepsHere = all.filter((item) => !via.includes(item));
+        if (via.length && following && !nextBeside) {
+          for (const item of via) {
+            item.dataset.via = "";
+            const why = item.querySelector(".cert-tree-why");
+            why?.append(
+              ` Recommended before ${codesText(following.slug)}, but not required.`,
+            );
+          }
+          // Beside the certification it follows, in its row.
+          const previous = rows.at(-1)!;
+          const at = previous.items.findIndex((item) =>
+            item.classList.contains("is-path"),
+          );
+          previous.items.splice(at + 1, 0, ...via);
+        }
+        // (Not when one of them is joined to a tree on the right: it stays on that side.)
+        if (nextBeside && next) {
+          if (!nextSibling) next.dataset.beside = "";
+          const previous = rows.at(-1)!;
+          const at = previous.items.findIndex((item) =>
+            item.classList.contains("is-path"),
+          );
+          previous.items.splice(at + 1, 0, next);
+          if (stepsHere.length) {
+            rows.push({
+              items: stepsHere,
+              spine: 0,
+              beside: following!.slug,
+            });
+            stepRowOf.set(slug, rows.at(-1)!);
+          } else rows.at(-1)!.beside = following!.slug;
+          return;
+        }
+        // (The steps of a certification beside another join its row of steps.)
+        if (besideNow && stepsHere.length && !next) {
+          const previous = rows.at(-1)!;
+          if (
+            previous.items.some((item) => item.classList.contains("is-path"))
+          ) {
+            // (The row of the certifications themselves: the steps get a row of their own below.)
+            rows.push({ items: stepsHere, spine: 0 });
+            stepRowOf.set(slug, rows.at(-1)!);
+          } else {
+            previous.items.push(...stepsHere);
+            stepRowOf.set(slug, previous);
+          }
+          return;
+        }
+        const before =
+          allowBefore &&
+          next &&
+          stepsHere.length <= 2 &&
+          !stepsHere.some((item) => "alsoRight" in item.dataset)
+            ? stepsHere
+            : [];
+        const items = next
+          ? [...before, next, ...(before.length ? [] : stepsHere)]
+          : stepsHere;
+        if (!items.length) return;
+        rows.push({ items, spine: next ? before.length : 0 });
+        stepRowOf.set(slug, rows.at(-1)!);
+      });
+
+      return { rows, stepRowOf };
+    };
+    type TreeNode = ReturnType<typeof planTree>[number]["nodes"][number];
+    const tracks = order
+      .filter((index) => !attached.has(index))
+      .map((index) => ({ index, track: built[index] }))
+      .flatMap(({ index, track }) => {
+        const nodes = track.nodes.filter(({ slug }) => tileBySlug.has(slug));
+        if (!nodes.length) return [];
+        const element = document.createElement("div");
+        element.className = "cert-tree-track";
+        const heading = document.createElement("p");
+        heading.className = "cert-tree-heading";
+        heading.textContent = `Starting from ${nameOf(tileBySlug.get(nodes[0].slug)!)}`;
+        element.append(heading);
+        const { rows, stepRowOf } = buildRows(nodes, true);
+        const widest = Math.max(...rows.map((row) => row.spine));
+        rows.forEach((row) => (row.start = widest - row.spine));
+        // The trees that hang under a certification of this one: their first row joins the row of
+        // that certification's steps; the rows below follow, those at the same depth sharing one row
+        // when they fit side by side (each item says which certification it hangs from).
+        const levels: {
+          start: number;
+          items: HTMLElement[];
+          parent: string;
+        }[][] = [];
+        const hostRows: TreeRow[] = [];
+        for (const [other, { track: host, node }] of attached) {
+          if (host !== index) continue;
+          const sub = built[other].nodes.filter(({ slug }) =>
+            tileBySlug.has(slug),
+          );
+          if (!sub.length) continue;
+          let hostRow = stepRowOf.get(node);
+          if (!hostRow) {
+            hostRow = { items: [], spine: 0, start: widest };
+            rows.push(hostRow);
+          }
+          hostRows.push(hostRow);
+          const built2 = buildRows(sub, false);
+          const [rootRow, ...below] = built2.rows;
+          const rootAt = hostRow.start! + hostRow.items.length;
+          hostRow.items.push(...rootRow.items);
+          // Each row below hangs from the certification of the path above it in this tree.
+          let parentSlug = sub[0].slug;
+          below.forEach((row, depth) => {
+            (levels[depth] ??= []).push({
+              start: rootAt,
+              items: row.items,
+              parent: parentSlug,
+            });
+            const next = row.items.find((item) =>
               item.classList.contains("is-path"),
             );
-            previous.items.splice(at + 1, 0, ...via);
+            if (next)
+              parentSlug =
+                next.querySelector<HTMLElement>(".cert-tree-node")?.dataset
+                  .locate ?? parentSlug;
+          });
+        }
+        // Right under the row they hang from (not after the rest of this tree).
+        const added: TreeRow[] = [];
+        for (const level of levels) {
+          level.sort((x, y) => x.start - y.start);
+          const fits = level.every(
+            (entry, k) =>
+              k === level.length - 1 ||
+              entry.start + entry.items.length <= level[k + 1].start,
+          );
+          const groups = fits ? [level] : level.map((entry) => [entry]);
+          for (const group of groups) {
+            const items: HTMLElement[] = [];
+            let cursor = group[0].start;
+            for (const entry of group) {
+              for (; cursor < entry.start; cursor++) {
+                const spacer = document.createElement("li");
+                spacer.className = "cert-tree-spacer";
+                items.push(spacer);
+              }
+              for (const item of entry.items)
+                item.dataset.parent = entry.parent;
+              items.push(...entry.items);
+              cursor += entry.items.length;
+            }
+            added.push({ items, spine: 0, start: group[0].start });
           }
-          // (Not when one of them is joined to a tree on the right: it stays on that side.)
-          const before =
-            next &&
-            stepsHere.length <= 2 &&
-            !stepsHere.some((item) => "alsoRight" in item.dataset)
-              ? stepsHere
-              : [];
-          const items = next
-            ? [...before, next, ...(before.length ? [] : stepsHere)]
-            : stepsHere;
-          if (!items.length) return;
-          rows.push({ items, spine: next ? before.length : 0 });
-        });
-        const widest = Math.max(...rows.map((row) => row.spine));
-        rows.forEach(({ items, spine }, index) => {
+        }
+        if (added.length)
+          rows.splice(
+            Math.max(...hostRows.map((row) => rows.indexOf(row))) + 1,
+            0,
+            ...added,
+          );
+        rows.forEach(({ items, start }, at) => {
           const list = document.createElement("ul");
-          list.className = index
-            ? "cert-tree-row is-following"
-            : "cert-tree-row";
-          if (widest > spine)
-            list.style.marginLeft = `calc(var(--tree-column) * ${widest - spine})`;
+          list.className = at ? "cert-tree-row is-following" : "cert-tree-row";
+          if (start)
+            list.style.marginLeft = `calc(var(--tree-column) * ${start})`;
           list.append(...items);
           element.append(list);
         });
@@ -2087,12 +2284,12 @@ function setUpPoster(root: HTMLElement) {
     pairs.sort((a, b) => Number(b.edge.next) - Number(a.edge.next));
     const origin = poster!.getBoundingClientRect();
     const scale = origin.width ? poster!.offsetWidth / origin.width : 1;
-    for (const { edge, from, to } of pairs) {
-      const path = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "path",
-      );
-      path.setAttribute("class", edge.next ? "cert-path is-next" : "cert-path");
+    // The plan's solid arrows are routed first, then the dashed ones; each keeps clear of the arrows
+    // of other certifications drawn before it instead of running on top of them.
+    const routed = new Map<(typeof pairs)[number], [number, number][]>();
+    const solid: { from: HTMLElement; points: [number, number][] }[] = [];
+    for (const pair of [...pairs].reverse()) {
+      const { edge, from, to } = pair;
       const fromBox = boxOf(from, origin, scale);
       const toBox = boxOf(to, origin, scale);
       const points = routePoints(
@@ -2109,7 +2306,43 @@ function setUpPoster(root: HTMLElement) {
               other.offsetParent !== null,
           )
           .map((other) => boxOf(other, origin, scale)),
-        { skipRight: true, lane: edge.next ? 0 : 1 },
+        // The plan's own arrows down the right of the tiles, its suggestions down the left.
+        {
+          skipRight: true,
+          side: edge.next ? "left" : "right",
+          avoid: solid
+            .filter((line) => line.from !== from)
+            .map((line) => line.points),
+        },
+      );
+      routed.set(pair, points);
+      solid.push({ from, points });
+    }
+    for (const pair of pairs) {
+      const { edge, from, to } = pair;
+      const points = routed.get(pair)!;
+      const fromBox = boxOf(from, origin, scale);
+      const toBox = boxOf(to, origin, scale);
+      const path = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "path",
+      );
+      // A suggestion that runs far (across several columns) is drawn lighter: it is a pointer to a
+      // possible next step, not part of the plan's own path, and should not outweigh it.
+      const length = points.reduce(
+        (sum, [x, y], k) =>
+          k
+            ? sum +
+              Math.abs(x - points[k - 1][0]) +
+              Math.abs(y - points[k - 1][1])
+            : 0,
+        0,
+      );
+      path.setAttribute(
+        "class",
+        edge.next
+          ? `cert-path is-next${length > 900 ? " is-far" : ""}`
+          : "cert-path",
       );
       path.setAttribute("d", roundedPath(points));
       path.setAttribute(
@@ -2261,7 +2494,9 @@ function setUpPoster(root: HTMLElement) {
     scale: number,
   ) => {
     const cells = [from, to]
-      .map((tile) => tile.closest<HTMLElement>(".cert-poster-cell"))
+      .map((tile) =>
+        tile.closest<HTMLElement>(".cert-poster-cell, .cert-poster-bridge"),
+      )
       .filter((cell): cell is HTMLElement => cell !== null)
       .map((cell) => boxOf(cell, origin, scale));
     if (!cells.length) return { left: -Infinity, right: Infinity };

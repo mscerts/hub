@@ -24,6 +24,7 @@ import {
   planFromParams,
   planPath,
   planTree,
+  treeAttachments,
   planToParams,
   planProgress,
   roundedPath,
@@ -86,6 +87,37 @@ const nextSteps = {
 
 // --- Cleaning what storage and links hand over ------------------------------------------------------
 
+test("a way round the tiles keeps a lane away from the arrows already drawn", () => {
+  const box = (left, top, right, bottom) => ({ left, top, right, bottom });
+  const from = box(0, 100, 100, 140);
+  const to = box(600, 300, 700, 340);
+  // A tile in the way of the short route, forcing the way round.
+  const others = [box(300, 80, 400, 360)];
+  const alone = routePoints(from, to, undefined, others, {});
+  // An arrow of another certification runs down the gutter where the way round would go.
+  const lane = alone
+    .filter(([x]) => x > 100 && x < 600)
+    .map(([x, y]) => [x, y]);
+  const vertical = alone.find(
+    ([x, y], k) => k && alone[k - 1][0] === x && alone[k - 1][1] !== y,
+  );
+  assert.ok(vertical, "the way round has a vertical stretch");
+  const drawn = [
+    [
+      [vertical[0], 0],
+      [vertical[0], 500],
+    ],
+  ];
+  const apart = routePoints(from, to, undefined, others, { avoid: drawn });
+  const near = (points) =>
+    points.some(
+      ([x], k) => k && points[k - 1][0] === x && Math.abs(x - vertical[0]) < 8,
+    );
+  assert.ok(near(alone));
+  assert.ok(!near(apart), "the arrow keeps clear of the line already drawn");
+  assert.ok(lane.length);
+});
+
 test("orders, dates and targets are cleaned", () => {
   assert.deepEqual(cleanOrder([" az-104", "AZ-305", 3, "nope", "MO-110"]), [
     "AZ-104",
@@ -144,6 +176,48 @@ test("a beginner's path climbs a level at a time", () => {
     path.sections.map((section) => section.source),
     ["fun"],
   );
+});
+
+test("a retiring certification is recommended only when its replacement is in the plan", () => {
+  const certs = model();
+  certs.set("old", {
+    slug: "old",
+    tier: "associate",
+    exams: ["XX-900"],
+    prerequisites: [],
+    prerequisitesAll: false,
+    retired: false,
+    retiring: true,
+    replacedBy: ["fresh"],
+    column: "infra",
+  });
+  certs.set("fresh", {
+    slug: "fresh",
+    tier: "associate",
+    exams: ["XX-901"],
+    prerequisites: [],
+    prerequisitesAll: false,
+    retired: false,
+    column: "infra",
+  });
+  const steps = {
+    fun: [{ label: "Role-based exams", direct: true, slugs: ["admin", "old"] }],
+  };
+  const suggest = (plan) =>
+    [
+      ...planPath({
+        certs,
+        nextSteps: steps,
+        plan: new Set(plan),
+        held: new Set(),
+      }).suggested,
+    ].sort();
+  // Not suggested while it is retiring, whatever the roadmap says.
+  assert.deepEqual(suggest(["fun"]), ["admin"]);
+  // Worth taking before it goes when the plan is to get its replacement.
+  assert.deepEqual(suggest(["fun", "fresh"]), ["admin", "old"]);
+  // Planned itself, it stays (the visitor's choice).
+  assert.deepEqual(suggest(["fun", "old"]), ["admin"]);
 });
 
 test("a holder's path runs through the plan, and nothing leads into what is held", () => {
@@ -360,8 +434,8 @@ test("an arrow runs out of a side, along the gutter and into the target's side",
   // arrows into tiles facing each other across a gutter never meet at one height).
   assert.deepEqual(routePoints(b, a), [
     [193, 128],
-    [159, 128],
-    [159, 12],
+    [169, 128],
+    [169, 12],
     [107, 12],
   ]);
   // Side by side, sharing their height: straight across.
@@ -403,6 +477,34 @@ test("an arrow runs out of a side, along the gutter and into the target's side",
       lane: 1,
     })[1][0],
     -7 - 24,
+  );
+  // Asked for the right side: down the right of the tiles, into the target's right side.
+  assert.deepEqual(
+    routePoints(a, below, { left: -40, right: 150 }, [], { side: "right" }),
+    [
+      [107, 28],
+      [121, 28],
+      [121, 112],
+      [107, 112],
+    ],
+  );
+  // Down and to the left on the right side: out right, down, across below into the target.
+  assert.deepEqual(
+    routePoints(
+      b,
+      { left: 0, top: 200, right: 100, bottom: 240 },
+      undefined,
+      [],
+      {
+        side: "right",
+      },
+    ),
+    [
+      [307, 128],
+      [321, 128],
+      [321, 212],
+      [107, 212],
+    ],
   );
   // Into the stack itself: down the left as before (to the edge of the cell).
   assert.equal(
@@ -745,6 +847,95 @@ test("the plan's diagram hangs each next step from what it really follows", () =
     edges.filter((edge) => edge.to === expert).map((edge) => edge.from),
     ["intelligent-applications-builder-associate"],
   );
+  // A step that no certification of the plan lists is not shown: AI-103, listed by AB-400, AB-620 and
+  // AI-200 but not by AB-100 or AB-410, is no continuation of either.
+  const power = {
+    plan: new Set([
+      "intelligent-applications-builder-associate",
+      "agentic-ai-business-solutions-architect",
+    ]),
+    held: new Set(["power-platform-fundamentals"]),
+  };
+  const powerPath = planPath({ certs, nextSteps, ...power });
+  const powerTree = planTree({
+    certs,
+    nextSteps,
+    ...power,
+    sections: powerPath.sections,
+  });
+  const hangs = (slug) =>
+    powerTree.flatMap((track) =>
+      track.nodes
+        .filter((node) => node.steps.some((step) => step.slug === slug))
+        .map((node) => node.slug),
+    );
+  assert.deepEqual(hangs("azure-ai-apps-and-agents-developer-associate"), []);
+  // Of a few alternatives only the one the certification leads to itself: AZ-700 to SC-500 to
+  // SC-100, not all of SC-200, SC-300 and SC-500.
+  const network = {
+    plan: new Set(["azure-network-engineer-associate"]),
+    held: new Set(["azure-fundamentals"]),
+  };
+  const networkPath = planPath({ certs, nextSteps, ...network });
+  const networkTree = planTree({
+    certs,
+    nextSteps,
+    ...network,
+    sections: networkPath.sections,
+  });
+  const bridge = networkTree
+    .flatMap((track) => track.nodes)
+    .flatMap((node) => node.steps)
+    .find((step) => step.slug === "cybersecurity-architect-expert");
+  assert.deepEqual(bridge?.needs, ["cloud-and-ai-security-engineer-associate"]);
+  // Trees of the plan that another certification of the same column leads to join its tree, below
+  // the lowest level above Fundamentals that leads to them: AZ-700, AZ-802 and AZ-120 after
+  // AZ-104 (not AZ-900 or AZ-305); AZ-140 stays beside AZ-802 in the tree of AZ-802.
+  const azure = {
+    plan: new Set([
+      "azure-fundamentals",
+      "azure-administrator",
+      "azure-network-engineer-associate",
+      "windows-server-hybrid-administrator",
+      "azure-for-sap-workloads-specialty",
+      "azure-virtual-desktop-specialty",
+      "azure-solutions-architect",
+    ]),
+    held: new Set(),
+  };
+  const azurePath = planPath({ certs, nextSteps, ...azure });
+  const azureTracks = planTree({
+    certs,
+    nextSteps,
+    ...azure,
+    sections: azurePath.sections,
+  });
+  const joined = treeAttachments({ certs, nextSteps, tracks: azureTracks });
+  const rootOf = (index) => azureTracks[index].nodes[0].slug;
+  assert.deepEqual(
+    [...joined].map(([index, { track, node }]) => [
+      rootOf(index),
+      rootOf(track),
+      node,
+    ]),
+    [
+      [
+        "azure-network-engineer-associate",
+        "azure-fundamentals",
+        "azure-administrator",
+      ],
+      [
+        "windows-server-hybrid-administrator",
+        "azure-fundamentals",
+        "azure-administrator",
+      ],
+      [
+        "azure-for-sap-workloads-specialty",
+        "azure-fundamentals",
+        "azure-administrator",
+      ],
+    ],
+  );
   // Each step and every node it hangs from (one in each path's tree that leads to it).
   const placed = tree.flatMap((track) =>
     track.nodes.flatMap((node) =>
@@ -777,10 +968,8 @@ test("the plan's diagram hangs each next step from what it really follows", () =
       .map((entry) => [entry.node, entry.also]),
     [["security-operations-analyst", ["azure-administrator"]]],
   );
-  // AZ-305 lists AI-103, the prerequisite of AI-500, not the Expert itself; an Associate that
-  // only an Expert leads to hangs from the Associate of the same path, not from AZ-305.
-  assert.equal(at("AI-103")?.node, "azure-administrator");
-  assert.equal(at("AI-103")?.relation, "same");
+  // Only the AI exams lead to AI-103 (and so to AI-500): none of this plan's certifications does.
+  assert.equal(at("AI-103"), undefined);
   assert.equal(at("AI-500"), undefined);
   // GH-300 is an alternative to AZ-104, which is planned, so it is not needed first.
   assert.deepEqual(at("AZ-401")?.needs, []);

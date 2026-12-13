@@ -14,6 +14,8 @@
  *   them when `prerequisitesAll`)
  * @property {boolean} [prerequisitesAll]
  * @property {boolean} [retired]
+ * @property {boolean} [retiring] every exam of it is retiring (not retired yet)
+ * @property {string[]} [replacedBy] the certifications that replace it when it retires
  * @property {string} [column] the poster column it is in (the first of two for a tile across them)
  */
 
@@ -43,6 +45,21 @@ const LEVEL = {
   business: 1,
   specialty: 2,
   expert: 2,
+};
+
+/**
+ * A retiring certification is not recommended (it is retiring), unless the plan is to get its
+ * replacement: then it is worth taking before it goes (AZ-400 with AZ-401 planned).
+ * @param {Map<string, PlanCert>} certs
+ * @param {string} slug
+ * @param {(slug: string) => boolean} inPlan
+ */
+export const retiringUnlessReplaced = (certs, slug, inPlan) => {
+  const cert = certs.get(slug);
+  return (
+    Boolean(cert?.retiring) &&
+    !(cert.replacedBy ?? []).some((other) => inPlan(other))
+  );
 };
 
 /** @param {Map<string, PlanCert>} certs */
@@ -98,9 +115,12 @@ export function certsForExams(codes, certs) {
 export function planPath({ certs, nextSteps, plan, held, shown = () => true }) {
   const sections = [];
   const suggested = new Set();
-  const visible = (slug) =>
-    certs.has(slug) && !certs.get(slug).retired && shown(slug);
   const inPlan = (slug) => plan.has(slug) || held.has(slug);
+  const visible = (slug) =>
+    certs.has(slug) &&
+    !certs.get(slug).retired &&
+    shown(slug) &&
+    !(!inPlan(slug) && retiringUnlessReplaced(certs, slug, inPlan));
   // What the visitor holds first, then the plan from Fundamentals to Expert.
   const seeds = [
     ...[...held].filter(visible),
@@ -553,10 +573,12 @@ const inflate = (box) => ({
  * @param {{left: number, top: number, right: number, bottom: number}} tileTo
  * @param {{left: number, right: number}} [cell] the cell of the tiles, which a line does not leave
  * @param {{left: number, top: number, right: number, bottom: number}[]} [others] tiles beside them
- * @param {{skipRight?: boolean, lane?: number}} [options] `skipRight`: an arrow down its column past
+ * @param {{skipRight?: boolean, lane?: number, side?: "left" | "right", avoid?: [number, number][][]}} [options] `skipRight`: an arrow down its column past
  *   a whole stack of other tiles into a lower row runs down the right of the tiles, clear of the
  *   arrows into them; `lane`: 1 runs the arrow a lane further out than 0 (a plan's solid arrows
- *   beside its dashed suggestions, never on top of them, crossing them once)
+ *   beside its dashed suggestions, never on top of them, crossing them once); `side`: "right" runs
+ *   an arrow within one column down the right of the tiles instead of the left; `avoid`: lines already
+ *   drawn for other arrows, which a way round the tiles keeps a lane away from
  * @returns {[number, number][]}
  */
 export function routePoints(
@@ -583,7 +605,9 @@ export function routePoints(
     );
   });
   if (!crosses) return simple;
-  return gridRoute(simple, tileFrom, tileTo, blocks) ?? simple;
+  return (
+    gridRoute(simple, tileFrom, tileTo, blocks, options.avoid ?? []) ?? simple
+  );
 }
 
 /**
@@ -596,7 +620,7 @@ export function routePoints(
  * @param {{left: number, top: number, right: number, bottom: number}[]} blocks
  * @returns {[number, number][] | null}
  */
-function gridRoute(simple, tileFrom, tileTo, blocks) {
+function gridRoute(simple, tileFrom, tileTo, blocks, avoid = []) {
   const CELL = 6;
   const TURN = 14;
   const all = [...blocks, inflate(tileFrom), inflate(tileTo)];
@@ -619,6 +643,26 @@ function gridRoute(simple, tileFrom, tileTo, blocks) {
         gx++
       )
         blocked[gy * cols + gx] = 1;
+  // Cells along the lines already drawn (of other arrows): a way next to them costs more, so a
+  // route keeps a lane of its own instead of running on top of an arrow that goes elsewhere.
+  const near = new Uint8Array(cols * rows);
+  for (const line of avoid)
+    for (let i = 1; i < line.length; i++) {
+      const [ax, ay] = line[i - 1];
+      const [bx, by] = line[i];
+      const steps = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / CELL));
+      for (let k = 0; k <= steps; k++) {
+        const gx = Math.round((ax + ((bx - ax) * k) / steps - minX) / CELL);
+        const gy = Math.round((ay + ((by - ay) * k) / steps - minY) / CELL);
+        for (let dy = -1; dy <= 1; dy++)
+          for (let dx = -1; dx <= 1; dx++) {
+            const x = gx + dx;
+            const y = gy + dy;
+            if (x >= 0 && y >= 0 && x < cols && y < rows)
+              near[y * cols + x] = 1;
+          }
+      }
+    }
   const [sx, sy] = simple[0];
   const [ex, ey] = simple.at(-1);
   const [px] = simple[1];
@@ -691,7 +735,8 @@ function gridRoute(simple, tileFrom, tileTo, blocks) {
       const ny = gy + moves[next][1];
       if (!inside(nx, ny) || blocked[ny * cols + nx]) continue;
       const nextState = (ny * cols + nx) * 4 + next;
-      const nextValue = value + 1 + (next === dir ? 0 : TURN);
+      const nextValue =
+        value + 1 + (next === dir ? 0 : TURN) + (near[ny * cols + nx] ? 6 : 0);
       if (nextValue < cost[nextState]) {
         cost[nextState] = nextValue;
         back[nextState] = state;
@@ -771,11 +816,27 @@ function simpleRoute(
       [to.left, ty],
     ];
   }
+  if (
+    to.right <= from.left &&
+    options.side === "right" &&
+    to.top >= from.bottom
+  ) {
+    // A plan's own arrow down and to the left (AB-410 to AB-100): out of the source's right side and
+    // down the gutter where its arrows in run, then across below it into the target's right side,
+    // clear of the suggestions on the source's left.
+    const x = Math.min(cell.right, from.right + lane);
+    return [
+      [from.right, fy],
+      [x, fy],
+      [x, ty],
+      [to.right, ty],
+    ];
+  }
   if (to.right <= from.left) {
     // To the left: down the gutter left of the source, in the outer lane (the inner two carry the
     // arrows into its column, solid and dashed), then across into the target's side: an arrow out of a tile never runs
     // on the line of an arrow into it, so it does not read as going both ways.
-    const x = from.left - Math.min(STUB + 2 * LANE, (from.left - to.right) / 2);
+    const x = from.left - Math.min(STUB + LANE, (from.left - to.right) / 2);
     return [
       [from.left, fy],
       [x, fy],
@@ -815,6 +876,23 @@ function simpleRoute(
         [to.right, ty],
       ];
     }
+  }
+  // Asked to use the right side (a plan's own arrows, with its suggestions on the left): down the
+  // gutter right of the tiles, not into a tile beside them.
+  if (options.side === "right") {
+    const innerRight = Math.max(tileFrom.right, tileTo.right);
+    let rightEdge = cell.right;
+    for (const other of others) {
+      if (other.bottom <= spanTop || other.top >= spanBottom) continue;
+      if (other.left >= innerRight) rightEdge = Math.min(rightEdge, other.left);
+    }
+    const x = Math.min(rightEdge, Math.max(from.right, to.right) + lane);
+    return [
+      [from.right, fy],
+      [x, fy],
+      [x, ty],
+      [to.right, ty],
+    ];
   }
   const innerLeft = Math.min(tileFrom.left, tileTo.left);
   let leftEdge = cell.left;
@@ -1032,7 +1110,10 @@ export function planCalendar(exams, now = new Date()) {
 export function planTree({ certs, nextSteps, plan, held, sections }) {
   const inPlan = (slug) => plan.has(slug) || held.has(slug);
   const usable = (slug) =>
-    certs.has(slug) && !certs.get(slug).retired && !inPlan(slug);
+    certs.has(slug) &&
+    !certs.get(slug).retired &&
+    !inPlan(slug) &&
+    !retiringUnlessReplaced(certs, slug, inPlan);
   const order = sections.flatMap((section) => section.sources);
   const position = new Map(order.map((slug, index) => [slug, index]));
   /** @type {Map<string, { node: string, group: NextGroup }[]>} */
@@ -1068,7 +1149,15 @@ export function planTree({ certs, nextSteps, plan, held, sections }) {
   // Of many alternatives (AB-100 accepts 13), the ones of the path the step hangs from, or else
   // of the step's own column: one of them is enough.
   const nearest = (needs, slug, node) => {
-    if (needs.length <= 3 || certs.get(slug).prerequisitesAll) return needs;
+    if (certs.get(slug).prerequisitesAll) return needs;
+    // Of a few alternatives, the one the certification the step hangs from leads to itself is the
+    // bridge: AZ-700 to SC-500 to SC-100, not all of SC-200, SC-300 and SC-500.
+    if (needs.length <= 3) {
+      const listed = needs.filter((p) =>
+        (nextSteps[node] ?? []).some((group) => group.slugs.includes(p)),
+      );
+      return listed.length ? listed : needs;
+    }
     for (const column of [certs.get(node).column, certs.get(slug).column]) {
       const near = needs.filter(
         (p) => column && certs.get(p).column === column,
@@ -1136,12 +1225,20 @@ export function planTree({ certs, nextSteps, plan, held, sections }) {
       if (fromPrerequisite.length) chosen = latest(fromPrerequisite);
       else {
         // A step (or the chain to it) that starts lower than every node leading to it starts from
-        // the node of the same path at its level: AI-103, which AZ-305 lists, from AZ-104.
+        // the node of the same path at its level, in the same poster column as the one that lists it
+        // or as the step itself: AI-103, which AZ-305 lists, from AZ-104. Never from a certification
+        // of another product (AI-103 listed by AB-100 does not follow AB-410).
+        const columns = new Set(
+          [...from.map((entry) => entry.node), slug].map(
+            (node) => certs.get(node).column,
+          ),
+        );
         const sameTrack = order
           .filter(
             (node) =>
               from.some((entry) => track(entry.node) === track(node)) &&
-              !from.some((entry) => entry.node === node),
+              !from.some((entry) => entry.node === node) &&
+              columns.has(certs.get(node).column),
           )
           .map((node) => ({ node, group: from[0].group }));
         const atOrBelow = (list) =>
@@ -1197,10 +1294,65 @@ export function planTree({ certs, nextSteps, plan, held, sections }) {
   }
   for (const list of hung.values())
     list.sort((a, b) => levelOf(certs, a.slug) - levelOf(certs, b.slug));
-  return sections.map((section) => ({
+  const trees = sections.map((section) => ({
     nodes: section.sources.map((slug) => ({
       slug,
       steps: hung.get(slug) ?? [],
     })),
   }));
+  // A certification of the plan with no next step of its own that another path leads to (AZ-120
+  // after AZ-104) still has its place in the diagram, as a tree of one.
+  const shown = new Set(order);
+  for (const slug of [...plan, ...held]) {
+    if (shown.has(slug) || !certs.has(slug) || certs.get(slug).retired)
+      continue;
+    shown.add(slug);
+    if (
+      order.some((node) =>
+        (nextSteps[node] ?? []).some((group) => group.slugs.includes(slug)),
+      )
+    )
+      trees.push({ nodes: [{ slug, steps: [] }] });
+  }
+  return trees;
+}
+
+/**
+ * Trees of the plan that belong under another tree: a certification of the plan that starts a tree of
+ * its own, but that a certification of another path in the same poster column leads to (AZ-700,
+ * AZ-802 and AZ-120 after AZ-104), joins that tree below the certification. It hangs from the lowest
+ * level above Fundamentals that leads to it (AZ-104, not AZ-900 or AZ-305), and never from a higher
+ * level than its own. A tree that is itself under another stays where it is.
+ * @param {{ certs: Map<string, PlanCert>, nextSteps: Record<string, NextGroup[]>, tracks: { nodes: { slug: string }[] }[] }} input
+ * @returns {Map<number, { track: number, node: string }>} tree index to the tree and node it hangs from
+ */
+export function treeAttachments({ certs, nextSteps, tracks }) {
+  const leadsTo = (node, slug) =>
+    (nextSteps[node] ?? []).some((group) => group.slugs.includes(slug));
+  /** @type {Map<number, { track: number, node: string, rank: number }>} */
+  const found = new Map();
+  tracks.forEach((track, index) => {
+    const root = track.nodes[0]?.slug;
+    if (!root || !certs.has(root)) return;
+    tracks.forEach((other, at) => {
+      if (at === index) return;
+      for (const { slug } of other.nodes) {
+        if (
+          !certs.has(slug) ||
+          certs.get(slug).column !== certs.get(root).column ||
+          levelOf(certs, slug) > levelOf(certs, root) ||
+          !leadsTo(slug, root)
+        )
+          continue;
+        const level = levelOf(certs, slug);
+        const rank = level >= 1 ? level : 10;
+        if (!found.has(index) || rank < found.get(index).rank)
+          found.set(index, { track: at, node: slug, rank });
+      }
+    });
+  });
+  const result = new Map();
+  for (const [index, { track, node }] of found)
+    if (!found.has(track)) result.set(index, { track, node });
+  return result;
 }

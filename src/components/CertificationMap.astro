@@ -2341,6 +2341,11 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     stroke-dasharray: 5 5;
     stroke-width: 2;
   }
+  /* A suggestion that runs far across the poster: lighter and thinner than the plan's own path. */
+  .cert-poster-links :global(path.cert-path.is-next.is-far) {
+    stroke-width: 1.5;
+    opacity: 0.55;
+  }
   .cert-path-head path {
     fill: var(--plan-color);
   }
@@ -2770,6 +2775,11 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     padding: var(--tree-drop) 0.65rem 0;
   }
   /* In the rows every item takes exactly one column, so the boxes line up from row to row. */
+  /* An empty column in a shared row of steps (the steps under two trees, with the gap between). */
+  .cert-next-tree :global(ul.cert-tree-row > li.cert-tree-spacer) {
+    flex: none;
+    width: var(--tree-column);
+  }
   .cert-next-tree :global(ul.cert-tree-row > li.cert-tree-item) {
     flex: none;
     box-sizing: border-box;

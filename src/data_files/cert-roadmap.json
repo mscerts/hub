@@ -1849,8 +1849,8 @@
       "after": [
         {
           "label": "Adjacent & specialist exams",
-          "summary": "Client devices and Windows 365 with Microsoft Intune (MD-102), Windows Server (AZ-802) or Azure networking (AZ-700):",
-          "exams": ["MD-102", "AZ-802", "AZ-700"]
+          "summary": "Windows Server (AZ-802) or Azure networking (AZ-700):",
+          "exams": ["AZ-802", "AZ-700"]
         }
       ]
     },
@@ -1866,8 +1866,8 @@
         },
         {
           "label": "Adjacent & specialist exams",
-          "summary": "Azure networking (AZ-700) or SQL Server and Azure SQL administration (DP-300):",
-          "exams": ["AZ-700", "DP-300"]
+          "summary": "Azure networking (AZ-700):",
+          "exams": ["AZ-700"]
         }
       ]
     },
@@ -1975,8 +1975,8 @@
       ]
     },
     "DP-420": {
-      "summary": "Expand into Azure cloud and AI back ends (AI-200) or Microsoft Foundry AI apps and agents (AI-103):",
-      "exams": ["AI-200", "AI-103"],
+      "summary": "Expand into Azure cloud and AI back ends (AI-200):",
+      "exams": ["AI-200"],
       "after": [
         {
           "label": "Then take (Expert)",
@@ -1997,8 +1997,8 @@
       "after": [
         {
           "label": "Adjacent & specialist exams",
-          "summary": "SQL Server and Azure SQL administration (DP-300) or Microsoft Foundry AI apps and agents (AI-103):",
-          "exams": ["DP-300", "AI-103"]
+          "summary": "SQL Server and Azure SQL administration (DP-300):",
+          "exams": ["DP-300"]
         }
       ]
     },
@@ -2119,8 +2119,8 @@
       "after": [
         {
           "label": "Adjacent & specialist exams",
-          "summary": "Pair pro-code extensions with custom Copilot Studio agents (AB-620), low-code Power Platform apps and flows (AB-410) or Microsoft Foundry AI apps and agents (AI-103):",
-          "exams": ["AB-620", "AB-410", "AI-103"]
+          "summary": "Pair pro-code extensions with custom Copilot Studio agents (AB-620) or low-code Power Platform apps and flows (AB-410):",
+          "exams": ["AB-620", "AB-410"]
         }
       ]
     },
@@ -2131,8 +2131,8 @@
       "after": [
         {
           "label": "Adjacent & specialist exams",
-          "summary": "Pro-code Power Platform extensions (AB-400), low-code apps and flows (AB-410) or Microsoft Foundry AI apps and agents (AI-103):",
-          "exams": ["AB-400", "AB-410", "AI-103"]
+          "summary": "Pro-code Power Platform extensions (AB-400) or low-code apps and flows (AB-410):",
+          "exams": ["AB-400", "AB-410"]
         }
       ]
     },
@@ -2285,28 +2285,21 @@
       ]
     },
     "AZ-305": {
-      "label": "Related Expert and security exams",
-      "summary": "Expand from Azure infrastructure architecture into agentic DevOps (AZ-401, whose prerequisite your active Azure Administrator Associate certification meets) or cloud and AI workload security (SC-500, which unlocks SC-100):",
-      "exams": ["AZ-401", "SC-500"],
+      "label": "Related Expert exam",
+      "summary": "Expand from Azure infrastructure architecture into agentic DevOps (AZ-401, whose prerequisite your active Azure Administrator Associate certification meets):",
+      "exams": ["AZ-401"],
       "after": [
         {
           "label": "Adjacent & specialist exams",
-          "summary": "Azure networking (AZ-700), or AI apps and agents on Azure (AI-103, whose active certification is the prerequisite of Multi-Agent AI Solutions Expert):",
-          "exams": ["AZ-700", "AI-103"]
+          "summary": "Azure networking (AZ-700):",
+          "exams": ["AZ-700"]
         }
       ]
     },
     "AZ-401": {
       "label": "Related Expert and development exams",
       "summary": "Pair agentic DevOps with Azure solution architecture (AZ-305, which needs the active Azure Administrator Associate certification) or Azure cloud development (AI-200):",
-      "exams": ["AZ-305", "AI-200"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Cloud and AI workload security (SC-500) or MLOps and GenAIOps (AI-300):",
-          "exams": ["SC-500", "AI-300"]
-        }
-      ]
+      "exams": ["AZ-305", "AI-200"]
     },
     "AI-500": {
       "label": "Related Azure AI exams",
@@ -2339,8 +2332,8 @@
     },
     "AB-100": {
       "label": "Hands-on building exams",
-      "summary": "Go deeper into building what you design: custom agents in Copilot Studio (AB-620) or AI apps and agents on Microsoft Foundry (AI-103):",
-      "exams": ["AB-620", "AI-103"],
+      "summary": "Go deeper into building what you design: custom agents in Copilot Studio (AB-620):",
+      "exams": ["AB-620"],
       "after": [
         {
           "label": "Adjacent & specialist exams",
