@@ -10,8 +10,17 @@ import { socialSvg } from "@utils/cert-map-social.mjs";
 // in miniature, rebuilt with the site (src/utils/cert-map-social.mjs).
 export const GET: APIRoute = async () => {
   const { certifications } = loadCertMap();
+  // What a first visit shows: no retired certifications, and none whose every exam is retiring
+  // ("Show retired" and "Show retiring" both start off).
   const poster = buildPoster(
-    certifications.filter((cert) => !cert.retired),
+    certifications.filter(
+      (cert) =>
+        !cert.retired &&
+        !(
+          cert.exams.length > 0 &&
+          cert.exams.every((exam) => exam.status === "RETIRING")
+        ),
+    ),
     certMapOverlay,
   );
   const day = learnExams.lastSynced

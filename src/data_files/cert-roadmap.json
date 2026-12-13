@@ -1098,7 +1098,7 @@
     },
     "r-azure-admin": {
       "title": "Microsoft Certified: Azure Administrator Associate",
-      "summary": "AZ-104 covers implementing, managing and monitoring Azure: Entra ID, RBAC and Azure Policy, storage, VMs, containers and App Service, Bicep/ARM deployments, virtual networking, Azure Monitor and Backup/Site Recovery. Its active certification is the prerequisite of Microsoft Certified: Azure Solutions Architect Expert (AZ-305), and a pass in AZ-104 also meets the exam prerequisite of Microsoft Certified: Agentic DevOps Engineer Expert (AZ-401).",
+      "summary": "AZ-104 covers implementing, managing and monitoring Azure: Entra ID, RBAC and Azure Policy, storage, VMs, containers and App Service, Bicep/ARM deployments, virtual networking, Azure Monitor and Backup/Site Recovery. Its active certification is a prerequisite of two Expert certifications: Azure Solutions Architect Expert (AZ-305) and Agentic DevOps Engineer Expert (AZ-401).",
       "exams": [
         {
           "code": "AZ-104",
@@ -1725,8 +1725,8 @@
         },
         {
           "label": "Adjacent & specialist exams",
-          "summary": "Power BI data analysis and Dynamics 365 functional consultant certifications:",
-          "exams": ["PL-300", "AB-210", "MB-230", "AB-250", "MB-310", "AB-330"]
+          "summary": "Power BI data analysis (PL-300):",
+          "exams": ["PL-300"]
         }
       ],
       "to": {
@@ -1804,13 +1804,13 @@
     },
     "AZ-104": {
       "label": "Then take (Expert)",
-      "summary": "AZ-104 opens two Expert certifications: Microsoft Certified: Azure Solutions Architect Expert needs the active Azure Administrator Associate certification, and Microsoft Certified: Agentic DevOps Engineer Expert needs a pass in AZ-104 or GH-300:",
+      "summary": "An active Azure Administrator Associate certification meets the prerequisite of both Expert certifications that AZ-104 opens, Azure Solutions Architect Expert and Agentic DevOps Engineer Expert:",
       "exams": ["AZ-305", "AZ-401"],
       "after": [
         {
           "label": "Adjacent & specialist exams",
-          "summary": "Specialize in Azure networking, hybrid Windows Server, virtual desktops or SAP workloads (AZ-104 is recommended before AZ-120):",
-          "exams": ["AZ-700", "AZ-802", "AZ-140", "AZ-120"]
+          "summary": "Specialize in Azure networking, Azure security, hybrid Windows Server, virtual desktops or SAP workloads (AZ-104 is recommended before AZ-120):",
+          "exams": ["AZ-700", "SC-500", "AZ-802", "AZ-140", "AZ-120"]
         }
       ]
     },
@@ -1890,13 +1890,13 @@
     },
     "AI-103": {
       "label": "Then take (Expert)",
-      "summary": "Step up to production multi-agent AI solutions on Azure; an active AI-103 certification is the prerequisite of that Expert certification:",
-      "exams": ["AI-500"],
+      "summary": "An active AI-103 certification meets the prerequisite of two Expert certifications: production multi-agent AI solutions on Azure (AI-500), and agentic AI business solutions across Power Platform and Dynamics 365 (AB-100):",
+      "exams": ["AI-500", "AB-100"],
       "after": [
         {
           "label": "Adjacent & cross-platform exams",
-          "summary": "Pair with Azure cloud back ends (AI-200) or MLOps and GenAIOps (AI-300), or take AB-100, whose prerequisite an active AI-103 certification meets, if you also architect across Power Platform and Dynamics 365:",
-          "exams": ["AI-200", "AI-300", "AB-100"]
+          "summary": "Pair with Azure cloud back ends (AI-200) or MLOps and GenAIOps (AI-300):",
+          "exams": ["AI-200", "AI-300"]
         }
       ]
     },
@@ -2245,13 +2245,8 @@
         },
         {
           "label": "Cross-platform Expert",
-          "summary": "A pass in GH-300 meets the exam prerequisite of Microsoft Certified: Agentic DevOps Engineer Expert, which covers DevOps with AI assistance across Azure DevOps and GitHub:",
+          "summary": "The active GitHub Copilot certification is a prerequisite of Agentic DevOps Engineer Expert, which covers DevOps with AI assistance across Azure DevOps and GitHub:",
           "exams": ["AZ-401"]
-        },
-        {
-          "label": "Adjacent & business exams",
-          "summary": "Agentic AI workflows on GitHub for product, program and project managers (no coding required):",
-          "exams": ["GH-700"]
         }
       ]
     },
@@ -2291,18 +2286,18 @@
     },
     "AZ-305": {
       "label": "Related Expert and security exams",
-      "summary": "Expand from Azure infrastructure architecture into agentic DevOps (AZ-401, whose exam prerequisite a pass in AZ-104 meets) or cloud and AI workload security (SC-500, which unlocks SC-100):",
+      "summary": "Expand from Azure infrastructure architecture into agentic DevOps (AZ-401, whose prerequisite your active Azure Administrator Associate certification meets) or cloud and AI workload security (SC-500, which unlocks SC-100):",
       "exams": ["AZ-401", "SC-500"],
       "after": [
         {
           "label": "Adjacent & specialist exams",
-          "summary": "Azure networking (AZ-700), or production multi-agent AI systems (AI-500, which needs the AI-103 certification):",
-          "exams": ["AZ-700", "AI-500"]
+          "summary": "Azure networking (AZ-700), or AI apps and agents on Azure (AI-103, whose active certification is the prerequisite of Multi-Agent AI Solutions Expert):",
+          "exams": ["AZ-700", "AI-103"]
         }
       ]
     },
     "AZ-401": {
-      "label": "Related architecture and development exams",
+      "label": "Related Expert and development exams",
       "summary": "Pair agentic DevOps with Azure solution architecture (AZ-305, which needs the active Azure Administrator Associate certification) or Azure cloud development (AI-200):",
       "exams": ["AZ-305", "AI-200"],
       "after": [
@@ -2320,8 +2315,13 @@
       "after": [
         {
           "label": "Adjacent & cross-platform exams",
-          "summary": "Vector-search data stores on Azure Cosmos DB (DP-420), or AB-100, whose prerequisite an active AI-103 or AI-300 certification meets:",
-          "exams": ["DP-420", "AB-100"]
+          "summary": "Vector-search data stores on Azure Cosmos DB (DP-420):",
+          "exams": ["DP-420"]
+        },
+        {
+          "label": "Related Expert",
+          "summary": "The active certification that AI-500 requires also meets the prerequisite of Agentic AI Business Solutions Architect Expert (AB-100), for solutions across Power Platform and Dynamics 365:",
+          "exams": ["AB-100"]
         }
       ]
     },
@@ -2332,8 +2332,8 @@
       "after": [
         {
           "label": "Adjacent & specialist exams",
-          "summary": "Azure infrastructure architecture (AZ-305, which needs the active Azure Administrator Associate certification) or Azure networking (AZ-700):",
-          "exams": ["AZ-305", "AZ-700"]
+          "summary": "Azure administration (AZ-104, whose active certification is the prerequisite of Azure Solutions Architect Expert) or Azure networking (AZ-700):",
+          "exams": ["AZ-104", "AZ-700"]
         }
       ]
     },
@@ -2343,14 +2343,9 @@
       "exams": ["AB-620", "AI-103"],
       "after": [
         {
-          "label": "Then take (Expert)",
-          "summary": "After AI-103, whose certification is its prerequisite: production multi-agent AI systems on Azure:",
-          "exams": ["AI-500"]
-        },
-        {
           "label": "Adjacent & specialist exams",
-          "summary": "Pro-code Power Platform extensions (AB-400) or Microsoft 365 tenant and AI services administration (AB-650):",
-          "exams": ["AB-400", "AB-650"]
+          "summary": "Pro-code Power Platform extensions (AB-400):",
+          "exams": ["AB-400"]
         }
       ]
     },

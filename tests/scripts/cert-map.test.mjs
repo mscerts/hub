@@ -1064,6 +1064,7 @@ test("every next step of the roadmap is a certification on the map", () => {
       ["azure-solutions-architect", "agentic-devops-engineer-expert"],
       [
         "azure-network-engineer-associate",
+        "cloud-and-ai-security-engineer-associate",
         "windows-server-hybrid-administrator",
         "azure-virtual-desktop-specialty",
         "azure-for-sap-workloads-specialty",

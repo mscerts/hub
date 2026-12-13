@@ -224,8 +224,8 @@ const checked = learnExams.lastSynced
   : null;
 
 // The colour of a tile's exam bar, as on Microsoft's poster, plus one for the Office exams.
-// A certification whose every exam is RETIRING (AZ-400's DevOps Engineer Expert): "Show retiring"
-// takes it off the poster. One that keeps another exam is not retiring.
+// A certification whose every exam is RETIRING (AZ-400's DevOps Engineer Expert) is off the poster
+// until "Show retiring" is switched on. One that keeps another exam is not retiring.
 const isRetiring = (cert: Cert) =>
   !cert.retired &&
   cert.exams.length > 0 &&
@@ -323,11 +323,15 @@ const TILE_REM = 8.25;
 // Between two stacks of one cell: room for a short arrow from one tile to its neighbour.
 const GAP_REM = 2;
 // Inline padding of a cell: the room beside a stack for an arrow down its side and its head.
-const PAD_REM = 1.4;
+const PAD_REM = 2;
 // The grid line a poster column starts at: line 1 is the row headings.
 const columnLine = (index: number) => index + 2;
-const columnWidth = (tracks: number) =>
-  `${tracks * TILE_REM + (tracks - 1) * GAP_REM + 2 * PAD_REM}rem`;
+// Columns with more room beside their stack: GitHub's one stack has arrows on both sides of it (into
+// its tiles on the left, past the stack to GH-700 on the right).
+const WIDE_PAD_REM: Record<string, number> = { github: 3 };
+const padOf = (column: { id: string }) => WIDE_PAD_REM[column.id] ?? PAD_REM;
+const columnWidth = (column: { id: string; tracks: number }) =>
+  `${column.tracks * TILE_REM + (column.tracks - 1) * GAP_REM + 2 * padOf(column)}rem`;
 
 // The areas a visitor can take off their poster: the columns, under their solution area when they
 // have one (Security, GitHub and Microsoft Office Specialist stand alone).
@@ -363,7 +367,7 @@ const itemsOf = (row: (typeof poster.rows)[number], rowIndex: number) => {
     ...poster.columns.map((column, index) => ({
       cls: "cert-poster-cell",
       columns: [column.id],
-      style: `grid-row: ${bridged.has(column.id) ? line : `${line} / span 2`}; grid-column: ${columnLine(index)}; grid-template-columns: repeat(${column.tracks}, ${TILE_REM}rem);`,
+      style: `grid-row: ${bridged.has(column.id) ? line : `${line} / span 2`}; grid-column: ${columnLine(index)}; grid-template-columns: repeat(${column.tracks}, ${TILE_REM}rem);${padOf(column) === PAD_REM ? "" : ` padding-inline: ${padOf(column)}rem;`}`,
       label: `${column.name}, ${row.name}`,
       stacks: poster.cells[`${row.id}|${column.id}`],
     })),
@@ -434,7 +438,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
         </select>
       </label>
       <label class="inline-flex items-center gap-2 pb-2 text-sm">
-        <input type="checkbox" name="retiring" class="rounded" checked />
+        <input type="checkbox" name="retiring" class="rounded" />
         Show retiring
       </label>
       <label class="inline-flex items-center gap-2 pb-2 text-sm">
@@ -741,8 +745,12 @@ const fillersOf = (rowId: string, rowIndex: number) =>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <label class="inline-flex items-center gap-2 text-sm">
+          <input type="checkbox" name="my-path" class="rounded" checked />
+          Show my path
+        </label>
+        <label class="inline-flex items-center gap-2 text-sm">
           <input type="checkbox" name="next-steps" class="rounded" checked />
-          Show my path and next steps
+          Show next steps
         </label>
         <label class="inline-flex items-center gap-2 text-sm">
           <input type="checkbox" name="plan-only" class="rounded" />
@@ -876,14 +884,33 @@ const fillersOf = (rowId: string, rowIndex: number) =>
         <ul class="cert-draft-exams is-earned-list" data-draft-earned-list></ul>
       </div>
       <div class="mt-3" data-draft-next hidden>
-        <p class="text-xs font-semibold">Next steps</p>
+        <div class="cert-next-head">
+          <p class="text-xs font-semibold">Next steps</p>
+          <div
+            class="cert-next-view"
+            role="group"
+            aria-label="Show next steps as"
+          >
+            <button type="button" data-next-view="list" aria-pressed="false">
+              List
+            </button>
+            <button type="button" data-next-view="diagram" aria-pressed="true">
+              Diagram
+            </button>
+          </div>
+        </div>
         <p class="text-muted-foreground text-xs">
           The certifications that usually follow the ones you hold or plan, as
           the Certification Roadmap recommends them. On the poster they have a
-          dashed green outline, and green arrows show the order. Select one to
-          find it on the poster, or + to add it to your plan.
+          dashed purple outline, and arrows show the order. Select one to find
+          it on the poster, or + to add it to your plan.
         </p>
         <div class="cert-next-groups" data-draft-next-groups></div>
+        <div
+          class="cert-next-groups cert-next-tree"
+          data-draft-next-tree
+          hidden
+        ></div>
       </div>
       <ul class="cert-draft-missing" data-draft-missing></ul>
     </div>
@@ -905,7 +932,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   >
     <div
       class="cert-poster"
-      style={`grid-template-columns: 2.75rem ${poster.columns.map((column) => columnWidth(column.tracks)).join(" ")};`}
+      style={`grid-template-columns: 2.75rem ${poster.columns.map((column) => columnWidth(column)).join(" ")};`}
     >
       <div class="cert-poster-head">
         <div class="cert-poster-brand">
@@ -1108,7 +1135,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
           style={`grid-row: ${column.group ? "3" : "2 / span 2"}; grid-column: ${columnLine(index)};`}
           data-column={column.id}
           data-group={column.group || undefined}
-          data-width={columnWidth(column.tracks)}
+          data-width={columnWidth(column)}
           role="columnheader"
         >
           {column.name}
@@ -1552,6 +1579,19 @@ const fillersOf = (rowId: string, rowIndex: number) =>
           <marker
             id="cert-path-arrow"
             class="cert-path-head"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerUnits="userSpaceOnUse"
+            markerWidth="10"
+            markerHeight="10"
+            orient="auto"
+          >
+            <path d="M0 0 L10 5 L0 10 z"></path>
+          </marker>
+          <marker
+            id="cert-path-arrow-next"
+            class="cert-path-head is-next"
             viewBox="0 0 10 10"
             refX="9"
             refY="5"
@@ -2055,7 +2095,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     display: grid;
     align-content: start;
     gap: 0 2rem;
-    padding: 0.9rem 1.4rem 0.6rem; /* PAD_REM inline */
+    padding: 0.9rem 2rem 0.6rem; /* PAD_REM inline */
     min-height: 4.5rem;
     background: var(--poster-panel);
     border-top: 2px solid var(--poster-bg);
@@ -2297,18 +2337,22 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     stroke-linejoin: round;
   }
   .cert-poster-links :global(path.cert-path.is-next) {
+    stroke: var(--next-color);
     stroke-dasharray: 5 5;
     stroke-width: 2;
   }
   .cert-path-head path {
     fill: var(--plan-color);
   }
+  .cert-path-head.is-next path {
+    fill: var(--next-color);
+  }
   .cert-poster.has-hover .cert-path-layer {
     opacity: 0;
   }
   .cert-tile.is-suggested {
     --ring-width: 2px;
-    --ring: dashed var(--plan-color);
+    --ring: dashed var(--next-color);
   }
   .cert-tile.is-located {
     z-index: 4;
@@ -2369,13 +2413,16 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     overflow: visible;
   }
   /* Draft mode: the plan, the hidden certifications and the controls on every tile. */
+  /* Earned green, planned blue, recommended next steps purple. */
   .cert-poster-wrap {
-    --plan-color: #15803d;
-    --earned-color: #1d4ed8;
+    --plan-color: #1d4ed8;
+    --earned-color: #15803d;
+    --next-color: #7c3aed;
   }
   :global(.dark) .cert-poster-wrap {
-    --plan-color: #4ade80;
-    --earned-color: #60a5fa;
+    --plan-color: #60a5fa;
+    --earned-color: #4ade80;
+    --next-color: #a78bfa;
   }
   /* Inside the tile, above its name: clear of the plan and earned outlines and of the status tags on
      the tile's top edge. */
@@ -2526,17 +2573,17 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   }
   /* Exams of the plan in the plan's colour, as earned certifications are in the earned colour. */
   .cert-draft-exams:not(.is-earned-list) :global(a) {
-    border-color: var(--plan-color, #15803d);
+    border-color: var(--plan-color, #1d4ed8);
   }
   /* Certifications already earned: the same chips, with a check in the earned colour. */
   .cert-draft-exams.is-earned-list :global(.cert-plan-chip) {
-    border-color: var(--earned-color, #2f6fe0);
+    border-color: var(--earned-color, #15803d);
   }
   .cert-draft-exams.is-earned-list :global(.cert-plan-chip)::before {
     content: "✓";
     margin-right: 0.35rem;
     font-weight: 700;
-    color: var(--earned-color, #2f6fe0);
+    color: var(--earned-color, #15803d);
   }
   .cert-draft-exams :global(button.cert-plan-chip) {
     background: none;
@@ -2553,6 +2600,11 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     padding-top: 0.6rem;
     border-top: 1px solid var(--color-border, #d4d4d8);
   }
+  .cert-next-groups :global(.cert-next-source-names) {
+    margin-top: 0.05rem;
+    font-size: 0.75rem;
+    opacity: 0.75;
+  }
   .cert-next-groups :global(.cert-next-source) {
     margin: 0;
     font-size: 0.8rem;
@@ -2562,6 +2614,287 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     margin: 0.45rem 0 0.1rem;
     font-size: 0.75rem;
     font-weight: 600;
+  }
+  .cert-next-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .cert-next-view {
+    display: inline-flex;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    overflow: hidden;
+    font-size: 0.75rem;
+  }
+  .cert-next-view button {
+    padding: 0.1rem 0.6rem;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .cert-next-view button[aria-pressed="true"] {
+    background: var(--plan-color, #1d4ed8);
+    color: #fff;
+  }
+  .cert-next-tree {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+  }
+  .cert-next-tree[hidden] {
+    display: none;
+  }
+  /* The plan as a tree that branches from the top down: a box, its branches in a row under it,
+     joined by lines like an organisation chart. It scrolls sideways when it is wider than the
+     panel. */
+  /* Your path (what you hold and plan) in the plan's colours, solid; the suggested next steps in a
+     quiet grey, so the path stands out and the suggestions read as options. */
+  .cert-next-tree {
+    --tree-drop: 1.1rem;
+    --tree-line: color-mix(
+      in srgb,
+      var(--plan-color, #1d4ed8) 75%,
+      transparent
+    );
+    --tree-step-line: color-mix(in srgb, currentColor 30%, transparent);
+    /* A box and the room beside it: one column of the diagram, which the rows line up on. */
+    --tree-box: 11.5rem;
+    --tree-column: calc(var(--tree-box) + 1.3rem);
+  }
+  .cert-next-tree :global(li.is-step) {
+    --tree-line: var(--tree-step-line);
+  }
+  /* All paths side by side in one diagram, which scrolls sideways when wider than the panel. */
+  .cert-next-tree :global(.cert-tree-scroll) {
+    position: relative;
+    overflow-x: auto;
+    /* The lane at the top where a line crosses from one tree to another. */
+    padding: 1rem 0 0.5rem;
+  }
+  .cert-next-tree :global(.cert-tree-forest) {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.5rem;
+    width: max-content;
+  }
+  .cert-next-tree :global(.cert-tree-track) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  /* A row: the next certification of the path on the left, then the steps of the one above. */
+  /* More room between the rows than inside a chain, so the diagram breathes and a line from
+     another path has a way through. */
+  .cert-next-tree :global(ul.cert-tree-row.is-following) {
+    --tree-drop: 2.25rem;
+  }
+  .cert-next-tree :global(ul.cert-tree-children) {
+    --tree-drop: 1.1rem;
+  }
+  .cert-next-tree :global(ul.cert-tree-row) {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cert-next-tree
+    :global(ul.cert-tree-row:not(.is-following) > li.cert-tree-item) {
+    padding-top: 0;
+  }
+
+  /* A line from another path's certification to a step drawn in its own area's tree. */
+  .cert-next-tree :global(svg.cert-tree-links) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: visible;
+  }
+  /* The lines of the rows (drawn by the page's script over the diagram): the plan's colour along the path,
+     grey to the suggestions, a line from another path's certification included. */
+  .cert-next-tree :global(svg.cert-tree-links path) {
+    fill: none;
+    stroke-width: 2;
+  }
+  .cert-next-tree :global(svg.cert-tree-links path.is-tree) {
+    stroke: var(--tree-line);
+  }
+  .cert-next-tree :global(svg.cert-tree-links path.is-tree.is-step) {
+    stroke: var(--tree-step-line);
+  }
+  .cert-next-tree :global(svg.cert-tree-links path.is-optional) {
+    stroke-dasharray: 5 4;
+  }
+  .cert-next-tree :global(.cert-tree-heading) {
+    margin: 0 0 0.35rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .cert-next-tree :global(ul.cert-tree-children) {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cert-next-tree :global(ul.cert-tree-children) {
+    padding-top: var(--tree-drop);
+  }
+  /* The line down from a box to the row of its branches. */
+  .cert-next-tree :global(ul.cert-tree-children)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: var(--tree-drop);
+    border-left: 2px solid var(--tree-line);
+  }
+  .cert-next-tree :global(li.cert-tree-item) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--tree-drop) 0.65rem 0;
+  }
+  /* In the rows every item takes exactly one column, so the boxes line up from row to row. */
+  .cert-next-tree :global(ul.cert-tree-row > li.cert-tree-item) {
+    flex: none;
+    box-sizing: border-box;
+    width: var(--tree-column);
+  }
+  /* The bar across the branches and the line down into each one. */
+  .cert-next-tree :global(.cert-tree-children > li)::before,
+  .cert-next-tree :global(.cert-tree-children > li)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 50%;
+    width: 50%;
+    height: var(--tree-drop);
+    border-top: 2px solid var(--tree-line);
+  }
+  .cert-next-tree :global(.cert-tree-children > li)::after {
+    right: auto;
+    left: 50%;
+    border-left: 2px solid var(--tree-line);
+  }
+  .cert-next-tree :global(.cert-tree-children > li:first-child)::before,
+  .cert-next-tree :global(.cert-tree-children > li:last-child)::after {
+    border-top: 0;
+  }
+  .cert-next-tree :global(.cert-tree-children > li:last-child)::before {
+    border-right: 2px solid var(--tree-line);
+    border-top-right-radius: 0.4rem;
+  }
+  .cert-next-tree :global(.cert-tree-children > li:first-child)::after {
+    border-top-left-radius: 0.4rem;
+  }
+  .cert-next-tree :global(.cert-tree-children > li:only-child)::before {
+    display: none;
+  }
+  .cert-next-tree :global(.cert-tree-children > li:only-child)::after {
+    border-top: 0;
+    border-radius: 0;
+  }
+  .cert-next-tree :global(.cert-tree-node),
+  .cert-next-tree :global(.cert-tree-step) {
+    flex: none;
+    width: var(--tree-box);
+  }
+  .cert-next-tree :global(.cert-tree-node) {
+    display: grid;
+    padding: 0.35rem 0.6rem;
+    border: 2px solid var(--plan-color, #1d4ed8);
+    border-radius: 0.5rem;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .cert-next-tree :global(.cert-tree-node.is-held) {
+    border-color: var(--earned-color, #15803d);
+  }
+  .cert-next-tree :global(.cert-tree-node strong) {
+    font-size: 0.85rem;
+  }
+  .cert-next-tree :global(.cert-tree-node span) {
+    font-size: 0.72rem;
+    opacity: 0.8;
+  }
+  .cert-next-tree :global(.cert-tree-node small) {
+    margin-top: 0.15rem;
+    font-size: 0.68rem;
+    line-height: 1.35;
+    opacity: 0.75;
+  }
+  .cert-next-tree :global(.cert-tree-step) {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--tree-step-line);
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, currentColor 3%, transparent);
+  }
+  .cert-next-tree :global(.cert-tree-step li) {
+    width: 100%;
+  }
+  .cert-next-tree :global(.cert-tree-step .cert-plan-chip) {
+    flex: 1;
+    border-radius: 0.4rem 0 0 0.4rem !important;
+    white-space: normal;
+  }
+  .cert-next-tree :global(.cert-tree-step .cert-next-add) {
+    border-radius: 0 0.4rem 0.4rem 0 !important;
+  }
+  .cert-next-tree :global(.cert-tree-why) {
+    margin: 0;
+    font-size: 0.7rem;
+    line-height: 1.35;
+    opacity: 0.75;
+  }
+  .cert-next-tree :global(.cert-plan-badges) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  .cert-next-tree :global(.cert-plan-badge) {
+    padding: 0.1rem 0.4rem;
+    border: 1px solid #d97706;
+    border-radius: 0.35rem;
+    color: #b45309;
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none !important;
+  }
+  .cert-next-tree :global(.cert-plan-badge.is-retiring) {
+    border-color: #dc2626;
+    color: #b91c1c;
+  }
+  :global(.dark) .cert-next-tree :global(.cert-plan-badge) {
+    color: #fbbf24;
+  }
+  :global(.dark) .cert-next-tree :global(.cert-plan-badge.is-retiring) {
+    color: #f87171;
+  }
+  @media (max-width: 47.99rem) {
+    .cert-next-tree {
+      --tree-box: 10rem;
+    }
   }
   .cert-next-groups :global(.cert-next-summary) {
     max-width: 48rem;
@@ -2589,7 +2922,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   .cert-next-groups :global(.cert-plan-chip) {
     display: inline-block;
     padding: 0.15rem 0.5rem;
-    border: 1px dashed var(--plan-color, #15803d);
+    border: 1px dashed var(--next-color, #7c3aed);
     border-radius: 999px;
     background: none;
     color: inherit;
@@ -2603,11 +2936,11 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     border-style: solid;
   }
   .cert-next-groups :global(li[data-state="held"] .cert-plan-chip) {
-    border: 1px solid var(--earned-color, #2f6fe0);
+    border: 1px solid var(--earned-color, #15803d);
     border-radius: 999px;
   }
   .cert-next-groups :global(li[data-state="planned"] .cert-plan-chip) {
-    border-style: solid;
+    border: 1px solid var(--plan-color, #1d4ed8);
     border-radius: 999px;
   }
   .cert-next-groups :global(li[data-state="hidden"] .cert-plan-chip) {
@@ -2624,18 +2957,18 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   }
   .cert-next-groups :global(.cert-next-add) {
     padding: 0 0.5rem;
-    border: 1px dashed var(--plan-color, #15803d);
+    border: 1px dashed var(--next-color, #7c3aed);
     border-left: 0;
     border-radius: 0 999px 999px 0;
     background: none;
-    color: var(--plan-color, #15803d);
+    color: var(--next-color, #7c3aed);
     font-size: 0.95rem;
     font-weight: 700;
     line-height: 1;
     cursor: pointer;
   }
   .cert-next-groups :global(.cert-next-add:hover) {
-    background: color-mix(in srgb, var(--plan-color, #15803d) 18%, transparent);
+    background: color-mix(in srgb, var(--next-color, #7c3aed) 18%, transparent);
   }
   .cert-print-plan :global(.cert-next-add) {
     display: none;
@@ -2691,7 +3024,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   .cert-plan-paths :global(li > a) {
     display: inline-block;
     padding: 0.15rem 0.5rem;
-    border: 1px solid var(--plan-color, #15803d);
+    border: 1px solid var(--plan-color, #1d4ed8);
     border-radius: 999px;
     font-size: 0.8rem;
     font-weight: 600;
@@ -2727,7 +3060,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     cursor: pointer;
   }
   .cert-plan-paths :global(.cert-plan-move button:hover:not(:disabled)) {
-    border-color: var(--plan-color, #15803d);
+    border-color: var(--plan-color, #1d4ed8);
   }
   .cert-plan-paths :global(.cert-plan-move button:disabled) {
     opacity: 0.3;
@@ -2822,7 +3155,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     padding: 0;
     border: 0;
     background: none;
-    color: var(--plan-color, #15803d);
+    color: var(--plan-color, #1d4ed8);
     text-decoration: underline;
     cursor: pointer;
   }
@@ -3246,7 +3579,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   }
   /* A next step of the plan in the list: a dashed outline and a tag, like its tile on the poster. */
   .cert-list-item.is-suggested {
-    outline: 2px dashed var(--plan-color);
+    outline: 2px dashed var(--next-color);
     outline-offset: 1px;
   }
   .cert-list-item.is-suggested::after {
@@ -3256,7 +3589,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     right: 0.6rem;
     padding: 0 0.4rem;
     border-radius: 999px;
-    background: var(--plan-color);
+    background: var(--next-color);
     color: #fff;
     font-size: 0.65rem;
     font-weight: 700;

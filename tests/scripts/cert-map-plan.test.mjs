@@ -5,7 +5,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import test from "node:test";
-import { certNextSteps, posterRowsByExam } from "../../src/utils/cert-map.mjs";
+import {
+  certNextSteps,
+  posterColumn,
+  posterRowsByExam,
+} from "../../src/utils/cert-map.mjs";
+import { certMapOverlay } from "../../src/data_files/cert-map-overlay.mjs";
 import {
   certsForExams,
   chipState,
@@ -18,6 +23,7 @@ import {
   planExams,
   planFromParams,
   planPath,
+  planTree,
   planToParams,
   planProgress,
   roundedPath,
@@ -157,16 +163,18 @@ test("a holder's path runs through the plan, and nothing leads into what is held
   );
   assert.ok(!path.edges.some((e) => e.from === "arch" && e.to === "cyber"));
   assert.ok(!path.edges.some((e) => e.to === "admin"));
-  // The held certification comes first; its Expert stage is done (planned), so only its adjacent
-  // stage is listed.
+  // The planned Expert is a direct next step of the held certification, so the two stack into one
+  // section; the Expert stage is done (planned) and left out.
   assert.deepEqual(
     path.sections.map((section) => [
-      section.source,
+      section.sources,
       section.stages.map((stage) => stage.label),
     ]),
     [
-      ["admin", ["Adjacent"]],
-      ["arch", ["Related"]],
+      [
+        ["admin", "arch"],
+        ["Adjacent", "Related"],
+      ],
     ],
   );
 });
@@ -205,7 +213,12 @@ test("a next step's chip says what it is to the visitor", () => {
       ...extra,
     });
   assert.deepEqual(state("cyber"), { state: "open", note: "" });
-  assert.deepEqual(state("sec"), { state: "open", note: "needed first" });
+  assert.deepEqual(state("sec"), { state: "open", note: "needed to earn it" });
+  // One prerequisite is enough: with the other alternative planned, it is not needed first.
+  assert.deepEqual(state("sec", { plan: new Set(["admin"]) }), {
+    state: "open",
+    note: "",
+  });
   assert.deepEqual(state("admin", { held: new Set(["admin"]) }), {
     state: "held",
     note: "you have it",
@@ -336,12 +349,20 @@ test("a link from the roadmap plans by exam code; earned is not planned, planned
 test("an arrow runs out of a side, along the gutter and into the target's side", () => {
   const a = { left: 0, top: 0, right: 100, bottom: 40 };
   const b = { left: 200, top: 100, right: 300, bottom: 140 };
-  // To the right: across at the source's height, down beside the target.
+  // To the right: out low on the source's side, down beside the target, into its side high.
   assert.deepEqual(routePoints(a, b), [
-    [107, 20],
-    [179, 20],
-    [179, 120],
-    [193, 120],
+    [107, 28],
+    [179, 28],
+    [179, 112],
+    [193, 112],
+  ]);
+  // To the left: down the outer lane of the source's gutter, into the target's right side high, above where arrows leave it (so two
+  // arrows into tiles facing each other across a gutter never meet at one height).
+  assert.deepEqual(routePoints(b, a), [
+    [193, 128],
+    [159, 128],
+    [159, 12],
+    [107, 12],
   ]);
   // Side by side, sharing their height: straight across.
   assert.deepEqual(
@@ -354,13 +375,64 @@ test("an arrow runs out of a side, along the gutter and into the target's side",
   // One above the other: down the gutter on the left, never past the cell's edge.
   const below = { left: 0, top: 100, right: 100, bottom: 140 };
   assert.deepEqual(routePoints(a, below, { left: -10, right: 120 }), [
-    [-7, 20],
-    [-10, 20],
-    [-10, 120],
-    [-7, 120],
+    [-7, 28],
+    [-10, 28],
+    [-10, 112],
+    [-7, 112],
   ]);
+  // Down past a stack of the column into a lower row: on the right of the tiles, when asked.
+  const stack = [
+    { left: 0, top: 60, right: 100, bottom: 100 },
+    { left: 0, top: 110, right: 100, bottom: 150 },
+  ];
+  const lower = { left: 0, top: 220, right: 100, bottom: 260 };
+  assert.deepEqual(
+    routePoints(a, lower, { left: -20, right: 150 }, stack, {
+      skipRight: true,
+    }),
+    [
+      [107, 28],
+      [135, 28],
+      [135, 232],
+      [107, 232],
+    ],
+  );
+  // One lane further out (the plan's solid arrows, beside the dashed suggestions).
+  assert.equal(
+    routePoints(a, stack[1], { left: -40, right: 130 }, [stack[0]], {
+      lane: 1,
+    })[1][0],
+    -7 - 24,
+  );
+  // Into the stack itself: down the left as before (to the edge of the cell).
+  assert.equal(
+    routePoints(a, stack[1], { left: -20, right: 130 }, [stack[0]], {
+      skipRight: true,
+    })[1][0],
+    -20,
+  );
+  // A tile in the way of the short route: a way round it that crosses no tile.
+  const far = { left: 400, top: 0, right: 500, bottom: 40 };
+  const wall = { left: 200, top: -20, right: 300, bottom: 60 };
+  const round = routePoints(a, far, undefined, [wall]);
+  assert.deepEqual(round[0], [107, 20]);
+  assert.deepEqual(round.at(-1), [393, 20]);
+  for (let i = 1; i < round.length; i++) {
+    const [ax, ay] = round[i - 1];
+    const [bx, by] = round[i];
+    assert.ok(ax === bx || ay === by, "square corners");
+    assert.ok(
+      !(
+        Math.max(ax, bx) > wall.left - 6 &&
+        Math.min(ax, bx) < wall.right + 6 &&
+        Math.max(ay, by) > wall.top - 6 &&
+        Math.min(ay, by) < wall.bottom + 6
+      ),
+      "clear of the tile in the way",
+    );
+  }
   const d = roundedPath(routePoints(a, b));
-  assert.match(d, /^M 107 20 L .* Q 179 20 .* L 193 120$/);
+  assert.match(d, /^M 107 28 L .* Q 179 28 .* L 193 112$/);
 });
 
 // --- The plan's exams: status, offers and dates -----------------------------------------------------
@@ -594,4 +666,159 @@ test("progress counts the earned certifications out of all held or planned, by c
     total: 0,
     columns: {},
   });
+});
+
+test("certifications on one path stack their next steps, each stage once", () => {
+  const steps = {
+    fun: [
+      { label: "Role-based", direct: true, slugs: ["admin"], summary: "a" },
+      { label: "Expert", direct: false, slugs: ["arch"], summary: "old" },
+    ],
+    admin: [
+      { label: "Expert", direct: true, slugs: ["arch"], summary: "new" },
+      { label: "Adjacent", direct: false, slugs: ["net"] },
+    ],
+    sec: [{ label: "Expert", direct: true, slugs: ["cyber"] }],
+  };
+  const path = planPath({
+    certs: model(),
+    nextSteps: steps,
+    plan: new Set(["admin", "sec"]),
+    held: new Set(["fun"]),
+  });
+  // AZ-900 and AZ-104 stack; the security track stays a section of its own.
+  assert.deepEqual(
+    path.sections.map((section) => section.sources),
+    [["fun", "admin"], ["sec"]],
+  );
+  const [stack] = path.sections;
+  // "Role-based" is done (admin is planned); "Expert" is combined, with the later explanation.
+  assert.deepEqual(
+    stack.stages.map((stage) => [stage.label, stage.slugs, stage.summary]),
+    [
+      ["Expert", ["arch"], "new"],
+      ["Adjacent", ["net"], undefined],
+    ],
+  );
+});
+
+test("the plan's diagram hangs each next step from what it really follows", () => {
+  const { certifications } = loadCertMap(root);
+  const roadmap = JSON.parse(
+    readFileSync(join(root, "src/data_files/cert-roadmap.json"), "utf8"),
+  );
+  const certs = new Map(
+    certifications.map((cert) => [
+      cert.slug,
+      {
+        slug: cert.slug,
+        tier: cert.tier,
+        exams: cert.exams.map((exam) => exam.code),
+        prerequisites: cert.prerequisites.flatMap(
+          (item) => item.certifications,
+        ),
+        prerequisitesAll: false,
+        retired: Boolean(cert.retired),
+        column: posterColumn(cert, certMapOverlay),
+      },
+    ]),
+  );
+  const nextSteps = certNextSteps(certifications, roadmap.nextSteps);
+  const plan = new Set([
+    "azure-administrator",
+    "azure-solutions-architect",
+    "security-operations-analyst",
+  ]);
+  const held = new Set(["azure-fundamentals"]);
+  const { sections } = planPath({ certs, nextSteps, plan, held });
+  const tree = planTree({ certs, nextSteps, plan, held, sections });
+  // On the poster, a planned Expert the plan already leads to gets only the plan's arrow: not one
+  // from every suggestion that would meet the same prerequisite.
+  const expert = "agentic-ai-business-solutions-architect";
+  const { edges } = planPath({
+    certs,
+    nextSteps,
+    plan: new Set(["intelligent-applications-builder-associate", expert]),
+    held: new Set(["power-platform-fundamentals"]),
+  });
+  assert.deepEqual(
+    edges.filter((edge) => edge.to === expert).map((edge) => edge.from),
+    ["intelligent-applications-builder-associate"],
+  );
+  // Each step and every node it hangs from (one in each path's tree that leads to it).
+  const placed = tree.flatMap((track) =>
+    track.nodes.flatMap((node) =>
+      node.steps.map((step) => ({
+        slug: step.slug,
+        node: node.slug,
+        needs: step.needs,
+        relation: step.relation,
+        also: step.also,
+      })),
+    ),
+  );
+  const under = new Map();
+  for (const entry of [...placed].reverse()) under.set(entry.slug, entry);
+  const exam = (slug) => certs.get(slug).exams[0];
+  const at = (code) => [...under].find(([slug]) => exam(slug) === code)?.[1];
+  // A prerequisite decides: AZ-401 follows AZ-104, SC-100 follows SC-200.
+  assert.equal(at("AZ-401")?.node, "azure-administrator");
+  assert.equal(at("SC-100")?.node, "security-operations-analyst");
+  assert.equal(at("AZ-401")?.relation, "requires");
+  assert.equal(at("SC-100")?.relation, "requires");
+  assert.equal(at("AZ-700")?.relation, "same");
+  // Otherwise the nearest level that leads to it: Associates hang from Associates.
+  assert.equal(at("AZ-700")?.node, "azure-administrator");
+  // A step that two paths lead to is drawn once, in the tree of its own area, with a line from
+  // the other path: SC-500 under SC-200, and from AZ-104.
+  assert.deepEqual(
+    placed
+      .filter((entry) => exam(entry.slug) === "SC-500")
+      .map((entry) => [entry.node, entry.also]),
+    [["security-operations-analyst", ["azure-administrator"]]],
+  );
+  // AZ-305 lists AI-103, the prerequisite of AI-500, not the Expert itself; an Associate that
+  // only an Expert leads to hangs from the Associate of the same path, not from AZ-305.
+  assert.equal(at("AI-103")?.node, "azure-administrator");
+  assert.equal(at("AI-103")?.relation, "same");
+  assert.equal(at("AI-500"), undefined);
+  // GH-300 is an alternative to AZ-104, which is planned, so it is not needed first.
+  assert.deepEqual(at("AZ-401")?.needs, []);
+  // A step that another one needs first is in that step's chain, not on its own.
+  const ai500 = at("AI-500");
+  if (ai500 && ai500.needs.length)
+    for (const slug of ai500.needs) assert.ok(!under.has(slug));
+  // An Expert is a next step only from a stage that names Expert, never an adjacent one.
+  for (const track of tree)
+    for (const node of track.nodes)
+      for (const step of node.steps)
+        if (certs.get(step.slug).tier === "expert")
+          assert.match(step.group.label, /Expert/, exam(step.slug));
+  // Nothing held or planned is a next step, and no step is drawn twice.
+  for (const slug of under.keys())
+    assert.ok(!plan.has(slug) && !held.has(slug));
+  assert.equal(under.size, placed.length);
+  const stepOf = (plan, held, code) => {
+    const plans = new Set(plan);
+    const helds = new Set(held);
+    const { sections } = planPath({
+      certs,
+      nextSteps,
+      plan: plans,
+      held: helds,
+    });
+    return planTree({ certs, nextSteps, plan: plans, held: helds, sections })
+      .flatMap((track) => track.nodes.flatMap((node) => node.steps))
+      .find((step) => exam(step.slug) === code);
+  };
+  const slugOf = (code) =>
+    [...certs.values()].find((cert) => !cert.retired && cert.exams[0] === code)
+      .slug;
+  // Holding AI-500 means holding AI-103, its only prerequisite, which AB-100 accepts too.
+  assert.deepEqual(stepOf([], [slugOf("AI-500")], "AB-100")?.needs, []);
+  // Of AB-100's many alternatives only those of the path's column: one of them is enough.
+  const needs = stepOf([slugOf("PL-900")], [], "AB-100")?.needs ?? [];
+  assert.ok(needs.length > 0 && needs.length <= 3, needs.map(exam).join());
+  for (const slug of needs)
+    assert.equal(certs.get(slug).column, certs.get(slugOf("PL-900")).column);
 });

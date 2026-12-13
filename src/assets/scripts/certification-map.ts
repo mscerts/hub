@@ -16,6 +16,7 @@ import {
   planExams,
   planFromParams,
   planPath,
+  planTree,
   planToParams,
   roundedPath,
   routePoints,
@@ -125,13 +126,516 @@ function setUpPoster(root: HTMLElement) {
     root.dataset.nextSteps ?? "{}",
   );
   const NEXT_STORE = "msfthub.certMap.nextSteps";
+  // How the panel shows the next steps: as lists by stage, or as a diagram (kept in the browser).
+  const NEXT_VIEW_STORE = "msfthub.certMap.nextView";
+  let nextView: "list" | "diagram" =
+    localStorage.getItem(NEXT_VIEW_STORE) === "list" ? "list" : "diagram";
+  // The extra lines of the plan's diagram: from the certification of another path to a step
+  // that is drawn in the tree of its own area (AZ-104 to SC-500), over the trees.
+  const drawTreeLinks = () => {
+    const scroll = draftPanel.querySelector<HTMLElement>(
+      "[data-draft-next-tree] .cert-tree-scroll",
+    );
+    if (!scroll) return;
+    scroll.querySelector(".cert-tree-links")?.remove();
+    // Every row as high as the highest row at its place in the other trees, so the rows of all
+    // the trees line up across the diagram.
+    const rowsByTrack = [...scroll.querySelectorAll(".cert-tree-track")].map(
+      (track) => [
+        ...track.querySelectorAll<HTMLElement>(":scope > ul.cert-tree-row"),
+      ],
+    );
+    for (const rows of rowsByTrack)
+      for (const row of rows) row.style.minHeight = "";
+    const depth = Math.max(0, ...rowsByTrack.map((rows) => rows.length));
+    for (let index = 0; index < depth; index++) {
+      const height = Math.max(
+        ...rowsByTrack.map((rows) => rows[index]?.offsetHeight ?? 0),
+      );
+      for (const rows of rowsByTrack)
+        if (rows[index]) rows[index].style.minHeight = `${height}px`;
+    }
+    const targets = [...scroll.querySelectorAll<HTMLElement>("[data-also]")];
+    if (!scroll.offsetWidth) return;
+    const frame = scroll.getBoundingClientRect();
+    const rectOf = (element: Element) => {
+      const box = element.getBoundingClientRect();
+      return {
+        left: box.left - frame.left + scroll.scrollLeft,
+        right: box.right - frame.left + scroll.scrollLeft,
+        top: box.top - frame.top,
+        bottom: box.bottom - frame.top,
+      };
+    };
+    // Everything a line must not cross: the boxes and the headings of the trees.
+    const obstacles = [
+      ...scroll.querySelectorAll(
+        ".cert-tree-node, .cert-tree-step, .cert-tree-heading",
+      ),
+    ].map(rectOf);
+    // A grid over the diagram, a cell for every few pixels, with the cells that a box or a
+    // heading covers (and a margin round it) closed.
+    const CELL = 4;
+    const MARGIN = 4;
+    const cols = Math.ceil(scroll.scrollWidth / CELL) + 1;
+    const rowsCount = Math.ceil(scroll.scrollHeight / CELL) + 1;
+    const blocked = new Uint8Array(cols * rowsCount);
+    for (const box of obstacles)
+      for (
+        let gy = Math.max(0, Math.floor((box.top - MARGIN) / CELL));
+        gy <= Math.min(rowsCount - 1, Math.ceil((box.bottom + MARGIN) / CELL));
+        gy++
+      )
+        for (
+          let gx = Math.max(0, Math.floor((box.left - MARGIN) / CELL));
+          gx <= Math.min(cols - 1, Math.ceil((box.right + MARGIN) / CELL));
+          gx++
+        )
+          blocked[gy * cols + gx] = 1;
+    // Cells that cost more to pass: next to a box (so a line keeps some distance) and on the
+    // tree's own lines, the bars across a row, the drops into its boxes and the spine (so a line
+    // crosses them but never runs along them).
+    const extra = new Uint8Array(cols * rowsCount);
+    const soften = (
+      left: number,
+      top: number,
+      right: number,
+      bottom: number,
+      value: number,
+    ) => {
+      for (
+        let gy = Math.max(0, Math.floor(top / CELL));
+        gy <= Math.min(rowsCount - 1, Math.ceil(bottom / CELL));
+        gy++
+      )
+        for (
+          let gx = Math.max(0, Math.floor(left / CELL));
+          gx <= Math.min(cols - 1, Math.ceil(right / CELL));
+          gx++
+        )
+          extra[gy * cols + gx] = Math.max(extra[gy * cols + gx], value);
+    };
+    for (const box of obstacles)
+      soften(box.left - 14, box.top - 14, box.right + 14, box.bottom + 14, 2);
+    // The tree's own lines: from each certification of the path, a spine down to a bar across
+    // the row below it and a drop into each box of that row. The plan's colour to the path, grey to the
+    // suggestions.
+    const treeLines: { d: string; step: boolean; optional?: boolean }[] = [];
+    const centreOf = (box: { left: number; right: number }) =>
+      (box.left + box.right) / 2;
+    for (const track of scroll.querySelectorAll(".cert-tree-track")) {
+      const rows = [
+        ...track.querySelectorAll<HTMLElement>(":scope > ul.cert-tree-row"),
+      ];
+      for (let i = 1; i < rows.length; i++) {
+        // The certification above: in the row before or, past a row of steps recommended
+        // before the next certification, the row before that.
+        let above = i - 1;
+        while (
+          above > 0 &&
+          !rows[above].querySelector(":scope > li.is-path > .cert-tree-node")
+        )
+          above--;
+        const parent = rows[above].querySelector(
+          ":scope > li.is-path > .cert-tree-node",
+        );
+        if (!parent) continue;
+        const from = rectOf(parent);
+        const px = centreOf(from);
+        // (A step recommended before the next certification sits beside the one it follows and
+        // has its own lines, below.)
+        const boxes = [...rows[i].children].flatMap((item) => {
+          if ("via" in (item as HTMLElement).dataset) return [];
+          const box = item.querySelector(
+            ":scope > .cert-tree-node, :scope > .cert-tree-step",
+          );
+          return box
+            ? [{ rect: rectOf(box), step: !item.classList.contains("is-path") }]
+            : [];
+        });
+        if (!boxes.length) continue;
+        const rowTop = rectOf(rows[i]).top;
+        const barY = Math.round(
+          (rowTop + Math.min(...boxes.map((box) => box.rect.top))) / 2,
+        );
+        treeLines.push({ d: `M ${px} ${from.bottom} V ${barY}`, step: false });
+        soften(px - 3, from.bottom, px + 3, barY, 9);
+        for (const { rect, step } of boxes) {
+          // Straight down when the box is under the line, else to its centre.
+          const cx =
+            px >= rect.left + 12 && px <= rect.right - 12 ? px : centreOf(rect);
+          treeLines.push({
+            d: `M ${px} ${barY} H ${cx} V ${rect.top}`,
+            step,
+          });
+          soften(Math.min(px, cx), barY - 8, Math.max(px, cx), barY + 8, 9);
+          soften(cx - 3, barY, cx + 3, rect.top, 9);
+        }
+        // From a step recommended before this row's certification (GH-700 before GH-300): it
+        // sits beside the certification above, joined by a line out of that one's side, and a
+        // dashed line runs down from it into the side of this row's certification, as it is
+        // optional.
+        const pathBox = rows[i].querySelector(
+          ":scope > li.is-path > .cert-tree-node",
+        );
+        const target = pathBox ? rectOf(pathBox) : null;
+        if (target)
+          for (const item of rows[above].querySelectorAll<HTMLElement>(
+            ":scope > li[data-via]",
+          )) {
+            const box = item.querySelector(
+              ":scope > .cert-tree-step, :scope > .cert-tree-node",
+            );
+            if (!box) continue;
+            const rect = rectOf(box);
+            const fy = Math.min(from.top + 22, (from.top + from.bottom) / 2);
+            treeLines.push({
+              d: `M ${from.right} ${fy} H ${rect.left}`,
+              step: true,
+            });
+            treeLines.push({
+              d: `M ${centreOf(rect)} ${rect.bottom} V ${Math.min(target.top + 22, (target.top + target.bottom) / 2)} H ${target.right}`,
+              step: true,
+              optional: true,
+            });
+          }
+      }
+    }
+    const STEPS = [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ];
+    const TURN = 18;
+    // The shortest way through the open cells, a turn counting as several cells, so the line
+    // keeps to few bends.
+    const route = (
+      from: [number, number],
+      to: [number, number],
+      arrive: number,
+    ) => {
+      const states = cols * rowsCount * 4;
+      const cost = new Float64Array(states).fill(Infinity);
+      const back = new Int32Array(states).fill(-1);
+      const heap: [number, number][] = [];
+      const push = (state: number, value: number) => {
+        heap.push([value, state]);
+        let i = heap.length - 1;
+        while (i > 0) {
+          const parent = (i - 1) >> 1;
+          if (heap[parent][0] <= heap[i][0]) break;
+          [heap[parent], heap[i]] = [heap[i], heap[parent]];
+          i = parent;
+        }
+      };
+      const pop = () => {
+        const top = heap[0];
+        const last = heap.pop()!;
+        if (heap.length) {
+          heap[0] = last;
+          let i = 0;
+          for (;;) {
+            const left = i * 2 + 1;
+            const right = left + 1;
+            let smallest = i;
+            if (left < heap.length && heap[left][0] < heap[smallest][0])
+              smallest = left;
+            if (right < heap.length && heap[right][0] < heap[smallest][0])
+              smallest = right;
+            if (smallest === i) break;
+            [heap[smallest], heap[i]] = [heap[i], heap[smallest]];
+            i = smallest;
+          }
+        }
+        return top;
+      };
+      const open = (gx: number, gy: number) =>
+        gx >= 0 &&
+        gy >= 0 &&
+        gx < cols &&
+        gy < rowsCount &&
+        !blocked[gy * cols + gx];
+      for (let d = 0; d < 4; d++) {
+        const state = (from[1] * cols + from[0]) * 4 + d;
+        cost[state] = 0;
+        push(state, 0);
+      }
+      let found = -1;
+      while (heap.length) {
+        const [value, state] = pop();
+        if (value > cost[state]) continue;
+        const cell = state >> 2;
+        const d = state & 3;
+        const gx = cell % cols;
+        const gy = (cell - gx) / cols;
+        // The last stretch goes into the step the way it is asked to (sideways or down).
+        if (gx === to[0] && gy === to[1] && d === arrive) {
+          found = state;
+          break;
+        }
+        for (let n = 0; n < 4; n++) {
+          const nx = gx + STEPS[n][0];
+          const ny = gy + STEPS[n][1];
+          if (!open(nx, ny) && !(nx === to[0] && ny === to[1])) continue;
+          const next = (ny * cols + nx) * 4 + n;
+          const value2 =
+            value + 1 + extra[ny * cols + nx] + (n === d ? 0 : TURN);
+          if (value2 < cost[next]) {
+            cost[next] = value2;
+            back[next] = state;
+            push(next, value2);
+          }
+        }
+      }
+      if (found < 0) return null;
+      const points: [number, number][] = [];
+      for (let state = found; state >= 0; state = back[state]) {
+        const cell = state >> 2;
+        points.push([(cell % cols) * CELL, Math.floor(cell / cols) * CELL]);
+      }
+      return points.reverse();
+    };
+    const svgNs = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNs, "svg");
+    svg.classList.add("cert-tree-links");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("width", String(scroll.scrollWidth));
+    svg.setAttribute("height", String(scroll.scrollHeight));
+    // All the grey lines as one shape and all the green ones as another, so where lines share a
+    // stretch (a bar next to the spine) it is not drawn darker; green over grey.
+    for (const step of [true, false]) {
+      const d = treeLines
+        .filter((line) => line.step === step && !line.optional)
+        .map((line) => line.d)
+        .join(" ");
+      if (!d) continue;
+      const line = document.createElementNS(svgNs, "path");
+      line.setAttribute("d", d);
+      line.classList.add("is-tree");
+      if (step) line.classList.add("is-step");
+      svg.append(line);
+    }
+    const optional = treeLines
+      .filter((line) => line.optional)
+      .map((line) => line.d)
+      .join(" ");
+    if (optional) {
+      const line = document.createElementNS(svgNs, "path");
+      line.setAttribute("d", optional);
+      line.classList.add("is-tree", "is-step", "is-optional");
+      svg.append(line);
+    }
+    const treeLinks: string[] = [];
+    for (const item of targets) {
+      const box = item.querySelector(
+        ":scope > .cert-tree-step, :scope > .cert-tree-node",
+      );
+      if (!box) continue;
+      const end = rectOf(box);
+      for (const slug of (item.dataset.also ?? "").split(" ")) {
+        const from = scroll.querySelector(
+          `.cert-tree-node[data-locate="${CSS.escape(slug)}"]`,
+        );
+        if (!from) continue;
+        const start = rectOf(from);
+        // As a branch of the certification's own tree when the way is clear: down its middle to
+        // the height of the bars above the step's row, across, and down into the step's top,
+        // so the step hangs from it like its other next steps.
+        {
+          const px = (start.left + start.right) / 2;
+          const cx = (end.left + end.right) / 2;
+          const row = item.parentElement;
+          const barY = row
+            ? Math.round((rectOf(row).top + end.top) / 2)
+            : end.top - 18;
+          const hits = (box: {
+            left: number;
+            right: number;
+            top: number;
+            bottom: number;
+          }) =>
+            // the way down from the certification
+            (box.left - 4 < px &&
+              box.right + 4 > px &&
+              box.bottom > start.bottom + 1 &&
+              box.top < barY + 4) ||
+            // the way across
+            (box.top - 4 < barY &&
+              box.bottom + 4 > barY &&
+              box.right > Math.min(px, cx) &&
+              box.left < Math.max(px, cx));
+          if (
+            barY > start.bottom + 8 &&
+            !obstacles.some(
+              (box) =>
+                hits(box) &&
+                !(box.left === end.left && box.top === end.top) &&
+                !(box.left === start.left && box.top === start.top),
+            )
+          ) {
+            treeLinks.push(
+              `M ${px} ${start.bottom} V ${barY} H ${cx} V ${end.top}`,
+            );
+            continue;
+          }
+        }
+        // Otherwise out of the side of the certification that faces the step, round every box
+        // and heading, and into the step's facing side, or else down into its top.
+        const dir = start.right <= end.left ? 1 : -1;
+        // Out of the side that faces the step or, when a box beside it leaves no room, out of
+        // the bottom near that side.
+        const sideOut = dir > 0 ? start.right : start.left;
+        // Where the line meets the step's side, and where it leaves the certification: at the
+        // same height when the step's falls within the certification's box, so it runs straight.
+        const sideY = Math.min(end.top + 22, (end.top + end.bottom) / 2);
+        const outY = Math.min(Math.max(sideY, start.top + 8), start.bottom - 8);
+        const bottomOut = dir > 0 ? start.right - 24 : start.left + 24;
+        const exits: { x: number; y: number; cell: [number, number] }[] = [
+          {
+            x: sideOut,
+            y: outY,
+            cell: [
+              dir > 0
+                ? Math.ceil((sideOut + MARGIN) / CELL) + 1
+                : Math.floor((sideOut - MARGIN) / CELL) - 1,
+              Math.round(outY / CELL),
+            ],
+          },
+          {
+            x: bottomOut,
+            y: start.bottom,
+            cell: [
+              Math.round(bottomOut / CELL),
+              Math.round((start.bottom + MARGIN + CELL) / CELL),
+            ],
+          },
+        ];
+        const sideX = dir > 0 ? end.left : end.right;
+        const topX = dir > 0 ? end.left + 20 : end.right - 20;
+        const ways: {
+          to: [number, number];
+          arrive: number;
+          end: [number, number];
+        }[] = [
+          {
+            to: [
+              Math.round((sideX - dir * (MARGIN + 3 * CELL)) / CELL),
+              Math.round(sideY / CELL),
+            ],
+            arrive: dir > 0 ? 0 : 1,
+            end: [sideX, sideY],
+          },
+          {
+            to: [
+              Math.round(topX / CELL),
+              Math.floor((end.top - MARGIN - 2 * CELL) / CELL),
+            ],
+            arrive: 2,
+            end: [topX, end.top],
+          },
+        ];
+        let points: [number, number][] | null = null;
+        let way = ways[0];
+        let exit = exits[0];
+        search: for (const out of exits)
+          for (const candidate of ways) {
+            if (blocked[out.cell[1] * cols + out.cell[0]]) continue;
+            blocked[candidate.to[1] * cols + candidate.to[0]] = 0;
+            points = route(out.cell, candidate.to, candidate.arrive);
+            way = candidate;
+            exit = out;
+            if (points) break search;
+          }
+        if (!points) continue;
+        const sx = exit.x;
+        const sy = exit.y;
+        // The first and last stretches moved onto the exact heights (or line) of the two
+        // boxes, off the grid's.
+        const along = (
+          index: number,
+          axis: 0 | 1,
+          value: number,
+          step: number,
+        ) => {
+          const base = points![index][axis];
+          for (
+            let i = index;
+            i >= 0 && i < points!.length && points![i][axis] === base;
+            i += step
+          )
+            points![i][axis] = value;
+        };
+        // Out of the side: the first stretch on the side's height. Out of the bottom: straight
+        // down first, then on.
+        if (exit === exits[0]) along(0, 1, sy, 1);
+        else if (points.length > 1 && points[1][0] === points[0][0])
+          along(0, 0, sx, 1);
+        else points.unshift([sx, points[0][1]]);
+        if (way.arrive === 2) along(points.length - 1, 0, way.end[0], -1);
+        else along(points.length - 1, 1, way.end[1], -1);
+        // Only the corners, joined straight, then rounded.
+        const all: [number, number][] = [[sx, sy], ...points, way.end];
+        const corners: [number, number][] = [all[0]];
+        for (let i = 1; i < all.length - 1; i++) {
+          const [ax, ay] = all[i - 1];
+          const [bx, by] = all[i];
+          const [cx, cy] = all[i + 1];
+          if ((bx - ax) * (cy - by) !== (by - ay) * (cx - bx))
+            corners.push([bx, by]);
+        }
+        corners.push(way.end);
+        // Drawn like the tree's own lines: square corners, no arrowhead, grey into a suggestion.
+        const d = corners
+          .map(([x, y], index) => `${index ? "L" : "M"} ${x} ${y}`)
+          .join(" ");
+        const line = document.createElementNS(svgNs, "path");
+        line.setAttribute("d", d);
+        line.classList.add("is-tree", "is-step");
+        svg.append(line);
+      }
+    }
+    // The branches into a step from another path's certification, under the tree's lines (so
+    // where one runs down a green spine the green shows).
+    if (treeLinks.length) {
+      const line = document.createElementNS(svgNs, "path");
+      line.setAttribute("d", treeLinks.join(" "));
+      line.classList.add("is-tree", "is-step");
+      svg.prepend(line);
+    }
+    scroll.prepend(svg);
+  };
+  window.addEventListener("resize", () => drawTreeLinks());
+  type TreeStep = ReturnType<
+    typeof planTree
+  >[number]["nodes"][number]["steps"][number];
+  const applyNextView = () => {
+    const block = draftPanel.querySelector<HTMLElement>("[data-draft-next]");
+    if (!block) return;
+    block.querySelector<HTMLElement>("[data-draft-next-groups]")!.hidden =
+      nextView !== "list";
+    block.querySelector<HTMLElement>("[data-draft-next-tree]")!.hidden =
+      nextView !== "diagram";
+    if (nextView === "diagram") requestAnimationFrame(() => drawTreeLinks());
+    for (const button of block.querySelectorAll<HTMLElement>(
+      "[data-next-view]",
+    ))
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.nextView === nextView),
+      );
+  };
   const showNext = draftPanel.querySelector<HTMLInputElement>(
     '[name="next-steps"]',
   )!;
+  const showMyPath =
+    draftPanel.querySelector<HTMLInputElement>('[name="my-path"]')!;
+  const PATH_STORE = "msfthub.certMap.path";
   try {
     showNext.checked = localStorage.getItem(NEXT_STORE) !== "off";
+    showMyPath.checked = localStorage.getItem(PATH_STORE) !== "off";
   } catch {
-    // Storage blocked: the path is shown.
+    // Storage blocked: the path and the next steps are shown.
   }
   let pathEdges: PathEdge[] = [];
   let pathFrame = 0;
@@ -311,23 +815,51 @@ function setUpPoster(root: HTMLElement) {
   // every certification that has the exam.
   // The path of the plan and its next steps (planPath in cert-map-plan.mjs), with what is on the
   // poster now.
-  const pathOf = () =>
-    showNext.checked
-      ? planPath({
-          certs,
-          nextSteps,
-          plan: draft.plan,
-          held: draft.held,
-          shown: (slug: string) => {
-            const tile = tileBySlug.get(slug);
-            return Boolean(tile) && !tile!.hidden && !draft.hide.has(slug);
-          },
-        })
-      : {
-          sections: [] as { source: string; stages: NextGroup[] }[],
-          suggested: new Set<string>(),
-          edges: [] as PathEdge[],
-        };
+  // Two switches: "Show my path" draws the arrows from what the visitor holds through the plan,
+  // "Show next steps" outlines what usually comes next, with its arrows and the panel's list.
+  const pathOf = () => {
+    const showPath = showMyPath.checked;
+    const showSteps = showNext.checked;
+    if (!showPath && !showSteps)
+      return {
+        sections: [] as {
+          source: string;
+          sources: string[];
+          stages: NextGroup[];
+        }[],
+        suggested: new Set<string>(),
+        edges: [] as PathEdge[],
+      };
+    const inPlan = (slug: string) =>
+      draft.plan.has(slug) || draft.held.has(slug);
+    // Without the next steps only the steps between certifications of the plan are left.
+    const steps = showSteps
+      ? nextSteps
+      : Object.fromEntries(
+          Object.entries(nextSteps).map(([slug, groups]) => [
+            slug,
+            groups.map((group) => ({
+              ...group,
+              slugs: group.slugs.filter(inPlan),
+            })),
+          ]),
+        );
+    const path = planPath({
+      certs,
+      nextSteps: steps,
+      plan: draft.plan,
+      held: draft.held,
+      shown: (slug: string) => {
+        const tile = tileBySlug.get(slug);
+        return Boolean(tile) && !tile!.hidden && !draft.hide.has(slug);
+      },
+    });
+    return {
+      sections: showSteps ? path.sections : [],
+      suggested: showSteps ? path.suggested : new Set<string>(),
+      edges: showPath ? path.edges : path.edges.filter((edge) => edge.next),
+    };
+  };
   // The chip of a certification that finds it on the poster.
   const locateChip = (tile: HTMLElement, codes = false) => {
     const chip = document.createElement("button");
@@ -370,6 +902,52 @@ function setUpPoster(root: HTMLElement) {
     // One section per certification the steps follow from ("After Azure Administrator
     // Associate · AZ-104"); in it each stage of the roadmap: its name, its explanation and the
     // certifications, each finding its tile, with + to add it to the plan.
+    // One next step's chip: its name and exams, what it is to the visitor now (chipState in
+    // cert-map-plan.mjs), and Show or + where it can be brought back or added.
+    const renderStep = (slug: string, group: NextGroup) => {
+      const tile = tileBySlug.get(slug)!;
+      const item = document.createElement("li");
+      const chip = locateChip(tile, true);
+      const { state, note } = chipState({
+        slug,
+        group,
+        certs,
+        plan: draft.plan,
+        held: draft.held,
+        hidden: (other: string) =>
+          draft.hide.has(other) || Boolean(tileBySlug.get(other)?.hidden),
+      });
+      item.dataset.state = state;
+      if (note) {
+        const tag = document.createElement("span");
+        tag.className = "cert-next-state";
+        tag.textContent = ` · ${note}`;
+        chip.append(tag);
+      }
+      item.append(chip);
+      // A hidden certification can be brought back to the poster without planning it.
+      if (state === "hidden" && draft.hide.has(slug)) {
+        const show = document.createElement("button");
+        show.type = "button";
+        show.className = "cert-next-add cert-next-show";
+        show.dataset.draftShow = slug;
+        show.textContent = "Show";
+        show.title = `Show ${nameOf(tile)} on the poster again`;
+        show.setAttribute("aria-label", show.title);
+        item.append(show);
+      }
+      if (state === "open" || state === "hidden") {
+        const add = document.createElement("button");
+        add.type = "button";
+        add.className = "cert-next-add";
+        add.dataset.draftAdd = slug;
+        add.textContent = "+";
+        add.title = `Add ${nameOf(tile)} to my plan`;
+        add.setAttribute("aria-label", add.title);
+        item.append(add);
+      }
+      return item;
+    };
     const renderStage = (group: NextGroup) => {
       const wrap = document.createElement("div");
       wrap.className = "cert-next-stage";
@@ -388,51 +966,7 @@ function setUpPoster(root: HTMLElement) {
       list.append(
         ...[...group.slugs, ...(group.mentioned ?? [])]
           .filter((slug) => tileBySlug.has(slug))
-          .map((slug) => {
-            const tile = tileBySlug.get(slug)!;
-            const item = document.createElement("li");
-            const chip = locateChip(tile, true);
-            // What the certification is to the visitor now (chipState in cert-map-plan.mjs).
-            const { state, note } = chipState({
-              slug,
-              group,
-              certs,
-              plan: draft.plan,
-              held: draft.held,
-              hidden: (other: string) =>
-                draft.hide.has(other) || Boolean(tileBySlug.get(other)?.hidden),
-            });
-            item.dataset.state = state;
-            if (note) {
-              const tag = document.createElement("span");
-              tag.className = "cert-next-state";
-              tag.textContent = ` · ${note}`;
-              chip.append(tag);
-            }
-            item.append(chip);
-            // A hidden certification can be brought back to the poster without planning it.
-            if (state === "hidden" && draft.hide.has(slug)) {
-              const show = document.createElement("button");
-              show.type = "button";
-              show.className = "cert-next-add cert-next-show";
-              show.dataset.draftShow = slug;
-              show.textContent = "Show";
-              show.title = `Show ${nameOf(tile)} on the poster again`;
-              show.setAttribute("aria-label", show.title);
-              item.append(show);
-            }
-            if (state === "open" || state === "hidden") {
-              const add = document.createElement("button");
-              add.type = "button";
-              add.className = "cert-next-add";
-              add.dataset.draftAdd = slug;
-              add.textContent = "+";
-              add.title = `Add ${nameOf(tile)} to my plan`;
-              add.setAttribute("aria-label", add.title);
-              item.append(add);
-            }
-            return item;
-          }),
+          .map((slug) => renderStep(slug, group)),
       );
       wrap.append(list);
       return wrap;
@@ -441,20 +975,354 @@ function setUpPoster(root: HTMLElement) {
       ...path.sections.map((section) => {
         const block = document.createElement("div");
         block.className = "cert-next-section";
-        const source = tileBySlug.get(section.source)!;
-        const codes = [
-          ...source.querySelectorAll<HTMLAnchorElement>(".cert-tile-bar a"),
-        ]
-          .map((link) => link.textContent?.trim())
-          .filter(Boolean)
-          .join(", ");
+        // One certification: its name and exams. Several on one path: their exams stacked
+        // ("After AZ-900 + AZ-104"), with their names under them.
+        const sources = section.sources.map((slug) => tileBySlug.get(slug)!);
+        const codesOf = (tile: HTMLElement) =>
+          [...tile.querySelectorAll<HTMLAnchorElement>(".cert-tile-bar a")]
+            .map((link) => link.textContent?.trim())
+            .filter(Boolean)
+            .join(", ");
         const heading = document.createElement("p");
         heading.className = "cert-next-source";
-        heading.textContent = `After ${nameOf(source)}${codes ? ` · ${codes}` : ""}`;
-        block.append(heading, ...section.stages.map(renderStage));
+        if (sources.length === 1) {
+          const codes = codesOf(sources[0]);
+          heading.textContent = `After ${nameOf(sources[0])}${codes ? ` · ${codes}` : ""}`;
+          block.append(heading);
+        } else {
+          heading.textContent = `After ${sources.map(codesOf).join(" + ")}`;
+          const names = document.createElement("p");
+          names.className = "cert-next-source-names";
+          names.textContent = sources.map((tile) => nameOf(tile)).join(" + ");
+          block.append(heading, names);
+        }
+        block.append(...section.stages.map(renderStage));
         return block;
       }),
     );
+    // The same next steps as a diagram (planTree in cert-map-plan.mjs). Each certification held or
+    // planned is a node, with its level and what it needs first; a line joins the ones on one path.
+    // From each node hang the certifications that really follow it, grouped by how they relate (it
+    // is their prerequisite, a level up, the same level), each with its level, why it is suggested,
+    // what the hub knows about its exams and, in front, a prerequisite still to get.
+    // Why a next step hangs where it does, in words for someone new to certifications: what it
+    // has to do with the certification above it (its name already says what it covers).
+    const whyText = (relation: string, from: string, slug: string) => {
+      const code = codesText(from);
+      if (relation === "requires") {
+        // Every prerequisite it accepts (SC-100: SC-200, SC-300 or SC-500), not only the one in
+        // the plan; all of them for a certification earned by collecting others.
+        const cert = certs.get(slug);
+        const options = (cert?.prerequisites ?? [])
+          .filter((p) => {
+            const tile = tileBySlug.get(p);
+            return tile && !tile.dataset.retired;
+          })
+          .map(codesText);
+        const listed =
+          options.length > 1
+            ? `${options.slice(0, -1).join(", ")} ${cert?.prerequisitesAll ? "and" : "or"} ${options.at(-1)}`
+            : code;
+        const need =
+          options.length > 1
+            ? `You need ${cert?.prerequisitesAll ? (options.length === 2 ? "both" : "all of") : options.length === 2 ? "either" : "one of"} ${listed} before you can earn this one`
+            : `You need ${code} before you can earn this one`;
+        const have = draft.held.has(from)
+          ? options.length > 1
+            ? `you already have ${code}`
+            : "you already have it"
+          : options.length > 1
+            ? `${code} is in your plan`
+            : "it is in your plan";
+        return `${need}, and ${have}.`;
+      }
+      if (relation === "up") return `Builds on ${code} and goes deeper.`;
+      if (relation === "same")
+        return `Pairs well with ${code}: it adds a related skill.`;
+      return `Often added after ${code} to broaden your skills.`;
+    };
+    const codesText = (slug: string) =>
+      (certs.get(slug)?.exams ?? []).join(", ");
+    const standing = (slug: string) =>
+      draft.held.has(slug)
+        ? "you have it"
+        : draft.plan.has(slug)
+          ? "in your plan"
+          : "not in your plan";
+    const badgesFor = (slug: string) => {
+      const row = document.createElement("span");
+      row.className = "cert-plan-badges";
+      for (const code of certs.get(slug)?.exams ?? [])
+        for (const badge of examBadges(examInfo[code])) {
+          const element = document.createElement(badge.href ? "a" : "span");
+          element.className = `cert-plan-badge is-${badge.kind}`;
+          element.textContent = `${code}: ${badge.text}`;
+          if (badge.href) (element as HTMLAnchorElement).href = badge.href;
+          row.append(element);
+        }
+      return row;
+    };
+    const tree = nextBlock.querySelector<HTMLElement>(
+      "[data-draft-next-tree]",
+    )!;
+    // A box of the tree: a certification of the plan (solid) or a next step (dashed).
+    const planBox = (slug: string) => {
+      const tile = tileBySlug.get(slug)!;
+      const cert = certs.get(slug);
+      const box = document.createElement("button");
+      box.type = "button";
+      box.className = `cert-tree-node ${draft.held.has(slug) ? "is-held" : "is-planned"}`;
+      box.dataset.locate = slug;
+      box.title = "Find it on the poster";
+      const code = document.createElement("strong");
+      code.textContent = codesText(slug) || nameOf(tile);
+      const name = document.createElement("span");
+      name.textContent = nameOf(tile);
+      const meta = document.createElement("small");
+      const prerequisites = (cert?.prerequisites ?? []).filter((p) => {
+        const other = tileBySlug.get(p);
+        return certs.has(p) && other && !other.dataset.retired;
+      });
+      // Of alternatives, the one held or planned is enough: name only those. Otherwise all of
+      // them, or how many there are when the list would be long (AB-100 accepts 13).
+      const met = cert?.prerequisitesAll
+        ? []
+        : prerequisites.filter((p) => draft.held.has(p) || draft.plan.has(p));
+      const named = met.length ? met : prerequisites;
+      const requires = !named.length
+        ? ""
+        : !met.length && !cert?.prerequisitesAll && named.length > 3
+          ? `to earn it you also need one of ${named.length} certifications`
+          : `to earn it you also need ${named
+              .map((p) => `${codesText(p)} (${standing(p)})`)
+              .join(
+                cert?.prerequisitesAll ? " and " : " or ",
+              )}${met.length && prerequisites.length > met.length ? " or another prerequisite" : ""}`;
+      meta.textContent = [
+        draft.held.has(slug) ? "You have it" : "In your plan",
+        requires,
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      box.append(code, name, meta);
+      return box;
+    };
+    const stepBox = (slugs: string[], group: NextGroup, why: string) => {
+      const box = document.createElement("div");
+      box.className = "cert-tree-step";
+      if (group.summary) box.title = group.summary.replace(/:\s*$/, ".");
+      const chips = document.createElement("ul");
+      chips.append(...slugs.map((slug) => renderStep(slug, group)));
+      const line = document.createElement("p");
+      line.className = "cert-tree-why";
+      line.textContent = why;
+      box.append(chips, line);
+      for (const slug of slugs) {
+        const badges = badgesFor(slug);
+        if (badges.childElementCount) box.append(badges);
+      }
+      return box;
+    };
+    const branch = (
+      box: HTMLElement,
+      children: HTMLElement[],
+      kind: string,
+    ) => {
+      const item = document.createElement("li");
+      item.className = `cert-tree-item is-${kind}`;
+      item.append(box);
+      if (children.length) {
+        const list = document.createElement("ul");
+        list.className = "cert-tree-children";
+        list.append(...children);
+        item.append(list);
+      }
+      return item;
+    };
+    // All paths in one diagram, side by side, so a step that two paths lead to is drawn once, in
+    // the tree of its own area, with a line from the other path's certification too. Each path
+    // runs down the left as a spine: a row holds the next certification of the path, then the
+    // steps of the certification above it, so a step stays next to what it follows.
+    const stepItems = (slug: string, steps: TreeStep[]) => {
+      const items: HTMLElement[] = [];
+      for (const relation of ["requires", "up", "same", "other"])
+        for (const step of steps) {
+          if (step.relation !== relation || !tileBySlug.has(step.slug))
+            continue;
+          const also = step.also.filter((other) => tileBySlug.has(other));
+          const why = [
+            whyText(step.relation, slug, step.slug),
+            also.length
+              ? `It also follows ${also.map(codesText).join(" and ")}.`
+              : "",
+          ]
+            .filter(Boolean)
+            .join(" ");
+          const leaf = branch(
+            stepBox([step.slug], step.group, why),
+            [],
+            "step",
+          );
+          const needs = step.needs.filter((need) => tileBySlug.has(need));
+          const item = needs.length
+            ? branch(
+                stepBox(
+                  needs,
+                  step.group,
+                  needs.length === 1
+                    ? `You need this before you can earn ${codesText(step.slug)}.`
+                    : certs.get(step.slug)?.prerequisitesAll
+                      ? `You need all of these before you can earn ${codesText(step.slug)}.`
+                      : `You need one of these before you can earn ${codesText(step.slug)}; any one is enough.`,
+                ),
+                [leaf],
+                "step",
+              )
+            : leaf;
+          if (also.length) item.dataset.also = also.join(" ");
+          item.dataset.slug = step.slug;
+          items.push(item);
+        }
+      // A step another path leads to goes at the end of the row that faces that path's tree
+      // (trees to the left: first; to the right: last), so the line comes in from the side.
+      const place = (slugOf: string) =>
+        order.indexOf(trackOf.get(slugOf) ?? -1);
+      const here = place(slug);
+      const rank = (item: HTMLElement) => {
+        const sources = (item.dataset.also ?? "").split(" ").filter(Boolean);
+        if (!sources.length) return 1;
+        return sources.every((other) => place(other) < here) ? 0 : 2;
+      };
+      for (const item of items)
+        if (rank(item) === 2) item.dataset.alsoRight = "";
+      return items.sort((a, b) => rank(a) - rank(b));
+    };
+    // Trees joined by a line (a step that another path leads to) sit side by side, so the line
+    // is short and crosses no other tree: each tree is followed by the ones it is linked with.
+    const built = planTree({
+      certs,
+      nextSteps,
+      plan: draft.plan,
+      held: draft.held,
+      sections: path.sections,
+    });
+    const trackOf = new Map<string, number>();
+    built.forEach((track, index) =>
+      track.nodes.forEach(({ slug }) => trackOf.set(slug, index)),
+    );
+    const linked = built.map(() => new Set<number>());
+    built.forEach((track, index) =>
+      track.nodes.forEach(({ steps }) =>
+        steps.forEach((step) =>
+          step.also.forEach((other) => {
+            const at = trackOf.get(other);
+            if (at === undefined || at === index) return;
+            linked[index].add(at);
+            linked[at].add(index);
+          }),
+        ),
+      ),
+    );
+    const order: number[] = [];
+    const visit = (index: number) => {
+      if (order.includes(index)) return;
+      order.push(index);
+      [...linked[index]].sort((x, y) => x - y).forEach(visit);
+    };
+    built.forEach((_, index) => visit(index));
+    const tracks = order
+      .map((index) => built[index])
+      .flatMap((track) => {
+        const nodes = track.nodes.filter(({ slug }) => tileBySlug.has(slug));
+        if (!nodes.length) return [];
+        const element = document.createElement("div");
+        element.className = "cert-tree-track";
+        const heading = document.createElement("p");
+        heading.className = "cert-tree-heading";
+        heading.textContent = `Starting from ${nameOf(tileBySlug.get(nodes[0].slug)!)}`;
+        element.append(heading);
+        // Each row and the item of the path in it (the spine runs through those items). A
+        // certification's steps go to the left of the next one on the path when there are one or
+        // two of them, else to its right; the rows are then lined up on the spine.
+        const first = branch(planBox(nodes[0].slug), [], "path");
+        const rows: { items: HTMLElement[]; spine: number }[] = [
+          { items: [first], spine: 0 },
+        ];
+        nodes.forEach(({ slug, steps }, index) => {
+          const following = nodes[index + 1];
+          const all = stepItems(slug, steps);
+          const next = following
+            ? branch(planBox(following.slug), [], "path")
+            : null;
+          // A step that itself leads to the next certification of the path (GH-700, then
+          // GH-300) is recommended before it: a row of its own between the two, to the right of
+          // the line down, with a dashed line on into the next certification.
+          const via = following
+            ? all.filter((item) => {
+                const step = item.dataset.slug ?? "";
+                // (Not one of its prerequisites: that is required, not only recommended.)
+                return (
+                  !("also" in item.dataset) &&
+                  (nextSteps[step]?.[0]?.slugs ?? []).includes(
+                    following.slug,
+                  ) &&
+                  !(certs.get(following.slug)?.prerequisites ?? []).includes(
+                    step,
+                  )
+                );
+              })
+            : [];
+          const stepsHere = all.filter((item) => !via.includes(item));
+          if (via.length && following) {
+            for (const item of via) {
+              item.dataset.via = "";
+              const why = item.querySelector(".cert-tree-why");
+              why?.append(
+                ` Recommended before ${codesText(following.slug)}, but not required.`,
+              );
+            }
+            // Beside the certification it follows, in its row.
+            const previous = rows.at(-1)!;
+            const at = previous.items.findIndex((item) =>
+              item.classList.contains("is-path"),
+            );
+            previous.items.splice(at + 1, 0, ...via);
+          }
+          // (Not when one of them is joined to a tree on the right: it stays on that side.)
+          const before =
+            next &&
+            stepsHere.length <= 2 &&
+            !stepsHere.some((item) => "alsoRight" in item.dataset)
+              ? stepsHere
+              : [];
+          const items = next
+            ? [...before, next, ...(before.length ? [] : stepsHere)]
+            : stepsHere;
+          if (!items.length) return;
+          rows.push({ items, spine: next ? before.length : 0 });
+        });
+        const widest = Math.max(...rows.map((row) => row.spine));
+        rows.forEach(({ items, spine }, index) => {
+          const list = document.createElement("ul");
+          list.className = index
+            ? "cert-tree-row is-following"
+            : "cert-tree-row";
+          if (widest > spine)
+            list.style.marginLeft = `calc(var(--tree-column) * ${widest - spine})`;
+          list.append(...items);
+          element.append(list);
+        });
+        return [element];
+      });
+    const forest = document.createElement("div");
+    forest.className = "cert-tree-forest";
+    forest.append(...tracks);
+    const treeScroll = document.createElement("div");
+    treeScroll.className = "cert-tree-scroll";
+    treeScroll.append(forest);
+    tree.replaceChildren(...(tracks.length ? [treeScroll] : []));
+    applyNextView();
+    requestAnimationFrame(() => drawTreeLinks());
     draftPanel.hidden = !editing && isEmpty(draft);
     poster.classList.toggle(
       "has-plan-focus",
@@ -506,7 +1374,7 @@ function setUpPoster(root: HTMLElement) {
     if (progressBox) {
       progressBox.hidden = progress.total < 2 || !draft.plan.size;
       progressBox.querySelector("[data-draft-progress-text]")!.textContent =
-        `Progress: ${progress.earned} of ${progress.total} certifications earned`;
+        `Progress: ${progress.earned} of ${progress.total} planned certifications earned`;
       progressBox.querySelector<HTMLElement>(
         "[data-draft-progress-fill]",
       )!.style.width =
@@ -801,6 +1669,17 @@ function setUpPoster(root: HTMLElement) {
   // A chip shows or hides one area; a solution area's name hides all of its areas, or shows them
   // all again when any is off.
   draftPanel.addEventListener("click", (event) => {
+    const view = (event.target as HTMLElement).closest<HTMLElement>(
+      "[data-next-view]",
+    );
+    if (view) {
+      nextView = view.dataset.nextView === "list" ? "list" : "diagram";
+      localStorage.setItem(NEXT_VIEW_STORE, nextView);
+      applyNextView();
+      return;
+    }
+  });
+  draftPanel.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement).closest<HTMLElement>(
       "[data-area], [data-area-group]",
     );
@@ -992,7 +1871,7 @@ function setUpPoster(root: HTMLElement) {
         (element.dataset.roles ?? "").split("|").includes(role.value));
     const mark = (element: HTMLElement) => {
       const slug = element.dataset.slug ?? "";
-      // "Show retiring" off takes the retiring certifications away, except those in the plan or
+      // "Show retiring" off (the default) takes the retiring certifications away, except those in the plan or
       // already earned.
       const gone =
         (Boolean(element.dataset.retired) && !retired.checked) ||
@@ -1038,7 +1917,7 @@ function setUpPoster(root: HTMLElement) {
       );
     const active =
       Number(Boolean(role.value)) +
-      Number(!retiring.checked) +
+      Number(retiring.checked) +
       Number(retired.checked);
     const count = toolbar.querySelector<HTMLElement>("[data-filters-count]");
     if (count) {
@@ -1203,6 +2082,9 @@ function setUpPoster(root: HTMLElement) {
           pair.to!.offsetParent !== null,
       );
     if (!pairs.length) return;
+    // The dashed arrows to suggestions first, so where one shares a stretch with an arrow of the
+    // plan, the plan's solid line is drawn over it and the trunk reads as one line.
+    pairs.sort((a, b) => Number(b.edge.next) - Number(a.edge.next));
     const origin = poster!.getBoundingClientRect();
     const scale = origin.width ? poster!.offsetWidth / origin.width : 1;
     for (const { edge, from, to } of pairs) {
@@ -1227,9 +2109,13 @@ function setUpPoster(root: HTMLElement) {
               other.offsetParent !== null,
           )
           .map((other) => boxOf(other, origin, scale)),
+        { skipRight: true, lane: edge.next ? 0 : 1 },
       );
       path.setAttribute("d", roundedPath(points));
-      path.setAttribute("marker-end", "url(#cert-path-arrow)");
+      path.setAttribute(
+        "marker-end",
+        edge.next ? "url(#cert-path-arrow-next)" : "url(#cert-path-arrow)",
+      );
       // The downloaded page lays the poster out again, a few pixels apart: it moves each point
       // with the tile it belongs to (the start's or the end's) and draws the line again.
       const fy = (fromBox.top + fromBox.bottom) / 2;
@@ -1531,14 +2417,18 @@ function setUpPoster(root: HTMLElement) {
   };
   draftToggle.addEventListener("click", () => setEditing(!editing));
   planOnly.addEventListener("change", renderDraft);
-  showNext.addEventListener("change", () => {
-    try {
-      localStorage.setItem(NEXT_STORE, showNext.checked ? "on" : "off");
-    } catch {
-      // Storage blocked: the choice lasts for this visit.
-    }
-    renderDraft();
-  });
+  for (const [box, key] of [
+    [showNext, NEXT_STORE],
+    [showMyPath, PATH_STORE],
+  ] as const)
+    box.addEventListener("change", () => {
+      try {
+        localStorage.setItem(key, box.checked ? "on" : "off");
+      } catch {
+        // Storage blocked: the choice lasts for this visit.
+      }
+      renderDraft();
+    });
   draftPanel
     .querySelector("[data-draft-reset]")
     ?.addEventListener("click", () => {
@@ -2238,7 +3128,7 @@ ${wrap.outerHTML}
     const steps = pathOf().sections.flatMap((section) =>
       section.stages
         .map((stage) => ({
-          source: section.source,
+          sources: section.sources,
           label: stage.label,
           slugs: stage.slugs.filter(
             (slug) => !listed.has(slug) && Boolean(listed.add(slug)),
@@ -2249,7 +3139,7 @@ ${wrap.outerHTML}
     const link = shareUrl().toString();
     const body = [
       `<h1>My certification checklist</h1>`,
-      `<p class="meta">${escapeHtml(new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }))} · ${progress.earned} of ${progress.total} certifications earned</p>`,
+      `<p class="meta">${escapeHtml(new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }))} · ${progress.earned} of ${progress.total} planned certifications earned</p>`,
       held.length
         ? `<h2>Already earned</h2><ul class="done">${held.map((slug) => `<li><span class="box">✓</span>${name(slug)}</li>`).join("")}</ul>`
         : "",
@@ -2270,7 +3160,7 @@ ${wrap.outerHTML}
         ? `<h2>Next steps to consider</h2><ul class="next">${steps
             .map(
               (stage) =>
-                `<li><span class="sub">After ${name(stage.source)}${stage.label ? ` · ${escapeHtml(stage.label)}` : ""}</span>${stage.slugs
+                `<li><span class="sub">After ${stage.sources.length === 1 ? name(stage.sources[0]) : stage.sources.map((slug) => escapeHtml((certs.get(slug)?.exams ?? [slug]).join(", "))).join(" + ")}${stage.label ? ` · ${escapeHtml(stage.label)}` : ""}</span>${stage.slugs
                   .map(
                     (slug) =>
                       `<span class="opt"><span class="box"></span>${name(slug)} (${escapeHtml((certs.get(slug)?.exams ?? []).join(", "))})</span>`,

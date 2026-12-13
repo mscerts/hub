@@ -125,12 +125,47 @@ export function planPath({ certs, nextSteps, plan, held, shown = () => true }) {
   // certification its explanation names keeps its button (chipState says how it shows), so the text
   // never names more exams than there are buttons. A stage all of whose next steps are planned or
   // earned is done and left out.
+  //
+  // Certifications on one path stack into one section: a certification that is a direct next step of
+  // an earlier one (AZ-104 after AZ-900, AZ-305 after AZ-104) joins its section ("After AZ-900 +
+  // AZ-104"), and stages of the same name are combined, each certification once, with the
+  // explanation of the latest certification on the path.
   const open = (slug) => !inPlan(slug) && certs.has(slug);
+  const directOf = (slug) =>
+    (nextSteps[slug] ?? [])
+      .filter((group) => group.direct)
+      .flatMap((group) => group.slugs);
+  const stacks = [];
   for (const seed of seeds) {
-    const stages = (nextSteps[seed] ?? []).filter((group) =>
-      group.slugs.some(open),
+    const onto = stacks.find((sources) =>
+      sources.some((source) => directOf(source).includes(seed)),
     );
-    if (stages.length) sections.push({ source: seed, stages });
+    if (onto) onto.push(seed);
+    else stacks.push([seed]);
+  }
+  for (const sources of stacks) {
+    const merged = [];
+    for (const source of sources)
+      for (const group of nextSteps[source] ?? []) {
+        const same = merged.find((stage) => stage.label === group.label);
+        if (!same) {
+          merged.push({
+            ...group,
+            slugs: [...group.slugs],
+            ...(group.mentioned ? { mentioned: [...group.mentioned] } : {}),
+          });
+          continue;
+        }
+        same.slugs = [...new Set([...same.slugs, ...group.slugs])];
+        if (group.mentioned)
+          same.mentioned = [
+            ...new Set([...(same.mentioned ?? []), ...group.mentioned]),
+          ];
+        if (group.summary) same.summary = group.summary;
+        same.direct = same.direct || group.direct;
+      }
+    const stages = merged.filter((group) => group.slugs.some(open));
+    if (stages.length) sections.push({ source: sources[0], sources, stages });
   }
   // The path climbs level by level: a suggested certification passes it on through its own next exams,
   // and a prerequisite between two certifications on the path is part of it, so the arrows run
@@ -162,13 +197,22 @@ export function planPath({ certs, nextSteps, plan, held, shown = () => true }) {
   const seen = new Set();
   for (const target of new Set(candidates.map((edge) => edge.to))) {
     if (held.has(target)) continue;
-    const into = candidates.filter(
+    let into = candidates.filter(
       (edge) =>
         edge.to === target &&
         edge.from !== target &&
         levelOf(certs, edge.to) >= levelOf(certs, edge.from),
     );
     if (!into.length) continue;
+    // Into a certification of the plan that the plan already leads to, only the plan's arrows:
+    // a suggestion that would meet the same prerequisite (AB-400 into AB-100 after AB-410) adds
+    // nothing but clutter.
+    if (
+      plan.has(target) &&
+      into.some((edge) => inPlan(edge.from)) &&
+      into.some((edge) => !inPlan(edge.from))
+    )
+      into = into.filter((edge) => inPlan(edge.from));
     const best = Math.max(...into.map(score));
     let kept = into.filter((edge) => score(edge) === best);
     if (!kept[0].direct) {
@@ -202,12 +246,19 @@ export function chipState({ slug, group, certs, plan, held, hidden }) {
   if (held.has(slug)) return { state: "held", note: "you have it" };
   if (plan.has(slug)) return { state: "planned", note: "in your plan" };
   if (hidden(slug)) return { state: "hidden", note: "hidden on your poster" };
+  // An Expert needs one of its prerequisites (all of them for a combined certification): an
+  // alternative is not needed first once another one is held or planned.
+  const met = (cert) =>
+    cert.prerequisitesAll
+      ? false
+      : cert.prerequisites.some((p) => held.has(p) || plan.has(p));
   const needed =
     !group.slugs.includes(slug) &&
-    group.slugs.some((other) =>
-      (certs.get(other)?.prerequisites ?? []).includes(slug),
-    );
-  return { state: "open", note: needed ? "needed first" : "" };
+    group.slugs.some((other) => {
+      const cert = certs.get(other);
+      return !!cert && cert.prerequisites.includes(slug) && !met(cert);
+    });
+  return { state: "open", note: needed ? "needed to earn it" : "" };
 }
 
 /**
@@ -485,7 +536,7 @@ export const LONG_LINK = 2000;
 // --- Arrows ---------------------------------------------------------------------------------------
 
 /** How far a line keeps from a tile (outside its highlight outline), its stub, and its corners. */
-export const ROUTE = { CLEAR: 7, STUB: 14, RADIUS: 6 };
+export const ROUTE = { CLEAR: 7, STUB: 14, RADIUS: 6, LANE: 10 };
 
 const inflate = (box) => ({
   left: box.left - ROUTE.CLEAR,
@@ -502,6 +553,10 @@ const inflate = (box) => ({
  * @param {{left: number, top: number, right: number, bottom: number}} tileTo
  * @param {{left: number, right: number}} [cell] the cell of the tiles, which a line does not leave
  * @param {{left: number, top: number, right: number, bottom: number}[]} [others] tiles beside them
+ * @param {{skipRight?: boolean, lane?: number}} [options] `skipRight`: an arrow down its column past
+ *   a whole stack of other tiles into a lower row runs down the right of the tiles, clear of the
+ *   arrows into them; `lane`: 1 runs the arrow a lane further out than 0 (a plan's solid arrows
+ *   beside its dashed suggestions, never on top of them, crossing them once)
  * @returns {[number, number][]}
  */
 export function routePoints(
@@ -509,12 +564,188 @@ export function routePoints(
   tileTo,
   cell = { left: -Infinity, right: Infinity },
   others = [],
+  options = {},
 ) {
-  const { STUB } = ROUTE;
+  const simple = simpleRoute(tileFrom, tileTo, cell, others, options);
+  // The short route when it crosses no tile; otherwise a way round the tiles (a plan's path
+  // between two areas, DP-600 to PL-300, would run through the columns between them).
+  const blocks = others.map(inflate);
+  const crosses = simple.some((point, index) => {
+    if (!index) return false;
+    const [ax, ay] = simple[index - 1];
+    const [bx, by] = point;
+    return blocks.some(
+      (box) =>
+        Math.max(ax, bx) > box.left + 1 &&
+        Math.min(ax, bx) < box.right - 1 &&
+        Math.max(ay, by) > box.top + 1 &&
+        Math.min(ay, by) < box.bottom - 1,
+    );
+  });
+  if (!crosses) return simple;
+  return gridRoute(simple, tileFrom, tileTo, blocks) ?? simple;
+}
+
+/**
+ * A way between the two ends of a route round every tile: through a grid over the poster, a turn
+ * costing as much as a stretch of line, so the route keeps to few bends. It leaves and arrives the
+ * way the short route does (out of the same side, into the same side).
+ * @param {[number, number][]} simple
+ * @param {{left: number, top: number, right: number, bottom: number}} tileFrom
+ * @param {{left: number, top: number, right: number, bottom: number}} tileTo
+ * @param {{left: number, top: number, right: number, bottom: number}[]} blocks
+ * @returns {[number, number][] | null}
+ */
+function gridRoute(simple, tileFrom, tileTo, blocks) {
+  const CELL = 6;
+  const TURN = 14;
+  const all = [...blocks, inflate(tileFrom), inflate(tileTo)];
+  const minX = Math.min(...all.map((box) => box.left)) - 40;
+  const minY = Math.min(...all.map((box) => box.top)) - 40;
+  const maxX = Math.max(...all.map((box) => box.right)) + 40;
+  const maxY = Math.max(...all.map((box) => box.bottom)) + 40;
+  const cols = Math.ceil((maxX - minX) / CELL) + 1;
+  const rows = Math.ceil((maxY - minY) / CELL) + 1;
+  const blocked = new Uint8Array(cols * rows);
+  for (const box of all)
+    for (
+      let gy = Math.max(0, Math.floor((box.top - minY) / CELL));
+      gy <= Math.min(rows - 1, Math.ceil((box.bottom - minY) / CELL));
+      gy++
+    )
+      for (
+        let gx = Math.max(0, Math.floor((box.left - minX) / CELL));
+        gx <= Math.min(cols - 1, Math.ceil((box.right - minX) / CELL));
+        gx++
+      )
+        blocked[gy * cols + gx] = 1;
+  const [sx, sy] = simple[0];
+  const [ex, ey] = simple.at(-1);
+  const [px] = simple[1];
+  const [qx] = simple.at(-2);
+  // Out of the start's side and into the end's side, a few cells out.
+  const outDir = px >= sx ? 0 : 1;
+  const inDir = ex >= qx ? 0 : 1;
+  const sgx = Math.round((sx - minX) / CELL) + (outDir === 0 ? 2 : -2);
+  const sgy = Math.round((sy - minY) / CELL);
+  const egx = Math.round((ex - minX) / CELL) + (inDir === 0 ? -2 : 2);
+  const egy = Math.round((ey - minY) / CELL);
+  const inside = (gx, gy) => gx >= 0 && gy >= 0 && gx < cols && gy < rows;
+  if (!inside(sgx, sgy) || !inside(egx, egy)) return null;
+  const moves = [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ];
+  const states = cols * rows * 4;
+  const cost = new Float64Array(states).fill(Infinity);
+  const back = new Int32Array(states).fill(-1);
+  const heap = [];
+  const push = (value, state) => {
+    heap.push([value, state]);
+    let i = heap.length - 1;
+    while (i > 0) {
+      const parent = (i - 1) >> 1;
+      if (heap[parent][0] <= heap[i][0]) break;
+      [heap[parent], heap[i]] = [heap[i], heap[parent]];
+      i = parent;
+    }
+  };
+  const pop = () => {
+    const top = heap[0];
+    const last = heap.pop();
+    if (heap.length) {
+      heap[0] = last;
+      let i = 0;
+      for (;;) {
+        const l = i * 2 + 1;
+        const r = l + 1;
+        let m = i;
+        if (l < heap.length && heap[l][0] < heap[m][0]) m = l;
+        if (r < heap.length && heap[r][0] < heap[m][0]) m = r;
+        if (m === i) break;
+        [heap[m], heap[i]] = [heap[i], heap[m]];
+        i = m;
+      }
+    }
+    return top;
+  };
+  const startState = (sgy * cols + sgx) * 4 + outDir;
+  cost[startState] = 0;
+  push(0, startState);
+  let goal = -1;
+  while (heap.length) {
+    const [value, state] = pop();
+    if (value > cost[state]) continue;
+    const dir = state & 3;
+    const index = state >> 2;
+    const gx = index % cols;
+    const gy = (index - gx) / cols;
+    if (gx === egx && gy === egy && dir === inDir) {
+      goal = state;
+      break;
+    }
+    for (let next = 0; next < 4; next++) {
+      const nx = gx + moves[next][0];
+      const ny = gy + moves[next][1];
+      if (!inside(nx, ny) || blocked[ny * cols + nx]) continue;
+      const nextState = (ny * cols + nx) * 4 + next;
+      const nextValue = value + 1 + (next === dir ? 0 : TURN);
+      if (nextValue < cost[nextState]) {
+        cost[nextState] = nextValue;
+        back[nextState] = state;
+        push(nextValue, nextState);
+      }
+    }
+  }
+  if (goal < 0) return null;
+  const cells = [];
+  for (let state = goal; state >= 0; state = back[state]) {
+    const index = state >> 2;
+    const gx = index % cols;
+    cells.unshift([minX + gx * CELL, minY + ((index - gx) / cols) * CELL]);
+  }
+  // The first stretch at the start's height and the last at the end's, so the line meets the
+  // tiles square.
+  const firstY = cells[0][1];
+  for (const point of cells) {
+    if (point[1] !== firstY) break;
+    point[1] = sy;
+  }
+  const lastY = cells.at(-1)[1];
+  for (let i = cells.length - 1; i >= 0 && cells[i][1] === lastY; i--)
+    cells[i][1] = ey;
+  const points = [[sx, sy], ...cells, [ex, ey]];
+  return points.filter((point, index) => {
+    if (index === 0 || index === points.length - 1) return true;
+    const [ax, ay] = points[index - 1];
+    const [bx, by] = points[index + 1];
+    return !(
+      (ax === point[0] && point[0] === bx) ||
+      (ay === point[1] && point[1] === by)
+    );
+  });
+}
+
+/** The short route of an arrow (see routePoints), which may cross other tiles. */
+function simpleRoute(
+  tileFrom,
+  tileTo,
+  cell = { left: -Infinity, right: Infinity },
+  others = [],
+  options = {},
+) {
+  const { STUB, LANE } = ROUTE;
+  const lane = STUB + (options.lane ?? 0) * LANE;
   const from = inflate(tileFrom);
   const to = inflate(tileTo);
-  const fy = (from.top + from.bottom) / 2;
-  const ty = (to.top + to.bottom) / 2;
+  // An arrow comes into a tile high on its side and leaves it low: where a tile has arrows in and
+  // out on the same side, or two tiles face each other across a gutter, the arrows meet the tiles
+  // apart, the incoming one always above, and never read as one double-headed line.
+  const at = (tile, share) => tile.top + (tile.bottom - tile.top) * share;
+  const fy = at(tileFrom, 0.7);
+  const ty = at(tileTo, 0.3);
   // Side by side (two stacks of one cell): straight across the part of their height they share.
   const top = Math.max(tileFrom.top, tileTo.top);
   const bottom = Math.min(tileFrom.bottom, tileTo.bottom);
@@ -532,7 +763,7 @@ export function routePoints(
   }
   if (to.left >= from.right) {
     // To the right: across at the source's height, then down or up the gutter left of the target.
-    const x = to.left - Math.min(STUB, to.left - from.right);
+    const x = to.left - Math.min(lane, (to.left - from.right) / 2);
     return [
       [from.right, fy],
       [x, fy],
@@ -541,7 +772,10 @@ export function routePoints(
     ];
   }
   if (to.right <= from.left) {
-    const x = to.right + Math.min(STUB, from.left - to.right);
+    // To the left: down the gutter left of the source, in the outer lane (the inner two carry the
+    // arrows into its column, solid and dashed), then across into the target's side: an arrow out of a tile never runs
+    // on the line of an arrow into it, so it does not read as going both ways.
+    const x = from.left - Math.min(STUB + 2 * LANE, (from.left - to.right) / 2);
     return [
       [from.left, fy],
       [x, fy],
@@ -554,13 +788,41 @@ export function routePoints(
   // runs over the row headings) or into a tile beside them.
   const spanTop = Math.min(tileFrom.top, tileTo.top);
   const spanBottom = Math.max(tileFrom.bottom, tileTo.bottom);
+  // Down past a whole stack of the column into a lower row (GH-900 to GH-700 past the Associate
+  // tiles): the right of the tiles, where no arrow into them runs.
+  if (options.skipRight && tileTo.top >= tileFrom.bottom) {
+    const between = others.filter(
+      (other) =>
+        other.top >= tileFrom.bottom &&
+        other.bottom <= tileTo.top &&
+        other.right > Math.max(tileFrom.left, tileTo.left) &&
+        other.left < Math.min(tileFrom.right, tileTo.right),
+    );
+    const lowest = Math.max(...between.map((other) => other.bottom));
+    if (between.length && tileTo.top - lowest > 24) {
+      const innerRight = Math.max(tileFrom.right, tileTo.right);
+      let rightEdge = cell.right;
+      for (const other of others) {
+        if (other.bottom <= spanTop || other.top >= spanBottom) continue;
+        if (other.left >= innerRight)
+          rightEdge = Math.min(rightEdge, other.left);
+      }
+      const x = Math.min(rightEdge, Math.max(from.right, to.right) + 2 * STUB);
+      return [
+        [from.right, fy],
+        [x, fy],
+        [x, ty],
+        [to.right, ty],
+      ];
+    }
+  }
   const innerLeft = Math.min(tileFrom.left, tileTo.left);
   let leftEdge = cell.left;
   for (const other of others) {
     if (other.bottom <= spanTop || other.top >= spanBottom) continue;
     if (other.right <= innerLeft) leftEdge = Math.max(leftEdge, other.right);
   }
-  const x = Math.max(leftEdge, Math.min(from.left, to.left) - STUB);
+  const x = Math.max(leftEdge, Math.min(from.left, to.left) - lane);
   return [
     [from.left, fy],
     [x, fy],
@@ -742,4 +1004,203 @@ export function planCalendar(exams, now = new Date()) {
     .map(fold)
     .join("\r\n")
     .concat("\r\n");
+}
+
+/**
+ * The next steps of a plan as a diagram: each certification held or planned is a node (in the
+ * order of the plan's sections), and each certification that usually follows hangs from one node,
+ * by what is real rather than by where the roadmap's text names it:
+ * 1. from a node that is its prerequisite (AZ-401 from AZ-104, SC-100 from SC-200);
+ * 2. otherwise from a node that leads to it at its own level or below, the highest of them and,
+ *    between equals, the first in the plan (AZ-700 from AZ-104 rather than AZ-305; SC-500 from
+ *    AZ-104 before SC-200); a step with a prerequisite still to get goes by that prerequisite's
+ *    level, since the chain starts there (AI-103 then AI-500 from AZ-104, not AZ-305);
+ * 3. otherwise from the lowest node that leads to it.
+ * A prerequisite the visitor does not hold or plan comes in front of the step as a chain
+ * (AI-103 then AI-500), and only when no alternative is already held or planned.
+ * @param {object} input
+ * @param {Map<string, PlanCert>} input.certs
+ * @param {Record<string, NextGroup[]>} input.nextSteps
+ * @param {Set<string>} input.plan
+ * @param {Set<string>} input.held
+ * @param {{ sources: string[] }[]} input.sections the plan's sections (planPath)
+ * Each step also says how it relates to its node: `requires` (the node is its prerequisite), `up`
+ * (a level higher), `same` (the same level) or `other`, and `also` lists the certifications of
+ * other paths that lead to it too (the diagram draws a line from each).
+ * @returns {{ nodes: { slug: string, steps: { slug: string, group: NextGroup, needs: string[], relation: "requires" | "up" | "same" | "other", also: string[] }[] }[] }[]}
+ */
+export function planTree({ certs, nextSteps, plan, held, sections }) {
+  const inPlan = (slug) => plan.has(slug) || held.has(slug);
+  const usable = (slug) =>
+    certs.has(slug) && !certs.get(slug).retired && !inPlan(slug);
+  const order = sections.flatMap((section) => section.sources);
+  const position = new Map(order.map((slug, index) => [slug, index]));
+  /** @type {Map<string, { node: string, group: NextGroup }[]>} */
+  const leads = new Map();
+  for (const node of order)
+    for (const group of nextSteps[node] ?? [])
+      for (const slug of group.slugs)
+        if (usable(slug)) {
+          if (!leads.has(slug)) leads.set(slug, []);
+          leads.get(slug).push({ node, group });
+        }
+  // A certification held or planned that has a single prerequisite stands for it too: holding
+  // AI-500 means holding AI-103, which also meets AB-100's prerequisite.
+  const implied = new Set(
+    [...plan, ...held].flatMap((slug) => {
+      const cert = certs.get(slug);
+      return cert && !cert.prerequisitesAll && cert.prerequisites.length === 1
+        ? cert.prerequisites
+        : [];
+    }),
+  );
+  const met = (slug) => inPlan(slug) || implied.has(slug);
+  // What a step still needs first: nothing when one of its alternatives (or all of them, for a
+  // certification earned by collecting) is held or planned.
+  const needsOf = (slug) => {
+    const cert = certs.get(slug);
+    const prerequisites = (cert.prerequisites ?? []).filter((p) =>
+      certs.has(p),
+    );
+    if (cert.prerequisitesAll) return prerequisites.filter((p) => !met(p));
+    return prerequisites.some(met) ? [] : prerequisites;
+  };
+  // Of many alternatives (AB-100 accepts 13), the ones of the path the step hangs from, or else
+  // of the step's own column: one of them is enough.
+  const nearest = (needs, slug, node) => {
+    if (needs.length <= 3 || certs.get(slug).prerequisitesAll) return needs;
+    for (const column of [certs.get(node).column, certs.get(slug).column]) {
+      const near = needs.filter(
+        (p) => column && certs.get(p).column === column,
+      );
+      if (near.length) return near;
+    }
+    return needs;
+  };
+  /** @type {Map<string, { slug: string, group: NextGroup, needs: string[] }[]>} */
+  const hung = new Map(order.map((node) => [node, []]));
+  const steps = [...leads.keys()];
+  const needed = new Set(steps.flatMap(needsOf));
+  const track = (node) =>
+    sections.findIndex((section) => section.sources.includes(node));
+  for (const slug of steps) {
+    // A step another step needs first is shown in that step's chain, not on its own.
+    if (needed.has(slug)) continue;
+    // A step that certifications of two paths lead to (SC-500 after AZ-104 and after SC-200), or
+    // that a prerequisite of another path stands for, is in the tree of each of those paths.
+    const listers = leads.get(slug);
+    const tracks = [
+      ...new Set([
+        ...listers.map((entry) => track(entry.node)),
+        ...order
+          .filter((node) =>
+            (certs.get(slug).prerequisites ?? []).includes(node),
+          )
+          .map(track),
+      ]),
+    ];
+    const placements = [];
+    for (const current of tracks) {
+      const from = listers.filter((entry) => track(entry.node) === current);
+      if (!from.length)
+        from.push({
+          node: order.find(
+            (node) =>
+              track(node) === current &&
+              (certs.get(slug).prerequisites ?? []).includes(node),
+          ),
+          group: listers[0].group,
+        });
+      const needs = needsOf(slug).filter((p) => !inPlan(p));
+      const level = Math.min(
+        levelOf(certs, slug),
+        ...needs.map((p) => levelOf(certs, p)),
+      );
+      const prerequisites = certs.get(slug).prerequisites ?? [];
+      const latest = (list) =>
+        list.reduce((best, entry) =>
+          position.get(entry.node) > position.get(best.node) ? entry : best,
+        );
+      const fromPrerequisite = order
+        .filter(
+          (node) => prerequisites.includes(node) && track(node) === current,
+        )
+        .map(
+          (node) =>
+            from.find((entry) => entry.node === node) ?? {
+              node,
+              group: from[0].group,
+            },
+        );
+      let chosen;
+      if (fromPrerequisite.length) chosen = latest(fromPrerequisite);
+      else {
+        // A step (or the chain to it) that starts lower than every node leading to it starts from
+        // the node of the same path at its level: AI-103, which AZ-305 lists, from AZ-104.
+        const sameTrack = order
+          .filter(
+            (node) =>
+              from.some((entry) => track(entry.node) === track(node)) &&
+              !from.some((entry) => entry.node === node),
+          )
+          .map((node) => ({ node, group: from[0].group }));
+        const atOrBelow = (list) =>
+          list.filter((entry) => levelOf(certs, entry.node) <= level);
+        const below = atOrBelow(from).length
+          ? atOrBelow(from)
+          : atOrBelow(sameTrack);
+        if (below.length) {
+          const top = Math.max(
+            ...below.map((entry) => levelOf(certs, entry.node)),
+          );
+          chosen = below
+            .filter((entry) => levelOf(certs, entry.node) === top)
+            .reduce((best, entry) =>
+              position.get(entry.node) < position.get(best.node) ? entry : best,
+            );
+        } else
+          chosen = from.reduce((best, entry) =>
+            levelOf(certs, entry.node) < levelOf(certs, best.node)
+              ? entry
+              : best,
+          );
+      }
+      const stepLevel = levelOf(certs, slug);
+      const relation = prerequisites.includes(chosen.node)
+        ? "requires"
+        : stepLevel > levelOf(certs, chosen.node)
+          ? "up"
+          : stepLevel === levelOf(certs, chosen.node)
+            ? "same"
+            : "other";
+      placements.push({
+        node: chosen.node,
+        step: {
+          slug,
+          group: chosen.group,
+          needs: nearest(needs, slug, chosen.node),
+          relation,
+          also: [],
+        },
+      });
+    }
+    // Shown once, in the tree of the path of its own poster column (SC-500 under SC-200), with a
+    // line from the certification of each other path that leads to it (AZ-104).
+    const home =
+      placements.find(
+        ({ node }) => certs.get(node).column === certs.get(slug).column,
+      ) ?? placements[0];
+    home.step.also = placements
+      .filter((placement) => placement !== home)
+      .map((placement) => placement.node);
+    hung.get(home.node).push(home.step);
+  }
+  for (const list of hung.values())
+    list.sort((a, b) => levelOf(certs, a.slug) - levelOf(certs, b.slug));
+  return sections.map((section) => ({
+    nodes: section.sources.map((slug) => ({
+      slug,
+      steps: hung.get(slug) ?? [],
+    })),
+  }));
 }

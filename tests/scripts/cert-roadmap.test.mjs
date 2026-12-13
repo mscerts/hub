@@ -88,6 +88,25 @@ test("the roadmap is sound: every answer leads somewhere, nothing is unreachable
   assert.deepEqual(roadmapProblems(roadmap), []);
 });
 
+test("an Expert exam is a next step only in a stage that names Expert, never an adjacent one", () => {
+  const wrong = [];
+  for (const [code, entry] of Object.entries(roadmap.nextSteps)) {
+    const stages = [
+      { label: entry.label ?? "", exams: entry.exams ?? [] },
+      ...(entry.after ?? []),
+    ];
+    for (const stage of stages)
+      for (const exam of stage.exams)
+        if (tiers[exam] === "expert" && !/Expert/.test(stage.label))
+          wrong.push(`${code}: ${exam} under "${stage.label}"`);
+  }
+  assert.deepEqual(
+    wrong,
+    [],
+    "list the Expert's prerequisite instead, or name Expert in the label",
+  );
+});
+
 test("roadmapProblems names what is wrong with a broken roadmap", () => {
   const broken = {
     start: "a",
@@ -648,7 +667,7 @@ test("the holder of an Expert certification with one prerequisite is not sent ba
       !item.summary.includes("AZ-104"),
       `the text of ${item.id} names AZ-104`,
     );
-  // and AZ-401 comes without its prerequisite section: the pass in AZ-104 is behind the certification they hold
+  // and AZ-401 comes without its prerequisite section: the certification they hold meets it
   const core = architect.exams
     .filter((exam) => exam.role === "start")
     .map((exam) => exam.code);
@@ -854,7 +873,7 @@ test("every expert exam leads directly to its result page and surfaces its recor
       );
   }
 
-  // what Microsoft asks for decides the wording: an active certification, or a pass in an exam
+  // every Expert asks for an active certification (an "exam" requirement would say "pass one")
   const [az305] = buildPrerequisiteGroups(["AZ-305"], prereqMap);
   assert.equal(
     az305.label,
@@ -869,13 +888,18 @@ test("every expert exam leads directly to its result page and surfaces its recor
   assert.match(sc100.label, /\(hold one active\)$/);
   assert.deepEqual(sc100.exams, ["SC-200", "SC-300", "SC-500"]);
   const [az401] = buildPrerequisiteGroups(["AZ-401"], prereqMap);
-  assert.match(az401.label, /\(pass one\)$/);
+  assert.match(az401.label, /\(hold one active\)$/);
   assert.deepEqual(az401.exams, ["AZ-104", "GH-300"]);
   assert.match(
     az401.summary,
-    /you must also pass at least one of the exams below/,
+    /you must hold an active certification associated with at least one of the exams below/,
   );
-  assert.doesNotMatch(az401.summary, /active certification/);
+  for (const entry of certificationRequirements)
+    assert.equal(
+      entry.kind,
+      "certification",
+      `${entry.expert}: an Expert's prerequisite is a certification held and active`,
+    );
   const [ai500] = buildPrerequisiteGroups(["AI-500"], prereqMap);
   assert.deepEqual(ai500.exams, ["AI-103"]);
 
@@ -883,7 +907,10 @@ test("every expert exam leads directly to its result page and surfaces its recor
   const [byExam] = buildPrerequisiteGroups(["AZ-104", "AZ-401"], prereqMap);
   assert.equal(byExam.expert, "AZ-401");
   assert.deepEqual(byExam.exams, []);
-  assert.match(byExam.summary, /^Passing AZ-104 \(in your core exams above\)/);
+  assert.match(
+    byExam.summary,
+    /^Holding an active certification from AZ-104 \(in your core exams above\)/,
+  );
   const [byCertification] = buildPrerequisiteGroups(
     ["AZ-104", "AZ-305"],
     prereqMap,
@@ -912,7 +939,7 @@ test("every expert exam leads directly to its result page and surfaces its recor
   const copy = await serializeMdx("<CertRoadmap />\n");
   assert.match(
     copy,
-    /Prerequisite for Microsoft Certified: Agentic DevOps Engineer Expert \(pass one\)/,
+    /Prerequisite for Microsoft Certified: Agentic DevOps Engineer Expert \(hold one active\)/,
   );
   assert.match(
     copy,
@@ -1350,7 +1377,7 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
         `combo ${combo} recommended the fundamentals exam ${ex.code} to someone past it`,
       );
     }
-    // GitHub stays its own track, apart from the one Expert a pass in GH-300 counts toward
+    // GitHub stays its own track, apart from the one Expert the GitHub Copilot certification counts toward
     const onlyGh = comboIds.every((id) => ghLeafIds.includes(id));
     const noGh = comboIds.every((id) => !ghLeafIds.includes(id));
     if (onlyGh) {
@@ -1659,14 +1686,7 @@ test("core exams build per-exam next-step tabs without repeating exams already o
   ]);
   assert.deepEqual(tabs[5].exams, ["AB-410", "AB-400", "AB-620"]);
   assert.deepEqual(tabs[5].after?.[0]?.exams, ["AB-100"]);
-  assert.deepEqual(tabs[5].after?.[1]?.exams, [
-    "PL-300",
-    "AB-210",
-    "MB-230",
-    "AB-250",
-    "MB-310",
-    "AB-330",
-  ]);
+  assert.deepEqual(tabs[5].after?.[1]?.exams, ["PL-300"]);
   assert.deepEqual(tabs[6].exams, [
     "GH-300",
     "GH-200",
@@ -1686,7 +1706,7 @@ test("core exams build per-exam next-step tabs without repeating exams already o
   assert.ok(roadmap.nextSteps["AZ-305"].exams.length > 0);
 
   // GitHub exams stay in their own area: a GitHub entry lists only GitHub exams and the others list none. The one
-  // exception is the Expert a pass in GH-300 counts toward (AZ-401), which GH-300 names in a later stage.
+  // exception is the Expert the GitHub Copilot certification (GH-300) counts toward (AZ-401), which GH-300 names in a later stage.
   const crossArea = [];
   for (const [code, entry] of Object.entries(roadmap.nextSteps)) {
     const isGh = code.startsWith("GH-");
@@ -1702,7 +1722,7 @@ test("core exams build per-exam next-step tabs without repeating exams already o
   assert.deepEqual(crossArea, ["GH-300>AZ-401"]);
   assert.ok(
     prereqMap["AZ-401"].hubExams.includes("GH-300"),
-    "GH-300 names AZ-401 because a pass in it meets the prerequisite of AZ-401",
+    "GH-300 names AZ-401 because its certification meets the prerequisite of AZ-401",
   );
   for (const stepId of [
     "business-focus",
