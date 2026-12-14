@@ -5,6 +5,8 @@ import { Icon as PackIcon } from "astro-icon/components";
 import MeasureUpBanner from "../../../assets/images/mUdec2026.webp";
 import { recentExamStatuses, examStatusNames } from "@data/exam-status.mjs";
 import retiringExams from "@data/retiring-exams.json";
+import betaExams from "@data/beta-exams.json";
+import { betaGoLiveLabel } from "@utils/beta-go-live.mjs";
 import { compareVoucherRecency } from "@utils/voucher-recency";
 import { isUpcomingVoucher } from "@utils/voucher-upcoming.mjs";
 
@@ -66,6 +68,7 @@ const retirementDates = Object.fromEntries(
 );
 
 const docIds = new Set(docs.map((doc) => doc.id));
+const betaEntries = new Map(betaExams.exams.map((exam) => [exam.code, exam]));
 
 const statusChanges = Object.entries(
   recentExamStatuses(retirementDates),
@@ -75,6 +78,8 @@ const statusChanges = Object.entries(
     return {
       code,
       status: status.text,
+      note:
+        status.text === "BETA" ? betaGoLiveLabel(betaEntries.get(code)) : null,
       href: docIds.has(id) ? `/certs/${id}/` : `/certs/archive/${id}/`,
     };
   }),
@@ -100,9 +105,8 @@ const getStatusClass = (status: string) => {
   }
 };
 const getStatusName = (status: string) =>
-  examStatusNames[
-    status.replace(" ", "_") as keyof typeof examStatusNames
-  ] ?? status;
+  examStatusNames[status.replace(" ", "_") as keyof typeof examStatusNames] ??
+  status;
 
 const voucherLabels = {
   "100%": "100% off",
@@ -281,12 +285,18 @@ const vouchers = docs
                   class={`shrink-0 rounded-full px-2 py-1 text-[0.65rem] font-bold tracking-wide uppercase ${
                     isUpcomingVoucher(voucher.data.voucherStarts)
                       ? "bg-amber-100 text-amber-950 dark:bg-amber-400/15 dark:text-amber-300"
-                      : getVoucherBadgeClass(voucher.data.voucherCategory, voucher.data.title)
+                      : getVoucherBadgeClass(
+                          voucher.data.voucherCategory,
+                          voucher.data.title,
+                        )
                   }`}
                 >
                   {isUpcomingVoucher(voucher.data.voucherStarts)
                     ? "Upcoming"
-                    : getVoucherLabel(voucher.data.voucherCategory, voucher.data.title)}
+                    : getVoucherLabel(
+                        voucher.data.voucherCategory,
+                        voucher.data.title,
+                      )}
                 </span>
               </a>
             </li>
@@ -368,7 +378,17 @@ const vouchers = docs
                 href={exam.href}
                 class="flex items-center justify-between gap-3 py-3 text-sm font-semibold text-neutral-800 hover:text-orange-800 dark:text-neutral-200 dark:hover:text-orange-300"
               >
-                <span>{exam.code}</span>
+                <span class="flex flex-col">
+                  <span>{exam.code}</span>
+                  {exam.note && (
+                    <span
+                      class="text-xs font-normal text-neutral-600 dark:text-neutral-400"
+                      title={exam.note.title}
+                    >
+                      {exam.note.text}
+                    </span>
+                  )}
+                </span>
                 <span
                   class={`rounded-full px-2 py-1 text-[0.65rem] font-bold tracking-wide uppercase ${getStatusClass(exam.status)}`}
                 >
