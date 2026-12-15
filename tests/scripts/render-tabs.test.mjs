@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseFragment } from "parse5";
+import { parseFragment, serializeOuter } from "parse5";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -12,6 +12,39 @@ const panelsOf = (html) =>
   );
 const attr = (node, name) =>
   node.attrs.find((item) => item.name === name)?.value;
+
+test("resource pilot keeps the full list visible and preserves old tab targets", () => {
+  const labels = ["Text", "Videos", "Tests", "Paid", "Misc"];
+  const markup = labels
+    .map(
+      (label) =>
+        `<div data-docs-tabs-content data-docs-tab-label="${label}"><a href="/${label.toLowerCase()}">${label}</a></div>`,
+    )
+    .join("");
+  const { html, tabs } = renderTabPanels(
+    markup,
+    "pilot",
+    "<form hidden>Search resources</form>",
+  );
+  assert.deepEqual(
+    tabs.map(({ label }) => label),
+    ["Resources", "Tests", "Misc"],
+  );
+  const [resources, tests, misc] = panelsOf(html);
+  assert.equal(attr(resources, "hidden"), undefined);
+  for (const label of ["text", "videos", "paid"]) {
+    assert.match(serializeOuter(resources), new RegExp(`href="/${label}"`));
+  }
+  assert.match(serializeOuter(tests), /href="\/tests"/);
+  assert.match(serializeOuter(misc), /href="\/misc"/);
+  for (const [index, label] of labels.entries()) {
+    assert.ok(
+      html.includes(
+        `id="docs-tabs-text-videos-tests-paid-misc-${index}-${label.toLowerCase()}"`,
+      ),
+    );
+  }
+});
 
 test("wrapped mobile tabs keep a visible selected-state border", () => {
   const source = readFileSync(

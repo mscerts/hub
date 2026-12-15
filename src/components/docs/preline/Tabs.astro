@@ -3,14 +3,16 @@ import type { HTMLAttributes } from "astro/types";
 import { renderTabPanels } from "@utils/render-tabs.mjs";
 interface Props extends HTMLAttributes<"div"> {
   syncKey?: string;
+  resourceBox?: boolean;
 }
-const { syncKey, class: className, ...attrs } = Astro.props;
+const { syncKey, resourceBox, class: className, ...attrs } = Astro.props;
 const state = Astro.locals as { docsTabsCount?: number };
 const ordinal = (state.docsTabsCount ?? 0) + 1;
 state.docsTabsCount = ordinal;
 const { html, tabs } = renderTabPanels(
   await Astro.slots.render("default"),
   `docs-tabs-${ordinal}`,
+  resourceBox ? await Astro.slots.render("resource-controls") : undefined,
 );
 ---
 
