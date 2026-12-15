@@ -4,6 +4,7 @@ examName: "Developing AI-Enabled Database Solutions"
 description: "Study for DP-800 with resources for developing database solutions that use AI. Find SQL development training, exam guidance and practical learning links."
 ---
 import { LinkCard, CardGrid, Card, Aside, Tabs, TabItem } from '@components/docs';
+import MeasureUpCard from '@components/MeasureUpCard.astro';
 
 <Card title="Get Started" icon="star">
 
@@ -35,6 +36,8 @@ import { LinkCard, CardGrid, Card, Aside, Tabs, TabItem } from '@components/docs
   <TabItem label="Tests">
     <CardGrid>
     <LinkCard title="Microsoft Learn Practice Assessment (AI Skills Navigator)" href="https://aiskillsnavigator.microsoft.com/credentials/cert-f7c226fff388981b97e2bafd239786aba2d62e74bf8e3d50b04d341899bd55f4" target="_blank" description="Mini test that shows examples of how exam questions are structured. It is not equivalent to the real exams in format/difficulty. It is easier than real exams."/>
+    <LinkCard title="MeasureUp Assessment" href="https://www.measureup.com/microsoft-developing-ai-enabled-database-solutions-assessment.html#u44" target="_blank"/>
+    <LinkCard title="MeasureUp Practice Test" href="https://www.measureup.com/microsoft-dp-800-practice-test.html#u44" target="_blank"/>
     <LinkCard title="Whizlab Practice Tests" href="https://www.whizlabs.com/dp-800-microsoft-sql-ai-developer-associate/" target="_blank"/>
     <LinkCard title="CertiAce Practice Tests" href="https://certiace.com/practice/DP-800" target="_blank"/>
     </CardGrid>
@@ -54,6 +57,4 @@ import { LinkCard, CardGrid, Card, Aside, Tabs, TabItem } from '@components/docs
 ---
 </Card>
 
-:::tip
-MeasureUp has not released any material for this exam yet.
-:::
+<MeasureUpCard />
