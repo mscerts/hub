@@ -4,6 +4,7 @@ examName: "Implementing Data Engineering Solutions Using Azure Databricks"
 description: "Find DP-750 study resources for Azure Databricks data engineering. Prepare with training on data processing, pipelines and analytics workloads."
 ---
 import { LinkCard, CardGrid, Card, Aside, Tabs, TabItem } from '@components/docs';
+import MeasureUpCard from '@components/MeasureUpCard.astro';
 
 <Card title="Get Started" icon="star">
 
@@ -34,12 +35,15 @@ import { LinkCard, CardGrid, Card, Aside, Tabs, TabItem } from '@components/docs
   <TabItem label="Tests">
     <CardGrid>
     <LinkCard title="Microsoft Learn Practice Assessment (AI Skills Navigator)" href="https://aiskillsnavigator.microsoft.com/credentials/cert-6818382e4ae0a7b840cb7d1f87e51c0b08fe0213fdb2c309b2ba5f295625014e" target="_blank" description="Mini test that shows examples of how exam questions are structured. It is not equivalent to the real exams in format/difficulty. It is easier than real exams."/>
+    <LinkCard title="MeasureUp Assessment" href="https://www.measureup.com/microsoft-azure-databricks-data-engineering-assessment.html#u44" target="_blank"/>
+    <LinkCard title="MeasureUp Practice Test" href="https://www.measureup.com/microsoft-dp-750-practice-test.html#u44" target="_blank"/>
     <LinkCard title="CertiAce Practice Tests" href="https://certiace.com/practice/DP-750" target="_blank"/>
     </CardGrid>
   </TabItem>
 
   <TabItem label="Paid">
     <CardGrid>
+      <LinkCard title="DP-750: Microsoft Azure Databricks Data Engineer Associate on Udemy" href="https://www.udemy.com/course/dp-750-microsoft-azure-databricks-data-engineer-associate/" target="_blank"/>
     </CardGrid>
   </TabItem>
 
@@ -51,6 +55,4 @@ import { LinkCard, CardGrid, Card, Aside, Tabs, TabItem } from '@components/docs
 ---
 </Card>
 
-:::tip
-MeasureUp has not released any material for this exam yet.
-:::
+<MeasureUpCard />

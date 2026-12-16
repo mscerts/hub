@@ -54,6 +54,7 @@ interface Props {
     />
     {/* Define the title of the page */}
     <title>{title}</title>
+    {wide && <link rel="expect" href="#docs-content-parsed" blocking="render" />}
     <meta name="mitgo-verification" content={VERIFICATIONS.mitgo} />
     <script is:inline data-cfasync="false">
       (() => {
@@ -102,7 +103,7 @@ interface Props {
       }
 
       html[data-layout="wide"] {
-        background: #222222;
+        background: #171717;
       }
 
       html[data-theme="light"] {
@@ -111,7 +112,7 @@ interface Props {
       }
 
       html[data-layout="wide"][data-theme="light"] {
-        background: #f9fafb;
+        background: #fafafa;
       }
 
       html[data-theme="dark"] {
@@ -120,7 +121,7 @@ interface Props {
       }
 
       html[data-layout="wide"][data-theme="dark"] {
-        background: #222222;
+        background: #171717;
       }
 
       body {
@@ -156,6 +157,7 @@ interface Props {
       <main id="main-content" tabindex="-1">
         <slot />
       </main>
+      {wide && <span id="docs-content-parsed" hidden></span>}
     </div>
     <FooterSection />
 

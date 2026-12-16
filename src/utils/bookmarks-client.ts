@@ -16,8 +16,16 @@ const MAX_BOOKMARKS = 50;
 
 export function readBookmarks(): BookmarkEntry[] {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
+    return readStoredBookmarks();
+  } catch {
+    return [];
+  }
+}
+
+function readStoredBookmarks(): BookmarkEntry[] {
+  const raw = window.localStorage.getItem(STORAGE_KEY);
+  if (!raw) return [];
+  try {
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
     return parsed
@@ -34,24 +42,16 @@ export function readBookmarks(): BookmarkEntry[] {
   }
 }
 
-function writeBookmarks(items: BookmarkEntry[]): void {
-  try {
-    window.localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(items.slice(0, MAX_BOOKMARKS)),
-    );
-  } catch {
-    // Ignore storage quota or private-browsing errors
-  }
-}
-
-export function toggleCurrentBookmark(
+function toggleCurrentBookmark(
   path: string,
   title: string,
-): BookmarkEntry[] {
+  current: BookmarkEntry[],
+): string {
   const normalized = normalizeBookmarkPath(path);
-  const current = readBookmarks();
   const exists = current.some((entry) => entry.path === normalized);
+  if (!exists && current.length >= MAX_BOOKMARKS) {
+    return `You’ve reached ${MAX_BOOKMARKS} bookmarks. Remove one to save this page.`;
+  }
   const next = exists
     ? current.filter((entry) => entry.path !== normalized)
     : [
@@ -62,15 +62,8 @@ export function toggleCurrentBookmark(
         },
         ...current,
       ];
-  writeBookmarks(next);
-  return next;
-}
-
-export function removeBookmark(path: string): BookmarkEntry[] {
-  const normalized = normalizeBookmarkPath(path);
-  const next = readBookmarks().filter((entry) => entry.path !== normalized);
-  writeBookmarks(next);
-  return next;
+  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  return "";
 }
 
 let initialized = false;
@@ -83,6 +76,27 @@ export function initBookmarksUI(): void {
   const getCurrentTitle = (): string => {
     const h1 = document.querySelector("main h1")?.textContent?.trim();
     return cleanBookmarkTitle(h1 || document.title);
+  };
+
+  const feedbackByButton = new Map<HTMLButtonElement, HTMLElement>();
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-bookmark-page-btn]")
+    .forEach((button) => {
+      const feedback = document.createElement("p");
+      feedback.setAttribute("role", "status");
+      feedback.className =
+        "basis-full text-xs text-red-700 empty:absolute dark:text-red-300";
+      const list = button
+        .closest("[data-bookmarks-menu]")
+        ?.querySelector("[data-bookmarks-list]");
+      if (list) list.before(feedback);
+      else button.after(feedback);
+      feedbackByButton.set(button, feedback);
+    });
+  const report = (button: HTMLButtonElement, message: string) => {
+    feedbackByButton.forEach((feedback, trigger) => {
+      feedback.textContent = trigger === button ? message : "";
+    });
   };
 
   const renderAll = () => {
@@ -136,7 +150,7 @@ export function initBookmarksUI(): void {
           return;
         }
 
-        for (const entry of items) {
+        for (const [index, entry] of items.entries()) {
           const row = document.createElement("div");
           row.className =
             "group flex items-center justify-between gap-1 rounded-xl px-2.5 py-2 transition hover:bg-neutral-100 dark:hover:bg-neutral-800";
@@ -171,8 +185,29 @@ export function initBookmarksUI(): void {
           removeBtn.addEventListener("click", (event) => {
             event.preventDefault();
             event.stopPropagation();
-            removeBookmark(entry.path);
+            const menuAction = container
+              .closest("[data-bookmarks-menu]")
+              ?.querySelector<HTMLButtonElement>("[data-bookmark-page-btn]");
+            try {
+              const next = readStoredBookmarks().filter(
+                (item) => item.path !== entry.path,
+              );
+              window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+            } catch {
+              if (menuAction)
+                report(menuAction, "Couldn’t remove this bookmark.");
+              return;
+            }
+            const restoreFocus = document.activeElement === removeBtn;
+            if (menuAction) report(menuAction, "");
             renderAll();
+            if (restoreFocus) {
+              const remaining =
+                container.querySelectorAll<HTMLButtonElement>("button");
+              (
+                remaining[Math.min(index, remaining.length - 1)] ?? menuAction
+              )?.focus();
+            }
           });
 
           row.append(link, removeBtn);
@@ -188,8 +223,21 @@ export function initBookmarksUI(): void {
     );
     if (!toggleBtn) return;
     event.preventDefault();
-    toggleCurrentBookmark(currentPath, getCurrentTitle());
-    renderAll();
+    let message: string;
+    try {
+      message = toggleCurrentBookmark(
+        currentPath,
+        getCurrentTitle(),
+        readStoredBookmarks(),
+      );
+    } catch {
+      message =
+        toggleBtn.getAttribute("aria-pressed") === "true"
+          ? "Couldn’t remove this bookmark."
+          : "Couldn’t save this bookmark.";
+    }
+    report(toggleBtn, message);
+    if (!message) renderAll();
   });
 
   window.addEventListener("storage", (event) => {

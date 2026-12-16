@@ -83,6 +83,33 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
             idPrefix="desktop"
           />
         </nav>
+        <script is:inline data-cfasync="false">
+          (() => {
+            const scroller = document.currentScript.parentElement;
+            if (!scroller.clientHeight) return;
+            try {
+              const saved = JSON.parse(
+                sessionStorage.getItem("docs-sidebar:scroll:v1:desktop") ?? "null",
+              );
+              if (!Number.isFinite(saved?.top)) return;
+              const groups = JSON.parse(
+                sessionStorage.getItem("docs-sidebar:groups:v1") ?? "null",
+              );
+              for (const group of scroller.querySelectorAll("[data-docs-group-key]")) {
+                const stored = groups?.[group.dataset.docsGroupKey];
+                group.open = Boolean(group.querySelector('[aria-current="page"]')) ||
+                  (typeof stored === "boolean" ? stored : group.open);
+                group.classList.toggle("active", group.open);
+                group.querySelector(":scope > summary")
+                  ?.setAttribute("aria-expanded", String(group.open));
+              }
+              scroller.scrollTop = Math.max(0, saved.top);
+              scroller.dataset.sidebarScrollRestored = "true";
+            } catch {
+              // The regular sidebar initializer also works without storage.
+            }
+          })();
+        </script>
       </div>
     </aside>
 

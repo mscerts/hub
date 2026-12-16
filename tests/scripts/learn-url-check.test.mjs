@@ -4107,8 +4107,9 @@ test("--check then --publish does exactly what one run does: the same issues in 
   });
   assert.equal(published.status, 0, published.stderr + published.stdout);
   assert.deepEqual(published.ghCommands, whole.ghCommands);
-  // two runs of the scenario differ only by the folders they use and the time they
-  // were made (each makes its own learnsync data, so a minute can pass in between)
+  // two runs of the scenario differ only by the folders they use and the time they were made
+  // (the stale-data text gives a time to the minute, "2026-12-04 09:45 UTC", which differs
+  // between two runs that start on either side of a minute boundary)
   const same = (text) =>
     String(text ?? "")
       .replace(/\d{4}-\d{2}-\d{2}T[\d:.]+Z/g, "<time>")

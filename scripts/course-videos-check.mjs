@@ -34,7 +34,14 @@
  *      is remembered in the baseline (`staleHubCards`), so it is reported once.
  *   5. For the new and changed playlists only, reads the playlist title with
  *      YouTube's oEmbed endpoint (no key needed) for the issue; it is a courtesy,
- *      never evidence.
+ *      never evidence. When oEmbed refuses a NEW playlist, the playlist page is
+ *      asked too: a page that says "The playlist does not exist." (a mistyped short
+ *      link on Microsoft's side, seen for AI-3025 on 2026-12-11) means there is no
+ *      recording to link yet. Such a course is kept in the baseline marked
+ *      `missing`, is not reported, and is checked again every run; the run its
+ *      playlist exists, it is reported as a new course video. A course recorded
+ *      on an earlier day of the last RECHECK_DAYS days gets the same check, so an
+ *      entry recorded before this rule existed is caught too.
  *   6. For a new course whose code is not an exam with a hub page (AI-3026,
  *      SC-5006), suggests the exam pages it could go on, with the evidence
  *      (scripts/course-placement.mjs, docs/course-placement.md). Another courtesy:
@@ -55,6 +62,7 @@
  *   CATALOG_URL         https://learn.microsoft.com/api/catalog/?type=courses
  *   AKAMS_ORIGIN        https://aka.ms
  *   OEMBED_URL          https://www.youtube.com/oembed
+ *   PLAYLIST_PAGE_URL   https://www.youtube.com/playlist
  *   BASELINE_FILE       src/data_files/course-videos.json
  *   DOCS_DIR            src/content/docs
  *   REPORT_FILE         <tmpdir>/course-videos-report.md
@@ -112,6 +120,11 @@ const DEFAULT_LEARN_PAGE =
 const DEFAULT_CATALOG = "https://learn.microsoft.com/api/catalog/?type=courses";
 const DEFAULT_AKAMS = "https://aka.ms";
 const DEFAULT_OEMBED = "https://www.youtube.com/oembed";
+const DEFAULT_PLAYLIST_PAGE = "https://www.youtube.com/playlist";
+// How YouTube's playlist page says that a playlist does not exist.
+const MISSING_PLAYLIST_TEXT = "The playlist does not exist.";
+// A course recorded this many days ago or less is checked again for a missing playlist.
+const RECHECK_DAYS = 30;
 // A page of the exam docs as the issue names it, whatever DOCS_DIR is.
 const DOCS_PREFIX = "src/content/docs";
 // No such course can exist (no real code has a zero course number): aka.ms must
@@ -166,6 +179,7 @@ export function loadConfig(env = process.env) {
     catalogUrl: env.CATALOG_URL || DEFAULT_CATALOG,
     akamsOrigin: (env.AKAMS_ORIGIN || DEFAULT_AKAMS).replace(/\/+$/, ""),
     oembedUrl: env.OEMBED_URL || DEFAULT_OEMBED,
+    playlistPageUrl: env.PLAYLIST_PAGE_URL || DEFAULT_PLAYLIST_PAGE,
     baselineFile: resolveFromRoot(
       env.BASELINE_FILE ?? "src/data_files/course-videos.json",
     ),
@@ -678,6 +692,49 @@ export async function fetchPlaylistTitle(cfg, playlist) {
   }
 }
 
+/**
+ * Whether a playlist exists. oEmbed first (it is small): a title means it does.
+ * Only when oEmbed refuses is the playlist page read, and only its own words
+ * "The playlist does not exist." make it { state: "missing" }; a refusal without
+ * them (a private or embedding-disabled playlist) is "unreadable" and a failed
+ * request "unverified", which both leave the course as it is. Never throws.
+ */
+export async function checkPlaylist(cfg, playlist) {
+  const info = await fetchPlaylistTitle(cfg, playlist);
+  if (info.state !== "unreadable") return info;
+  const target = new URL(cfg.playlistPageUrl);
+  target.searchParams.set("list", playlist);
+  target.searchParams.set("hl", "en");
+  try {
+    stats.requests++;
+    const response = await fetch(target, {
+      headers: {
+        "User-Agent": USER_AGENT,
+        "Accept-Language": "en-US,en;q=0.8",
+        // YouTube's own "reject all" choice, so a European runner gets the page, not the consent screen
+        Cookie: "SOCS=CAI",
+      },
+      redirect: "follow",
+      signal: AbortSignal.timeout(cfg.timeoutMs),
+    });
+    if (!response.ok) {
+      await response.body?.cancel().catch(() => {});
+      return info;
+    }
+    const html = await response.text();
+    return html.includes(MISSING_PLAYLIST_TEXT) ? { state: "missing" } : info;
+  } catch {
+    return info;
+  }
+}
+
+/** The day `days` before an ISO day, as an ISO day. */
+function daysBefore(day, days) {
+  return new Date(Date.parse(`${day}T00:00:00Z`) - days * 86400000)
+    .toISOString()
+    .slice(0, 10);
+}
+
 // ---------------------------------------------------------------------------
 // Baseline and the comparison
 // ---------------------------------------------------------------------------
@@ -720,6 +777,7 @@ function loadBaseline(cfg) {
       playlist: entry.playlist,
       since: String(entry.since ?? ""),
       ...(entry.missed ? { missed: Number(entry.missed) } : {}),
+      ...(entry.missing ? { missing: true } : {}),
     };
   }
   return {
@@ -752,7 +810,7 @@ function baselineText(courses, staleHubCards) {
 
 /**
  * The comparison by SET of codes. `previous` is the baseline's courses
- * ({ code: { playlist, since, missed? } }), `probes` the outcome of every code
+ * ({ code: { playlist, since, missed?, missing? } }), `probes` the outcome of every code
  * asked this run.
  *   added    code now points at a playlist and was not in the baseline
  *   changed  code points at another playlist than before
@@ -780,9 +838,12 @@ export function diffCourses(previous, probes, today) {
           to: probe.playlist,
         });
       }
+      const same = before?.playlist === probe.playlist;
       next[code] = {
         playlist: probe.playlist,
-        since: before?.playlist === probe.playlist ? before.since : today,
+        since: same ? before.since : today,
+        // a playlist YouTube said does not exist stays marked until it does
+        ...(same && before.missing ? { missing: true } : {}),
       };
     } else if (before) {
       if (probe.state === "unverified") {
@@ -1293,14 +1354,61 @@ export async function main(cfg) {
   );
   const hubFresh = silent ? [] : hubDiff.fresh;
 
+  // A short link can point at a playlist that does not exist (a mistyped link on
+  // Microsoft's side): there is nothing to link yet, so the course is not news.
+  // It stays in the baseline marked `missing` and is asked again every run; the run
+  // its playlist exists, it is reported as new.
+  const checked = new Map();
+  const missingNow = [];
+  if (!silent) {
+    const addedCodes = new Set(diff.added.map((entry) => entry.code));
+    const recentFrom = daysBefore(cfg.today, RECHECK_DAYS);
+    const wasMissing = (code) => Boolean(baseline.courses[code]?.missing);
+    const doubtful = Object.entries(diff.next).filter(
+      ([code, entry]) =>
+        !entry.missed &&
+        (addedCodes.has(code) ||
+          wasMissing(code) ||
+          (entry.since < cfg.today && entry.since >= recentFrom)),
+    );
+    for (const [code, entry] of doubtful) {
+      await sleep(cfg.fetchDelayMs);
+      const info = await checkPlaylist(cfg, entry.playlist);
+      checked.set(code, info);
+      const unconfirmed = info.state === "unverified" && wasMissing(code);
+      if (info.state === "missing" || unconfirmed) {
+        if (!wasMissing(code))
+          missingNow.push({ code, playlist: entry.playlist });
+        diff.next[code] = { ...entry, missing: true };
+      } else if (wasMissing(code)) {
+        // It exists now (the same playlist, or the link was corrected to
+        // another one): news, as if the course had just appeared.
+        const fresh = { ...entry, since: cfg.today };
+        delete fresh.missing;
+        diff.next[code] = fresh;
+        diff.changed = diff.changed.filter((item) => item.code !== code);
+        diff.added.push({ code, playlist: entry.playlist });
+      }
+    }
+    diff.added = diff.added
+      .filter((entry) => !diff.next[entry.code]?.missing)
+      .sort((a, b) => byCodePoint(a.code, b.code));
+    diff.changed = diff.changed.filter(
+      (entry) => !diff.next[entry.code]?.missing,
+    );
+  }
+
   // The titles of the playlists the issue is about (a courtesy).
   const details = new Map();
   if (!silent) {
     for (const entry of [...diff.added, ...diff.changed]) {
       const code = entry.code;
       const playlist = entry.playlist ?? entry.to;
-      await sleep(cfg.fetchDelayMs);
-      const info = await fetchPlaylistTitle(cfg, playlist);
+      let info = entry.playlist ? checked.get(code) : undefined;
+      if (!info) {
+        await sleep(cfg.fetchDelayMs);
+        info = await fetchPlaylistTitle(cfg, playlist);
+      }
       details.set(code, {
         catalogTitle: catalog.get(code)?.title ?? page?.get(code) ?? "",
         playlistTitle: info.state === "ok" ? info.title : "",
@@ -1368,6 +1476,12 @@ export async function main(cfg) {
 
   for (const entry of diff.added) {
     console.log(`New course video: ${entry.code} (${entry.playlist})`);
+  }
+  for (const entry of missingNow) {
+    warnLoud(
+      `aka.ms/${entry.code}onYouTube points at the playlist ${entry.playlist}, which YouTube says does not exist; the course is not reported until it does.`,
+      { title: ANNOTATION_TITLE },
+    );
   }
   for (const entry of diff.changed) {
     console.log(

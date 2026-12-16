@@ -161,11 +161,6 @@ const voucherItems: DocsSidebarItem[] = [
     badge: { text: "2x *100%", variant: "tip" },
   },
   {
-    label: "South Africa AI Skills",
-    href: docsPath("vouchers/southafricaaiskills"),
-    badge: { text: "*100%", variant: "tip" },
-  },
-  {
     label: "Organizational Skilling (ESI)",
     href: docsPath("vouchers/microsoftesi"),
     badge: { text: "*50%", variant: "note" },

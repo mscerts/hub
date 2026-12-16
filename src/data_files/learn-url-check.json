@@ -1,184 +1,56 @@
 {
-  "lastRun": "2026-12-08",
+  "lastRun": "2026-12-16",
   "lastMode": "changes",
   "lastFullAudit": "2026-12-02",
   "learnsync": {
-    "sha": "e681f647091774635c1810f65fa433d6e2b4383e",
-    "learnGeneratedAt": "2026-12-07T20:50:13.229Z",
-    "docsGeneratedAt": "2026-12-07T21:16:53.442Z"
+    "sha": "bc64e1709a7196280e85518fb4e12d6b59845782",
+    "learnGeneratedAt": "2026-12-15T03:44:31.655Z",
+    "docsGeneratedAt": "2026-12-15T04:16:22.049Z"
   },
   "open": {
-    "https://learn.microsoft.com/training/courses/ms-102t00": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
+    "https://learn.microsoft.com/microsoft-365/admin/manage/apps/visibility-monitoring": {
+      "firstSeen": "2026-12-16",
+      "issue": 250,
+      "lastSeen": "2026-12-16",
+      "kind": "moved",
+      "reason": "moved to /copilot/managed-runtime/admin/apps/visibility-monitoring; first recorded 2026-12-11, last verified 2026-12-11"
+    },
+    "https://learn.microsoft.com/dynamics365/customer-service/administer/admin-km-agent": {
+      "firstSeen": "2026-12-16",
+      "issue": 250,
+      "lastSeen": "2026-12-16",
       "kind": "broken",
-      "reason": "/training/courses/ms-102t00 was removed [landing]; first recorded 2026-12-04, last verified 2026-12-07"
+      "reason": "/dynamics365/customer-service/administer/admin-km-agent was removed [retired]; first recorded 2026-12-11, last verified 2026-12-11"
     },
-    "https://learn.microsoft.com/entra/agent-id/configure-third-party-agents": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
+    "https://learn.microsoft.com/microsoft-365/admin/manage/apps": {
+      "firstSeen": "2026-12-16",
+      "issue": 250,
+      "lastSeen": "2026-12-16",
       "kind": "moved",
-      "reason": "moved to /entra/agent-id/choose-agent-integration-path; first recorded 2026-12-04, last verified 2026-12-04"
+      "reason": "moved to /copilot/managed-runtime/admin/apps; first recorded 2026-12-11, last verified 2026-12-11"
     },
-    "https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/modernization-cloud-replatform-refactor-rearchitect": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
+    "https://learn.microsoft.com/microsoft-365/admin/manage/apps/roles-responsibilities": {
+      "firstSeen": "2026-12-16",
+      "issue": 250,
+      "lastSeen": "2026-12-16",
       "kind": "moved",
-      "reason": "moved to /azure/cloud-adoption-framework/modernize/prepare-organization-cloud-modernization; first recorded 2026-12-04, last verified 2026-12-04"
+      "reason": "moved to /copilot/managed-runtime/admin/apps/roles-responsibilities; first recorded 2026-12-11, last verified 2026-12-11"
     },
-    "https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/plan-migration": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /azure/cloud-adoption-framework/migration/readiness-discovery-inventory; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/prepare-workloads-cloud": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /azure/cloud-adoption-framework/migration/preparation-compatibility; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/migration-wave-planning": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /azure/cloud-adoption-framework/migration/roadmap-waves; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/azure/cloud-adoption-framework/plan/migration-adoption-plan": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /azure/cloud-adoption-framework/migration/roadmap-waves; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/azure/cloud-adoption-framework/plan/select-cloud-migration-strategy": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /azure/cloud-adoption-framework/migration/rationalization-strategies; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/decommission-source-workload": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /azure/cloud-adoption-framework/migration/evaluation-decommission; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/execute-migration": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /azure/cloud-adoption-framework/migration/execution-cutover; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/optimize-workloads-after-migration": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /azure/cloud-adoption-framework/migration/evaluation-decommission; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/azure/cloud-adoption-framework/plan/assess-workloads-for-cloud-migration": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /azure/cloud-adoption-framework/migration/business-case-assessment; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/azure/cloud-adoption-framework/plan/discover-existing-workload-inventory": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /azure/cloud-adoption-framework/migration/readiness-discovery-inventory; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/azure/virtual-wan/customer-controlled-gateway-maintenance": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /azure/virtual-wan/customer-controlled-maintenance; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/entra/agent-id/autonomous-agent-authentication-authorization-flow": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /entra/agent-id/call-api-custom; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/microsoftteams/devices/device-management": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /microsoftteams/rooms/inventory; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/microsoftteams/rooms/rooms-manage": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /microsoftteams/rooms/rooms-pro-management; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/microsoftteams/alerts/device-health-status": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /microsoftteams/rooms/signals; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/entra/identity/authentication/choose-your-own-telephony-fraud-costs": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /entra/identity/authentication/choose-your-own-telephony-fraud-protection; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/entra/identity/authentication/phone-providers-faq": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /entra/identity/authentication/telephony-providers-faq; first recorded 2026-12-04, last verified 2026-12-04"
-    },
-    "https://learn.microsoft.com/azure/foundry/control-plane/quickstart-create-guardrail-policy": {
-      "firstSeen": "2026-12-08",
-      "issue": 228,
-      "lastSeen": "2026-12-08",
-      "kind": "moved",
-      "reason": "moved to /azure/foundry/control-plane/how-to-manage-compliance-security; first recorded 2026-12-04, last verified 2026-12-04"
+    "https://learn.microsoft.com/training/modules/evaluate-strategies-for-migrating-to-azure-sql": {
+      "firstSeen": "2026-12-16",
+      "issue": 250,
+      "lastSeen": "2026-12-16",
+      "kind": "broken",
+      "reason": "/training/modules/evaluate-strategies-for-migrating-to-azure-sql was removed [landing]; first recorded 2026-12-11, last verified 2026-12-15"
     }
   },
   "issues": {
-    "228": [
-      "https://learn.microsoft.com/training/courses/ms-102t00",
-      "https://learn.microsoft.com/entra/agent-id/configure-third-party-agents",
-      "https://learn.microsoft.com/azure/cloud-adoption-framework/modernize/modernization-cloud-replatform-refactor-rearchitect",
-      "https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/plan-migration",
-      "https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/prepare-workloads-cloud",
-      "https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/migration-wave-planning",
-      "https://learn.microsoft.com/azure/cloud-adoption-framework/plan/migration-adoption-plan",
-      "https://learn.microsoft.com/azure/cloud-adoption-framework/plan/select-cloud-migration-strategy",
-      "https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/decommission-source-workload",
-      "https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/execute-migration",
-      "https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/optimize-workloads-after-migration",
-      "https://learn.microsoft.com/azure/cloud-adoption-framework/plan/assess-workloads-for-cloud-migration",
-      "https://learn.microsoft.com/azure/cloud-adoption-framework/plan/discover-existing-workload-inventory",
-      "https://learn.microsoft.com/azure/virtual-wan/customer-controlled-gateway-maintenance",
-      "https://learn.microsoft.com/entra/agent-id/autonomous-agent-authentication-authorization-flow",
-      "https://learn.microsoft.com/microsoftteams/devices/device-management",
-      "https://learn.microsoft.com/microsoftteams/rooms/rooms-manage",
-      "https://learn.microsoft.com/microsoftteams/alerts/device-health-status",
-      "https://learn.microsoft.com/entra/identity/authentication/choose-your-own-telephony-fraud-costs",
-      "https://learn.microsoft.com/entra/identity/authentication/phone-providers-faq",
-      "https://learn.microsoft.com/azure/foundry/control-plane/quickstart-create-guardrail-policy"
+    "250": [
+      "https://learn.microsoft.com/microsoft-365/admin/manage/apps/visibility-monitoring",
+      "https://learn.microsoft.com/dynamics365/customer-service/administer/admin-km-agent",
+      "https://learn.microsoft.com/microsoft-365/admin/manage/apps",
+      "https://learn.microsoft.com/microsoft-365/admin/manage/apps/roles-responsibilities",
+      "https://learn.microsoft.com/training/modules/evaluate-strategies-for-migrating-to-azure-sql"
     ]
   }
 }

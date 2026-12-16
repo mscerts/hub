@@ -1,0 +1,156 @@
+<form
+  data-resource-controls
+  hidden
+  class="mb-5 rounded-xl border border-border bg-card p-4"
+>
+  <div class="grid gap-3">
+    <label class="grid gap-1 text-sm font-medium">
+      Search resources
+      <input
+        name="query"
+        type="search"
+        placeholder="Title, topic, or provider"
+        class="min-w-0 rounded-md border-border bg-background text-foreground focus-visible:ring-2 focus-visible:ring-primary"
+      />
+    </label>
+    <fieldset data-resource-filter="format">
+      <legend class="text-sm font-medium">Format</legend>
+      <div data-filter-options class="mt-1 flex flex-wrap gap-2"></div>
+    </fieldset>
+    <fieldset data-resource-filter="access">
+      <legend class="text-sm font-medium">Access</legend>
+      <div data-filter-options class="mt-1 flex flex-wrap gap-2"></div>
+    </fieldset>
+    <p class="text-xs text-muted-foreground">
+      Select any number of tags. Results match any selected tag within each
+      group.
+    </p>
+  </div>
+  <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+    <p role="status" data-resource-count class="text-muted-foreground"></p>
+    <button
+      type="reset"
+      class="rounded-md px-2 py-1 font-medium text-primary hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
+    >
+      Clear filters
+    </button>
+  </div>
+</form>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>(
+    "[data-resource-box]",
+  )) {
+    const form = box.querySelector<HTMLFormElement>("[data-resource-controls]");
+    if (!form) continue;
+    const query = form.elements.namedItem("query") as HTMLInputElement;
+    const status = form.querySelector<HTMLElement>("[data-resource-count]")!;
+    const groups = [
+      ...box.querySelectorAll<HTMLElement>("[data-resource-group]"),
+    ];
+    const resources = groups.flatMap((group) => {
+      return [
+        ...group.querySelectorAll<HTMLAnchorElement>("a.docs-link-card"),
+      ].map((card) => {
+        const format = (
+          card.dataset.resourceFormat ??
+          group.dataset.resourceFormat ??
+          ""
+        )
+          .split(",")
+          .map((value) => value.trim())
+          .filter(Boolean);
+        const access = (
+          card.dataset.resourceAccess ??
+          group.dataset.resourceAccess ??
+          ""
+        )
+          .split(",")
+          .map((value) => value.trim())
+          .filter(Boolean);
+        const provider =
+          card.dataset.resourceProvider ?? new URL(card.href).hostname;
+        const tags = document.createElement("span");
+        tags.className = "mt-2 flex flex-wrap gap-1.5";
+        for (const value of [...format, ...access]) {
+          const tag = document.createElement("span");
+          tag.className =
+            "rounded-md border border-border bg-muted px-2 py-0.5 text-xs font-medium text-card-foreground";
+          tag.textContent = value;
+          tags.append(tag);
+        }
+        card.querySelector(".min-w-0:not(.flex)")?.append(tags);
+        return {
+          card,
+          format,
+          access,
+          text: `${card.textContent} ${provider} ${format.join(" ")} ${access.join(" ")}`.toLowerCase(),
+        };
+      });
+    });
+    for (const key of ["format", "access"] as const) {
+      const options = form.querySelector(
+        `[data-resource-filter="${key}"] [data-filter-options]`,
+      )!;
+      for (const value of [
+        ...new Set(resources.flatMap((resource) => resource[key])),
+      ].sort()) {
+        const label = document.createElement("label");
+        label.className =
+          "inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-md border border-border px-2 text-sm has-checked:border-primary has-checked:bg-muted";
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.name = key;
+        checkbox.value = value;
+        checkbox.className =
+          "rounded border-border text-primary focus-visible:ring-2 focus-visible:ring-primary";
+        label.append(checkbox, value);
+        options.append(label);
+      }
+    }
+    const update = () => {
+      const terms = query.value.toLowerCase().trim().split(/\s+/);
+      const selected = new FormData(form);
+      const formats = selected.getAll("format");
+      const accessTypes = selected.getAll("access");
+      let count = 0;
+      for (const resource of resources) {
+        const matches =
+          terms.every((term) => resource.text.includes(term)) &&
+          (!formats.length ||
+            resource.format.some((value) => formats.includes(value))) &&
+          (!accessTypes.length ||
+            resource.access.some((value) => accessTypes.includes(value)));
+        resource.card.hidden = !matches;
+        if (matches) count++;
+      }
+      for (const group of groups) {
+        for (const grid of group.querySelectorAll<HTMLElement>(
+          ":scope > .grid",
+        )) {
+          grid.hidden =
+            Boolean(grid.querySelector("a.docs-link-card")) &&
+            !grid.querySelector("a.docs-link-card:not([hidden])");
+        }
+      }
+      status.textContent =
+        count === 0
+          ? "No matching resources. Try clearing your filters."
+          : `${count} of ${resources.length} resources`;
+    };
+    form.addEventListener("input", update);
+    form.addEventListener("submit", (event) => event.preventDefault());
+    form.addEventListener("reset", (event) => {
+      event.preventDefault();
+      query.value = "";
+      for (const checkbox of form.querySelectorAll<HTMLInputElement>(
+        "input[type=checkbox]",
+      )) {
+        checkbox.checked = false;
+      }
+      update();
+    });
+    update();
+    form.hidden = false;
+  }
+</script>

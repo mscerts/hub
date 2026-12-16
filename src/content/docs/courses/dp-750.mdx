@@ -3,14 +3,35 @@ title: DP-750 Study Guide Course
 description: "Follow a structured DP-750 course organized by study guide task, with Microsoft Learn training and documentation."
 ---
 import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import CourseVersions from '@components/CourseVersions.astro';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official DP-750 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-750?WT.mc_id=studentamb_165290) (March 11, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [DP-750 labs page](/certs/labs/azure/dp-750/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official DP-750 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-750?WT.mc_id=studentamb_165290) (January 14, 2027 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [DP-750 labs page](/certs/labs/azure/dp-750/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [DP-750 Study Materials](/certs/azure/dp-750/) page.
 :::
 
-## Audience profile
+<CourseVersions effective="2027-01-14" currentLabel="Current, until January 13, 2027" upcomingLabel="Upcoming, from January 14, 2027">
+
+<div slot="intro">
+
+:::caution
+The skills measured change on January 14, 2027. The first tab is the course for what the exam measures until January 13, 2027, the second tab the course for the skills measured from January 14, 2027. What differs between them is marked in words as well as colour; the Study Guide Changes page shows every difference word for word.
+:::
+
+</div>
+
+<div slot="current">
+
+<div class="course-legend">
+
+:::note
+This is the course for the skills measured until January 13, 2027. A task that leaves is marked "Leaves January 14, 2027", a card the upcoming course does not have says "Until January 13, 2027", and a reworded task keeps its old wording here.
+:::
+
+</div>
+
+<h2 id="current-audience-profile">Audience profile</h2>
 
 As a candidate for this Microsoft Certification, you should have subject matter expertise in integrating and modeling data, building and deploying optimized pipelines, and troubleshooting and maintaining workloads in Azure Databricks. You should also have experience applying data quality and data governance best practices in Unity Catalog.
 
@@ -18,18 +39,18 @@ You need to know how to ingest and transform data by using Structured Query Lang
 
 You work closely with administrators, platform architects, solution architects, data scientists, and data analysts to design, deploy, and secure data engineering solutions by using Azure Databricks.
 
-### Your responsibilities for this role include
+<h3 id="current-your-responsibilities-for-this-role-include">Your responsibilities for this role include</h3>
 
 - Setting up and configuring an Azure Databricks environment.
 - Securing and governing Unity Catalog objects.
 - Preparing and processing data.
 - Deploying and maintaining data pipelines and workloads.
 
-## Set up and configure an Azure Databricks environment (15–20%)
+<h2 id="current-set-up-and-configure-an-azure-databricks-environment-15-20">Set up and configure an Azure Databricks environment (15–20%)</h2>
 
-### Select and configure compute in a workspace
+<h3 id="current-select-and-configure-compute-in-a-workspace">Select and configure compute in a workspace</h3>
 
-#### Fundamentals
+<h4 id="current-fundamentals">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -49,7 +70,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Choose an appropriate compute type, including job compute, serverless, warehouse, classic compute, and shared compute
+<h4 id="current-choose-an-appropriate-compute-type-including-job-compute-serverless-warehouse-classic-compute-and-shared-compute">Choose an appropriate compute type, including job compute, serverless, warehouse, classic compute, and shared compute</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -64,28 +85,28 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Configure compute performance settings, including CPU, node count, autoscaling, termination, node type, cluster size, and pooling
+<h4 id="current-configure-compute-performance-settings-including-cpu-node-count-autoscaling-termination-node-type-cluster-size-and-pooling">Configure compute performance settings, including CPU, node count, autoscaling, termination, node type, cluster size, and pooling</h4>
 
 :::note
-The Microsoft Learn module "Select and Configure Compute in Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate compute type, including job compute, serverless, warehouse, classic compute, and shared compute](#choose-an-appropriate-compute-type-including-job-compute-serverless-warehouse-classic-compute-and-shared-compute).
+The Microsoft Learn module "Select and Configure Compute in Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate compute type, including job compute, serverless, warehouse, classic compute, and shared compute](#current-choose-an-appropriate-compute-type-including-job-compute-serverless-warehouse-classic-compute-and-shared-compute).
 :::
 
-#### Configure compute feature settings, including Photon acceleration, Azure Databricks runtime/Spark version, and machine learning
+<h4 id="current-configure-compute-feature-settings-including-photon-acceleration-azure-databricks-runtimespark-version-and-machine-learning">Configure compute feature settings, including Photon acceleration, Azure Databricks runtime/Spark version, and machine learning</h4>
 
 :::note
-The Microsoft Learn module "Select and Configure Compute in Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate compute type, including job compute, serverless, warehouse, classic compute, and shared compute](#choose-an-appropriate-compute-type-including-job-compute-serverless-warehouse-classic-compute-and-shared-compute).
+The Microsoft Learn module "Select and Configure Compute in Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate compute type, including job compute, serverless, warehouse, classic compute, and shared compute](#current-choose-an-appropriate-compute-type-including-job-compute-serverless-warehouse-classic-compute-and-shared-compute).
 :::
 
-#### Install libraries for a compute resource
+<h4 id="current-install-libraries-for-a-compute-resource">Install libraries for a compute resource</h4>
 
 :::note
-The Microsoft Learn module "Select and Configure Compute in Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate compute type, including job compute, serverless, warehouse, classic compute, and shared compute](#choose-an-appropriate-compute-type-including-job-compute-serverless-warehouse-classic-compute-and-shared-compute).
+The Microsoft Learn module "Select and Configure Compute in Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate compute type, including job compute, serverless, warehouse, classic compute, and shared compute](#current-choose-an-appropriate-compute-type-including-job-compute-serverless-warehouse-classic-compute-and-shared-compute).
 :::
 
-#### Configure access permissions to a compute resource
+<h4 id="current-configure-access-permissions-to-a-compute-resource">Configure access permissions to a compute resource</h4>
 
 :::note
-The Microsoft Learn module "Select and Configure Compute in Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate compute type, including job compute, serverless, warehouse, classic compute, and shared compute](#choose-an-appropriate-compute-type-including-job-compute-serverless-warehouse-classic-compute-and-shared-compute).
+The Microsoft Learn module "Select and Configure Compute in Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate compute type, including job compute, serverless, warehouse, classic compute, and shared compute](#current-choose-an-appropriate-compute-type-including-job-compute-serverless-warehouse-classic-compute-and-shared-compute).
 :::
 
 <Tabs>
@@ -101,9 +122,9 @@ The Microsoft Learn module "Select and Configure Compute in Azure Databricks" al
   </TabItem>
 </Tabs>
 
-### Create and organize objects in Unity Catalog
+<h3 id="current-create-and-organize-objects-in-unity-catalog">Create and organize objects in Unity Catalog</h3>
 
-#### Fundamentals
+<h4 id="current-fundamentals-1">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -115,7 +136,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Apply naming conventions based on requirements, including isolation, development environment, and external sharing
+<h4 id="current-apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing">Apply naming conventions based on requirements, including isolation, development environment, and external sharing</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -125,28 +146,28 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Create a catalog based on requirements
+<h4 id="current-create-a-catalog-based-on-requirements">Create a catalog based on requirements</h4>
 
 :::note
-The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
+The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#current-apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
 :::
 
-#### Create a schema based on requirements
+<h4 id="current-create-a-schema-based-on-requirements">Create a schema based on requirements</h4>
 
 :::note
-The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
+The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#current-apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
 :::
 
-#### Create volumes based on requirements
+<h4 id="current-create-volumes-based-on-requirements">Create volumes based on requirements</h4>
 
 :::note
-The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
+The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#current-apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
 :::
 
-#### Create tables, views, and materialized views
+<h4 id="current-create-tables-views-and-materialized-views">Create tables, views, and materialized views</h4>
 
 :::note
-The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
+The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#current-apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
 :::
 
 <Tabs>
@@ -174,10 +195,10 @@ The Microsoft Learn module "Create and organize objects in Unity Catalog" also c
   </TabItem>
 </Tabs>
 
-#### Implement a foreign catalog by configuring connections
+<h4 id="current-implement-a-foreign-catalog-by-configuring-connections">Implement a foreign catalog by configuring connections</h4>
 
 :::note
-The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
+The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#current-apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
 :::
 
 <Tabs>
@@ -197,7 +218,7 @@ The Microsoft Learn module "Create and organize objects in Unity Catalog" also c
   </TabItem>
 </Tabs>
 
-#### Implement data definition language (DDL) operations on managed and external tables
+<h4 id="current-implement-data-definition-language-ddl-operations-on-managed-and-external-tables">Implement data definition language (DDL) operations on managed and external tables</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -207,10 +228,10 @@ The Microsoft Learn module "Create and organize objects in Unity Catalog" also c
   </TabItem>
 </Tabs>
 
-#### Configure AI/BI Genie instructions for data discovery
+<h4 id="current-configure-aibi-genie-instructions-for-data-discovery">Configure AI/BI Genie instructions for data discovery <span class="course-mark course-mark--neutral">Reworded from January 14, 2027</span></h4>
 
 :::note
-The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
+The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#current-apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
 :::
 
 <Tabs>
@@ -222,11 +243,11 @@ The Microsoft Learn module "Create and organize objects in Unity Catalog" also c
   </TabItem>
 </Tabs>
 
-## Secure and govern Unity Catalog objects (15–20%)
+<h2 id="current-secure-and-govern-unity-catalog-objects-15-20">Secure and govern Unity Catalog objects (15–20%)</h2>
 
-### Secure Unity Catalog objects
+<h3 id="current-secure-unity-catalog-objects">Secure Unity Catalog objects</h3>
 
-#### Fundamentals
+<h4 id="current-fundamentals-2">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -240,7 +261,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog
+<h4 id="current-grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog">Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -250,10 +271,10 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Implement table- and column-level access control and row-level security
+<h4 id="current-implement-table--and-column-level-access-control-and-row-level-security">Implement table- and column-level access control and row-level security</h4>
 
 :::note
-The Microsoft Learn module "Secure Unity Catalog objects" also covers this task. It is listed once, under [Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog](#grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog).
+The Microsoft Learn module "Secure Unity Catalog objects" also covers this task. It is listed once, under [Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog](#current-grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog).
 :::
 
 <Tabs>
@@ -266,10 +287,10 @@ The Microsoft Learn module "Secure Unity Catalog objects" also covers this task.
   </TabItem>
 </Tabs>
 
-#### Access Azure Key Vault secrets from within Azure Databricks
+<h4 id="current-access-azure-key-vault-secrets-from-within-azure-databricks">Access Azure Key Vault secrets from within Azure Databricks</h4>
 
 :::note
-The Microsoft Learn module "Secure Unity Catalog objects" also covers this task. It is listed once, under [Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog](#grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog).
+The Microsoft Learn module "Secure Unity Catalog objects" also covers this task. It is listed once, under [Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog](#current-grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog).
 :::
 
 <Tabs>
@@ -281,10 +302,10 @@ The Microsoft Learn module "Secure Unity Catalog objects" also covers this task.
   </TabItem>
 </Tabs>
 
-#### Authenticate data access by using service principals
+<h4 id="current-authenticate-data-access-by-using-service-principals">Authenticate data access by using service principals</h4>
 
 :::note
-The Microsoft Learn module "Secure Unity Catalog objects" also covers this task. It is listed once, under [Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog](#grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog).
+The Microsoft Learn module "Secure Unity Catalog objects" also covers this task. It is listed once, under [Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog](#current-grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog).
 :::
 
 <Tabs>
@@ -297,10 +318,10 @@ The Microsoft Learn module "Secure Unity Catalog objects" also covers this task.
   </TabItem>
 </Tabs>
 
-#### Authenticate resource access by using managed identities
+<h4 id="current-authenticate-resource-access-by-using-managed-identities">Authenticate resource access by using managed identities</h4>
 
 :::note
-The Microsoft Learn module "Secure Unity Catalog objects" also covers this task. It is listed once, under [Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog](#grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog).
+The Microsoft Learn module "Secure Unity Catalog objects" also covers this task. It is listed once, under [Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog](#current-grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog).
 :::
 
 <Tabs>
@@ -312,9 +333,9 @@ The Microsoft Learn module "Secure Unity Catalog objects" also covers this task.
   </TabItem>
 </Tabs>
 
-### Govern Unity Catalog objects
+<h3 id="current-govern-unity-catalog-objects">Govern Unity Catalog objects</h3>
 
-#### Fundamentals
+<h4 id="current-fundamentals-3">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -326,7 +347,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Create, implement, and preserve table and column definitions and descriptions for data discovery
+<h4 id="current-create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery">Create, implement, and preserve table and column definitions and descriptions for data discovery</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -336,10 +357,10 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Configure attribute-based access control (ABAC) by using tags and policies
+<h4 id="current-configure-attribute-based-access-control-abac-by-using-tags-and-policies">Configure attribute-based access control (ABAC) by using tags and policies</h4>
 
 :::note
-The Microsoft Learn module "Govern Unity Catalog objects" also covers this task. It is listed once, under [Create, implement, and preserve table and column definitions and descriptions for data discovery](#create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery).
+The Microsoft Learn module "Govern Unity Catalog objects" also covers this task. It is listed once, under [Create, implement, and preserve table and column definitions and descriptions for data discovery](#current-create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery).
 :::
 
 <Tabs>
@@ -354,10 +375,10 @@ The Microsoft Learn module "Govern Unity Catalog objects" also covers this task.
   </TabItem>
 </Tabs>
 
-#### Configure row filters and column masks
+<h4 id="current-configure-row-filters-and-column-masks">Configure row filters and column masks</h4>
 
 :::note
-The Microsoft Learn module "Secure Unity Catalog objects" also covers this task. It is listed once, under [Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog](#grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog) in the skill group Secure Unity Catalog objects.
+The Microsoft Learn module "Secure Unity Catalog objects" also covers this task. It is listed once, under [Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog](#current-grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog) in the skill group Secure Unity Catalog objects.
 :::
 
 <Tabs>
@@ -381,35 +402,35 @@ The Microsoft Learn module "Secure Unity Catalog objects" also covers this task.
   </TabItem>
 </Tabs>
 
-#### Apply data retention policies
+<h4 id="current-apply-data-retention-policies">Apply data retention policies</h4>
 
 :::note
-The Microsoft Learn module "Govern Unity Catalog objects" also covers this task. It is listed once, under [Create, implement, and preserve table and column definitions and descriptions for data discovery](#create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery).
+The Microsoft Learn module "Govern Unity Catalog objects" also covers this task. It is listed once, under [Create, implement, and preserve table and column definitions and descriptions for data discovery](#current-create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery).
 :::
 
-#### Set up and manage data lineage tracking by using Catalog Explorer, including owner, history, dependencies, and lineage
+<h4 id="current-set-up-and-manage-data-lineage-tracking-by-using-catalog-explorer-including-owner-history-dependencies-and-lineage">Set up and manage data lineage tracking by using Catalog Explorer, including owner, history, dependencies, and lineage</h4>
 
 :::note
-The Microsoft Learn module "Govern Unity Catalog objects" also covers this task. It is listed once, under [Create, implement, and preserve table and column definitions and descriptions for data discovery](#create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery).
+The Microsoft Learn module "Govern Unity Catalog objects" also covers this task. It is listed once, under [Create, implement, and preserve table and column definitions and descriptions for data discovery](#current-create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery).
 :::
 
-#### Configure audit logging
+<h4 id="current-configure-audit-logging">Configure audit logging</h4>
 
 :::note
-The Microsoft Learn module "Govern Unity Catalog objects" also covers this task. It is listed once, under [Create, implement, and preserve table and column definitions and descriptions for data discovery](#create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery).
+The Microsoft Learn module "Govern Unity Catalog objects" also covers this task. It is listed once, under [Create, implement, and preserve table and column definitions and descriptions for data discovery](#current-create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery).
 :::
 
-#### Design and implement a secure strategy for Delta Sharing
+<h4 id="current-design-and-implement-a-secure-strategy-for-delta-sharing">Design and implement a secure strategy for Delta Sharing</h4>
 
 :::note
-The Microsoft Learn module "Govern Unity Catalog objects" also covers this task. It is listed once, under [Create, implement, and preserve table and column definitions and descriptions for data discovery](#create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery).
+The Microsoft Learn module "Govern Unity Catalog objects" also covers this task. It is listed once, under [Create, implement, and preserve table and column definitions and descriptions for data discovery](#current-create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery).
 :::
 
-## Prepare and process data (30–35%)
+<h2 id="current-prepare-and-process-data-30-35">Prepare and process data (30–35%)</h2>
 
-### Design and implement data modeling in Unity Catalog
+<h3 id="current-design-and-implement-data-modeling-in-unity-catalog">Design and implement data modeling in Unity Catalog</h3>
 
-#### Fundamentals
+<h4 id="current-fundamentals-4">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -423,13 +444,13 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Design logic for data ingestion and data source configuration, including extraction type and file type
+<h4 id="current-design-logic-for-data-ingestion-and-data-source-configuration-including-extraction-type-and-file-type">Design logic for data ingestion and data source configuration, including extraction type and file type</h4>
 
 :::note
-The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
+The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#current-implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
 :::
 
-#### Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory
+<h4 id="current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory">Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -440,16 +461,16 @@ The Microsoft Learn module "Design and implement data modeling with Azure Databr
   </TabItem>
 </Tabs>
 
-#### Choose a data loading method, including batch and streaming
+<h4 id="current-choose-a-data-loading-method-including-batch-and-streaming">Choose a data loading method, including batch and streaming</h4>
 
 :::note
-The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory).
+The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory).
 :::
 
-#### Choose a data table format, such as Parquet, Delta, CSV, JSON, or Iceberg
+<h4 id="current-choose-a-data-table-format-such-as-parquet-delta-csv-json-or-iceberg">Choose a data table format, such as Parquet, Delta, CSV, JSON, or Iceberg</h4>
 
 :::note
-The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
+The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#current-implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
 :::
 
 <Tabs>
@@ -463,10 +484,10 @@ The Microsoft Learn module "Design and implement data modeling with Azure Databr
   </TabItem>
 </Tabs>
 
-#### Design and implement a data partitioning scheme
+<h4 id="current-design-and-implement-a-data-partitioning-scheme">Design and implement a data partitioning scheme</h4>
 
 :::note
-The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
+The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#current-implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
 :::
 
 <Tabs>
@@ -478,10 +499,10 @@ The Microsoft Learn module "Design and implement data modeling with Azure Databr
   </TabItem>
 </Tabs>
 
-#### Choose a slowly changing dimension (SCD) type
+<h4 id="current-choose-a-slowly-changing-dimension-scd-type">Choose a slowly changing dimension (SCD) type</h4>
 
 :::note
-The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
+The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#current-implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
 :::
 
 <Tabs>
@@ -492,19 +513,19 @@ The Microsoft Learn module "Design and implement data modeling with Azure Databr
   </TabItem>
 </Tabs>
 
-#### Choose granularity on a column or table based on requirements
+<h4 id="current-choose-granularity-on-a-column-or-table-based-on-requirements">Choose granularity on a column or table based on requirements</h4>
 
 :::note
-The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
+The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#current-implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
 :::
 
-#### Design and implement a temporal (history) table to record changes over time
+<h4 id="current-design-and-implement-a-temporal-history-table-to-record-changes-over-time">Design and implement a temporal (history) table to record changes over time</h4>
 
 :::note
-The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
+The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#current-implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
 :::
 
-#### Design and implement a clustering strategy, including liquid clustering, Z-ordering, and deletion vectors
+<h4 id="current-design-and-implement-a-clustering-strategy-including-liquid-clustering-z-ordering-and-deletion-vectors">Design and implement a clustering strategy, including liquid clustering, Z-ordering, and deletion vectors</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -514,15 +535,15 @@ The Microsoft Learn module "Design and implement data modeling with Azure Databr
   </TabItem>
 </Tabs>
 
-#### Choose between managed and unmanaged tables
+<h4 id="current-choose-between-managed-and-unmanaged-tables">Choose between managed and unmanaged tables <span class="course-mark course-mark--neutral">Reworded from January 14, 2027</span></h4>
 
 :::note
-The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
+The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#current-implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
 :::
 
-### Ingest data into Unity Catalog
+<h3 id="current-ingest-data-into-unity-catalog">Ingest data into Unity Catalog</h3>
 
-#### Fundamentals
+<h4 id="current-fundamentals-5">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -535,10 +556,10 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Ingest data by using Lakeflow Connect, including batch and streaming
+<h4 id="current-ingest-data-by-using-lakeflow-connect-including-batch-and-streaming">Ingest data by using Lakeflow Connect, including batch and streaming</h4>
 
 :::note
-The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
 :::
 
 <Tabs>
@@ -549,22 +570,22 @@ The Microsoft Learn module "Ingest data into Unity Catalog" also covers this tas
   </TabItem>
 </Tabs>
 
-#### Ingest data by using notebooks, including batch and streaming
+<h4 id="current-ingest-data-by-using-notebooks-including-batch-and-streaming">Ingest data by using notebooks, including batch and streaming</h4>
 
 :::note
-The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
 :::
 
-#### Ingest data by using SQL methods, including CREATE TABLE … AS (CTAS), CREATE OR REPLACE TABLE, and COPY INTO
+<h4 id="current-ingest-data-by-using-sql-methods-including-create-table--as-ctas-create-or-replace-table-and-copy-into">Ingest data by using SQL methods, including CREATE TABLE … AS (CTAS), CREATE OR REPLACE TABLE, and COPY INTO</h4>
 
 :::note
-The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
 :::
 
-#### Ingest data by using a change data capture (CDC) feed
+<h4 id="current-ingest-data-by-using-a-change-data-capture-cdc-feed">Ingest data by using a change data capture (CDC) feed</h4>
 
 :::note
-The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
 :::
 
 <Tabs>
@@ -578,10 +599,10 @@ The Microsoft Learn module "Ingest data into Unity Catalog" also covers this tas
   </TabItem>
 </Tabs>
 
-#### Ingest data by using Spark Structured Streaming
+<h4 id="current-ingest-data-by-using-spark-structured-streaming">Ingest data by using Spark Structured Streaming</h4>
 
 :::note
-The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
 :::
 
 <Tabs>
@@ -593,10 +614,10 @@ The Microsoft Learn module "Ingest data into Unity Catalog" also covers this tas
   </TabItem>
 </Tabs>
 
-#### Ingest streaming data from Azure Event Hubs
+<h4 id="current-ingest-streaming-data-from-azure-event-hubs">Ingest streaming data from Azure Event Hubs</h4>
 
 :::note
-The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
 :::
 
 <Tabs>
@@ -607,10 +628,10 @@ The Microsoft Learn module "Ingest data into Unity Catalog" also covers this tas
   </TabItem>
 </Tabs>
 
-#### Ingest data by using Lakeflow Spark Declarative Pipelines, including Auto Loader
+<h4 id="current-ingest-data-by-using-lakeflow-spark-declarative-pipelines-including-auto-loader">Ingest data by using Lakeflow Spark Declarative Pipelines, including Auto Loader</h4>
 
 :::note
-The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
 :::
 
 <Tabs>
@@ -621,9 +642,9 @@ The Microsoft Learn module "Ingest data into Unity Catalog" also covers this tas
   </TabItem>
 </Tabs>
 
-### Cleanse, transform, and load data into Unity Catalog
+<h3 id="current-cleanse-transform-and-load-data-into-unity-catalog">Cleanse, transform, and load data into Unity Catalog</h3>
 
-#### Profile data to generate summary statistics and assess data distributions
+<h4 id="current-profile-data-to-generate-summary-statistics-and-assess-data-distributions">Profile data to generate summary statistics and assess data distributions</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -633,7 +654,7 @@ The Microsoft Learn module "Ingest data into Unity Catalog" also covers this tas
   </TabItem>
 </Tabs>
 
-#### Choose appropriate column data types
+<h4 id="current-choose-appropriate-column-data-types">Choose appropriate column data types</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -653,39 +674,39 @@ The Microsoft Learn module "Ingest data into Unity Catalog" also covers this tas
   </TabItem>
 </Tabs>
 
-#### Identify and resolve duplicate, missing, and null values
+<h4 id="current-identify-and-resolve-duplicate-missing-and-null-values">Identify and resolve duplicate, missing, and null values</h4>
 
 :::note
-The Microsoft Learn module "Cleanse, transform, and load data into Unity Catalog" also covers this task. It is listed once, under [Profile data to generate summary statistics and assess data distributions](#profile-data-to-generate-summary-statistics-and-assess-data-distributions).
+The Microsoft Learn module "Cleanse, transform, and load data into Unity Catalog" also covers this task. It is listed once, under [Profile data to generate summary statistics and assess data distributions](#current-profile-data-to-generate-summary-statistics-and-assess-data-distributions).
 :::
 
-#### Transform data, including filtering, grouping, and aggregating data
+<h4 id="current-transform-data-including-filtering-grouping-and-aggregating-data">Transform data, including filtering, grouping, and aggregating data</h4>
 
 :::note
-The Microsoft Learn module "Cleanse, transform, and load data into Unity Catalog" also covers this task. It is listed once, under [Profile data to generate summary statistics and assess data distributions](#profile-data-to-generate-summary-statistics-and-assess-data-distributions).
+The Microsoft Learn module "Cleanse, transform, and load data into Unity Catalog" also covers this task. It is listed once, under [Profile data to generate summary statistics and assess data distributions](#current-profile-data-to-generate-summary-statistics-and-assess-data-distributions).
 :::
 
-#### Transform data by using join, union, intersect, and except operators
+<h4 id="current-transform-data-by-using-join-union-intersect-and-except-operators">Transform data by using join, union, intersect, and except operators</h4>
 
 :::note
-The Microsoft Learn module "Cleanse, transform, and load data into Unity Catalog" also covers this task. It is listed once, under [Profile data to generate summary statistics and assess data distributions](#profile-data-to-generate-summary-statistics-and-assess-data-distributions).
+The Microsoft Learn module "Cleanse, transform, and load data into Unity Catalog" also covers this task. It is listed once, under [Profile data to generate summary statistics and assess data distributions](#current-profile-data-to-generate-summary-statistics-and-assess-data-distributions).
 :::
 
-#### Transform data by denormalizing, pivoting, and unpivoting data
+<h4 id="current-transform-data-by-denormalizing-pivoting-and-unpivoting-data">Transform data by denormalizing, pivoting, and unpivoting data</h4>
 
 :::note
-The Microsoft Learn module "Cleanse, transform, and load data into Unity Catalog" also covers this task. It is listed once, under [Profile data to generate summary statistics and assess data distributions](#profile-data-to-generate-summary-statistics-and-assess-data-distributions).
+The Microsoft Learn module "Cleanse, transform, and load data into Unity Catalog" also covers this task. It is listed once, under [Profile data to generate summary statistics and assess data distributions](#current-profile-data-to-generate-summary-statistics-and-assess-data-distributions).
 :::
 
-#### Load data by using merge, insert, and append operations
+<h4 id="current-load-data-by-using-merge-insert-and-append-operations">Load data by using merge, insert, and append operations</h4>
 
 :::note
-The Microsoft Learn module "Cleanse, transform, and load data into Unity Catalog" also covers this task. It is listed once, under [Profile data to generate summary statistics and assess data distributions](#profile-data-to-generate-summary-statistics-and-assess-data-distributions).
+The Microsoft Learn module "Cleanse, transform, and load data into Unity Catalog" also covers this task. It is listed once, under [Profile data to generate summary statistics and assess data distributions](#current-profile-data-to-generate-summary-statistics-and-assess-data-distributions).
 :::
 
-### Implement and manage data quality constraints in Unity Catalog
+<h3 id="current-implement-and-manage-data-quality-constraints-in-unity-catalog">Implement and manage data quality constraints in Unity Catalog</h3>
 
-#### Fundamentals
+<h4 id="current-fundamentals-6">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -697,34 +718,34 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Implement validation checks, including nullability, data cardinality, and range checking
+<h4 id="current-implement-validation-checks-including-nullability-data-cardinality-and-range-checking">Implement validation checks, including nullability, data cardinality, and range checking</h4>
 
 :::note
-The Microsoft Learn module "Implement and manage data quality constraints with Azure Databricks" also covers this task. It is listed once, under [Choose appropriate column data types](#choose-appropriate-column-data-types) in the skill group Cleanse, transform, and load data into Unity Catalog.
+The Microsoft Learn module "Implement and manage data quality constraints with Azure Databricks" also covers this task. It is listed once, under [Choose appropriate column data types](#current-choose-appropriate-column-data-types) in the skill group Cleanse, transform, and load data into Unity Catalog.
 :::
 
-#### Implement data type checks
+<h4 id="current-implement-data-type-checks">Implement data type checks</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Implement and manage data quality constraints with Azure Databricks": under [Choose appropriate column data types](#choose-appropriate-column-data-types) in the skill group Cleanse, transform, and load data into Unity Catalog
-- "Cleanse, transform, and load data into Unity Catalog": under [Profile data to generate summary statistics and assess data distributions](#profile-data-to-generate-summary-statistics-and-assess-data-distributions) in the skill group Cleanse, transform, and load data into Unity Catalog
+- "Implement and manage data quality constraints with Azure Databricks": under [Choose appropriate column data types](#current-choose-appropriate-column-data-types) in the skill group Cleanse, transform, and load data into Unity Catalog
+- "Cleanse, transform, and load data into Unity Catalog": under [Profile data to generate summary statistics and assess data distributions](#current-profile-data-to-generate-summary-statistics-and-assess-data-distributions) in the skill group Cleanse, transform, and load data into Unity Catalog
 :::
 
-#### Implement schema enforcement and manage schema drift
+<h4 id="current-implement-schema-enforcement-and-manage-schema-drift">Implement schema enforcement and manage schema drift</h4>
 
 :::note
-The Microsoft Learn module "Implement and manage data quality constraints with Azure Databricks" also covers this task. It is listed once, under [Choose appropriate column data types](#choose-appropriate-column-data-types) in the skill group Cleanse, transform, and load data into Unity Catalog.
+The Microsoft Learn module "Implement and manage data quality constraints with Azure Databricks" also covers this task. It is listed once, under [Choose appropriate column data types](#current-choose-appropriate-column-data-types) in the skill group Cleanse, transform, and load data into Unity Catalog.
 :::
 
-#### Manage data quality with pipeline expectations in Lakeflow Spark Declarative Pipelines
+<h4 id="current-manage-data-quality-with-pipeline-expectations-in-lakeflow-spark-declarative-pipelines">Manage data quality with pipeline expectations in Lakeflow Spark Declarative Pipelines</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Implement and manage data quality constraints with Azure Databricks": under [Choose appropriate column data types](#choose-appropriate-column-data-types) in the skill group Cleanse, transform, and load data into Unity Catalog
-- "Design and implement data pipelines with Azure Databricks": under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog
+- "Implement and manage data quality constraints with Azure Databricks": under [Choose appropriate column data types](#current-choose-appropriate-column-data-types) in the skill group Cleanse, transform, and load data into Unity Catalog
+- "Design and implement data pipelines with Azure Databricks": under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog
 :::
 
 <Tabs>
@@ -736,11 +757,11 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-## Deploy and maintain data pipelines and workloads (30–35%)
+<h2 id="current-deploy-and-maintain-data-pipelines-and-workloads-30-35">Deploy and maintain data pipelines and workloads (30–35%)</h2>
 
-### Design and implement data pipelines
+<h3 id="current-design-and-implement-data-pipelines">Design and implement data pipelines</h3>
 
-#### Fundamentals
+<h4 id="current-fundamentals-7">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -755,16 +776,16 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Design order of operations for a data pipeline
+<h4 id="current-design-order-of-operations-for-a-data-pipeline">Design order of operations for a data pipeline</h4>
 
 :::note
-The Microsoft Learn module "Design and implement data pipelines with Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+The Microsoft Learn module "Design and implement data pipelines with Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
 :::
 
-#### Choose between notebook and Lakeflow Spark Declarative Pipelines
+<h4 id="current-choose-between-notebook-and-lakeflow-spark-declarative-pipelines">Choose between notebook and Lakeflow Spark Declarative Pipelines</h4>
 
 :::note
-The Microsoft Learn module "Design and implement data pipelines with Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+The Microsoft Learn module "Design and implement data pipelines with Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
 :::
 
 <Tabs>
@@ -777,7 +798,7 @@ The Microsoft Learn module "Design and implement data pipelines with Azure Datab
   </TabItem>
 </Tabs>
 
-#### Design task logic for Lakeflow Jobs
+<h4 id="current-design-task-logic-for-lakeflow-jobs">Design task logic for Lakeflow Jobs</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -812,28 +833,28 @@ The Microsoft Learn module "Design and implement data pipelines with Azure Datab
   </TabItem>
 </Tabs>
 
-#### Design and implement error handling in data pipelines, notebooks, and jobs
+<h4 id="current-design-and-implement-error-handling-in-data-pipelines-notebooks-and-jobs">Design and implement error handling in data pipelines, notebooks, and jobs</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Design and implement data pipelines with Azure Databricks": under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog
-- "Monitor, troubleshoot and optimize workloads in Azure Databricks": under [Design task logic for Lakeflow Jobs](#design-task-logic-for-lakeflow-jobs)
+- "Design and implement data pipelines with Azure Databricks": under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog
+- "Monitor, troubleshoot and optimize workloads in Azure Databricks": under [Design task logic for Lakeflow Jobs](#current-design-task-logic-for-lakeflow-jobs)
 :::
 
-#### Create a data pipeline by using a notebook, including precedence constraints
+<h4 id="current-create-a-data-pipeline-by-using-a-notebook-including-precedence-constraints">Create a data pipeline by using a notebook, including precedence constraints</h4>
 
 :::note
-The Microsoft Learn module "Design and implement data pipelines with Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+The Microsoft Learn module "Design and implement data pipelines with Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
 :::
 
-#### Create a data pipeline by using Lakeflow Spark Declarative Pipelines
+<h4 id="current-create-a-data-pipeline-by-using-lakeflow-spark-declarative-pipelines">Create a data pipeline by using Lakeflow Spark Declarative Pipelines</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Design and implement data pipelines with Azure Databricks": under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog
-- "Ingest data into Unity Catalog": under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog
+- "Design and implement data pipelines with Azure Databricks": under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog
+- "Ingest data into Unity Catalog": under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog
 :::
 
 <Tabs>
@@ -846,9 +867,9 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-### Implement Lakeflow Jobs
+<h3 id="current-implement-lakeflow-jobs">Implement Lakeflow Jobs</h3>
 
-#### Fundamentals
+<h4 id="current-fundamentals-8">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -862,16 +883,16 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Create a job, including setup and configuration
+<h4 id="current-create-a-job-including-setup-and-configuration">Create a job, including setup and configuration</h4>
 
 :::note
-The Microsoft Learn module "Implement Lakeflow Jobs with Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
+The Microsoft Learn module "Implement Lakeflow Jobs with Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#current-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
 :::
 
-#### Configure job triggers
+<h4 id="current-configure-job-triggers">Configure job triggers</h4>
 
 :::note
-The Microsoft Learn module "Implement Lakeflow Jobs with Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
+The Microsoft Learn module "Implement Lakeflow Jobs with Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#current-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
 :::
 
 <Tabs>
@@ -887,10 +908,10 @@ The Microsoft Learn module "Implement Lakeflow Jobs with Azure Databricks" also 
   </TabItem>
 </Tabs>
 
-#### Schedule a job
+<h4 id="current-schedule-a-job">Schedule a job</h4>
 
 :::note
-The Microsoft Learn module "Implement Lakeflow Jobs with Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
+The Microsoft Learn module "Implement Lakeflow Jobs with Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#current-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
 :::
 
 <Tabs>
@@ -906,13 +927,13 @@ The Microsoft Learn module "Implement Lakeflow Jobs with Azure Databricks" also 
   </TabItem>
 </Tabs>
 
-#### Configure alerts for a job
+<h4 id="current-configure-alerts-for-a-job">Configure alerts for a job</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Implement Lakeflow Jobs with Azure Databricks": under [Design task logic for Lakeflow Jobs](#design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
-- "Monitor, troubleshoot and optimize workloads in Azure Databricks": under [Design task logic for Lakeflow Jobs](#design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
+- "Implement Lakeflow Jobs with Azure Databricks": under [Design task logic for Lakeflow Jobs](#current-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
+- "Monitor, troubleshoot and optimize workloads in Azure Databricks": under [Design task logic for Lakeflow Jobs](#current-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
 :::
 
 <Tabs>
@@ -923,18 +944,18 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure automatic restarts for a job or a data pipeline
+<h4 id="current-configure-automatic-restarts-for-a-job-or-a-data-pipeline">Configure automatic restarts for a job or a data pipeline</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Implement Lakeflow Jobs with Azure Databricks": under [Design task logic for Lakeflow Jobs](#design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
-- "Design and implement data pipelines with Azure Databricks": under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog
+- "Implement Lakeflow Jobs with Azure Databricks": under [Design task logic for Lakeflow Jobs](#current-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
+- "Design and implement data pipelines with Azure Databricks": under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#current-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog
 :::
 
-### Implement development lifecycle processes in Azure Databricks
+<h3 id="current-implement-development-lifecycle-processes-in-azure-databricks">Implement development lifecycle processes in Azure Databricks</h3>
 
-#### Fundamentals
+<h4 id="current-fundamentals-9">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -947,7 +968,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Apply version control best practices using Git
+<h4 id="current-apply-version-control-best-practices-using-git">Apply version control best practices using Git</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -962,28 +983,28 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Manage branching, pull requests, and conflict resolution
+<h4 id="current-manage-branching-pull-requests-and-conflict-resolution">Manage branching, pull requests, and conflict resolution</h4>
 
 :::note
-The Microsoft Learn module "Implement development lifecycle processes in Azure Databricks" also covers this task. It is listed once, under [Apply version control best practices using Git](#apply-version-control-best-practices-using-git).
+The Microsoft Learn module "Implement development lifecycle processes in Azure Databricks" also covers this task. It is listed once, under [Apply version control best practices using Git](#current-apply-version-control-best-practices-using-git).
 :::
 
-#### Implement a testing strategy, including unit tests, integration tests, end-to-end tests, and user acceptance testing (UAT)
+<h4 id="current-implement-a-testing-strategy-including-unit-tests-integration-tests-end-to-end-tests-and-user-acceptance-testing-uat">Implement a testing strategy, including unit tests, integration tests, end-to-end tests, and user acceptance testing (UAT)</h4>
 
 :::note
-The Microsoft Learn module "Implement development lifecycle processes in Azure Databricks" also covers this task. It is listed once, under [Apply version control best practices using Git](#apply-version-control-best-practices-using-git).
+The Microsoft Learn module "Implement development lifecycle processes in Azure Databricks" also covers this task. It is listed once, under [Apply version control best practices using Git](#current-apply-version-control-best-practices-using-git).
 :::
 
-#### Configure and package Databricks Asset Bundles
+<h4 id="current-configure-and-package-databricks-asset-bundles">Configure and package Databricks Asset Bundles <span class="course-mark course-mark--neutral">Reworded from January 14, 2027</span></h4>
 
 :::note
-The Microsoft Learn module "Implement development lifecycle processes in Azure Databricks" also covers this task. It is listed once, under [Apply version control best practices using Git](#apply-version-control-best-practices-using-git).
+The Microsoft Learn module "Implement development lifecycle processes in Azure Databricks" also covers this task. It is listed once, under [Apply version control best practices using Git](#current-apply-version-control-best-practices-using-git).
 :::
 
-#### Deploy a bundle by using the Azure Databricks command-line interface (CLI)
+<h4 id="current-deploy-a-bundle-by-using-the-azure-databricks-command-line-interface-cli">Deploy a bundle by using the Azure Databricks command-line interface (CLI) <span class="course-mark course-mark--neutral">Reworded from January 14, 2027</span></h4>
 
 :::note
-The Microsoft Learn module "Implement development lifecycle processes in Azure Databricks" also covers this task. It is listed once, under [Apply version control best practices using Git](#apply-version-control-best-practices-using-git).
+The Microsoft Learn module "Implement development lifecycle processes in Azure Databricks" also covers this task. It is listed once, under [Apply version control best practices using Git](#current-apply-version-control-best-practices-using-git).
 :::
 
 <Tabs>
@@ -995,15 +1016,15 @@ The Microsoft Learn module "Implement development lifecycle processes in Azure D
   </TabItem>
 </Tabs>
 
-#### Deploy a bundle by using REST APIs
+<h4 id="current-deploy-a-bundle-by-using-rest-apis">Deploy a bundle by using REST APIs</h4>
 
 :::note
-The Microsoft Learn module "Implement development lifecycle processes in Azure Databricks" also covers this task. It is listed once, under [Apply version control best practices using Git](#apply-version-control-best-practices-using-git).
+The Microsoft Learn module "Implement development lifecycle processes in Azure Databricks" also covers this task. It is listed once, under [Apply version control best practices using Git](#current-apply-version-control-best-practices-using-git).
 :::
 
-### Monitor, troubleshoot, and optimize workloads in Azure Databricks
+<h3 id="current-monitor-troubleshoot-and-optimize-workloads-in-azure-databricks">Monitor, troubleshoot, and optimize workloads in Azure Databricks</h3>
 
-#### Fundamentals
+<h4 id="current-fundamentals-10">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1018,37 +1039,37 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Monitor and manage cluster consumption to optimize performance and cost
+<h4 id="current-monitor-and-manage-cluster-consumption-to-optimize-performance-and-cost">Monitor and manage cluster consumption to optimize performance and cost</h4>
 
 :::note
-The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
+The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#current-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
 :::
 
-#### Troubleshoot and repair issues in Lakeflow Jobs, including repair, restart, stop, and run functions
+<h4 id="current-troubleshoot-and-repair-issues-in-lakeflow-jobs-including-repair-restart-stop-and-run-functions">Troubleshoot and repair issues in Lakeflow Jobs, including repair, restart, stop, and run functions</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Implement Lakeflow Jobs with Azure Databricks": under [Design task logic for Lakeflow Jobs](#design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
-- "Monitor, troubleshoot and optimize workloads in Azure Databricks": under [Design task logic for Lakeflow Jobs](#design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
+- "Implement Lakeflow Jobs with Azure Databricks": under [Design task logic for Lakeflow Jobs](#current-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
+- "Monitor, troubleshoot and optimize workloads in Azure Databricks": under [Design task logic for Lakeflow Jobs](#current-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
 :::
 
-#### Troubleshoot and repair issues in Apache Spark jobs and notebooks, including performance tuning, resolving resource bottlenecks, and cluster restart
+<h4 id="current-troubleshoot-and-repair-issues-in-apache-spark-jobs-and-notebooks-including-performance-tuning-resolving-resource-bottlenecks-and-cluster-restart">Troubleshoot and repair issues in Apache Spark jobs and notebooks, including performance tuning, resolving resource bottlenecks, and cluster restart</h4>
 
 :::note
-The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
+The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#current-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
 :::
 
-#### Investigate and resolve caching, skewing, spilling, and shuffle issues by using a Directed Acyclic Graph (DAG), the Spark UI, and query profile
+<h4 id="current-investigate-and-resolve-caching-skewing-spilling-and-shuffle-issues-by-using-a-directed-acyclic-graph-dag-the-spark-ui-and-query-profile">Investigate and resolve caching, skewing, spilling, and shuffle issues by using a Directed Acyclic Graph (DAG), the Spark UI, and query profile</h4>
 
 :::note
-The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
+The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#current-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
 :::
 
-#### Optimize Delta tables for performance and cost, including OPTIMIZE and VACUUM commands
+<h4 id="current-optimize-delta-tables-for-performance-and-cost-including-optimize-and-vacuum-commands">Optimize Delta tables for performance and cost, including OPTIMIZE and VACUUM commands</h4>
 
 :::note
-The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
+The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#current-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
 :::
 
 <Tabs>
@@ -1061,10 +1082,10 @@ The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azur
   </TabItem>
 </Tabs>
 
-#### Implement log streaming by using Log Analytics in Azure Monitor
+<h4 id="current-implement-log-streaming-by-using-log-analytics-in-azure-monitor">Implement log streaming by using Log Analytics in Azure Monitor</h4>
 
 :::note
-The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
+The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#current-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
 :::
 
 <Tabs>
@@ -1077,11 +1098,1105 @@ The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azur
   </TabItem>
 </Tabs>
 
-#### Configure alerts by using Azure Monitor
+<h4 id="current-configure-alerts-by-using-azure-monitor">Configure alerts by using Azure Monitor</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Implement Lakeflow Jobs with Azure Databricks": under [Design task logic for Lakeflow Jobs](#design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
-- "Monitor, troubleshoot and optimize workloads in Azure Databricks": under [Design task logic for Lakeflow Jobs](#design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
+- "Implement Lakeflow Jobs with Azure Databricks": under [Design task logic for Lakeflow Jobs](#current-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
+- "Monitor, troubleshoot and optimize workloads in Azure Databricks": under [Design task logic for Lakeflow Jobs](#current-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
 :::
+
+
+</div>
+
+<div slot="upcoming">
+
+<div class="course-legend">
+
+:::note
+This is the course for the skills measured from January 14, 2027. New and reworded tasks are green and underlined with a badge, and a card the current course does not have is green and says "New from January 14, 2027".
+:::
+
+</div>
+
+<h2 id="upcoming-audience-profile">Audience profile</h2>
+
+As a candidate for this Microsoft Certification, you should have subject matter expertise in integrating and modeling data, building and deploying optimized pipelines, and troubleshooting and maintaining workloads in Azure Databricks. You should also have experience applying data quality and data governance best practices in Unity Catalog.
+
+You need to know how to ingest and transform data by using Structured Query Language (SQL) and Python. You need experience with software development lifecycle (SDLC) practices, including Git. Additionally, you should be familiar with Microsoft Entra, Azure Data Factory, and Azure Monitor.
+
+You work closely with administrators, platform architects, solution architects, data scientists, and data analysts to design, deploy, and secure data engineering solutions by using Azure Databricks.
+
+<h3 id="upcoming-your-responsibilities-for-this-role-include">Your responsibilities for this role include</h3>
+
+- Setting up and configuring an Azure Databricks environment.
+- Securing and governing Unity Catalog objects.
+- Preparing and processing data.
+- Deploying and maintaining data pipelines and workloads.
+
+<h2 id="upcoming-set-up-and-configure-an-azure-databricks-environment-15-20">Set up and configure an Azure Databricks environment (15–20%)</h2>
+
+<h3 id="upcoming-select-and-configure-compute-in-a-workspace">Select and configure compute in a workspace</h3>
+
+<h4 id="upcoming-fundamentals">Fundamentals</h4>
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Explore Azure Databricks" href="https://learn.microsoft.com/training/modules/explore-azure-databricks?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Understand Azure Databricks architecture" href="https://learn.microsoft.com/training/modules/understand-azure-databricks-architecture?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Dedicated compute overview - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/compute/dedicated-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Standard compute overview - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/compute/standard-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Introduction to workspace objects - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/workspace/workspace-assets?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-choose-an-appropriate-compute-type-including-job-compute-serverless-warehouse-classic-compute-and-shared-compute">Choose an appropriate compute type, including job compute, serverless, warehouse, classic compute, and shared compute</h4>
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Select and Configure Compute in Azure Databricks" href="https://learn.microsoft.com/training/modules/select-and-configure-compute?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configure compute for jobs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/compute?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-configure-compute-performance-settings-including-cpu-node-count-autoscaling-termination-node-type-cluster-size-and-pooling">Configure compute performance settings, including CPU, node count, autoscaling, termination, node type, cluster size, and pooling</h4>
+
+:::note
+The Microsoft Learn module "Select and Configure Compute in Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate compute type, including job compute, serverless, warehouse, classic compute, and shared compute](#upcoming-choose-an-appropriate-compute-type-including-job-compute-serverless-warehouse-classic-compute-and-shared-compute).
+:::
+
+<h4 id="upcoming-configure-compute-feature-settings-including-photon-acceleration-azure-databricks-runtimespark-version-and-machine-learning">Configure compute feature settings, including Photon acceleration, Azure Databricks runtime/Spark version, and machine learning</h4>
+
+:::note
+The Microsoft Learn module "Select and Configure Compute in Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate compute type, including job compute, serverless, warehouse, classic compute, and shared compute](#upcoming-choose-an-appropriate-compute-type-including-job-compute-serverless-warehouse-classic-compute-and-shared-compute).
+:::
+
+<h4 id="upcoming-install-libraries-for-a-compute-resource">Install libraries for a compute resource</h4>
+
+:::note
+The Microsoft Learn module "Select and Configure Compute in Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate compute type, including job compute, serverless, warehouse, classic compute, and shared compute](#upcoming-choose-an-appropriate-compute-type-including-job-compute-serverless-warehouse-classic-compute-and-shared-compute).
+:::
+
+<h4 id="upcoming-configure-access-permissions-to-a-compute-resource">Configure access permissions to a compute resource</h4>
+
+:::note
+The Microsoft Learn module "Select and Configure Compute in Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate compute type, including job compute, serverless, warehouse, classic compute, and shared compute](#upcoming-choose-an-appropriate-compute-type-including-job-compute-serverless-warehouse-classic-compute-and-shared-compute).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Default access mode for jobs compute - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/admin/workspace-settings/default-access-mode?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Dedicated compute group access - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/compute/group-access?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Get started with RBAC - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/security/auth/rbac/get-started?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage Azure Databricks groups - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/admin/users-groups/manage-groups?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Role-based access control (RBAC) - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/security/auth/rbac?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Unity Catalog setup guide - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/setup-uc?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h3 id="upcoming-create-and-organize-objects-in-unity-catalog">Create and organize objects in Unity Catalog</h3>
+
+<h4 id="upcoming-fundamentals-1">Fundamentals</h4>
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="What is Catalog Explorer? - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/catalog-explorer?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing">Apply naming conventions based on requirements, including isolation, development environment, and external sharing</h4>
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Create and organize objects in Unity Catalog" href="https://learn.microsoft.com/training/modules/create-and-organize-objects-in-unity-catalog?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-create-a-catalog-based-on-requirements">Create a catalog based on requirements</h4>
+
+:::note
+The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#upcoming-apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
+:::
+
+<h4 id="upcoming-create-a-schema-based-on-requirements">Create a schema based on requirements</h4>
+
+:::note
+The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#upcoming-apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
+:::
+
+<h4 id="upcoming-create-volumes-based-on-requirements">Create volumes based on requirements</h4>
+
+:::note
+The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#upcoming-apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
+:::
+
+<h4 id="upcoming-create-tables-views-and-materialized-views">Create tables, views, and materialized views</h4>
+
+:::note
+The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#upcoming-apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Tables and views in Azure Databricks - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-engineering/tables-views?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Develop pipeline code with Python - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/developer/python-dev?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Develop Lakeflow pipelines code with SQL - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/developer/sql-dev?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Standalone materialized views and streaming tables - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/mv-st?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use Python with standalone pipelines - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/mv-st/using-python?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="CREATE MATERIALIZED VIEW (pipelines) - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/developer/ldp-sql-ref-create-materialized-view?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="CREATE MATERIALIZED VIEW - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-create-materialized-view?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use standalone materialized views - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/mv-st/materialized?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="How do pipelines refresh? - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/concepts/refresh?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Standalone pipelines vs. Lakeflow pipelines - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/concepts/standalone-pipelines?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Pipeline SQL language reference - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/developer/sql-ref?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="REFRESH (MATERIALIZED VIEW or STREAMING TABLE) - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-refresh-full?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="UNDROP - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-undrop-table?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Requirements for standalone pipelines - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/mv-st/compute?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Schedule refreshes - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/mv-st/schedule-refreshes?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="REFRESH POLICY clause (pipelines) - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/developer/ldp-sql-ref-create-materialized-view-refresh-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="REFRESH POLICY clause - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-create-materialized-view-refresh-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="EXPLAIN CREATE MATERIALIZED VIEW - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-syntax-qry-explain-materialized-view?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-implement-a-foreign-catalog-by-configuring-connections">Implement a foreign catalog by configuring connections</h4>
+
+:::note
+The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#upcoming-apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Manage and work with foreign catalogs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/query-federation/foreign-catalogs?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="CREATE CONNECTION - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-create-connection?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="CREATE SERVER - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-create-server?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="CONNECTIONS - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/information-schema/connections?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="DROP CONNECTION (foreign catalog) - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-alter-catalog-drop-connection?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="REFRESH FOREIGN (CATALOG, SCHEMA, and TABLE) - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-refresh-foreign?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Convert a foreign table to an external Unity Catalog table - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/tables/convert-foreign-external?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Work with foreign tables - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/tables/foreign?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Databricks Unity Catalog table types - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/tables/types?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="DROP CONNECTION - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-drop-connection?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-implement-data-definition-language-ddl-operations-on-managed-and-external-tables">Implement data definition language (DDL) operations on managed and external tables</h4>
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Design and implement data modeling with Azure Databricks" href="https://learn.microsoft.com/training/modules/design-implement-data-modeling-unity-catalog?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-configure-genie-one-instructions-for-data-discovery"><ins class="course-ins">Configure Genie One instructions for data discovery</ins> <span class="course-mark course-mark--added">Reworded</span></h4>
+
+:::note
+The Microsoft Learn module "Create and organize objects in Unity Catalog" also covers this task. It is listed once, under [Apply naming conventions based on requirements, including isolation, development environment, and external sharing](#upcoming-apply-naming-conventions-based-on-requirements-including-isolation-development-environment-and-external-sharing).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Genie Agents with dashboards - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/dashboards/genie-spaces?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Databricks AI/BI - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ai-bi?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h2 id="upcoming-secure-and-govern-unity-catalog-objects-15-20">Secure and govern Unity Catalog objects (15–20%)</h2>
+
+<h3 id="upcoming-secure-unity-catalog-objects">Secure Unity Catalog objects</h3>
+
+<h4 id="upcoming-fundamentals-2">Fundamentals</h4>
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Secrets in Unity Catalog - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/security/secrets/unity-catalog-secrets?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Access control in Unity Catalog - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/access-control?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Credentials - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-storage-credentials?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog">Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog</h4>
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Secure Unity Catalog objects" href="https://learn.microsoft.com/training/modules/secure-unity-catalog-objects?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-implement-table--and-column-level-access-control-and-row-level-security">Implement table- and column-level access control and row-level security</h4>
+
+:::note
+The Microsoft Learn module "Secure Unity Catalog objects" also covers this task. It is listed once, under [Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog](#upcoming-grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Use mapping tables for dynamic access control - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/abac/mapping-tables?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="When to use ABAC vs table-level row filters and column masks - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/abac/abac-vs-rls-cm?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Fine-grained access control on dedicated compute - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/compute/single-user-fgac?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-access-azure-key-vault-secrets-from-within-azure-databricks">Access Azure Key Vault secrets from within Azure Databricks</h4>
+
+:::note
+The Microsoft Learn module "Secure Unity Catalog objects" also covers this task. It is listed once, under [Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog](#upcoming-grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Azure Key Vault secrets in Unity Catalog - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/security/secrets/external-secrets?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Secret management - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/security/secrets?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-authenticate-data-access-by-using-service-principals">Authenticate data access by using service principals</h4>
+
+:::note
+The Microsoft Learn module "Secure Unity Catalog objects" also covers this task. It is listed once, under [Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog](#upcoming-grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Authenticate with Microsoft Entra service principals - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/dev-tools/auth/azure-sp?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Connect to Azure Data Lake Storage and Blob Storage - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/connect/storage/azure-storage?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Get Microsoft Entra ID tokens manually - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/dev-tools/auth/aad-token-manual?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-authenticate-resource-access-by-using-managed-identities">Authenticate resource access by using managed identities</h4>
+
+:::note
+The Microsoft Learn module "Secure Unity Catalog objects" also covers this task. It is listed once, under [Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog](#upcoming-grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Authenticate with Azure managed identities - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/dev-tools/auth/azure-mi?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use Azure managed identities with Azure Databricks - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/dev-tools/auth/azure-mi-auth?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h3 id="upcoming-govern-unity-catalog-objects">Govern Unity Catalog objects</h3>
+
+<h4 id="upcoming-fundamentals-3">Fundamentals</h4>
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Unity Catalog permissions model concepts - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/access-control/permissions-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery">Create, implement, and preserve table and column definitions and descriptions for data discovery</h4>
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Govern Unity Catalog objects" href="https://learn.microsoft.com/training/modules/govern-unity-catalog-objects?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-configure-attribute-based-access-control-abac-by-using-tags-and-policies">Configure attribute-based access control (ABAC) by using tags and policies</h4>
+
+:::note
+The Microsoft Learn module "Govern Unity Catalog objects" also covers this task. It is listed once, under [Create, implement, and preserve table and column definitions and descriptions for data discovery](#upcoming-create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Attribute-based access control in Unity Catalog - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/abac?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Core concepts for attribute-based access control (ABAC) - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/abac/core-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="ABAC DENY policies (Beta) - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/abac/deny-policies?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="ABAC GRANT policies - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/abac/grant-policies?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Secure new tables by default with control tags - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/abac/secure-by-default?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-configure-row-filters-and-column-masks">Configure row filters and column masks</h4>
+
+:::note
+The Microsoft Learn module "Secure Unity Catalog objects" also covers this task. It is listed once, under [Grant privileges to a principal (user, service principal, or group) for securable objects in Unity Catalog](#upcoming-grant-privileges-to-a-principal-user-service-principal-or-group-for-securable-objects-in-unity-catalog) in the skill group Secure Unity Catalog objects.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Common patterns for row filtering and column masking - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/abac/common-patterns?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create and manage row filter and column mask policies - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/abac/policies?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Row filters and column masks - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/filters-and-masks?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manually apply row filters and column masks - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/filters-and-masks/manually-apply?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="CREATE POLICY - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-create-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Column mask clause - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-column-mask?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Implement multi-domain column masking with sensitivity tiers - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/abac/multi-domain?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Performance considerations for row filter and column mask policies - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/abac/performance?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Row filter and column mask policy evaluation and runtime behavior - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/abac/policy-evaluation?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Requirements, quotas, and limitations for row filter and column mask policies - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/abac/requirements?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use RBAC with ABAC - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/security/auth/rbac/abac-interaction?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="DESCRIBE POLICY - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-syntax-aux-describe-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="SHOW POLICIES - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-syntax-aux-show-policies?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="DROP POLICY - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-drop-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-apply-data-retention-policies">Apply data retention policies</h4>
+
+:::note
+The Microsoft Learn module "Govern Unity Catalog objects" also covers this task. It is listed once, under [Create, implement, and preserve table and column definitions and descriptions for data discovery](#upcoming-create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery).
+:::
+
+<h4 id="upcoming-set-up-and-manage-data-lineage-tracking-by-using-catalog-explorer-including-owner-history-dependencies-and-lineage">Set up and manage data lineage tracking by using Catalog Explorer, including owner, history, dependencies, and lineage</h4>
+
+:::note
+The Microsoft Learn module "Govern Unity Catalog objects" also covers this task. It is listed once, under [Create, implement, and preserve table and column definitions and descriptions for data discovery](#upcoming-create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery).
+:::
+
+<h4 id="upcoming-configure-audit-logging">Configure audit logging</h4>
+
+:::note
+The Microsoft Learn module "Govern Unity Catalog objects" also covers this task. It is listed once, under [Create, implement, and preserve table and column definitions and descriptions for data discovery](#upcoming-create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery).
+:::
+
+<h4 id="upcoming-design-and-implement-a-secure-strategy-for-delta-sharing">Design and implement a secure strategy for Delta Sharing</h4>
+
+:::note
+The Microsoft Learn module "Govern Unity Catalog objects" also covers this task. It is listed once, under [Create, implement, and preserve table and column definitions and descriptions for data discovery](#upcoming-create-implement-and-preserve-table-and-column-definitions-and-descriptions-for-data-discovery).
+:::
+
+<h2 id="upcoming-prepare-and-process-data-30-35">Prepare and process data (30–35%)</h2>
+
+<h3 id="upcoming-design-and-implement-data-modeling-in-unity-catalog">Design and implement data modeling in Unity Catalog</h3>
+
+<h4 id="upcoming-fundamentals-4">Fundamentals</h4>
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Explore fundamentals of large-scale analytics" href="https://learn.microsoft.com/training/modules/examine-components-of-modern-data-warehouse?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Explore core data concepts" href="https://learn.microsoft.com/training/modules/explore-core-data-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Explore fundamentals of real-time analytics" href="https://learn.microsoft.com/training/modules/explore-fundamentals-stream-processing?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-design-logic-for-data-ingestion-and-data-source-configuration-including-extraction-type-and-file-type">Design logic for data ingestion and data source configuration, including extraction type and file type</h4>
+
+:::note
+The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#upcoming-implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
+:::
+
+<h4 id="upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory">Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory</h4>
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Ingest data into Unity Catalog" href="https://learn.microsoft.com/training/modules/ingest-data-into-unity-catalog?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Design and implement data pipelines with Azure Databricks" href="https://learn.microsoft.com/training/modules/design-implement-data-pipelines?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-choose-a-data-loading-method-including-batch-and-streaming">Choose a data loading method, including batch and streaming</h4>
+
+:::note
+The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory).
+:::
+
+<h4 id="upcoming-choose-a-data-table-format-such-as-parquet-delta-csv-json-or-iceberg">Choose a data table format, such as Parquet, Delta, CSV, JSON, or Iceberg</h4>
+
+:::note
+The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#upcoming-implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Incrementally clone Parquet and Apache Iceberg tables to Delta Lake - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ingestion/data-migration/clone-parquet?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Convert to Delta Lake - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ingestion/data-migration/convert-to-delta?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Deletion vectors in Databricks - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/tables/features/deletion-vectors?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Review table details with describe detail - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/tables/operations/table-details?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-design-and-implement-a-data-partitioning-scheme">Design and implement a data partitioning scheme</h4>
+
+:::note
+The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#upcoming-implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="partitionBy (DataFrameWriter) - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/pyspark/reference/classes/dataframewriter/partitionby?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="partitionBy (DataStreamWriter) - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/pyspark/reference/classes/datastreamwriter/partitionby?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-choose-a-slowly-changing-dimension-scd-type">Choose a slowly changing dimension (SCD) type</h4>
+
+:::note
+The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#upcoming-implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Change data capture and snapshots - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-engineering/what-is-cdc?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-choose-granularity-on-a-column-or-table-based-on-requirements">Choose granularity on a column or table based on requirements</h4>
+
+:::note
+The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#upcoming-implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
+:::
+
+<h4 id="upcoming-design-and-implement-a-temporal-history-table-to-record-changes-over-time">Design and implement a temporal (history) table to record changes over time</h4>
+
+:::note
+The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#upcoming-implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
+:::
+
+<h4 id="upcoming-design-and-implement-a-clustering-strategy-including-liquid-clustering-and-z-ordering">Design and implement a clustering strategy, including liquid clustering and Z-ordering</h4>
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Use liquid clustering for tables - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/tables/clustering?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-choose-between-managed-and-external-tables"><ins class="course-ins">Choose between managed and external tables</ins> <span class="course-mark course-mark--added">Reworded</span></h4>
+
+:::note
+The Microsoft Learn module "Design and implement data modeling with Azure Databricks" also covers this task. It is listed once, under [Implement data definition language (DDL) operations on managed and external tables](#upcoming-implement-data-definition-language-ddl-operations-on-managed-and-external-tables) in the skill group Create and organize objects in Unity Catalog.
+:::
+
+<h3 id="upcoming-ingest-data-into-unity-catalog">Ingest data into Unity Catalog</h3>
+
+<h4 id="upcoming-fundamentals-5">Fundamentals</h4>
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="What are catalogs in Azure Databricks? - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/catalogs?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What are Unity Catalog volumes? - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/volumes?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-ingest-data-by-using-lakeflow-connect-including-batch-and-streaming">Ingest data by using Lakeflow Connect, including batch and streaming</h4>
+
+:::note
+The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Streaming connectors - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ingestion/lakeflow-connect/streaming-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-ingest-data-by-using-notebooks-including-batch-and-streaming">Ingest data by using notebooks, including batch and streaming</h4>
+
+:::note
+The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+:::
+
+<h4 id="upcoming-ingest-data-by-using-sql-methods-including-create-table--as-ctas-create-or-replace-table-and-copy-into">Ingest data by using SQL methods, including CREATE TABLE … AS (CTAS), CREATE OR REPLACE TABLE, and COPY INTO</h4>
+
+:::note
+The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+:::
+
+<h4 id="upcoming-ingest-data-by-using-a-change-data-capture-cdc-feed">Ingest data by using a change data capture (CDC) feed</h4>
+
+:::note
+The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="The AUTO CDC APIs: Simplify change data capture with pipelines - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/cdc?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="AUTO CDC FLOW Clause - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-create-streaming-table-auto-cdc?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="create_auto_cdc_flow - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/developer/ldp-python-ref-apply-changes?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Managed database connectors - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ingestion/lakeflow-connect/cdc-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-ingest-data-by-using-spark-structured-streaming">Ingest data by using Spark Structured Streaming</h4>
+
+:::note
+The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Structured Streaming concepts - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/structured-streaming/concepts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Structured Streaming patterns on Azure Databricks - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/structured-streaming/examples?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-ingest-streaming-data-from-azure-event-hubs">Ingest streaming data from Azure Event Hubs</h4>
+
+:::note
+The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Use Azure Event Hubs as a pipeline data source - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/event-hubs?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-ingest-data-by-using-lakeflow-spark-declarative-pipelines-including-auto-loader">Ingest data by using Lakeflow Spark Declarative Pipelines, including Auto Loader</h4>
+
+:::note
+The Microsoft Learn module "Ingest data into Unity Catalog" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Ingest data from an API in pipelines - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/api-ingestion?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h3 id="upcoming-cleanse-transform-and-load-data-into-unity-catalog">Cleanse, transform, and load data into Unity Catalog</h3>
+
+<h4 id="upcoming-profile-data-to-generate-summary-statistics-and-assess-data-distributions">Profile data to generate summary statistics and assess data distributions</h4>
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Cleanse, transform, and load data into Unity Catalog" href="https://learn.microsoft.com/training/modules/cleanse-transform-load-data-into-unity-catalog?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-choose-appropriate-column-data-types">Choose appropriate column data types</h4>
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Implement and manage data quality constraints with Azure Databricks" href="https://learn.microsoft.com/training/modules/implement-manage-data-quality-constraints-unity-catalog?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="cast - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/pyspark/reference/classes/column/cast?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="try_cast - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/pyspark/reference/classes/column/try_cast?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="dtypes - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/pyspark/reference/classes/dataframe/dtypes?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Type widening - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/tables/features/type-widening?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Variant type support for Apache Iceberg and Delta Lake - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/tables/features/variant?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Schema evolution in Azure Databricks - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-engineering/schema-evolution?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-identify-and-resolve-duplicate-missing-and-null-values">Identify and resolve duplicate, missing, and null values</h4>
+
+:::note
+The Microsoft Learn module "Cleanse, transform, and load data into Unity Catalog" also covers this task. It is listed once, under [Profile data to generate summary statistics and assess data distributions](#upcoming-profile-data-to-generate-summary-statistics-and-assess-data-distributions).
+:::
+
+<h4 id="upcoming-transform-data-including-filtering-grouping-and-aggregating-data">Transform data, including filtering, grouping, and aggregating data</h4>
+
+:::note
+The Microsoft Learn module "Cleanse, transform, and load data into Unity Catalog" also covers this task. It is listed once, under [Profile data to generate summary statistics and assess data distributions](#upcoming-profile-data-to-generate-summary-statistics-and-assess-data-distributions).
+:::
+
+<h4 id="upcoming-transform-data-by-using-join-union-intersect-and-except-operators">Transform data by using join, union, intersect, and except operators</h4>
+
+:::note
+The Microsoft Learn module "Cleanse, transform, and load data into Unity Catalog" also covers this task. It is listed once, under [Profile data to generate summary statistics and assess data distributions](#upcoming-profile-data-to-generate-summary-statistics-and-assess-data-distributions).
+:::
+
+<h4 id="upcoming-transform-data-by-denormalizing-pivoting-and-unpivoting-data">Transform data by denormalizing, pivoting, and unpivoting data</h4>
+
+:::note
+The Microsoft Learn module "Cleanse, transform, and load data into Unity Catalog" also covers this task. It is listed once, under [Profile data to generate summary statistics and assess data distributions](#upcoming-profile-data-to-generate-summary-statistics-and-assess-data-distributions).
+:::
+
+<h4 id="upcoming-load-data-by-using-merge-insert-and-append-operations">Load data by using merge, insert, and append operations</h4>
+
+:::note
+The Microsoft Learn module "Cleanse, transform, and load data into Unity Catalog" also covers this task. It is listed once, under [Profile data to generate summary statistics and assess data distributions](#upcoming-profile-data-to-generate-summary-statistics-and-assess-data-distributions).
+:::
+
+<h3 id="upcoming-implement-and-manage-data-quality-constraints-in-unity-catalog">Implement and manage data quality constraints in Unity Catalog</h3>
+
+<h4 id="upcoming-fundamentals-6">Fundamentals</h4>
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="What is Unity Catalog? - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-implement-validation-checks-including-nullability-data-cardinality-and-range-checking">Implement validation checks, including nullability, data cardinality, and range checking</h4>
+
+:::note
+The Microsoft Learn module "Implement and manage data quality constraints with Azure Databricks" also covers this task. It is listed once, under [Choose appropriate column data types](#upcoming-choose-appropriate-column-data-types) in the skill group Cleanse, transform, and load data into Unity Catalog.
+:::
+
+<h4 id="upcoming-implement-data-type-checks">Implement data type checks</h4>
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Implement and manage data quality constraints with Azure Databricks": under [Choose appropriate column data types](#upcoming-choose-appropriate-column-data-types) in the skill group Cleanse, transform, and load data into Unity Catalog
+- "Cleanse, transform, and load data into Unity Catalog": under [Profile data to generate summary statistics and assess data distributions](#upcoming-profile-data-to-generate-summary-statistics-and-assess-data-distributions) in the skill group Cleanse, transform, and load data into Unity Catalog
+:::
+
+<h4 id="upcoming-implement-schema-enforcement-and-manage-schema-drift">Implement schema enforcement and manage schema drift</h4>
+
+:::note
+The Microsoft Learn module "Implement and manage data quality constraints with Azure Databricks" also covers this task. It is listed once, under [Choose appropriate column data types](#upcoming-choose-appropriate-column-data-types) in the skill group Cleanse, transform, and load data into Unity Catalog.
+:::
+
+<h4 id="upcoming-manage-data-quality-with-pipeline-expectations-in-lakeflow-spark-declarative-pipelines">Manage data quality with pipeline expectations in Lakeflow Spark Declarative Pipelines</h4>
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Implement and manage data quality constraints with Azure Databricks": under [Choose appropriate column data types](#upcoming-choose-appropriate-column-data-types) in the skill group Cleanse, transform, and load data into Unity Catalog
+- "Design and implement data pipelines with Azure Databricks": under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Expectations - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/developer/ldp-python-ref-expectations?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage data quality with pipeline expectations - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/expectations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h2 id="upcoming-deploy-and-maintain-data-pipelines-and-workloads-30-35">Deploy and maintain data pipelines and workloads (30–35%)</h2>
+
+<h3 id="upcoming-design-and-implement-data-pipelines">Design and implement data pipelines</h3>
+
+<h4 id="upcoming-fundamentals-7">Fundamentals</h4>
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Data engineering concepts - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-engineering/concepts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What is a data lakehouse? - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/lakehouse?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Spark Declarative Pipelines on Lakeflow - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Pipeline concepts - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/concepts?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-design-order-of-operations-for-a-data-pipeline">Design order of operations for a data pipeline</h4>
+
+:::note
+The Microsoft Learn module "Design and implement data pipelines with Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+:::
+
+<h4 id="upcoming-choose-between-notebook-and-lakeflow-spark-declarative-pipelines">Choose between notebook and Lakeflow Spark Declarative Pipelines</h4>
+
+:::note
+The Microsoft Learn module "Design and implement data pipelines with Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="How to use Spark Declarative Pipelines on Lakeflow - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/concepts/how-to-use-pipelines?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Choose an ETL approach on Azure Databricks - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-engineering/choose-etl-approach?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Apache Spark Declarative Pipelines - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/concepts/spark-declarative-pipelines?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-design-task-logic-for-lakeflow-jobs">Design task logic for Lakeflow Jobs</h4>
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Implement Lakeflow Jobs with Azure Databricks" href="https://learn.microsoft.com/training/modules/implement-lakeflow-jobs?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Monitor, troubleshoot and optimize workloads in Azure Databricks" href="https://learn.microsoft.com/training/modules/monitor-troubleshoot-optimize-workloads-azure-databricks?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Add branching logic to a job with the If/else task - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/tasks/if-else?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Control the flow of tasks within Lakeflow Jobs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/control-flow?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Parameterize jobs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/parameters?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure task dependencies - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/run-if?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use task values to pass information between tasks - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/task-values?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use a For each task to run another task in a loop - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/tasks/for-each?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure and edit tasks in Lakeflow Jobs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/configure-task?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Disabled tasks in Lakeflow Jobs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/disabled-tasks?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Dynamic value references - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/dynamic-value-references?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure job parameters - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/job-parameters?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Monitor Lakeflow Jobs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/monitor?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Add notifications on a job - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/notifications?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Troubleshoot and repair job failures - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/repair-job-failures?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure task parameters - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/task-parameters?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use a lookup table for large parameter arrays in a For each task - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/tasks/for-each-lookup-example?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Notebook task for jobs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/tasks/notebook?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Pipeline task for jobs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/tasks/pipeline?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Python script task for jobs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/tasks/python-script?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Run Job task for jobs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/tasks/run-job?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="SQL task for jobs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/tasks/sql?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-design-and-implement-error-handling-in-data-pipelines-notebooks-and-jobs">Design and implement error handling in data pipelines, notebooks, and jobs</h4>
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Design and implement data pipelines with Azure Databricks": under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog
+- "Monitor, troubleshoot and optimize workloads in Azure Databricks": under [Design task logic for Lakeflow Jobs](#upcoming-design-task-logic-for-lakeflow-jobs)
+:::
+
+<h4 id="upcoming-create-a-data-pipeline-by-using-a-notebook-including-precedence-constraints">Create a data pipeline by using a notebook, including precedence constraints</h4>
+
+:::note
+The Microsoft Learn module "Design and implement data pipelines with Azure Databricks" also covers this task. It is listed once, under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog.
+:::
+
+<h4 id="upcoming-create-a-data-pipeline-by-using-lakeflow-spark-declarative-pipelines">Create a data pipeline by using Lakeflow Spark Declarative Pipelines</h4>
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Design and implement data pipelines with Azure Databricks": under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog
+- "Ingest data into Unity Catalog": under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Transform data with pipelines - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/transform?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Best practices for Lakeflow pipelines - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Functions to define datasets - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/developer/definition-function?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h3 id="upcoming-implement-lakeflow-jobs">Implement Lakeflow Jobs</h3>
+
+<h4 id="upcoming-fundamentals-8">Fundamentals</h4>
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Lakeflow Jobs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Data engineering with Databricks - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-engineering?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Triggered vs. continuous pipeline mode - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/concepts/pipeline-mode?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-create-a-job-including-setup-and-configuration">Create a job, including setup and configuration</h4>
+
+:::note
+The Microsoft Learn module "Implement Lakeflow Jobs with Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#upcoming-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
+:::
+
+<h4 id="upcoming-configure-job-triggers">Configure job triggers</h4>
+
+:::note
+The Microsoft Learn module "Implement Lakeflow Jobs with Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#upcoming-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Trigger jobs when new files arrive - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/file-arrival-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Trigger jobs when upstream jobs complete - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/job-completion-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Trigger jobs when models are updated - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/model-update-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Run jobs on a schedule - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/scheduled?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Trigger jobs when source tables are updated - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/trigger-table-update?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Trigger a single job run - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/run-now?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-schedule-a-job">Schedule a job</h4>
+
+:::note
+The Microsoft Learn module "Implement Lakeflow Jobs with Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#upcoming-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Automate jobs with schedules and triggers - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/triggers?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Production job scheduling cheat sheet - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/cheat-sheet/jobs?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure and edit Lakeflow Jobs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/configure-job?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set up a recurring query with backfill support using Lakeflow Jobs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/how-to/create-recurring-job?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Run Databricks notebooks - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/notebooks/run-notebook?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create and manage scheduled notebook jobs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/notebooks/schedule-notebook-jobs?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-configure-alerts-for-a-job">Configure alerts for a job</h4>
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Implement Lakeflow Jobs with Azure Databricks": under [Design task logic for Lakeflow Jobs](#upcoming-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
+- "Monitor, troubleshoot and optimize workloads in Azure Databricks": under [Design task logic for Lakeflow Jobs](#upcoming-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="SQL alert task for jobs - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/jobs/tasks/alert?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-configure-automatic-restarts-for-a-job-or-a-data-pipeline">Configure automatic restarts for a job or a data pipeline</h4>
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Implement Lakeflow Jobs with Azure Databricks": under [Design task logic for Lakeflow Jobs](#upcoming-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
+- "Design and implement data pipelines with Azure Databricks": under [Choose an appropriate data ingestion tool, including Lakeflow Connect, notebooks, and Azure Data Factory](#upcoming-choose-an-appropriate-data-ingestion-tool-including-lakeflow-connect-notebooks-and-azure-data-factory) in the skill group Design and implement data modeling in Unity Catalog
+:::
+
+<h3 id="upcoming-implement-development-lifecycle-processes-in-azure-databricks">Implement development lifecycle processes in Azure Databricks</h3>
+
+<h4 id="upcoming-fundamentals-9">Fundamentals</h4>
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="What is Azure Databricks? - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/introduction?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What are pipelines? - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/concepts/pipelines?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-apply-version-control-best-practices-using-git">Apply version control best practices using Git</h4>
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Implement development lifecycle processes in Azure Databricks" href="https://learn.microsoft.com/training/modules/implement-development-lifecycle-processes-in-azure-databricks?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Software engineering best practices for Databricks notebooks - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/notebooks/best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-manage-branching-pull-requests-and-conflict-resolution">Manage branching, pull requests, and conflict resolution</h4>
+
+:::note
+The Microsoft Learn module "Implement development lifecycle processes in Azure Databricks" also covers this task. It is listed once, under [Apply version control best practices using Git](#upcoming-apply-version-control-best-practices-using-git).
+:::
+
+<h4 id="upcoming-implement-a-testing-strategy-including-unit-tests-integration-tests-end-to-end-tests-and-user-acceptance-testing-uat">Implement a testing strategy, including unit tests, integration tests, end-to-end tests, and user acceptance testing (UAT)</h4>
+
+:::note
+The Microsoft Learn module "Implement development lifecycle processes in Azure Databricks" also covers this task. It is listed once, under [Apply version control best practices using Git](#upcoming-apply-version-control-best-practices-using-git).
+:::
+
+<h4 id="upcoming-configure-and-package-declarative-automation-bundles"><ins class="course-ins">Configure and package Declarative Automation Bundles</ins> <span class="course-mark course-mark--added">Reworded</span></h4>
+
+:::note
+The Microsoft Learn module "Implement development lifecycle processes in Azure Databricks" also covers this task. It is listed once, under [Apply version control best practices using Git](#upcoming-apply-version-control-best-practices-using-git).
+:::
+
+<h4 id="upcoming-deploy-a-bundle-by-using-the-databricks-cli"><ins class="course-ins">Deploy a bundle by using the Databricks CLI</ins> <span class="course-mark course-mark--added">Reworded</span></h4>
+
+:::note
+The Microsoft Learn module "Implement development lifecycle processes in Azure Databricks" also covers this task. It is listed once, under [Apply version control best practices using Git](#upcoming-apply-version-control-best-practices-using-git).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="bundle command group - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/dev-tools/cli/bundle-commands?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Databricks CLI - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/dev-tools/cli?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-deploy-a-bundle-by-using-rest-apis">Deploy a bundle by using REST APIs</h4>
+
+:::note
+The Microsoft Learn module "Implement development lifecycle processes in Azure Databricks" also covers this task. It is listed once, under [Apply version control best practices using Git](#upcoming-apply-version-control-best-practices-using-git).
+:::
+
+<h3 id="upcoming-monitor-troubleshoot-and-optimize-workloads-in-azure-databricks">Monitor, troubleshoot, and optimize workloads in Azure Databricks</h3>
+
+<h4 id="upcoming-fundamentals-10">Fundamentals</h4>
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="What is Delta Lake in Azure Databricks? - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/delta?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What are ACID guarantees on Azure Databricks? - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/lakehouse/acid?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What is predictive I/O? - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/optimizations/predictive-io?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What is Photon? - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/compute/photon?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-monitor-and-manage-cluster-consumption-to-optimize-performance-and-cost">Monitor and manage cluster consumption to optimize performance and cost</h4>
+
+:::note
+The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#upcoming-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
+:::
+
+<h4 id="upcoming-troubleshoot-and-repair-issues-in-lakeflow-jobs-including-repair-restart-stop-and-run-functions">Troubleshoot and repair issues in Lakeflow Jobs, including repair, restart, stop, and run functions</h4>
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Implement Lakeflow Jobs with Azure Databricks": under [Design task logic for Lakeflow Jobs](#upcoming-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
+- "Monitor, troubleshoot and optimize workloads in Azure Databricks": under [Design task logic for Lakeflow Jobs](#upcoming-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
+:::
+
+<h4 id="upcoming-troubleshoot-and-repair-issues-in-apache-spark-jobs-and-notebooks-including-performance-tuning-resolving-resource-bottlenecks-and-cluster-restart">Troubleshoot and repair issues in Apache Spark jobs and notebooks, including performance tuning, resolving resource bottlenecks, and cluster restart</h4>
+
+:::note
+The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#upcoming-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
+:::
+
+<h4 id="upcoming-investigate-and-resolve-caching-skewing-spilling-and-shuffle-issues-by-using-a-directed-acyclic-graph-dag-the-spark-ui-and-query-profile">Investigate and resolve caching, skewing, spilling, and shuffle issues by using a Directed Acyclic Graph (DAG), the Spark UI, and query profile</h4>
+
+:::note
+The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#upcoming-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
+:::
+
+<h4 id="upcoming-optimize-delta-tables-for-performance-and-cost-including-optimize-and-vacuum-commands">Optimize Delta tables for performance and cost, including OPTIMIZE and VACUUM commands</h4>
+
+:::note
+The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#upcoming-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="VACUUM - Azure Databricks - Databricks SQL" href="https://learn.microsoft.com/azure/databricks/sql/language-manual/delta-vacuum?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Remove unused data files with vacuum - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/tables/operations/vacuum?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Predictive optimization for Unity Catalog managed tables - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/optimizations/predictive-optimization?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-implement-log-streaming-by-using-log-analytics-in-azure-monitor">Implement log streaming by using Log Analytics in Azure Monitor</h4>
+
+:::note
+The Microsoft Learn module "Monitor, troubleshoot and optimize workloads in Azure Databricks" also covers this task. It is listed once, under [Design task logic for Lakeflow Jobs](#upcoming-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Observability in Azure Databricks for jobs, Lakeflow pipelines, and Lakeflow Connect - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/data-engineering/observability-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Pipeline event log - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/monitor-event-logs?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Monitor pipelines - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/ldp/observability?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="upcoming-configure-alerts-by-using-azure-monitor">Configure alerts by using Azure Monitor</h4>
+
+:::note
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
+
+- "Implement Lakeflow Jobs with Azure Databricks": under [Design task logic for Lakeflow Jobs](#upcoming-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
+- "Monitor, troubleshoot and optimize workloads in Azure Databricks": under [Design task logic for Lakeflow Jobs](#upcoming-design-task-logic-for-lakeflow-jobs) in the skill group Design and implement data pipelines
+:::
+
+
+</div>
+
+</CourseVersions>

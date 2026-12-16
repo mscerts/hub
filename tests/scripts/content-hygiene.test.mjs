@@ -315,8 +315,9 @@ test("every exam page keeps practice tests out of Paid and ends Get Started with
       const cleaned = stripCommentsAndFences(raw);
 
       const paidBody =
-        cleaned.match(/<TabItem\s+label="Paid">([\s\S]*?)<\/TabItem>/)?.[1] ??
-        "";
+        cleaned.match(
+          /<TabItem\s+label="Paid"(?=\s|>)[^>]*>([\s\S]*?)<\/TabItem>/,
+        )?.[1] ?? "";
       for (const m of paidBody.matchAll(/<LinkCard\b[^>]*\btitle="([^"]+)"/g)) {
         const cardTitle = m[1];
         if (
@@ -333,7 +334,7 @@ test("every exam page keeps practice tests out of Paid and ends Get Started with
 
       const getStarted =
         cleaned.match(
-          /<Card\s+title="Get Started"[^>]*>([\s\S]*?)<Tabs>/,
+          /<Card\s+title="Get Started"[^>]*>([\s\S]*?)<Tabs\b[^>]*>/,
         )?.[1] ?? "";
       const gsCards = [
         ...getStarted.matchAll(
