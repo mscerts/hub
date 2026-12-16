@@ -45,7 +45,7 @@ jobs:
       - name: Create issue if a partner designation page changed
         id: issue
         if: steps.check.outputs.changes_found == 'true'
-        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6
+        uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6
         with:
           title: "${{ steps.check.outputs.issue_title }}"
           content-filepath: /tmp/partner-designations-report.md
@@ -69,7 +69,7 @@ jobs:
 
       - name: Create issue if check failed
         if: failure() && steps.check.outputs.extraction_failed == 'true'
-        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6
+        uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6
         with:
           title: "Partner Designations Monitor Failed — ${{ github.run_id }}"
           content-filepath: /tmp/partner-designations-error.md
