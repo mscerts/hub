@@ -7,6 +7,7 @@ import { join, resolve } from "node:path";
 import test from "node:test";
 import {
   certNextSteps,
+  POSTER_COLUMNS,
   posterColumn,
   posterRowsByExam,
 } from "../../src/utils/cert-map.mjs";
@@ -27,8 +28,10 @@ import {
   treeAttachments,
   planToParams,
   planProgress,
+  prerequisiteNote,
   roundedPath,
   routePoints,
+  stepContext,
   undoMessage,
   vouchersForPlan,
 } from "../../src/utils/cert-map-plan.mjs";
@@ -675,16 +678,50 @@ test("on the real poster, a plan for AZ-900 climbs to AZ-104 and on to its Exper
   const path = planPath({
     certs,
     nextSteps: next,
-    plan: new Set(["azure-fundamentals"]),
+    plan: new Set(["azure-fundamentals", "azure-administrator"]),
     held: new Set(),
   });
   const has = (from, to) =>
     path.edges.some((edge) => edge.from === from && edge.to === to);
   assert.ok(has("azure-fundamentals", "azure-administrator"));
   assert.ok(has("azure-administrator", "azure-solutions-architect"));
+  // AZ-900 leads only to AZ-104 (and AI-200): everything else follows AZ-104, not AZ-900.
+  for (const slug of [
+    "azure-solutions-architect",
+    "azure-network-engineer-associate",
+    "windows-server-hybrid-administrator",
+  ])
+    assert.ok(!has("azure-fundamentals", slug), `not past AZ-104: ${slug}`);
+  assert.ok(has("azure-administrator", "azure-network-engineer-associate"));
+  assert.ok(has("azure-administrator", "windows-server-hybrid-administrator"));
+  // AI-103, AI-300 and AI-200 all take their arrow from AI-901: AI-200 is only connected to it
+  // (an adjacent step), and no other certification of the path lists it.
+  const ai = planPath({
+    certs,
+    nextSteps: next,
+    plan: new Set([
+      "azure-ai-fundamentals",
+      "azure-ai-apps-and-agents-developer-associate",
+      "azure-ai-cloud-developer-associate",
+      "operationalizing-machine-learning-and-generative-ai-solutions",
+    ]),
+    held: new Set(),
+  });
+  const hasAi = (from, to) =>
+    ai.edges.some((edge) => edge.from === from && edge.to === to);
+  for (const slug of [
+    "azure-ai-apps-and-agents-developer-associate",
+    "operationalizing-machine-learning-and-generative-ai-solutions",
+  ])
+    assert.ok(hasAi("azure-ai-fundamentals", slug), slug);
   assert.ok(
-    !has("azure-fundamentals", "azure-solutions-architect"),
-    "not past AZ-104",
+    hasAi("azure-ai-fundamentals", "azure-ai-cloud-developer-associate"),
+  );
+  assert.ok(
+    !hasAi(
+      "azure-ai-apps-and-agents-developer-associate",
+      "azure-ai-cloud-developer-associate",
+    ),
   );
   // No arrow goes down a level.
   const level = {
@@ -1010,4 +1047,193 @@ test("the plan's diagram hangs each next step from what it really follows", () =
   assert.ok(needs.length > 0 && needs.length <= 3, needs.map(exam).join());
   for (const slug of needs)
     assert.equal(certs.get(slug).column, certs.get(slugOf("PL-900")).column);
+});
+
+// --- What ties a next step to the certification it follows --------------------------------------------
+
+test("a step's tie-in says only what the data supports", () => {
+  const cert = (code, tier, columns) => ({
+    slug: code.toLowerCase(),
+    tier,
+    exams: [code],
+    prerequisites: [],
+    columns,
+    column: columns[0],
+  });
+  const certs = new Map(
+    [
+      cert("AI-901", "fundamentals", ["azure-ai"]),
+      cert("AI-103", "associate", ["azure-ai"]),
+      cert("AI-300", "associate", ["azure-ai"]),
+      cert("DP-420", "associate", ["azure-ai", "azure-data"]),
+      cert("DP-300", "associate", ["azure-data"]),
+      cert("AB-100", "expert", ["aibusiness"]),
+    ].map((item) => [item.slug, item]),
+  );
+  const names = {
+    "azure-ai": "Azure AI",
+    "azure-data": "Azure Data",
+    aibusiness: "AI Business",
+  };
+  const say = (relation, direct, from, to) =>
+    stepContext({
+      relation,
+      direct,
+      from,
+      to,
+      certs,
+      columnName: (id) => names[id],
+    });
+  // Same column, a direct step a level up: builds on it.
+  assert.equal(say("up", true, "ai-901", "ai-103"), "Builds on AI-901.");
+  // The same, but only adjacent in the roadmap: no claim to build on it.
+  assert.equal(
+    say("up", false, "ai-901", "ai-103"),
+    "Related to AI-901, but not a direct next step.",
+  );
+  assert.equal(
+    say("same", true, "ai-103", "ai-300"),
+    "Pairs well with AI-103, at the same level.",
+  );
+  assert.equal(
+    say("same", false, "ai-103", "ai-300"),
+    "Related to AI-103, at the same level.",
+  );
+  assert.equal(
+    say("other", true, "ai-103", "ai-901"),
+    "Often added after AI-103 to broaden your skills.",
+  );
+  // Another column: it says which two areas it joins, never that it builds on anything.
+  assert.equal(
+    say("up", true, "ai-300", "dp-300"),
+    "Takes you from Azure AI across to Azure Data.",
+  );
+  assert.equal(
+    say("up", true, "ai-300", "ab-100"),
+    "Takes you from Azure AI across to AI Business.",
+  );
+  // A tile across two columns shares a column with each of them: it is the same area.
+  assert.equal(say("up", true, "ai-901", "dp-420"), "Builds on AI-901.");
+  assert.equal(
+    say("same", true, "dp-300", "dp-420"),
+    "Pairs well with DP-300, at the same level.",
+  );
+  // A prerequisite is explained elsewhere; unknown columns say nothing about the areas.
+  assert.equal(say("requires", true, "ai-103", "ab-100"), "");
+  const bare = new Map([
+    [
+      "a",
+      {
+        slug: "a",
+        tier: "associate",
+        exams: ["X-1"],
+        prerequisites: [],
+        column: "",
+      },
+    ],
+    [
+      "b",
+      {
+        slug: "b",
+        tier: "associate",
+        exams: ["X-2"],
+        prerequisites: [],
+        column: "",
+      },
+    ],
+  ]);
+  assert.equal(
+    stepContext({
+      relation: "up",
+      direct: true,
+      from: "a",
+      to: "b",
+      certs: bare,
+      columnName: String,
+    }),
+    "Related to X-1.",
+  );
+});
+
+test("on the real poster, every next step's tie-in is true to its columns and its stage", () => {
+  const { certifications } = loadCertMap(root);
+  const roadmap = JSON.parse(
+    readFileSync(join(root, "src/data_files/cert-roadmap.json"), "utf8"),
+  );
+  const columnNames = new Map(
+    POSTER_COLUMNS.map((column) => [column.id, column.name]),
+  );
+  const certs = new Map(
+    certifications.map((cert) => {
+      const own = posterColumn(cert, certMapOverlay);
+      const columns = certMapOverlay.posterBridges?.[cert.slug] ?? [own];
+      return [
+        cert.slug,
+        {
+          slug: cert.slug,
+          tier: cert.tier,
+          exams: cert.exams.map((exam) => exam.code),
+          prerequisites: [],
+          column: columns[0],
+          columns,
+        },
+      ];
+    }),
+  );
+  const next = certNextSteps(certifications, roadmap.nextSteps);
+  let pairs = 0;
+  for (const [from, groups] of Object.entries(next))
+    for (const group of groups)
+      for (const to of group.slugs) {
+        if (!certs.has(from) || !certs.has(to)) continue;
+        for (const relation of ["up", "same", "other"]) {
+          pairs++;
+          const line = stepContext({
+            relation,
+            direct: group.direct,
+            from,
+            to,
+            certs,
+            columnName: (id) => columnNames.get(id),
+          });
+          const label = `${from} > ${to} (${relation}, ${group.direct ? "direct" : "adjacent"}): ${line}`;
+          const a = certs.get(from);
+          const b = certs.get(to);
+          const shared = a.columns.some((id) => b.columns.includes(id));
+          assert.ok(line.endsWith("."), label);
+          assert.ok(!/goes deeper|undefined/.test(line), label);
+          assert.ok(line.includes(a.exams[0]) || !shared, label);
+          if (!shared) {
+            assert.match(line, /^Takes you from .+ across to .+\.$/, label);
+            assert.ok(
+              line.includes(columnNames.get(a.columns[0])) &&
+                line.includes(columnNames.get(b.columns[0])),
+              label,
+            );
+          }
+          if (shared && !group.direct)
+            assert.ok(!/Builds on|Pairs well/.test(line), label);
+        }
+      }
+  assert.ok(pairs > 600, `checked every pair: ${pairs}`);
+});
+
+test("the prerequisites dropdown says whether one or all of them are needed, and that they must be active", () => {
+  assert.equal(
+    prerequisiteNote(13, false),
+    "At least one of these certifications must be active for you to earn this certification.",
+  );
+  assert.equal(
+    prerequisiteNote(2, false),
+    "At least one of these certifications must be active for you to earn this certification.",
+  );
+  assert.equal(
+    prerequisiteNote(3, true),
+    "All of these certifications must be active for you to earn this certification.",
+  );
+  assert.equal(
+    prerequisiteNote(1, false),
+    "This certification must be active for you to earn this certification.",
+  );
+  assert.equal(prerequisiteNote(1, true), prerequisiteNote(1, false));
 });

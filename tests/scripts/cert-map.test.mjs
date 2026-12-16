@@ -1072,3 +1072,49 @@ test("every next step of the roadmap is a certification on the map", () => {
     ],
   );
 });
+
+test("a certification's focus note comes from the overlay and names a real certification", () => {
+  const { certifications } = loadCertMap(root);
+  const cloudDeveloper = certifications.find(
+    (cert) => cert.slug === "azure-ai-cloud-developer-associate",
+  );
+  assert.ok(cloudDeveloper);
+  assert.match(
+    cloudDeveloper.focus,
+    /developer and infrastructure engineering/,
+  );
+  for (const slug of [
+    "azure-cosmos-db-developer-specialty",
+    "developing-ai-enabled-database-solutions",
+    "implementing-data-engineering-solutions-using-azure-databricks",
+  ])
+    assert.match(
+      certifications.find((cert) => cert.slug === slug)?.focus ?? "",
+      /mostly a data certification/,
+    );
+  // A retired certification carries none (it cannot be planned).
+  const retired = certifications.find((cert) => cert.retired);
+  if (retired) assert.equal(retired.focus, null);
+});
+
+test("every certification on the map says what it is about", () => {
+  const { certifications } = loadCertMap(root);
+  const bySlug = new Map(certifications.map((cert) => [cert.slug, cert]));
+  assert.ok(
+    certifications.length > 60,
+    `the map has ${certifications.length} certifications`,
+  );
+  for (const cert of certifications.filter((cert) => !cert.retired)) {
+    const focus = cert.focus ?? "";
+    const code = cert.exams[0].code;
+    // "<CODE> is <focus>." reads as a sentence: it starts in lower case, ends without a full
+    // stop (the page adds it) and is long enough to say something.
+    assert.ok(focus.length > 25, `${code} has a description`);
+    assert.match(focus, /^[a-z]/, `${code}: starts in lower case`);
+    assert.ok(!focus.endsWith("."), `${code}: no full stop at the end`);
+    assert.ok(!/undefined|\{|\}/.test(focus), `${code}: ${focus}`);
+  }
+  // A description belongs to a certification that exists.
+  for (const slug of Object.keys(certMapOverlay.focus ?? {}))
+    assert.ok(bySlug.has(slug), `focus names a certification: ${slug}`);
+});

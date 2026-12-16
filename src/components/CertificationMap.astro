@@ -328,7 +328,10 @@ const PAD_REM = 2;
 const columnLine = (index: number) => index + 2;
 // Columns with more room beside their stack: GitHub's one stack has arrows on both sides of it (into
 // its tiles on the left, past the stack to GH-700 on the right).
-const WIDE_PAD_REM: Record<string, number> = { github: 3 };
+const WIDE_PAD_REM: Record<string, number> = {
+  github: 3,
+  "azure-infrastructure": 3,
+};
 const padOf = (column: { id: string }) => WIDE_PAD_REM[column.id] ?? PAD_REM;
 const columnWidth = (column: { id: string; tracks: number }) =>
   `${column.tracks * TILE_REM + (column.tracks - 1) * GAP_REM + 2 * padOf(column)}rem`;
@@ -1194,6 +1197,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
                         data-retired={cert.retired ? "true" : undefined}
                         data-retiring={isRetiring(cert) ? "true" : undefined}
                         data-tier={cert.tier}
+                        data-focus={cert.focus ?? undefined}
                         hidden={cert.retired}
                       >
                         <CertDraftControls name={cert.name} />
@@ -2826,9 +2830,20 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   }
   .cert-next-tree :global(.cert-tree-node) {
     display: grid;
+    gap: 0.2rem;
     padding: 0.35rem 0.6rem;
     border: 2px solid var(--plan-color, #1d4ed8);
     border-radius: 0.5rem;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+  }
+  .cert-next-tree :global(.cert-tree-locate) {
+    display: grid;
+    width: 100%;
+    padding: 0;
+    border: 0;
     background: none;
     color: inherit;
     font: inherit;
@@ -2875,6 +2890,34 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     font-size: 0.7rem;
     line-height: 1.35;
     opacity: 0.75;
+  }
+  .cert-next-tree :global(.cert-tree-more) {
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+  .cert-next-tree :global(.cert-tree-more summary) {
+    cursor: pointer;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+  .cert-next-tree :global(.cert-tree-more p) {
+    margin: 0.25rem 0 0;
+    opacity: 0.75;
+  }
+  .cert-next-tree :global(.cert-tree-more ul) {
+    margin: 0.25rem 0 0;
+    padding-left: 1.1rem !important;
+    list-style: disc outside !important;
+  }
+  .cert-next-tree :global(.cert-tree-more li) {
+    display: list-item;
+    margin: 0 0 0.2rem;
+    opacity: 0.85;
+  }
+  .cert-next-tree :global(.cert-tree-more li a) {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   .cert-next-tree :global(.cert-plan-badges) {
     display: flex;

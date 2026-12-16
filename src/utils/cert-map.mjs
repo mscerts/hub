@@ -42,6 +42,7 @@
  * @property {boolean} beta
  * @property {string} learnUrl
  * @property {string | null} note
+ * @property {string | null} focus what it is about where its name alone would mislead, shown in the next-steps diagram
  * @property {MapExam[]} exams
  * @property {MapExam[]} earlierExams exams of the certification that retired while it went on with another exam
  * @property {boolean} retired every exam retired
@@ -298,6 +299,7 @@ export function buildCertMap({
     ...Object.keys(overlay.exams ?? {}),
     ...Object.keys(overlay.tiers ?? {}),
     ...Object.keys(overlay.notes ?? {}),
+    ...Object.keys(overlay.focus ?? {}),
     ...Object.keys(overlay.posterColumns ?? {}),
     ...Object.keys(overlay.posterRows ?? {}),
     ...Object.keys(overlay.posterBridges ?? {}),
@@ -361,6 +363,7 @@ export function buildCertMap({
       beta: cert.beta === true,
       learnUrl: `https://learn.microsoft.com/credentials/certifications/${cert.slug}/${TRACKING}`,
       note: overlay.notes?.[cert.slug] ?? null,
+      focus: overlay.focus?.[cert.slug] ?? null,
       exams,
       earlierExams: [],
       // Every exam retired: the certification can no longer be earned this way.

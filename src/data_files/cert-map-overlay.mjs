@@ -106,4 +106,193 @@ export const certMapOverlay = Object.freeze({
     "microsoft-office-specialist-expert-m365-apps":
       "Earn the Microsoft Office Specialist: Associate (Microsoft 365 Apps) certification, then pass two Expert exams in different programs, at least one of them a Microsoft 365 Apps exam. The Office 2019 exams MO-101 and MO-201 count too.",
   }),
+  // What a certification is about, where its name alone would mislead: the diagram's explanation of a
+  // next step says it instead of the generic "builds on" line.
+  focus: Object.freeze({
+    "azure-ai-cloud-developer-associate":
+      "closer to developer and infrastructure engineering than to AI, though it is still partly an AI certification",
+    "azure-cosmos-db-developer-specialty":
+      "mostly a data certification, on database development with Azure Cosmos DB, with AI features such as embeddings and vector search",
+    "implementing-data-engineering-solutions-using-azure-databricks":
+      "mostly a data certification, on data engineering with Azure Databricks",
+    "developing-ai-enabled-database-solutions":
+      "mostly a data certification, on database development with SQL, with AI features such as embeddings and vector search",
+    // AB-100
+    "agentic-ai-business-solutions-architect":
+      "for solution architects, on designing and delivering AI-driven business solutions that transform business processes",
+    // AB-210
+    "d365-sales-ai-consultant-associate":
+      "for people who design AI-enhanced sales solutions, on Dynamics 365 Sales, Copilot in Dynamics 365 Sales and agents",
+    // AB-250
+    "d365-contact-center-ai-engineer-associate":
+      "for contact center engineers and functional consultants, on designing and supporting AI-powered contact centers in Dynamics 365 Contact Center",
+    // AB-330
+    "supply-chain-management-ai-consultant-associate":
+      "for functional consultants, on implementing and managing supply chain processes in Dynamics 365 Supply Chain Management, including AI-enabled features",
+    // AB-400
+    "power-platform-developer-associate":
+      "for developers, on designing, building and troubleshooting components that extend Power Platform with code and generative AI",
+    // AB-410
+    "intelligent-applications-builder-associate":
+      "for people who build AI-powered solutions in Power Platform with Microsoft Copilot, agents and low-code tools",
+    // AB-620
+    "ai-agent-builder-associate":
+      "for developers and advanced builders, on building, extending and integrating custom agents in Copilot Studio",
+    // AB-650
+    "ai-services-administrator-associate":
+      "for administrators, on configuring, securing and governing Microsoft 365 tenants and their AI services, including Copilot and agents",
+    // AB-730
+    "ai-business-professional":
+      "for business users, on using AI at work with tools like Microsoft 365 Copilot and pre-built agents, without building apps or writing code",
+    // AB-731
+    "ai-transformation-leader":
+      "for business decision-makers, on spotting opportunities for AI transformation and planning AI adoption with Microsoft Copilot and Foundry Tools",
+    // AB-900
+    "copilot-and-agent-administration-fundamentals":
+      "a fundamentals certification on Microsoft 365 Copilot and agent administration, for people who know Microsoft 365 and its admin centers",
+    // AI-103
+    "azure-ai-apps-and-agents-developer-associate":
+      "for Azure AI engineers, on building, managing and deploying agents and AI solutions with Microsoft Foundry",
+    // AI-300
+    "operationalizing-machine-learning-and-generative-ai-solutions":
+      "for engineers, on setting up infrastructure for machine learning operations (MLOps) and generative AI operations (GenAIOps) on Azure",
+    // AI-500
+    "multi-agent-ai-solutions-expert":
+      "an expert certification, on designing, building and optimizing production-ready multi-agent AI systems",
+    // AZ-104
+    "azure-administrator":
+      "for Azure administrators, on implementing, managing and monitoring an Azure environment, including networks, storage, compute, identity and security",
+    // AZ-120
+    "azure-for-sap-workloads-specialty":
+      "a specialty for architects and engineers, on designing and managing the SAP landscape on Azure",
+    // AZ-140
+    "azure-virtual-desktop-specialty":
+      "a specialty for server and desktop administrators, on managing Azure Virtual Desktop and remote apps for any device",
+    // AZ-305
+    "azure-solutions-architect":
+      "for solutions architects, on designing cloud and hybrid solutions on Azure: compute, network, storage, monitoring and security",
+    // AZ-401
+    "agentic-devops-engineer-expert":
+      "for developers and infrastructure administrators, on adding AI assistance to DevOps so software is delivered continuously and securely",
+    // AZ-700
+    "azure-network-engineer-associate":
+      "for network engineers, on planning, implementing and managing Azure networking, from core networks and hybrid connectivity to network security",
+    // AZ-802
+    "windows-server-hybrid-administrator":
+      "for administrators, on deploying, managing and troubleshooting Windows Server on premises, in the cloud or in hybrid setups",
+    // DP-300
+    "azure-database-administrator-associate":
+      "for database administrators, on building and running database solutions on Azure SQL services and SQL Server",
+    // DP-600
+    "fabric-analytics-engineer-associate":
+      "for analytics engineers, on designing, creating and managing semantic models, warehouses and lakehouses in Microsoft Fabric",
+    // DP-700
+    "fabric-data-engineer-associate":
+      "for data engineers, on ingesting, transforming and orchestrating data with Microsoft Fabric",
+    // GH-100
+    "github-administration":
+      "about administering GitHub Enterprise: identity and access, GitHub Actions and enterprise governance",
+    // GH-200
+    "github-actions":
+      "about automating software development workflows with GitHub Actions, from creating workflows to running them securely at scale",
+    // GH-300
+    "github-copilot":
+      "about using GitHub Copilot to improve development productivity, quality and security, including responsible AI use and prompt engineering",
+    // GH-500
+    "github-advanced-security":
+      "about using GitHub Advanced Security to secure code, secrets and dependencies, and to triage and fix alerts",
+    // GH-600
+    "agentic-ai-developer":
+      "for developers, on operating, supervising and governing AI agents inside software development workflows on GitHub",
+    // GH-700
+    "agentic-ai-business-professional":
+      "for business roles such as product manager and business analyst, on using GitHub and GitHub Copilot to work more efficiently without needing to code",
+    // GH-900
+    "github-foundations":
+      "a fundamentals certification for non-developers, developers and all GitHub users, on Git and GitHub basics: repositories, collaboration, projects and security",
+    // AI-901
+    "azure-ai-fundamentals":
+      "a fundamentals certification for people at the beginning of a career in AI solution development",
+    // AZ-900
+    "azure-fundamentals":
+      "a fundamentals certification on cloud concepts in general and Microsoft Azure in particular, and a common starting point for a career in Azure",
+    // DP-900
+    "azure-data-fundamentals":
+      "a fundamentals certification on core data concepts and the related Microsoft Azure data services",
+    // SC-900
+    "security-compliance-and-identity-fundamentals":
+      "a fundamentals certification on the basics of security, compliance and identity across cloud-based and related Microsoft services",
+    // AZ-400
+    "devops-engineer":
+      "for DevOps engineers, developers or infrastructure administrators, on enabling continuous delivery of value by working with people, processes and products",
+    // MB-330
+    "d365-functional-consultant-supply-chain-management":
+      "for consultants who design solutions and configure Dynamics 365 Supply Chain Management to meet a customer's business requirements",
+    // MB-500
+    "d365-finance-and-operations-apps-developer-associate":
+      "for developers, on implementing and extending finance and operations apps in Dynamics 365 to meet the requirements of a business",
+    // MO-110, MO-210, MO-310
+    "microsoft-office-specialist-associate-m365-apps":
+      "earned by collecting the Word, Excel and PowerPoint Associate certifications, which together cover the core skills of Microsoft 365 Apps",
+    // MO-111, MO-211
+    "microsoft-office-specialist-expert-m365-apps":
+      "earned by collecting the Associate certification and the Word Expert and Excel Expert certifications, which add the advanced skills of those apps",
+    // MB-230
+    "d365-functional-consultant-customer-service-v3":
+      "for functional consultants with customer service expertise, on implementing Dynamics 365 Customer Service",
+    // MB-310
+    "d365-functional-consultant-financials":
+      "for functional consultants, on turning business requirements into processes and solutions in Dynamics 365 Finance",
+    // MB-800
+    "d365-business-central-functional-consultant-associate":
+      "for functional consultants, on implementing Dynamics 365 Business Central: configuring the core application, creating companies and migrating data",
+    // MB-820
+    "d365-business-central-developer-associate":
+      "for developers, on designing, developing, testing and deploying solutions based on Dynamics 365 Business Central, including extensions",
+    // MD-102
+    "modern-desktop":
+      "for endpoint administrators, on deploying and managing devices and apps in a Microsoft 365 tenant with Microsoft Intune",
+    // MO-110
+    "mos-word-associate-m365-apps":
+      "for business users, on everyday Word skills: documents, text and paragraphs, tables and lists, references, graphics and collaboration",
+    // MO-111
+    "mos-word-expert-m365-apps":
+      "the expert-level Word exam, on document options and settings, advanced editing and formatting, custom document elements and advanced Word features",
+    // MO-210
+    "mos-excel-associate-m365-apps":
+      "for business users, on everyday Excel skills: worksheets and workbooks, cells and ranges, tables, formulas and functions, and charts",
+    // MO-211
+    "mos-excel-expert-m365-apps":
+      "the expert-level Excel exam, on workbook options, managing and formatting data, advanced formulas and macros, and advanced charts and tables",
+    // MO-310
+    "mos-powerpoint-associate-m365-apps":
+      "for business users, on PowerPoint skills: presentations and slides, text, shapes and images, tables, charts and media, transitions and animations",
+    // MS-700
+    "m365-teams-administrator-associate":
+      "for Teams administrators, on planning, implementing and managing collaboration and communication solutions with Microsoft Teams",
+    // MS-721
+    "m365-collaboration-communications-systems-engineer":
+      "for engineers who plan, deploy and troubleshoot collaboration communication systems, such as Microsoft Teams Phone and Teams meetings",
+    // PL-300
+    "data-analyst-associate":
+      "for data analysts, on delivering insights from data with clear visualizations in Power BI",
+    // PL-900
+    "power-platform-fundamentals":
+      "a fundamentals certification on how Power Platform builds business solutions and uses data through Dataverse and connectors",
+    // SC-100
+    "cybersecurity-architect-expert":
+      "for cybersecurity architects, on designing security solutions based on Zero Trust across identity, devices, data, AI, apps and infrastructure",
+    // SC-200
+    "security-operations-analyst":
+      "for security operations analysts, on triaging and responding to incidents, hunting for threats and engineering detections",
+    // SC-300
+    "identity-and-access-administrator":
+      "for identity and access administrators, on designing, implementing and operating identity and access management with Microsoft Entra",
+    // SC-401
+    "information-security-administrator":
+      "for information security administrators, on protecting sensitive data in Microsoft 365 and AI services with Microsoft Purview",
+    // SC-500
+    "cloud-and-ai-security-engineer-associate":
+      "for security engineers, on protecting systems and data across cloud and hybrid environments with security controls, including for AI workloads",
+  }),
 });

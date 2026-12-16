@@ -1674,9 +1674,10 @@ test("core exams build per-exam next-step tabs without repeating exams already o
     "AZ-140",
     "AZ-120",
   ]);
-  assert.deepEqual(tabs[3].exams, ["AI-103", "AI-200", "AI-300"]);
+  // AI-200 is connected to AI-901 but not a direct next step: it is in the adjacent stage.
+  assert.deepEqual(tabs[3].exams, ["AI-103", "AI-300"]);
   assert.deepEqual(tabs[3].after?.[0]?.exams, ["AI-500"]);
-  assert.deepEqual(tabs[3].after?.[1]?.exams, ["DP-420", "DP-800"]);
+  assert.deepEqual(tabs[3].after?.[1]?.exams, ["AI-200"]);
   assert.deepEqual(tabs[4].exams, ["DP-600", "DP-700", "DP-750"]);
   assert.deepEqual(tabs[4].after?.[0]?.exams, [
     "PL-300",

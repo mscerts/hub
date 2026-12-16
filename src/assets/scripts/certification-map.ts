@@ -14,6 +14,8 @@ import {
   planProgress,
   undoMessage,
   planCalendar,
+  prerequisiteNote,
+  stepContext,
   planExams,
   planFromParams,
   planPath,
@@ -36,6 +38,8 @@ type PlanCert = {
   retiring: boolean;
   replacedBy: string[];
   column: string;
+  focus: string;
+  columns: string[];
 };
 
 function setUpPoster(root: HTMLElement) {
@@ -69,12 +73,18 @@ function setUpPoster(root: HTMLElement) {
         prerequisitesAll: Boolean(tile.dataset.prerequisitesAll),
         retired: Boolean(tile.dataset.retired),
         retiring: Boolean(tile.dataset.retiring),
+        focus: tile.dataset.focus ?? "",
         replacedBy: (tile.dataset.replacedBy ?? "").split(" ").filter(Boolean),
         // A tile across two columns goes with the first of them.
         column:
           tile
             .closest<HTMLElement>("[data-columns]")
             ?.dataset.columns?.split(" ")[0] ?? "",
+        columns: (
+          tile.closest<HTMLElement>("[data-columns]")?.dataset.columns ?? ""
+        )
+          .split(" ")
+          .filter(Boolean),
       },
     ]),
   );
@@ -138,6 +148,80 @@ function setUpPoster(root: HTMLElement) {
     localStorage.getItem(NEXT_VIEW_STORE) === "list" ? "list" : "diagram";
   // The extra lines of the plan's diagram: from the certification of another path to a step
   // that is drawn in the tree of its own area (AZ-104 to SC-500), over the trees.
+  // A certification of the plan says which certifications it is a prerequisite of, but only those
+  // the diagram connects it to: the ones that hang from it, sit beside it or follow it down the
+  // path, and the ones a line from it leads to. (The rows hang as drawTreeLinks draws them.)
+  const markPrerequisites = (
+    tree: HTMLElement,
+    acceptedPrerequisites: (slug: string) => string[],
+    codesText: (slug: string) => string,
+  ) => {
+    const links = new Map<string, Set<string>>();
+    const link = (from: string | undefined, to: string | undefined) => {
+      if (!from || !to || from === to) return;
+      if (!links.has(from)) links.set(from, new Set());
+      links.get(from)!.add(to);
+    };
+    const slugOf = (item: Element) =>
+      (item as HTMLElement).dataset.slug ??
+      item.querySelector<HTMLElement>(":scope > .cert-tree-node")?.dataset.node;
+    for (const track of tree.querySelectorAll(".cert-tree-track")) {
+      const rows = [
+        ...track.querySelectorAll<HTMLElement>(":scope > ul.cert-tree-row"),
+      ];
+      for (const item of track.querySelectorAll<HTMLElement>(
+        ":scope > ul.cert-tree-row > li[data-beside]",
+      ))
+        link(
+          item.previousElementSibling?.querySelector<HTMLElement>(
+            ":scope > .cert-tree-node",
+          )?.dataset.node,
+          slugOf(item),
+        );
+      const pathNode = (row: HTMLElement) =>
+        row.querySelector<HTMLElement>(":scope > li.is-path > .cert-tree-node");
+      for (let i = 1; i < rows.length; i++) {
+        const groups = new Map<string, HTMLElement[]>();
+        for (const item of rows[i].children)
+          groups.set((item as HTMLElement).dataset.parent ?? "", [
+            ...(groups.get((item as HTMLElement).dataset.parent ?? "") ?? []),
+            item as HTMLElement,
+          ]);
+        for (const [key, items] of groups) {
+          let above = i - 1;
+          let parent: HTMLElement | null = null;
+          if (key) {
+            parent = track.querySelector<HTMLElement>(
+              `.cert-tree-node[data-node="${CSS.escape(key)}"]`,
+            );
+          } else {
+            while (above > 0 && !pathNode(rows[above])) above--;
+            parent = pathNode(rows[above]);
+          }
+          for (const item of items) link(parent?.dataset.node, slugOf(item));
+        }
+      }
+    }
+    for (const item of tree.querySelectorAll<HTMLElement>("[data-also]"))
+      for (const other of (item.dataset.also ?? "").split(" "))
+        link(other, item.dataset.slug);
+    for (const box of tree.querySelectorAll<HTMLElement>(".cert-tree-node")) {
+      const slug = box.dataset.node ?? "";
+      const dependents = [...(links.get(slug) ?? [])]
+        .filter((other) => acceptedPrerequisites(other).includes(slug))
+        .map(codesText)
+        .sort();
+      if (!dependents.length) continue;
+      const locate = box.querySelector<HTMLElement>(".cert-tree-locate");
+      const held = box.classList.contains("is-held") ? "You have it · " : "";
+      let meta = locate?.querySelector("small");
+      if (!meta) {
+        meta = document.createElement("small");
+        locate?.append(meta);
+      }
+      meta.textContent = `${held}${held ? "a" : "A"} prerequisite for ${dependents.join(dependents.length > 2 ? ", " : " and ")}`;
+    }
+  };
   const drawTreeLinks = () => {
     const scroll = draftPanel.querySelector<HTMLElement>(
       "[data-draft-next-tree] .cert-tree-scroll",
@@ -265,7 +349,7 @@ function setUpPoster(root: HTMLElement) {
           if (key) {
             // A row of a tree that hangs under a certification: under that certification's box.
             parent = track.querySelector(
-              `.cert-tree-node[data-locate="${CSS.escape(key)}"]`,
+              `.cert-tree-node[data-node="${CSS.escape(key)}"]`,
             );
             above = rows.findIndex((row) => parent && row.contains(parent));
           } else {
@@ -489,7 +573,7 @@ function setUpPoster(root: HTMLElement) {
       const end = rectOf(box);
       for (const slug of (item.dataset.also ?? "").split(" ")) {
         const from = scroll.querySelector(
-          `.cert-tree-node[data-locate="${CSS.escape(slug)}"]`,
+          `.cert-tree-node[data-node="${CSS.escape(slug)}"]`,
         );
         if (!from) continue;
         const start = rectOf(from);
@@ -1061,48 +1145,60 @@ function setUpPoster(root: HTMLElement) {
     // what the hub knows about its exams and, in front, a prerequisite still to get.
     // Why a next step hangs where it does, in words for someone new to certifications: what it
     // has to do with the certification above it (its name already says what it covers).
-    const whyText = (relation: string, from: string, slug: string) => {
-      const code = codesText(from);
-      if (relation === "requires") {
-        // Every prerequisite it accepts (SC-100: SC-200, SC-300 or SC-500), not only the one in
-        // the plan; all of them for a certification earned by collecting others.
-        const cert = certs.get(slug);
-        const options = (cert?.prerequisites ?? [])
-          .filter((p) => {
-            const tile = tileBySlug.get(p);
-            return tile && !tile.dataset.retired;
-          })
-          .map(codesText);
-        const listed =
-          options.length > 1
-            ? `${options.slice(0, -1).join(", ")} ${cert?.prerequisitesAll ? "and" : "or"} ${options.at(-1)}`
-            : code;
-        const need =
-          options.length > 1
-            ? `You need ${cert?.prerequisitesAll ? (options.length === 2 ? "both" : "all of") : options.length === 2 ? "either" : "one of"} ${listed} before you can earn this one`
-            : `You need ${code} before you can earn this one`;
-        const have = draft.held.has(from)
-          ? options.length > 1
-            ? `you already have ${code}`
-            : "you already have it"
-          : options.length > 1
-            ? `${code} is in your plan`
-            : "it is in your plan";
-        return `${need}, and ${have}.`;
-      }
-      if (relation === "up") return `Builds on ${code} and goes deeper.`;
-      if (relation === "same")
-        return `Pairs well with ${code}: it adds a related skill.`;
-      return `Often added after ${code} to broaden your skills.`;
+    // The certifications a step accepts as its prerequisite (retired ones left out), as exam codes.
+    const acceptedPrerequisites = (slug: string) =>
+      (certs.get(slug)?.prerequisites ?? []).filter((p) => {
+        const tile = tileBySlug.get(p);
+        return tile && !tile.dataset.retired;
+      });
+    // The certifications themselves, by name with their exams, in alphabetical order.
+    const prerequisiteLabels = (slug: string) =>
+      acceptedPrerequisites(slug)
+        .map((p) => ({
+          name: certs.get(p)?.name ?? codesText(p),
+          codes: certs.get(p)?.exams ?? [],
+        }))
+        .sort((a, b) => a.name.localeCompare(b.name));
+    const areaName = (id: string) =>
+      root
+        .querySelector<HTMLElement>(
+          `[role="columnheader"][data-column="${id}"]`,
+        )
+        ?.textContent?.trim() ?? id;
+    // "<CODE> is <what it is about>." A certification earned by collecting several exams is named
+    // by its title, not by a list of codes.
+    const aboutText = (slug: string) => {
+      const cert = certs.get(slug);
+      if (!cert?.focus) return "";
+      const subject = cert.exams.length > 1 ? cert.name : codesText(slug);
+      return `${subject} is ${cert.focus}.`;
+    };
+    const whyText = (
+      relation: string,
+      from: string,
+      slug: string,
+      direct: boolean,
+    ) => {
+      // What the certification is about, then how it ties to the one it follows.
+      const about = aboutText(slug);
+      // What a step needs first is in its "Certification prerequisites" dropdown, not in this text.
+      if (relation === "requires") return about;
+      return [
+        about,
+        stepContext({
+          relation: relation as "up" | "same" | "other",
+          direct,
+          from,
+          to: slug,
+          certs,
+          columnName: areaName,
+        }),
+      ]
+        .filter(Boolean)
+        .join(" ");
     };
     const codesText = (slug: string) =>
       (certs.get(slug)?.exams ?? []).join(", ");
-    const standing = (slug: string) =>
-      draft.held.has(slug)
-        ? "you have it"
-        : draft.plan.has(slug)
-          ? "in your plan"
-          : "not in your plan";
     const badgesFor = (slug: string) => {
       const row = document.createElement("span");
       row.className = "cert-plan-badges";
@@ -1119,49 +1215,95 @@ function setUpPoster(root: HTMLElement) {
     const tree = nextBlock.querySelector<HTMLElement>(
       "[data-draft-next-tree]",
     )!;
-    // A box of the tree: a certification of the plan (solid) or a next step (dashed).
+    // The "Certification prerequisites" dropdown of a box: each accepted certification by name, with
+    // its exam codes linked to the hub, under the rule that one (or all) of them must be active.
+    const prerequisiteDropdown = (
+      more: { name: string; codes: string[] }[],
+      rule: string,
+    ) => {
+      const details = document.createElement("details");
+      details.className = "cert-tree-more";
+      const summary = document.createElement("summary");
+      summary.textContent = "Certification prerequisites";
+      const note = document.createElement("p");
+      note.textContent = rule;
+      const list = document.createElement("ul");
+      list.append(
+        ...more.map(({ name, codes }) => {
+          // "Name (CODE)": each exam code links to the hub's page for it.
+          const item = document.createElement("li");
+          item.append(`${name} (`);
+          codes.forEach((code, index) => {
+            if (index) item.append(", ");
+            const href = examLinks.get(code)?.getAttribute("href");
+            if (!href) return item.append(code);
+            const anchor = document.createElement("a");
+            anchor.href = href;
+            anchor.textContent = code;
+            item.append(anchor);
+          });
+          item.append(")");
+          return item;
+        }),
+      );
+      details.append(summary, note, list);
+      // Opening it makes the box taller: the lines between the boxes are drawn again.
+      details.addEventListener("toggle", () =>
+        requestAnimationFrame(() => drawTreeLinks()),
+      );
+      return details;
+    };
+    // A box of the tree: a certification of the plan (solid) or a next step (dashed). The box holds
+    // a button that finds the certification on the poster, and its prerequisites below it.
     const planBox = (slug: string) => {
       const tile = tileBySlug.get(slug)!;
       const cert = certs.get(slug);
-      const box = document.createElement("button");
-      box.type = "button";
+      const box = document.createElement("div");
       box.className = `cert-tree-node ${draft.held.has(slug) ? "is-held" : "is-planned"}`;
-      box.dataset.locate = slug;
-      box.title = "Find it on the poster";
+      box.dataset.node = slug;
+      const locate = document.createElement("button");
+      locate.type = "button";
+      locate.className = "cert-tree-locate";
+      locate.dataset.locate = slug;
+      locate.title = "Find it on the poster";
       const code = document.createElement("strong");
       code.textContent = codesText(slug) || nameOf(tile);
       const name = document.createElement("span");
       name.textContent = nameOf(tile);
       const meta = document.createElement("small");
-      const prerequisites = (cert?.prerequisites ?? []).filter((p) => {
-        const other = tileBySlug.get(p);
-        return certs.has(p) && other && !other.dataset.retired;
-      });
-      // Of alternatives, the one held or planned is enough: name only those. Otherwise all of
-      // them, or how many there are when the list would be long (AB-100 accepts 13).
-      const met = cert?.prerequisitesAll
-        ? []
-        : prerequisites.filter((p) => draft.held.has(p) || draft.plan.has(p));
-      const named = met.length ? met : prerequisites;
-      const requires = !named.length
-        ? ""
-        : !met.length && !cert?.prerequisitesAll && named.length > 3
-          ? `to earn it you also need one of ${named.length} certifications`
-          : `to earn it you also need ${named
-              .map((p) => `${codesText(p)} (${standing(p)})`)
-              .join(
-                cert?.prerequisitesAll ? " and " : " or ",
-              )}${met.length && prerequisites.length > met.length ? " or another prerequisite" : ""}`;
-      meta.textContent = [
-        draft.held.has(slug) ? "You have it" : "In your plan",
-        requires,
-      ]
-        .filter(Boolean)
-        .join(" · ");
-      box.append(code, name, meta);
+      // The colour says whether it is in the plan or earned, so only "You have it" is written;
+      // what it is a prerequisite for is added once the lines of the diagram are known.
+      meta.textContent = draft.held.has(slug) ? "You have it" : "";
+      locate.append(code, name);
+      if (meta.textContent) locate.append(meta);
+      box.append(locate);
+      const about = aboutText(slug);
+      if (about) {
+        const line = document.createElement("p");
+        line.className = "cert-tree-why";
+        line.textContent = about;
+        box.append(line);
+      }
+      const prerequisites = prerequisiteLabels(slug);
+      if (prerequisites.length)
+        box.append(
+          prerequisiteDropdown(
+            prerequisites,
+            prerequisiteNote(
+              prerequisites.length,
+              Boolean(cert?.prerequisitesAll),
+            ),
+          ),
+        );
       return box;
     };
-    const stepBox = (slugs: string[], group: NextGroup, why: string) => {
+    const stepBox = (
+      slugs: string[],
+      group: NextGroup,
+      why: string,
+      more: { name: string; codes: string[] }[] = [],
+      rule = "",
+    ) => {
       const box = document.createElement("div");
       box.className = "cert-tree-step";
       if (group.summary) box.title = group.summary.replace(/:\s*$/, ".");
@@ -1171,6 +1313,7 @@ function setUpPoster(root: HTMLElement) {
       line.className = "cert-tree-why";
       line.textContent = why;
       box.append(chips, line);
+      if (more.length) box.append(prerequisiteDropdown(more, rule));
       for (const slug of slugs) {
         const badges = badgesFor(slug);
         if (badges.childElementCount) box.append(badges);
@@ -1205,7 +1348,12 @@ function setUpPoster(root: HTMLElement) {
             continue;
           const also = step.also.filter((other) => tileBySlug.has(other));
           const why = [
-            whyText(step.relation, slug, step.slug),
+            whyText(
+              step.relation,
+              slug,
+              step.slug,
+              step.group.direct !== false,
+            ),
             also.length
               ? `It also follows ${also.map(codesText).join(" and ")}.`
               : "",
@@ -1213,7 +1361,16 @@ function setUpPoster(root: HTMLElement) {
             .filter(Boolean)
             .join(" ");
           const leaf = branch(
-            stepBox([step.slug], step.group, why),
+            stepBox(
+              [step.slug],
+              step.group,
+              why,
+              prerequisiteLabels(step.slug),
+              prerequisiteNote(
+                prerequisiteLabels(step.slug).length,
+                Boolean(certs.get(step.slug)?.prerequisitesAll),
+              ),
+            ),
             [],
             "step",
           );
@@ -1317,10 +1474,12 @@ function setUpPoster(root: HTMLElement) {
         // steps share the row of steps below them.
         // A certification of the same level (AZ-401 after AZ-305, both Experts) is no step up either:
         // it sits next to it, hanging from the same certification above, with no line between.
+        // (A specialty certification too: it hangs from the same trunk as its neighbours, with no line to
+        // the one beside it, so the poster draws its arrow from the certification above as well.)
         const nextSibling =
           Boolean(following) &&
-          certs.get(following!.slug)?.tier !== "specialty" &&
-          levelOf(certs, following!.slug) <= levelOf(certs, slug);
+          (certs.get(following!.slug)?.tier === "specialty" ||
+            levelOf(certs, following!.slug) <= levelOf(certs, slug));
         const nextBeside =
           Boolean(following) &&
           (certs.get(following!.slug)?.tier === "specialty" || nextSibling);
@@ -1333,8 +1492,21 @@ function setUpPoster(root: HTMLElement) {
             ? all.filter((item) => {
                 const step = item.dataset.slug ?? "";
                 // (Not one of its prerequisites: that is required, not only recommended.)
+                // (Of a lower tier than the certification it comes before: GH-700, Business, before GH-300,
+                // Associate. A peer of the same tier that merely leads on to it, AI-200 before AI-103,
+                // is an ordinary step.)
+                const tierOrder = [
+                  "fundamentals",
+                  "business",
+                  "associate",
+                  "specialty",
+                  "expert",
+                ];
+                const rank = (slug: string) =>
+                  tierOrder.indexOf(certs.get(slug)?.tier ?? "");
                 return (
                   !("also" in item.dataset) &&
+                  rank(step) < rank(following.slug) &&
                   (nextSteps[step]?.[0]?.slugs ?? []).includes(
                     following.slug,
                   ) &&
@@ -1465,7 +1637,7 @@ function setUpPoster(root: HTMLElement) {
             if (next)
               parentSlug =
                 next.querySelector<HTMLElement>(".cert-tree-node")?.dataset
-                  .locate ?? parentSlug;
+                  .node ?? parentSlug;
           });
         }
         // Right under the row they hang from (not after the rest of this tree).
@@ -1501,6 +1673,25 @@ function setUpPoster(root: HTMLElement) {
             0,
             ...added,
           );
+        // A row of steps only, between two rows of the path, keeps the spine's column free: the line
+        // down to the next certification of the path runs through that column, so the first box of
+        // the row starts one column to the right instead of being cut in half by it.
+        rows.forEach((row, at) => {
+          const onPath = (other: TreeRow) =>
+            other.items.some((item) => item.classList.contains("is-path"));
+          if (
+            at > 0 &&
+            !onPath(row) &&
+            row.start === widest &&
+            row.items.length &&
+            !row.items.some((item) => item.dataset.parent) &&
+            rows.slice(at + 1).some(onPath)
+          ) {
+            const spacer = document.createElement("li");
+            spacer.className = "cert-tree-spacer";
+            row.items.unshift(spacer);
+          }
+        });
         rows.forEach(({ items, start }, at) => {
           const list = document.createElement("ul");
           list.className = at ? "cert-tree-row is-following" : "cert-tree-row";
@@ -1518,6 +1709,7 @@ function setUpPoster(root: HTMLElement) {
     treeScroll.className = "cert-tree-scroll";
     treeScroll.append(forest);
     tree.replaceChildren(...(tracks.length ? [treeScroll] : []));
+    markPrerequisites(tree, acceptedPrerequisites, codesText);
     applyNextView();
     requestAnimationFrame(() => drawTreeLinks());
     draftPanel.hidden = !editing && isEmpty(draft);
@@ -2100,10 +2292,16 @@ function setUpPoster(root: HTMLElement) {
     // The list leaves out what does not match instead of dimming it, and the headings left empty.
     for (const item of listItems)
       item.hidden = mark(item) || !matches(item) || offArea(item);
+    // "Only my plan" leaves the other certifications out of the list with a style, so a heading is
+    // left empty when none of its certifications is planned or earned.
+    const planOnlyList = planOnly.checked && draft.plan.size > 0;
+    const shownItem = planOnlyList
+      ? "[data-list-item]:not([hidden]):is(.is-planned, .is-earned)"
+      : "[data-list-item]:not([hidden])";
     for (const group of root.querySelectorAll<HTMLElement>(
       "[data-list-row], [data-list-column]",
     ))
-      group.hidden = !group.querySelector("[data-list-item]:not([hidden])");
+      group.hidden = !group.querySelector(shownItem);
     const empty = root.querySelector<HTMLElement>("[data-list-empty]");
     if (empty) empty.hidden = listItems.some((item) => !item.hidden);
     // The jump bar leaves out the areas the list no longer shows; the Filters button counts the
@@ -2284,39 +2482,125 @@ function setUpPoster(root: HTMLElement) {
     pairs.sort((a, b) => Number(b.edge.next) - Number(a.edge.next));
     const origin = poster!.getBoundingClientRect();
     const scale = origin.width ? poster!.offsetWidth / origin.width : 1;
-    // The plan's solid arrows are routed first, then the dashed ones; each keeps clear of the arrows
-    // of other certifications drawn before it instead of running on top of them.
+    // Where an arrow goes down the gutter of a column, it takes the left side of the tiles (a plan's
+    // arrows from a Fundamentals certification, and every suggestion) or the right (the rest of the
+    // plan's), and the other side when a tile in the gutter blocks it. Each certification whose arrows
+    // share a gutter gets a lane of its own, so lines of different certifications never run on one line.
     const routed = new Map<(typeof pairs)[number], [number, number][]>();
     const solid: { from: HTMLElement; points: [number, number][] }[] = [];
-    for (const pair of [...pairs].reverse()) {
-      const { edge, from, to } = pair;
-      const fromBox = boxOf(from, origin, scale);
-      const toBox = boxOf(to, origin, scale);
-      const points = routePoints(
-        fromBox,
-        toBox,
-        cellBounds(from, to, origin, scale),
-        tiles
-          .filter(
-            (other) =>
-              other !== from &&
-              other !== to &&
-              !other.hidden &&
-              !other.classList.contains("is-removed") &&
-              other.offsetParent !== null,
-          )
-          .map((other) => boxOf(other, origin, scale)),
-        // The plan's own arrows down the right of the tiles, its suggestions down the left.
+    const slugOf = (tile: HTMLElement) => tile.dataset.slug ?? "";
+    // A certification with several plan arrows down its column (AZ-104) sends them all out of its left
+    // side as one trunk down the gutter that splits off into each target, like a Fundamentals one.
+    const conduit = new Set(
+      pairs
+        .map((pair) => pair.from)
+        .filter(
+          (from) =>
+            pairs.filter(
+              (pair) =>
+                pair.from === from &&
+                !pair.edge.next &&
+                pair.to.getBoundingClientRect().top >
+                  from.getBoundingClientRect().bottom,
+            ).length >= 2,
+        ),
+    );
+    const prefers = (pair: (typeof pairs)[number]) =>
+      pair.edge.next ||
+      certs.get(slugOf(pair.from))?.tier === "fundamentals" ||
+      conduit.has(pair.from)
+        ? "left"
+        : "right";
+    const others = (pair: (typeof pairs)[number]) =>
+      tiles
+        .filter(
+          (other) =>
+            other !== pair.from &&
+            other !== pair.to &&
+            !other.hidden &&
+            !other.classList.contains("is-removed") &&
+            other.offsetParent !== null,
+        )
+        .map((other) => boxOf(other, origin, scale));
+    const routeOne = (
+      pair: (typeof pairs)[number],
+      side: "left" | "right",
+      lane: number,
+    ) =>
+      routePoints(
+        boxOf(pair.from, origin, scale),
+        boxOf(pair.to, origin, scale),
+        cellBounds(pair.from, pair.to, origin, scale),
+        others(pair),
         {
-          skipRight: true,
-          side: edge.next ? "left" : "right",
+          skipRight: side === "right",
+          side,
+          lane,
+          // (Through the side it prefers, round a tile in the way, not down the other side.)
+          keepSide: true,
           avoid: solid
-            .filter((line) => line.from !== from)
+            .filter((line) => line.from !== pair.from)
             .map((line) => line.points),
         },
       );
+    const order = [...pairs].reverse();
+    const lanes = new Map<string, HTMLElement[]>();
+    const trunk = new Map<(typeof pairs)[number], string>();
+    for (const pair of order) {
+      const points = routeOne(pair, prefers(pair), 0);
       routed.set(pair, points);
-      solid.push({ from, points });
+      solid.push({ from: pair.from, points });
+      // A line out of the side of its tile, down a gutter and across into the target's side.
+      if (
+        points.length === 4 &&
+        points[0][1] === points[1][1] &&
+        points[1][0] === points[2][0] &&
+        points[2][1] === points[3][1] &&
+        Math.abs(points[1][0] - points[0][0]) <= 60
+      ) {
+        const side = points[1][0] < points[0][0] ? "left" : "right";
+        const column =
+          pair.from
+            .closest<HTMLElement>(".cert-poster-cell, .cert-poster-bridge")
+            ?.dataset.columns?.split(" ")[0] ?? "";
+        const key = `${column}|${side}`;
+        trunk.set(pair, key);
+        const sources = lanes.get(key) ?? [];
+        if (!sources.includes(pair.from)) sources.push(pair.from);
+        lanes.set(key, sources);
+      }
+    }
+    // The higher the certification, the nearer its lane to the tiles.
+    for (const sources of lanes.values())
+      sources.sort(
+        (a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top,
+      );
+    for (const pair of order) {
+      const key = trunk.get(pair);
+      if (!key) continue;
+      const rank = lanes.get(key)!.indexOf(pair.from);
+      // A suggestion leaves the gutter in the lane outside the plan's own arrow from the same
+      // certification (AZ-900: AZ-104 in the lane by the tiles, AI-200 outside it).
+      const outside =
+        pair.edge.next &&
+        order.some(
+          (other) =>
+            other !== pair &&
+            !other.edge.next &&
+            other.from === pair.from &&
+            trunk.get(other) === key,
+        )
+          ? 1
+          : 0;
+      if (!rank && !outside) continue;
+      const side = key.endsWith("|left") ? "left" : "right";
+      // (Outside every other certification's lane in the gutter, not just the plan arrow's.)
+      const points = routeOne(
+        pair,
+        side,
+        (outside ? lanes.get(key)!.length : rank) * 1.6,
+      );
+      routed.set(pair, points);
     }
     for (const pair of pairs) {
       const { edge, from, to } = pair;
@@ -2651,7 +2935,7 @@ function setUpPoster(root: HTMLElement) {
     return url;
   };
   draftToggle.addEventListener("click", () => setEditing(!editing));
-  planOnly.addEventListener("change", renderDraft);
+  planOnly.addEventListener("change", filter);
   for (const [box, key] of [
     [showNext, NEXT_STORE],
     [showMyPath, PATH_STORE],

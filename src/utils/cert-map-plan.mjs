@@ -17,6 +17,8 @@
  * @property {boolean} [retiring] every exam of it is retiring (not retired yet)
  * @property {string[]} [replacedBy] the certifications that replace it when it retires
  * @property {string} [column] the poster column it is in (the first of two for a tile across them)
+ * @property {string} [focus] what it is about, where its name alone would mislead (shown for a next step)
+ * @property {string[]} [columns] every poster column it is in (two for a tile across the line between them)
  */
 
 /**
@@ -233,6 +235,51 @@ export function planPath({ certs, nextSteps, plan, held, shown = () => true }) {
       into.some((edge) => !inPlan(edge.from))
     )
       into = into.filter((edge) => inPlan(edge.from));
+    // The diagram's rule: a certification the plan reaches through a certification of its own at the
+    // first level above Fundamentals (AZ-700 through AZ-104, from AZ-900) takes its arrow from that
+    // one, not also from the Fundamentals certification that leads to both. A direct next step of the
+    // Fundamentals certification keeps its arrow (AI-901 to AI-103, AI-200 and AI-300, which list each
+    // other but are peers, not a climb).
+    const climb = into.filter(
+      (edge) => inPlan(edge.from) && levelOf(certs, edge.from) > 0,
+    );
+    if (climb.length)
+      into = into.filter(
+        (edge) =>
+          levelOf(certs, edge.from) > 0 ||
+          edge.direct ||
+          !climb.some((up) =>
+            candidates.some(
+              (step) =>
+                step.from === edge.from && step.to === up.from && step.direct,
+            ),
+          ),
+      );
+    // A specialty certification (AZ-140) is an add-on that hangs from the certification above, as in
+    // the diagram, not from the sibling beside it (AZ-802): of the certifications of the plan that lead
+    // to it, only the one the climb itself goes through.
+    const climbedNode = (slug) =>
+      candidates.some(
+        (step) =>
+          step.direct &&
+          step.to === slug &&
+          levelOf(certs, step.from) < levelOf(certs, slug),
+      );
+    if (certs.get(target)?.tier === "specialty") {
+      const hosts = into.filter(
+        (edge) => inPlan(edge.from) && climbedNode(edge.from),
+      );
+      if (hosts.length)
+        into = into.filter(
+          (edge) =>
+            climbedNode(edge.from) ||
+            !hosts.some((host) =>
+              candidates.some(
+                (step) => step.from === host.from && step.to === edge.from,
+              ),
+            ),
+        );
+    }
     const best = Math.max(...into.map(score));
     let kept = into.filter((edge) => score(edge) === best);
     if (!kept[0].direct) {
@@ -240,6 +287,17 @@ export function planPath({ certs, nextSteps, plan, held, shown = () => true }) {
         ...kept.map((edge) => levelOf(certs, edge.from)),
       );
       kept = kept.filter((edge) => levelOf(certs, edge.from) === closest);
+      // Of equals (AZ-104 and AZ-802 both list AZ-700), the one the climb itself goes through: a direct
+      // next step of what the plan starts from, as in the diagram.
+      const climbed = kept.filter((edge) =>
+        candidates.some(
+          (step) =>
+            step.direct &&
+            step.to === edge.from &&
+            levelOf(certs, step.from) < levelOf(certs, edge.from),
+        ),
+      );
+      if (climbed.length) kept = climbed;
     }
     for (const edge of kept) {
       const key = `${edge.from}>${edge.to}`;
@@ -573,7 +631,7 @@ const inflate = (box) => ({
  * @param {{left: number, top: number, right: number, bottom: number}} tileTo
  * @param {{left: number, right: number}} [cell] the cell of the tiles, which a line does not leave
  * @param {{left: number, top: number, right: number, bottom: number}[]} [others] tiles beside them
- * @param {{skipRight?: boolean, lane?: number, side?: "left" | "right", avoid?: [number, number][][]}} [options] `skipRight`: an arrow down its column past
+ * @param {{skipRight?: boolean, lane?: number, side?: "left" | "right", keepSide?: boolean, avoid?: [number, number][][]}} [options] `skipRight`: an arrow down its column past
  *   a whole stack of other tiles into a lower row runs down the right of the tiles, clear of the
  *   arrows into them; `lane`: 1 runs the arrow a lane further out than 0 (a plan's solid arrows
  *   beside its dashed suggestions, never on top of them, crossing them once); `side`: "right" runs
@@ -589,22 +647,34 @@ export function routePoints(
   options = {},
 ) {
   const simple = simpleRoute(tileFrom, tileTo, cell, others, options);
-  // The short route when it crosses no tile; otherwise a way round the tiles (a plan's path
-  // between two areas, DP-600 to PL-300, would run through the columns between them).
+  // The short route when it crosses no tile; otherwise the same route down the other side of the
+  // tiles (a plan's arrows go down the right, its suggestions down the left, and where that side is
+  // blocked by a tile in the gutter the other side is free); otherwise a way round the tiles (a
+  // plan's path between two areas, DP-600 to PL-300, would run through the columns between them).
   const blocks = others.map(inflate);
-  const crosses = simple.some((point, index) => {
-    if (!index) return false;
-    const [ax, ay] = simple[index - 1];
-    const [bx, by] = point;
-    return blocks.some(
-      (box) =>
-        Math.max(ax, bx) > box.left + 1 &&
-        Math.min(ax, bx) < box.right - 1 &&
-        Math.max(ay, by) > box.top + 1 &&
-        Math.min(ay, by) < box.bottom - 1,
-    );
-  });
-  if (!crosses) return simple;
+  const crosses = (points) =>
+    points.some((point, index) => {
+      if (!index) return false;
+      const [ax, ay] = points[index - 1];
+      const [bx, by] = point;
+      return blocks.some(
+        (box) =>
+          Math.max(ax, bx) > box.left + 1 &&
+          Math.min(ax, bx) < box.right - 1 &&
+          Math.max(ay, by) > box.top + 1 &&
+          Math.min(ay, by) < box.bottom - 1,
+      );
+    });
+  if (!crosses(simple)) return simple;
+  if (options.side && !options.keepSide) {
+    const other = simpleRoute(tileFrom, tileTo, cell, others, {
+      ...options,
+      side: options.side === "right" ? "left" : "right",
+      skipRight: options.side === "right" ? false : options.skipRight,
+      lane: options.lane,
+    });
+    if (!crosses(other)) return other;
+  }
   return (
     gridRoute(simple, tileFrom, tileTo, blocks, options.avoid ?? []) ?? simple
   );
@@ -1355,4 +1425,59 @@ export function treeAttachments({ certs, nextSteps, tracks }) {
   for (const [index, { track, node }] of found)
     if (!found.has(track)) result.set(index, { track, node });
   return result;
+}
+
+/**
+ * The line that ties a next step to the certification it follows, and says only what the data
+ * supports: "builds on" only for a direct next step in the same poster column that is a level up
+ * (AI-901 then AI-103, not AI-901 then DP-420 or an adjacent AI-200); "pairs well with" for the
+ * same level; a step into another poster column says which two areas it joins. What a step needs
+ * first (relation "requires") is written elsewhere, from its prerequisites.
+ * @param {object} input
+ * @param {"requires" | "up" | "same" | "other"} input.relation how the step stands to `from` (planTree)
+ * @param {boolean} input.direct the roadmap lists it as a direct next step (not "adjacent")
+ * @param {string} input.from slug of the certification the step follows
+ * @param {string} input.to slug of the step
+ * @param {Map<string, PlanCert>} input.certs
+ * @param {(columnId: string) => string} input.columnName the poster's name of a column
+ * @returns {string}
+ */
+export function stepContext({ relation, direct, from, to, certs, columnName }) {
+  if (relation === "requires") return "";
+  const a = certs.get(from);
+  const b = certs.get(to);
+  if (!a || !b) return "";
+  const codes = a.exams.join(", ");
+  const columnsOf = (cert) =>
+    cert.columns?.length ? cert.columns : cert.column ? [cert.column] : [];
+  const here = columnsOf(a);
+  const there = columnsOf(b);
+  // Without the poster columns nothing can be said about the areas: only that the roadmap links them.
+  if (!here.length || !there.length) return `Related to ${codes}.`;
+  if (!here.some((id) => there.includes(id)))
+    return `Takes you from ${columnName(here[0])} across to ${columnName(there[0])}.`;
+  if (relation === "up")
+    return direct
+      ? `Builds on ${codes}.`
+      : `Related to ${codes}, but not a direct next step.`;
+  if (relation === "same")
+    return direct
+      ? `Pairs well with ${codes}, at the same level.`
+      : `Related to ${codes}, at the same level.`;
+  return `Often added after ${codes} to broaden your skills.`;
+}
+
+/**
+ * The rule printed in a step's "Certification prerequisites" dropdown: what is needed, and that it
+ * must be active (a certification that has expired no longer counts).
+ * @param {number} count how many certifications the step accepts
+ * @param {boolean} all true for a certification earned by collecting all of them
+ * @returns {string}
+ */
+export function prerequisiteNote(count, all) {
+  if (count <= 1)
+    return "This certification must be active for you to earn this certification.";
+  return all
+    ? "All of these certifications must be active for you to earn this certification."
+    : "At least one of these certifications must be active for you to earn this certification.";
 }
