@@ -2085,7 +2085,7 @@ test("the PDFs and pages the guide, prepare and voucher pages quote are on the l
     "https://learn.microsoft.com/credentials/certifications/college-credit",
     "https://aka.ms/MVTD_FAQ_EN",
     "https://aka.ms/TrainCertPoster",
-    "https://yes-aiskills.co.za/",
+    "https://yes-academy.org/",
     "https://eu2.mindhub.com/exam-replay",
   ]) {
     assert.ok(urls.has(wanted), `${wanted} is watched`);
@@ -2106,7 +2106,7 @@ test("the PDFs and pages the guide, prepare and voucher pages quote are on the l
 test("every link to a program host in the guide, prepare and voucher pages is watched, or named here with the reason it is not", () => {
   // Pages of these hosts are always programme facts; a new link without a watch is a gap.
   const programHost =
-    /^(certweeks\.fastlane\.net|yes-aiskills\.co\.za|learn\.microsoft\.com\/credentials\/(support|certifications)\/)/;
+    /^(certweeks\.fastlane\.net|yes-aiskills\.co\.za|yes-academy\.org|learn\.microsoft\.com\/credentials\/(support|certifications)\/)/;
   const excluded = new Map([
     [
       "learn.microsoft.com/credentials/support/retired-certification-exams",
