@@ -42,6 +42,65 @@ type PlanCert = {
   columns: string[];
 };
 
+// Dragging with the mouse moves a box that scrolls sideways, like the plan diagram, instead of
+// selecting the text under the pointer. Links, buttons and the like keep their own clicks, and
+// the click that ends a drag does nothing.
+function dragToScroll(box: HTMLElement) {
+  let drag: {
+    x: number;
+    y: number;
+    left: number;
+    top: number;
+    moved: boolean;
+  } | null = null;
+  box.addEventListener("pointerdown", (event) => {
+    if (
+      event.pointerType !== "mouse" ||
+      event.button !== 0 ||
+      (event.target as HTMLElement).closest(
+        "a, button, input, select, label, summary, textarea",
+      ) ||
+      (box.scrollWidth <= box.clientWidth &&
+        box.scrollHeight <= box.clientHeight)
+    )
+      return;
+    drag = {
+      x: event.clientX,
+      y: event.clientY,
+      left: box.scrollLeft,
+      top: box.scrollTop,
+      moved: false,
+    };
+  });
+  box.addEventListener("selectstart", (event) => {
+    if (drag) event.preventDefault();
+  });
+  window.addEventListener("pointermove", (event) => {
+    if (!drag) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      box.classList.add("is-dragging-scroll");
+      window.getSelection()?.removeAllRanges();
+    }
+    box.scrollLeft = drag.left - dx;
+    box.scrollTop = drag.top - dy;
+  });
+  window.addEventListener("pointerup", () => {
+    if (!drag) return;
+    if (drag.moved) {
+      box.addEventListener("click", (event) => event.stopPropagation(), {
+        capture: true,
+        once: true,
+      });
+      setTimeout(() => box.classList.remove("is-dragging-scroll"), 0);
+    }
+    drag = null;
+  });
+}
+
 function setUpPoster(root: HTMLElement) {
   const toolbar = root.querySelector<HTMLElement>("[data-poster-toolbar]");
   const poster = root.querySelector<HTMLElement>(".cert-poster");
@@ -1708,6 +1767,7 @@ function setUpPoster(root: HTMLElement) {
     const treeScroll = document.createElement("div");
     treeScroll.className = "cert-tree-scroll";
     treeScroll.append(forest);
+    dragToScroll(treeScroll);
     tree.replaceChildren(...(tracks.length ? [treeScroll] : []));
     markPrerequisites(tree, acceptedPrerequisites, codesText);
     applyNextView();
@@ -3212,6 +3272,9 @@ function setUpPoster(root: HTMLElement) {
       moved: false,
     };
   });
+  (scroller ?? root).addEventListener("selectstart", (event) => {
+    if (pan) event.preventDefault();
+  });
   window.addEventListener("pointermove", (event) => {
     if (!pan) return;
     const dx = event.clientX - pan.x;
@@ -3220,6 +3283,7 @@ function setUpPoster(root: HTMLElement) {
     if (!pan.moved) {
       pan.moved = true;
       root.classList.add("is-panning");
+      window.getSelection()?.removeAllRanges();
       clearHover();
     }
     event.preventDefault();

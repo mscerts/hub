@@ -1,0 +1,1471 @@
+{
+ "_readme": "Reviewed vocabulary of the product pills. products = products and tools, technologies = general technologies (a separate group under it). A pill is shown for an exam when its latest local study guide mentions the name or one of its aliases: exact, case-sensitive, whole words, the longest name first, so 'Microsoft Defender XDR' does not also count 'Microsoft Defender'. aliases fold into the canonical name. ignore = capitalised words that are not products (reported otherwise). Edit this file by hand; build-model.mjs writes the names it did not recognise to products-unmatched.txt.",
+ "products": [
+  {
+   "name": "Azure Resource Manager",
+   "aliases": [
+    "Azure Resource Manager ARM",
+    "ARM"
+   ]
+  },
+  {
+   "name": "Azure Monitor",
+   "aliases": [
+    "Azure Monitor Insights"
+   ]
+  },
+  {
+   "name": "Log Analytics"
+  },
+  {
+   "name": "Application Insights",
+   "aliases": [
+    "Azure Monitor Application Insights"
+   ]
+  },
+  {
+   "name": "Azure Key Vault",
+   "aliases": [
+    "Key Vault"
+   ]
+  },
+  {
+   "name": "Azure Policy"
+  },
+  {
+   "name": "Azure Advisor"
+  },
+  {
+   "name": "Azure Bastion"
+  },
+  {
+   "name": "Azure Arc"
+  },
+  {
+   "name": "Azure Migrate"
+  },
+  {
+   "name": "Azure Automation"
+  },
+  {
+   "name": "Azure Machine Configuration"
+  },
+  {
+   "name": "Azure Local"
+  },
+  {
+   "name": "Azure Virtual Desktop",
+   "aliases": [
+    "Azure Virtual Desktop Insights"
+   ]
+  },
+  {
+   "name": "Azure Center for SAP solutions",
+   "aliases": [
+    "Azure Center for SAP"
+   ]
+  },
+  {
+   "name": "Azure Monitor for SAP solutions",
+   "aliases": [
+    "Azure Monitor for SAP"
+   ]
+  },
+  {
+   "name": "Azure NetApp Files"
+  },
+  {
+   "name": "Azure Savings Plans"
+  },
+  {
+   "name": "Azure Compute Gallery"
+  },
+  {
+   "name": "Azure VM Image Builder"
+  },
+  {
+   "name": "Azure Deployment Environments"
+  },
+  {
+   "name": "Azure App Service",
+   "aliases": [
+    "App Service",
+    "Azure App Service Web Apps",
+    "Azure App Service Web App",
+    "Azure Web Apps"
+   ]
+  },
+  {
+   "name": "Azure Functions",
+   "aliases": [
+    "Azure Function"
+   ]
+  },
+  {
+   "name": "Azure Container Instances"
+  },
+  {
+   "name": "Azure Container Apps"
+  },
+  {
+   "name": "Azure Container Registry",
+   "aliases": [
+    "Azure Container Registry Tasks"
+   ]
+  },
+  {
+   "name": "Azure Kubernetes Service",
+   "aliases": [
+    "Azure Kubernetes Service AKS",
+    "AKS"
+   ]
+  },
+  {
+   "name": "Azure Virtual Machines",
+   "aliases": [
+    "Azure VM",
+    "Azure VMs",
+    "Azure Virtual Machine"
+   ]
+  },
+  {
+   "name": "Azure Virtual Machine Scale Sets"
+  },
+  {
+   "name": "Azure Service Health"
+  },
+  {
+   "name": "Azure SRE Agent"
+  },
+  {
+   "name": "Azure Copilot Observability Agent"
+  },
+  {
+   "name": "Azure Connected Machine Agent"
+  },
+  {
+   "name": "Azure App Configuration"
+  },
+  {
+   "name": "Azure Managed Redis"
+  },
+  {
+   "name": "Azure Cache for Redis"
+  },
+  {
+   "name": "Azure Storage",
+   "aliases": [
+    "Azure Storage accounts"
+   ]
+  },
+  {
+   "name": "Azure Blob Storage",
+   "aliases": [
+    "Azure Blob"
+   ]
+  },
+  {
+   "name": "Azure Files",
+   "aliases": [
+    "Azure File Shares"
+   ]
+  },
+  {
+   "name": "Azure File Sync"
+  },
+  {
+   "name": "Azure Queue Storage"
+  },
+  {
+   "name": "Azure Table Storage",
+   "aliases": [
+    "Azure Table"
+   ]
+  },
+  {
+   "name": "Azure Backup",
+   "aliases": [
+    "Azure Backup Server"
+   ]
+  },
+  {
+   "name": "Azure Recovery Services Vault"
+  },
+  {
+   "name": "Azure Site Recovery"
+  },
+  {
+   "name": "Azure Storage Explorer"
+  },
+  {
+   "name": "AzCopy"
+  },
+  {
+   "name": "Azure Virtual Network",
+   "aliases": [
+    "Azure virtual network"
+   ]
+  },
+  {
+   "name": "Azure Virtual Network Manager"
+  },
+  {
+   "name": "Azure Virtual WAN",
+   "aliases": [
+    "Virtual WAN"
+   ]
+  },
+  {
+   "name": "Azure Firewall"
+  },
+  {
+   "name": "Azure Application Gateway"
+  },
+  {
+   "name": "Azure Front Door"
+  },
+  {
+   "name": "Azure Load Balancer"
+  },
+  {
+   "name": "Azure Traffic Manager"
+  },
+  {
+   "name": "Azure DNS"
+  },
+  {
+   "name": "Azure DNS Private Resolver"
+  },
+  {
+   "name": "Azure Private Link",
+   "aliases": [
+    "Private Link"
+   ]
+  },
+  {
+   "name": "Azure ExpressRoute",
+   "aliases": [
+    "ExpressRoute"
+   ]
+  },
+  {
+   "name": "Azure NAT Gateway"
+  },
+  {
+   "name": "Azure Network Watcher"
+  },
+  {
+   "name": "Azure Route Server"
+  },
+  {
+   "name": "Azure DDoS Protection",
+   "aliases": [
+    "Azure DDoS Protection Standard"
+   ]
+  },
+  {
+   "name": "Azure VPN Gateway",
+   "aliases": [
+    "VPN Gateway"
+   ]
+  },
+  {
+   "name": "Azure Relay"
+  },
+  {
+   "name": "Azure Extended Network"
+  },
+  {
+   "name": "Azure Cosmos DB",
+   "aliases": [
+    "Cosmos DB"
+   ]
+  },
+  {
+   "name": "Azure SQL Database"
+  },
+  {
+   "name": "Azure SQL Managed Instance"
+  },
+  {
+   "name": "Azure SQL"
+  },
+  {
+   "name": "Azure Database for PostgreSQL"
+  },
+  {
+   "name": "Azure Data Factory"
+  },
+  {
+   "name": "Azure Databricks",
+   "aliases": [
+    "Databricks"
+   ]
+  },
+  {
+   "name": "Azure Synapse Analytics",
+   "aliases": [
+    "Synapse",
+    "Synapse Spark"
+   ]
+  },
+  {
+   "name": "Azure Event Hubs",
+   "aliases": [
+    "Azure Event Hub"
+   ]
+  },
+  {
+   "name": "Azure Event Grid"
+  },
+  {
+   "name": "Azure Service Bus"
+  },
+  {
+   "name": "Azure Logic Apps"
+  },
+  {
+   "name": "Azure API Management"
+  },
+  {
+   "name": "Azure Machine Learning"
+  },
+  {
+   "name": "Azure OpenAI",
+   "aliases": [
+    "Azure OpenAI in Foundry Models"
+   ]
+  },
+  {
+   "name": "Azure AI Search"
+  },
+  {
+   "name": "Azure AI Vision",
+   "aliases": [
+    "Azure Vision in Foundry Tools"
+   ]
+  },
+  {
+   "name": "Azure AI Language"
+  },
+  {
+   "name": "Azure AI Speech",
+   "aliases": [
+    "Azure Speech in Foundry Tools"
+   ]
+  },
+  {
+   "name": "Azure AI Face"
+  },
+  {
+   "name": "Azure AI Video Indexer"
+  },
+  {
+   "name": "Azure Content Understanding",
+   "aliases": [
+    "Content Understanding",
+    "Azure Content Understanding in Foundry Tools"
+   ]
+  },
+  {
+   "name": "Microsoft Foundry",
+   "aliases": [
+    "Azure AI Foundry"
+   ]
+  },
+  {
+   "name": "Foundry Tools",
+   "aliases": [
+    "Microsoft Foundry Tools"
+   ]
+  },
+  {
+   "name": "Microsoft Foundry Agent Service",
+   "aliases": [
+    "Microsoft Foundry Agents Service",
+    "Foundry Agent Service"
+   ]
+  },
+  {
+   "name": "Microsoft Foundry SDK"
+  },
+  {
+   "name": "Microsoft Agent Framework"
+  },
+  {
+   "name": "Microsoft Fabric",
+   "aliases": [
+    "Fabric"
+   ]
+  },
+  {
+   "name": "OneLake"
+  },
+  {
+   "name": "Microsoft SQL Server",
+   "aliases": [
+    "SQL Server"
+   ]
+  },
+  {
+   "name": "MLflow"
+  },
+  {
+   "name": "Azure DevOps"
+  },
+  {
+   "name": "Azure Pipelines"
+  },
+  {
+   "name": "Azure Repos"
+  },
+  {
+   "name": "Azure Boards"
+  },
+  {
+   "name": "Azure Artifacts"
+  },
+  {
+   "name": "Azure Test Plans"
+  },
+  {
+   "name": "Azure CLI"
+  },
+  {
+   "name": "Azure PowerShell"
+  },
+  {
+   "name": "PowerShell"
+  },
+  {
+   "name": "Bicep"
+  },
+  {
+   "name": "Terraform"
+  },
+  {
+   "name": "Docker"
+  },
+  {
+   "name": "Kubernetes"
+  },
+  {
+   "name": "Git"
+  },
+  {
+   "name": "Visual Studio"
+  },
+  {
+   "name": "Visual Studio Code",
+   "aliases": [
+    "VS Code"
+   ]
+  },
+  {
+   "name": "Windows Admin Center"
+  },
+  {
+   "name": "GitHub"
+  },
+  {
+   "name": "GitHub Actions"
+  },
+  {
+   "name": "GitHub Copilot",
+   "aliases": [
+    "GitHub Copilot CLI"
+   ]
+  },
+  {
+   "name": "GitHub Advanced Security",
+   "aliases": [
+    "GitHub Advanced Security GHAS",
+    "GitHub Secret Protection",
+    "GitHub Security Suites",
+    "GHAS"
+   ]
+  },
+  {
+   "name": "GitHub Enterprise",
+   "aliases": [
+    "GitHub Enterprise Cloud"
+   ]
+  },
+  {
+   "name": "GitHub Packages"
+  },
+  {
+   "name": "GitHub Issues"
+  },
+  {
+   "name": "GitHub Marketplace"
+  },
+  {
+   "name": "GitHub Agentic Workflows"
+  },
+  {
+   "name": "GitHub MCP"
+  },
+  {
+   "name": "GitHub Projects"
+  },
+  {
+   "name": "CodeQL"
+  },
+  {
+   "name": "Dependabot"
+  },
+  {
+   "name": "Windows Server",
+   "aliases": [
+    "Windows Servers"
+   ]
+  },
+  {
+   "name": "Hyper-V"
+  },
+  {
+   "name": "Active Directory Domain Services",
+   "aliases": [
+    "AD DS"
+   ]
+  },
+  {
+   "name": "Active Directory"
+  },
+  {
+   "name": "Group Policy",
+   "aliases": [
+    "Group Policies"
+   ]
+  },
+  {
+   "name": "Windows LAPS",
+   "aliases": [
+    "Windows Local Administrator Password Solution"
+   ]
+  },
+  {
+   "name": "BitLocker",
+   "aliases": [
+    "Windows BitLocker Drive Encryption"
+   ]
+  },
+  {
+   "name": "Windows Defender Application Control"
+  },
+  {
+   "name": "Windows Defender Credential Guard"
+  },
+  {
+   "name": "Windows Defender Firewall",
+   "aliases": [
+    "Windows Firewall"
+   ]
+  },
+  {
+   "name": "Windows Autopilot"
+  },
+  {
+   "name": "Windows Autopatch"
+  },
+  {
+   "name": "Windows 365",
+   "aliases": [
+    "Windows 365 Cloud PCs"
+   ]
+  },
+  {
+   "name": "Windows 11"
+  },
+  {
+   "name": "Windows Backup"
+  },
+  {
+   "name": "Windows Security"
+  },
+  {
+   "name": "Microsoft 365"
+  },
+  {
+   "name": "Microsoft 365 Apps"
+  },
+  {
+   "name": "Microsoft 365 Copilot"
+  },
+  {
+   "name": "Microsoft Copilot"
+  },
+  {
+   "name": "Copilot Studio",
+   "aliases": [
+    "Microsoft Copilot Studio"
+   ]
+  },
+  {
+   "name": "Copilot Chat",
+   "aliases": [
+    "Microsoft 365 Copilot Chat"
+   ]
+  },
+  {
+   "name": "Copilot Search",
+   "aliases": [
+    "Microsoft 365 Copilot Search"
+   ]
+  },
+  {
+   "name": "Copilot Pages"
+  },
+  {
+   "name": "Copilot Analytics"
+  },
+  {
+   "name": "Copilot Control System"
+  },
+  {
+   "name": "Copilot Cowork",
+   "aliases": [
+    "Microsoft 365 Copilot Cowork",
+    "Microsoft Copilot Cowork"
+   ]
+  },
+  {
+   "name": "Security Copilot",
+   "aliases": [
+    "Microsoft Security Copilot"
+   ]
+  },
+  {
+   "name": "Microsoft Teams",
+   "aliases": [
+    "Teams"
+   ]
+  },
+  {
+   "name": "Microsoft Teams Rooms",
+   "aliases": [
+    "Teams Rooms"
+   ]
+  },
+  {
+   "name": "Microsoft Teams Phone",
+   "aliases": [
+    "Teams Phone"
+   ]
+  },
+  {
+   "name": "Microsoft Teams Premium",
+   "aliases": [
+    "Teams Premium"
+   ]
+  },
+  {
+   "name": "Exchange Online",
+   "aliases": [
+    "Exchange"
+   ]
+  },
+  {
+   "name": "SharePoint Online",
+   "aliases": [
+    "SharePoint"
+   ]
+  },
+  {
+   "name": "SharePoint Advanced Management"
+  },
+  {
+   "name": "OneDrive"
+  },
+  {
+   "name": "Microsoft Graph"
+  },
+  {
+   "name": "Microsoft Graph PowerShell"
+  },
+  {
+   "name": "Microsoft Intune",
+   "aliases": [
+    "Intune"
+   ]
+  },
+  {
+   "name": "Intune Suite"
+  },
+  {
+   "name": "Microsoft Cloud PKI"
+  },
+  {
+   "name": "Microsoft Tunnel"
+  },
+  {
+   "name": "Microsoft Store"
+  },
+  {
+   "name": "Microsoft Excel",
+   "aliases": [
+    "Excel"
+   ]
+  },
+  {
+   "name": "Microsoft Word",
+   "aliases": [
+    "Word"
+   ]
+  },
+  {
+   "name": "Microsoft PowerPoint",
+   "aliases": [
+    "PowerPoint"
+   ]
+  },
+  {
+   "name": "Microsoft Outlook",
+   "aliases": [
+    "Outlook"
+   ]
+  },
+  {
+   "name": "Microsoft Access"
+  },
+  {
+   "name": "Microsoft OneNote",
+   "aliases": [
+    "OneNote"
+   ]
+  },
+  {
+   "name": "Microsoft Entra ID",
+   "aliases": [
+    "Microsoft Entra"
+   ]
+  },
+  {
+   "name": "Microsoft Entra Conditional Access",
+   "aliases": [
+    "Conditional Access"
+   ]
+  },
+  {
+   "name": "Microsoft Entra Privileged Identity Management",
+   "aliases": [
+    "Microsoft Entra Privileged Identity Management PIM",
+    "Privileged Identity Management",
+    "Privileged Identity Management PIM",
+    "PIM"
+   ]
+  },
+  {
+   "name": "Microsoft Entra ID Protection",
+   "aliases": [
+    "Microsoft Entra Identity Protection"
+   ]
+  },
+  {
+   "name": "Microsoft Entra Connect Sync"
+  },
+  {
+   "name": "Microsoft Entra Cloud Sync"
+  },
+  {
+   "name": "Microsoft Entra Connect Health"
+  },
+  {
+   "name": "Microsoft Entra Private Access"
+  },
+  {
+   "name": "Microsoft Entra Agent ID",
+   "aliases": [
+    "Entra Agent ID"
+   ]
+  },
+  {
+   "name": "Microsoft Entra Domain Services"
+  },
+  {
+   "name": "Microsoft Defender XDR",
+   "aliases": [
+    "Defender XDR"
+   ]
+  },
+  {
+   "name": "Microsoft Defender for Endpoint",
+   "aliases": [
+    "Defender for Endpoint"
+   ]
+  },
+  {
+   "name": "Microsoft Defender for Cloud",
+   "aliases": [
+    "Defender for Cloud"
+   ]
+  },
+  {
+   "name": "Microsoft Defender for Cloud Apps",
+   "aliases": [
+    "Defender for Cloud Apps"
+   ]
+  },
+  {
+   "name": "Microsoft Defender for Office 365",
+   "aliases": [
+    "Defender for Office 365"
+   ]
+  },
+  {
+   "name": "Microsoft Defender for Identity",
+   "aliases": [
+    "Defender for Identity"
+   ]
+  },
+  {
+   "name": "Microsoft Defender Vulnerability Management"
+  },
+  {
+   "name": "Microsoft Defender Threat Intelligence"
+  },
+  {
+   "name": "Microsoft Defender SmartScreen"
+  },
+  {
+   "name": "Microsoft Defender"
+  },
+  {
+   "name": "Microsoft Sentinel",
+   "aliases": [
+    "Microsoft Sentinel SIEM"
+   ]
+  },
+  {
+   "name": "Microsoft Purview",
+   "aliases": [
+    "Purview"
+   ]
+  },
+  {
+   "name": "Microsoft Purview Audit"
+  },
+  {
+   "name": "Microsoft Purview Information Protection"
+  },
+  {
+   "name": "Microsoft Purview Compliance Manager",
+   "aliases": [
+    "Compliance Manager"
+   ]
+  },
+  {
+   "name": "Microsoft Purview DLP"
+  },
+  {
+   "name": "Microsoft Purview Information Barriers"
+  },
+  {
+   "name": "Insider Risk Management",
+   "aliases": [
+    "Microsoft Purview Insider Risk Management"
+   ]
+  },
+  {
+   "name": "Microsoft Purview eDiscovery",
+   "aliases": [
+    "eDiscovery"
+   ]
+  },
+  {
+   "name": "Microsoft Secure Score"
+  },
+  {
+   "name": "DSPM for AI"
+  },
+  {
+   "name": "Microsoft Power Platform",
+   "aliases": [
+    "Power Platform"
+   ]
+  },
+  {
+   "name": "Power Apps",
+   "aliases": [
+    "Microsoft Power Apps"
+   ]
+  },
+  {
+   "name": "Power Automate",
+   "aliases": [
+    "Microsoft Power Automate"
+   ]
+  },
+  {
+   "name": "Power Pages",
+   "aliases": [
+    "Microsoft Power Pages"
+   ]
+  },
+  {
+   "name": "Power BI",
+   "aliases": [
+    "Power BI Desktop"
+   ]
+  },
+  {
+   "name": "Dataverse",
+   "aliases": [
+    "Microsoft Dataverse"
+   ]
+  },
+  {
+   "name": "Power Fx"
+  },
+  {
+   "name": "Microsoft Power Platform CLI",
+   "aliases": [
+    "Power Platform CLI"
+   ]
+  },
+  {
+   "name": "Plug-in Registration Tool"
+  },
+  {
+   "name": "Dataverse Web API"
+  },
+  {
+   "name": "AI Builder"
+  },
+  {
+   "name": "Dynamics 365",
+   "aliases": [
+    "Microsoft Dynamics 365"
+   ]
+  },
+  {
+   "name": "Dynamics 365 Sales"
+  },
+  {
+   "name": "Dynamics 365 Customer Service"
+  },
+  {
+   "name": "Dynamics 365 Customer Insights"
+  },
+  {
+   "name": "Dynamics 365 Contact Center",
+   "aliases": [
+    "Microsoft Dynamics 365 Contact Center"
+   ]
+  },
+  {
+   "name": "Dynamics 365 Field Service"
+  },
+  {
+   "name": "Dynamics 365 Finance"
+  },
+  {
+   "name": "Dynamics 365 Supply Chain Management"
+  },
+  {
+   "name": "Dynamics 365 Business Central",
+   "aliases": [
+    "Business Central"
+   ]
+  },
+  {
+   "name": "KQL",
+   "aliases": [
+    "Kusto Query Language"
+   ]
+  },
+  {
+   "name": "DAX",
+   "aliases": [
+    "Data Analysis Expressions"
+   ]
+  },
+  {
+   "name": "Azure Translator",
+   "aliases": [
+    "Azure AI Translator"
+   ]
+  },
+  {
+   "name": "Azure Web Application Firewall",
+   "aliases": [
+    "Azure Web Application Firewall WAF",
+    "Web Application Firewall"
+   ]
+  },
+  {
+   "name": "Microsoft Purview Data Security Posture Management",
+   "aliases": [
+    "Data Security Posture Management",
+    "Data Security Posture Management DSPM"
+   ]
+  },
+  {
+   "name": "Microsoft Defender for Servers",
+   "aliases": [
+    "Defender for Servers"
+   ]
+  },
+  {
+   "name": "Microsoft Cloud Security Benchmark",
+   "aliases": [
+    "Microsoft Cloud Security Benchmark MCSB"
+   ]
+  },
+  {
+   "name": "Microsoft Security Exposure Management"
+  },
+  {
+   "name": "Microsoft Defender External Attack Surface Management",
+   "aliases": [
+    "External Attack Surface Management",
+    "External Attack Surface Management EASM",
+    "Defender EASM"
+   ]
+  },
+  {
+   "name": "Microsoft Marketplace"
+  },
+  {
+   "name": "Microsoft Copilot Service",
+   "aliases": [
+    "Copilot Service"
+   ]
+  },
+  {
+   "name": "Azure Cloud Shell"
+  },
+  {
+   "name": "Azure Data Box"
+  },
+  {
+   "name": "Azure Update Manager"
+  },
+  {
+   "name": "Azure Network Adapter"
+  },
+  {
+   "name": "Azure Disk Encryption",
+   "aliases": [
+    "Azure Disk Encryption ADE"
+   ]
+  },
+  {
+   "name": "VM Insights"
+  },
+  {
+   "name": "Power Query"
+  },
+  {
+   "name": "Microsoft Agent 365"
+  },
+  {
+   "name": "Work IQ"
+  },
+  {
+   "name": "Foundry IQ"
+  },
+  {
+   "name": "Windows Hello for Business"
+  },
+  {
+   "name": "Windows Update"
+  },
+  {
+   "name": "Microsoft Search"
+  },
+  {
+   "name": "Viva Engage"
+  },
+  {
+   "name": "Microsoft Stream"
+  },
+  {
+   "name": "Microsoft Threat Intelligence"
+  },
+  {
+   "name": "Microsoft Service Trust Portal"
+  },
+  {
+   "name": "Office Deployment Tool"
+  },
+  {
+   "name": "FSLogix"
+  },
+  {
+   "name": "Microsoft Defender for Containers",
+   "aliases": [
+    "Defender for Containers"
+   ]
+  },
+  {
+   "name": "Microsoft Defender for Databases",
+   "aliases": [
+    "Defender for Databases"
+   ]
+  },
+  {
+   "name": "Microsoft Defender for Storage",
+   "aliases": [
+    "Defender for Storage"
+   ]
+  },
+  {
+   "name": "Azure AI Document Intelligence",
+   "aliases": [
+    "Azure Document Intelligence"
+   ]
+  },
+  {
+   "name": "Microsoft Defender Cloud Security Posture Management",
+   "aliases": [
+    "Defender Cloud Security Posture Management Defender CSPM",
+    "Defender CSPM"
+   ]
+  },
+  {
+   "name": "Foundry Models",
+   "aliases": [
+    "Microsoft Foundry Models"
+   ]
+  },
+  {
+   "name": "GitHub Enterprise Server",
+   "aliases": [
+    "GHES"
+   ]
+  },
+  {
+   "name": "SAP HANA",
+   "aliases": [
+    "SAP High-performance Analytic Appliance HANA",
+    "HANA"
+   ]
+  },
+  {
+   "name": "SAP NetWeaver"
+  },
+  {
+   "name": "SAP Deployment Automation Framework"
+  },
+  {
+   "name": "SAP Landscape Management",
+   "aliases": [
+    "SAP Landscape Management LaMa"
+   ]
+  },
+  {
+   "name": "Copilot"
+  },
+  {
+   "name": "Foundry"
+  },
+  {
+   "name": "Microsoft Entra Internet Access"
+  },
+  {
+   "name": "GitHub Spark",
+   "aliases": [
+    "Spark"
+   ],
+   "only": [
+    "GH"
+   ]
+  }
+ ],
+ "technologies": [
+  {
+   "name": "DNS"
+  },
+  {
+   "name": "DHCP"
+  },
+  {
+   "name": "TLS",
+   "aliases": [
+    "Transport Layer Security"
+   ]
+  },
+  {
+   "name": "VPN"
+  },
+  {
+   "name": "OAuth"
+  },
+  {
+   "name": "SSO"
+  },
+  {
+   "name": "MFA"
+  },
+  {
+   "name": "RBAC",
+   "aliases": [
+    "Azure role-based access control",
+    "Azure Role Based Access Control"
+   ]
+  },
+  {
+   "name": "JSON"
+  },
+  {
+   "name": "YAML"
+  },
+  {
+   "name": "HTML"
+  },
+  {
+   "name": "REST",
+   "aliases": [
+    "REST APIs",
+    "RESTful Web APIs"
+   ]
+  },
+  {
+   "name": "API",
+   "aliases": [
+    "APIs"
+   ]
+  },
+  {
+   "name": "SDK",
+   "aliases": [
+    "SDKs"
+   ]
+  },
+  {
+   "name": "MCP",
+   "aliases": [
+    "Model Context Protocol"
+   ]
+  },
+  {
+   "name": "RAG"
+  },
+  {
+   "name": "ALM"
+  },
+  {
+   "name": "CI/CD"
+  },
+  {
+   "name": "IaC"
+  },
+  {
+   "name": "DevOps"
+  },
+  {
+   "name": "Zero Trust"
+  },
+  {
+   "name": "DLP"
+  },
+  {
+   "name": "Responsible AI"
+  },
+  {
+   "name": "OCR"
+  },
+  {
+   "name": "Python"
+  },
+  {
+   "name": "C#"
+  },
+  {
+   "name": "JavaScript"
+  },
+  {
+   "name": "TypeScript"
+  },
+  {
+   "name": "Linux"
+  },
+  {
+   "name": "SQL"
+  },
+  {
+   "name": "T-SQL"
+  },
+  {
+   "name": "Spark",
+   "aliases": [
+    "Apache Spark"
+   ],
+   "except": [
+    "GH"
+   ]
+  },
+  {
+   "name": "Azure Well-Architected Framework"
+  },
+  {
+   "name": "SAML"
+  },
+  {
+   "name": "SCIM"
+  },
+  {
+   "name": "OpenID Connect",
+   "aliases": [
+    "OIDC"
+   ]
+  },
+  {
+   "name": "RADIUS"
+  },
+  {
+   "name": "SMB",
+   "aliases": [
+    "Server Message Block SMB",
+    "Server Message Block"
+   ]
+  },
+  {
+   "name": "NSG",
+   "aliases": [
+    "NSGs"
+   ]
+  },
+  {
+   "name": "NAT",
+   "aliases": [
+    "SNAT"
+   ]
+  },
+  {
+   "name": "PKI"
+  },
+  {
+   "name": "SSH",
+   "aliases": [
+    "Secure Shell SSH",
+    "Secure Shell"
+   ]
+  },
+  {
+   "name": "SIP",
+   "aliases": [
+    "Session Initiation Protocol SIP",
+    "Session Initiation Protocol"
+   ]
+  },
+  {
+   "name": "SBOM"
+  },
+  {
+   "name": "SIEM"
+  },
+  {
+   "name": "SOAR"
+  },
+  {
+   "name": "EDR",
+   "aliases": [
+    "Endpoint Detection and Response EDR",
+    "Endpoint Detection and Response"
+   ]
+  },
+  {
+   "name": "XDR"
+  },
+  {
+   "name": "MITRE ATT&CK",
+   "aliases": [
+    "MITRE"
+   ]
+  },
+  {
+   "name": "DNSSEC"
+  },
+  {
+   "name": "TDE",
+   "aliases": [
+    "Transparent Data Encryption TDE",
+    "Transparent Data Encryption"
+   ]
+  },
+  {
+   "name": "RLS",
+   "aliases": [
+    "Row-Level Security RLS",
+    "Row-Level Security"
+   ]
+  },
+  {
+   "name": "RDP",
+   "aliases": [
+    "Remote Desktop Protocol RDP",
+    "Remote Desktop Protocol"
+   ]
+  },
+  {
+   "name": "PSTN"
+  },
+  {
+   "name": "QUIC"
+  },
+  {
+   "name": "IKE"
+  },
+  {
+   "name": "SARIF"
+  },
+  {
+   "name": "SLSA"
+  },
+  {
+   "name": "CVE"
+  },
+  {
+   "name": "CWE"
+  },
+  {
+   "name": "EPSS"
+  },
+  {
+   "name": "XML"
+  },
+  {
+   "name": "XMLA"
+  },
+  {
+   "name": "ABAC"
+  },
+  {
+   "name": "NTFS"
+  },
+  {
+   "name": "ReFS"
+  },
+  {
+   "name": "KEDA"
+  }
+ ],
+ "ignore": [
+  "Azure Administrator Associate",
+  "Azure Data Engineer Associate",
+  "Azure Data Fundamentals",
+  "Azure Database Administrator Associate",
+  "Microsoft Certified",
+  "Microsoft Learn",
+  "Microsoft Docs",
+  "Microsoft Q&A",
+  "Microsoft Tech Community",
+  "Microsoft Dynamics Community",
+  "Microsoft Services",
+  "Azure You",
+  "Azure Your",
+  "AI You",
+  "GA The",
+  "NOTE Most",
+  "NOTE The",
+  "RISE with SAP You",
+  "DEFAULT",
+  "Tailor AI-powered",
+  "Azure PaaS",
+  "Azure-managed",
+  "Azure-specific"
+ ]
+}

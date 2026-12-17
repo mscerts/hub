@@ -1,0 +1,1580 @@
+{
+  "_readme": "One relationship per pair of tiles, hand-edited. tier: direct = recommended by default, related = also recommended to someone interested in the path named in interest. text is shown on the line and in the panel. from/to are certification slugs; pair is only a label for reading. Delete review once checked. rank orders the direct steps of a tile (1 first). after (exam codes) says what is recommended first: the connection stays, it is just not recommended before those exams; caution is soft (a suggestion) or firm (Expert exams: see rules.expert). areas gives a whole solution area a gateway exam: every connection into that area from outside it (or from Fundamentals) gets after = the gateway automatically. rules.expert holds the wording for Expert exams: every connection into an Expert exam from a tile that is not one of its prerequisites gets after = the prerequisite certification(s) with caution firm, and the text and exception are shown with it. rules.retiring: a connection into a retiring exam (it keeps working, in case someone insists) is never recommended; it replaces any other advice. Relationships that touch a retired tile are ignored.",
+  "rules": {
+    "expert": {
+      "caution": "firm",
+      "text": "An Expert certification is only earned once you hold its prerequisite certification, so passing the exam on its own gets you nothing yet. Take the prerequisite first.",
+      "exception": "Sitting the Expert exam first only makes sense when circumstances outside your control force it, for example a voucher that expires before you can prepare for both. Then earn the prerequisite afterwards to complete the certification. Do not plan it that way by choice."
+    },
+    "retiring": {
+      "text": "This exam retires on {date} and {replacement} replaces it. Taking it is in no way recommended. The connection is only here for someone who, against all advice, still wants to take it."
+    }
+  },
+  "areas": {
+    "azure-infrastructure": {
+      "gateway": "AZ-104",
+      "exceptions": [
+        "AI-200"
+      ],
+      "text": "AZ-104 is the core of Azure infrastructure. Take it before any other exam in this area: it is the introduction to the whole area, networking included. Going straight there from AZ-900 is possible but not recommended. AI-200, for Azure cloud developers, is the exception."
+    }
+  },
+  "relations": [
+    {
+      "pair": "AB-900 → AB-650",
+      "from": "copilot-and-agent-administration-fundamentals",
+      "to": "ai-services-administrator-associate",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on AB-900. Microsoft 365, Intune and Teams administration exams after AB-900."
+    },
+    {
+      "pair": "AB-900 → MD-102",
+      "from": "copilot-and-agent-administration-fundamentals",
+      "to": "modern-desktop",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on AB-900. Microsoft 365, Intune and Teams administration exams after AB-900."
+    },
+    {
+      "pair": "AB-900 → MS-700",
+      "from": "copilot-and-agent-administration-fundamentals",
+      "to": "m365-teams-administrator-associate",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on AB-900. Microsoft 365, Intune and Teams administration exams after AB-900."
+    },
+    {
+      "pair": "AB-900 → MS-721",
+      "from": "copilot-and-agent-administration-fundamentals",
+      "to": "m365-collaboration-communications-systems-engineer",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on AB-900. Microsoft 365, Intune and Teams administration exams after AB-900."
+    },
+    {
+      "pair": "AB-900 → SC-300",
+      "from": "copilot-and-agent-administration-fundamentals",
+      "to": "identity-and-access-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Microsoft 365 across to Security. Go deeper into Microsoft Entra identity (SC-300, which also unlocks SC-100) or Microsoft Purview data security (SC-401)."
+    },
+    {
+      "pair": "AB-900 → SC-401",
+      "from": "copilot-and-agent-administration-fundamentals",
+      "to": "information-security-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Microsoft 365 across to Security. Go deeper into Microsoft Entra identity (SC-300, which also unlocks SC-100) or Microsoft Purview data security (SC-401)."
+    },
+    {
+      "pair": "AI-901 → AI-103",
+      "from": "azure-ai-fundamentals",
+      "to": "azure-ai-apps-and-agents-developer-associate",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on AI-901. Azure AI engineering and MLOps exams after AI-901."
+    },
+    {
+      "pair": "AI-901 → AI-300",
+      "from": "azure-ai-fundamentals",
+      "to": "operationalizing-machine-learning-and-generative-ai-solutions",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on AI-901. Azure AI engineering and MLOps exams after AI-901."
+    },
+    {
+      "pair": "AI-901 → AI-200",
+      "from": "azure-ai-fundamentals",
+      "to": "azure-ai-cloud-developer-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to AI-901, but not a direct next step. Azure cloud back ends for AI (AI-200)."
+    },
+    {
+      "pair": "AI-901 → AI-500",
+      "from": "azure-ai-fundamentals",
+      "to": "multi-agent-ai-solutions-expert",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to AI-901, but not a direct next step. Production multi-agent AI solutions on Azure; the Expert certification also needs the AI-103 certification."
+    },
+    {
+      "pair": "AZ-900 → AI-200",
+      "from": "azure-fundamentals",
+      "to": "azure-ai-cloud-developer-associate",
+      "tier": "direct",
+      "interest": "",
+      "text": "Takes you from Azure Infrastructure across to Azure AI. AZ-104 for Azure administrators, or AI-200 for Azure cloud developers.",
+      "rank": 2
+    },
+    {
+      "pair": "AZ-900 → AZ-104",
+      "from": "azure-fundamentals",
+      "to": "azure-administrator",
+      "tier": "direct",
+      "interest": "",
+      "text": "AZ-104 is the core of Azure infrastructure: the recommended step after AZ-900, and the one every other Azure infrastructure exam builds on.",
+      "rank": 1
+    },
+    {
+      "pair": "AZ-900 → AZ-120",
+      "from": "azure-fundamentals",
+      "to": "azure-for-sap-workloads-specialty",
+      "tier": "related",
+      "interest": "",
+      "text": "AZ-120 is Azure for SAP workloads. You can go straight to it from AZ-900, but taking AZ-104 first is recommended."
+    },
+    {
+      "pair": "AZ-900 → AZ-140",
+      "from": "azure-fundamentals",
+      "to": "azure-virtual-desktop-specialty",
+      "tier": "related",
+      "interest": "",
+      "text": "AZ-140 is Azure Virtual Desktop. You can go straight to it from AZ-900, but taking AZ-104 first is recommended."
+    },
+    {
+      "pair": "AZ-900 → AZ-305",
+      "from": "azure-fundamentals",
+      "to": "azure-solutions-architect",
+      "tier": "related",
+      "interest": "",
+      "text": "AZ-305 is the Azure Solutions Architect Expert exam. The certification needs an active AZ-104, so passing AZ-305 alone does not earn it: take AZ-104 first. Sitting AZ-305 first is only worth it when circumstances outside your control force it, such as a voucher that is about to expire, and AZ-104 then has to follow."
+    },
+    {
+      "pair": "AZ-900 → AZ-401",
+      "from": "azure-fundamentals",
+      "to": "agentic-devops-engineer-expert",
+      "tier": "related",
+      "interest": "",
+      "text": "AZ-401 is the Agentic DevOps Engineer Expert exam. The certification needs an active AZ-104 or GH-300, so passing AZ-401 alone does not earn it: take one of them first. Sitting AZ-401 first is only worth it when circumstances outside your control force it, such as a voucher that is about to expire, and the prerequisite then has to follow."
+    },
+    {
+      "pair": "AZ-900 → AZ-700",
+      "from": "azure-fundamentals",
+      "to": "azure-network-engineer-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "AZ-700 is Azure networking. You can go straight to it from AZ-900, but taking AZ-104 first is recommended."
+    },
+    {
+      "pair": "AZ-900 → AZ-802",
+      "from": "azure-fundamentals",
+      "to": "windows-server-hybrid-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "AZ-802 is Windows Server administration on premises, in the cloud and in hybrid setups. You can go straight to it from AZ-900, but taking AZ-104 first is recommended."
+    },
+    {
+      "pair": "DP-900 → DP-600",
+      "from": "azure-data-fundamentals",
+      "to": "fabric-analytics-engineer-associate",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on DP-900. Cloud analytics and data engineering exams after DP-900."
+    },
+    {
+      "pair": "DP-900 → DP-700",
+      "from": "azure-data-fundamentals",
+      "to": "fabric-data-engineer-associate",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on DP-900. Cloud analytics and data engineering exams after DP-900."
+    },
+    {
+      "pair": "DP-900 → DP-750",
+      "from": "azure-data-fundamentals",
+      "to": "implementing-data-engineering-solutions-using-azure-databricks",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on DP-900. Cloud analytics and data engineering exams after DP-900."
+    },
+    {
+      "pair": "DP-900 → DP-300",
+      "from": "azure-data-fundamentals",
+      "to": "azure-database-administrator-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to DP-900, but not a direct next step. Power BI reporting, SQL Server and Azure SQL administration, or AI-enabled database development on Cosmos DB and SQL."
+    },
+    {
+      "pair": "DP-900 → DP-420",
+      "from": "azure-data-fundamentals",
+      "to": "azure-cosmos-db-developer-specialty",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to DP-900, but not a direct next step. Power BI reporting, SQL Server and Azure SQL administration, or AI-enabled database development on Cosmos DB and SQL."
+    },
+    {
+      "pair": "DP-900 → DP-800",
+      "from": "azure-data-fundamentals",
+      "to": "developing-ai-enabled-database-solutions",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to DP-900, but not a direct next step. Power BI reporting, SQL Server and Azure SQL administration, or AI-enabled database development on Cosmos DB and SQL."
+    },
+    {
+      "pair": "DP-900 → PL-300",
+      "from": "azure-data-fundamentals",
+      "to": "data-analyst-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Azure Data across to Power Platform. Power BI reporting, SQL Server and Azure SQL administration, or AI-enabled database development on Cosmos DB and SQL."
+    },
+    {
+      "pair": "GH-900 → GH-100",
+      "from": "github-foundations",
+      "to": "github-administration",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on GH-900. GitHub coding, automation, security and enterprise administration exams after GH-900."
+    },
+    {
+      "pair": "GH-900 → GH-200",
+      "from": "github-foundations",
+      "to": "github-actions",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on GH-900. GitHub coding, automation, security and enterprise administration exams after GH-900."
+    },
+    {
+      "pair": "GH-900 → GH-300",
+      "from": "github-foundations",
+      "to": "github-copilot",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on GH-900. GitHub coding, automation, security and enterprise administration exams after GH-900."
+    },
+    {
+      "pair": "GH-900 → GH-500",
+      "from": "github-foundations",
+      "to": "github-advanced-security",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on GH-900. GitHub coding, automation, security and enterprise administration exams after GH-900."
+    },
+    {
+      "pair": "GH-900 → GH-600",
+      "from": "github-foundations",
+      "to": "agentic-ai-developer",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on GH-900. GitHub coding, automation, security and enterprise administration exams after GH-900."
+    },
+    {
+      "pair": "GH-900 → GH-700",
+      "from": "github-foundations",
+      "to": "agentic-ai-business-professional",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to GH-900, but not a direct next step. Agentic AI workflows on GitHub for product, program and project managers (no coding required)."
+    },
+    {
+      "pair": "PL-900 → AB-400",
+      "from": "power-platform-fundamentals",
+      "to": "power-platform-developer-associate",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on PL-900. Power Platform and Copilot Studio exams after PL-900."
+    },
+    {
+      "pair": "PL-900 → AB-410",
+      "from": "power-platform-fundamentals",
+      "to": "intelligent-applications-builder-associate",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on PL-900. Power Platform and Copilot Studio exams after PL-900."
+    },
+    {
+      "pair": "PL-900 → AB-620",
+      "from": "power-platform-fundamentals",
+      "to": "ai-agent-builder-associate",
+      "tier": "direct",
+      "interest": "",
+      "text": "Takes you from Power Platform across to AI Business. Power Platform and Copilot Studio exams after PL-900."
+    },
+    {
+      "pair": "PL-900 → AB-100",
+      "from": "power-platform-fundamentals",
+      "to": "agentic-ai-business-solutions-architect",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Power Platform across to AI Business. With an active AB-410, AB-400, AB-620 or qualifying Dynamics 365 certification, step up to Microsoft Certified: Agentic AI Business Solutions Architect Expert."
+    },
+    {
+      "pair": "PL-900 → PL-300",
+      "from": "power-platform-fundamentals",
+      "to": "data-analyst-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to PL-900, but not a direct next step. Power BI data analysis (PL-300)."
+    },
+    {
+      "pair": "SC-900 → SC-200",
+      "from": "security-compliance-and-identity-fundamentals",
+      "to": "security-operations-analyst",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on SC-900. Security operations, identity and cloud workload security exams after SC-900."
+    },
+    {
+      "pair": "SC-900 → SC-300",
+      "from": "security-compliance-and-identity-fundamentals",
+      "to": "identity-and-access-administrator",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on SC-900. Security operations, identity and cloud workload security exams after SC-900."
+    },
+    {
+      "pair": "SC-900 → SC-500",
+      "from": "security-compliance-and-identity-fundamentals",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on SC-900. Security operations, identity and cloud workload security exams after SC-900."
+    },
+    {
+      "pair": "SC-900 → SC-100",
+      "from": "security-compliance-and-identity-fundamentals",
+      "to": "cybersecurity-architect-expert",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to SC-900, but not a direct next step. With an active SC-200, SC-300 or SC-500 certification, step up to Microsoft Certified: Cybersecurity Architect Expert."
+    },
+    {
+      "pair": "SC-900 → SC-401",
+      "from": "security-compliance-and-identity-fundamentals",
+      "to": "information-security-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to SC-900, but not a direct next step. Microsoft Purview data security, compliance and governance across Microsoft 365 and AI services (does not count toward SC-100)."
+    },
+    {
+      "pair": "AB-210 → AB-100",
+      "from": "d365-sales-ai-consultant-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "tier": "direct",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to AI Business. Holding an active AB-210 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert."
+    },
+    {
+      "pair": "AB-210 → AB-250",
+      "from": "d365-sales-ai-consultant-associate",
+      "to": "d365-contact-center-ai-engineer-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to AB-210, at the same level. Dynamics 365 Customer Service (MB-230), Contact Center (AB-250) or custom agents in Copilot Studio (AB-620).",
+      "review": "the roadmap data linked these two both ways; the direction was chosen by tier, or at the same level the related one"
+    },
+    {
+      "pair": "AB-210 → AB-620",
+      "from": "d365-sales-ai-consultant-associate",
+      "to": "ai-agent-builder-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to AI Business. Dynamics 365 Customer Service (MB-230), Contact Center (AB-250) or custom agents in Copilot Studio (AB-620)."
+    },
+    {
+      "pair": "AB-210 → MB-230",
+      "from": "d365-sales-ai-consultant-associate",
+      "to": "d365-functional-consultant-customer-service-v3",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to AB-210, at the same level. Dynamics 365 Customer Service (MB-230), Contact Center (AB-250) or custom agents in Copilot Studio (AB-620).",
+      "review": "the roadmap data linked these two both ways; the direction was chosen by tier, or at the same level the related one"
+    },
+    {
+      "pair": "AB-250 → AB-100",
+      "from": "d365-contact-center-ai-engineer-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "tier": "direct",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to AI Business. Holding an active AB-250 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert."
+    },
+    {
+      "pair": "AB-250 → AB-620",
+      "from": "d365-contact-center-ai-engineer-associate",
+      "to": "ai-agent-builder-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to AI Business. Dynamics 365 Customer Service (MB-230), custom agents in Copilot Studio (AB-620) or Dynamics 365 Sales (AB-210)."
+    },
+    {
+      "pair": "AB-250 → MB-230",
+      "from": "d365-contact-center-ai-engineer-associate",
+      "to": "d365-functional-consultant-customer-service-v3",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to AB-250, at the same level. Dynamics 365 Customer Service (MB-230), custom agents in Copilot Studio (AB-620) or Dynamics 365 Sales (AB-210).",
+      "review": "the roadmap data linked these two both ways; the direction was chosen by tier, or at the same level the related one"
+    },
+    {
+      "pair": "AB-330 → AB-100",
+      "from": "supply-chain-management-ai-consultant-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to AI Business. AB-330 is not on the prerequisite list of AB-100; an active MB-310 certification is."
+    },
+    {
+      "pair": "AB-330 → AB-410",
+      "from": "supply-chain-management-ai-consultant-associate",
+      "to": "intelligent-applications-builder-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to Power Platform. Low-code apps and automations on Power Platform (AB-410) or custom agents in Copilot Studio (AB-620)."
+    },
+    {
+      "pair": "AB-330 → AB-620",
+      "from": "supply-chain-management-ai-consultant-associate",
+      "to": "ai-agent-builder-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to AI Business. Low-code apps and automations on Power Platform (AB-410) or custom agents in Copilot Studio (AB-620)."
+    },
+    {
+      "pair": "AB-400 → AB-100",
+      "from": "power-platform-developer-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "tier": "direct",
+      "interest": "",
+      "text": "Takes you from Power Platform across to AI Business. Holding an active AB-400 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert.",
+      "review": "the roadmap data linked these two both ways; the direction was chosen by tier, or at the same level the related one"
+    },
+    {
+      "pair": "AB-400 → AB-410",
+      "from": "power-platform-developer-associate",
+      "to": "intelligent-applications-builder-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to AB-400, at the same level. Pair pro-code extensions with custom Copilot Studio agents (AB-620) or low-code Power Platform apps and flows (AB-410).",
+      "review": "the roadmap data linked these two both ways; the direction was chosen by tier, or at the same level the related one"
+    },
+    {
+      "pair": "AB-400 → AB-620",
+      "from": "power-platform-developer-associate",
+      "to": "ai-agent-builder-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Power Platform across to AI Business. Pair pro-code extensions with custom Copilot Studio agents (AB-620) or low-code Power Platform apps and flows (AB-410).",
+      "review": "the roadmap data linked these two both ways; the direction was chosen by tier, or at the same level the related one"
+    },
+    {
+      "pair": "AB-410 → AB-100",
+      "from": "intelligent-applications-builder-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "tier": "direct",
+      "interest": "",
+      "text": "Takes you from Power Platform across to AI Business. Holding an active AB-410 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert."
+    },
+    {
+      "pair": "AB-410 → AB-620",
+      "from": "intelligent-applications-builder-associate",
+      "to": "ai-agent-builder-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Power Platform across to AI Business. Pair low-code apps with custom Copilot Studio agents (AB-620) or pro-code Power Platform extensions (AB-400).",
+      "review": "the roadmap data linked these two both ways; the direction was chosen by tier, or at the same level the related one"
+    },
+    {
+      "pair": "AB-620 → AB-100",
+      "from": "ai-agent-builder-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on AB-620. Holding an active AB-620 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert."
+    },
+    {
+      "pair": "AB-650 → MD-102",
+      "from": "ai-services-administrator-associate",
+      "to": "modern-desktop",
+      "tier": "related",
+      "interest": "device management",
+      "text": "Pairs well with AB-650, at the same level. Go deeper into Intune endpoints, Microsoft Teams administration, or Teams Phone and Rooms."
+    },
+    {
+      "pair": "AB-650 → MS-700",
+      "from": "ai-services-administrator-associate",
+      "to": "m365-teams-administrator-associate",
+      "tier": "related",
+      "interest": "Teams administration",
+      "text": "Pairs well with AB-650, at the same level. Go deeper into Intune endpoints, Microsoft Teams administration, or Teams Phone and Rooms."
+    },
+    {
+      "pair": "AB-650 → MS-721",
+      "from": "ai-services-administrator-associate",
+      "to": "m365-collaboration-communications-systems-engineer",
+      "tier": "related",
+      "interest": "Teams Phone and Rooms",
+      "text": "Pairs well with AB-650, at the same level. Go deeper into Intune endpoints, Microsoft Teams administration, or Teams Phone and Rooms."
+    },
+    {
+      "pair": "AB-650 → SC-300",
+      "from": "ai-services-administrator-associate",
+      "to": "identity-and-access-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Microsoft 365 across to Security. Go deeper into Microsoft Entra identity (SC-300, which also unlocks SC-100) or Microsoft Purview data security (SC-401)."
+    },
+    {
+      "pair": "AB-650 → SC-401",
+      "from": "ai-services-administrator-associate",
+      "to": "information-security-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Microsoft 365 across to Security. Go deeper into Microsoft Entra identity (SC-300, which also unlocks SC-100) or Microsoft Purview data security (SC-401)."
+    },
+    {
+      "pair": "AI-103 → AB-100",
+      "from": "azure-ai-apps-and-agents-developer-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "tier": "direct",
+      "interest": "",
+      "text": "Takes you from Azure AI across to AI Business. An active AI-103 certification meets the prerequisite of two Expert certifications: production multi-agent AI solutions on Azure (AI-500), and agentic AI business solutions across Power Platform and Dynamics 365 (AB-100)."
+    },
+    {
+      "pair": "AI-103 → AI-500",
+      "from": "azure-ai-apps-and-agents-developer-associate",
+      "to": "multi-agent-ai-solutions-expert",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on AI-103. An active AI-103 certification meets the prerequisite of two Expert certifications: production multi-agent AI solutions on Azure (AI-500), and agentic AI business solutions across Power Platform and Dynamics 365 (AB-100)."
+    },
+    {
+      "pair": "AI-103 → AI-300",
+      "from": "azure-ai-apps-and-agents-developer-associate",
+      "to": "operationalizing-machine-learning-and-generative-ai-solutions",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to AI-103, at the same level. Pair with MLOps and GenAIOps (AI-300).",
+      "mutual": true
+    },
+    {
+      "pair": "AI-200 → AI-103",
+      "from": "azure-ai-cloud-developer-associate",
+      "to": "azure-ai-apps-and-agents-developer-associate",
+      "tier": "direct",
+      "interest": "",
+      "text": "Pairs well with AI-200, at the same level. Expand from Azure cloud back ends into Microsoft Foundry AI apps, RAG and agents."
+    },
+    {
+      "pair": "AI-200 → AI-300",
+      "from": "azure-ai-cloud-developer-associate",
+      "to": "operationalizing-machine-learning-and-generative-ai-solutions",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to AI-200, at the same level. MLOps and GenAIOps (AI-300)."
+    },
+    {
+      "pair": "AI-200 → AI-500",
+      "from": "azure-ai-cloud-developer-associate",
+      "to": "multi-agent-ai-solutions-expert",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to AI-200, but not a direct next step. After AI-103, whose certification is its prerequisite: production multi-agent AI systems on Azure."
+    },
+    {
+      "pair": "AI-300 → AB-100",
+      "from": "operationalizing-machine-learning-and-generative-ai-solutions",
+      "to": "agentic-ai-business-solutions-architect",
+      "tier": "direct",
+      "interest": "",
+      "text": "Takes you from Azure AI across to AI Business. AI-500 after AI-103, or AB-100, whose prerequisite an active AI-300 certification meets, if you also architect across Power Platform and Dynamics 365."
+    },
+    {
+      "pair": "AI-300 → AI-500",
+      "from": "operationalizing-machine-learning-and-generative-ai-solutions",
+      "to": "multi-agent-ai-solutions-expert",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to AI-300, but not a direct next step. AI-500 after AI-103, or AB-100, whose prerequisite an active AI-300 certification meets, if you also architect across Power Platform and Dynamics 365."
+    },
+    {
+      "pair": "AZ-104 → AZ-305",
+      "from": "azure-administrator",
+      "to": "azure-solutions-architect",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on AZ-104. An active Azure Administrator Associate certification meets the prerequisite of both Expert certifications that AZ-104 opens, Azure Solutions Architect Expert and Agentic DevOps Engineer Expert."
+    },
+    {
+      "pair": "AZ-104 → AZ-401",
+      "from": "azure-administrator",
+      "to": "agentic-devops-engineer-expert",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on AZ-104. An active Azure Administrator Associate certification meets the prerequisite of both Expert certifications that AZ-104 opens, Azure Solutions Architect Expert and Agentic DevOps Engineer Expert."
+    },
+    {
+      "pair": "AZ-104 → AZ-120",
+      "from": "azure-administrator",
+      "to": "azure-for-sap-workloads-specialty",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to AZ-104, but not a direct next step. Specialize in Azure networking, Azure security, hybrid Windows Server, virtual desktops or SAP workloads (AZ-104 is recommended before AZ-120)."
+    },
+    {
+      "pair": "AZ-104 → AZ-140",
+      "from": "azure-administrator",
+      "to": "azure-virtual-desktop-specialty",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to AZ-104, but not a direct next step. Specialize in Azure networking, Azure security, hybrid Windows Server, virtual desktops or SAP workloads (AZ-104 is recommended before AZ-120)."
+    },
+    {
+      "pair": "AZ-104 → AZ-700",
+      "from": "azure-administrator",
+      "to": "azure-network-engineer-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to AZ-104, at the same level. Specialize in Azure networking, Azure security, hybrid Windows Server, virtual desktops or SAP workloads (AZ-104 is recommended before AZ-120)."
+    },
+    {
+      "pair": "AZ-104 → AZ-802",
+      "from": "azure-administrator",
+      "to": "windows-server-hybrid-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to AZ-104, at the same level. Specialize in Azure networking, Azure security, hybrid Windows Server, virtual desktops or SAP workloads (AZ-104 is recommended before AZ-120)."
+    },
+    {
+      "pair": "AZ-104 → SC-500",
+      "from": "azure-administrator",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Azure Infrastructure across to Security. Specialize in Azure networking, Azure security, hybrid Windows Server, virtual desktops or SAP workloads (AZ-104 is recommended before AZ-120)."
+    },
+    {
+      "pair": "AZ-700 → AZ-305",
+      "from": "azure-network-engineer-associate",
+      "to": "azure-solutions-architect",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to AZ-700, but not a direct next step. After AZ-104 or SC-500, step up to Solutions Architect (AZ-305) or Cybersecurity Architect (SC-100)."
+    },
+    {
+      "pair": "AZ-700 → SC-100",
+      "from": "azure-network-engineer-associate",
+      "to": "cybersecurity-architect-expert",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Azure Infrastructure across to Security. After AZ-104 or SC-500, step up to Solutions Architect (AZ-305) or Cybersecurity Architect (SC-100)."
+    },
+    {
+      "pair": "AZ-802 → AZ-140",
+      "from": "windows-server-hybrid-administrator",
+      "to": "azure-virtual-desktop-specialty",
+      "tier": "related",
+      "interest": "virtual desktops",
+      "text": "Builds on AZ-802. Broaden into Azure administration (AZ-104, which unlocks AZ-305) or Azure Virtual Desktop (AZ-140)."
+    },
+    {
+      "pair": "AZ-802 → SC-500",
+      "from": "windows-server-hybrid-administrator",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Azure Infrastructure across to Security. Azure networking (AZ-700) or cloud and AI workload security (SC-500)."
+    },
+    {
+      "pair": "DP-300 → AZ-104",
+      "from": "azure-database-administrator-associate",
+      "to": "azure-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Azure Data across to Azure Infrastructure. Broader Azure administration (AZ-104), data pipelines in Microsoft Fabric (DP-700) or Azure Cosmos DB (DP-420)."
+    },
+    {
+      "pair": "DP-300 → DP-420",
+      "from": "azure-database-administrator-associate",
+      "to": "azure-cosmos-db-developer-specialty",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to DP-300, at the same level. Broader Azure administration (AZ-104), data pipelines in Microsoft Fabric (DP-700) or Azure Cosmos DB (DP-420)."
+    },
+    {
+      "pair": "DP-300 → DP-700",
+      "from": "azure-database-administrator-associate",
+      "to": "fabric-data-engineer-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to DP-300, at the same level. Broader Azure administration (AZ-104), data pipelines in Microsoft Fabric (DP-700) or Azure Cosmos DB (DP-420)."
+    },
+    {
+      "pair": "DP-420 → AI-200",
+      "from": "azure-cosmos-db-developer-specialty",
+      "to": "azure-ai-cloud-developer-associate",
+      "tier": "direct",
+      "interest": "",
+      "text": "Takes you from Azure Data across to Azure AI. Expand into Azure cloud and AI back ends (AI-200)."
+    },
+    {
+      "pair": "DP-420 → AI-500",
+      "from": "azure-cosmos-db-developer-specialty",
+      "to": "multi-agent-ai-solutions-expert",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Azure Data across to Azure AI. After AI-103, whose certification is its prerequisite: production multi-agent AI systems on Azure."
+    },
+    {
+      "pair": "DP-420 → DP-800",
+      "from": "azure-cosmos-db-developer-specialty",
+      "to": "developing-ai-enabled-database-solutions",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to DP-420, at the same level. AI-enabled database development on SQL Server, Azure SQL and SQL databases in Fabric."
+    },
+    {
+      "pair": "DP-600 → DP-700",
+      "from": "fabric-analytics-engineer-associate",
+      "to": "fabric-data-engineer-associate",
+      "tier": "related",
+      "interest": "data engineering in Fabric",
+      "text": "Pairs well with DP-600, at the same level. Pair Fabric analytics with Fabric data ingestion, orchestration and PySpark pipelines."
+    },
+    {
+      "pair": "DP-600 → DP-750",
+      "from": "fabric-analytics-engineer-associate",
+      "to": "implementing-data-engineering-solutions-using-azure-databricks",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to DP-600, at the same level. Self-service Power BI reports and DAX (PL-300), data pipelines on Azure Databricks (DP-750) or AI-enabled SQL development (DP-800).",
+      "mutual": true
+    },
+    {
+      "pair": "DP-600 → DP-800",
+      "from": "fabric-analytics-engineer-associate",
+      "to": "developing-ai-enabled-database-solutions",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to DP-600, at the same level. Self-service Power BI reports and DAX (PL-300), data pipelines on Azure Databricks (DP-750) or AI-enabled SQL development (DP-800)."
+    },
+    {
+      "pair": "DP-600 → PL-300",
+      "from": "fabric-analytics-engineer-associate",
+      "to": "data-analyst-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Azure Data across to Power Platform. Self-service Power BI reports and DAX (PL-300), data pipelines on Azure Databricks (DP-750) or AI-enabled SQL development (DP-800).",
+      "review": "the roadmap data linked these two both ways; the direction was chosen by tier, or at the same level the related one"
+    },
+    {
+      "pair": "DP-700 → DP-750",
+      "from": "fabric-data-engineer-associate",
+      "to": "implementing-data-engineering-solutions-using-azure-databricks",
+      "tier": "related",
+      "interest": "Azure Databricks",
+      "text": "Pairs well with DP-700, at the same level. Pair Fabric data engineering with Fabric analytics or Azure Databricks pipelines."
+    },
+    {
+      "pair": "DP-700 → AI-300",
+      "from": "fabric-data-engineer-associate",
+      "to": "operationalizing-machine-learning-and-generative-ai-solutions",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Azure Data across to Azure AI. MLOps and GenAIOps (AI-300) or AI-enabled SQL development (DP-800)."
+    },
+    {
+      "pair": "DP-700 → DP-800",
+      "from": "fabric-data-engineer-associate",
+      "to": "developing-ai-enabled-database-solutions",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to DP-700, at the same level. MLOps and GenAIOps (AI-300) or AI-enabled SQL development (DP-800)."
+    },
+    {
+      "pair": "DP-750 → AI-300",
+      "from": "implementing-data-engineering-solutions-using-azure-databricks",
+      "to": "operationalizing-machine-learning-and-generative-ai-solutions",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Azure Data across to Azure AI. Machine learning and generative AI operations on Azure (AI-300) or analytics engineering in Microsoft Fabric (DP-600)."
+    },
+    {
+      "pair": "DP-800 → AI-200",
+      "from": "developing-ai-enabled-database-solutions",
+      "to": "azure-ai-cloud-developer-associate",
+      "tier": "direct",
+      "interest": "",
+      "text": "Takes you from Azure Data across to Azure AI. Expand into Azure cloud and AI back ends (AI-200) or AI applications on Cosmos DB (DP-420)."
+    },
+    {
+      "pair": "DP-800 → DP-300",
+      "from": "developing-ai-enabled-database-solutions",
+      "to": "azure-database-administrator-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to DP-800, at the same level. SQL Server and Azure SQL administration (DP-300).",
+      "mutual": true
+    },
+    {
+      "pair": "GH-100 → GH-500",
+      "from": "github-administration",
+      "to": "github-advanced-security",
+      "tier": "related",
+      "interest": "GitHub Advanced Security",
+      "text": "Pairs well with GH-100, at the same level. Pair enterprise governance with GitHub Actions automation (GH-200) or GitHub Advanced Security (GH-500)."
+    },
+    {
+      "pair": "GH-100 → GH-300",
+      "from": "github-administration",
+      "to": "github-copilot",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to GH-100, at the same level. AI-assisted coding with GitHub Copilot (GH-300) or supervising AI coding agents (GH-600).",
+      "mutual": true
+    },
+    {
+      "pair": "GH-100 → GH-600",
+      "from": "github-administration",
+      "to": "agentic-ai-developer",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to GH-100, at the same level. AI-assisted coding with GitHub Copilot (GH-300) or supervising AI coding agents (GH-600).",
+      "mutual": true
+    },
+    {
+      "pair": "GH-100 → GH-700",
+      "from": "github-administration",
+      "to": "agentic-ai-business-professional",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to GH-100, at the same level. Agentic AI workflows on GitHub for product, program and project managers (no coding required)."
+    },
+    {
+      "pair": "GH-200 → GH-500",
+      "from": "github-actions",
+      "to": "github-advanced-security",
+      "tier": "related",
+      "interest": "GitHub Advanced Security",
+      "text": "Pairs well with GH-200, at the same level. Pair workflow automation with GitHub Advanced Security (GH-500) or GitHub Copilot (GH-300)."
+    },
+    {
+      "pair": "GH-200 → GH-100",
+      "from": "github-actions",
+      "to": "github-administration",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to GH-200, at the same level. Supervising AI coding agents (GH-600) or GitHub Enterprise administration (GH-100).",
+      "mutual": true
+    },
+    {
+      "pair": "GH-200 → GH-600",
+      "from": "github-actions",
+      "to": "agentic-ai-developer",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to GH-200, at the same level. Supervising AI coding agents (GH-600) or GitHub Enterprise administration (GH-100).",
+      "mutual": true
+    },
+    {
+      "pair": "GH-200 → GH-700",
+      "from": "github-actions",
+      "to": "agentic-ai-business-professional",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to GH-200, at the same level. Agentic AI workflows on GitHub for product, program and project managers (no coding required)."
+    },
+    {
+      "pair": "GH-300 → GH-600",
+      "from": "github-copilot",
+      "to": "agentic-ai-developer",
+      "tier": "related",
+      "interest": "autonomous coding agents",
+      "text": "Pairs well with GH-300, at the same level. Go further into configuring, supervising and governing autonomous AI coding agents across the SDLC."
+    },
+    {
+      "pair": "GH-300 → AZ-401",
+      "from": "github-copilot",
+      "to": "agentic-devops-engineer-expert",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from GitHub across to Azure Infrastructure. The active GitHub Copilot certification is a prerequisite of Agentic DevOps Engineer Expert, which covers DevOps with AI assistance across Azure DevOps and GitHub."
+    },
+    {
+      "pair": "GH-300 → GH-200",
+      "from": "github-copilot",
+      "to": "github-actions",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to GH-300, at the same level. Pair GitHub Copilot with GitHub Actions automation (GH-200), GitHub Advanced Security (GH-500) or GitHub Enterprise administration (GH-100).",
+      "mutual": true
+    },
+    {
+      "pair": "GH-300 → GH-500",
+      "from": "github-copilot",
+      "to": "github-advanced-security",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to GH-300, at the same level. Pair GitHub Copilot with GitHub Actions automation (GH-200), GitHub Advanced Security (GH-500) or GitHub Enterprise administration (GH-100).",
+      "mutual": true
+    },
+    {
+      "pair": "GH-500 → GH-600",
+      "from": "github-advanced-security",
+      "to": "agentic-ai-developer",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to GH-500, at the same level. AI-assisted coding with GitHub Copilot (GH-300) or supervising AI coding agents (GH-600).",
+      "mutual": true
+    },
+    {
+      "pair": "GH-500 → GH-700",
+      "from": "github-advanced-security",
+      "to": "agentic-ai-business-professional",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to GH-500, at the same level. Agentic AI workflows on GitHub for product, program and project managers (no coding required)."
+    },
+    {
+      "pair": "MB-230 → AB-100",
+      "from": "d365-functional-consultant-customer-service-v3",
+      "to": "agentic-ai-business-solutions-architect",
+      "tier": "direct",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to AI Business. Holding an active MB-230 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert."
+    },
+    {
+      "pair": "MB-230 → AB-620",
+      "from": "d365-functional-consultant-customer-service-v3",
+      "to": "ai-agent-builder-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to AI Business. Dynamics 365 Contact Center (AB-250), Dynamics 365 Sales (AB-210) or custom agents in Copilot Studio (AB-620)."
+    },
+    {
+      "pair": "MB-310 → AB-100",
+      "from": "d365-functional-consultant-financials",
+      "to": "agentic-ai-business-solutions-architect",
+      "tier": "direct",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to AI Business. Holding an active MB-310 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert."
+    },
+    {
+      "pair": "MB-310 → AB-330",
+      "from": "d365-functional-consultant-financials",
+      "to": "supply-chain-management-ai-consultant-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to MB-310, at the same level. Dynamics 365 Supply Chain Management (AB-330), low-code apps on Power Platform (AB-410) or custom agents in Copilot Studio (AB-620).",
+      "review": "the roadmap data linked these two both ways; the direction was chosen by tier, or at the same level the related one"
+    },
+    {
+      "pair": "MB-310 → AB-410",
+      "from": "d365-functional-consultant-financials",
+      "to": "intelligent-applications-builder-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to Power Platform. Dynamics 365 Supply Chain Management (AB-330), low-code apps on Power Platform (AB-410) or custom agents in Copilot Studio (AB-620)."
+    },
+    {
+      "pair": "MB-310 → AB-620",
+      "from": "d365-functional-consultant-financials",
+      "to": "ai-agent-builder-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to AI Business. Dynamics 365 Supply Chain Management (AB-330), low-code apps on Power Platform (AB-410) or custom agents in Copilot Studio (AB-620)."
+    },
+    {
+      "pair": "MB-500 → AB-100",
+      "from": "d365-finance-and-operations-apps-developer-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "tier": "direct",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to AI Business. Holding an active MB-500 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert."
+    },
+    {
+      "pair": "MB-500 → AB-330",
+      "from": "d365-finance-and-operations-apps-developer-associate",
+      "to": "supply-chain-management-ai-consultant-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to MB-500, at the same level. The functional side of the same apps: Dynamics 365 Finance (MB-310) or Supply Chain Management (AB-330)."
+    },
+    {
+      "pair": "MB-500 → MB-310",
+      "from": "d365-finance-and-operations-apps-developer-associate",
+      "to": "d365-functional-consultant-financials",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to MB-500, at the same level. The functional side of the same apps: Dynamics 365 Finance (MB-310) or Supply Chain Management (AB-330)."
+    },
+    {
+      "pair": "MB-800 → AB-100",
+      "from": "d365-business-central-functional-consultant-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "tier": "direct",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to AI Business. Holding an active MB-800 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert."
+    },
+    {
+      "pair": "MB-800 → AB-410",
+      "from": "d365-business-central-functional-consultant-associate",
+      "to": "intelligent-applications-builder-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to Power Platform. Business Central development (MB-820) or low-code apps and automations on Power Platform (AB-410)."
+    },
+    {
+      "pair": "MB-800 → MB-820",
+      "from": "d365-business-central-functional-consultant-associate",
+      "to": "d365-business-central-developer-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to MB-800, at the same level. Business Central development (MB-820) or low-code apps and automations on Power Platform (AB-410).",
+      "review": "the roadmap data linked these two both ways; the direction was chosen by tier, or at the same level the related one"
+    },
+    {
+      "pair": "MB-820 → AB-100",
+      "from": "d365-business-central-developer-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "tier": "direct",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to AI Business. Holding an active MB-820 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert."
+    },
+    {
+      "pair": "MB-820 → AB-400",
+      "from": "d365-business-central-developer-associate",
+      "to": "power-platform-developer-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Dynamics 365 across to Power Platform. Business Central functional consulting (MB-800) or pro-code Power Platform extensions (AB-400)."
+    },
+    {
+      "pair": "MD-102 → AZ-140",
+      "from": "modern-desktop",
+      "to": "azure-virtual-desktop-specialty",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Microsoft 365 across to Azure Infrastructure. Multi-session Azure Virtual Desktop (AZ-140), Microsoft Entra identity (SC-300, which unlocks SC-100) or Microsoft Purview data security (SC-401)."
+    },
+    {
+      "pair": "MD-102 → SC-300",
+      "from": "modern-desktop",
+      "to": "identity-and-access-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Microsoft 365 across to Security. Multi-session Azure Virtual Desktop (AZ-140), Microsoft Entra identity (SC-300, which unlocks SC-100) or Microsoft Purview data security (SC-401)."
+    },
+    {
+      "pair": "MD-102 → SC-401",
+      "from": "modern-desktop",
+      "to": "information-security-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Microsoft 365 across to Security. Multi-session Azure Virtual Desktop (AZ-140), Microsoft Entra identity (SC-300, which unlocks SC-100) or Microsoft Purview data security (SC-401)."
+    },
+    {
+      "pair": "MS-700 → MS-721",
+      "from": "m365-teams-administrator-associate",
+      "to": "m365-collaboration-communications-systems-engineer",
+      "tier": "related",
+      "interest": "Teams Phone and Rooms",
+      "text": "Pairs well with MS-700, at the same level. Go deeper into Teams Phone, meetings and Rooms (MS-721), or tenant-wide Microsoft 365 administration (AB-650)."
+    },
+    {
+      "pair": "MS-700 → SC-300",
+      "from": "m365-teams-administrator-associate",
+      "to": "identity-and-access-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Microsoft 365 across to Security. Microsoft Entra identity (SC-300, which unlocks SC-100) or Microsoft Purview data security (SC-401)."
+    },
+    {
+      "pair": "MS-700 → SC-401",
+      "from": "m365-teams-administrator-associate",
+      "to": "information-security-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Microsoft 365 across to Security. Microsoft Entra identity (SC-300, which unlocks SC-100) or Microsoft Purview data security (SC-401)."
+    },
+    {
+      "pair": "MS-721 → AZ-700",
+      "from": "m365-collaboration-communications-systems-engineer",
+      "to": "azure-network-engineer-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Microsoft 365 across to Azure Infrastructure. Azure networking (AZ-700) or Microsoft Entra identity (SC-300)."
+    },
+    {
+      "pair": "MS-721 → SC-300",
+      "from": "m365-collaboration-communications-systems-engineer",
+      "to": "identity-and-access-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Microsoft 365 across to Security. Azure networking (AZ-700) or Microsoft Entra identity (SC-300)."
+    },
+    {
+      "pair": "PL-300 → AB-410",
+      "from": "data-analyst-associate",
+      "to": "intelligent-applications-builder-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to PL-300, at the same level. Data pipelines in Microsoft Fabric (DP-700) or low-code apps and automations on Power Platform (AB-410)."
+    },
+    {
+      "pair": "PL-300 → DP-700",
+      "from": "data-analyst-associate",
+      "to": "fabric-data-engineer-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Power Platform across to Azure Data. Data pipelines in Microsoft Fabric (DP-700) or low-code apps and automations on Power Platform (AB-410)."
+    },
+    {
+      "pair": "SC-200 → SC-100",
+      "from": "security-operations-analyst",
+      "to": "cybersecurity-architect-expert",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on SC-200. Holding an active SC-200 certification satisfies the prerequisite for Microsoft Certified: Cybersecurity Architect Expert."
+    },
+    {
+      "pair": "SC-200 → SC-300",
+      "from": "security-operations-analyst",
+      "to": "identity-and-access-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to SC-200, at the same level. Cloud and AI workload security (SC-500), Microsoft Entra identity (SC-300) or Microsoft Purview data security (SC-401)."
+    },
+    {
+      "pair": "SC-200 → SC-401",
+      "from": "security-operations-analyst",
+      "to": "information-security-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to SC-200, at the same level. Cloud and AI workload security (SC-500), Microsoft Entra identity (SC-300) or Microsoft Purview data security (SC-401)."
+    },
+    {
+      "pair": "SC-200 → SC-500",
+      "from": "security-operations-analyst",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to SC-200, at the same level. Cloud and AI workload security (SC-500), Microsoft Entra identity (SC-300) or Microsoft Purview data security (SC-401).",
+      "mutual": true
+    },
+    {
+      "pair": "SC-300 → SC-100",
+      "from": "identity-and-access-administrator",
+      "to": "cybersecurity-architect-expert",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on SC-300. Holding an active SC-300 certification satisfies the prerequisite for Microsoft Certified: Cybersecurity Architect Expert."
+    },
+    {
+      "pair": "SC-300 → SC-401",
+      "from": "identity-and-access-administrator",
+      "to": "information-security-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to SC-300, at the same level. Cloud and AI workload security (SC-500), Microsoft Purview data security (SC-401) or Microsoft 365 tenant and AI governance (AB-650).",
+      "mutual": true
+    },
+    {
+      "pair": "SC-300 → SC-500",
+      "from": "identity-and-access-administrator",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to SC-300, at the same level. Cloud and AI workload security (SC-500), Microsoft Purview data security (SC-401) or Microsoft 365 tenant and AI governance (AB-650).",
+      "mutual": true
+    },
+    {
+      "pair": "SC-401 → SC-100",
+      "from": "information-security-administrator",
+      "to": "cybersecurity-architect-expert",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to SC-401, but not a direct next step. SC-401 does not count toward Microsoft Certified: Cybersecurity Architect Expert; an active SC-200, SC-300 or SC-500 certification does."
+    },
+    {
+      "pair": "SC-401 → SC-500",
+      "from": "information-security-administrator",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "tier": "related",
+      "interest": "",
+      "text": "Related to SC-401, at the same level. Cloud and AI workload security."
+    },
+    {
+      "pair": "SC-500 → SC-100",
+      "from": "cloud-and-ai-security-engineer-associate",
+      "to": "cybersecurity-architect-expert",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on SC-500. Holding an active SC-500 certification satisfies the prerequisite for Microsoft Certified: Cybersecurity Architect Expert."
+    },
+    {
+      "pair": "AZ-700 → SC-500",
+      "from": "azure-network-engineer-associate",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "tier": "related",
+      "interest": "securing Azure networking",
+      "text": "AZ-700 covers Azure networking: Azure Firewall, Private Link, Virtual WAN, Bastion and Network Watcher. SC-500 covers securing those same services, and it is the middle step between AZ-700 and the Cybersecurity Architect (SC-100)."
+    },
+    {
+      "pair": "AI-500 → AB-100",
+      "from": "multi-agent-ai-solutions-expert",
+      "to": "agentic-ai-business-solutions-architect",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Azure AI across to AI Business. The active certification that AI-500 requires also meets the prerequisite of Agentic AI Business Solutions Architect Expert (AB-100), for solutions across Power Platform and Dynamics 365."
+    },
+    {
+      "pair": "AZ-305 → AZ-401",
+      "from": "azure-solutions-architect",
+      "to": "agentic-devops-engineer-expert",
+      "tier": "related",
+      "interest": "agentic DevOps",
+      "text": "Pairs well with AZ-305, at the same level. Expand from Azure infrastructure architecture into agentic DevOps (AZ-401, whose prerequisite your active Azure Administrator Associate certification meets)."
+    },
+    {
+      "pair": "AZ-401 → AI-200",
+      "from": "agentic-devops-engineer-expert",
+      "to": "azure-ai-cloud-developer-associate",
+      "tier": "related",
+      "interest": "building cloud apps",
+      "text": "AZ-401 is about agentic DevOps. AI-200 is for cloud developers who build and run apps on Azure Kubernetes Service, App Service and Container Apps, so it suits someone who delivers the apps they build through a DevOps pipeline."
+    },
+    {
+      "pair": "SC-100 → AZ-104",
+      "from": "cybersecurity-architect-expert",
+      "to": "azure-administrator",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from Security across to Azure Infrastructure. Azure administration (AZ-104, whose active certification is the prerequisite of Azure Solutions Architect Expert) or Azure networking (AZ-700)."
+    },
+    {
+      "pair": "AB-730 → AB-731",
+      "from": "ai-business-professional",
+      "to": "ai-transformation-leader",
+      "tier": "related",
+      "interest": "leading AI strategy",
+      "text": "Pairs well with AB-730, at the same level. Move from daily Copilot productivity into leading AI strategy and organizational adoption."
+    },
+    {
+      "pair": "AB-730 → AB-900",
+      "from": "ai-business-professional",
+      "to": "copilot-and-agent-administration-fundamentals",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from AI Business across to Microsoft 365. Explore Microsoft 365 and AI governance fundamentals (AB-900) or low-code Power Platform basics (PL-900)."
+    },
+    {
+      "pair": "AB-730 → PL-900",
+      "from": "ai-business-professional",
+      "to": "power-platform-fundamentals",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from AI Business across to Power Platform. Explore Microsoft 365 and AI governance fundamentals (AB-900) or low-code Power Platform basics (PL-900).",
+      "review": "the roadmap data only links these downwards"
+    },
+    {
+      "pair": "AB-731 → AB-900",
+      "from": "ai-transformation-leader",
+      "to": "copilot-and-agent-administration-fundamentals",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from AI Business across to Microsoft 365. Explore Microsoft 365 and AI governance fundamentals (AB-900) or low-code Power Platform basics (PL-900)."
+    },
+    {
+      "pair": "AB-731 → PL-900",
+      "from": "ai-transformation-leader",
+      "to": "power-platform-fundamentals",
+      "tier": "related",
+      "interest": "",
+      "text": "Takes you from AI Business across to Power Platform. Explore Microsoft 365 and AI governance fundamentals (AB-900) or low-code Power Platform basics (PL-900).",
+      "review": "the roadmap data only links these downwards"
+    },
+    {
+      "pair": "GH-700 → GH-300",
+      "from": "agentic-ai-business-professional",
+      "to": "github-copilot",
+      "tier": "direct",
+      "interest": "",
+      "text": "Pairs well with GH-700, at the same level. Move into hands-on AI-assisted coding and agentic SDLC workflows on GitHub."
+    },
+    {
+      "pair": "MO-110 → MO-210",
+      "from": "mos-word-associate-m365-apps",
+      "to": "mos-excel-associate-m365-apps",
+      "tier": "related",
+      "interest": "another Office app",
+      "text": "Word (MO-110) and Excel (MO-210) are two of the three Associate exams for Microsoft 365 Apps. Neither has to come first: take the one your work needs, then the other, to move toward the full Associate certification.",
+      "mutual": true
+    },
+    {
+      "pair": "MO-110 → MO-310",
+      "from": "mos-word-associate-m365-apps",
+      "to": "mos-powerpoint-associate-m365-apps",
+      "tier": "related",
+      "interest": "another Office app",
+      "text": "Word (MO-110) and PowerPoint (MO-310) are two of the three Associate exams for Microsoft 365 Apps. Neither has to come first: take the one your work needs, then the other, to move toward the full Associate certification.",
+      "mutual": true
+    },
+    {
+      "pair": "MO-110/MO-210/MO-310 → MO-111",
+      "from": "microsoft-office-specialist-associate-m365-apps",
+      "to": "mos-word-expert-m365-apps",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on MO-110, MO-210, MO-310. MO-111 covers the advanced features of Word: managing professional documents, customizing Word and automating tasks."
+    },
+    {
+      "pair": "MO-110/MO-210/MO-310 → MO-211",
+      "from": "microsoft-office-specialist-associate-m365-apps",
+      "to": "mos-excel-expert-m365-apps",
+      "tier": "direct",
+      "interest": "",
+      "text": "Builds on MO-110, MO-210, MO-310. MO-211 covers the advanced features of Excel: workbook options and settings, advanced formulas and macros, and advanced charts and tables."
+    },
+    {
+      "pair": "MO-110 → MO-110+",
+      "from": "mos-word-associate-m365-apps",
+      "to": "microsoft-office-specialist-associate-m365-apps",
+      "tier": "direct",
+      "interest": "",
+      "text": "MO-110 (Word) is one of the three exams that earn Microsoft Office Specialist: Associate (Microsoft 365 Apps), together with the other two Associate exams."
+    },
+    {
+      "pair": "MO-210 → MO-110+",
+      "from": "mos-excel-associate-m365-apps",
+      "to": "microsoft-office-specialist-associate-m365-apps",
+      "tier": "direct",
+      "interest": "",
+      "text": "MO-210 (Excel) is one of the three exams that earn Microsoft Office Specialist: Associate (Microsoft 365 Apps), together with the other two Associate exams."
+    },
+    {
+      "pair": "MO-310 → MOS Associate (combined)",
+      "from": "mos-powerpoint-associate-m365-apps",
+      "to": "microsoft-office-specialist-associate-m365-apps",
+      "tier": "direct",
+      "interest": "",
+      "text": "MO-310 (PowerPoint) is one of the three exams that earn Microsoft Office Specialist: Associate (Microsoft 365 Apps), together with the other two Associate exams."
+    },
+    {
+      "pair": "MO-111 → MO-211",
+      "from": "mos-word-expert-m365-apps",
+      "to": "mos-excel-expert-m365-apps",
+      "tier": "related",
+      "interest": "the other Expert app",
+      "text": "MO-111 (Word Expert) and MO-211 (Excel Expert) are the two exams that earn Microsoft Office Specialist: Expert (Microsoft 365 Apps), on top of the Associate certification. Neither has to come first.",
+      "mutual": true,
+      "after": []
+    },
+    {
+      "pair": "MO-110 → MO-111",
+      "from": "mos-word-associate-m365-apps",
+      "to": "mos-word-expert-m365-apps",
+      "tier": "direct",
+      "interest": "",
+      "text": "Word Associate (MO-110) and Word Expert (MO-111) are linked both ways. The recommended order is Associate first, then Expert, because the Expert certification needs the Associate certification. If you are already working toward the Expert, taking the exams the other way round is possible.",
+      "mutual": true,
+      "after": []
+    },
+    {
+      "pair": "MO-111 → MO-210",
+      "from": "mos-word-expert-m365-apps",
+      "to": "mos-excel-associate-m365-apps",
+      "tier": "related",
+      "interest": "",
+      "text": "Often added after MO-111 to broaden your skills. The Expert certification first needs Microsoft Office Specialist: Associate (Microsoft 365 Apps), which is three Associate exams in different apps."
+    },
+    {
+      "pair": "MO-111 → MO-310",
+      "from": "mos-word-expert-m365-apps",
+      "to": "mos-powerpoint-associate-m365-apps",
+      "tier": "related",
+      "interest": "",
+      "text": "Often added after MO-111 to broaden your skills. The Expert certification first needs Microsoft Office Specialist: Associate (Microsoft 365 Apps), which is three Associate exams in different apps."
+    },
+    {
+      "pair": "MO-111/MO-211 → MO-111",
+      "from": "microsoft-office-specialist-expert-m365-apps",
+      "to": "mos-word-expert-m365-apps",
+      "tier": "direct",
+      "interest": "",
+      "text": "Pairs well with MO-111, MO-211, at the same level. Two Expert exams in different apps, on top of the Associate certification, earn Microsoft Office Specialist: Expert (Microsoft 365 Apps)."
+    },
+    {
+      "pair": "MO-111/MO-211 → MO-211",
+      "from": "microsoft-office-specialist-expert-m365-apps",
+      "to": "mos-excel-expert-m365-apps",
+      "tier": "direct",
+      "interest": "",
+      "text": "Pairs well with MO-111, MO-211, at the same level. Two Expert exams in different apps, on top of the Associate certification, earn Microsoft Office Specialist: Expert (Microsoft 365 Apps)."
+    },
+    {
+      "pair": "MO-111/MO-211 → MO-110",
+      "from": "microsoft-office-specialist-expert-m365-apps",
+      "to": "mos-word-associate-m365-apps",
+      "tier": "related",
+      "interest": "",
+      "text": "Often added after MO-111, MO-211 to broaden your skills. The Expert certification first needs Microsoft Office Specialist: Associate (Microsoft 365 Apps), which is three Associate exams in different apps."
+    },
+    {
+      "pair": "MO-111/MO-211 → MO-210",
+      "from": "microsoft-office-specialist-expert-m365-apps",
+      "to": "mos-excel-associate-m365-apps",
+      "tier": "related",
+      "interest": "",
+      "text": "Often added after MO-111, MO-211 to broaden your skills. The Expert certification first needs Microsoft Office Specialist: Associate (Microsoft 365 Apps), which is three Associate exams in different apps."
+    },
+    {
+      "pair": "MO-111/MO-211 → MO-310",
+      "from": "microsoft-office-specialist-expert-m365-apps",
+      "to": "mos-powerpoint-associate-m365-apps",
+      "tier": "related",
+      "interest": "",
+      "text": "Often added after MO-111, MO-211 to broaden your skills. The Expert certification first needs Microsoft Office Specialist: Associate (Microsoft 365 Apps), which is three Associate exams in different apps."
+    },
+    {
+      "pair": "MO-210 → MO-310",
+      "from": "mos-excel-associate-m365-apps",
+      "to": "mos-powerpoint-associate-m365-apps",
+      "tier": "related",
+      "interest": "another Office app",
+      "text": "Excel (MO-210) and PowerPoint (MO-310) are two of the three Associate exams for Microsoft 365 Apps. Neither has to come first: take the one your work needs, then the other, to move toward the full Associate certification.",
+      "mutual": true
+    },
+    {
+      "pair": "MO-211 → MO-110",
+      "from": "mos-excel-expert-m365-apps",
+      "to": "mos-word-associate-m365-apps",
+      "tier": "related",
+      "interest": "",
+      "text": "Often added after MO-211 to broaden your skills. The Expert certification first needs Microsoft Office Specialist: Associate (Microsoft 365 Apps), which is three Associate exams in different apps."
+    },
+    {
+      "pair": "MO-210 → MO-211",
+      "from": "mos-excel-associate-m365-apps",
+      "to": "mos-excel-expert-m365-apps",
+      "tier": "direct",
+      "interest": "",
+      "text": "Excel Associate (MO-210) and Excel Expert (MO-211) are linked both ways. The recommended order is Associate first, then Expert, because the Expert certification needs the Associate certification. If you are already working toward the Expert, taking the exams the other way round is possible.",
+      "mutual": true,
+      "after": []
+    },
+    {
+      "pair": "MO-211 → MO-310",
+      "from": "mos-excel-expert-m365-apps",
+      "to": "mos-powerpoint-associate-m365-apps",
+      "tier": "related",
+      "interest": "",
+      "text": "Often added after MO-211 to broaden your skills. The Expert certification first needs Microsoft Office Specialist: Associate (Microsoft 365 Apps), which is three Associate exams in different apps."
+    },
+    {
+      "pair": "AZ-104 → AZ-400",
+      "from": "azure-administrator",
+      "to": "devops-engineer",
+      "tier": "related",
+      "interest": "",
+      "text": "AZ-104 is one of the two certifications that meet the prerequisite of DevOps Engineer Expert (AZ-400). AZ-400 is retiring, so AZ-401 is the exam to take."
+    },
+    {
+      "pair": "AZ-900 → SC-900",
+      "from": "azure-fundamentals",
+      "to": "security-compliance-and-identity-fundamentals",
+      "tier": "related",
+      "interest": "security",
+      "text": "Want to take SC-900 while already planning AZ-900? Take it after AZ-900: to secure a product you generally need to understand it, so the Azure basics make SC-900 a little easier. SC-900 is a simple exam, so taking it straight away is fine too."
+    },
+    {
+      "pair": "AI-200 → SC-500",
+      "from": "azure-ai-cloud-developer-associate",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "tier": "related",
+      "interest": "securing cloud apps",
+      "text": "AI-200 has you build cloud apps on Azure Kubernetes Service, App Service, Container Apps and Functions, and its guide covers Key Vault. SC-500 is about protecting systems and data across cloud and hybrid environments with security controls, so it suits someone who wants to secure the kind of app they build."
+    },
+    {
+      "pair": "DP-300 → SC-500",
+      "from": "azure-database-administrator-associate",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "tier": "related",
+      "interest": "securing data platforms",
+      "text": "DP-300 covers Azure SQL Database, SQL Managed Instance and SQL Server on virtual machines. SC-500 covers securing those same services as part of cloud and hybrid environments, so it suits someone who wants to protect the databases they run."
+    },
+    {
+      "pair": "AZ-120 → SC-500",
+      "from": "azure-for-sap-workloads-specialty",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "tier": "related",
+      "interest": "securing SAP workloads",
+      "text": "AZ-120 is about running SAP on Azure, on virtual machines with Azure Backup, Azure Policy and Azure Storage. SC-500 covers securing those same Azure services, so it suits someone who wants to protect an SAP landscape."
+    },
+    {
+      "pair": "AZ-140 → SC-500",
+      "from": "azure-virtual-desktop-specialty",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "tier": "related",
+      "interest": "securing virtual desktops",
+      "text": "AZ-140 covers Azure Virtual Desktop, which runs on virtual machines with Azure Bastion, Azure Firewall and Private Link. SC-500 covers securing those same services, so it suits someone who wants to protect a virtual desktop environment."
+    },
+    {
+      "pair": "AI-500 → SC-500",
+      "from": "multi-agent-ai-solutions-expert",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "tier": "related",
+      "interest": "securing AI apps",
+      "text": "AI-500 and SC-500 both cover Foundry, Azure API Management, Azure Functions and Key Vault. AI-500 is about designing and building multi-agent AI systems on those services, and SC-500 is about securing them, so it suits someone who builds AI solutions and wants to protect them. An Expert exam leading to an Associate exam is a weaker connection than a step up."
+    },
+    {
+      "pair": "MD-102 → SC-200",
+      "from": "modern-desktop",
+      "to": "security-operations-analyst",
+      "tier": "related",
+      "interest": "endpoint security operations",
+      "text": "MD-102 is about managing devices with Microsoft Intune, including Microsoft Defender for Endpoint. SC-200 is about responding to incidents and hunting threats with Microsoft Defender XDR, Defender for Endpoint, Security Copilot and KQL, so it suits an endpoint administrator who wants to work on the security side."
+    },
+    {
+      "pair": "AZ-802 → MD-102",
+      "from": "windows-server-hybrid-administrator",
+      "to": "modern-desktop",
+      "tier": "related",
+      "interest": "Windows administration: servers and endpoints",
+      "text": "AZ-802 covers Windows Server administration and MD-102 covers Windows endpoints, and both use Group Policy, BitLocker, Windows LAPS and PowerShell. If you administer Windows servers, MD-102 extends the same skills to the devices."
+    },
+    {
+      "pair": "AZ-140 → SC-300",
+      "from": "azure-virtual-desktop-specialty",
+      "to": "identity-and-access-administrator",
+      "tier": "related",
+      "interest": "identity for virtual desktops",
+      "text": "AZ-140 has you manage Azure Virtual Desktop with Active Directory Domain Services and Microsoft Entra Conditional Access. SC-300 is about designing and operating identity and access with Microsoft Entra, so it suits someone who wants to go deeper into the identity side of a desktop environment."
+    },
+    {
+      "pair": "AB-650 → SC-200",
+      "from": "ai-services-administrator-associate",
+      "to": "security-operations-analyst",
+      "tier": "related",
+      "interest": "securing Microsoft 365",
+      "text": "AB-650 covers configuring, securing and governing Microsoft 365 tenants and their AI services. SC-200 goes into incident response and threat hunting with Microsoft Defender XDR, Defender for Office 365 and Microsoft Purview, which both guides mention."
+    },
+    {
+      "pair": "MS-700 → SC-200",
+      "from": "m365-teams-administrator-associate",
+      "to": "security-operations-analyst",
+      "tier": "related",
+      "interest": "Teams and Microsoft 365 security",
+      "text": "MS-700 is about managing Teams collaboration in Microsoft 365. SC-200 covers responding to incidents with Defender for Office 365, Microsoft Purview and Microsoft Graph, which both guides mention, so it suits a Teams administrator who wants to work on the security side."
+    },
+    {
+      "pair": "AB-900 → SC-900",
+      "from": "copilot-and-agent-administration-fundamentals",
+      "to": "security-compliance-and-identity-fundamentals",
+      "tier": "related",
+      "interest": "securing Copilot",
+      "text": "AB-900 covers Microsoft 365 Copilot and agent administration. SC-900 teaches the security, compliance and identity basics behind it, and both guides mention Microsoft Purview, Privileged Identity Management, Defender XDR and Compliance Manager. It suits someone who administers Copilot and wants to understand how it is protected."
+    },
+    {
+      "pair": "AZ-401 → GH-500",
+      "from": "agentic-devops-engineer-expert",
+      "to": "github-advanced-security",
+      "tier": "related",
+      "interest": "DevSecOps",
+      "text": "AZ-401 is about adding AI assistance to DevOps so software is delivered continuously. GH-500 is about using GitHub Advanced Security to secure code, secrets and dependencies, the security side of a delivery pipeline. The retiring AZ-400 covered the same GitHub products: GitHub Actions, GitHub Advanced Security, CodeQL and Dependabot."
+    }
+  ]
+}

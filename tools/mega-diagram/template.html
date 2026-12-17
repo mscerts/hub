@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Microsoft certifications: the mega diagram</title>
+<style>
+  :root {
+    --bg: #0a0f1d; --panel: #111830; --panel2: #162040; --line: #26335c; --text: #e6ebff; --muted: #93a0c9;
+    --fundamentals: #34d399; --associate: #60a5fa; --expert: #c084fc; --specialty: #fb923c; --business: #2dd4bf;
+    --prereq: #fbbf24; --next: #4f9dff; --later: #a78bfa; --replace: #f87171; --topic: #2dd4bf;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, "Segoe UI", sans-serif; overflow: hidden; }
+  #bar { position: fixed; z-index: 5; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 8px 14px; background: rgba(10,15,29,.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(6px); }
+  #bar h1 { font-size: 14px; margin: 0 6px 0 0; white-space: nowrap; }
+  #bar input[type=search] { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; width: 230px; }
+  .chip { display: inline-flex; gap: 6px; align-items: center; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; user-select: none; white-space: nowrap; }
+  .chip input { margin: 0; accent-color: currentColor; }
+  .chip svg { width: 28px; height: 10px; flex: none; }
+  .chip.off { opacity: .45; }
+  button.btn { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+  button.btn:hover { border-color: #5b6fb8; }
+  label.slider { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+  #stage { position: fixed; inset: 0; top: 0; cursor: grab; user-select: none; -webkit-user-select: none; }
+  #stage.drag { cursor: grabbing; }
+  svg#poster { width: 100%; height: 100%; display: block; }
+  .band { fill: #0e1530; } .band.alt { fill: #0b1228; }
+  .colhead { fill: var(--text); font-weight: 700; font-size: 32px; }
+  .rowlabel { fill: var(--muted); font-size: 13px; font-weight: 600; }
+  .rowline { stroke: #1b2750; stroke-width: 1; }
+  .node { cursor: pointer; } svg text { user-select: none; -webkit-user-select: none; }
+  .node rect.body { fill: #151e3a; stroke-width: 1.6; }
+  .node:hover rect.body, .node.sel rect.body { fill: #1d2950; stroke-width: 2.6; }
+  .node text { pointer-events: none; fill: var(--text); }
+  .node .nm { font-size: 11.6px; font-weight: 650; }
+  .node .cd { font-size: 10px; fill: #aebbe6; }
+  .node.retired { opacity: .78; } .node.retired rect.body { stroke-dasharray: 5 4; }
+  .node.dim { opacity: .42; } .node.retired.dim { opacity: .34; } .node.match rect.body { stroke: #fff; stroke-width: 3; }
+  .badge rect { rx: 4; } .badge text { font-size: 8.5px; font-weight: 800; fill: #0a0f1d; }
+  /* two zoom levels: zoomed out a tile is its code and name in big type, zoomed in it is the whole card */
+  svg:not(.z-hi) .node .hi { display: none; } svg.z-hi .node .lo { display: none; }
+  .lo-code { font-family: ui-monospace, Consolas, monospace; font-weight: 800; }
+  .lo-name { font-size: 32px; font-weight: 700; fill: var(--text); }
+  .node foreignObject { overflow: hidden; }
+  .card { box-sizing: border-box; width: 100%; padding: 16px 18px 14px 24px; color: var(--text); font: 13px/1.4 system-ui, "Segoe UI", sans-serif; display: flex; flex-direction: column; gap: 7px; }
+  .card a { color: #8db8ff; text-decoration: none; } .card a:hover { text-decoration: underline; }
+  .c-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .c-codes { font: 400 18px system-ui, "Segoe UI", sans-serif; color: #aebbe6; }
+  .c-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .c-dep { color: var(--muted); font-size: 12px; font-style: italic; }
+  .c-chip { padding: 1px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 800; color: #0a0f1d; }
+  .c-name { font-size: 20px; font-weight: 750; line-height: 1.2; }
+  .c-exams { color: #aebbe6; font-size: 12px; } .c-exam b { color: var(--text); }
+  .c-about { color: #d6def8; font-size: 13.5px; line-height: 1.45; }
+  .c-pills { display: flex; flex-direction: column; gap: 4px; }
+  .c-pill.core { border-color: #a78bfa; color: #ddd6fe; background: rgba(139,92,246,.2); }
+  .c-pill { align-self: flex-start; padding: 2px 8px; border-radius: 7px; border: 1px solid #5b6fb8; font-size: 11.5px; font-weight: 650; background: #0e1630; }
+  .c-pill.retiring { color: #fca5a5; border-color: #f87171; } .c-pill.beta { color: #67e8f9; border-color: #22d3ee; } .c-pill.change { color: #fcd34d; border-color: #fbbf24; }
+  .c-rel { border-top: 1px solid var(--line); padding-top: 6px; font-size: 12px; color: #c6d0f2; }
+  .c-rel b { color: var(--text); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }
+  .c-rel ul { margin: 3px 0 0; padding-left: 16px; } .c-rel li { margin: 1px 0; }
+  .c-more { font-size: 12.5px; color: #aebbe6; }
+  .c-more summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--text); }
+  .c-more .c-rule { margin: 5px 0 3px; color: var(--muted); }
+  .c-more ul { margin: 2px 0 0; padding-left: 18px; } .c-more li { margin: 2px 0; }
+  .c-foot { color: #7f8db8; font-size: 11px; margin-top: auto; }
+  .edge { fill: none; vector-effect: none; transition: opacity .12s; }
+  .edge.dim { opacity: .04 !important; }
+  .edge.hot { opacity: 1 !important; }
+  .hit { fill: none; stroke: transparent; stroke-width: 26; cursor: help; }
+  #tip { position: fixed; z-index: 9; pointer-events: none; max-width: 380px; background: #0c1330; border: 1px solid #3b4d8f; border-radius: 10px; padding: 9px 12px; display: none; box-shadow: 0 10px 40px #000a; }
+  #tip b { display: block; margin-bottom: 3px; }
+  #tip small { color: var(--muted); }
+  #panel { position: fixed; z-index: 6; top: 52px; right: 0; bottom: 0; width: 470px; max-width: 94vw; background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; padding: 14px 16px 40px; transform: translateX(100%); transition: transform .18s; }
+  #panel.open { transform: none; }
+  #panel h2 { margin: 2px 0 6px; font-size: 18px; line-height: 1.25; }
+  #panel h3 { margin: 18px 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+  #panel a { color: #8db8ff; text-decoration: none; } #panel a:hover { text-decoration: underline; }
+  #panel details { margin: 6px 0; border: 1px solid var(--line); border-radius: 10px; background: #0e1630; }
+  #panel details > summary { cursor: pointer; padding: 8px 10px; font-weight: 650; }
+  #panel details > div { padding: 2px 12px 10px; }
+  #panel details details { background: #0b1228; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
+  .pillgroup { margin: 8px 0 2px; }
+  .pilllabel { display: block; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #8b97c2); margin-bottom: 3px; }
+  .tag.prod { border-color: #2f5d8f; background: #0f2540; color: #bcdcff; }
+  .tag.tech { border-color: #4a4f6b; background: #14172a; color: #aeb4d4; }
+  .tag .cnt { opacity: .6; font-size: 10.5px; margin-left: 2px; }
+  .tag { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); background: #0e1630; font-size: 11.5px; color: #c6d0f2; }
+  .tag.t { border-color: currentColor; font-weight: 700; }
+  .st { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 10px; font-weight: 800; color: #0a0f1d; vertical-align: 1px; }
+  .rel { display: block; padding: 6px 8px; margin: 4px 0; border-radius: 8px; background: #0e1630; border: 1px solid var(--line); cursor: pointer; }
+  .rel:hover { border-color: #5b6fb8; }
+  .rel small { display: block; color: var(--muted); margin-top: 2px; }
+  .muted { color: var(--muted); } ul.tight { margin: 4px 0; padding-left: 18px; } ul.tight li { margin: 1px 0; }
+  .code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  #close { position: absolute; top: 8px; right: 12px; background: none; border: 0; color: var(--muted); font-size: 22px; cursor: pointer; }
+  #legend { position: fixed; z-index: 4; left: 12px; bottom: 12px; background: rgba(17,24,48,.93); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; color: var(--muted); font-size: 12px; max-width: 420px; }
+  #legend b { color: var(--text); }
+  #count { color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="bar">
+  <h1>Microsoft certifications · mega diagram</h1>
+  <input id="q" type="search" placeholder="Search: AZ-104, Copilot, Developer…" />
+  <span id="types"></span>
+  <label class="slider" title="Topic links join two certifications whose Study Guide Courses pick the same Learn pages">Topic links: at least <input id="minTopic" type="range" min="6" max="150" value="30" /><b id="minTopicV">30</b> shared pages</label>
+  <label class="chip" id="onlyChip" title="With a tile selected, hide every line except that tile's own. With nothing selected, all lines show."><input type="checkbox" id="only" /> Only the selected tile's lines</label>
+  <label class="chip" id="fullChip" title="Show everything: the prerequisite lines, the exam-page details and the extra card information that the default view leaves out"><input type="checkbox" id="full" /> Full mode</label>
+  <span class="chip" id="retChip"><input type="checkbox" id="showRetired" checked /> Show retired</span>
+  <button class="btn" id="fit">Fit</button><button class="btn" id="zin">+</button><button class="btn" id="zout">−</button>
+  <span id="count"></span>
+</div>
+<div id="stage"><svg id="poster" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div id="tip"></div>
+<aside id="panel"><button id="close" title="Close">×</button><div id="detail"></div></aside>
+
+<script>
+const MODEL = /*__MODEL__*/null;
+</script>
+<script>
+(() => {
+const M = MODEL;
+// Full mode shows everything the hub knows about the exams, including what the default view leaves out
+// because it bloats the diagram. Whatever is taken off the default view for that reason is moved behind
+// this switch (location.hash "#full"), not deleted.
+const FULL = location.hash === "#full";
+if (!FULL) M.edges = M.edges.filter((e) => e.type !== "prereq"); // by default the diagram shows steps, not prerequisites
+const HUB = "https://msfthub.com";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const byId = new Map(M.nodes.map((n) => [n.id, n]));
+// A connection can say what is recommended first. It stays a connection (you can go straight there), it is just advised against.
+const afterNames = (e) => (e.after ?? []).map((s) => byId.get(s)?.exams.join("/") || byId.get(s)?.name || s).join(e.afterAny ? " or " : " and ");
+const longDate = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const adviceLine = (e) => (e.retiring ? (M.rules?.retiring?.text ?? "").replace("{date}", longDate(e.retiring.date)).replace("{replacement}", e.retiring.replacement ?? "its replacement") : !e.after?.length ? "" : e.caution === "firm" ? `Take ${afterNames(e)} first. ${M.rules?.expert?.text ?? ""} ${M.rules?.expert?.exception ?? ""}`.trim() : `Possible directly, but recommended to take ${afterNames(e)} first.`);
+const nodeOfExam = new Map();
+for (const n of M.nodes) for (const c of [...n.exams, ...n.earlierExams]) if (!nodeOfExam.has(c) || n.kind === "cert") nodeOfExam.set(c, n.id);
+const TIER_COLOR = { fundamentals: "var(--fundamentals)", associate: "var(--associate)", expert: "var(--expert)", specialty: "var(--specialty)", business: "var(--business)" };
+const STATUS_COLOR = { BETA: "#22d3ee", NEW: "#4ade80", RETIRING: "#f87171", RETIRED: "#9aa4c4", "AT RISK": "#fbbf24", UPCOMING: "#fbbf24" };
+const EDGE = {
+  prereq: { name: "Prerequisite certification", color: "var(--prereq)", w: 2.2, dash: "", op: .9, arrow: true },
+  next: { name: "Direct next step", color: "var(--next)", w: 1.7, dash: "", op: .62, arrow: true },
+  later: { name: "Related (if interested)", color: "var(--later)", w: 1.4, dash: "6 4", op: .45, arrow: true },
+  replace: { name: "Replacement", color: "var(--replace)", w: 2, dash: "2 4", op: .9, arrow: true },
+  topic: { name: "Shared Learn content", color: "var(--topic)", w: 1.2, dash: "", op: .3, arrow: false },
+};
+if (!FULL) delete EDGE.prereq;
+const state = { only: false, on: { prereq: true, next: true, later: true, replace: true, topic: false }, minTopic: 30, retired: true, q: "", sel: null, hover: null };
+
+// ── layout ────────────────────────────────────────────────────────────────────────────────────
+const NW = 340, GX = 44, GY = 56, PADX = 44, PADY = 40, COLGAP = 96, LEFT = 270, TOP = 130, ROWGAP = 170, MINH = 120;
+const ZOOM_CARD = 0; // from this zoom on a tile shows its whole card; below it, the code and the name in big type
+const wrap = (text, max, lines = 2) => {
+  const words = String(text).split(/\s+/); const out = []; let cur = "";
+  for (const w of words) { if ((cur + " " + w).trim().length > max && cur) { out.push(cur); cur = w; } else cur = (cur + " " + w).trim(); }
+  out.push(cur);
+  if (out.length > lines) { const keep = out.slice(0, lines); keep[lines - 1] = keep[lines - 1].replace(/.{1,3}$/, "") + "…"; return keep; }
+  return out;
+};
+const nodeStatus = (n) => {
+  const list = [];
+  if (n.retired) list.push("RETIRED");
+  for (const code of n.exams) { const s = M.exams[code]?.status?.text; if (s && !list.includes(s) && !(n.retired && s === "RETIRED")) list.push(s); }
+  if (n.beta && !list.includes("BETA")) list.push("BETA");
+  return list.slice(0, 2);
+};
+const rows = M.rows.map((r) => r.id);
+const cols = M.columns.map((c) => c.id);
+const natural = (a, b) => String(a).localeCompare(String(b), undefined, { numeric: true });
+const cells = new Map();
+for (const n of M.nodes) {
+  const k = `${n.row}|${n.col}`;
+  if (!cells.has(k)) cells.set(k, []);
+  cells.get(k).push(n);
+}
+for (const list of cells.values()) list.sort((a, b) => natural(a.exams[0] ?? a.name, b.exams[0] ?? b.name));
+const lanesOf = {};
+for (const c of cols) {
+  const mx = Math.max(0, ...rows.map((r) => (cells.get(`${r}|${c}`) ?? []).length));
+  lanesOf[c] = mx <= 3 ? 1 : 2;
+}
+
+// ── the card of a certification: what a tile of the poster's plan says, and more ──────────────
+const exName = (code) => M.exams[code]?.name ?? "";
+const exLink = (code) => {
+  const h = M.exams[code]?.href;
+  return h ? `<a href="${esc(HUB + h)}" target="_blank" rel="noreferrer">${esc(code)}</a>` : esc(code);
+};
+// A card says what a tile of the poster's plan says, no more: the certification and its exams, one
+// paragraph (what it is about, then how it ties to the steps that lead to it) and the exam badges.
+const cardHTML = (n) => {
+  const color = TIER_COLOR[n.row];
+  const codes = n.exams.length > 3 ? `${n.exams.slice(0, 3).join(", ")} +${n.exams.length - 3}` : n.exams.join(", ");
+  const pills = (n.badges ?? [])
+    .map((b) => {
+      const text = `${esc(b.code)}: ${esc(b.text)}`;
+      return b.href ? `<a class="c-pill ${esc(b.kind)}" href="${esc(HUB + b.href)}" target="_blank" rel="noreferrer">${text}</a>` : `<span class="c-pill ${esc(b.kind)}">${text}</span>`;
+    })
+    .join("");
+  // The dropdown of the plan's tiles: closed, it opens in place to the rule and each accepted certification.
+  const more = n.prereqList?.length
+    ? `<details class="c-more"${FULL ? " open" : ""}><summary>Certification prerequisites</summary><p class="c-rule">${esc(n.prereqRule)}</p><ul>${n.prereqList
+        .map((p) => `<li>${esc(p.name)} (${p.codes.map(exLink).join(", ")})</li>`)
+        .join("")}</ul></details>`
+    : "";
+  // Full mode adds what the plan's tiles leave out: status chips, each exam by name, what this is a
+  // prerequisite for, how it ties to the steps around it, earlier exams, roles and products.
+  let top = "", exams = "", dep = "", rel = "", foot = "";
+  if (FULL) {
+    const chips = [...nodeStatus(n), ...(n.partner?.length ? ["PARTNER"] : [])]
+      .map((s) => `<span class="c-chip" style="background:${s === "PARTNER" ? "#7dd3fc" : STATUS_COLOR[s] ?? "#9aa4c4"}">${esc(s)}</span>`)
+      .join("");
+    top = chips ? `<div class="c-chips">${chips}</div>` : "";
+    exams = `<div class="c-exams">${n.exams.map((code) => `<div class="c-exam"><b>${exLink(code)}</b> ${esc(exName(code))}</div>`).join("")}</div>`;
+    const andList = (l) => (l.length <= 1 ? l[0] ?? "" : `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}`);
+    const deps = M.edges.filter((e) => e.type === "prereq" && e.from === n.id).map((e) => byId.get(e.to)).filter((t) => t && (n.retired || !t.retired)).map((t) => t.exams.join("/") || t.name);
+    dep = deps.length ? `<div class="c-dep">A prerequisite for ${esc(andList([...new Set(deps)]))}.</div>` : "";
+    const stepEdges = (e) => e.type === "next" || e.type === "later";
+    const follows = [...new Set(M.edges.filter((e) => stepEdges(e) && e.to === n.id && e.context).sort((a, b) => (a.type === b.type ? 0 : a.type === "next" ? -1 : 1)).map((e) => e.context))];
+    const leads = M.edges.filter((e) => stepEdges(e) && e.from === n.id).sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999)).map((e) => byId.get(e.to)).filter((t) => t && (n.retired || !t.retired)).map((t) => t.exams.join("/") || t.name);
+    rel =
+      (follows.length ? `<div class="c-rel"><b>Comes after</b><ul>${follows.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>` : "") +
+      (leads.length ? `<div class="c-rel"><b>Leads to</b> ${esc([...new Set(leads)].join(" · "))}</div>` : "");
+    const meta = [...(n.roles ?? []), ...(n.products ?? [])];
+    foot =
+      (n.earlierExams?.length ? `<div class="c-foot">Earlier exams: ${esc(n.earlierExams.join(", "))}</div>` : "") +
+      (meta.length ? `<div class="c-foot">${esc(meta.join(" · "))}</div>` : "");
+  }
+  return (
+    `<div class="card" style="--tier:${color}">` +
+    `<div class="c-name">${esc(n.name.replace(/^Microsoft Certified: /, ""))}${n.name === codes ? "" : `<span class="c-codes"> · ${esc(codes)}</span>`}</div>` +
+    top +
+    exams +
+    (n.about ? `<div class="c-about">${esc(n.about)}</div>` : "") +
+    dep +
+    more +
+    (pills || n.core ? `<div class="c-pills">${n.core ? `<span class="c-pill core" title="${esc(n.core.text)}">Core of the area</span>` : ""}${pills}</div>` : "") +
+    rel +
+    foot +
+    `</div>`
+  );
+};
+// Each card is measured at its real width, so a row is as tall as its tallest card.
+const measure = document.createElement("div");
+measure.style.cssText = `position:fixed;left:-9999px;top:0;width:${NW}px;visibility:hidden`;
+document.body.appendChild(measure);
+const cardH = new Map();
+for (const n of M.nodes) { measure.innerHTML = cardHTML(n); cardH.set(n.id, measure.firstElementChild.offsetHeight + 2); }
+measure.remove();
+// A line of tiles (one or two side by side) is as tall as its tallest card; a column stacks its lines.
+const lineH = (r, c, line) => {
+  const lanes = lanesOf[c], list = cells.get(`${r}|${c}`) ?? [];
+  return Math.max(MINH, ...list.slice(line * lanes, line * lanes + lanes).map((n) => cardH.get(n.id)));
+};
+const stackH = (r, c) => {
+  const lines = Math.ceil((cells.get(`${r}|${c}`) ?? []).length / lanesOf[c]);
+  let h = 0;
+  for (let i = 0; i < lines; i++) h += lineH(r, c, i) + (i ? GY : 0);
+  return h;
+};
+
+const colX = {}; let x = LEFT;
+for (const c of cols) { colX[c] = x; x += lanesOf[c] * (NW + GX) - GX + PADX * 2 + COLGAP; }
+const WIDTH = x - COLGAP + 60;
+const rowY = {}, rowH = {}; let y = TOP;
+for (const r of rows) {
+  rowH[r] = Math.max(MINH, ...cols.map((c) => stackH(r, c))) + PADY * 2; rowY[r] = y; y += rowH[r] + ROWGAP;
+}
+const HEIGHT = y;
+const pos = new Map();
+for (const [k, list] of cells) {
+  const [r, c] = k.split("|");
+  const lanes = lanesOf[c];
+  list.forEach((n, i) => {
+    const lane = i % lanes, line = Math.floor(i / lanes);
+    const inLine = Math.min(lanes, list.length - line * lanes);
+    const offset = ((lanes - inLine) * (NW + GX)) / 2;
+    let top = 0;
+    for (let l = 0; l < line; l++) top += lineH(r, c, l) + GY;
+    pos.set(n.id, { x: colX[c] + PADX + offset + lane * (NW + GX), y: rowY[r] + PADY + top, w: NW, h: lineH(r, c, line), row: rows.indexOf(r) });
+  });
+}
+
+
+// ── svg ───────────────────────────────────────────────────────────────────────────────────────
+const svg = $("#poster");
+const NS = "http://www.w3.org/2000/svg";
+const mk = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent?.appendChild(e); return e; };
+const defs = mk("defs", {}, svg);
+for (const [id, e] of Object.entries(EDGE)) {
+  const m = mk("marker", { id: `ar-${id}`, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 24, markerHeight: 24, orient: "auto", markerUnits: "userSpaceOnUse" }, defs);
+  mk("path", { d: "M0,0 L10,5 L0,10 z", fill: getComputedStyle(document.documentElement).getPropertyValue(e.color.slice(4, -1)) || "#888" }, m);
+}
+const world = mk("g", {}, svg);
+const gBands = mk("g", {}, world), gEdges = mk("g", {}, world), gNodes = mk("g", {}, world);
+
+cols.forEach((c, i) => {
+  const w = lanesOf[c] * (NW + GX) - GX + PADX * 2;
+  mk("rect", { x: colX[c], y: 50, width: w, height: HEIGHT - 50, rx: 28, class: i % 2 ? "band alt" : "band" }, gBands);
+  const t = mk("text", { x: colX[c] + w / 2, y: 100, "text-anchor": "middle", class: "colhead" }, gBands);
+  t.textContent = M.columns[i].name;
+});
+for (const r of rows) {
+  mk("line", { x1: 20, x2: WIDTH - 10, y1: rowY[r] - ROWGAP / 2, y2: rowY[r] - ROWGAP / 2, class: "rowline" }, gBands);
+  const info = M.rows.find((q) => q.id === r);
+  const t = mk("text", { x: 26, y: rowY[r] + 34, class: "rowlabel", style: `fill:${TIER_COLOR[r]};font-size:30px` }, gBands);
+  t.textContent = info.name;
+  wrap(info.tagline, 22, 6).forEach((l, i) => {
+    const s = mk("text", { x: 26, y: rowY[r] + 74 + i * 24, class: "rowlabel", style: "font-weight:400;font-size:18px" }, gBands);
+    s.textContent = l;
+  });
+}
+
+const nodeEls = new Map();
+for (const n of M.nodes) {
+  const p = pos.get(n.id); if (!p) continue;
+  const color = TIER_COLOR[n.row];
+  const g = mk("g", { class: `node${n.retired ? " retired" : ""}`, transform: `translate(${p.x},${p.y})`, "data-id": n.id }, gNodes);
+  mk("rect", { class: "body", width: NW, height: p.h, rx: 18, style: `stroke:${color}` }, g);
+  mk("rect", { x: 0, y: 16, width: 8, height: p.h - 32, rx: 4, style: `fill:${color}` }, g);
+  // Zoomed in: the whole card.
+  const fo = mk("foreignObject", { class: "hi", x: 0, y: 0, width: NW, height: p.h }, g);
+  const holder = document.createElement("div");
+  holder.innerHTML = cardHTML(n);
+  const card = holder.firstElementChild;
+  card.style.height = `${p.h}px`;
+  fo.appendChild(card);
+  fo.addEventListener("click", (ev) => { if (ev.target.closest("a, summary")) ev.stopPropagation(); });
+  // Opening the prerequisites grows the tile over the ones below it, and brings it to the front.
+  const body = g.querySelector("rect.body"), stripe = g.querySelector("rect:nth-of-type(2)");
+  fo.addEventListener("toggle", () => {
+    card.style.height = "auto";
+    const h = card.querySelector("details[open]") ? Math.max(p.h, card.offsetHeight) : p.h;
+    for (const el of [fo, body]) el.setAttribute("height", h);
+    stripe.setAttribute("height", h - 32);
+    card.style.height = `${h}px`;
+    if (h > p.h) gNodes.appendChild(g);
+  }, true);
+  nodeEls.set(n.id, g);
+}
+
+// ── edges: ports spread along each side so the lines fan out ──────────────────────────────────
+const edges = M.edges.filter((e) => pos.has(e.from) && pos.has(e.to)).map((e, i) => ({ ...e, i }));
+const side = (e) => { const a = pos.get(e.from), b = pos.get(e.to); return a.row < b.row ? ["b", "t"] : a.row > b.row ? ["t", "b"] : ["b", "b"]; };
+const ports = new Map();
+const addPort = (id, s, e, end, otherX) => { const k = `${id}|${s}`; if (!ports.has(k)) ports.set(k, []); ports.get(k).push({ e, end, otherX }); };
+for (const e of edges) {
+  const [s1, s2] = side(e); const a = pos.get(e.from), b = pos.get(e.to);
+  addPort(e.from, s1, e, "src", b.x + b.w / 2); addPort(e.to, s2, e, "dst", a.x + a.w / 2);
+}
+for (const [k, list] of ports) {
+  const [id, s] = k.split("|"); const p = pos.get(id);
+  list.sort((u, v) => u.otherX - v.otherX || u.e.i - v.e.i);
+  list.forEach((it, i) => { it.e[it.end === "src" ? "sp" : "dp"] = { x: p.x + 34 + ((i + 0.5) * (p.w - 68)) / list.length, y: s === "t" ? p.y : p.y + p.h, s }; });
+}
+const pathOf = (e) => {
+  const a = e.sp, b = e.dp, same = a.s === b.s;
+  if (same) { const d = 70 + Math.min(280, Math.abs(a.x - b.x) * 0.12); return `M${a.x},${a.y} C${a.x},${a.y + d} ${b.x},${b.y + d} ${b.x},${b.y}`; }
+  const dy = Math.abs(b.y - a.y), k = Math.max(120, dy * 0.46), sg = a.s === "b" ? 1 : -1;
+  return `M${a.x},${a.y} C${a.x},${a.y + sg * k} ${b.x},${b.y - sg * k} ${b.x},${b.y}`;
+};
+const order = ["topic", "later", "next", "prereq", "replace"];
+edges.sort((u, v) => order.indexOf(u.type) - order.indexOf(v.type));
+const tip = $("#tip");
+for (const e of edges) {
+  const d = pathOf(e), st = EDGE[e.type];
+  const g = mk("g", { class: "edge", "data-type": e.type }, gEdges);
+  const w = e.type === "topic" ? 1.8 + Math.min(7, (e.weight ?? 6) / 24) : st.w * 2.2;
+  mk("path", { d, stroke: e.retiring ? "#f87171" : e.caution === "firm" ? "#fbbf24" : st.color.startsWith("var") ? getComputedStyle(document.documentElement).getPropertyValue(st.color.slice(4, -1)) : st.color, "stroke-width": w, "stroke-dasharray": e.after?.length || e.retiring ? "1 9" : st.dash, "stroke-linecap": "round", fill: "none", "marker-end": st.arrow ? `url(#ar-${e.type})` : null, opacity: st.op }, g);
+  const hit = mk("path", { d, class: "hit" }, g);
+  e.el = g;
+  hit.addEventListener("pointerenter", (ev) => {
+    const A = byId.get(e.from), B = byId.get(e.to);
+    tip.innerHTML = `<b>${esc(A.name)} → ${esc(B.name)}</b><small>${esc(EDGE[e.type].name)}${e.interest ? " · interest: " + esc(e.interest) : ""}${e.mutual ? " · two-way" : ""}${e.via ? " · " + esc(e.via) : ""}${e.weight ? " · " + e.weight + " shared pages" : ""}</small>` +
+      (e.context ? `<div style="margin:4px 0;font-weight:650">${esc(e.context)}</div>` : "") +
+      (e.retiring ? "" : e.type === "next" ? `<div class="muted">Recommended by default.</div>` : e.type === "later" ? `<div class="muted">Recommended${e.interest ? ` to someone interested in ${esc(e.interest)}` : " to someone interested in this path"}.</div>` : "") +
+      (adviceLine(e) ? `<div style="color:${e.retiring ? "#f87171" : "#fbbf24"};margin:3px 0">${esc(adviceLine(e))}</div>` : "") +
+      (e.review ? `<div class="muted" style="color:#fbbf24">To review: ${esc(e.review)}.</div>` : "") +
+      [...new Set(e.labels)].map((l) => `<div>${esc(l)}</div>`).join("") + [...new Set(e.summaries)].map((s) => `<div class="muted" style="margin-top:4px">${esc(s.replace(/:\s*$/, "."))}</div>`).join("");
+    tip.style.display = "block"; move(ev); highlightEdge(e, true);
+  });
+  hit.addEventListener("pointermove", move);
+  hit.addEventListener("pointerleave", () => { tip.style.display = "none"; highlightEdge(e, false); });
+}
+function move(ev) { tip.style.left = Math.min(innerWidth - 400, ev.clientX + 14) + "px"; tip.style.top = Math.min(innerHeight - 160, ev.clientY + 14) + "px"; }
+const visible = (e) => state.on[e.type] && (e.type !== "topic" || (e.weight ?? 0) >= state.minTopic) && (state.retired || (!byId.get(e.from).retired && !byId.get(e.to).retired));
+const adj = new Map(M.nodes.map((n) => [n.id, []]));
+for (const e of edges) { adj.get(e.from)?.push(e); adj.get(e.to)?.push(e); }
+function highlightEdge(e, on) { if (on) e.el.classList.add("hot"); else e.el.classList.remove("hot"); }
+
+// ── drawing state: visibility, search, hover/selection ───────────────────────────────────────
+const hay = (n) => [n.title, n.name, n.exams.join(" "), n.earlierExams.join(" "), (n.roles ?? []).join(" "), (n.products ?? []).join(" "), n.focus ?? ""].join(" ").toLowerCase();
+const hayCache = new Map(M.nodes.map((n) => [n.id, hay(n)]));
+function refresh() {
+  // "Only the selected tile's lines": while a tile is selected, every other line is hidden and hovering another tile changes nothing.
+  const only = state.only && !!state.sel;
+  const focus = only ? state.sel : (state.hover ?? state.sel);
+  const near = new Set();
+  if (focus) { near.add(focus); for (const e of adj.get(focus) ?? []) if (visible(e)) { near.add(e.from); near.add(e.to); } }
+  const q = state.q.trim().toLowerCase();
+  const matches = q ? new Set(M.nodes.filter((n) => q.split(/\s+/).every((t) => hayCache.get(n.id).includes(t))).map((n) => n.id)) : null;
+  let shown = 0;
+  for (const e of edges) {
+    const vis = visible(e) && (!only || e.from === state.sel || e.to === state.sel);
+    e.el.style.display = vis ? "" : "none";
+    if (vis) shown++;
+    e.el.classList.toggle("dim", !!focus && !(e.from === focus || e.to === focus));
+    e.el.classList.toggle("hot", !!focus && (e.from === focus || e.to === focus));
+  }
+  for (const n of M.nodes) {
+    const el = nodeEls.get(n.id); if (!el) continue;
+    const hide = !state.retired && n.retired;
+    el.style.display = hide ? "none" : "";
+    el.classList.toggle("sel", n.id === state.sel);
+    el.classList.toggle("dim", (!!focus && !near.has(n.id)) || (!!matches && !matches.has(n.id)));
+    el.classList.toggle("match", !!matches && matches.has(n.id));
+  }
+  const only1 = only ? `${shown} lines of ${byId.get(state.sel).exams.join("/") || byId.get(state.sel).name} (Esc shows all)` : `${shown} lines shown`;
+  $("#count").textContent = `${M.nodes.length} certifications · ${Object.keys(M.exams).length} exams · ${only1} · built ${new Date(M.generatedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}`;
+  return matches;
+}
+const typesEl = $("#types");
+for (const [id, e] of Object.entries(EDGE)) {
+  const lab = document.createElement("label"); lab.className = `chip${state.on[id] ? "" : " off"}`;
+  const colorVal = getComputedStyle(document.documentElement).getPropertyValue(e.color.slice(4, -1));
+  lab.innerHTML = `<input type="checkbox" ${state.on[id] ? "checked" : ""}/><svg viewBox="0 0 28 10"><line x1="1" y1="5" x2="27" y2="5" stroke="${colorVal}" stroke-width="2.4" stroke-dasharray="${e.dash}" stroke-linecap="round"/></svg>${e.name}`;
+  lab.querySelector("input").addEventListener("change", (ev) => { state.on[id] = ev.target.checked; lab.classList.toggle("off", !ev.target.checked); refresh(); });
+  typesEl.appendChild(lab);
+}
+$("#minTopic").addEventListener("input", (ev) => { state.minTopic = +ev.target.value; $("#minTopicV").textContent = ev.target.value; refresh(); });
+try { state.only = localStorage.getItem("megaDiagram.onlySelected") === "1"; } catch {}
+$("#only").checked = state.only;
+$("#onlyChip").classList.toggle("off", !state.only);
+$("#only").addEventListener("change", (ev) => {
+  state.only = ev.target.checked;
+  $("#onlyChip").classList.toggle("off", !state.only);
+  try { localStorage.setItem("megaDiagram.onlySelected", state.only ? "1" : "0"); } catch {}
+  refresh();
+});
+$("#full").checked = FULL;
+$("#full").addEventListener("change", (ev) => {
+  history.replaceState(null, "", ev.target.checked ? "#full" : location.pathname + location.search);
+  location.reload();
+});
+if (FULL) document.body.insertAdjacentHTML("beforeend", `<div id="legend"><b>How to read it</b><br />Fundamentals at the top, then Associate, Expert, Specialty and Business, one column per solution area. Hover a certification to light up its connections; click it for everything the hub knows. Hover a line for why it is there. Full mode is on: every card, line and panel section is shown.</div>`);
+$("#showRetired").addEventListener("change", (ev) => { state.retired = ev.target.checked; refresh(); });
+$("#q").addEventListener("input", (ev) => { state.q = ev.target.value; refresh(); });
+$("#q").addEventListener("keydown", (ev) => { if (ev.key === "Enter") { const m = refresh(); const first = m && [...m][0]; if (first) { select(first); centerOn(first); } } });
+nodeEls.forEach((el, id) => {
+  el.addEventListener("pointerenter", () => { state.hover = id; refresh(); });
+  el.addEventListener("pointerleave", () => { state.hover = null; refresh(); });
+  el.addEventListener("click", (ev) => { ev.stopPropagation(); select(id); });
+});
+
+// ── pan and zoom ──────────────────────────────────────────────────────────────────────────────
+let view = { x: 0, y: 0, k: 1 };
+const apply = () => { world.setAttribute("transform", `translate(${view.x},${view.y}) scale(${view.k})`); svg.classList.toggle("z-hi", view.k >= ZOOM_CARD); };
+function fit() { const r = svg.getBoundingClientRect(); const k = Math.min(r.width / WIDTH, (r.height - 60) / HEIGHT); view = { k, x: (r.width - WIDTH * k) / 2, y: 52 + (r.height - 52 - HEIGHT * k) / 2 }; apply(); }
+function zoomAt(f, cx, cy) { const k = Math.max(.04, Math.min(4, view.k * f)); view.x = cx - ((cx - view.x) / view.k) * k; view.y = cy - ((cy - view.y) / view.k) * k; view.k = k; apply(); }
+function centerOn(id) { const p = pos.get(id); const r = svg.getBoundingClientRect(); const k = Math.max(view.k, .85); view.k = k; const panelW = $("#panel").classList.contains("open") ? 470 : 0; view.x = (r.width - panelW) / 2 - (p.x + p.w / 2) * k; view.y = r.height / 2 - (p.y + p.h / 2) * k; apply(); }
+svg.addEventListener("wheel", (ev) => { ev.preventDefault(); zoomAt(ev.deltaY < 0 ? 1.12 : 1 / 1.12, ev.clientX, ev.clientY); }, { passive: false });
+let drag = null;
+svg.addEventListener("selectstart", (ev) => ev.preventDefault());
+svg.addEventListener("pointerdown", (ev) => { if (ev.target.closest(".node") || ev.target.closest(".hit")) return; drag = { x: ev.clientX, y: ev.clientY, vx: view.x, vy: view.y, moved: false }; svg.setPointerCapture(ev.pointerId); $("#stage").classList.add("drag"); });
+svg.addEventListener("pointermove", (ev) => { if (!drag) return; const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true; view.x = drag.vx + dx; view.y = drag.vy + dy; apply(); });
+svg.addEventListener("pointerup", () => { if (drag && !drag.moved) select(null); drag = null; $("#stage").classList.remove("drag"); });
+$("#fit").onclick = fit; $("#zin").onclick = () => zoomAt(1.3, innerWidth / 2, innerHeight / 2); $("#zout").onclick = () => zoomAt(1 / 1.3, innerWidth / 2, innerHeight / 2);
+addEventListener("resize", () => { if (!state.sel) fit(); });
+
+// ── the detail panel ──────────────────────────────────────────────────────────────────────────
+const panel = $("#panel"), detail = $("#detail");
+// The × only puts the panel away: the tile stays selected, so with "Only the selected tile's lines" on you keep looking
+// at the diagram around that one tile. Esc, or a click on empty space, clears the selection.
+$("#close").onclick = () => panel.classList.remove("open");
+addEventListener("keydown", (ev) => { if (ev.key === "Escape") select(null); });
+function select(id) {
+  state.sel = id; refresh();
+  if (!id) { panel.classList.remove("open"); return; }
+  detail.innerHTML = renderNode(byId.get(id)); panel.classList.add("open"); panel.scrollTop = 0;
+}
+detail.addEventListener("click", (ev) => {
+  const t = ev.target.closest("[data-goto]"); if (!t) return;
+  ev.preventDefault(); const id = t.dataset.goto; if (id) { select(id); centerOn(id); }
+});
+const statusTag = (t, since) => `<span class="st" style="background:${STATUS_COLOR[t] ?? "#9aa4c4"}">${esc(M.statusNames?.[t] ?? t)}${since ? " · " + esc(since) : ""}</span>`;
+const link = (href, text) => href ? `<a href="${esc(href.startsWith("/") ? HUB + href : href)}" target="_blank" rel="noreferrer">${esc(text)}</a>` : esc(text);
+const goto = (id, text) => `<a href="#" data-goto="${esc(id)}">${esc(text)}</a>`;
+const examChip = (code) => { const id = nodeOfExam.get(code); return id ? goto(id, code) : esc(code); };
+const fmtDate = (d) => d ? esc(String(d).slice(0, 10)) : "";
+// What the hub's exam pages already say (resources, study guide, course, labs, MeasureUp, videos) is left
+// out: this panel is for building roadmaps, so it keeps the exam's name, its status and what comes next.
+function renderExam(code) {
+  const e = M.exams[code]; if (!e) return `<div class="muted">No hub page for ${esc(code)}.</div>`;
+  let h = `<div style="margin:8px 0"><div><span class="code">${esc(code)}</span> <b>${esc(e.name ?? "")}</b>${e.status ? " " + statusTag(e.status.text, e.status.since) : ""}${e.href ? " · " + link(e.href, "Hub page") : ""}</div>`;
+  if (e.retirement) h += `<p>${statusTag("RETIRING")} Retirement: <b>${fmtDate(e.retirement.date)}</b>${e.retirement.replacement ? `, replaced by ${examChip(e.retirement.replacement)}` : ""}</p>`;
+  if (e.replacement) h += `<p>Replaced by ${examChip(e.replacement)}.</p>`;
+  if (e.replaces?.length) h += `<p>Replaces ${e.replaces.map(examChip).join(", ")}.</p>`;
+  if (e.beta) h += `<p>${statusTag("BETA")} Beta started <b>${fmtDate(e.beta.start)}</b>${e.beta.flaggedGA ? " · Learn now lists it as generally available" : ""}</p>`;
+  if (e.roadmap) {
+    const stage = (s) => `<div style="margin:6px 0"><b>${esc(s.label)}</b><div class="muted">${esc(String(s.summary ?? "").replace(/:\s*$/, "."))}</div><div class="tags">${(s.exams ?? []).map((c) => `<span class="tag">${examChip(c)}</span>`).join("")}</div></div>`;
+    h += `<details><summary>Roadmap: what comes after ${esc(code)}</summary><div>${stage(e.roadmap)}${(e.roadmap.after ?? []).map(stage).join("")}</div></details>`;
+  }
+  return h + "</div>";
+}
+function renderExamFull(code) {
+  const e = M.exams[code]; if (!e) return `<div class="muted">No hub page for ${esc(code)}.</div>`;
+  const bits = [];
+  const f = e.flags ?? {};
+  const have = [["Study guide", f.studyGuide], ["Changes page", f.changesCard], ["Study Guide Course", f.courseCard || e.course?.page], ["Exam labs", f.examLabs], ["Practice assessment", f.practiceAssessment], ["MeasureUp", f.measureUp], ["YouTube course", f.youtubeCourse || e.playlist], ["Instructor-led", f.instructorLed]];
+  const resTags = have.map(([n, ok]) => `<span class="tag" style="${ok ? "color:#86efac" : "opacity:.45"}">${ok ? "✓" : "✗"} ${n}</span>`).join("");
+  let h = `<details ${M.nodes.find((n) => n.exams.includes(code))?.exams.length === 1 ? "open" : ""}><summary><span class="code">${esc(code)}</span> ${esc(e.name ?? "")}${e.status ? " " + statusTag(e.status.text, e.status.since) : ""}</summary><div>`;
+  h += `<div class="tags">${e.href ? link(e.href, "Hub page") : ""}${e.href ? " · " : ""}${e.flags?.changesCard ? link(`/certs/changelog/${code.toLowerCase()}/`, "Study Guide Changes") + " · " : ""}${e.course?.page ? link(`/certs/courses/${code.toLowerCase()}/`, "Study Guide Course") + " · " : ""}${e.lab ? link(`/certs/labs/${e.area}/${code.toLowerCase()}/`, "Labs page") : ""}</div>`;
+  if (e.description) h += `<p class="muted">${esc(e.description)}</p>`;
+  h += `<div class="tags">${resTags}</div>`;
+  if (e.retirement) h += `<p>${statusTag("RETIRING")} Retirement: <b>${fmtDate(e.retirement.date)}</b>${e.retirement.replacement ? `, replaced by ${examChip(e.retirement.replacement)}` : ""}</p>`;
+  if (e.replacement) h += `<p>Replaced by ${examChip(e.replacement)}.</p>`;
+  if (e.replaces?.length) h += `<p>Replaces ${e.replaces.map(examChip).join(", ")}.</p>`;
+  if (e.beta) h += `<p>${statusTag("BETA")} Beta started <b>${fmtDate(e.beta.start)}</b>${e.beta.flaggedGA ? " · Learn now lists it as generally available" : ""}${e.beta.announcement && e.beta.announcement !== "pending" && e.beta.announcement !== "unannounced" ? ` · ${link(e.beta.announcement, "announcement")}` : e.beta.announcement ? ` · announcement: ${esc(e.beta.announcement)}` : ""}</p>`;
+  if (e.learn) h += `<p class="muted">On Microsoft Learn since ${fmtDate(e.learn.firstSeen)}, last seen ${fmtDate(e.learn.lastSeen)}${e.learn.products?.length ? ` · ${esc(e.learn.products.join(", "))}` : ""}</p>`;
+  if (e.learnCourse) h += `<p>Learn course: ${link(e.learnCourse.url?.startsWith("/") ? "https://learn.microsoft.com" + e.learnCourse.url : e.learnCourse.url, `${e.learnCourse.number}: ${e.learnCourse.title}`)}</p>`;
+  if (e.announcements?.length) h += `<p>Announcements: ${e.announcements.map((a, i) => link(a, "post " + (i + 1))).join(", ")}</p>`;
+  if (e.missing?.length) h += `<p class="muted">The hub page has no card for: ${e.missing.map(esc).join(", ")}.</p>`;
+  if (e.guide) {
+    h += `<details><summary>Study guide · as of ${esc(e.guide.asOf)} · ${e.guide.versions.length} version${e.guide.versions.length === 1 ? "" : "s"} recorded${e.guide.learn?.lastChanged ? " · changed on Learn " + esc(e.guide.learn.lastChanged) : ""}</summary><div>`;
+    if (e.guide.audience?.length) h += e.guide.audience.map((l) => `<p class="muted">${esc(l)}</p>`).join("");
+    if (e.guide.skills?.length) h += `<b>Skills at a glance</b><ul class="tight">${e.guide.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
+    h += `<div class="muted">Versions: ${e.guide.versions.map((v) => `v${v.n} (${esc(v.asOf)})`).join(", ")}</div></div></details>`;
+  }
+  if (e.course) {
+    h += `<details><summary>Study Guide Course · ${e.course.picks} picked pages${e.course.upcoming ? " · an upcoming version is prepared" : ""}</summary><div><ul class="tight">${e.course.domains.map((d) => `<li>${esc(d.title)}${d.weight ? ` <span class="muted">(${d.weight.min}–${d.weight.max}%)</span>` : ""}</li>`).join("")}</ul><div class="muted">Guide as of ${esc(e.course.guideAsOf)}</div></div></details>`;
+  }
+  if (e.lab) h += `<details><summary>Labs · ${e.lab.tabs.map((t) => `${esc(t.label)} ${t.count}`).join(" · ")}</summary><div>${e.lab.appliedSkills.length ? `<b>Applied Skills</b><ul class="tight">${e.lab.appliedSkills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : '<span class="muted">No Applied Skills linked.</span>'}</div></details>`;
+  if (e.measureUp?.length) h += `<details><summary>MeasureUp · ${e.measureUp.length} product${e.measureUp.length === 1 ? "" : "s"}</summary><div><ul class="tight">${e.measureUp.map((p) => `<li>${link(p.url, p.name)}</li>`).join("")}</ul></div></details>`;
+  if (e.playlist || e.savillVideos?.length) h += `<details><summary>Videos</summary><div>${e.playlist ? `<p>${link(e.playlist, "Microsoft Learn YouTube course playlist")}</p>` : ""}<ul class="tight">${(e.savillVideos ?? []).map((v) => `<li>${link(v.url, v.title)} <span class="muted">${esc(v.published ?? "")}</span></li>`).join("")}</ul></div></details>`;
+  if (e.resources?.length) h += `<details><summary>All resource cards on the hub page · ${e.resources.reduce((s, t) => s + t.cards.length, 0)}</summary><div>${e.resources.map((t) => `<b>${esc(t.label)}</b><ul class="tight">${t.cards.map((c) => `<li>${link(c.href, c.title)}</li>`).join("")}</ul>`).join("")}</div></details>`;
+  if (e.roadmap) {
+    const stage = (s) => `<div style="margin:6px 0"><b>${esc(s.label)}</b><div class="muted">${esc(s.summary)}</div><div class="tags">${(s.exams ?? []).map((c) => `<span class="tag">${examChip(c)}</span>`).join("")}</div></div>`;
+    h += `<details><summary>Roadmap: what comes after ${esc(code)}</summary><div>${stage(e.roadmap)}${(e.roadmap.after ?? []).map(stage).join("")}</div></details>`;
+  }
+  return h + "</div></details>";
+}
+const renderExamX = (code) => (FULL ? renderExamFull(code) : renderExam(code));
+function relList(items, empty) {
+  if (!items.length) return empty ? `<div class="muted">${empty}</div>` : "";
+  return items.map(({ id, edge, dir }) => { const n = byId.get(id); const sum = [edge.context, ([...new Set(edge.summaries)][0] ?? [...new Set(edge.labels)][0] ?? "").replace(/:\s*$/, ".")].filter(Boolean).join(" "); return `<a class="rel" href="#" data-goto="${esc(id)}"><b>${esc(n.name)}</b> <span class="muted code">${esc(n.exams.slice(0, 3).join(" · "))}</span><small>${esc(EDGE[edge.type].name)}${edge.interest ? " · interest: " + esc(edge.interest) : ""}${edge.mutual ? " · two-way" : ""}${edge.retiring ? " · retiring, not recommended" : ""}${edge.after?.length ? " · take " + esc(afterNames(edge)) + " first" + (edge.caution === "firm" ? " (firmly)" : "") : ""}${edge.review ? " · to review" : ""}${edge.weight ? " · " + edge.weight + " shared pages" : ""}${edge.via && edge.type !== "topic" ? " · via " + esc(edge.via) : ""}${sum ? " — " + esc(sum) : ""}</small></a>`; }).join("");
+}
+function renderNode(n) {
+  const out = (t) => (adj.get(n.id) ?? []).filter((e) => (e.from === n.id || (e.mutual && e.to === n.id)) && t.includes(e.type)).map((e) => ({ id: e.from === n.id ? e.to : e.from, edge: e }));
+  const inn = (t) => (adj.get(n.id) ?? []).filter((e) => e.to === n.id && !e.mutual && t.includes(e.type)).map((e) => ({ id: e.from, edge: e }));
+  const topic = (adj.get(n.id) ?? []).filter((e) => e.type === "topic").map((e) => ({ id: e.from === n.id ? e.to : e.from, edge: e })).sort((a, b) => (b.edge.weight ?? 0) - (a.edge.weight ?? 0));
+  let h = `<h2>${esc(n.title)}</h2><div class="tags">`;
+  h += `<span class="tag t" style="color:${TIER_COLOR[n.row]}">${esc(M.rows.find((r) => r.id === n.row)?.name ?? n.row)}</span>`;
+  h += `<span class="tag">${esc(M.columns.find((c) => c.id === n.col)?.name ?? n.col)}</span>`;
+  if (FULL && n.type && n.type !== "exam") h += `<span class="tag">${esc(n.type)}</span>`;
+  if (FULL) for (const l of n.levels ?? []) h += `<span class="tag">${esc(l)}</span>`;
+  for (const r of n.roles ?? []) h += `<span class="tag">${esc(r)}</span>`;
+  for (const p of n.products ?? []) h += `<span class="tag">${esc(p)}</span>`;
+  for (const s of nodeStatus(n)) h += statusTag(s);
+  h += `</div>`;
+  const pp = n.productPills;
+  if (pp && (pp.products.length || pp.technologies.length)) {
+    const pillRow = (label, list, cls) => list.length ? `<div class="pillgroup"><span class="pilllabel">${label}</span><div class="tags">${list.map((p) => `<span class="tag ${cls}" title="mentioned ${p.n} time${p.n === 1 ? "" : "s"} in the study guide">${esc(p.name)}${p.n > 1 ? ` <span class="cnt">${p.n}</span>` : ""}</span>`).join("")}</div></div>` : "";
+    h += pillRow("Products and tools in the study guide", pp.products, "prod") + pillRow("Technologies in the study guide", pp.technologies, "tech");
+  }
+  if (n.learnUrl) h += `<div>${link(n.learnUrl, "Open on Microsoft Learn")}</div>`;
+  if (n.focus) h += `<p>${esc(n.exams[0] ? n.exams.join(" and ") : n.name)} ${n.exams.length > 1 ? "are" : "is"} ${esc(n.focus)}.</p>`;
+  if (n.note) h += `<p class="muted">${esc(n.note)}</p>`;
+  if (n.retired) h += `<p>${statusTag("RETIRED")} This certification is retired${n.retirementDate ? " (" + fmtDate(n.retirementDate) + ")" : ""}.</p>`;
+  if (n.schedule) h += `<p>${statusTag("RETIRING")} Learn's retirement table lists it as ${esc(n.schedule.status)}: ${fmtDate(n.schedule.date)}.</p>`;
+  if (n.partner?.length) h += `<h3>Microsoft AI Cloud Partner Program</h3><div class="tags">${n.partner.map((p) => `<span class="tag">${esc(p.designation)} · ${p.required ? "required" : "counts"}</span>`).join("")}</div>`;
+  h += `<h3>Exams (${n.exams.length}${n.earlierExams.length ? ", and " + n.earlierExams.length + " earlier" : ""})</h3>` + n.exams.map(renderExamX).join("") + (n.earlierExams.length ? `<div class="muted">Earlier exams for this certification:</div>` + n.earlierExams.map(renderExamX).join("") : "");
+  if (FULL) {
+  h += `<h3>Prerequisites</h3>` + (n.prereqList?.length ? `<p class="muted">${esc(n.prereqRule)}</p><ul class="tight">${n.prereqList.map((p) => `<li>${byId.has(p.slug) ? goto(p.slug, p.name) : esc(p.name)} <span class="muted">(${p.codes.map(examChip).join(", ")})</span></li>`).join("")}</ul>` : n.prerequisites.length ? `<p class="muted">To earn it, one of these certifications must be active: ${n.prerequisites.map((p) => p.code).join(", ")}</p>` : "") + relList(inn(["prereq"]), "None: you can take it without holding another certification.");
+  h += `<h3>It is a prerequisite for</h3>` + relList(out(["prereq"]), "Nothing on the poster.");
+  }
+  h += `<h3>Direct next steps <span class="muted" style="font-weight:400">(recommended by default)</span></h3>` + relList(out(["next"]).sort((a, b) => (a.edge.rank ?? 999) - (b.edge.rank ?? 999)), "No direct next step.");
+  { const rel = out(["later"]); if (rel.length) h += `<h3>Related <span class="muted" style="font-weight:400">(recommended if you are interested in the path)</span></h3>` + relList(rel, ""); }
+  h += `<h3>Comes after</h3>` + relList(inn(["next", "later"]), "Nothing on the roadmap leads here.");
+  const rep = [...out(["replace"]), ...inn(["replace"]).map((r) => ({ ...r }))];
+  if (rep.length) h += `<h3>Replacements</h3>` + relList(rep, "");
+  h += `<h3>Topic overlap</h3>` + (topic.length ? `<div class="muted" style="margin-bottom:4px">Certifications whose Study Guide Courses pick the same Learn pages (6 or more).</div>` + relList(topic.slice(0, 12), "") : `<div class="muted">No other certification shares 6 or more Learn pages with it.</div>`);
+  return h;
+}
+
+fit(); refresh();
+})();
+</script>
+</body>
+</html>

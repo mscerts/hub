@@ -2678,9 +2678,15 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     --tree-line: var(--tree-step-line);
   }
   /* All paths side by side in one diagram, which scrolls sideways when wider than the panel. */
+  .cert-next-tree :global(.cert-tree-scroll.is-dragging-scroll),
+  .cert-next-tree :global(.cert-tree-scroll.is-dragging-scroll *) {
+    cursor: grabbing !important;
+    user-select: none;
+  }
   .cert-next-tree :global(.cert-tree-scroll) {
     position: relative;
     overflow-x: auto;
+    cursor: grab;
     /* The lane at the top where a line crosses from one tree to another. */
     padding: 1rem 0 0.5rem;
   }
