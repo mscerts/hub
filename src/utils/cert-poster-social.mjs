@@ -1,12 +1,12 @@
-// The social preview image of the Certification Map page (1200 x 630, what LinkedIn, Teams and other
+// The social preview image of the Certification Poster page (1200 x 630, what LinkedIn, Teams and other
 // apps show for a shared link): the poster in miniature, drawn from the same layout as the page
-// (buildPoster in cert-map.mjs), so it changes with the poster. Returned as SVG; the page's endpoint
-// (src/pages/certs/guide/certification-map/social.png.ts) turns it into a PNG.
+// (buildPoster in cert-poster.mjs), so it changes with the poster. Returned as SVG; the page's endpoint
+// (src/pages/certs/guide/certification-poster/social.png.ts) turns it into a PNG.
 
 export const SOCIAL_WIDTH = 1200;
 export const SOCIAL_HEIGHT = 630;
 
-// The colours of the poster's exam bars, by type of certification (CertificationMap.astro).
+// The colours of the poster's exam bars, by type of certification (CertificationPoster.astro).
 const BAR = {
   technical: "#1f2937",
   business: "#b4009e",
@@ -40,7 +40,7 @@ const escape = (text) =>
 /**
  * The poster in miniature: a band per solution area, a column per product family, a row per type, one
  * small tile per certification with its exam code.
- * @param {ReturnType<typeof import("./cert-map.mjs").buildPoster>} poster
+ * @param {ReturnType<typeof import("./cert-poster.mjs").buildPoster>} poster
  * @param {{ day?: string }} [options] the day the poster was built, for the footer
  */
 export function socialSvg(poster, { day } = {}) {
@@ -91,7 +91,7 @@ export function socialSvg(poster, { day } = {}) {
   const parts = [];
   parts.push(
     `<rect width="${W}" height="${H}" fill="#eef2f6"/>`,
-    `<text x="${left}" y="62" ${FONT} font-size="38" font-weight="700" fill="#0f172a">Microsoft Certification Map</text>`,
+    `<text x="${left}" y="62" ${FONT} font-size="38" font-weight="700" fill="#0f172a">Microsoft Certification Poster</text>`,
     `<text x="${left}" y="96" ${FONT} font-size="19" fill="#334155">Every certification with study materials on the hub: prerequisites, next steps and your own plan</text>`,
   );
   // Solution area bands over their columns, and each column's name (on two lines when long).
@@ -181,7 +181,7 @@ export function socialSvg(poster, { day } = {}) {
     Object.values(poster.cells).flat(2).filter(Boolean).length +
     poster.bridges.reduce((sum, bridge) => sum + bridge.certs.length, 0);
   parts.push(
-    `<text x="${left}" y="${H - 18}" ${FONT} font-size="16" font-weight="600" fill="#0f172a">msfthub.com/certs/guide/certification-map/</text>`,
+    `<text x="${left}" y="${H - 18}" ${FONT} font-size="16" font-weight="600" fill="#0f172a">msfthub.com/certs/guide/certification-poster/</text>`,
     `<text x="${right}" y="${H - 18}" text-anchor="end" ${FONT} font-size="14" fill="#475569">${count} certifications${day ? ` · ${escape(day)}` : ""}</text>`,
   );
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${parts.join("")}</svg>`;

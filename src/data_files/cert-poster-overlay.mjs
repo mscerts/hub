@@ -1,9 +1,9 @@
-// The few facts about certifications that the certification map cannot read
+// The few facts about certifications that the certification poster cannot read
 // from src/data_files/learn-exams.json (written by the New Exam Monitor).
-// Edited by hand; src/utils/cert-map.mjs reads it and
-// tests/scripts/cert-map.test.mjs fails for a slug or an exam code here that
+// Edited by hand; src/utils/cert-poster.mjs reads it and
+// tests/scripts/cert-poster.test.mjs fails for a slug or an exam code here that
 // does not exist. Checked against Microsoft Learn on 2026-12-10.
-export const certMapOverlay = Object.freeze({
+export const certPosterOverlay = Object.freeze({
   // The exams of a certification, replacing what the tracker lists. The MOS
   // certification pages have no Pearson VUE link, so the monitor finds no exam
   // on most of them; the combined certifications list only the exams the hub
@@ -85,7 +85,7 @@ export const certMapOverlay = Object.freeze({
   // cannot say: all of them are needed, so the poster draws them as prerequisites. Microsoft Learn
   // (checked 2026-12-11): the Associate is earned with three exams in different programs (on the
   // map, the three single Associate certifications), the Expert with the Associate and two Expert
-  // exams. The Office 2019 exams that count too have no certification on the map; the notes below
+  // exams. The Office 2019 exams that count too have no certification on the poster; the notes below
   // give the exact rules.
   prerequisiteCertifications: Object.freeze({
     "microsoft-office-specialist-associate-m365-apps": Object.freeze([

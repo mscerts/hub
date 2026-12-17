@@ -1,6 +1,6 @@
 ---
-// The certification map (guide/certification-map): Microsoft's certification poster
-// (aka.ms/TrainCertPoster) rebuilt from the hub's data by src/utils/cert-map.mjs, with
+// The certification poster (guide/certification-poster): Microsoft's certification poster
+// (aka.ms/TrainCertPoster) rebuilt from the hub's data by src/utils/cert-poster.mjs, with
 // solution areas across and certification types down. Every exam code links to its study
 // materials; a certification opens its details and highlights its prerequisites and what it
 // leads to. Without JavaScript the poster and its links still work.
@@ -11,7 +11,7 @@ import { Aside } from "@components/docs";
 import learnExams from "@data/learn-exams.json";
 import retiringExams from "@data/retiring-exams.json";
 import retirementSchedule from "@data/retirement-schedule.json";
-import { certMapOverlay } from "@data/cert-map-overlay.mjs";
+import { certPosterOverlay } from "@data/cert-poster-overlay.mjs";
 import { certificationRequirements } from "@data/related-certs";
 import {
   examStatusNames,
@@ -22,11 +22,11 @@ import partnerGuide from "../content/docs/guide/partneremployees.mdx?raw";
 import {
   AREAS,
   PARTNER_GUIDE_HREF,
-  buildCertMap,
+  buildCertPoster,
   buildPoster,
   certNextSteps,
   partnerDesignations,
-} from "@utils/cert-map.mjs";
+} from "@utils/cert-poster.mjs";
 import certRoadmap from "@data/cert-roadmap.json";
 import betaExams from "@data/beta-exams.json";
 import { guideChangeFor } from "@utils/guide-change.mjs";
@@ -68,25 +68,25 @@ for (const { entry, archived } of collections) {
   });
 }
 
-const { certifications, unplaced } = buildCertMap({
+const { certifications, unplaced } = buildCertPoster({
   tracker: learnExams,
   pages,
   statuses: visibleExamStatuses(),
   retiring: retiringExams.exams,
   retirements: retirementSchedule.rows,
   requirements: certificationRequirements,
-  overlay: certMapOverlay,
+  overlay: certPosterOverlay,
   // The certifications the Microsoft AI Cloud Partner Program designations count, from the hub's
   // partner guide.
   partners: partnerDesignations(partnerGuide),
 });
-const poster = buildPoster(certifications, certMapOverlay);
+const poster = buildPoster(certifications, certPosterOverlay);
 // What comes after each certification, from the Certification Roadmap: a plan on the poster shows
 // these as its next steps.
 const nextSteps = certNextSteps(certifications, certRoadmap.nextSteps ?? {});
 type Cert = (typeof certifications)[number];
 
-// What a plan shows under each of its exams (examBadges in cert-map-plan.mjs): its status, the
+// What a plan shows under each of its exams (examBadges in cert-poster-plan.mjs): its status, the
 // retirement and its replacement, the start of a beta, and a study guide change.
 const examInfo = Object.fromEntries(
   [
@@ -1629,8 +1629,8 @@ const fillersOf = (rowId: string, rowIndex: number) =>
           </a>
           .
         </span>
-        <a href="https://msfthub.com/certs/guide/certification-map/">
-          msfthub.com/certs/guide/certification-map/
+        <a href="https://msfthub.com/certs/guide/certification-poster/">
+          msfthub.com/certs/guide/certification-poster/
         </a>
       </div>
     </div>
@@ -3947,5 +3947,5 @@ const fillersOf = (rowId: string, rowIndex: number) =>
 </style>
 
 <script>
-  import "@scripts/certification-map";
+  import "@scripts/certification-poster";
 </script>

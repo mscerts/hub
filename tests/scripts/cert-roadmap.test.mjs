@@ -24,10 +24,10 @@ import {
 } from "../../src/utils/cert-roadmap-nav.mjs";
 import { examStatuses } from "../../src/data_files/exam-status.mjs";
 import {
-  CERTIFICATION_MAP_HREF,
+  CERTIFICATION_POSTER_HREF,
   EXAM_TIER_NAMES,
   activePrerequisitesMap,
-  certificationMapHref,
+  certificationPosterHref,
   certificationTitles,
   describeExam,
   examAreaOf,
@@ -44,9 +44,9 @@ import {
   withHeldResults,
 } from "../../src/utils/cert-roadmap.mjs";
 import { readRetiredExamCodes } from "../../src/utils/measureup-bundles.mjs";
-import { certMapOverlay } from "../../src/data_files/cert-map-overlay.mjs";
-import { posterRowsByExam } from "../../src/utils/cert-map.mjs";
-import { loadCertMap } from "../../src/utils/cert-map-data.mjs";
+import { certPosterOverlay } from "../../src/data_files/cert-poster-overlay.mjs";
+import { posterRowsByExam } from "../../src/utils/cert-poster.mjs";
+import { loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
 import { serializeMdx } from "../../src/utils/markdown/serializeMdx.ts";
 
 const root = resolve(import.meta.dirname, "../..");
@@ -523,7 +523,7 @@ test("a result's panel shows its exams in stages: what to start with, then what 
   assert.match(componentSource, /resultStages\(result, nextStepsMap, hidden\)/);
 });
 
-test("an exam's tier is the one the certification map shows, and its card names it", () => {
+test("an exam's tier is the one the certification poster shows, and its card names it", () => {
   const ofTier = (tier) =>
     Object.keys(tiers)
       .filter((code) => tiers[code] === tier)
@@ -547,17 +547,17 @@ test("an exam's tier is the one the certification map shows, and its card names 
       .filter((code) => code in tiers)
       .sort(),
   );
-  // GitHub's role-based certifications name no level: the map shows them as Associate
+  // GitHub's role-based certifications name no level: the poster shows them as Associate
   for (const code of ["GH-100", "GH-200", "GH-300", "GH-500", "GH-600"])
     if (code in tiers) assert.equal(tiers[code], "associate", code);
   assert.equal(tiers["GH-900"], "fundamentals");
-  // one classifier: every exam of the roadmap has the tier of its row on the certification map
+  // one classifier: every exam of the roadmap has the tier of its row on the certification poster
   const rows = posterRowsByExam(
-    loadCertMap(root).certifications,
-    certMapOverlay,
+    loadCertPoster(root).certifications,
+    certPosterOverlay,
   );
   for (const code of Object.keys(tiers)) {
-    assert.ok(rows.has(code), `${code} is on no certification of the map`);
+    assert.ok(rows.has(code), `${code} is on no certification of the poster`);
     assert.equal(
       tiers[code],
       rows.get(code),
@@ -1911,49 +1911,49 @@ test("core exams build per-exam next-step tabs without repeating exams already o
   );
 });
 
-test("a result links the certification map with the exams to take, once the map exists", () => {
+test("a result links the certification poster with the exams to take, once the poster exists", () => {
   // the exams to start with, each once, without the ones the visitor holds
   assert.equal(
-    certificationMapHref([
+    certificationPosterHref([
       { code: "AZ-104", role: "start" },
       { code: "AZ-305", role: "start" },
       { code: "AZ-900", role: "optional" },
       { code: "az-104", role: "start" },
     ]),
-    `${CERTIFICATION_MAP_HREF}?exams=AZ-104,AZ-305`,
+    `${CERTIFICATION_POSTER_HREF}?exams=AZ-104,AZ-305`,
   );
   assert.equal(
-    certificationMapHref(
+    certificationPosterHref(
       [
         { code: "AZ-104", role: "start" },
         { code: "AZ-305", role: "start" },
       ],
       ["AZ-104"],
     ),
-    `${CERTIFICATION_MAP_HREF}?exams=AZ-305&held=AZ-104`,
+    `${CERTIFICATION_POSTER_HREF}?exams=AZ-305&held=AZ-104`,
   );
-  // the held exams go along so the map marks them as earned, not as a missing prerequisite
+  // the held exams go along so the poster marks them as earned, not as a missing prerequisite
   assert.equal(
-    certificationMapHref(
+    certificationPosterHref(
       [{ code: "AZ-305", role: "start" }],
       ["az-900", "AZ-104"],
     ),
-    `${CERTIFICATION_MAP_HREF}?exams=AZ-305&held=AZ-104,AZ-900`,
+    `${CERTIFICATION_POSTER_HREF}?exams=AZ-305&held=AZ-104,AZ-900`,
   );
   assert.match(componentSource, /&held=\$\{heldCodes\.join\(","\)\}/);
   assert.equal(
-    certificationMapHref([{ code: "AZ-900", role: "optional" }]),
+    certificationPosterHref([{ code: "AZ-900", role: "optional" }]),
     undefined,
   );
-  // The map is a page of its own: the buttons to it are rendered only when the site has that page, so the
+  // The poster is a page of its own: the buttons to it are rendered only when the site has that page, so the
   // roadmap never links an address that does not exist.
-  assert.match(componentSource, /const hasMap = docIds\.has\(/);
-  assert.match(componentSource, /const mapHref = hasMap\s*\?/);
-  assert.match(componentSource, /\{hasMap && \(/);
+  assert.match(componentSource, /const hasPoster = docIds\.has\(/);
+  assert.match(componentSource, /const posterHref = hasPoster\s*\?/);
+  assert.match(componentSource, /\{hasPoster && \(/);
   assert.equal(
     (componentSource.match(/data-roadmap-map/g) ?? []).length,
     2,
-    "a button to the map that is not behind hasMap",
+    "a button to the poster that is not behind hasPoster",
   );
   // the combined result plans the exams it comes to, not the exams of each result it merged
   assert.match(

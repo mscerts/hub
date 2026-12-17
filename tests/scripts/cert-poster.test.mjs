@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import test from "node:test";
-import { certMapOverlay } from "../../src/data_files/cert-map-overlay.mjs";
+import { certPosterOverlay } from "../../src/data_files/cert-poster-overlay.mjs";
 import {
   AREAS,
   TIERS,
   POSTER_COLUMNS,
   POSTER_ROWS,
-  buildCertMap,
+  buildCertPoster,
   buildPoster,
   orderCell,
   packTracks,
@@ -21,14 +21,14 @@ import {
   partnerDesignations,
   partnerName,
   shortTitle,
-} from "../../src/utils/cert-map.mjs";
+} from "../../src/utils/cert-poster.mjs";
 import { EXAM_AREAS } from "../../scripts/lib/areas.mjs";
-import { hubPages, loadCertMap } from "../../src/utils/cert-map-data.mjs";
+import { hubPages, loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
 const readJson = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
 
-const realMap = () => loadCertMap(root);
+const realMap = () => loadCertPoster(root);
 
 // --- Rules --------------------------------------------------------------------------------------------------------
 
@@ -140,7 +140,7 @@ test("a map is built from the tracker, the pages and the requirements, and repor
         levels: ["intermediate"],
         exams: ["AZ-800"],
       },
-      // No exam the hub covers: not on the map.
+      // No exam the hub covers: not on the poster.
       {
         slug: "educator",
         title: "Microsoft Certified Educator",
@@ -172,7 +172,7 @@ test("a map is built from the tracker, the pages and the requirements, and repor
     ["MO-110", { area: "office", archived: false }],
     ["XX-999", { area: "azure", archived: false }],
   ]);
-  const { certifications, unplaced, problems } = buildCertMap({
+  const { certifications, unplaced, problems } = buildCertPoster({
     tracker,
     pages,
     statuses: { azure: { "AZ-104": { text: "NEW", variant: "success" } } },
@@ -248,7 +248,7 @@ test("a map is built from the tracker, the pages and the requirements, and repor
     problems.sort(),
     [
       'overlay: "ghost" is not a certification in learn-exams.json',
-      "related-certs: AZ-999 has neither a certification on the map nor a hub page",
+      "related-certs: AZ-999 has neither a certification on the poster nor a hub page",
     ].sort(),
   );
 });
@@ -274,7 +274,7 @@ test("the real map places every live exam page and has nothing to report", () =>
     assert.ok(tierIds.has(cert.tier), `${cert.slug}: tier ${cert.tier}`);
     assert.ok(cert.exams.length > 0, cert.slug);
   }
-  // The sidebar areas and the map's areas are the same set.
+  // The sidebar areas and the poster's areas are the same set.
   assert.deepEqual([...areaIds].sort(), [...EXAM_AREAS].sort());
 });
 
@@ -332,7 +332,7 @@ test("the real map files the certifications where the hub expects them", () => {
   assert.equal(one("MO-211").tier, "expert");
   assert.equal(one("MO-210").tier, "associate");
   assert.ok(of("MO-110").some((cert) => cert.note));
-  // The Office 2019 MOS certifications and the Educator certification are not on the map.
+  // The Office 2019 MOS certifications and the Educator certification are not on the poster.
   assert.ok(!certifications.some((cert) => /2019|educator/.test(cert.slug)));
 });
 
@@ -459,7 +459,7 @@ test("the real poster places every certification once and matches Microsoft's po
   const { certifications } = realMap();
   const { groups, rows, columns, cells, bridges, problems } = buildPoster(
     certifications,
-    certMapOverlay,
+    certPosterOverlay,
   );
   assert.deepEqual(problems, []);
   // The solution-area headings span exactly their columns.
@@ -574,7 +574,7 @@ test("Learn's retirement tables add the retired certifications and the earlier e
     ["AZ-204", { area: "azure", archived: true }],
   ]);
   const row = (fields) => ({ status: "retired", ...fields });
-  const { certifications, problems } = buildCertMap({
+  const { certifications, problems } = buildCertPoster({
     tracker,
     pages,
     retiring: [
@@ -667,7 +667,7 @@ test("Learn's retirement tables add the retired certifications and the earlier e
   );
 });
 
-test("every certification Learn retired in the last year is on the map when the hub has one of its exams", () => {
+test("every certification Learn retired in the last year is on the poster when the hub has one of its exams", () => {
   const { certifications } = realMap();
   const rows = readJson("src/data_files/retirement-schedule.json").rows;
   const pages = hubPages(root);
@@ -685,7 +685,7 @@ test("every certification Learn retired in the last year is on the map when the 
     assert.equal(
       bySlug.get(row.slug)?.retired,
       true,
-      `${row.name} is not on the map as retired`,
+      `${row.name} is not on the poster as retired`,
     );
   }
   // Retired exams whose certification goes on with a newer exam are listed with it.
@@ -733,7 +733,7 @@ test("an exam's tier is the poster row of its first live certification", () => {
 });
 
 test("every exam page's How to Prepare card matches the poster row of its exam", () => {
-  const rows = posterRowsByExam(realMap().certifications, certMapOverlay);
+  const rows = posterRowsByExam(realMap().certifications, certPosterOverlay);
   const cardFor = (row) =>
     row === "business"
       ? "business"
@@ -753,7 +753,7 @@ test("every exam page's How to Prepare card matches the poster row of its exam",
         /href="\/certs\/prepare\/(business|fundamentals|role-based)\/"/,
       )?.[1];
       const row = rows.get(code);
-      assert.ok(row, `${code} has no tier on the map`);
+      assert.ok(row, `${code} has no tier on the poster`);
       if (card !== cardFor(row))
         wrong.push(
           `${code}: How to Prepare card ${card ?? "(none)"}, poster row ${row}`,
@@ -770,7 +770,7 @@ test("the combined MOS certifications are earned by collecting the single ones, 
   assert.deepEqual(problems, []);
   const bySlug = new Map(certifications.map((cert) => [cert.slug, cert]));
   for (const [slug, parts] of Object.entries(
-    certMapOverlay.prerequisiteCertifications,
+    certPosterOverlay.prerequisiteCertifications,
   )) {
     assert.deepEqual(bySlug.get(slug).prerequisiteCertifications, [...parts]);
     for (const part of parts)
@@ -782,7 +782,7 @@ test("the combined MOS certifications are earned by collecting the single ones, 
   const associate = "microsoft-office-specialist-associate-m365-apps";
   const expert = "microsoft-office-specialist-expert-m365-apps";
   assert.ok(bySlug.get(expert).prerequisiteCertifications.includes(associate));
-  const poster = buildPoster(certifications, certMapOverlay);
+  const poster = buildPoster(certifications, certPosterOverlay);
   assert.deepEqual(
     poster.cells["business|office"].map((stack) =>
       stack.map((cert) => cert.slug),
@@ -800,8 +800,8 @@ test("the combined MOS certifications are earned by collecting the single ones, 
   );
 });
 
-test("a certification prerequisite that names a certification the map does not have is a problem", () => {
-  const { problems } = buildCertMap({
+test("a certification prerequisite that names a certification the poster does not have is a problem", () => {
+  const { problems } = buildCertPoster({
     tracker: {
       certifications: [
         { slug: "first", title: "First Associate", exams: ["XX-100"] },
@@ -860,7 +860,7 @@ test("a retiring or retired certification leads to the certification of its repl
 });
 
 test("a replacement that names an exam without a hub page is a problem", () => {
-  const { problems } = buildCertMap({
+  const { problems } = buildCertPoster({
     tracker: {
       certifications: [{ slug: "a", title: "A Associate", exams: ["XX-100"] }],
     },
@@ -938,7 +938,7 @@ test("the partner guide's designation tabs give each exam its designations", () 
 });
 
 test("certifications carry the partner designations the hub's partner guide lists", () => {
-  const { certifications } = loadCertMap();
+  const { certifications } = loadCertPoster();
   const bySlug = new Map(certifications.map((cert) => [cert.slug, cert]));
   const designations = (code) =>
     certifications
@@ -1017,7 +1017,7 @@ test("certNextSteps turns the roadmap's next exams into certifications", () => {
   assert.equal(next.gone, undefined);
 });
 
-test("every next step of the roadmap is a certification on the map", () => {
+test("every next step of the roadmap is a certification on the poster", () => {
   const { certifications } = realMap();
   const roadmap = JSON.parse(
     readFileSync(join(root, "src/data_files/cert-roadmap.json"), "utf8"),
@@ -1074,7 +1074,7 @@ test("every next step of the roadmap is a certification on the map", () => {
 });
 
 test("a certification's focus note comes from the overlay and names a real certification", () => {
-  const { certifications } = loadCertMap(root);
+  const { certifications } = loadCertPoster(root);
   const cloudDeveloper = certifications.find(
     (cert) => cert.slug === "azure-ai-cloud-developer-associate",
   );
@@ -1097,12 +1097,12 @@ test("a certification's focus note comes from the overlay and names a real certi
   if (retired) assert.equal(retired.focus, null);
 });
 
-test("every certification on the map says what it is about", () => {
-  const { certifications } = loadCertMap(root);
+test("every certification on the poster says what it is about", () => {
+  const { certifications } = loadCertPoster(root);
   const bySlug = new Map(certifications.map((cert) => [cert.slug, cert]));
   assert.ok(
     certifications.length > 60,
-    `the map has ${certifications.length} certifications`,
+    `the poster has ${certifications.length} certifications`,
   );
   for (const cert of certifications.filter((cert) => !cert.retired)) {
     const focus = cert.focus ?? "";
@@ -1115,6 +1115,6 @@ test("every certification on the map says what it is about", () => {
     assert.ok(!/undefined|\{|\}/.test(focus), `${code}: ${focus}`);
   }
   // A description belongs to a certification that exists.
-  for (const slug of Object.keys(certMapOverlay.focus ?? {}))
+  for (const slug of Object.keys(certPosterOverlay.focus ?? {}))
     assert.ok(bySlug.has(slug), `focus names a certification: ${slug}`);
 });

@@ -372,7 +372,7 @@ describe("MCP content tools", () => {
   });
 });
 
-describe("certification map tools", () => {
+describe("certification poster tools", () => {
   const cert = (
     slug: string,
     tier: string,
@@ -462,7 +462,7 @@ describe("certification map tools", () => {
     assert.equal(path.slug, "azure-solutions-architect");
     assert.equal(
       path.map,
-      "https://msfthub.com/certs/guide/certification-map/#azure-solutions-architect",
+      "https://msfthub.com/certs/guide/certification-poster/#azure-solutions-architect",
     );
     assert.equal(path.prerequisites.need, "one of");
     assert.deepEqual(

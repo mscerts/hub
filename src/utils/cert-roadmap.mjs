@@ -6,9 +6,9 @@ import {
   visibleExamStatuses,
 } from "../data_files/exam-status.mjs";
 import { certificationRequirements } from "../data_files/related-certs.ts";
-import { certMapOverlay } from "../data_files/cert-map-overlay.mjs";
-import { posterRowsByExam } from "./cert-map.mjs";
-import { loadCertMap } from "./cert-map-data.mjs";
+import { certPosterOverlay } from "../data_files/cert-poster-overlay.mjs";
+import { posterRowsByExam } from "./cert-poster.mjs";
+import { loadCertPoster } from "./cert-poster-data.mjs";
 import {
   buildNextStepTabs,
   buildPrerequisiteGroups,
@@ -99,19 +99,19 @@ export function examHref(code) {
   return `/certs/${area}/${String(code).toLowerCase()}/`;
 }
 
-/** The address of the certification map. */
-export const CERTIFICATION_MAP_HREF = "/certs/guide/certification-map/";
+/** The address of the certification poster. */
+export const CERTIFICATION_POSTER_HREF = "/certs/guide/certification-poster/";
 
 /**
- * The certification map with a result's exams planned on it: the exams to start with (each once, in
- * order), without the exams the visitor already holds. The held exams go along as `held=`, so the map
+ * The certification poster with a result's exams planned on it: the exams to start with (each once, in
+ * order), without the exams the visitor already holds. The held exams go along as `held=`, so the poster
  * marks those certifications as earned and does not ask for them as a missing prerequisite of a
  * planned one (it points out the other missing prerequisites itself, so they are not added here).
  * Undefined when there is no exam to plan.
  * @param {RoadmapExam[]} exams
  * @param {Iterable<string>} [held]
  */
-export function certificationMapHref(exams, held = []) {
+export function certificationPosterHref(exams, held = []) {
   const heldCodes = [...new Set([...held].map((code) => code.toUpperCase()))];
   const codes = [
     ...new Set(
@@ -125,7 +125,7 @@ export function certificationMapHref(exams, held = []) {
   const heldPart = heldCodes.length
     ? `&held=${heldCodes.sort().join(",")}`
     : "";
-  return `${CERTIFICATION_MAP_HREF}?exams=${codes.join(",")}${heldPart}`;
+  return `${CERTIFICATION_POSTER_HREF}?exams=${codes.join(",")}${heldPart}`;
 }
 
 /** The id an HTML element of a step or result carries; `prefix` keeps the ids of two roadmaps on one page apart. */
@@ -459,17 +459,17 @@ export const EXAM_TIER_NAMES = Object.freeze({
 });
 
 /**
- * The tier of each exam, as the certification map shows it: the poster row of the first live certification
- * that lists the exam (posterRowsByExam in src/utils/cert-map.mjs). One classifier for both pages; the map's
+ * The tier of each exam, as the certification poster shows it: the poster row of the first live certification
+ * that lists the exam (posterRowsByExam in src/utils/cert-poster.mjs). One classifier for both pages; the poster's
  * tests check it against the How to Prepare card of every exam page. An exam that is on no certification of
- * the map (the map's own tests fail for a live exam page like that) is shown as Associate.
+ * the poster (the poster's own tests fail for a live exam page like that) is shown as Associate.
  * @param {Iterable<string>} codes
  * @returns {Record<string, "fundamentals" | "business" | "associate" | "expert" | "specialty">}
  */
 export function examTiers(codes, root = process.cwd()) {
   const rows = posterRowsByExam(
-    loadCertMap(root).certifications,
-    certMapOverlay,
+    loadCertPoster(root).certifications,
+    certPosterOverlay,
   );
   /** @type {Record<string, "fundamentals" | "business" | "associate" | "expert" | "specialty">} */
   const tiers = {};

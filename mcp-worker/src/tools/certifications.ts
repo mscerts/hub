@@ -1,10 +1,10 @@
 import type { RegisteredTool, ToolResult } from "../protocol.ts";
 import type { ContentBundle, MapCertification } from "../types.ts";
 
-// The hub's Certification Map (https://msfthub.com/certs/guide/certification-map/) as tools: every
+// The hub's Certification Poster (https://msfthub.com/certs/guide/certification-poster/) as tools: every
 // certification the hub covers, what it needs, what it counts toward and what usually comes next.
 
-const MAP_URL = "https://msfthub.com/certs/guide/certification-map/";
+const MAP_URL = "https://msfthub.com/certs/guide/certification-poster/";
 const TIERS = [
   "fundamentals",
   "associate",
@@ -68,7 +68,7 @@ export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
       definition: {
         name: "msfthub_list_certifications",
         description:
-          "List the Microsoft certifications on msfthub's Certification Map, with their tier " +
+          "List the Microsoft certifications on msfthub's Certification Poster, with their tier " +
           "and exams. Filter by tier or by a word of the name; retired ones are left out unless asked.",
         inputSchema: {
           type: "object",
@@ -114,7 +114,7 @@ export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
       definition: {
         name: "msfthub_get_certification_path",
         description:
-          "Get a Microsoft certification's place on msfthub's Certification Map: its exams and their " +
+          "Get a Microsoft certification's place on msfthub's Certification Poster: its exams and their " +
           "status, the certifications it needs first, the Expert certifications it counts toward, its " +
           "replacement if it is retiring, and what usually comes next (from the Certification Roadmap). " +
           "Pass an exam code ('AZ-104'), a certification name or its slug.",

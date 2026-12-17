@@ -875,7 +875,7 @@ async function mapPool(
  * its credential type other than "certification" (role-based, fundamentals,
  * specialty, business, mos), `levels` its levels (beginner, intermediate,
  * advanced) and `roles` the job roles it is for, by their display names.
- * Read by the certification map of the site, not by the monitor's alerts.
+ * Read by the certification poster of the site, not by the monitor's alerts.
  */
 export function certificationKind(item) {
   const types = Array.isArray(item?.credential_types)

@@ -1,4 +1,4 @@
-// The rules of the Certification Map's own poster (src/utils/cert-map-plan.mjs): the plan's path and
+// The rules of the Certification Poster's own poster (src/utils/cert-poster-plan.mjs): the plan's path and
 // next steps, the order of its exams, its share link, the arrows' routes, the status of its exams,
 // their voucher offers and the calendar file.
 import assert from "node:assert/strict";
@@ -10,8 +10,8 @@ import {
   POSTER_COLUMNS,
   posterColumn,
   posterRowsByExam,
-} from "../../src/utils/cert-map.mjs";
-import { certMapOverlay } from "../../src/data_files/cert-map-overlay.mjs";
+} from "../../src/utils/cert-poster.mjs";
+import { certPosterOverlay } from "../../src/data_files/cert-poster-overlay.mjs";
 import {
   certsForExams,
   chipState,
@@ -34,8 +34,8 @@ import {
   stepContext,
   undoMessage,
   vouchersForPlan,
-} from "../../src/utils/cert-map-plan.mjs";
-import { loadCertMap } from "../../src/utils/cert-map-data.mjs";
+} from "../../src/utils/cert-poster-plan.mjs";
+import { loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
 
@@ -652,7 +652,7 @@ test("the calendar file has an all-day event for each dated exam, in iCalendar's
 // --- With the real data -----------------------------------------------------------------------------
 
 test("on the real poster, a plan for AZ-900 climbs to AZ-104 and on to its Experts", () => {
-  const { certifications } = loadCertMap(root);
+  const { certifications } = loadCertPoster(root);
   const roadmap = JSON.parse(
     readFileSync(join(root, "src/data_files/cert-roadmap.json"), "utf8"),
   );
@@ -842,7 +842,7 @@ test("certifications on one path stack their next steps, each stage once", () =>
 });
 
 test("the plan's diagram hangs each next step from what it really follows", () => {
-  const { certifications } = loadCertMap(root);
+  const { certifications } = loadCertPoster(root);
   const roadmap = JSON.parse(
     readFileSync(join(root, "src/data_files/cert-roadmap.json"), "utf8"),
   );
@@ -858,7 +858,7 @@ test("the plan's diagram hangs each next step from what it really follows", () =
         ),
         prerequisitesAll: false,
         retired: Boolean(cert.retired),
-        column: posterColumn(cert, certMapOverlay),
+        column: posterColumn(cert, certPosterOverlay),
       },
     ]),
   );
@@ -1156,7 +1156,7 @@ test("a step's tie-in says only what the data supports", () => {
 });
 
 test("on the real poster, every next step's tie-in is true to its columns and its stage", () => {
-  const { certifications } = loadCertMap(root);
+  const { certifications } = loadCertPoster(root);
   const roadmap = JSON.parse(
     readFileSync(join(root, "src/data_files/cert-roadmap.json"), "utf8"),
   );
@@ -1165,8 +1165,8 @@ test("on the real poster, every next step's tie-in is true to its columns and it
   );
   const certs = new Map(
     certifications.map((cert) => {
-      const own = posterColumn(cert, certMapOverlay);
-      const columns = certMapOverlay.posterBridges?.[cert.slug] ?? [own];
+      const own = posterColumn(cert, certPosterOverlay);
+      const columns = certPosterOverlay.posterBridges?.[cert.slug] ?? [own];
       return [
         cert.slug,
         {

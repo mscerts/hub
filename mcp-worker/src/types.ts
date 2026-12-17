@@ -30,7 +30,7 @@ export interface BlogPost {
   body: string;
 }
 
-/** A certification of the hub's Certification Map, with what leads to it and what comes after it. */
+/** A certification of the hub's Certification Poster, with what leads to it and what comes after it. */
 export interface MapCertification {
   slug: string;
   title: string;

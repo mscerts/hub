@@ -18,9 +18,9 @@ import {
   readRoadmap,
   roadmapOutline,
 } from "../../src/utils/cert-roadmap.mjs";
-import { loadCertMap } from "../../src/utils/cert-map-data.mjs";
-import { certNextSteps, posterColumn } from "../../src/utils/cert-map.mjs";
-import { certMapOverlay } from "../../src/data_files/cert-map-overlay.mjs";
+import { loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
+import { certNextSteps, posterColumn } from "../../src/utils/cert-poster.mjs";
+import { certPosterOverlay } from "../../src/data_files/cert-poster-overlay.mjs";
 import type {
   BlogPost,
   ContentBundle,
@@ -412,15 +412,15 @@ export function buildBlog(): BlogPost[] {
   });
 }
 
-// ─── Certification Map ───────────────────────────────────────────────────────
+// ─── Certification Poster ───────────────────────────────────────────────────────
 
 /**
- * The certifications of the Certification Map page (src/utils/cert-map.mjs), with their prerequisites,
+ * The certifications of the Certification Poster page (src/utils/cert-poster.mjs), with their prerequisites,
  * what they count toward and the Certification Roadmap's next steps (certNextSteps), so an assistant
  * can answer "what does this need, and what comes after it?" the way the poster does.
  */
 export function buildCertifications(root = REPO_ROOT): MapCertification[] {
-  const { certifications } = loadCertMap(root);
+  const { certifications } = loadCertPoster(root);
   const roadmap = JSON.parse(
     fs.readFileSync(
       path.join(root, "src/data_files/cert-roadmap.json"),
@@ -435,7 +435,7 @@ export function buildCertifications(root = REPO_ROOT): MapCertification[] {
     title: cert.title,
     name: cert.name,
     area: cert.area,
-    column: posterColumn(cert, certMapOverlay),
+    column: posterColumn(cert, certPosterOverlay),
     tier: cert.tier,
     retired: Boolean(cert.retired),
     ...(cert.learnUrl ? { learnUrl: cert.learnUrl } : {}),

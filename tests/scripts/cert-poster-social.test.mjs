@@ -1,22 +1,24 @@
-// The Certification Map page's social preview image (src/utils/cert-map-social.mjs): the live poster in
+// The Certification Poster page's social preview image (src/utils/cert-poster-social.mjs): the live poster in
 // miniature, every certification drawn.
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import test from "node:test";
-import { certMapOverlay } from "../../src/data_files/cert-map-overlay.mjs";
-import { loadCertMap } from "../../src/utils/cert-map-data.mjs";
-import { buildPoster } from "../../src/utils/cert-map.mjs";
+import { certPosterOverlay } from "../../src/data_files/cert-poster-overlay.mjs";
+import { loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
+import { buildPoster } from "../../src/utils/cert-poster.mjs";
 import {
   SOCIAL_HEIGHT,
   SOCIAL_WIDTH,
   socialSvg,
-} from "../../src/utils/cert-map-social.mjs";
+} from "../../src/utils/cert-poster-social.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
 
 test("the preview image draws every live certification of the poster", () => {
-  const live = loadCertMap(root).certifications.filter((cert) => !cert.retired);
-  const svg = socialSvg(buildPoster(live, certMapOverlay), {
+  const live = loadCertPoster(root).certifications.filter(
+    (cert) => !cert.retired,
+  );
+  const svg = socialSvg(buildPoster(live, certPosterOverlay), {
     day: "December 11, 2026",
   });
   assert.match(

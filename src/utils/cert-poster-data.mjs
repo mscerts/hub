@@ -1,14 +1,14 @@
-// The certification map built from the repository's files, for code that runs in Node and reads
+// The certification poster built from the repository's files, for code that runs in Node and reads
 // the files itself (the Certification Roadmap and the tests). The poster page builds the same map
-// from Astro's content collections (src/components/CertificationMap.astro); both read the same
+// from Astro's content collections (src/components/CertificationPoster.astro); both read the same
 // data, so both give the same map.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { EXAM_AREAS } from "../../scripts/lib/areas.mjs";
-import { certMapOverlay } from "../data_files/cert-map-overlay.mjs";
+import { certPosterOverlay } from "../data_files/cert-poster-overlay.mjs";
 import { visibleExamStatuses } from "../data_files/exam-status.mjs";
 import { certificationRequirements } from "../data_files/related-certs.ts";
-import { buildCertMap, partnerDesignations } from "./cert-map.mjs";
+import { buildCertPoster, partnerDesignations } from "./cert-poster.mjs";
 
 /**
  * The hub's exam pages, as the site's collections give them: code -> { area, archived, name }.
@@ -46,17 +46,17 @@ export function hubPages(root = process.cwd()) {
   return pages;
 }
 
-/** buildCertMap over the repository's files: { certifications, unplaced, problems }. */
-export function loadCertMap(root = process.cwd()) {
+/** buildCertPoster over the repository's files: { certifications, unplaced, problems }. */
+export function loadCertPoster(root = process.cwd()) {
   const readJson = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
-  return buildCertMap({
+  return buildCertPoster({
     tracker: readJson("src/data_files/learn-exams.json"),
     pages: hubPages(root),
     statuses: visibleExamStatuses(),
     retiring: readJson("src/data_files/retiring-exams.json").exams,
     retirements: readJson("src/data_files/retirement-schedule.json").rows,
     requirements: certificationRequirements,
-    overlay: certMapOverlay,
+    overlay: certPosterOverlay,
     partners: partnerDesignations(
       readFileSync(
         join(root, "src/content/docs/guide/partneremployees.mdx"),

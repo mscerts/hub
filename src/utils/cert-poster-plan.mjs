@@ -1,8 +1,8 @@
-// The rules of the Certification Map's own poster (CertificationMap.astro, "Edit my poster"): the plan's
+// The rules of the Certification Poster's own poster (CertificationPoster.astro, "Edit my poster"): the plan's
 // path and next steps, the exams to take and their order, the share link, the arrows' routes, the
 // status of the plan's exams, the voucher offers that fit them and the calendar file of their dates.
 // Pure: the page's script builds the model below from the tiles and calls these; the tests call them
-// directly (tests/scripts/cert-map-plan.test.mjs).
+// directly (tests/scripts/cert-poster-plan.test.mjs).
 
 /**
  * @typedef {object} PlanCert one certification of the poster, as the page knows it
@@ -22,7 +22,7 @@
  */
 
 /**
- * @typedef {object} NextGroup a stage of a certification's next steps (certNextSteps in cert-map.mjs)
+ * @typedef {object} NextGroup a stage of a certification's next steps (certNextSteps in cert-poster.mjs)
  * @property {string} label
  * @property {string} [summary]
  * @property {boolean} direct
@@ -1144,7 +1144,7 @@ export function planCalendar(exams, now = new Date()) {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//msfthub.com//Certification Map//EN",
+    "PRODID:-//msfthub.com//Certification Poster//EN",
     "CALSCALE:GREGORIAN",
     ...events,
     "END:VCALENDAR",

@@ -1,4 +1,4 @@
-// The certification map: every Microsoft certification that has an exam the
+// The certification poster: every Microsoft certification that has an exam the
 // hub covers, placed in a hub area and a tier, with its exams (hub page,
 // status badge, retirement date), its prerequisites and the certifications it
 // qualifies toward. Built from data, nothing drawn by hand:
@@ -9,7 +9,7 @@
 //   - src/data_files/exam-status.mjs: the badges (NEW, BETA, RETIRING, ...);
 //   - src/data_files/retiring-exams.json: retirement dates and replacements;
 //   - src/data_files/related-certs.ts: the Expert prerequisites, as verified;
-//   - src/data_files/cert-map-overlay.mjs: the few facts Learn's data lacks.
+//   - src/data_files/cert-poster-overlay.mjs: the few facts Learn's data lacks.
 // Pure: the caller passes the data in, so the tests can build a map from
 // fixtures and the site from its collections.
 
@@ -27,7 +27,7 @@
  * @property {string} code the prerequisite exam
  * @property {string | null} href its hub page
  * @property {boolean} archived
- * @property {string[]} certifications the slugs of the certifications on the map that have the exam
+ * @property {string[]} certifications the slugs of the certifications on the poster that have the exam
  *
  * @typedef {object} MapCertification
  * @property {string} slug
@@ -225,7 +225,7 @@ export function partnerDesignations(guide) {
 }
 
 /**
- * Build the map.
+ * Build the poster.
  *
  * @param {object} input
  * @param {{ certifications: object[], exams: object[] }} input.tracker learn-exams.json
@@ -233,19 +233,19 @@ export function partnerDesignations(guide) {
  * @param {object} [input.statuses] visibleExamStatuses(): area -> code -> { text }
  * @param {object[]} [input.retiring] retiring-exams.json `exams`
  * @param {readonly object[]} [input.retirements] retirement-schedule.json `rows`: Microsoft Learn's
- *   retirement tables. A certification Learn lists as recently retired is on the map (as retired) when
+ *   retirement tables. A certification Learn lists as recently retired is on the poster (as retired) when
  *   the hub has a page, live or archived, for one of its exams, even after Learn's certification list
  *   dropped it; a retired exam of a certification that goes on is listed with it as an earlier exam.
- *   Learn keeps a row for 12 months, so the map shows what retired in the last year.
+ *   Learn keeps a row for 12 months, so the poster shows what retired in the last year.
  * @param {readonly object[]} [input.requirements] certificationRequirements
- * @param {object} [input.overlay] certMapOverlay
+ * @param {object} [input.overlay] certPosterOverlay
  * @param {{ byCode: Map<string, { designation: string, required: boolean }[]>, byName: Map<string, { designation: string, required: boolean }[]> }} [input.partners]
  *   partnerDesignations() of the hub's partner guide
  * @returns {{ certifications: MapCertification[], unplaced: UnplacedExam[], problems: string[] }} `unplaced`: the live
- *   exam pages no certification on the map lists yet (a new exam announced before Learn lists its
+ *   exam pages no certification on the poster lists yet (a new exam announced before Learn lists its
  *   certification), shown apart on the page; `problems`: data that contradicts itself, for the tests.
  */
-export function buildCertMap({
+export function buildCertPoster({
   tracker,
   pages,
   statuses = {},
@@ -323,7 +323,7 @@ export function buildCertMap({
   for (const cert of [...tracked, ...fromRetirements]) {
     const codes = overlay.exams?.[cert.slug] ?? cert.exams ?? [];
     const covered = codes.filter((code) => pages.has(code)).sort(byCode);
-    // A certification is on the map when the hub covers one of its exams.
+    // A certification is on the poster when the hub covers one of its exams.
     if (!covered.length) continue;
     const exams = covered.map((code) => {
       const page = pages.get(code);
@@ -421,14 +421,14 @@ export function buildCertMap({
     const experts = certsOf(requirement.expert);
     if (!experts.length)
       problems.push(
-        `related-certs: no certification on the map has the exam ${requirement.expert}`,
+        `related-certs: no certification on the poster has the exam ${requirement.expert}`,
       );
     for (const code of requirement.prerequisites) {
       const sources = certsOf(code);
       const page = pages.get(code);
       if (!sources.length && !page)
         problems.push(
-          `related-certs: ${code} has neither a certification on the map nor a hub page`,
+          `related-certs: ${code} has neither a certification on the poster nor a hub page`,
         );
       for (const expert of experts) {
         // "exam": pass at least one of the exams; "certification": hold one of the certifications.
@@ -479,7 +479,7 @@ export function buildCertMap({
     const target = certifications.find((cert) => cert.slug === slug);
     if (!target) {
       problems.push(
-        `overlay: prerequisiteCertifications "${slug}" is not a certification on the map`,
+        `overlay: prerequisiteCertifications "${slug}" is not a certification on the poster`,
       );
       continue;
     }
@@ -487,7 +487,7 @@ export function buildCertMap({
       const source = certifications.find((cert) => cert.slug === other);
       if (!source) {
         problems.push(
-          `overlay: prerequisiteCertifications "${slug}" names "${other}", which is not a certification on the map`,
+          `overlay: prerequisiteCertifications "${slug}" names "${other}", which is not a certification on the poster`,
         );
         continue;
       }
@@ -515,7 +515,7 @@ export function buildCertMap({
     }
   }
 
-  // The live exam pages no certification on the map lists yet.
+  // The live exam pages no certification on the poster lists yet.
   const placed = new Set(
     certifications.flatMap((cert) => cert.exams.map((exam) => exam.code)),
   );
@@ -657,7 +657,7 @@ export function posterRow(cert, overlay = {}) {
  * The poster row of each exam: the row of the first certification that lists it, live certifications
  * before retired ones. The Certification Roadmap names the tier of an exam card with it, so the
  * roadmap and the poster never disagree (an exam page's How to Prepare card is checked against it
- * in tests/scripts/cert-map.test.mjs).
+ * in tests/scripts/cert-poster.test.mjs).
  * @returns {Map<string, string>} exam code -> poster row id
  */
 export function posterRowsByExam(certifications, overlay = {}) {
@@ -675,7 +675,7 @@ export function posterRowsByExam(certifications, overlay = {}) {
 const EXAM_CODE = /\b[A-Z]{2}-\d{3}\b/g;
 
 /**
- * What comes after each certification, for the map's suggested next steps: the Certification
+ * What comes after each certification, for the poster's suggested next steps: the Certification
  * Roadmap's `nextSteps` (by exam: the next exams, then later stages) turned into certifications.
  * An exam stands for its most specific live certification (the one with the fewest exams), so a
  * Microsoft Office Specialist exam leads to its own certification, not to a combined one.
@@ -865,7 +865,7 @@ export function packTracks(families, tracks) {
  * so the page can show them on request.
  *
  * @param {MapCertification[]} certifications
- * @param {object} [overlay] certMapOverlay
+ * @param {object} [overlay] certPosterOverlay
  * @returns {{ groups: (typeof POSTER_GROUPS[number] & { span: number })[], columns: (typeof POSTER_COLUMNS[number] & { tracks: number })[], rows: typeof POSTER_ROWS[number][], cells: Record<string, MapCertification[][]>, bridges: PosterBridge[], problems: string[] }}
  *   `columns` only those with a certification, each with the number of stacks side by side it needs.
  *   `cells` keyed "<row>|<column>". `bridges`: the tiles that sit across two neighbouring columns.

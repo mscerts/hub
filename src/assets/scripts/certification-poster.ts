@@ -1,6 +1,6 @@
-// The Certification Map's page script (CertificationMap.astro): filters, the poster's hover arrows,
+// The Certification Poster's page script (CertificationPoster.astro): filters, the poster's hover arrows,
 // zoom and full screen, "Edit my poster" and its plan, and the downloads. The rules it applies to a
-// plan are in src/utils/cert-map-plan.mjs, where the tests reach them.
+// plan are in src/utils/cert-poster-plan.mjs, where the tests reach them.
 import {
   LONG_LINK,
   PLAN_PARAMS,
@@ -25,7 +25,7 @@ import {
   roundedPath,
   routePoints,
   vouchersForPlan,
-} from "@utils/cert-map-plan.mjs";
+} from "@utils/cert-poster-plan.mjs";
 
 type PlanCert = {
   slug: string;
@@ -55,7 +55,7 @@ function setUpPoster(root: HTMLElement) {
   const certList = root.querySelector<HTMLElement>("[data-cert-list]");
   const listItems = [...root.querySelectorAll<HTMLElement>("[data-list-item]")];
   const tileBySlug = new Map(tiles.map((tile) => [tile.dataset.slug, tile]));
-  // The poster as the plan's rules see it (cert-map-plan.mjs): each certification's tier, exams,
+  // The poster as the plan's rules see it (cert-poster-plan.mjs): each certification's tier, exams,
   // prerequisites and column, read from its tile.
   const certs = new Map<string, PlanCert>(
     tiles.map((tile) => [
@@ -120,7 +120,7 @@ function setUpPoster(root: HTMLElement) {
   // plan, ?held=AZ-104 for what the visitor already has), which is how another page, such as the
   // certification roadmap, hands its result to the poster. An earned certification counts as met
   // when a planned one needs it.
-  const STORE = "msfthub.certMap.draft.v1";
+  const STORE = "msfthub.certPoster.draft.v1";
   const draftPanel = root.querySelector<HTMLElement>("[data-poster-draft]")!;
   const draftToggle = root.querySelector<HTMLButtonElement>(
     "[data-draft-toggle]",
@@ -141,9 +141,9 @@ function setUpPoster(root: HTMLElement) {
   const nextSteps: Record<string, NextGroup[]> = JSON.parse(
     root.dataset.nextSteps ?? "{}",
   );
-  const NEXT_STORE = "msfthub.certMap.nextSteps";
+  const NEXT_STORE = "msfthub.certPoster.nextSteps";
   // How the panel shows the next steps: as lists by stage, or as a diagram (kept in the browser).
-  const NEXT_VIEW_STORE = "msfthub.certMap.nextView";
+  const NEXT_VIEW_STORE = "msfthub.certPoster.nextView";
   let nextView: "list" | "diagram" =
     localStorage.getItem(NEXT_VIEW_STORE) === "list" ? "list" : "diagram";
   // The extra lines of the plan's diagram: from the certification of another path to a step
@@ -768,7 +768,7 @@ function setUpPoster(root: HTMLElement) {
   )!;
   const showMyPath =
     draftPanel.querySelector<HTMLInputElement>('[name="my-path"]')!;
-  const PATH_STORE = "msfthub.certMap.path";
+  const PATH_STORE = "msfthub.certPoster.path";
   try {
     showNext.checked = localStorage.getItem(NEXT_STORE) !== "off";
     showMyPath.checked = localStorage.getItem(PATH_STORE) !== "off";
@@ -951,7 +951,7 @@ function setUpPoster(root: HTMLElement) {
   };
   // The certifications a list of exam codes earns: those whose exams are all in the list, or else
   // every certification that has the exam.
-  // The path of the plan and its next steps (planPath in cert-map-plan.mjs), with what is on the
+  // The path of the plan and its next steps (planPath in cert-poster-plan.mjs), with what is on the
   // poster now.
   // Two switches: "Show my path" draws the arrows from what the visitor holds through the plan,
   // "Show next steps" outlines what usually comes next, with its arrows and the panel's list.
@@ -1041,7 +1041,7 @@ function setUpPoster(root: HTMLElement) {
     // Associate · AZ-104"); in it each stage of the roadmap: its name, its explanation and the
     // certifications, each finding its tile, with + to add it to the plan.
     // One next step's chip: its name and exams, what it is to the visitor now (chipState in
-    // cert-map-plan.mjs), and Show or + where it can be brought back or added.
+    // cert-poster-plan.mjs), and Show or + where it can be brought back or added.
     const renderStep = (slug: string, group: NextGroup) => {
       const tile = tileBySlug.get(slug)!;
       const item = document.createElement("li");
@@ -1138,7 +1138,7 @@ function setUpPoster(root: HTMLElement) {
         return block;
       }),
     );
-    // The same next steps as a diagram (planTree in cert-map-plan.mjs). Each certification held or
+    // The same next steps as a diagram (planTree in cert-poster-plan.mjs). Each certification held or
     // planned is a node, with its level and what it needs first; a line joins the ones on one path.
     // From each node hang the certifications that really follow it, grouped by how they relate (it
     // is their prerequisite, a level up, the same level), each with its level, why it is suggested,
@@ -2915,7 +2915,7 @@ function setUpPoster(root: HTMLElement) {
   });
 
   // The address of this poster: what is planned, earned and hidden, and the areas taken off.
-  // The link of the visitor's poster (planToParams in cert-map-plan.mjs), with the target dates of
+  // The link of the visitor's poster (planToParams in cert-poster-plan.mjs), with the target dates of
   // the planned exams only.
   const shareUrl = () => {
     const url = new URL(location.pathname, location.origin);
@@ -3013,7 +3013,7 @@ function setUpPoster(root: HTMLElement) {
   };
   if (handed.some((name) => params.has(name))) {
     const previous = draft;
-    // planFromParams (cert-map-plan.mjs) reads the plan; an older link's areas become hidden ones.
+    // planFromParams (cert-poster-plan.mjs) reads the plan; an older link's areas become hidden ones.
     const { areas, ...linked } = planFromParams(params, certs);
     draft = linked;
     for (const id of cleanAreas(areas)) setArea(id, true);
@@ -3294,7 +3294,7 @@ function setUpPoster(root: HTMLElement) {
   });
   // The explanations (the introduction and the legend) can be taken off the poster: on the page,
   // in print and in the downloads, which copy the poster as it is. Kept in the browser.
-  const EXPLAIN_STORE = "msfthub.certMap.explanations";
+  const EXPLAIN_STORE = "msfthub.certPoster.explanations";
   const explain = root.querySelector<HTMLButtonElement>(
     "[data-poster-explain]",
   );
@@ -3599,7 +3599,7 @@ html.dark .cert-poster-sheet .cert-print-plan.cert-print-plan { background: #171
 <body>
 <header class="cert-download-head">
 <h1>${title}</h1>
-<p>Made with the Certification Map of the Microsoft Certification Hub on ${escape(day)}. <a href="${escape(link)}">Open it there again</a> to change it. For a PDF of all of it on one page, choose Save as PDF as the destination in the print dialog.</p>
+<p>Made with the Certification Poster of the Microsoft Certification Hub on ${escape(day)}. <a href="${escape(link)}">Open it there again</a> to change it. For a PDF of all of it on one page, choose Save as PDF as the destination in the print dialog.</p>
 <button type="button" data-theme-switch>Dark colours</button>
 <button type="button" data-print>Print or save as PDF</button>
 </header>
@@ -3688,7 +3688,7 @@ ${wrap.outerHTML}
             )
             .join("")}</ul>`
         : "",
-      `<p class="foot">Your plan on the Certification Map: <a href="${escapeHtml(link)}">${escapeHtml(link)}</a></p>`,
+      `<p class="foot">Your plan on the Certification Poster: <a href="${escapeHtml(link)}">${escapeHtml(link)}</a></p>`,
     ].join("");
     return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>My certification checklist</title><style>
 @page { margin: 14mm; }
@@ -3780,7 +3780,7 @@ a { color: inherit; }
   });
   // What goes into the download: the poster, the plan and the next steps, each by choice (kept in
   // the browser). A part with nothing in it is shown as empty and left out.
-  const PARTS_STORE = "msfthub.certMap.downloadParts";
+  const PARTS_STORE = "msfthub.certPoster.downloadParts";
   const partBoxes = [
     ...(download?.querySelectorAll<HTMLInputElement>(
       '[name="download-part"]',

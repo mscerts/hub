@@ -1,15 +1,15 @@
 import type { APIRoute } from "astro";
 import sharp from "sharp";
 import learnExams from "@data/learn-exams.json";
-import { certMapOverlay } from "@data/cert-map-overlay.mjs";
-import { loadCertMap } from "@utils/cert-map-data.mjs";
-import { buildPoster } from "@utils/cert-map.mjs";
-import { socialSvg } from "@utils/cert-map-social.mjs";
+import { certPosterOverlay } from "@data/cert-poster-overlay.mjs";
+import { loadCertPoster } from "@utils/cert-poster-data.mjs";
+import { buildPoster } from "@utils/cert-poster.mjs";
+import { socialSvg } from "@utils/cert-poster-social.mjs";
 
-// The Certification Map page's social preview image (its `socialImage` frontmatter): the live poster
-// in miniature, rebuilt with the site (src/utils/cert-map-social.mjs).
+// The Certification Poster page's social preview image (its `socialImage` frontmatter): the live poster
+// in miniature, rebuilt with the site (src/utils/cert-poster-social.mjs).
 export const GET: APIRoute = async () => {
-  const { certifications } = loadCertMap();
+  const { certifications } = loadCertPoster();
   // What a first visit shows: no retired certifications, and none whose every exam is retiring
   // ("Show retired" and "Show retiring" both start off).
   const poster = buildPoster(
@@ -21,7 +21,7 @@ export const GET: APIRoute = async () => {
           cert.exams.every((exam) => exam.status === "RETIRING")
         ),
     ),
-    certMapOverlay,
+    certPosterOverlay,
   );
   const day = learnExams.lastSynced
     ? new Date(
