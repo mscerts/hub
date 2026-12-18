@@ -562,7 +562,7 @@ export const groupAreasByTarget = {
     {
       from: ["Implement collaboration features"],
       to: ["Configure Sales", "Configure supporting apps and services"],
-      note: "Document management and Teams collaboration become part of the Microsoft 365 functionality skill (Teams, SharePoint, Outlook and OneDrive) of Configure Sales, together with the Outlook skills; Teams calling and dialer becomes setting up Teams calling in supporting apps.",
+      note: "Document management and Teams collaboration become part of the Microsoft 365 functionality skill (Teams, SharePoint, OneNote, Outlook and OneDrive) of Configure Sales, together with the Outlook skills; Teams calling and dialer becomes setting up Teams calling in supporting apps.",
     },
     {
       from: ["Manage sales data and interactions in Outlook"],
@@ -619,10 +619,9 @@ export const groupAreasByTarget = {
       to: [
         "Prepare to deploy agents",
         "Automate lead qualification by using the Sales Qualification Agent",
-        "Automate deal closing by using the Sales Close Agent",
         "Gather intelligence on sales deals by using the Sales Research Agent",
       ],
-      note: "Preparing to deploy agents (prerequisites, capacity, billing and credits) and the Sales Qualification, Sales Close and Sales Research Agent groups. Other groups gain new skills too: deployment prerequisites, mailboxes and data import and export in Configure Sales, Copilot and agents in seller workflows in the AI-first strategy, the Sales Opportunity Agent and coordination with the Sales Close Agent in Optimize opportunity management, an SMS channel, and embedded Power Apps components.",
+      note: "Preparing to deploy agents (prerequisites, capacity, billing and credits) and the Sales Qualification and Sales Research Agent groups. Other groups gain new skills too: deployment prerequisites, mailboxes and data import and export in Configure Sales, Copilot and agents in seller workflows in the AI-first strategy, the Sales Opportunity Agent and coordinating sales outreach with the Sales Development Agent in Optimize opportunity management, an SMS channel, and embedded Power Apps components.",
     },
   ],
 

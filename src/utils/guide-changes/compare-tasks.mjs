@@ -1222,10 +1222,10 @@ export const taskReviews = {
     ],
   },
   "AB-210": {
-    reviewed: "2026-11-16",
+    reviewed: "2026-12-18",
     sources: [
       "d2a929cf7ea271794c02af4b456d40e0843c1c2b8f5c24abefc3acbf256542ad",
-      "ae3fa276236bd9f460ab60cc3b854f8120c46a0440e44351b6f8198927704b8f",
+      "ee174c0bb462724b70e2aa33fdcd5e0f20fce043057900faff164e15edb3d5f0",
     ],
     matches: [
       [
@@ -1244,7 +1244,7 @@ export const taskReviews = {
         12,
         "Interpreting the Sales Pipeline chart and configuring model-driven app visualizations become evaluating reporting and visualization options.",
       ],
-      [5, 41],
+      [5, 37],
       [
         6,
         21,
@@ -1281,7 +1281,7 @@ export const taskReviews = {
       [
         [32, 33, 34],
         17,
-        "Assignment rules, segments and work assignment become one work assignment and distribution task.",
+        "Assignment rules, segments and work assignment become one work assignment task.",
       ],
       [
         [40, 41, 42],
@@ -1291,13 +1291,13 @@ export const taskReviews = {
       [47, 3],
       [
         48,
-        44,
+        40,
         "The Dataverse connector is no longer named for Power Automate flows.",
       ],
       [50, 4],
       [
         51,
-        46,
+        42,
         "Dashboards and tiles are no longer named; Power BI reports remain.",
       ],
       [
@@ -1308,24 +1308,21 @@ export const taskReviews = {
       [
         [74, 76, 77, 78],
         7,
-        "SharePoint document management, Teams collaboration and the Outlook app become one Microsoft 365 task that also names OneDrive. Outlook record tracking and app customization are no longer named.",
+        "SharePoint document management, Teams collaboration and the Outlook app become one Microsoft 365 task that also names OneNote and OneDrive. Outlook record tracking and app customization are no longer named.",
       ],
-      [75, 42, "The dialer is no longer named."],
+      [75, 38, "The dialer is no longer named."],
     ],
     removed: [
       7, 10, 11, 23, 36, 37, 38, 39, 43, 44, 45, 46, 49, 52, 53, 63, 64, 65, 66,
       67, 68, 69, 70, 71, 72, 73,
     ],
-    added: [
-      1, 2, 5, 10, 14, 15, 26, 27, 28, 29, 30, 33, 34, 35, 36, 37, 38, 39, 40,
-      43, 45,
-    ],
+    added: [1, 2, 5, 10, 14, 15, 26, 27, 28, 29, 30, 33, 34, 35, 36, 39, 41],
   },
   "AB-410": {
-    reviewed: "2026-11-16",
+    reviewed: "2026-12-18",
     sources: [
       "a55fa462bbccbc284f255161398ef12b95c91586f8f9b141c3a2bb85f45a7f16",
-      "66b35baba90ebac245ebaf74adec7c0360c9f35f69d4d44d99d1441ffe1dfe02",
+      "75a956c9f6a3b9d60be19de62fd2d94ddbe2eca0deb5069aa1d39706e7180461",
     ],
     matches: [
       [
@@ -1414,7 +1411,7 @@ export const taskReviews = {
       [
         [49, 50, 52],
         5,
-        "Solution management, managed versus unmanaged solutions and import/export become applying a solution and ALM strategy.",
+        "Solution management, managed versus unmanaged solutions and import/export become deploying a solution and ALM strategy.",
       ],
       [
         51,
