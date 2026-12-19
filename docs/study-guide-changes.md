@@ -36,6 +36,8 @@ The [New Exam Monitor](monitors/new-exam-monitor.md) already stores the normaliz
 
 A history file is `{ schemaVersion, code, versions: [{ n, asOf, firstSeen, archived?, lines, priorOnPage?, corrections? }] }`:
 
+- GH-900's page has no "Skills measured" heading: its skills part is a `## Domains` section. `skillsSections` (`scripts/lib/guide-history.mjs`) reads that section and records it as `## Skills measured`, undated (`asOf` null; its "Skills at a glance as of January 2026" is a month, not a day). The text the monitor stores and hashes keeps `## Domains`, so reading it this way changed no hash and raised no alert.
+- Every live exam page must be tracked (`studyGuides` of `src/data_files/learn-exams.json`) and have a history file; `tests/scripts/study-guide-changes-cards.test.mjs` fails otherwise, so a guide the parser cannot read is noticed the day its page is added. An exam in the archive has no change page and needs no history.
 - `lines` is only the skills part of the guide: the audience profile, skills at a glance, domains, groups and skills. Notices and "Updates to the exam" are not versioned here; selected notices maintained in `src/utils/guide-changes/notes.mjs` appear in the Changes tab as context (the monitor still alerts on guide notice changes through its own hash).
 - `asOf` is the date in the heading of the version ("Skills measured as of October 14, 2026" gives `2026-10-14`), or `null` when the heading states none. About a third of the guides have no date.
 - `firstSeen` is the UTC day the monitor first saw the version, or, for a version with `archived`, the day the Internet Archive saved the copy it was read from.
