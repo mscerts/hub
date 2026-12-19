@@ -134,7 +134,12 @@
       "to": "azure-for-sap-workloads-specialty",
       "tier": "related",
       "interest": "",
-      "text": "AZ-120 is Azure for SAP workloads. You can go straight to it from AZ-900, but taking AZ-104 first is recommended."
+      "text": "AZ-120 is Azure for SAP workloads. You can go straight to it from AZ-900, but it is not recommended: AZ-120 essentially builds on AZ-104, so take AZ-104 first.",
+      "after": [
+        "AZ-104"
+      ],
+      "caution": "firm",
+      "advice": "AZ-120 builds on top of AZ-104 for one specialized use case, SAP, and its study guide strongly recommends the Azure Administrator Associate certification. Passing AZ-120 without that foundation is possible, but it is not a good idea."
     },
     {
       "pair": "AZ-900 → AZ-140",
@@ -622,7 +627,7 @@
       "to": "azure-for-sap-workloads-specialty",
       "tier": "related",
       "interest": "",
-      "text": "Related to AZ-104, but not a direct next step. Specialize in Azure networking, Azure security, hybrid Windows Server, virtual desktops or SAP workloads (AZ-104 is recommended before AZ-120)."
+      "text": "AZ-120 builds on top of AZ-104 for a specialized use case: running SAP on Azure. The foundations (compute, storage, networking, monitoring, backup) are the AZ-104 ones, and AZ-120 applies them to SAP landscapes with design, migration, high availability and disaster recovery. The study guide strongly recommends the Azure Administrator Associate certification before it."
     },
     {
       "pair": "AZ-104 → AZ-140",
@@ -645,8 +650,9 @@
       "from": "azure-administrator",
       "to": "windows-server-hybrid-administrator",
       "tier": "related",
-      "interest": "",
-      "text": "Related to AZ-104, at the same level. Specialize in Azure networking, Azure security, hybrid Windows Server, virtual desktops or SAP workloads (AZ-104 is recommended before AZ-120)."
+      "interest": "Azure administration and Windows Server",
+      "text": "AZ-802 is Windows Server administration, with Azure only as the hybrid layer, so it does not need AZ-104 and AZ-104 does not need it. The link works both ways. A Windows Server administrator who passed AZ-802 broadens into Azure administration (identity, storage, compute, networking and monitoring in Azure) with AZ-104, which is also the core of the Azure infrastructure area and unlocks AZ-305. An Azure administrator who looks after Windows Server estates, on premises or in Azure, can go deeper with AZ-802.",
+      "mutual": true
     },
     {
       "pair": "AZ-104 → SC-500",
@@ -693,8 +699,9 @@
       "from": "azure-database-administrator-associate",
       "to": "azure-administrator",
       "tier": "related",
-      "interest": "",
-      "text": "Takes you from Azure Data across to Azure Infrastructure. Broader Azure administration (AZ-104), data pipelines in Microsoft Fabric (DP-700) or Azure Cosmos DB (DP-420)."
+      "interest": "Azure SQL administration",
+      "text": "DP-300 and AZ-104 do not have much in common as exams, but SQL is usually a big part of the Azure infrastructure an administrator has to look after, so the link works both ways. A database administrator who passed DP-300 gets the broader Azure administration around the databases with AZ-104; an Azure administrator who looks after SQL databases can go deeper with DP-300.",
+      "mutual": true
     },
     {
       "pair": "DP-300 → DP-420",
@@ -1057,8 +1064,9 @@
       "from": "modern-desktop",
       "to": "azure-virtual-desktop-specialty",
       "tier": "related",
-      "interest": "",
-      "text": "Takes you from Microsoft 365 across to Azure Infrastructure. Multi-session Azure Virtual Desktop (AZ-140), Microsoft Entra identity (SC-300, which unlocks SC-100) or Microsoft Purview data security (SC-401)."
+      "interest": "virtual desktops and endpoints",
+      "text": "MD-102 and AZ-140 both deliver Windows desktops and apps to users, so the link works both ways. MD-102 is the endpoint administrator exam: managing devices and client applications in a Microsoft 365 tenant with Intune, Autopilot and Windows 365, and securing them. AZ-140 is Azure Virtual Desktop, and its guide has you configure user settings with Intune policies or Group Policy and manage Microsoft 365 Apps, OneDrive and Teams on session hosts. An endpoint administrator who works with virtual or cloud desktops goes deeper with AZ-140; a virtual desktop administrator who also manages the devices people connect from adds MD-102.",
+      "mutual": true
     },
     {
       "pair": "MD-102 → SC-300",
@@ -1105,8 +1113,8 @@
       "from": "m365-collaboration-communications-systems-engineer",
       "to": "azure-network-engineer-associate",
       "tier": "related",
-      "interest": "",
-      "text": "Takes you from Microsoft 365 across to Azure Infrastructure. Azure networking (AZ-700) or Microsoft Entra identity (SC-300)."
+      "interest": "network design for voice and meetings",
+      "text": "This link is loose. MS-721 has a whole group on preparing the network for Teams (network readiness, network planning, Quality of Service, network topology, locations, and Direct Routing connectivity to a Session Border Controller), so someone who works on it will find that voice and meetings depend on a well-designed network. AZ-700 is Azure networking: virtual networks, VPN, ExpressRoute, Front Door and firewalls. It is not Teams network planning, so the overlap is the networking foundations, not a shared set of skills. It suits a collaboration engineer who wants to understand Azure networking."
     },
     {
       "pair": "MS-721 → SC-300",
@@ -1520,7 +1528,7 @@
       "to": "cloud-and-ai-security-engineer-associate",
       "tier": "related",
       "interest": "securing virtual desktops",
-      "text": "AZ-140 covers Azure Virtual Desktop, which runs on virtual machines with Azure Bastion, Azure Firewall and Private Link. SC-500 covers securing those same services, so it suits someone who wants to protect a virtual desktop environment."
+      "text": "This link is a stretch. AZ-140 covers Azure Virtual Desktop, which runs on virtual machines with Azure Bastion, Azure Firewall and Private Link, and SC-500 covers securing those same services. But Azure Virtual Desktop is usually a specific role in an organization, and security is handled elsewhere, by a security team, so it only suits a virtual desktop administrator who also wants to protect the environment."
     },
     {
       "pair": "AI-500 → SC-500",
@@ -1552,7 +1560,7 @@
       "to": "identity-and-access-administrator",
       "tier": "related",
       "interest": "identity for virtual desktops",
-      "text": "AZ-140 has you manage Azure Virtual Desktop with Active Directory Domain Services and Microsoft Entra Conditional Access. SC-300 is about designing and operating identity and access with Microsoft Entra, so it suits someone who wants to go deeper into the identity side of a desktop environment."
+      "text": "This link is a stretch. AZ-140 has you manage Azure Virtual Desktop with Active Directory Domain Services and Microsoft Entra Conditional Access, and SC-300 is about designing and operating identity and access with Microsoft Entra. But Azure Virtual Desktop is usually a specific role in an organization, and identity is handled elsewhere, by an identity team, so it only suits a virtual desktop administrator who wants to go deeper into the identity side."
     },
     {
       "pair": "AB-650 → SC-200",
@@ -1594,6 +1602,46 @@
       "tier": "related",
       "interest": "building agents",
       "text": "AB-620 (Designing and Building Integrated AI Solutions in Copilot Studio) is a stretch from AB-900, but the two work towards the same goal: AB-900 has you administer Copilot and agents (assign licenses, create an agent, set up access and approval, monitor agents), while AB-620 has you design and build the agents themselves in Copilot Studio. It suits someone who administers agents and wants to build them."
+    },
+    {
+      "pair": "AZ-104 → AI-200",
+      "from": "azure-administrator",
+      "to": "azure-ai-cloud-developer-associate",
+      "tier": "related",
+      "interest": "services infrastructure",
+      "text": "AZ-104 and AI-200 are very similar exams: the foundations are the same for both, and they differ mainly in which products are the focus. AZ-104 centres on core Azure infrastructure (virtual machines, virtual networks, storage, identity and governance). AI-200 centres on the services infrastructure behind Azure applications (Azure Kubernetes Service, App Service, Container Apps and Functions, plus Key Vault and monitoring). It suits an administrator who wants to move from core infrastructure to the services applications run on."
+    },
+    {
+      "pair": "AZ-802 → AZ-700",
+      "from": "windows-server-hybrid-administrator",
+      "to": "azure-network-engineer-associate",
+      "tier": "related",
+      "interest": "hybrid networking",
+      "text": "AZ-802 includes on-premises and hybrid networking (DNS integrated with AD DS, hybrid name resolution, DHCP) and the network configuration of Windows Server VMs in Azure, but only as one part of a Windows Server exam. AZ-700 goes much deeper into Azure networking: virtual networks, VPN and ExpressRoute connectivity, load balancing, Private Link and network security. It suits a Windows Server administrator who works on hybrid connectivity and wants to specialize in networking."
+    },
+    {
+      "pair": "AZ-140 → AZ-700",
+      "from": "azure-virtual-desktop-specialty",
+      "to": "azure-network-engineer-associate",
+      "tier": "related",
+      "interest": "networking for virtual desktops",
+      "text": "AZ-140 has a large networking part: network capacity and speed, the network configuration of session hosts, RDP Shortpath, RDP Multipath and QoS, Private Link and troubleshooting connectivity. AZ-700 is Azure networking in depth, so it suits a virtual desktop administrator who wants to specialize in the network that desktops depend on. Virtual desktop performance depends on the network, so the two share foundations, even though AZ-140 only covers the networking that virtual desktops need."
+    },
+    {
+      "pair": "AZ-120 → AZ-700",
+      "from": "azure-for-sap-workloads-specialty",
+      "to": "azure-network-engineer-associate",
+      "tier": "related",
+      "interest": "networking for SAP",
+      "text": "AZ-120 has a lot of SAP-specific networking: networking designed around latency requirements, proximity placement groups, Accelerated Networking, ExpressRoute for hybrid connectivity, DNS, network security and RISE with SAP networking. AZ-700 goes deep on the same Azure networking services, so it suits an SAP architect who wants to specialize in the network the SAP landscape depends on."
+    },
+    {
+      "pair": "AZ-120 → AZ-305",
+      "from": "azure-for-sap-workloads-specialty",
+      "to": "azure-solutions-architect",
+      "tier": "related",
+      "interest": "general Azure architecture",
+      "text": "AZ-120 is the most design-heavy exam of the Azure Infrastructure column, and AZ-305 is the architect step: designing identity, governance, data, business continuity and infrastructure solutions across Azure. The two share the design skills, but AZ-305 is general Azure architecture and AZ-120 is one workload, SAP. AZ-305 is an Expert exam, so the AZ-104 certification comes first."
     }
   ]
 }

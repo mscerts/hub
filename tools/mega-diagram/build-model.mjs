@@ -979,6 +979,7 @@ for (const r of relations) {
     afterAny,
     caution: after.length || retiringTo ? caution : null,
     retiring: retiringTo,
+    advice: r.advice ?? null,
   });
 }
 const unlisted = [

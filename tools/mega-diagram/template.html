@@ -135,7 +135,7 @@ const byId = new Map(M.nodes.map((n) => [n.id, n]));
 // A connection can say what is recommended first. It stays a connection (you can go straight there), it is just advised against.
 const afterNames = (e) => (e.after ?? []).map((s) => byId.get(s)?.exams.join("/") || byId.get(s)?.name || s).join(e.afterAny ? " or " : " and ");
 const longDate = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-const adviceLine = (e) => (e.retiring ? (M.rules?.retiring?.text ?? "").replace("{date}", longDate(e.retiring.date)).replace("{replacement}", e.retiring.replacement ?? "its replacement") : !e.after?.length ? "" : e.caution === "firm" ? `Take ${afterNames(e)} first. ${M.rules?.expert?.text ?? ""} ${M.rules?.expert?.exception ?? ""}`.trim() : `Possible directly, but recommended to take ${afterNames(e)} first.`);
+const adviceLine = (e) => (e.retiring ? (M.rules?.retiring?.text ?? "").replace("{date}", longDate(e.retiring.date)).replace("{replacement}", e.retiring.replacement ?? "its replacement") : !e.after?.length ? "" : e.caution === "firm" ? (e.advice ? `Take ${afterNames(e)} first. ${e.advice}` : `Take ${afterNames(e)} first. ${M.rules?.expert?.text ?? ""} ${M.rules?.expert?.exception ?? ""}`.trim()) : `Possible directly, but recommended to take ${afterNames(e)} first.`);
 const nodeOfExam = new Map();
 for (const n of M.nodes) for (const c of [...n.exams, ...n.earlierExams]) if (!nodeOfExam.has(c) || n.kind === "cert") nodeOfExam.set(c, n.id);
 const TIER_COLOR = { fundamentals: "var(--fundamentals)", associate: "var(--associate)", expert: "var(--expert)", specialty: "var(--specialty)", business: "var(--business)" };
