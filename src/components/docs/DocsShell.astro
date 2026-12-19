@@ -19,9 +19,12 @@ interface Props {
   next?: string | boolean;
   archiveNotice?: "retired-exam" | "expired-offer" | "historical";
   guideChange?: {
-    href: string;
+    href?: string;
     state: Record<string, any> | null;
     courseHref?: string;
+    courseLabel?: string;
+    note?: string;
+    noteAfter?: string;
   };
   /** Replaces the last breadcrumb item with a trail (for example exam page, then the change page). */
   trail?: { label: string; href?: string }[];
@@ -198,8 +201,12 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
               basis={guideChange.state.basis}
               dateNote={guideChange.state.dateNote}
               summary={guideChange.state.summary}
+              size={guideChange.state.size}
               href={guideChange.href}
+              note={guideChange.note}
+              noteAfter={guideChange.noteAfter}
               courseHref={guideChange.courseHref}
+              courseLabel={guideChange.courseLabel}
             />
           )}
           {archiveNotice && (

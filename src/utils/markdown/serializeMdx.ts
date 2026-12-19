@@ -177,7 +177,8 @@ export async function serializeMdx(
           const children = childrenOf(node);
 
           // A course page with two versions (docs/course-next.md): the copy is the course in force on the day the
-          // site is built, the upcoming one from its effective day on, without the notes about the marks.
+          // site is built, the upcoming one from its effective day on, without the notes about the marks. A page with
+          // a previous course has no effective day: its copy is the first tab, the course in force.
           if (name === "CourseVersions") {
             const effective = attributeValue(node, "effective");
             const wanted =

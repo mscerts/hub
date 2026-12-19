@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  courseCodeOfEntry,
+  courseNote,
   upcomingCourseComplete,
   upcomingCourseHref,
 } from "../../src/utils/guide-changes/course-link.mjs";
@@ -45,4 +47,54 @@ test("the banner links the upcoming tab only while the change is upcoming and th
     undefined,
   );
   assert.equal(upcomingCourseHref("DP-700", null, complete), undefined);
+});
+
+const course = (n) => ({ inputs: { guideVersion: { n } } });
+const complete = (n) => ({ inputs: { guideVersion: { n } }, pending: {} });
+const to = { n: 3 };
+
+test("a course page's banner says which skills the course follows, and what changes on the day", () => {
+  assert.equal(courseCodeOfEntry("courses/ab-410"), "AB-410");
+  assert.equal(courseCodeOfEntry("courses/ab-410-review"), null);
+  assert.equal(courseCodeOfEntry("azure/az-104"), null);
+  // upcoming, upcoming course complete: the tab, then the new course alone on the day
+  // (the note says which tab is whose: the day, and the day before, come from the banner)
+  const dated = { ...upcoming, effective: "2026-12-01" };
+  assert.deepEqual(courseNote(dated, to, course(2), complete(3)), {
+    now: "Taking the exam before December 1, 2026? Use the Current tab. On December 1, 2026 or later? Use the Upcoming tab.",
+    after:
+      "This course follows the new skills. The Previous tab is the course for the skills measured until November 30, 2026.",
+  });
+  // only the wording differs: one course, no tabs to choose between
+  assert.deepEqual(courseNote(dated, to, course(2), complete(3), "single"), {
+    now: "The course below already uses the new wording, and its modules and documentation pages are the same as before.",
+    after:
+      "This course follows the new skills; only the wording of some tasks changed.",
+  });
+  // upcoming, nothing built yet: it will be updated, and on the day it has not been
+  assert.deepEqual(courseNote(upcoming, to, course(2), undefined), {
+    now: "This course follows the current skills and will be updated for the new ones.",
+    after: "This course has not been updated for the new skills yet.",
+  });
+  // an upcoming course with things left to confirm is not shown, so it does not count
+  assert.equal(
+    courseNote(upcoming, to, course(2), {
+      ...complete(3),
+      pending: { added: ["a"] },
+    }).after,
+    "This course has not been updated for the new skills yet.",
+  );
+  // recent: promoted (the course names the new version), or not
+  const recent = { kind: "recent" };
+  assert.deepEqual(courseNote(recent, to, course(3), undefined, "none"), {
+    now: "This course follows the new skills.",
+    after: "This course follows the new skills.",
+  });
+  assert.equal(
+    courseNote(recent, to, course(2), undefined).now,
+    "This course has not been updated for the new skills yet.",
+  );
+  // a course that names no version says nothing rather than guessing
+  assert.equal(courseNote(recent, to, {}, undefined), undefined);
+  assert.equal(courseNote(null, to, course(3), undefined), undefined);
 });

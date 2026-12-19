@@ -1,5 +1,6 @@
 // The link from an exam page's study guide banner to the course page of the exam while a change is upcoming
 // (docs/course-next.md). Pure: guide-change.mjs loads the upcoming courses at build time and passes one here.
+import { dayBefore, prettyDate } from "./state.mjs";
 
 /** Whether an upcoming course has nothing left to build or confirm. */
 export function upcomingCourseComplete(next) {
@@ -21,4 +22,57 @@ export function upcomingCourseHref(code, state, next) {
   if (state?.kind !== "upcoming" || !next || !upcomingCourseComplete(next))
     return undefined;
   return `/certs/courses/${code.toLowerCase()}/#upcoming`;
+}
+
+/** The code of a course page from its docs entry id ("courses/ab-410" -> "AB-410"); null for anything else, a review copy included. */
+export function courseCodeOfEntry(id) {
+  const match = String(id).match(/^courses\/([a-z]{2,3}-\d{2,4})$/);
+  return match ? match[1].toUpperCase() : null;
+}
+
+/**
+ * What a course page's banner adds about the course itself, from the version the page is about (`to`, the
+ * banner's newer version), the course in force and the upcoming course. Two sentences: `now` for the day the
+ * page was built and `after` for the day the change takes effect (the banner's script swaps them, so a page
+ * built the day before still says the right thing). A course names the guide version it follows
+ * (`inputs.guideVersion.n`); from the effective day the page shows the upcoming course alone, when there is a
+ * complete one (docs/course-next.md). undefined when the course does not name its version. `view` is what the
+ * page shows: "tabs" (two versions that differ in more than wording), "single" (one course, only the wording
+ * differs) or "none" (no earlier version to compare with). The note tells a reader which tab is theirs.
+ */
+export function courseNote(state, to, course, next, view = "tabs") {
+  const followed = course?.inputs?.guideVersion?.n;
+  if (!state || !Number.isInteger(to?.n) || !Number.isInteger(followed))
+    return undefined;
+  const upcomingReady = Boolean(
+    next &&
+    upcomingCourseComplete(next) &&
+    (next.inputs?.guideVersion?.n ?? 0) >= to.n,
+  );
+  const updated = followed >= to.n;
+  const day = state.effective
+    ? prettyDate(state.effective)
+    : "the effective day";
+  const eve = state.effective
+    ? prettyDate(dayBefore(state.effective))
+    : "the day before";
+  const follows =
+    view === "single"
+      ? "This course follows the new skills; only the wording of some tasks changed."
+      : "This course follows the new skills.";
+  const after =
+    updated || upcomingReady
+      ? view === "tabs"
+        ? `${follows} The Previous tab is the course for the skills measured until ${eve}.`
+        : follows
+      : "This course has not been updated for the new skills yet.";
+  if (state.kind !== "upcoming") return { now: after, after };
+  const now = updated
+    ? after
+    : upcomingReady
+      ? view === "single"
+        ? "The course below already uses the new wording, and its modules and documentation pages are the same as before."
+        : `Taking the exam before ${day}? Use the Current tab. On ${day} or later? Use the Upcoming tab.`
+      : "This course follows the current skills and will be updated for the new ones.";
+  return { now, after };
 }

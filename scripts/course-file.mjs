@@ -32,9 +32,17 @@ import {
   numberReview,
   renderCourse,
   renderCourseVersions,
+  renderCoursePrevious,
+  renderCourseSingle,
 } from "./lib/course-render.mjs";
-import { isComplete, versionLabels, versionMarks } from "./lib/course-next.mjs";
-import { NEXT_SUFFIX } from "./lib/course-format.mjs";
+import {
+  isComplete,
+  previousLabels,
+  versionLabels,
+  versionMarks,
+  versionsDiffer,
+} from "./lib/course-next.mjs";
+import { NEXT_SUFFIX, PREVIOUS_SUFFIX } from "./lib/course-format.mjs";
 import { findVersion, guideOfVersion } from "./lib/course-version.mjs";
 import { readHistory } from "./lib/guide-history.mjs";
 import { learnsyncDir, readGuides } from "./course-source.mjs";
@@ -108,8 +116,9 @@ function parseArgs(argv) {
   return options;
 }
 
-/** An exam code, or `<CODE>.next` for the upcoming course of the exam. */
-const isCode = (value) => /^[A-Za-z]{2,3}-\d{3}(\.next)?$/i.test(value);
+/** An exam code, or `<CODE>.next` / `<CODE>.previous` for the upcoming or the previous course of the exam. */
+const isCode = (value) =>
+  /^[A-Za-z]{2,3}-\d{3}(\.next|\.previous)?$/i.test(value);
 
 /** The address of the exam's lab page when the hub has one (the course page points there), else null. */
 function labPageOf(code, root) {
@@ -177,6 +186,39 @@ function readUpcoming({ file, env, root, code }) {
 }
 
 /**
+ * The course an exam had before the one in force, read for the page: { course } when it is valid against the
+ * version of the guide it names, and a Error when the file is wrong; { reason } when the page cannot show it (the
+ * course in force states no day its skills count from, or the two follow the same version).
+ */
+function readPrevious({ file, env, root, current }) {
+  const course = JSON.parse(readFileSync(file, "utf8"));
+  const history = readHistory(
+    env.HISTORY_DIR || join(root, "src", "data_files", "study-guide-history"),
+    current.code,
+  );
+  const version = findVersion(history, course.inputs?.guideVersion);
+  const result = validateCourse(course, {
+    guide: version ? guideOfVersion(version) : undefined,
+    history,
+  });
+  if (!result.ok)
+    throw new Error(
+      `the previous course has errors, not rendered: ${result.errors.join("; ")}`,
+    );
+  const since = current.inputs?.guideVersion;
+  if (!since?.asOf)
+    return {
+      reason:
+        "The course in force states no day its skills count from, so there is no day to compare from.",
+    };
+  if ((course.inputs?.guideVersion?.n ?? 0) >= since.n)
+    return {
+      reason: "The previous course follows the same or a newer version.",
+    };
+  return { course, effective: since.asOf };
+}
+
+/**
  * The command line, dependencies injectable. Exit code: 0 done, 1 the course file has errors,
  * 2 usage or input problem.
  */
@@ -202,10 +244,14 @@ export async function main(argv, deps = {}) {
         "src",
         "data_files",
         "courses",
-        `${options.target.toUpperCase().replace(NEXT_SUFFIX.toUpperCase(), NEXT_SUFFIX)}.json`,
+        `${options.target
+          .toUpperCase()
+          .replace(NEXT_SUFFIX.toUpperCase(), NEXT_SUFFIX)
+          .replace(PREVIOUS_SUFFIX.toUpperCase(), PREVIOUS_SUFFIX)}.json`,
       )
     : resolve(options.target);
   const next = file.endsWith(`${NEXT_SUFFIX}.json`);
+  const previousCourse = file.endsWith(`${PREVIOUS_SUFFIX}.json`);
   let course;
   try {
     course = JSON.parse(readFileSync(file, "utf8"));
@@ -358,18 +404,65 @@ export async function main(argv, deps = {}) {
       upcoming = null;
     }
   }
+  // Else, when the course in force has a previous course (course-promote.mjs keeps the one it replaced), the page
+  // has a tab for each, with what differs marked (docs/course-next.md).
+  let previous = null;
+  const previousFile =
+    !upcoming && !next && !previousCourse
+      ? file.replace(/\.json$/, `${PREVIOUS_SUFFIX}.json`)
+      : null;
+  if (
+    previousFile &&
+    existsSync(previousFile) &&
+    !options.review &&
+    !options.group
+  ) {
+    try {
+      previous = readPrevious({
+        file: previousFile,
+        env,
+        root,
+        current: course,
+      });
+    } catch (e) {
+      error(`${course.code}: ${e.message}`);
+      return 1;
+    }
+    if (previous.reason) {
+      log(
+        `${course.code}: ${previous.reason} The page shows the course in force only.`,
+      );
+      previous = null;
+    }
+  }
   let page;
-  if (upcoming) {
+  // Two tabs only when the two versions differ in more than wording: a course whose guide only reworded or moved
+  // some tasks has the same pages in both, so the page is one course with the reworded tasks marked.
+  if (previous) {
+    const marks = versionMarks({ current: previous.course, next: course });
+    const labels = previousLabels({ effective: previous.effective });
+    page = versionsDiffer(marks)
+      ? renderCoursePrevious(course, previous.course, {
+          ...around,
+          marks,
+          labels,
+        })
+      : renderCourseSingle(course, { ...around, side: marks.upcoming, labels });
+  } else if (upcoming) {
     const marks = versionMarks({ current: course, next: upcoming.course });
-    page = renderCourseVersions(course, upcoming.course, {
-      ...around,
-      marks,
-      effective: upcoming.effective,
-      labels: versionLabels({
-        effective: upcoming.effective,
-        counts: marks.counts,
-      }),
-    });
+    const labels = versionLabels({ effective: upcoming.effective });
+    page = versionsDiffer(marks)
+      ? renderCourseVersions(course, upcoming.course, {
+          ...around,
+          marks,
+          effective: upcoming.effective,
+          labels,
+        })
+      : renderCourseSingle(upcoming.course, {
+          ...around,
+          side: marks.upcoming,
+          labels,
+        });
   } else {
     page = renderCourse(course, { ...around, review, only: options.group });
   }

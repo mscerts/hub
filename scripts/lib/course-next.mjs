@@ -742,62 +742,182 @@ export function rekeyDecisions(store, rekey) {
 
 /**
  * What differs between the course in force and the upcoming course, for the page that shows both:
- * { counts, current: { task, card }, upcoming: { task, card } }. `task` maps a task key to what the
- * heading says ("new", "reworded-upcoming", "reworded-current", "leaves") and `card` maps `<task key>|<page path>`
- * to "added" (only the upcoming course has the card) or "removed" (only the course in force has it); cards of a
- * task that is new or leaves are not marked, the heading says it. Every change is marked, however much of the
+ * { counts, current: { task, card, moves }, upcoming: { task, card, moves } }. `task` maps a task key to what the
+ * heading says ("new", "reworded-upcoming", "reworded-current", "leaves"). `card` maps `<task key>|<page path>` to
+ * "added" (only the upcoming course has the page), "removed" (only the course in force has it) or "moved" (both
+ * have it, under different tasks: `moves` maps the same key to the text of the task on the other side, where the
+ * page goes or where it came from). The cards of a new or a leaving task are marked like any other: a page that
+ * only moves to another task is "moved", not removed and added. Every change is marked, however much of the
  * course it touches: showing what differs is the point of the page, so there is no limit (a rewrite is marked
  * like any other change; MAJOR_SHARE only stops `buildNext` from patching one).
  */
 export function versionMarks({ current, next }) {
+  // `was` maps the key of a reworded task to its wording on the other side, for the line "Was: ..." under it
+  const side = () => ({
+    task: new Map(),
+    card: new Map(),
+    moves: new Map(),
+    was: new Map(),
+    audience: false,
+  });
   const { pairs, counts } = planNext({ course: current, guide: next });
   const marks = {
     counts,
-    current: { task: new Map(), card: new Map() },
-    upcoming: { task: new Map(), card: new Map() },
+    current: side(),
+    upcoming: side(),
   };
+  // a changed audience profile is marked on its heading in both versions (the cards under it are not compared)
+  const audience = Boolean(
+    diffAudience(current.audience, next.audience)?.changed,
+  );
+  marks.current.audience = audience;
+  marks.upcoming.audience = audience;
   const pathsOf = (task) =>
-    new Set((task.picks ?? []).map((pick) => pick.target.path));
+    new Set(
+      (task.picks ?? []).map((pick) => pick.target?.path).filter(Boolean),
+    );
+  // the task of a course that links a page (a page is listed once in a course)
+  const placeOf = (course) => {
+    const place = new Map();
+    for (const row of rowsOf(course))
+      for (const path of pathsOf(row.task))
+        if (!place.has(path)) place.set(path, row.text);
+    return place;
+  };
+  const wasAt = placeOf(current);
+  const nowAt = placeOf(next);
+  const mark = (side, key, path, kind, elsewhere) => {
+    marks[side].card.set(`${key}|${path}`, kind);
+    if (elsewhere) marks[side].moves.set(`${key}|${path}`, elsewhere);
+  };
   for (const pair of pairs) {
     if (pair.kind === "added") marks.upcoming.task.set(pair.new.key, "new");
     else if (pair.kind === "removed")
       marks.current.task.set(pair.old.key, "leaves");
-    else {
-      if (pair.kind === "reworded") {
-        marks.upcoming.task.set(pair.new.key, "reworded-upcoming");
-        marks.current.task.set(pair.old.key, "reworded-current");
-      }
-      const before = pathsOf(pair.old.task);
-      const after = pathsOf(pair.new.task);
-      for (const path of after)
-        if (!before.has(path))
-          marks.upcoming.card.set(`${pair.new.key}|${path}`, "added");
-      for (const path of before)
-        if (!after.has(path))
-          marks.current.card.set(`${pair.old.key}|${path}`, "removed");
+    else if (pair.kind === "reworded") {
+      marks.upcoming.task.set(pair.new.key, "reworded-upcoming");
+      marks.current.task.set(pair.old.key, "reworded-current");
+      marks.upcoming.was.set(pair.new.key, pair.old.text);
+      marks.current.was.set(pair.old.key, pair.new.text);
     }
+    const before = pair.old ? pathsOf(pair.old.task) : new Set();
+    const after = pair.new ? pathsOf(pair.new.task) : new Set();
+    for (const path of after)
+      if (!before.has(path))
+        if (wasAt.has(path))
+          mark("upcoming", pair.new.key, path, "moved", wasAt.get(path));
+        else mark("upcoming", pair.new.key, path, "added");
+    for (const path of before)
+      if (!after.has(path))
+        if (nowAt.has(path))
+          mark("current", pair.old.key, path, "moved", nowAt.get(path));
+        else mark("current", pair.old.key, path, "removed");
   }
   return marks;
 }
 
 /**
- * The words of the page with two versions, from the day the upcoming skills count from (YYYY-MM-DD) and the
- * counts of versionMarks: the labels of the tabs, the notes above them and the text of every mark.
+ * Whether the two courses differ in more than wording: a task that is new or leaves, or a card that is added, removed
+ * or moves to another task. When they do not (the guide only reworded some tasks, or moved them around), the page
+ * is one course with the reworded tasks marked, not two tabs with the same pages in both (docs/course-next.md).
  */
-export function versionLabels({ effective, counts }) {
+export function versionsDiffer(marks) {
+  const sides = [marks.current, marks.upcoming];
+  return sides.some(
+    (side) =>
+      side.card.size > 0 ||
+      [...side.task.values()].some((kind) => !kind.startsWith("reworded")),
+  );
+}
+
+/**
+ * What one side of versionMarks marks, counted: `{ reworded, taskNew, taskGone, cardNew, cardGone, cardMoved }`.
+ * The strip above a tab says them (a number a reader can check against the cards below).
+ */
+export function sideCounts(side) {
+  const count = (map, wanted) =>
+    [...map.values()].filter((kind) => wanted.includes(kind)).length;
+  return {
+    reworded: count(side.task, ["reworded-upcoming", "reworded-current"]),
+    taskNew: count(side.task, ["new"]),
+    taskGone: count(side.task, ["leaves"]),
+    cardNew: count(side.card, ["added"]),
+    cardGone: count(side.card, ["removed"]),
+    cardMoved: count(side.card, ["moved"]),
+  };
+}
+
+/**
+ * The words of the page with a previous course (docs/course-next.md), from the day the skills of the course in
+ * force count from (YYYY-MM-DD): the labels of the two tabs, the line above each, the words of the strip of counts
+ * and the text of every mark. The old course is red here: what it has and the course in force has not is gone.
+ */
+export function previousLabels({ effective }) {
+  const day = prettyDate(effective);
+  const eve = prettyDate(dayBefore(effective));
+  return {
+    current: `Current, from ${day}`,
+    previous: `Previous, until ${eve}`,
+    currentLegend: `For exams taken from ${day}. Green is new since the previous course and yellow moved here from another task.`,
+    previousLegend: `For exams taken until ${eve}. Red is no longer in the course, yellow moved to another task, and a reworded task keeps its old wording.`,
+    added: `New from ${day}`,
+    reworded: "Reworded",
+    rewordedCurrent: `Reworded from ${day}`,
+    rewordedSingle: `Reworded from ${day}`,
+    audience: `Updated from ${day}`,
+    was: "Was",
+    now: "Now",
+    singleLegend: `Tasks marked “Reworded from ${day}” use new wording from that day, with the old wording under them. The modules and documentation pages are the same as before.`,
+    leaves: `Left ${day}`,
+    cardAdded: `New from ${day}`,
+    cardRemoved: `Until ${eve}`,
+    movedOut: "Moved to",
+    movedIn: "Moved here from",
+    // the words after the number in the strip: "3 tasks reworded", "20 tasks gone"
+    words: {
+      reworded: "reworded",
+      taskNew: "new",
+      taskGone: "gone",
+      cardNew: "new",
+      cardGone: "gone",
+      cardMoved: "moved",
+    },
+  };
+}
+
+/**
+ * The words of the page with two tabs while the change is upcoming, from the day the new skills count from
+ * (YYYY-MM-DD). The course in force is not red: it is the course the exam measures until the day, so what leaves
+ * is "ending", in grey; red is for the previous course after the change has taken effect.
+ */
+export function versionLabels({ effective }) {
   const day = prettyDate(effective);
   const eve = prettyDate(dayBefore(effective));
   return {
     current: `Current, until ${eve}`,
     upcoming: `Upcoming, from ${day}`,
-    intro: `The skills measured change on ${day}. The first tab is the course for what the exam measures until ${eve}, the second tab the course for the skills measured from ${day}. What differs between them is marked in words as well as colour; the Study Guide Changes page shows every difference word for word.`,
-    currentLegend: `This is the course for the skills measured until ${eve}. A task that leaves is marked "Leaves ${day}", a card the upcoming course does not have says "Until ${eve}", and a reworded task keeps its old wording here.`,
-    upcomingLegend: `This is the course for the skills measured from ${day}. New and reworded tasks are green and underlined with a badge, and a card the current course does not have is green and says "New from ${day}".`,
+    currentLegend: `For exams taken until ${eve}. Grey ends on ${eve}, yellow moves to another task, and a reworded task keeps its old wording here.`,
+    upcomingLegend: `For exams taken from ${day}. Green is new, and yellow moves here from another task.`,
     added: `New from ${day}`,
     reworded: "Reworded",
     rewordedCurrent: `Reworded from ${day}`,
-    leaves: `Leaves ${day}`,
+    rewordedSingle: `Reworded from ${day}`,
+    audience: `Updated from ${day}`,
+    was: "Was",
+    now: "Now",
+    singleLegend: `Tasks marked “Reworded from ${day}” use new wording from that day, with the old wording under them. The modules and documentation pages are the same as before.`,
+    leaves: `Ends ${eve}`,
     cardAdded: `New from ${day}`,
-    cardRemoved: `Until ${eve}`,
+    cardRemoved: `Ends ${eve}`,
+    movedOut: "Moves to",
+    movedIn: "Moves here from",
+    words: {
+      reworded: "reworded",
+      taskNew: "new",
+      taskGone: "ending",
+      cardNew: "new",
+      cardGone: "ending",
+      cardMoved: "moving",
+    },
   };
 }

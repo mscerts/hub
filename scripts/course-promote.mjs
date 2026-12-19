@@ -6,12 +6,14 @@
  *
  * From the day the upcoming skills count the page already shows only the upcoming course (the build and the
  * browser decide); what is left is the files. Without --write this says what it would do. With --write it:
- *   1. writes src/data_files/courses/<CODE>.next.json as src/data_files/courses/<CODE>.json (the course in force
- *      stays in the history of git),
+ *   1. keeps the course in force as src/data_files/courses/<CODE>.previous.json (the one it replaced, if any, goes),
+ *      then writes <CODE>.next.json as <CODE>.json,
  *   2. deletes <CODE>.next.json,
  *   3. moves the decision list (src/data_files/course-decisions/<CODE>.json) to the new task keys and drops the
  *      decisions of tasks and groups that are gone,
- *   4. renders the page of the course (src/content/docs/courses/<code>.mdx) again, now with the new course alone.
+ *   4. renders the page of the course (src/content/docs/courses/<code>.mdx) again, now with the new course alone,
+ *   5. records how many modules and documentation pages the course gained and lost (src/data_files/course-changes.json),
+ *      which the course page's banner says in words for as long as the change is recent.
  * It refuses when the upcoming course is not valid against the version it names, is not complete, or the day its
  * skills count from has not come (--force skips the day, for the one case where the version states none).
  * Exit code: 0 done (or only said), 1 refused, 2 usage or input problem.
@@ -21,13 +23,18 @@ import { existsSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { main as renderMain } from "./course-file.mjs";
-import { NEXT_SUFFIX, validateCourse } from "./lib/course-format.mjs";
+import {
+  NEXT_SUFFIX,
+  PREVIOUS_SUFFIX,
+  validateCourse,
+} from "./lib/course-format.mjs";
 import { validateDecisions } from "./lib/course-gates.mjs";
 import {
   isComplete,
   rekeyBetween,
   rekeyDecisions,
 } from "./lib/course-next.mjs";
+import { courseContentChanges } from "../src/utils/guide-changes/course-content.mjs";
 import { findVersion, guideOfVersion } from "./lib/course-version.mjs";
 import { readHistory } from "./lib/guide-history.mjs";
 
@@ -61,6 +68,7 @@ export async function main(argv, deps = {}) {
   const dir = join(root, "src", "data_files", "courses");
   const currentFile = join(dir, `${code}.json`);
   const nextFile = join(dir, `${code}${NEXT_SUFFIX}.json`);
+  const previousFile = join(dir, `${code}${PREVIOUS_SUFFIX}.json`);
   const decisionsFile = join(
     root,
     "src",
@@ -68,6 +76,7 @@ export async function main(argv, deps = {}) {
     "course-decisions",
     `${code}.json`,
   );
+  const changesFile = join(root, "src", "data_files", "course-changes.json");
   const pageFile = join(
     root,
     "src",
@@ -166,6 +175,10 @@ export async function main(argv, deps = {}) {
   log(
     `Decisions: ${moved} moved to new keys, ${dropped} dropped (tasks or groups that are gone)${decisions ? "" : "; there is no decision list"}.`,
   );
+  const content = courseContentChanges(current, promoted);
+  log(
+    `Content: ${["modules", "docs", "other"].map((k) => `${k} +${content[k].added} -${content[k].removed}`).join(", ")}.`,
+  );
   log(
     existsSync(pageFile)
       ? `The page ${pageFile} is rendered again with the new course alone.`
@@ -176,10 +189,25 @@ export async function main(argv, deps = {}) {
     return 0;
   }
 
+  // the course in force becomes the previous course, the one before it is gone (the page has a tab for each)
+  writeJson(previousFile, current);
   writeJson(currentFile, promoted);
   unlinkSync(nextFile);
   if (decisions && (moved || dropped)) writeJson(decisionsFile, decisions);
-  log(`Wrote ${currentFile} and removed ${nextFile}.`);
+  log(
+    `Wrote ${currentFile}, kept the course it replaced as ${previousFile} and removed ${nextFile}.`,
+  );
+  const record = existsSync(changesFile) ? readJson(changesFile) : {};
+  record[code] = {
+    ...record[code],
+    [String(next.inputs.guideVersion.n)]: {
+      from: current.inputs?.guideVersion?.n ?? null,
+      asOf: effective,
+      ...content,
+    },
+  };
+  writeJson(changesFile, record);
+  log(`Recorded the content changes in ${changesFile}.`);
   if (existsSync(pageFile)) {
     const rendered = await renderMain(["render", code, "--out", pageFile], {
       env,

@@ -11,8 +11,8 @@ interface Props extends HTMLAttributes<"a"> {
   href: string;
   /** "review" marks a pick the course builder wants the maintainer to look at (orange); only generated review copies use it. */
   tone?: "review";
-  /** On a course page with two versions: "added" is a card only the upcoming course has, "removed" one only the course in force has. */
-  change?: "added" | "removed";
+  /** On a course page with two versions: "added" is a card only the other version lacks, "removed" one only the other version has, "moved" one that sits under another task in the other version. */
+  change?: "added" | "removed" | "moved" | "ending";
   /** The short text that says it ("New from November 30, 2026"); shown with `change`, as text so colour is never the only cue. */
   tag?: string;
 }
