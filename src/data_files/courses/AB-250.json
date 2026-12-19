@@ -3,11 +3,11 @@
   "code": "AB-250",
   "name": "Transforming Contact Center Experiences with AI in Dynamics 365",
   "inputs": {
-    "guideHash": "4b8676a7de2e28a418961d4bb40dc9dc962384c8eebf142ac18a0a34431ad814",
+    "guideAsOf": "December 18, 2026",
     "guideVersion": {
-      "n": 1,
-      "asOf": null,
-      "firstSeen": "2026-10-15"
+      "n": 2,
+      "asOf": "2026-12-18",
+      "firstSeen": "2026-11-19"
     },
     "scopeFingerprint": "7710191ac3890db023e848756011e0dccea6bd59",
     "scope": {
@@ -118,28 +118,8 @@
         "25414cb322d0fbd51521227957ff25ac8ee8a041"
       ],
       [
-        "/training/modules/describe-business-value-microsoft-power-platform",
-        "49058f3c2148d1e9ec25ea616a5cafb5ff119ef2"
-      ],
-      [
-        "/training/modules/describe-business-value-microsoft-power-platform-services",
-        "3a5362a65f601b05e658b150b34850d73e8ac54d"
-      ],
-      [
-        "/training/modules/describe-dynamics-365-contact-center-representative-experience",
-        "a74ad800914b4893b826769e04dd4ba8b6752245"
-      ],
-      [
-        "/training/modules/describe-dynamics-365-contact-center-supervisor-experience",
-        "39597fa385ec7c0ca18d7585039df9b3c14eb1f8"
-      ],
-      [
         "/training/modules/describe-foundations-customer-engagement-apps",
         "9228e80acb77a2c661f71c10171908238d001aa0"
-      ],
-      [
-        "/training/modules/describe-work-allocation-capabilities",
-        "abfabcf133ffbf8baf20f9deac64a91c0666c1de"
       ],
       [
         "/training/modules/describe-workforce-management",
@@ -148,10 +128,6 @@
       [
         "/training/modules/explore-case-management",
         "d62276009dbd3e330b36c69000bac4645ccf7eda"
-      ],
-      [
-        "/training/modules/explore-copilot-studio-agent-harnesses",
-        "df0376e7246d00bfb33182c5ee208070368b18b9"
       ],
       [
         "/training/modules/explore-dynamics-365-contact-center",
@@ -186,10 +162,6 @@
         "6a46d1295a6c1fd0e5737268a8dcb9fc9f9e2b57"
       ],
       [
-        "/training/modules/omnichannel-power-virtual-agents",
-        "0919f3428ad47af302bea472b6f25904bcb7d83c"
-      ],
-      [
         "/training/modules/productivity-tools",
         "4fe40c6cdb801fa472b87bb721d1fe413d8d6da3"
       ],
@@ -210,11 +182,11 @@
         "d31f83d56f9aabf367e9c1fac25f13ba47d197ac"
       ]
     ],
-    "builtAt": "2026-11-09"
+    "builtAt": "2026-11-19"
   },
   "audience": {
     "intro": [
-      "As a candidate for this Microsoft Certification, you're a contact center engineer or solutions pro who designs, implements, and supports AI-powered contact center solutions by using Microsoft Dynamics 365 Contact Center and service-oriented autonomous agents. Your role involves translating business and service requirements into scalable, well-governed contact center solutions that include human representatives and AI-driven capabilities.",
+      "As a candidate for this Microsoft Certification, you're a contact center engineer or functional consultant who designs, implements, and supports AI-powered contact center solutions by using Microsoft Dynamics 365 Contact Center and service-oriented autonomous agents. Your role involves translating business and service requirements into scalable, well-governed contact center solutions that include human representatives and AI-driven capabilities.",
       "You typically collaborate with customer service leaders, contact center managers, IT teams, and legal and compliance stakeholders to help ensure that solutions align with operational goals, organizational policies, and responsible AI principles, including security, data protection, transparency, and accountability.",
       "Additionally, you should have experience with Microsoft Power Platform, Microsoft Copilot Studio, Power BI, Microsoft Teams, and Microsoft Foundry. You should know how to use automation, integrations, and AI capabilities to extend and optimize service workflows. You also need to understand how to design modern contact centers, where human representatives, AI agents, and autonomous AI agents work together within secure, compliant, and well-governed systems."
     ],
@@ -252,6 +224,9 @@
           },
           {
             "text": "Configuring workforce management capabilities, including demand forecasting, scheduling, and skills alignment."
+          },
+          {
+            "text": "Configuring quality management and performance improvement capabilities, including manual and automated evaluations, coaching, and screen recording."
           }
         ]
       },
@@ -681,9 +656,16 @@
               "picks": []
             },
             {
-              "key": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-the-health-agent-to-proactively-investigate-issues",
-              "text": "Enable the Health Agent to proactively investigate issues",
-              "picks": []
+              "key": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-the-diagnose-dashboard-to-proactively-investigate-iss",
+              "text": "Enable the Diagnose Dashboard to proactively investigate issues",
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/dynamics365/contact-center/administer/enable-diagnose-dashboard",
+                  "title": "Enable Diagnose dashboard",
+                  "shownUnder": "manage-analytics-for-the-dynamics-365-contact-center/configure-the-dynamics-365-contact-center-supervisor-experie/configure-supervisor-settings"
+                }
+              ]
             },
             {
               "key": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-agents-to-perform-transformation-environment-migratio",
@@ -715,162 +697,10 @@
           ]
         },
         {
-          "title": "Deploy Dynamics 365 Contact Center",
-          "foundations": [
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-dynamics-365-contact-center-representative-experience"
-              },
-              "title": "Describe Dynamics 365 Contact Center representative experience",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Describes the representative experience of the contact center product, a concept the group's tasks build on.",
-              "evidence": "Describe Dynamics 365 Contact Center representative experience",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-dynamics-365-contact-center-supervisor-experience"
-              },
-              "title": "Describe Dynamics 365 Contact Center supervisor experience",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Describes the supervisor experience of the contact center product, a concept the group's tasks build on.",
-              "evidence": "Describe Dynamics 365 Contact Center supervisor experience",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-work-allocation-capabilities"
-              },
-              "title": "Describe work allocation capabilities",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains queues, workstreams and routing capabilities, the concepts the group's configuration tasks rely on.",
-              "evidence": "Describe work allocation capabilities",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-copilot-studio-agent-harnesses"
-              },
-              "title": "Explore Microsoft Copilot Studio and agent harnesses",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains agent harnesses and the Copilot Studio agent concepts that the agent-rollout task builds on.",
-              "evidence": "Explore Microsoft Copilot Studio and agent harnesses",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/configure-voice-agents-contact-center"
-              },
-              "title": "Design and deploy intelligent voice agents in Dynamics 365 Contact Center",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Teaches voice agent architecture and orchestration, the concept behind rolling out agents in this group.",
-              "evidence": "Understand voice agent architecture and orchestration",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/contact-center/administer/overview-agent-hub"
-              },
-              "title": "Overview of agent hub for administrators",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the Agent hub, the place where autonomous agents are managed, the concept behind the group's first task.",
-              "evidence": "Learn about the Agent hub in Dynamics 365 Contact Center",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-implement-dynamics-365-contact-center"
-              },
-              "title": "Introduction to implementing Dynamics 365 Contact Center",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Teaches contact center architecture, security and governance, the base before the group's deployment tasks.",
-              "evidence": "Explore contact center architecture",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-business-value-microsoft-power-platform"
-              },
-              "title": "Describe the business value of Microsoft Power Platform",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Describes the Power Platform concepts (Power Apps, Power Automate) behind the solutions and ALM the group builds on.",
-              "evidence": "Describe the value of Microsoft Power Apps to build applications",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-business-value-microsoft-power-platform-services"
-              },
-              "title": "Describe the business value of Microsoft Power Platform services",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Describes the business value of Power Platform services, the platform concept behind solutions and ALM.",
-              "evidence": "Describe the business value of Microsoft Power Platform services",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/configure-chat-digital-channels-contact-center"
-              },
-              "title": "Configure chat and digital channels in Dynamics 365 Contact Center",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Its overview of channels explains the channel concepts the group's omnichannel tasks rely on.",
-              "evidence": "Overview of channels",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-09"
-              }
-            }
-          ],
+          "title": "Administer Dynamics 365 Contact Center",
           "tasks": [
             {
-              "key": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-and-roll-out-agents-by-using-the-agent-hub",
+              "key": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-and-roll-out-agents-by-using-the-agent-hub",
               "text": "Manage and roll out agents by using the Agent hub",
               "picks": [],
               "overlaps": [
@@ -882,7 +712,7 @@
               ]
             },
             {
-              "key": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+              "key": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
               "text": "Create solutions for Dynamics 365 Contact Center deployments",
               "picks": [
                 {
@@ -1147,7 +977,7 @@
                 {
                   "path": "/training/modules/configure-voice-channel-contact-center",
                   "title": "Configure the voice channel in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 },
                 {
                   "path": "/training/modules/configure-core-capabilities-contact-center",
@@ -1157,7 +987,7 @@
               ]
             },
             {
-              "key": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
+              "key": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
               "text": "Configure application lifecycle management (ALM) for Dynamics 365 Contact Center deployments",
               "picks": [
                 {
@@ -1244,7 +1074,7 @@
               ]
             },
             {
-              "key": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment",
+              "key": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment",
               "text": "Manage an omnichannel environment",
               "picks": [
                 {
@@ -1324,6 +1154,68 @@
                   }
                 }
               ]
+            }
+          ],
+          "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/intro-implement-dynamics-365-contact-center"
+              },
+              "title": "Introduction to implementing Dynamics 365 Contact Center",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Teaches Contact Center core capabilities, architecture, security and the AI agent maturity model, the conceptual base for administration.",
+              "evidence": "Explore contact center architecture",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-19"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/contact-center/administer/contact-center-admin-workspace-overview"
+              },
+              "title": "Contact Center Admin Workspace overview (preview)",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces the Contact Center Admin Workspace used to visualize routing and trace conversations.",
+              "evidence": "visualize routing and trace conversations",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-19"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/contact-center/administer/overview-agent-hub"
+              },
+              "title": "Overview of agent hub for administrators",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the Agent hub and how it manages all autonomous agents in one place, the first task of the group.",
+              "evidence": "manage all your autonomous agents in one place",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-19"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/contact-center/use/channels"
+              },
+              "title": "Overview of channels",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Gives the overview of available channels and their licences, the concept behind an omnichannel environment.",
+              "evidence": "channels that are available in Dynamics 365 Contact Center",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-19"
+              }
             }
           ]
         },
@@ -2337,7 +2229,7 @@
                 {
                   "path": "/training/modules/configure-voice-channel-contact-center",
                   "title": "Configure the voice channel in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             },
@@ -2364,7 +2256,7 @@
                 {
                   "path": "/training/modules/configure-voice-channel-contact-center",
                   "title": "Configure the voice channel in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             },
@@ -4502,7 +4394,7 @@
                 {
                   "path": "/training/modules/configure-voice-channel-contact-center",
                   "title": "Configure the voice channel in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             },
@@ -5037,7 +4929,7 @@
                 {
                   "path": "/training/modules/configure-voice-channel-contact-center",
                   "title": "Configure the voice channel in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             },
@@ -5102,7 +4994,7 @@
                 {
                   "path": "/training/modules/configure-voice-channel-contact-center",
                   "title": "Configure the voice channel in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             },
@@ -5119,7 +5011,7 @@
                 {
                   "path": "/training/modules/configure-voice-channel-contact-center",
                   "title": "Configure the voice channel in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             },
@@ -5136,7 +5028,7 @@
                 {
                   "path": "/training/modules/configure-voice-channel-contact-center",
                   "title": "Configure the voice channel in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             },
@@ -5148,7 +5040,7 @@
                 {
                   "path": "/training/modules/configure-voice-channel-contact-center",
                   "title": "Configure the voice channel in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             },
@@ -5393,7 +5285,7 @@
                 {
                   "path": "/training/modules/configure-queues-contact-center",
                   "title": "Configure queues in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             },
@@ -5405,7 +5297,7 @@
                 {
                   "path": "/training/modules/configure-queues-contact-center",
                   "title": "Configure queues in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             },
@@ -5446,7 +5338,7 @@
                 {
                   "path": "/training/modules/configure-queues-contact-center",
                   "title": "Configure queues in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             },
@@ -5473,7 +5365,7 @@
                 {
                   "path": "/training/modules/configure-queues-contact-center",
                   "title": "Configure queues in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             }
@@ -5508,7 +5400,7 @@
                 {
                   "path": "/training/modules/configure-routing-contact-center",
                   "title": "Configure routing in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             },
@@ -5535,7 +5427,7 @@
                 {
                   "path": "/training/modules/configure-routing-contact-center",
                   "title": "Configure routing in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             },
@@ -5547,7 +5439,7 @@
                 {
                   "path": "/training/modules/configure-routing-contact-center",
                   "title": "Configure routing in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             },
@@ -5884,12 +5776,12 @@
                 {
                   "path": "/training/modules/configure-queues-contact-center",
                   "title": "Configure queues in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 },
                 {
                   "path": "/training/modules/configure-routing-contact-center",
                   "title": "Configure routing in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             },
@@ -5916,7 +5808,7 @@
                 {
                   "path": "/training/modules/configure-routing-contact-center",
                   "title": "Configure routing in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             }
@@ -6911,6 +6803,35 @@
               ]
             },
             {
+              "key": "manage-analytics-for-the-dynamics-365-contact-center/configure-the-dynamics-365-contact-center-supervisor-experie/configure-the-quality-assurance-agent",
+              "text": "Configure the Quality Assurance agent",
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/contact-center/use/quality-assurance-agent-dashboard"
+                  },
+                  "title": "Use the Quality Assurance Agent dashboard in Dynamics 365 Contact Center",
+                  "class": "supporting",
+                  "relation": "operate",
+                  "source": "P4",
+                  "why": "Reading the quality trends and KPIs the Quality Assurance Agent produces.",
+                  "evidence": "analyze quality trends, track KPIs",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-11-19"
+                  }
+                }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/configure-supervisor-experience-contact-center",
+                  "title": "Manage contact center operations with supervisor tools in Dynamics 365 Contact Center",
+                  "shownUnder": "implement-channels/configure-channel-features/manage-conversations"
+                }
+              ]
+            },
+            {
               "key": "manage-analytics-for-the-dynamics-365-contact-center/configure-the-dynamics-365-contact-center-supervisor-experie/configure-access-to-analytics-and-dashboards",
               "text": "Configure access to analytics and dashboards",
               "picks": [
@@ -7557,7 +7478,7 @@
                 {
                   "path": "/training/modules/configure-routing-contact-center",
                   "title": "Configure routing in Dynamics 365 Contact Center",
-                  "shownUnder": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment"
+                  "shownUnder": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment"
                 }
               ]
             },
@@ -8636,673 +8557,697 @@
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
-      "path": "/dynamics365/contact-center/administer/create-rollout-plans",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "at": "2026-11-09"
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
+      "path": "/dynamics365/contact-center/administer/overview-proactive-engagement",
+      "reason": "A concept page on proactive engagement, which is a feature outside the group's four tasks.",
+      "at": "2026-11-19"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "path": "/dynamics365/contact-center/extend/intro-messaging-apis",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "at": "2026-11-09"
+      "reason": "A developer overview of messaging APIs, another role.",
+      "at": "2026-11-19"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
-      "path": "/dynamics365/contact-center/extend/representative-availability-overview",
-      "reason": "Representative availability APIs are a developer topic, out of scope for the foundations.",
-      "at": "2026-11-09"
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
+      "path": "/dynamics365/customer-service/administer/overview",
+      "reason": "Overview of experience profiles, a representative workspace topic that is not part of this group.",
+      "at": "2026-11-19"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
-      "path": "/dynamics365/customer-service/administer/configure-bot-best-practices",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "at": "2026-11-09"
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
+      "path": "/dynamics365/customer-service/administer/set-up-chat-widget",
+      "reason": "Introduction to a single channel with feature details; the channel overview covers the concept.",
+      "at": "2026-11-19"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
-      "path": "/dynamics365/customer-service/administer/configure-preferred-agent",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "at": "2026-11-09"
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
+      "path": "/dynamics365/customer-service/administer/voice-channel",
+      "reason": "Introduction to one channel; the group needs the channel overview, not each channel.",
+      "at": "2026-11-19"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "path": "/dynamics365/customer-service/develop/omnichannel-api-reference",
-      "reason": "A JavaScript SDK reference for developers, not a concept a deployer needs first.",
-      "at": "2026-11-09"
+      "reason": "A developer API reference, another role.",
+      "at": "2026-11-19"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
-      "path": "/training/modules/configure-experience-profiles-contact-center",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "at": "2026-11-09"
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
+      "path": "/training/modules/describe-business-value-microsoft-power-platform",
+      "reason": "Power Platform business value in general, not about Contact Center.",
+      "at": "2026-11-19"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
-      "path": "/training/modules/configure-queues-contact-center",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "at": "2026-11-09"
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
+      "path": "/training/modules/describe-business-value-microsoft-power-platform-services",
+      "reason": "Power Platform business value, not Contact Center.",
+      "at": "2026-11-19"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
-      "path": "/training/modules/configure-voice-channel-contact-center",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "at": "2026-11-09"
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
+      "path": "/training/modules/describe-dynamics-365-contact-center-representative-experience",
+      "reason": "About the representative experience, not the administration tasks of the group.",
+      "at": "2026-11-19"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
+      "path": "/training/modules/describe-dynamics-365-contact-center-supervisor-experience",
+      "reason": "About supervisor analytics, not the administration tasks of the group.",
+      "at": "2026-11-19"
+    },
+    {
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
+      "path": "/training/modules/describe-work-allocation-capabilities",
+      "reason": "Concepts of queues, workstreams and routing, which belong to the routing group rather than this one.",
+      "at": "2026-11-19"
+    },
+    {
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
+      "path": "/training/modules/explore-copilot-studio-agent-harnesses",
+      "reason": "Copilot Studio agent harnesses, another product area.",
+      "at": "2026-11-19"
+    },
+    {
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "path": "/training/modules/explore-microsoft-365-copilot-agents",
-      "reason": "Microsoft 365 Copilot and its agents are a different product area from the contact center deployment tasks.",
-      "at": "2026-11-09"
+      "reason": "About Microsoft 365 Copilot and agents, another product area.",
+      "at": "2026-11-19"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
-      "path": "/training/modules/explore-self-service-capabilities",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "path": "/training/modules/introduction-agentic-ai-business-solution-architecture",
-      "reason": "Agentic AI business solution architecture is written for a solution architect role, a different job from this exam's.",
-      "at": "2026-11-09"
+      "reason": "Written for an agentic AI solution architect, another role and product scope.",
+      "at": "2026-11-19"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "path": "/training/modules/introduction-copilot-studio-actions",
-      "reason": "Tools for declarative agents are a Microsoft 365 Copilot extensibility topic, a different product area.",
-      "at": "2026-11-09"
+      "reason": "Tools for declarative agents in Copilot Studio, another product area.",
+      "at": "2026-11-19"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "path": "/training/modules/introduction-develop-ai-agents",
-      "reason": "Developing AI agents is a developer topic for another product area, out of scope.",
-      "at": "2026-11-09"
+      "reason": "Developer-oriented introduction to AI agents, another role.",
+      "at": "2026-11-19"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "path": "/training/modules/introduction-microsoft-ai-agent-solutions",
-      "reason": "The Microsoft 365 Copilot agent ecosystem is a different product area from the contact center.",
-      "at": "2026-11-09"
+      "reason": "Broad Microsoft AI agent ecosystem including Microsoft 365 Copilot and Azure, not Contact Center.",
+      "at": "2026-11-19"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
+      "path": "/training/modules/understand-economics-usage-based-ai",
+      "reason": "Copilot Credit economics and sizing, a licensing and consumption topic with an exercise, outside the group.",
+      "at": "2026-11-19"
+    },
+    {
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
+      "path": "/training/modules/understand-features-copilot-studio-agents",
+      "reason": "General Copilot Studio agent features from a Power Platform fundamentals course, not Contact Center.",
+      "at": "2026-11-19"
+    },
+    {
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
       "path": "/dynamics365/contact-center/administer/migrate-survey-agents",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
       "path": "/dynamics365/guidance/implementation-guide/change-management",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
       "path": "/dynamics365/guidance/implementation-guide/project-governance-key-project-areas",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
       "path": "/training/modules/configure-voice-agents-contact-center",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
       "path": "/training/modules/intro-implement-dynamics-365-contact-center",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/agent-sensitive-data-masking",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/bot-scenario-configure",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/configure-copilot-features",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/configure-fallback-actions-ivr-agent",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/configure-multilingual-agents",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/configure-proactive-engagement-messaging",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/configure-proactive-engagement-voice",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/configure-salesforce-connector",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/configure-screen-recording",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/configure-surveys",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/enable-intent-for-service-reps",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/manage-customer-intent-agent",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/migrate-azure-communication-services-direct-routing-to-operator-connect",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/migrate-azure-communication-services-direct-routing-to-teams-direct-routing",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/migrate-direct-offer-to-teams-calling-plan",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/migrate-from-azure-communication-services",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/set-up-embedded-experience",
       "reason": "Embedded experience setup inside Salesforce is a different CRM, not creating solutions for Dynamics 365 deployments.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/set-up-embedded-experience-servicenow",
       "reason": "Embedded experience setup inside ServiceNow is a different CRM, not solution creation for Dynamics 365 deployments.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/set-up-voice-agents-to-use-intents",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/administer/use-service-operations-agent",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/api/api-conversation",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/api/api-conversation-context",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/api/api-conversation-create",
       "reason": "A messaging API endpoint is developer reference, not solution creation.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/api/api-conversation-endpoint",
       "reason": "A messaging API endpoint is developer reference, not solution creation.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/api/api-conversation-messages",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/api/api-conversation-webhook",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/api/ccaas-get-representative-availability-before-conversation",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/api/ccaas-get-representative-availability-conversation",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/api/ccaas_canceldeliverytask",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/api/ccaas_createoperation",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/api/ccaas_createproactivebulkdelivery",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/api/ccaas_createproactivedelivery",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/api/ccaas_createproactivesmsdelivery",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/api/ccaas_createsimpleproactivedelivery",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/api/ccaas_getdeliverytasks",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/api/record-transcription-api",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/build-your-azure-agent",
       "reason": "Building a custom Azure AI agent is developer work, not solution creation for deployments.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/configure-custom-messaging-channel",
       "reason": "A custom messaging channel built with messaging APIs is developer work, not solution creation.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/error-handling",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/intro-messaging-apis",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/msdyn-queueextension",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/extend/representative-availability-overview",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/contact-center/use/workforce-management-credit-estimation",
       "reason": "Estimating AI agent credits from forecasts is workforce and licensing planning, out of scope.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/add-profile-default",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/auto-close-conversation-powerapps",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/configure-email-sensitivity",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/configure-outbound-inbound-profiles",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/configure-sentiment-analysis",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/context-variables-for-bot",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/create-chat-auth-settings",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/customize-session-form",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/geo-location-provider",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/macros-session-action",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/overview-bots",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/persistent-chat",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/role-persona-mapping",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/routing-trigger-automatic",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/set-up-multilingual-pva-bot",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/unified-routing-best-practices",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/voice-channel-pva-bots",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/voice-channel-survey",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/administer/voice-channel-sync-from-acs",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/develop/auto-close-conversation",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/develop/bot-escalate-end-conversation",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/develop/deactivate-queue-items",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/develop/download-transcripts-bulk",
       "reason": "Bulk transcript download with Dataverse Web API is developer work, not solution creation.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/develop/extend-omnichannel",
       "reason": "Extending the contact center with third-party telephony and custom experiences is developer work, not solution creation.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/develop/omnichannel-api-reference",
       "reason": "The JavaScript API reference is developer material, not solution creation for deployments.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/develop/parse-activity-json-to-get-bot-context",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/develop/send-auth-token-starting-chat",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/develop/third-party-co-browse",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/develop/unified-routing-impact-on-apis",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/develop/user-details-teams-azure-bot",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/implement/overview-users",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/implement/service-quotas",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/use/manage-skills",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/use/use-microsoft-365-copilot",
       "reason": "Microsoft 365 Copilot is a different product area from solutions for contact center deployments.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/customer-service/use/use-sensitivity-labels",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/guidance/resources/copilot-studio-multilanguage-bot",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "path": "/dynamics365/guidance/resources/cs-set-up-cif2-simulator",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment",
       "path": "/dynamics365/commerce/product-recommendations-demo-data",
       "reason": "Commerce product recommendations with demo data are a different product area, out of scope.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment",
       "path": "/dynamics365/customer-service/develop/omnichannel-api-reference",
       "reason": "A JavaScript SDK reference for developers, not a task of an omnichannel environment administrator.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment",
       "path": "/training/modules/ai-copilot-contact-center",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment",
       "path": "/training/modules/configure-productivity-tools-contact-center",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment",
       "path": "/training/modules/configure-voice-agents-contact-center",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-and-roll-out-agents-by-using-the-agent-hub",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-and-roll-out-agents-by-using-the-agent-hub",
       "path": "/dynamics365/mixed-reality/guides/gxp-guidance/prerequisites-for-implementation-and-planning-roll-out",
       "reason": "Dynamics 365 Guides in regulated industries is a different product area.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-and-roll-out-agents-by-using-the-agent-hub",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-and-roll-out-agents-by-using-the-agent-hub",
       "path": "/dynamics365/release-plan/2024wave2/commerce/dynamics365-commerce/roll-out-multifaceted-pricing-strategies-unified-pricing-management-module",
       "reason": "Commerce pricing rollout is a different product area.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-and-roll-out-agents-by-using-the-agent-hub",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-and-roll-out-agents-by-using-the-agent-hub",
       "path": "/dynamics365/release-plan/2024wave2/smb/dynamics365-business-central/manage-environment-updates-more-flexibly",
       "reason": "Business Central update windows are a different product area.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-and-roll-out-agents-by-using-the-agent-hub",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-and-roll-out-agents-by-using-the-agent-hub",
       "path": "/dynamics365/release-plan/2025wave1/commerce/dynamics365-commerce/roll-out-multifaceted-pricing-strategies-unified-pricing-management-module",
       "reason": "Commerce pricing rollout is a different product area.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-and-roll-out-agents-by-using-the-agent-hub",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-and-roll-out-agents-by-using-the-agent-hub",
       "path": "/dynamics365/release-plan/2025wave1/smb/dynamics365-business-central/manage-environment-updates-more-flexibly",
       "reason": "Business Central update windows are a different product area.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-and-roll-out-agents-by-using-the-agent-hub",
+      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-and-roll-out-agents-by-using-the-agent-hub",
       "path": "/training/modules/configure-routing-contact-center",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
@@ -9950,19 +9895,19 @@
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-the-health-agent-to-proactively-investigate-issues",
+      "taskKey": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-the-diagnose-dashboard-to-proactively-investigate-iss",
       "path": "/training/modules/analytics-reporting-contact-center",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-the-health-agent-to-proactively-investigate-issues",
+      "taskKey": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-the-diagnose-dashboard-to-proactively-investigate-iss",
       "path": "/training/modules/configure-core-capabilities-contact-center",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
     },
     {
-      "taskKey": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-the-health-agent-to-proactively-investigate-issues",
+      "taskKey": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-the-diagnose-dashboard-to-proactively-investigate-iss",
       "path": "/training/modules/intro-implement-dynamics-365-contact-center",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
@@ -12146,6 +12091,12 @@
       "at": "2026-11-09"
     },
     {
+      "taskKey": "implement-channels/configure-channel-features/design-the-dynamics-365-contact-center-setup",
+      "path": "/training/modules/omnichannel-power-virtual-agents",
+      "reason": "Learn moved this page to /training/modules/customer-engagement-channels-overview, which is already in the course.",
+      "at": "2026-11-14"
+    },
+    {
       "taskKey": "implement-channels/configure-channel-features/enable-consult-with-representatives-and-transfer-of-conversa",
       "path": "/training/modules/configure-advanced-channel-settings-contact-center",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -13518,12 +13469,6 @@
       "path": "/training/modules/configure-supervisor-experience-contact-center",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
-    },
-    {
-      "taskKey": "implement-channels/configure-channel-features/design-the-dynamics-365-contact-center-setup",
-      "path": "/training/modules/omnichannel-power-virtual-agents",
-      "reason": "Learn moved this page to /training/modules/customer-engagement-channels-overview, which is already in the course.",
-      "at": "2026-11-14"
     }
   ]
 }
