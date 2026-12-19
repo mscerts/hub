@@ -18,6 +18,7 @@ const {
   lang = "en",
   customDescription = null,
   customOgTitle = null,
+  socialImage = null,
   wide = false,
 } = Astro.props;
 
@@ -30,6 +31,7 @@ interface Props {
   lang?: string;
   customDescription?: string | null;
   customOgTitle?: string | null;
+  socialImage?: string | null;
   wide?: boolean;
 }
 ---
@@ -48,6 +50,7 @@ interface Props {
       noindex={noindex}
       customDescription={customDescription}
       customOgTitle={customOgTitle}
+      socialImage={socialImage}
     />
     {/* Define the title of the page */}
     <title>{title}</title>

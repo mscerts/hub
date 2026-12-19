@@ -168,7 +168,7 @@ export function guideTools(bundle: ContentBundle): RegisteredTool[] {
         name: "msfthub_list_guides",
         description:
           "List all certification program and exam preparation guide pages on msfthub. " +
-          "Covers scheduling exams, certification dashboard, renewal, student opportunities, and how to prepare.",
+          "Covers the certification roadmap, scheduling exams, certification dashboard, renewal, student opportunities, and how to prepare.",
         inputSchema: { type: "object", properties: {} },
       },
       handler() {
@@ -196,7 +196,7 @@ export function guideTools(bundle: ContentBundle): RegisteredTool[] {
             slug: {
               type: "string",
               description:
-                "Guide slug, e.g. 'schedulingexam', 'certificationrenewal', 'fundamentals', 'role-based'",
+                "Guide slug, e.g. 'roadmap', 'schedulingexam', 'certificationrenewal', 'fundamentals', 'role-based'",
             },
           },
           required: ["slug"],

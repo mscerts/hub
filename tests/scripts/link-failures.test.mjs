@@ -10,7 +10,7 @@ import { cp, mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import test, { after } from "node:test";
+import { after } from "node:test";
 import {
   advanceRedirects,
   advanceTracker,
@@ -46,6 +46,10 @@ import {
   untrustworthyReason,
   urlVariants,
 } from "../../scripts/link-failures.mjs";
+import { concurrentTests } from "./helpers/concurrent-tests.mjs";
+
+// Independent end-to-end tests, run side by side (see the helper).
+const { test, register } = concurrentTests("link checker");
 
 const repoRoot = resolve(import.meta.dirname, "../..");
 const script = join(repoRoot, "scripts/link-failures.mjs");
@@ -3451,128 +3455,132 @@ function runAsync(args, env) {
   });
 }
 
-test("the lychee-free check runs the whole pipeline against a local server, week after week", async () => {
-  const server = await startServer();
-  try {
-    const world = await makeWorld({ withBuiltSite: false });
-    // a built site that links the local server: 20 good links, 4 problem links, one link the
-    // allowlist must not touch, and a link to a source line
-    const ok = Array.from(
-      { length: 20 },
-      (_, i) => `<a href="${server.origin}/allowed/ok-${i}?a=1&amp;b=2">ok</a>`,
-    );
-    const html = [
-      "<!doctype html><html><body>",
-      ...ok,
-      `<a href="${server.origin}/allowed/gone">gone</a>`,
-      `<a href="${server.origin}/allowed/limited">limited</a>`,
-      `<a href="${server.origin}/allowed/flaky">flaky</a>`,
-      `<a href="${server.origin}/allowed/slow">slow</a>`,
-      `<a href="${server.origin}/allowed/moved">moved</a>`,
-      `<a href="${server.origin}/private/never-requested">not allowlisted</a>`,
-      '<a href="/certs/local/">internal</a>',
-      "</body></html>",
-    ].join("\n");
-    await mkdir(join(world.hub, "dist/certs/local"), { recursive: true });
-    await writeFile(join(world.hub, "dist/certs/local/index.html"), html);
-    await mkdir(join(world.hub, "src/content/docs"), { recursive: true });
-    await writeFile(
-      join(world.hub, "src/content/docs/local.mdx"),
-      `# Local\n\n<LinkCard href="${server.origin}/allowed/gone" />\n`,
-    );
-    const env = {
-      REPO_ROOT: world.hub,
-      LYCHEE_JSON: world.lychee,
-      INCLUDE_PATTERNS: JSON.stringify([
-        `^${server.origin.replace(/[.]/g, "\\.")}/allowed/`,
-      ]),
-      FETCH_DELAY_MS: "0",
-      CHECK_TIMEOUT_MS: "400",
-      CHECK_RETRIES: "1",
-      CHECK_RETRY_WAIT_MS: "0",
-    };
+test.serial(
+  "the lychee-free check runs the whole pipeline against a local server, week after week",
+  async () => {
+    const server = await startServer();
+    try {
+      const world = await makeWorld({ withBuiltSite: false });
+      // a built site that links the local server: 20 good links, 4 problem links, one link the
+      // allowlist must not touch, and a link to a source line
+      const ok = Array.from(
+        { length: 20 },
+        (_, i) =>
+          `<a href="${server.origin}/allowed/ok-${i}?a=1&amp;b=2">ok</a>`,
+      );
+      const html = [
+        "<!doctype html><html><body>",
+        ...ok,
+        `<a href="${server.origin}/allowed/gone">gone</a>`,
+        `<a href="${server.origin}/allowed/limited">limited</a>`,
+        `<a href="${server.origin}/allowed/flaky">flaky</a>`,
+        `<a href="${server.origin}/allowed/slow">slow</a>`,
+        `<a href="${server.origin}/allowed/moved">moved</a>`,
+        `<a href="${server.origin}/private/never-requested">not allowlisted</a>`,
+        '<a href="/certs/local/">internal</a>',
+        "</body></html>",
+      ].join("\n");
+      await mkdir(join(world.hub, "dist/certs/local"), { recursive: true });
+      await writeFile(join(world.hub, "dist/certs/local/index.html"), html);
+      await mkdir(join(world.hub, "src/content/docs"), { recursive: true });
+      await writeFile(
+        join(world.hub, "src/content/docs/local.mdx"),
+        `# Local\n\n<LinkCard href="${server.origin}/allowed/gone" />\n`,
+      );
+      const env = {
+        REPO_ROOT: world.hub,
+        LYCHEE_JSON: world.lychee,
+        INCLUDE_PATTERNS: JSON.stringify([
+          `^${server.origin.replace(/[.]/g, "\\.")}/allowed/`,
+        ]),
+        FETCH_DELAY_MS: "0",
+        CHECK_TIMEOUT_MS: "400",
+        CHECK_RETRIES: "1",
+        CHECK_RETRY_WAIT_MS: "0",
+      };
 
-    // list: nothing is requested
-    const listed = await runAsync(["list"], env);
-    assert.equal(listed.status, 0, listed.stderr);
-    assert.match(listed.stdout, /25 links on 1 host selected/);
-    assert.deepEqual(server.hits, []);
+      // list: nothing is requested
+      const listed = await runAsync(["list"], env);
+      assert.equal(listed.status, 0, listed.stderr);
+      assert.match(listed.stdout, /25 links on 1 host selected/);
+      assert.deepEqual(server.hits, []);
 
-    const check = async () => {
-      const res = await runAsync(["check"], env);
-      assert.equal(res.status, 0, res.stderr);
-      return JSON.parse(readFileSync(world.lychee, "utf8"));
-    };
-    const week = async (today) => {
-      await check();
-      return judge(world, {
-        today,
-        env: { MIN_LINKS_CHECKED: "10", LYCHEE_EXIT_CODE: "2" },
+      const check = async () => {
+        const res = await runAsync(["check"], env);
+        assert.equal(res.status, 0, res.stderr);
+        return JSON.parse(readFileSync(world.lychee, "utf8"));
+      };
+      const week = async (today) => {
+        await check();
+        return judge(world, {
+          today,
+          env: { MIN_LINKS_CHECKED: "10", LYCHEE_EXIT_CODE: "2" },
+        });
+      };
+
+      // the fetch runner writes lychee's shape
+      const stats = await check();
+      assert.equal(stats.successful, 21, "20 links and the redirect target");
+      assert.equal(stats.errors, 3);
+      assert.equal(stats.timeouts, 1);
+      const page = "dist/certs/local/index.html";
+      const byUrl = Object.fromEntries(
+        stats.error_map[page].map((e) => [
+          e.url.replace(server.origin, ""),
+          e.status,
+        ]),
+      );
+      assert.deepEqual(byUrl["/allowed/gone"], {
+        text: "Rejected status code: 404 Not Found",
+        code: 404,
       });
-    };
+      assert.equal(byUrl["/allowed/limited"].code, 429);
+      assert.equal(byUrl["/allowed/flaky"].code, 503);
+      assert.equal(stats.timeout_map[page][0].status.text, "Timeout");
+      assert.ok(
+        !server.hits.some((h) => h.startsWith("/private")),
+        "only allowlisted links are requested",
+      );
+      assert.ok(
+        server.hits.includes("/allowed/ok-moved"),
+        "redirects are followed",
+      );
+      assert.ok(
+        server.hits.includes("/allowed/ok-3?a=1&b=2"),
+        "entities in the HTML are decoded",
+      );
 
-    // the fetch runner writes lychee's shape
-    const stats = await check();
-    assert.equal(stats.successful, 21, "20 links and the redirect target");
-    assert.equal(stats.errors, 3);
-    assert.equal(stats.timeouts, 1);
-    const page = "dist/certs/local/index.html";
-    const byUrl = Object.fromEntries(
-      stats.error_map[page].map((e) => [
-        e.url.replace(server.origin, ""),
-        e.status,
-      ]),
-    );
-    assert.deepEqual(byUrl["/allowed/gone"], {
-      text: "Rejected status code: 404 Not Found",
-      code: 404,
-    });
-    assert.equal(byUrl["/allowed/limited"].code, 429);
-    assert.equal(byUrl["/allowed/flaky"].code, 503);
-    assert.equal(stats.timeout_map[page][0].status.text, "Timeout");
-    assert.ok(
-      !server.hits.some((h) => h.startsWith("/private")),
-      "only allowlisted links are requested",
-    );
-    assert.ok(
-      server.hits.includes("/allowed/ok-moved"),
-      "redirects are followed",
-    );
-    assert.ok(
-      server.hits.includes("/allowed/ok-3?a=1&b=2"),
-      "entities in the HTML are decoded",
-    );
+      // week 1: baseline; week 2: the 404 is confirmed, the 429/503/timeout never are
+      let r = await week("2026-10-12");
+      assert.equal(r.status, 0, r.stderr);
+      assert.deepEqual(r.writes, []);
+      assert.deepEqual(Object.keys(r.tracker.failing), [
+        `${server.origin}/allowed/gone`,
+      ]);
+      assert.equal(r.outputs.warning_count, "3");
 
-    // week 1: baseline; week 2: the 404 is confirmed, the 429/503/timeout never are
-    let r = await week("2026-10-12");
-    assert.equal(r.status, 0, r.stderr);
-    assert.deepEqual(r.writes, []);
-    assert.deepEqual(Object.keys(r.tracker.failing), [
-      `${server.origin}/allowed/gone`,
-    ]);
-    assert.equal(r.outputs.warning_count, "3");
+      r = await week("2026-10-19");
+      assert.equal(r.status, 0, r.stderr);
+      assert.equal(r.issues.length, 1);
+      assert.match(
+        r.issues[0].body,
+        new RegExp(`${server.origin.replace(/[.]/g, "\\.")}/allowed/gone`),
+      );
+      assert.match(r.issues[0].body, /src\/content\/docs\/local\.mdx:3/);
+      assert.match(r.issues[0].body, /`\/certs\/local\/`/);
+      assert.doesNotMatch(r.issues[0].body, /limited|flaky|slow/);
 
-    r = await week("2026-10-19");
-    assert.equal(r.status, 0, r.stderr);
-    assert.equal(r.issues.length, 1);
-    assert.match(
-      r.issues[0].body,
-      new RegExp(`${server.origin.replace(/[.]/g, "\\.")}/allowed/gone`),
-    );
-    assert.match(r.issues[0].body, /src\/content\/docs\/local\.mdx:3/);
-    assert.match(r.issues[0].body, /`\/certs\/local\/`/);
-    assert.doesNotMatch(r.issues[0].body, /limited|flaky|slow/);
-
-    // the page is fixed: the issue closes and the tracker is empty
-    server.state.goneStatus = 200;
-    r = await week("2026-10-26");
-    assert.equal(r.status, 0, r.stderr);
-    assert.equal(r.issues[0].state, "closed");
-    assert.deepEqual(r.tracker, { failing: {} });
-  } finally {
-    await server.close();
-  }
-});
+      // the page is fixed: the issue closes and the tracker is empty
+      server.state.goneStatus = 200;
+      r = await week("2026-10-26");
+      assert.equal(r.status, 0, r.stderr);
+      assert.equal(r.issues[0].state, "closed");
+      assert.deepEqual(r.tracker, { failing: {} });
+    } finally {
+      await server.close();
+    }
+  },
+);
 
 test("the lychee-free check refuses to run without a built site", async () => {
   const world = await makeWorld();
@@ -3585,137 +3593,143 @@ test("the lychee-free check refuses to run without a built site", async () => {
   assert.match(res.stderr, /pnpm build/);
 });
 
-test("the lychee-free check writes the redirect chains in lychee's shape, so a local run gives the same findings", async () => {
-  const server = await startServer();
-  try {
-    const world = await makeWorld({ withBuiltSite: false });
-    const to = (path) => `${server.origin}${path}`;
-    const links = [
-      "section/retired",
-      "section/old",
-      "section/paused",
-      "moved",
-      "loop",
-      "ok-1",
-    ].map((name) => `<a href="${to(`/allowed/${name}`)}">${name}</a>`);
-    const pageA = "dist/certs/local/index.html";
-    const pageB = "dist/certs/other/index.html";
-    for (const [page, anchors] of [
-      [pageA, links],
-      [pageB, [links[0]]],
-    ]) {
-      await mkdir(join(world.hub, dirname(page)), { recursive: true });
+test.serial(
+  "the lychee-free check writes the redirect chains in lychee's shape, so a local run gives the same findings",
+  async () => {
+    const server = await startServer();
+    try {
+      const world = await makeWorld({ withBuiltSite: false });
+      const to = (path) => `${server.origin}${path}`;
+      const links = [
+        "section/retired",
+        "section/old",
+        "section/paused",
+        "moved",
+        "loop",
+        "ok-1",
+      ].map((name) => `<a href="${to(`/allowed/${name}`)}">${name}</a>`);
+      const pageA = "dist/certs/local/index.html";
+      const pageB = "dist/certs/other/index.html";
+      for (const [page, anchors] of [
+        [pageA, links],
+        [pageB, [links[0]]],
+      ]) {
+        await mkdir(join(world.hub, dirname(page)), { recursive: true });
+        await writeFile(
+          join(world.hub, page),
+          `<!doctype html><html><body>${anchors.join("\n")}</body></html>`,
+        );
+      }
       await writeFile(
-        join(world.hub, page),
-        `<!doctype html><html><body>${anchors.join("\n")}</body></html>`,
+        join(world.hub, "src/content/docs/local.mdx"),
+        `# Local\n\n<LinkCard href="${to("/allowed/section/retired")}" />\n`,
       );
-    }
-    await writeFile(
-      join(world.hub, "src/content/docs/local.mdx"),
-      `# Local\n\n<LinkCard href="${to("/allowed/section/retired")}" />\n`,
-    );
-    const summaryFile = join(dirname(world.lychee), "summary.md");
-    const env = {
-      REPO_ROOT: world.hub,
-      LYCHEE_JSON: world.lychee,
-      INCLUDE_PATTERNS: JSON.stringify([
-        `^${server.origin.replace(/[.]/g, "\\.")}/allowed/`,
-      ]),
-      FETCH_DELAY_MS: "0",
-      CHECK_TIMEOUT_MS: "2000",
-      CHECK_RETRIES: "1",
-      CHECK_RETRY_WAIT_MS: "0",
-    };
-    const res = await runAsync(["check"], env);
-    assert.equal(res.status, 0, res.stderr);
-    const stats = JSON.parse(readFileSync(world.lychee, "utf8"));
+      const summaryFile = join(dirname(world.lychee), "summary.md");
+      const env = {
+        REPO_ROOT: world.hub,
+        LYCHEE_JSON: world.lychee,
+        INCLUDE_PATTERNS: JSON.stringify([
+          `^${server.origin.replace(/[.]/g, "\\.")}/allowed/`,
+        ]),
+        FETCH_DELAY_MS: "0",
+        CHECK_TIMEOUT_MS: "2000",
+        CHECK_RETRIES: "1",
+        CHECK_RETRY_WAIT_MS: "0",
+      };
+      const res = await runAsync(["check"], env);
+      assert.equal(res.status, 0, res.stderr);
+      const stats = JSON.parse(readFileSync(world.lychee, "utf8"));
 
-    // lychee's shape: the chain of a link, hop by hop, with the status of the response that
-    // redirected; a relative Location is made absolute; the same chain sits next to the answer
-    assert.equal(stats.detailed_stats, true);
-    assert.equal(stats.redirects, 5, "four on one page, one on the other");
-    assert.equal(stats.successful, 6);
-    const chainOf = (page, path) =>
-      stats.redirect_map[page].find((c) => c.origin === to(path));
-    assert.deepEqual(chainOf(pageA, "/allowed/section/retired"), {
-      origin: to("/allowed/section/retired"),
-      redirects: [{ url: to("/allowed/"), code: 301 }],
-    });
-    assert.deepEqual(chainOf(pageA, "/allowed/section/old").redirects, [
-      { url: to("/allowed/section/old-2"), code: 302 },
-      { url: to("/allowed/"), code: 301 },
-    ]);
-    assert.deepEqual(chainOf(pageA, "/allowed/section/paused").redirects, [
-      { url: to("/allowed/"), code: 302 },
-    ]);
-    assert.deepEqual(chainOf(pageA, "/allowed/moved").redirects, [
-      { url: to("/allowed/ok-moved"), code: 301 },
-    ]);
-    assert.equal(
-      chainOf(pageB, "/allowed/section/retired").redirects.length,
-      1,
-    );
-    assert.equal(chainOf(pageA, "/allowed/ok-1"), undefined);
-    assert.deepEqual(
-      stats.success_map[pageA].find(
-        (e) => e.url === to("/allowed/section/old"),
-      ),
-      {
-        url: to("/allowed/section/old"),
-        status: { text: "200 OK", code: 200 },
-        redirects: chainOf(pageA, "/allowed/section/old"),
-        span: { line: 0, column: 0 },
-      },
-    );
-    // at most 10 hops are followed: the 11th redirect of a loop is an error, and a loop is
-    // not asked again
-    assert.equal(stats.errors, 1);
-    assert.equal(stats.error_map[pageA][0].url, to("/allowed/loop"));
-    assert.match(stats.error_map[pageA][0].status.text, /Too many redirects/);
-    assert.equal(
-      server.hits.filter((h) => h === "/allowed/loop").length,
-      11,
-      "the address and 10 hops",
-    );
-
-    // the same judging as a lychee report: two weeks give the same findings
-    const week = (today) =>
-      judge(world, {
-        today,
-        env: {
-          MIN_LINKS_CHECKED: "3",
-          LYCHEE_EXIT_CODE: "2",
-          GITHUB_STEP_SUMMARY: summaryFile,
-        },
+      // lychee's shape: the chain of a link, hop by hop, with the status of the response that
+      // redirected; a relative Location is made absolute; the same chain sits next to the answer
+      assert.equal(stats.detailed_stats, true);
+      assert.equal(stats.redirects, 5, "four on one page, one on the other");
+      assert.equal(stats.successful, 6);
+      const chainOf = (page, path) =>
+        stats.redirect_map[page].find((c) => c.origin === to(path));
+      assert.deepEqual(chainOf(pageA, "/allowed/section/retired"), {
+        origin: to("/allowed/section/retired"),
+        redirects: [{ url: to("/allowed/"), code: 301 }],
       });
-    let r = week("2026-10-12");
-    assert.equal(r.status, 0, r.stderr);
-    assert.deepEqual(Object.keys(r.tracker.redirects), [
-      to("/allowed/section/old"),
-      to("/allowed/section/retired"),
-    ]);
-    assert.deepEqual(r.writes, []);
-    r = week("2026-10-19");
-    assert.equal(r.status, 0, r.stderr);
-    assert.equal(r.outputs.reported_count, "2");
-    assert.equal(r.outputs.warning_count, "1", "the loop is only a warning");
-    assert.equal(r.issues.length, 1);
-    const body = r.issues[0].body;
-    assert.match(body, /\| 302 -> 301 \| 2026-10-12 \|/);
-    assert.match(body, /src\/content\/docs\/local\.mdx:3/);
-    assert.match(body, /Built pages: `\/certs\/local\/`, `\/certs\/other\/`\./);
-    assert.deepEqual(extractListedRedirects(body), [
-      to("/allowed/section/old"),
-      to("/allowed/section/retired"),
-    ]);
-    assert.doesNotMatch(body, /paused|moved|loop|ok-1/);
-    const summary = readFileSync(summaryFile, "utf8");
-    assert.match(summary, /Only temporary redirects to a parent page \(1\)/);
-    assert.match(summary, /Moved to another page of the same site \(1\)/);
-  } finally {
-    await server.close();
-  }
-});
+      assert.deepEqual(chainOf(pageA, "/allowed/section/old").redirects, [
+        { url: to("/allowed/section/old-2"), code: 302 },
+        { url: to("/allowed/"), code: 301 },
+      ]);
+      assert.deepEqual(chainOf(pageA, "/allowed/section/paused").redirects, [
+        { url: to("/allowed/"), code: 302 },
+      ]);
+      assert.deepEqual(chainOf(pageA, "/allowed/moved").redirects, [
+        { url: to("/allowed/ok-moved"), code: 301 },
+      ]);
+      assert.equal(
+        chainOf(pageB, "/allowed/section/retired").redirects.length,
+        1,
+      );
+      assert.equal(chainOf(pageA, "/allowed/ok-1"), undefined);
+      assert.deepEqual(
+        stats.success_map[pageA].find(
+          (e) => e.url === to("/allowed/section/old"),
+        ),
+        {
+          url: to("/allowed/section/old"),
+          status: { text: "200 OK", code: 200 },
+          redirects: chainOf(pageA, "/allowed/section/old"),
+          span: { line: 0, column: 0 },
+        },
+      );
+      // at most 10 hops are followed: the 11th redirect of a loop is an error, and a loop is
+      // not asked again
+      assert.equal(stats.errors, 1);
+      assert.equal(stats.error_map[pageA][0].url, to("/allowed/loop"));
+      assert.match(stats.error_map[pageA][0].status.text, /Too many redirects/);
+      assert.equal(
+        server.hits.filter((h) => h === "/allowed/loop").length,
+        11,
+        "the address and 10 hops",
+      );
+
+      // the same judging as a lychee report: two weeks give the same findings
+      const week = (today) =>
+        judge(world, {
+          today,
+          env: {
+            MIN_LINKS_CHECKED: "3",
+            LYCHEE_EXIT_CODE: "2",
+            GITHUB_STEP_SUMMARY: summaryFile,
+          },
+        });
+      let r = week("2026-10-12");
+      assert.equal(r.status, 0, r.stderr);
+      assert.deepEqual(Object.keys(r.tracker.redirects), [
+        to("/allowed/section/old"),
+        to("/allowed/section/retired"),
+      ]);
+      assert.deepEqual(r.writes, []);
+      r = week("2026-10-19");
+      assert.equal(r.status, 0, r.stderr);
+      assert.equal(r.outputs.reported_count, "2");
+      assert.equal(r.outputs.warning_count, "1", "the loop is only a warning");
+      assert.equal(r.issues.length, 1);
+      const body = r.issues[0].body;
+      assert.match(body, /\| 302 -> 301 \| 2026-10-12 \|/);
+      assert.match(body, /src\/content\/docs\/local\.mdx:3/);
+      assert.match(
+        body,
+        /Built pages: `\/certs\/local\/`, `\/certs\/other\/`\./,
+      );
+      assert.deepEqual(extractListedRedirects(body), [
+        to("/allowed/section/old"),
+        to("/allowed/section/retired"),
+      ]);
+      assert.doesNotMatch(body, /paused|moved|loop|ok-1/);
+      const summary = readFileSync(summaryFile, "utf8");
+      assert.match(summary, /Only temporary redirects to a parent page \(1\)/);
+      assert.match(summary, /Moved to another page of the same site \(1\)/);
+    } finally {
+      await server.close();
+    }
+  },
+);
 
 test("an unknown command is rejected", () => {
   const res = spawnSync(process.execPath, [script, "frobnicate"], {
@@ -3874,3 +3888,5 @@ test("the schedule is weekly and no other workflow that pushes to main starts in
     }
   }
 });
+
+register();

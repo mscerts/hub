@@ -1,0 +1,98 @@
+---
+import { Icon } from "astro-icon/components";
+
+// One exam of the certification roadmap (src/components/CertRoadmap.astro): the code with its status and
+// study-guide pills, the exam name, and what the hub has for it. The wizard's script clones these cards into
+// the combined result, so everything it needs is in the markup (`data-exam-card`, `data-exam-role`).
+interface Props {
+  exam: {
+    code: string;
+    href: string;
+    name: string;
+    status?: string;
+    changeKind?: string;
+    tier: string;
+    hasCourse: boolean;
+    hasLabs: boolean;
+    areaIcon: string;
+  };
+  /** An exam to start with, or an optional one (a later stage, a prerequisite, a next step). */
+  role?: "start" | "optional";
+}
+
+const { exam, role = "optional" } = Astro.props;
+
+function statusPillClass(status: string): string {
+  switch (status) {
+    case "BETA":
+      return "border-[#f0abfc] bg-[#fae8ff] text-[#86198f] dark:border-[#d946ef]/60 dark:bg-[#d946ef]/15 dark:text-[#f0abfc]";
+    case "NEW":
+    case "GA":
+      return "border-green-300 bg-green-100 text-green-800 dark:border-[#22c55e]/60 dark:bg-[#22c55e]/15 dark:text-[#86efac]";
+    case "AT RISK":
+      return "border-amber-300 bg-amber-100 text-amber-950 dark:border-[#f59e0b]/60 dark:bg-[#f59e0b]/15 dark:text-[#fcd34d]";
+    case "RETIRING":
+      return "border-red-300 bg-red-100 text-red-800 dark:border-red-400/60 dark:bg-red-400/15 dark:text-red-300";
+    default:
+      return "border-gray-300 bg-gray-100 text-gray-700 dark:border-[#7f8da0]/60 dark:bg-[#64748b]/15 dark:text-[#cbd5e1]";
+  }
+}
+
+const CHIP =
+  "border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium";
+---
+
+<a
+  href={exam.href}
+  data-exam-card={exam.code}
+  data-exam-role={role}
+  class="docs-link-card docs-card border-border bg-card hover:border-border-strong group hover:shadow-default flex items-center justify-between gap-3 rounded-xl border p-4 text-inherit no-underline shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:gap-4 sm:p-5"
+>
+  <span class="flex min-w-0 flex-1 items-start gap-2 sm:gap-3">
+    <span
+      class="border-border bg-muted text-card-foreground grid size-9 shrink-0 place-items-center rounded-lg border"
+      aria-hidden="true"
+    >
+      <Icon name={exam.areaIcon} class="size-4.5" />
+    </span>
+    <span class="min-w-0 flex-1">
+      <span class="flex flex-wrap items-center gap-1.5">
+        <span class="text-card-foreground group-hover:text-primary text-base leading-snug font-semibold transition-colors">
+          {exam.code}
+        </span>
+        {exam.status && (
+          <span
+            class:list={[
+              "rounded-full border px-1.5 py-0.5 text-[0.62rem] leading-none font-bold tracking-wide uppercase",
+              statusPillClass(exam.status),
+            ]}
+          >
+            {exam.status}
+          </span>
+        )}
+        {exam.changeKind && (
+          <span class="rounded-full border border-blue-300 bg-blue-100 px-1.5 py-0.5 text-[0.62rem] leading-none font-bold tracking-wide text-blue-800 uppercase dark:border-blue-400/50 dark:bg-blue-400/15 dark:text-blue-200">
+            {exam.changeKind === "upcoming"
+              ? "Study guide update soon"
+              : "Study guide updated"}
+          </span>
+        )}
+      </span>
+      <span class="text-muted-foreground mt-1 block text-sm leading-normal">
+        {exam.name}
+      </span>
+      <span class="mt-2 flex flex-wrap items-center gap-1.5">
+        <span class={CHIP}>{exam.tier}</span>
+        {exam.hasCourse && (
+          <span class={CHIP}>Study guide course available</span>
+        )}
+        {exam.hasLabs && <span class={CHIP}>Labs available</span>}
+      </span>
+    </span>
+  </span>
+  <Icon
+    name="ph:caret-right"
+    class="text-muted-foreground group-hover:text-primary size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+    aria-hidden="true"
+  />
+</a>

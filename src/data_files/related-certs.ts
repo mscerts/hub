@@ -1,6 +1,19 @@
-// Official certification requirements, verified October 28, 2026.
+// Official certification requirements, verified October 28, 2026 (AI-500: December 10, 2026).
+// Every Expert's prerequisite is a certification that has to be held and active ("certification"):
+// passing its exam is not enough once the certification has expired, and certifications change
+// less often than their exams. AZ-401's announcement says "pass" one of the exams, and Learn's page
+// lists no prerequisite yet; the maintainers decided on December 12, 2026 that it follows the same
+// rule as every other Expert. "exam" stays supported for a requirement that really is a pass.
 // PL-400 is now AB-400, earning the same Power Platform Developer certification.
-export const certificationRequirements = [
+/** One Expert certification's requirement: its prerequisites and what holding them means. */
+type CertificationRequirement = {
+  readonly expert: string;
+  readonly prerequisites: readonly string[];
+  readonly source: string;
+  readonly kind: "certification" | "exam";
+};
+
+export const certificationRequirements: readonly CertificationRequirement[] = [
   {
     expert: "AZ-305",
     prerequisites: ["AZ-104"],
@@ -34,7 +47,14 @@ export const certificationRequirements = [
     prerequisites: ["AZ-104", "GH-300"],
     source:
       "https://techcommunity.microsoft.com/blog/skills-hub-blog/new-microsoft-certified-agentic-devops-engineer-expert/4528356",
-    kind: "exam",
+    kind: "certification",
+  },
+  {
+    expert: "AI-500",
+    prerequisites: ["AI-103"],
+    source:
+      "https://learn.microsoft.com/credentials/certifications/multi-agent-ai-solutions-expert/",
+    kind: "certification",
   },
   {
     expert: "AB-100",
@@ -57,23 +77,4 @@ export const certificationRequirements = [
       "https://learn.microsoft.com/credentials/certifications/agentic-ai-business-solutions-architect/",
     kind: "certification",
   },
-] as const;
-
-// These prerequisite certifications do not have study-material pages on the hub.
-export const externalPrerequisites: Record<
-  string,
-  { name: string; href: string }
-> = {
-  "MB-500": {
-    name: "Dynamics 365: Finance and Operations Apps Developer Associate",
-    href: "https://learn.microsoft.com/credentials/certifications/d365-finance-and-operations-apps-developer-associate/",
-  },
-  "MB-800": {
-    name: "Dynamics 365 Business Central Functional Consultant Associate",
-    href: "https://learn.microsoft.com/credentials/certifications/d365-business-central-functional-consultant-associate/",
-  },
-  "MB-820": {
-    name: "Dynamics 365 Business Central Developer Associate",
-    href: "https://learn.microsoft.com/credentials/certifications/d365-business-central-developer-associate/",
-  },
-};
+];
