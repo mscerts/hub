@@ -16,7 +16,12 @@
       "exceptions": [
         "AI-200"
       ],
-      "text": "AZ-104 is the core of Azure infrastructure. Take it before any other exam in this area: it is the introduction to the whole area, networking included. Going straight there from AZ-900 is possible but not recommended. AI-200, for Azure cloud developers, is the exception."
+      "text": "AZ-104 is the core of Azure infrastructure. Take it before any other exam in this area: it is the introduction to the whole area, networking included. Going straight there from AZ-900 is possible but not recommended. AI-200, which covers the services infrastructure behind Azure applications rather than core Azure infrastructure, is the exception."
+    },
+    "microsoft365": {
+      "gateway": "AB-650",
+      "exceptions": [],
+      "text": "AB-650 is the core of Microsoft 365 administration. Take it before the workload exams in this area (Intune, Teams, Teams Phone and Rooms): it is the introduction to tenant-wide administration. Going straight there from AB-900 is possible but not recommended."
     }
   },
   "relations": [
@@ -26,7 +31,8 @@
       "to": "ai-services-administrator-associate",
       "tier": "direct",
       "interest": "",
-      "text": "Builds on AB-900. Microsoft 365, Intune and Teams administration exams after AB-900."
+      "text": "AB-650 (Administering Microsoft 365 and AI Services) is the best next step after AB-900: the core of Microsoft 365 administration, the way AZ-104 is the core of Azure infrastructure. It is not an absolute must, but it is the recommended route before the workload exams (Intune, Teams, Teams Phone and Rooms).",
+      "rank": 1
     },
     {
       "pair": "AB-900 → MD-102",
@@ -48,9 +54,13 @@
       "pair": "AB-900 → MS-721",
       "from": "copilot-and-agent-administration-fundamentals",
       "to": "m365-collaboration-communications-systems-engineer",
-      "tier": "direct",
-      "interest": "",
-      "text": "Builds on AB-900. Microsoft 365, Intune and Teams administration exams after AB-900."
+      "tier": "related",
+      "interest": "Teams Phone and Rooms",
+      "text": "MS-721 (Collaboration Communications Systems Engineer) is niche: it is about Teams Phone, meetings and Rooms. It is not a general next step after AB-900. Its natural step is MS-700, the Teams administration exam.",
+      "after": [
+        "MS-700"
+      ],
+      "caution": "soft"
     },
     {
       "pair": "AB-900 → SC-300",
@@ -106,7 +116,7 @@
       "to": "azure-ai-cloud-developer-associate",
       "tier": "direct",
       "interest": "",
-      "text": "Takes you from Azure Infrastructure across to Azure AI. AZ-104 for Azure administrators, or AI-200 for Azure cloud developers.",
+      "text": "AI-200 is about the services infrastructure behind Azure applications, not core server infrastructure like AZ-104. Despite the Developer in its certification title, most of it is about deploying, configuring and operating those services rather than writing applications: container hosting (Container Registry, App Service, Container Apps, AKS), data stores tuned for vector search (Cosmos DB, PostgreSQL, Redis), messaging and eventing (Service Bus, Event Grid, Functions), secrets and configuration (Key Vault, App Configuration) and monitoring (OpenTelemetry, KQL). The AI part is that these are the services AI-enabled applications run on. After AZ-900, AZ-104 is the route into core Azure infrastructure and AI-200 the route into Azure services infrastructure.",
       "rank": 2
     },
     {
@@ -194,9 +204,9 @@
       "pair": "DP-900 → DP-300",
       "from": "azure-data-fundamentals",
       "to": "azure-database-administrator-associate",
-      "tier": "related",
+      "tier": "direct",
       "interest": "",
-      "text": "Related to DP-900, but not a direct next step. Power BI reporting, SQL Server and Azure SQL administration, or AI-enabled database development on Cosmos DB and SQL."
+      "text": "DP-300 (Administering Microsoft Azure SQL Solutions) is the database administrator exam. DP-900's study guide lists the database administrator among the roles it prepares you for, and the Azure SQL family (Azure SQL Database, SQL Managed Instance, SQL Server on Azure Virtual Machines) is part of DP-900's relational content, so this is a direct next step for someone heading into database administration."
     },
     {
       "pair": "DP-900 → DP-420",
@@ -346,9 +356,9 @@
       "pair": "SC-900 → SC-401",
       "from": "security-compliance-and-identity-fundamentals",
       "to": "information-security-administrator",
-      "tier": "related",
+      "tier": "direct",
       "interest": "",
-      "text": "Related to SC-900, but not a direct next step. Microsoft Purview data security, compliance and governance across Microsoft 365 and AI services (does not count toward SC-100)."
+      "text": "SC-401 (Administering Information Security in Microsoft 365) is the data security and compliance exam, the Microsoft Purview side of SC-900. SC-900's compliance part (20-25%: Purview, Compliance Manager, sensitivity labels, data loss prevention, retention, insider risk, eDiscovery and audit) is the groundwork for it, so it is a direct next step for someone heading into information protection and compliance. It does not count toward SC-100."
     },
     {
       "pair": "AB-210 → AB-100",
@@ -1070,9 +1080,9 @@
       "pair": "MS-700 → MS-721",
       "from": "m365-teams-administrator-associate",
       "to": "m365-collaboration-communications-systems-engineer",
-      "tier": "related",
+      "tier": "direct",
       "interest": "Teams Phone and Rooms",
-      "text": "Pairs well with MS-700, at the same level. Go deeper into Teams Phone, meetings and Rooms (MS-721), or tenant-wide Microsoft 365 administration (AB-650)."
+      "text": "MS-721 (Collaboration Communications Systems Engineer) is the specialist step after MS-700 (Managing Microsoft Teams): Teams Phone, meetings and Rooms build on Teams administration. It is niche, so it suits someone who works with Teams voice and meeting rooms."
     },
     {
       "pair": "MS-700 → SC-300",
@@ -1235,7 +1245,7 @@
       "to": "azure-ai-cloud-developer-associate",
       "tier": "related",
       "interest": "building cloud apps",
-      "text": "AZ-401 is about agentic DevOps. AI-200 is for cloud developers who build and run apps on Azure Kubernetes Service, App Service and Container Apps, so it suits someone who delivers the apps they build through a DevOps pipeline."
+      "text": "AZ-401 is about agentic DevOps. AI-200 is about deploying and operating application services on Azure Kubernetes Service, App Service and Container Apps, so it suits someone who delivers those applications through a DevOps pipeline."
     },
     {
       "pair": "SC-100 → AZ-104",
@@ -1486,7 +1496,7 @@
       "to": "cloud-and-ai-security-engineer-associate",
       "tier": "related",
       "interest": "securing cloud apps",
-      "text": "AI-200 has you build cloud apps on Azure Kubernetes Service, App Service, Container Apps and Functions, and its guide covers Key Vault. SC-500 is about protecting systems and data across cloud and hybrid environments with security controls, so it suits someone who wants to secure the kind of app they build."
+      "text": "AI-200 has you deploy and run application services on Azure Kubernetes Service, App Service, Container Apps and Functions, and its guide covers Key Vault. SC-500 is about protecting systems and data across cloud and hybrid environments with security controls, so it suits someone who wants to secure the services that applications run on."
     },
     {
       "pair": "DP-300 → SC-500",
@@ -1566,7 +1576,8 @@
       "to": "security-compliance-and-identity-fundamentals",
       "tier": "related",
       "interest": "securing Copilot",
-      "text": "AB-900 covers Microsoft 365 Copilot and agent administration. SC-900 teaches the security, compliance and identity basics behind it, and both guides mention Microsoft Purview, Privileged Identity Management, Defender XDR and Compliance Manager. It suits someone who administers Copilot and wants to understand how it is protected."
+      "text": "AB-900 covers Microsoft 365 Copilot and agent administration. SC-900 teaches the security, compliance and identity basics behind it, and both guides mention Microsoft Purview, Privileged Identity Management, Defender XDR and Compliance Manager. It suits someone who administers Copilot and wants to understand how it is protected. The recommended direction is AB-900 first, then SC-900. The link works both ways, though: if you take SC-900 first, AB-900 is a little easier because the two share topics.",
+      "mutual": true
     },
     {
       "pair": "AZ-401 → GH-500",
@@ -1575,6 +1586,14 @@
       "tier": "related",
       "interest": "DevSecOps",
       "text": "AZ-401 is about adding AI assistance to DevOps so software is delivered continuously. GH-500 is about using GitHub Advanced Security to secure code, secrets and dependencies, the security side of a delivery pipeline. The retiring AZ-400 covered the same GitHub products: GitHub Actions, GitHub Advanced Security, CodeQL and Dependabot."
+    },
+    {
+      "pair": "AB-900 → AB-620",
+      "from": "copilot-and-agent-administration-fundamentals",
+      "to": "ai-agent-builder-associate",
+      "tier": "related",
+      "interest": "building agents",
+      "text": "AB-620 (Designing and Building Integrated AI Solutions in Copilot Studio) is a stretch from AB-900, but the two work towards the same goal: AB-900 has you administer Copilot and agents (assign licenses, create an agent, set up access and approval, monitor agents), while AB-620 has you design and build the agents themselves in Copilot Studio. It suits someone who administers agents and wants to build them."
     }
   ]
 }

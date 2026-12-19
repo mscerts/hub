@@ -253,7 +253,7 @@ test("the Markdown copy lists the roadmap as nested lists with links to the exam
   assert.match(copy, /\[AB-400[^\]]*\]\(\/certs\/aibusiness\/ab-400\/\)/);
   assert.match(
     copy,
-    /Baseline role-based exams: AZ-104 for Azure administrators/,
+    /Baseline role-based exams: AZ-104 for core Azure infrastructure/,
   );
   assert.match(copy, /Then take \(Expert\):[\s\S]*\[SC-100[^\]]*\]/);
   assert.equal(roadmapOutline(roadmap).length, 1);

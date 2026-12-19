@@ -48,6 +48,10 @@ export const certPosterOverlay = Object.freeze({
     "d365-contact-center-ai-engineer-associate": "dynamics",
     // Supply Chain Management AI Consultant Associate (Dynamics 365)
     "supply-chain-management-ai-consultant-associate": "dynamics",
+    // Azure AI Cloud Developer Associate (AI-200): mainly Azure developer work (containers, data
+    // services, messaging, Functions), next to AZ-104 rather than in the Azure AI column
+    // (maintainers, 2026-12-18)
+    "azure-ai-cloud-developer-associate": "azure-infrastructure",
   }),
 
   // A certification that belongs to two neighbouring columns: its tile sits across the line between
@@ -55,8 +59,6 @@ export const certPosterOverlay = Object.freeze({
   posterBridges: Object.freeze({
     // Agentic DevOps Engineer Expert (AZ-401): Azure DevOps with AI agents
     "agentic-devops-engineer-expert": ["azure-infrastructure", "azure-ai"],
-    // Azure AI Cloud Developer Associate (AI-200): cloud apps with AI services
-    "azure-ai-cloud-developer-associate": ["azure-infrastructure", "azure-ai"],
     // SQL AI Developer Associate (DP-800): AI-enabled database solutions
     "developing-ai-enabled-database-solutions": ["azure-ai", "azure-data"],
     // Azure Cosmos DB AI Developer Associate (DP-420): AI apps on Azure Cosmos DB
@@ -64,6 +66,13 @@ export const certPosterOverlay = Object.freeze({
     // Microsoft 365 and AI Services Administrator Associate (AB-650): Microsoft 365 administration
     // with Copilot and agents
     "ai-services-administrator-associate": ["microsoft365", "aibusiness"],
+  }),
+
+  // A certification placed right after another one in its cell, whatever the order of their exam
+  // codes: AI-200 (Azure AI Cloud Developer Associate) follows AZ-104 (Azure Administrator
+  // Associate) in the Azure Infrastructure column (maintainers, 2026-12-18).
+  posterAfter: Object.freeze({
+    "azure-ai-cloud-developer-associate": "azure-administrator",
   }),
 
   // A poster row other than the one its tier gives (none today).
@@ -110,7 +119,7 @@ export const certPosterOverlay = Object.freeze({
   // next step says it instead of the generic "builds on" line.
   focus: Object.freeze({
     "azure-ai-cloud-developer-associate":
-      "closer to developer and infrastructure engineering than to AI, though it is still partly an AI certification",
+      "mostly an infrastructure certification, on the services that Azure applications run on (containers, data stores, messaging and monitoring), with AI features such as vector search",
     "azure-cosmos-db-developer-specialty":
       "mostly a data certification, on database development with Azure Cosmos DB, with AI features such as embeddings and vector search",
     "implementing-data-engineering-solutions-using-azure-databricks":

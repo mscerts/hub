@@ -16,6 +16,13 @@ const OUT = process.env.MEGA_DIAGRAM_OUT
   ? path.resolve(process.env.MEGA_DIAGRAM_OUT)
   : HERE;
 fs.mkdirSync(OUT, { recursive: true });
+
+// descriptions.json: the thorough, hand-written description of a certification (from its study guide: the audience
+// profile and the tasks, not the task group names). It replaces the short "is about" sentence on the card.
+const DESCRIPTIONS_PATH = path.join(HERE, "descriptions.json");
+const DESCRIPTIONS = fs.existsSync(DESCRIPTIONS_PATH)
+  ? (JSON.parse(fs.readFileSync(DESCRIPTIONS_PATH, "utf8")).descriptions ?? {})
+  : {};
 const imp = (p) => import(pathToFileURL(path.join(ROOT, p)).href);
 const readJson = (p, fallback = null) => {
   try {
@@ -558,6 +565,7 @@ for (const n of nodes) {
   if (!c) continue;
   const subject = n.exams.length > 1 ? n.name : n.exams.join(", ");
   n.about = c.focus ? `${subject} is ${c.focus}.` : "";
+  if (DESCRIPTIONS[n.id]) n.description = DESCRIPTIONS[n.id];
   // A retired certification has no "is about" sentence (the focus text only exists for live ones), so say what the
   // hub knows: when it retired and what took its place.
   if (!n.about && c.retired) {
@@ -734,6 +742,7 @@ for (const e of edgeMap.values()) {
 // never overwritten afterwards, so hand edits stay. `node build-model.mjs --reseed` writes it again (the old file is
 // kept as relations.before-reseed.json).
 const RELATIONS_PATH = path.join(HERE, "relations.json");
+
 const nodeById = new Map(nodes.map((n) => [n.id, n]));
 const rowOrder = poster.POSTER_ROWS.map((r) => r.id);
 const tierRowOf = (id) => rowOrder.indexOf(nodeById.get(id)?.row);

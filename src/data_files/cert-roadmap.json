@@ -1158,7 +1158,7 @@
     },
     "r-azure-dev": {
       "title": "Microsoft Certified: Azure AI Cloud Developer Associate",
-      "summary": "AI-200 is the Azure cloud developer exam that replaced AZ-204: containers (Container Apps, AKS, App Service), data and vector stores (Cosmos DB, PostgreSQL, Managed Redis), serverless and messaging (Functions, Service Bus, Event Grid, API Management), Entra and Key Vault security, and OpenTelemetry monitoring, using Python and Azure SDKs.",
+      "summary": "AI-200 replaced AZ-204 and covers the services infrastructure behind Azure applications: containers (Container Apps, AKS, App Service), data and vector stores (Cosmos DB, PostgreSQL, Managed Redis), serverless and messaging (Functions, Service Bus, Event Grid, API Management), Entra and Key Vault security, and OpenTelemetry monitoring, using Python and Azure SDKs.",
       "exams": [
         {
           "code": "AI-200",
@@ -1636,7 +1636,7 @@
   "nextSteps": {
     "AZ-900": {
       "label": "Baseline role-based exams",
-      "summary": "AZ-104 for Azure administrators, or AI-200 for Azure cloud developers:",
+      "summary": "AZ-104 for core Azure infrastructure, or AI-200 for the services infrastructure behind Azure applications:",
       "exams": ["AZ-104", "AI-200"],
       "after": [
         {
@@ -2293,7 +2293,7 @@
     },
     "AZ-401": {
       "label": "Related Expert and development exams",
-      "summary": "Pair agentic DevOps with Azure solution architecture (AZ-305, which needs the active Azure Administrator Associate certification) or Azure cloud development (AI-200):",
+      "summary": "Pair agentic DevOps with Azure solution architecture (AZ-305, which needs the active Azure Administrator Associate certification) or Azure services infrastructure (AI-200):",
       "exams": ["AZ-305", "AI-200"]
     },
     "AI-500": {

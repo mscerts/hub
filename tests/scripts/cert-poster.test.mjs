@@ -401,6 +401,23 @@ test("a certification's poster row and column follow its tier and area, with ove
     );
 });
 
+test("a certification the overlay places after another follows it in that one's family", () => {
+  const cell = [tile("AZ-700"), tile("AI-200"), tile("AZ-104"), tile("AZ-140")];
+  const codes = (overlay) =>
+    orderCell(cell, overlay).map((family) =>
+      family.map((cert) => cert.exams[0].code),
+    );
+  assert.deepEqual(codes({}), [["AI-200"], ["AZ-104", "AZ-140", "AZ-700"]]);
+  assert.deepEqual(codes({ posterAfter: { "ai-200": "az-104" } }), [
+    ["AZ-104", "AI-200", "AZ-140", "AZ-700"],
+  ]);
+  // The one it follows is not in the cell: it stays where its own code puts it.
+  assert.deepEqual(codes({ posterAfter: { "ai-200": "az-999" } }), [
+    ["AI-200"],
+    ["AZ-104", "AZ-140", "AZ-700"],
+  ]);
+});
+
 test("a cell keeps exam families together, with each Expert after its prerequisite", () => {
   const families = orderCell([
     tile("AZ-700"),
@@ -499,7 +516,7 @@ test("the real poster places every certification once and matches Microsoft's po
   assert.equal(at("AZ-305"), "expert|azure-infrastructure");
   // Tiles across the line between two columns (overlay posterBridges).
   assert.equal(at("AZ-401"), "expert|azure-infrastructure+azure-ai");
-  assert.equal(at("AI-200"), "associate|azure-infrastructure+azure-ai");
+  assert.equal(at("AI-200"), "associate|azure-infrastructure");
   assert.equal(at("DP-800"), "associate|azure-ai+azure-data");
   assert.equal(at("AZ-140"), "specialty|azure-infrastructure");
   assert.equal(at("AI-500"), "expert|azure-ai");
@@ -1079,10 +1096,7 @@ test("a certification's focus note comes from the overlay and names a real certi
     (cert) => cert.slug === "azure-ai-cloud-developer-associate",
   );
   assert.ok(cloudDeveloper);
-  assert.match(
-    cloudDeveloper.focus,
-    /developer and infrastructure engineering/,
-  );
+  assert.match(cloudDeveloper.focus, /services that Azure applications run on/);
   for (const slug of [
     "azure-cosmos-db-developer-specialty",
     "developing-ai-enabled-database-solutions",

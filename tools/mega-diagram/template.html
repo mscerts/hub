@@ -566,7 +566,9 @@ function renderNode(n) {
     h += pillRow("Products and tools in the study guide", pp.products, "prod") + pillRow("Technologies in the study guide", pp.technologies, "tech");
   }
   if (n.learnUrl) h += `<div>${link(n.learnUrl, "Open on Microsoft Learn")}</div>`;
-  if (n.focus) h += `<p>${esc(n.exams[0] ? n.exams.join(" and ") : n.name)} ${n.exams.length > 1 ? "are" : "is"} ${esc(n.focus)}.</p>`;
+  // The long, hand-written description (descriptions.json) replaces the short sentence the card already shows.
+  if (n.description) h += `<p>${esc(n.description)}</p>`;
+  else if (n.focus) h += `<p>${esc(n.exams[0] ? n.exams.join(" and ") : n.name)} ${n.exams.length > 1 ? "are" : "is"} ${esc(n.focus)}.</p>`;
   if (n.note) h += `<p class="muted">${esc(n.note)}</p>`;
   if (n.retired) h += `<p>${statusTag("RETIRED")} This certification is retired${n.retirementDate ? " (" + fmtDate(n.retirementDate) + ")" : ""}.</p>`;
   if (n.schedule) h += `<p>${statusTag("RETIRING")} Learn's retirement table lists it as ${esc(n.schedule.status)}: ${fmtDate(n.schedule.date)}.</p>`;

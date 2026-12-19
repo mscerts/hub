@@ -780,16 +780,25 @@ const familyOf = (cert) =>
  * The tiles of one cell in the order of the poster: families of the same exam prefix (AZ, DP, MB)
  * together, each sorted by exam code, an Expert right after its last prerequisite in the family and
  * a certification whose exams all belong to others of its family (the combined MOS ones) last.
+ * A certification the overlay's `posterAfter` names is placed right after the certification it
+ * names (AI-200 after AZ-104), in that certification's family, when that one is in the same cell.
  */
-export function orderCell(certs) {
+export function orderCell(certs, overlay = {}) {
+  const after = overlay.posterAfter ?? {};
+  const slugs = new Set(certs.map((cert) => cert.slug));
+  const follower = (cert) =>
+    after[cert.slug] && slugs.has(after[cert.slug]) ? after[cert.slug] : null;
   const families = new Map();
-  for (const cert of [...certs].sort((a, b) =>
-    byCode(a.exams[0].code, b.exams[0].code),
-  ))
+  for (const cert of [...certs]
+    .filter((cert) => !follower(cert))
+    .sort((a, b) => byCode(a.exams[0].code, b.exams[0].code)))
     families.set(familyOf(cert), [
       ...(families.get(familyOf(cert)) ?? []),
       cert,
     ]);
+  const followers = certs
+    .filter((cert) => follower(cert))
+    .sort((a, b) => byCode(a.exams[0].code, b.exams[0].code));
   return [...families.values()].map((family) => {
     const ordered = family.filter((cert) => cert.tier !== "expert");
     for (const expert of family.filter((cert) => cert.tier === "expert")) {
@@ -818,10 +827,20 @@ export function orderCell(certs) {
             other.exams.some((item) => item.code === exam.code),
         ),
       );
-    return [
+    const result = [
       ...ordered.filter((cert) => !combines(cert)),
       ...ordered.filter(combines),
     ];
+    // A follower goes right after the certification it follows (after that one's own followers).
+    for (const cert of followers) {
+      const at = result.findIndex((item) => item.slug === follower(cert));
+      if (at < 0) continue;
+      let to = at + 1;
+      while (to < result.length && follower(result[to]) === follower(cert))
+        to++;
+      result.splice(to, 0, cert);
+    }
+    return result;
   });
 }
 
@@ -908,7 +927,7 @@ export function buildPoster(certifications, overlay = {}) {
           row: row.id,
           left: order[index],
           right: order[index + 1],
-          certs: orderCell(certs).flat(),
+          certs: orderCell(certs, overlay).flat(),
         });
     }
   /** @type {Record<string, MapCertification[][]>} */
@@ -930,7 +949,7 @@ export function buildPoster(certifications, overlay = {}) {
     );
     POSTER_ROWS.forEach((row, index) => {
       cells[`${row.id}|${column.id}`] = packTracks(
-        orderCell(byRow[index]),
+        orderCell(byRow[index], overlay),
         tracks,
       );
     });
