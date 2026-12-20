@@ -35,7 +35,7 @@ const redditLinks = [
 <!-- Main header component -->
 <header class="sticky inset-x-0 top-0 z-50 flex w-full flex-wrap text-sm">
   <nav
-    class="relative mx-0 flex w-full flex-wrap border-x border-b border-neutral-300/80 bg-white/95 px-4 py-3 shadow-sm backdrop-blur-md xl:grid xl:min-h-16 xl:grid-cols-[minmax(0,1fr)_18rem_auto] xl:items-center xl:gap-x-3 xl:px-8 xl:py-0 dark:border-neutral-700/80 dark:bg-neutral-900/95"
+    class="relative mx-0 flex w-full flex-wrap border-x border-b border-neutral-300/80 bg-[#d5dfe7]/95 px-4 py-3 shadow-sm backdrop-blur-md xl:grid xl:min-h-16 xl:grid-cols-[minmax(0,1fr)_18rem_auto] xl:items-center xl:gap-x-3 xl:px-8 xl:py-0 dark:border-neutral-700/80 dark:bg-neutral-900/95"
     aria-label="Global"
   >
     <div class="flex w-full items-center gap-1">
@@ -426,7 +426,7 @@ const redditLinks = [
         document.documentElement.classList.contains("dark") ? "dark" : "light";
       document
         .querySelector('meta[name="theme-color"]')
-        ?.setAttribute("content", theme === "dark" ? "#222222" : "#e5e5e5");
+        ?.setAttribute("content", theme === "dark" ? "#222222" : "#cbd6df");
       const preference = this.getOriginalAppearance();
       const names = { dark: "Dark", light: "Light", auto: "System" };
       const next = { dark: "light", light: "auto", auto: "dark" };
