@@ -1,41 +1,229 @@
-<form
-  data-resource-controls
-  hidden
-  class="mb-5 rounded-xl border border-border bg-card p-4"
->
-  <div class="grid gap-3">
-    <label class="grid gap-1 text-sm font-medium">
-      Search resources
+<form data-resource-controls data-collapsed hidden class="mb-5">
+  <div class="flex flex-wrap items-center gap-2">
+    <label class="relative min-w-0 flex-1">
+      <span class="sr-only">Search resources</span>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 16 16"
+        fill="none"
+        class="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2"
+      >
+        <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"></circle>
+        <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+      </svg>
       <input
         name="query"
         type="search"
-        placeholder="Title, topic, or provider"
-        class="min-w-0 rounded-md border-border bg-background text-foreground focus-visible:ring-2 focus-visible:ring-primary"
+        placeholder="Search resources…"
+        class="min-w-0 rounded-md border-border bg-background py-1.5 pr-3 pl-8 text-sm text-foreground placeholder:text-[#475569] focus-visible:ring-2 focus-visible:ring-primary dark:border-[#536477] dark:bg-[#191f27] dark:placeholder:text-[#aec0d4]"
       />
     </label>
+    <button
+      type="button"
+      data-filters-toggle
+      aria-expanded="false"
+      aria-controls="resource-filters"
+      class="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none dark:border-[oklch(0.36_0.02_255)] dark:bg-[oklch(0.28_0.018_255)]"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 16 16"
+        fill="none"
+        class="size-4"
+      >
+        <path d="M2 4.5h8M12 4.5h2M2 11.5h2M6 11.5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        <circle cx="10" cy="4.5" r="1.75" stroke="currentColor" stroke-width="1.5"></circle>
+        <circle cx="4" cy="11.5" r="1.75" stroke="currentColor" stroke-width="1.5"></circle>
+      </svg>
+      Filters
+      <span
+        data-filter-count
+        class="rounded-full bg-muted px-1.5 py-0.5 text-xs font-semibold text-card-foreground"
+        >0</span
+      >
+    </button>
+    <div data-chips class="flex flex-wrap items-center gap-1.5"></div>
+  </div>
+
+  <div
+    id="resource-filters"
+    data-filters-panel
+    data-collapsed
+    class="mt-3 grid gap-3"
+  >
+    <fieldset data-resource-filter="source">
+      <legend class="text-sm font-medium">Source</legend>
+      <div data-filter-options class="mt-1 flex flex-wrap gap-1.5"></div>
+    </fieldset>
     <fieldset data-resource-filter="format">
       <legend class="text-sm font-medium">Format</legend>
-      <div data-filter-options class="mt-1 flex flex-wrap gap-2"></div>
+      <div data-filter-options class="mt-1 flex flex-wrap gap-1.5"></div>
     </fieldset>
     <fieldset data-resource-filter="access">
       <legend class="text-sm font-medium">Access</legend>
-      <div data-filter-options class="mt-1 flex flex-wrap gap-2"></div>
+      <div data-filter-options class="mt-1 flex flex-wrap gap-1.5"></div>
     </fieldset>
-    <p class="text-xs text-muted-foreground">
-      Select any number of tags. Results match any selected tag within each
-      group.
-    </p>
   </div>
+
   <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
     <p role="status" data-resource-count class="text-muted-foreground"></p>
     <button
       type="reset"
+      data-resource-clear
+      hidden
       class="rounded-md px-2 py-1 font-medium text-primary hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
     >
       Clear filters
     </button>
   </div>
 </form>
+
+<style>
+  /* Collapsed by default at every width; the toggle is the only switch, so
+     resizing can never desync it. Chips show while collapsed and hide while
+     the full panel is expanded. */
+  [data-resource-controls][data-collapsed] [data-filters-panel] {
+    display: none;
+  }
+  [data-resource-controls]:not([data-collapsed]) [data-chips] {
+    display: none;
+  }
+
+  /* Explicit hex tones: @theme resets the default Tailwind palette
+     (--color-*: initial), so violet/rose/teal/slate tokens do not exist.
+     Dynamic elements are created in script, hence :global. */
+  :global([data-resource-controls] span[data-tone]),
+  :global([data-resource-controls] button[data-tone]) {
+    border-color: var(--tone-border);
+    background-color: var(--tone-bg);
+    color: var(--tone-color);
+  }
+  :global([data-resource-controls] [data-tone="microsoft"]) {
+    --tone-color: #1d4ed8;
+    --tone-bg: rgb(37 99 235 / 0.1);
+    --tone-border: rgb(37 99 235 / 0.4);
+    --tone-bg-strong: rgb(37 99 235 / 0.16);
+    --tone-border-strong: rgb(37 99 235 / 0.55);
+  }
+  :global([data-resource-controls] [data-tone="third-party"]) {
+    --tone-color: #6d28d9;
+    --tone-bg: rgb(139 92 246 / 0.1);
+    --tone-border: rgb(139 92 246 / 0.4);
+    --tone-bg-strong: rgb(139 92 246 / 0.16);
+    --tone-border-strong: rgb(139 92 246 / 0.55);
+  }
+  :global([data-resource-controls] [data-tone="hub"]) {
+    --tone-color: #be123c;
+    --tone-bg: rgb(244 63 94 / 0.1);
+    --tone-border: rgb(244 63 94 / 0.4);
+    --tone-bg-strong: rgb(244 63 94 / 0.16);
+    --tone-border-strong: rgb(244 63 94 / 0.55);
+  }
+  :global([data-resource-controls] [data-tone="free"]) {
+    --tone-color: #166534;
+    --tone-bg: rgb(34 197 94 / 0.1);
+    --tone-border: rgb(34 197 94 / 0.4);
+    --tone-bg-strong: rgb(34 197 94 / 0.16);
+    --tone-border-strong: rgb(34 197 94 / 0.55);
+  }
+  :global([data-resource-controls] [data-tone="free-trial"]) {
+    --tone-color: #115e59;
+    --tone-bg: rgb(20 184 166 / 0.1);
+    --tone-border: rgb(20 184 166 / 0.4);
+    --tone-bg-strong: rgb(20 184 166 / 0.16);
+    --tone-border-strong: rgb(20 184 166 / 0.55);
+  }
+  :global([data-resource-controls] [data-tone="paid"]) {
+    --tone-color: #92400e;
+    --tone-bg: rgb(245 158 11 / 0.12);
+    --tone-border: rgb(245 158 11 / 0.45);
+    --tone-bg-strong: rgb(245 158 11 / 0.18);
+    --tone-border-strong: rgb(245 158 11 / 0.6);
+  }
+  :global([data-resource-controls] [data-tone="restricted"]) {
+    --tone-color: #334155;
+    --tone-bg: rgb(100 116 139 / 0.12);
+    --tone-border: rgb(100 116 139 / 0.4);
+    --tone-bg-strong: rgb(100 116 139 / 0.18);
+    --tone-border-strong: rgb(100 116 139 / 0.55);
+  }
+  :global([data-resource-controls] [data-tone="format"]) {
+    --tone-color: var(--nb-muted-foreground);
+    --tone-bg: var(--nb-muted);
+    --tone-border: var(--nb-border);
+    --tone-bg-strong: var(--nb-accent);
+    --tone-border-strong: var(--nb-border-strong);
+  }
+  :global(.dark [data-resource-controls] [data-tone="microsoft"]) {
+    --tone-color: #93c5fd;
+    --tone-bg: rgb(96 165 250 / 0.14);
+    --tone-bg-strong: rgb(96 165 250 / 0.22);
+  }
+  :global(.dark [data-resource-controls] [data-tone="third-party"]) {
+    --tone-color: #c4b5fd;
+    --tone-bg: rgb(167 139 250 / 0.14);
+    --tone-bg-strong: rgb(167 139 250 / 0.22);
+  }
+  :global(.dark [data-resource-controls] [data-tone="hub"]) {
+    --tone-color: #fda4af;
+    --tone-bg: rgb(251 113 133 / 0.14);
+    --tone-bg-strong: rgb(251 113 133 / 0.22);
+  }
+  :global(.dark [data-resource-controls] [data-tone="free"]) {
+    --tone-color: #86efac;
+    --tone-bg: rgb(74 222 128 / 0.14);
+    --tone-bg-strong: rgb(74 222 128 / 0.22);
+  }
+  :global(.dark [data-resource-controls] [data-tone="free-trial"]) {
+    --tone-color: #5eead4;
+    --tone-bg: rgb(45 212 191 / 0.14);
+    --tone-bg-strong: rgb(45 212 191 / 0.22);
+  }
+  :global(.dark [data-resource-controls] [data-tone="paid"]) {
+    --tone-color: #fcd34d;
+    --tone-bg: rgb(251 191 36 / 0.16);
+    --tone-bg-strong: rgb(251 191 36 / 0.24);
+  }
+  :global(.dark [data-resource-controls] [data-tone="restricted"]) {
+    --tone-color: #cbd5e1;
+    --tone-bg: rgb(148 163 184 / 0.16);
+    --tone-bg-strong: rgb(148 163 184 / 0.24);
+  }
+
+  /* Selected pills take their tone; unselected stay neutral. */
+  :global([data-resource-controls] label[data-tone]:has(input:checked)) {
+    border-color: var(--tone-border-strong);
+    background-color: var(--tone-bg-strong);
+    color: var(--tone-color);
+  }
+
+  /* Checkmarks: shown only for the checked pill, independent of utilities. */
+  :global([data-resource-controls] [data-pill-mark]) {
+    display: none;
+  }
+  :global([data-resource-controls] label:has(input:checked) [data-pill-mark]) {
+    display: inline;
+  }
+
+  :global([data-resource-tag]) {
+    border-color: var(--nb-border-strong);
+    color: var(--nb-muted-foreground);
+  }
+  :global([data-resource-tag]:hover),
+  :global([data-resource-tag][aria-pressed="true"]) {
+    color: var(--nb-primary);
+    border-color: currentColor;
+    background: var(--nb-muted);
+  }
+  :global([data-resource-tag][aria-pressed="true"]::before) {
+    content: "✓ ";
+  }
+  :global([data-resource-tag]:focus-visible),
+  :global([data-resource-controls] [data-chips] button:focus-visible) {
+    outline: 2px solid var(--nb-primary);
+    outline-offset: 1px;
+  }
+</style>
 
 <script>
   for (const box of document.querySelectorAll<HTMLElement>(
@@ -45,50 +233,83 @@
     if (!form) continue;
     const query = form.elements.namedItem("query") as HTMLInputElement;
     const status = form.querySelector<HTMLElement>("[data-resource-count]")!;
+    const panel = form.querySelector<HTMLElement>("[data-filters-panel]")!;
+    const toggle = form.querySelector<HTMLButtonElement>(
+      "[data-filters-toggle]",
+    )!;
+    const clearButton = form.querySelector<HTMLButtonElement>(
+      "[data-resource-clear]",
+    )!;
+    const countBadge = form.querySelector<HTMLElement>("[data-filter-count]")!;
+    const chips = form.querySelector<HTMLElement>("[data-chips]")!;
     const groups = [
       ...box.querySelectorAll<HTMLElement>("[data-resource-group]"),
     ];
+    const parse = (value: string | undefined) =>
+      (value ?? "")
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean);
+    // Explicit hex tones live in the scoped <style>; values map to a tone key.
+    const TONE: Record<string, string> = {
+      Microsoft: "microsoft",
+      "Third-party": "third-party",
+      Hub: "hub",
+      Free: "free",
+      "Free trial": "free-trial",
+      Paid: "paid",
+      Restricted: "restricted",
+    };
+    const toneFor = (value: string) => TONE[value] ?? "format";
+    const filters = new Map<string, HTMLInputElement>();
     const resources = groups.flatMap((group) => {
       return [
         ...group.querySelectorAll<HTMLAnchorElement>("a.docs-link-card"),
       ].map((card) => {
-        const format = (
-          card.dataset.resourceFormat ??
-          group.dataset.resourceFormat ??
-          ""
-        )
-          .split(",")
-          .map((value) => value.trim())
-          .filter(Boolean);
-        const access = (
-          card.dataset.resourceAccess ??
-          group.dataset.resourceAccess ??
-          ""
-        )
-          .split(",")
-          .map((value) => value.trim())
-          .filter(Boolean);
+        const source = parse(card.dataset.resourceSource);
+        const format = parse(card.dataset.resourceFormat ?? group.dataset.resourceFormat);
+        const access = parse(card.dataset.resourceAccess ?? group.dataset.resourceAccess);
         const provider =
           card.dataset.resourceProvider ?? new URL(card.href).hostname;
+        // Stretch the title link across the card, keeping buttons outside the link.
+        const wrapper = document.createElement("div");
+        const copy = card.querySelector<HTMLElement>(".min-w-0:not(.flex)")!;
+        const title = copy.firstElementChild!;
+        wrapper.className = `${card.className} relative`;
+        card.replaceWith(wrapper);
+        wrapper.append(...card.childNodes);
+        card.className = "block after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-primary";
+        title.replaceWith(card);
+        card.append(title);
         const tags = document.createElement("span");
         tags.className = "mt-2 flex flex-wrap gap-1.5";
-        for (const value of [...format, ...access]) {
-          const tag = document.createElement("span");
+        for (const [kind, value] of [
+          ...source.map((value) => ["source", value] as const),
+          ...format.map((value) => ["format", value] as const),
+          ...access.map((value) => ["access", value] as const),
+        ]) {
+          const tag = document.createElement("button");
+          tag.type = "button";
           tag.className =
-            "rounded-md border border-border bg-muted px-2 py-0.5 text-xs font-medium text-card-foreground";
+            "relative min-h-7 cursor-pointer rounded-md border px-2 py-0.5 text-xs font-medium";
+          const key = `${kind}:${value}`;
+          tag.dataset.resourceTag = key;
+          tag.setAttribute("aria-label", `Filter by ${kind}: ${value}`);
+          tag.addEventListener("click", () => filters.get(key)!.click());
           tag.textContent = value;
           tags.append(tag);
         }
-        card.querySelector(".min-w-0:not(.flex)")?.append(tags);
+        copy.append(tags);
         return {
-          card,
+          card: wrapper,
+          source,
           format,
           access,
-          text: `${card.textContent} ${provider} ${format.join(" ")} ${access.join(" ")}`.toLowerCase(),
+          text: `${copy.textContent} ${provider} ${source.join(" ")} ${format.join(" ")} ${access.join(" ")}`.toLowerCase(),
         };
       });
     });
-    for (const key of ["format", "access"] as const) {
+    for (const key of ["source", "format", "access"] as const) {
       const options = form.querySelector(
         `[data-resource-filter="${key}"] [data-filter-options]`,
       )!;
@@ -97,26 +318,47 @@
       ].sort()) {
         const label = document.createElement("label");
         label.className =
-          "inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-md border border-border px-2 text-sm has-checked:border-primary has-checked:bg-muted";
+          "group inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:border-border-strong hover:text-card-foreground has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-primary has-[input:focus-visible]:ring-offset-1 has-[input:focus-visible]:ring-offset-background";
+        label.dataset.tone = toneFor(value);
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
         checkbox.name = key;
         checkbox.value = value;
-        checkbox.className =
-          "rounded border-border text-primary focus-visible:ring-2 focus-visible:ring-primary";
-        label.append(checkbox, value);
+        filters.set(`${key}:${value}`, checkbox);
+        checkbox.className = "sr-only cursor-pointer";
+        const mark = document.createElement("span");
+        mark.setAttribute("aria-hidden", "true");
+        mark.dataset.pillMark = "";
+        mark.textContent = "✓";
+        const text = document.createElement("span");
+        text.textContent = value;
+        label.append(checkbox, mark, text);
         options.append(label);
       }
     }
+
+    toggle.addEventListener("click", () => {
+      const collapsed = toggle.getAttribute("aria-expanded") === "true";
+      form.toggleAttribute("data-collapsed", collapsed);
+      panel.toggleAttribute("data-collapsed", collapsed);
+      toggle.setAttribute("aria-expanded", String(!collapsed));
+    });
+
     const update = () => {
       const terms = query.value.toLowerCase().trim().split(/\s+/);
       const selected = new FormData(form);
+      const sources = selected.getAll("source");
       const formats = selected.getAll("format");
       const accessTypes = selected.getAll("access");
+      for (const tag of box.querySelectorAll<HTMLElement>("[data-resource-tag]")) {
+        tag.setAttribute("aria-pressed", String(filters.get(tag.dataset.resourceTag!)!.checked));
+      }
       let count = 0;
       for (const resource of resources) {
         const matches =
           terms.every((term) => resource.text.includes(term)) &&
+          (!sources.length ||
+            resource.source.some((value) => sources.includes(value))) &&
           (!formats.length ||
             resource.format.some((value) => formats.includes(value))) &&
           (!accessTypes.length ||
@@ -129,15 +371,64 @@
           ":scope > .grid",
         )) {
           grid.hidden =
-            Boolean(grid.querySelector("a.docs-link-card")) &&
-            !grid.querySelector("a.docs-link-card:not([hidden])");
+            Boolean(grid.querySelector(".docs-link-card")) &&
+            !grid.querySelector(".docs-link-card:not([hidden])");
         }
       }
       status.textContent =
         count === 0
           ? "No matching resources. Try clearing your filters."
-          : `${count} of ${resources.length} resources`;
+          : count === resources.length
+            ? `${count} resources`
+            : `${count} of ${resources.length} resources`;
+      countBadge.textContent = String(form.querySelectorAll("input:checked").length);
+      countBadge.hidden = countBadge.textContent === "0";
+      clearButton.hidden = !query.value.trim() && countBadge.hidden;
+      rebuildChips();
     };
+
+    // Removable chips for the selected filters, shown while collapsed (all
+    // widths). Removing a chip keeps focus on the next chip, or the toggle.
+    const rebuildChips = () => {
+      const active = document.activeElement;
+      const focusIndex =
+        active instanceof HTMLElement && chips.contains(active)
+          ? [...chips.children].indexOf(active)
+          : -1;
+      chips.textContent = "";
+      const checked = [
+        ...form.querySelectorAll<HTMLInputElement>("input:checked"),
+      ];
+      for (const checkbox of checked) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className =
+          "inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium";
+        chip.dataset.tone = toneFor(checkbox.value);
+        chip.setAttribute(
+          "aria-label",
+          `Remove ${checkbox.value} filter from ${checkbox.name}`,
+        );
+        const label = document.createElement("span");
+        label.textContent = checkbox.value;
+        const mark = document.createElement("span");
+        mark.setAttribute("aria-hidden", "true");
+        mark.textContent = "✕";
+        chip.append(label, mark);
+        chip.addEventListener("click", () => {
+          checkbox.checked = false;
+          update();
+        });
+        chips.append(chip);
+      }
+      if (focusIndex >= 0) {
+        const target =
+          chips.children[Math.min(focusIndex, chips.children.length - 1)];
+        if (target instanceof HTMLElement) target.focus();
+        else toggle.focus();
+      }
+    };
+
     form.addEventListener("input", update);
     form.addEventListener("submit", (event) => event.preventDefault());
     form.addEventListener("reset", (event) => {
