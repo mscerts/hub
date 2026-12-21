@@ -23,6 +23,10 @@ const DESCRIPTIONS_PATH = path.join(HERE, "descriptions.json");
 const DESCRIPTIONS = fs.existsSync(DESCRIPTIONS_PATH)
   ? (JSON.parse(fs.readFileSync(DESCRIPTIONS_PATH, "utf8")).descriptions ?? {})
   : {};
+// crossCutting: certifications whose topics help with almost every other exam (identity), marked on the card and in the panel.
+const CROSS_CUTTING = fs.existsSync(DESCRIPTIONS_PATH)
+  ? (JSON.parse(fs.readFileSync(DESCRIPTIONS_PATH, "utf8")).crossCutting ?? {})
+  : {};
 const imp = (p) => import(pathToFileURL(path.join(ROOT, p)).href);
 const readJson = (p, fallback = null) => {
   try {
@@ -450,7 +454,7 @@ for (const c of certs) {
     row: rowOf(c),
     col: colIds[0],
     cols: colIds,
-    type: c.type,
+    type: c.type === "specialty" && c.tier !== "specialty" ? c.tier : c.type,
     levels: c.levels,
     roles: c.roles,
     products: c.products,
@@ -566,6 +570,7 @@ for (const n of nodes) {
   const subject = n.exams.length > 1 ? n.name : n.exams.join(", ");
   n.about = c.focus ? `${subject} is ${c.focus}.` : "";
   if (DESCRIPTIONS[n.id]) n.description = DESCRIPTIONS[n.id];
+  if (CROSS_CUTTING[n.id]) n.cross = { text: CROSS_CUTTING[n.id] };
   // A retired certification has no "is about" sentence (the focus text only exists for live ones), so say what the
   // hub knows: when it retired and what took its place.
   if (!n.about && c.retired) {
@@ -1116,6 +1121,7 @@ const edges = [...edgeMap.values()];
   const perExam = new Map();
   const unmatched = new Map(); // phrase -> Set(exam codes)
   const unmatchedCounts = new Map();
+  const broad = new Map(); // capitalised phrases without a family prefix or acronym: phrase -> Set(exam codes)
   for (const [code, ls] of guides) {
     if (!ls) {
       perExam.set(code, null);
@@ -1163,7 +1169,11 @@ const edges = [...edgeMap.values()];
         const p = words.slice(i, j + 1).join(" ");
         i = j;
         if (p.includes("¶") || ignore.has(p) || stop.has(p)) continue;
-        if (!PREFIX.test(p) && !/\b[A-Z]{2,}\b/.test(p)) continue;
+        if (!PREFIX.test(p) && !/\b[A-Z]{2,}\b/.test(p)) {
+          if (!broad.has(p)) broad.set(p, new Set());
+          broad.get(p).add(code);
+          continue;
+        }
         if (!unmatched.has(p)) unmatched.set(p, new Set());
         unmatched.get(p).add(code);
       }
@@ -1193,6 +1203,13 @@ const edges = [...edgeMap.values()];
   const lines = [...unmatched]
     .sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]))
     .map(([p, s]) => p + "\t" + [...s].sort().join(","));
+  fs.writeFileSync(
+    path.join(OUT, "products-unmatched-broad.txt"),
+    [...broad]
+      .sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]))
+      .map(([p, s]) => p + "\t" + [...s].sort().join(","))
+      .join("\n") + "\n",
+  );
   fs.writeFileSync(
     path.join(OUT, "products-unmatched.txt"),
     lines.join("\n") + "\n",

@@ -38,17 +38,17 @@
       "pair": "AB-900 → MD-102",
       "from": "copilot-and-agent-administration-fundamentals",
       "to": "modern-desktop",
-      "tier": "direct",
-      "interest": "",
-      "text": "Builds on AB-900. Microsoft 365, Intune and Teams administration exams after AB-900."
+      "tier": "related",
+      "interest": "device management with Intune",
+      "text": "AB-900 is the fundamentals exam for Microsoft 365 administration, and MD-102 is where its Intune side goes deep: enrolling, configuring, securing and updating devices and apps. Microsoft 365 is administered from AB-650 first, so this link is for someone whose interest is specifically devices; take AB-650 before MD-102 as for the other workload exams."
     },
     {
       "pair": "AB-900 → MS-700",
       "from": "copilot-and-agent-administration-fundamentals",
       "to": "m365-teams-administrator-associate",
-      "tier": "direct",
-      "interest": "",
-      "text": "Builds on AB-900. Microsoft 365, Intune and Teams administration exams after AB-900."
+      "tier": "related",
+      "interest": "Teams administration",
+      "text": "AB-900 is the fundamentals exam for Microsoft 365 administration, and MS-700 is where its Teams side goes deep: teams, channels, meetings, Teams Phone, external collaboration and governance. Microsoft 365 is administered from AB-650 first, so this link is for someone whose interest is specifically Teams; take AB-650 before MS-700 as for the other workload exams."
     },
     {
       "pair": "AB-900 → MS-721",
@@ -66,14 +66,6 @@
       "pair": "AB-900 → SC-300",
       "from": "copilot-and-agent-administration-fundamentals",
       "to": "identity-and-access-administrator",
-      "tier": "related",
-      "interest": "",
-      "text": "Takes you from Microsoft 365 across to Security. Go deeper into Microsoft Entra identity (SC-300, which also unlocks SC-100) or Microsoft Purview data security (SC-401)."
-    },
-    {
-      "pair": "AB-900 → SC-401",
-      "from": "copilot-and-agent-administration-fundamentals",
-      "to": "information-security-administrator",
       "tier": "related",
       "interest": "",
       "text": "Takes you from Microsoft 365 across to Security. Go deeper into Microsoft Entra identity (SC-300, which also unlocks SC-100) or Microsoft Purview data security (SC-401)."
@@ -347,15 +339,20 @@
       "to": "cloud-and-ai-security-engineer-associate",
       "tier": "direct",
       "interest": "",
-      "text": "Builds on SC-900. Security operations, identity and cloud workload security exams after SC-900."
+      "text": "Builds on SC-900. Security operations, identity and cloud workload security exams after SC-900.",
+      "after": [
+        "AZ-104"
+      ],
+      "caution": "firm",
+      "advice": "SC-500 is about securing Azure resources, and it is hard to secure something you do not understand, so Azure administration comes first. Going straight to SC-500 is possible, but not recommended."
     },
     {
       "pair": "SC-900 → SC-100",
       "from": "security-compliance-and-identity-fundamentals",
       "to": "cybersecurity-architect-expert",
       "tier": "related",
-      "interest": "",
-      "text": "Related to SC-900, but not a direct next step. With an active SC-200, SC-300 or SC-500 certification, step up to Microsoft Certified: Cybersecurity Architect Expert."
+      "interest": "Zero Trust security architecture",
+      "text": "SC-100 is the architect exam of the Security column, and it is very strongly recommended to earn one of its prerequisites first: an active SC-200, SC-300 or SC-500 certification, which is also required for the certification itself. Its 81 skills are all about designing and judging solutions across identity, security operations, infrastructure, applications and data, so you need the hands-on background of at least one of those exams first. SC-900 gives the concepts, but it is not the step before SC-100."
     },
     {
       "pair": "SC-900 → SC-401",
@@ -383,14 +380,6 @@
       "review": "the roadmap data linked these two both ways; the direction was chosen by tier, or at the same level the related one"
     },
     {
-      "pair": "AB-210 → AB-620",
-      "from": "d365-sales-ai-consultant-associate",
-      "to": "ai-agent-builder-associate",
-      "tier": "related",
-      "interest": "",
-      "text": "Takes you from Dynamics 365 across to AI Business. Dynamics 365 Customer Service (MB-230), Contact Center (AB-250) or custom agents in Copilot Studio (AB-620)."
-    },
-    {
       "pair": "AB-210 → MB-230",
       "from": "d365-sales-ai-consultant-associate",
       "to": "d365-functional-consultant-customer-service-v3",
@@ -406,14 +395,6 @@
       "tier": "direct",
       "interest": "",
       "text": "Takes you from Dynamics 365 across to AI Business. Holding an active AB-250 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert."
-    },
-    {
-      "pair": "AB-250 → AB-620",
-      "from": "d365-contact-center-ai-engineer-associate",
-      "to": "ai-agent-builder-associate",
-      "tier": "related",
-      "interest": "",
-      "text": "Takes you from Dynamics 365 across to AI Business. Dynamics 365 Customer Service (MB-230), custom agents in Copilot Studio (AB-620) or Dynamics 365 Sales (AB-210)."
     },
     {
       "pair": "AB-250 → MB-230",
@@ -439,14 +420,6 @@
       "tier": "related",
       "interest": "",
       "text": "Takes you from Dynamics 365 across to Power Platform. Low-code apps and automations on Power Platform (AB-410) or custom agents in Copilot Studio (AB-620)."
-    },
-    {
-      "pair": "AB-330 → AB-620",
-      "from": "supply-chain-management-ai-consultant-associate",
-      "to": "ai-agent-builder-associate",
-      "tier": "related",
-      "interest": "",
-      "text": "Takes you from Dynamics 365 across to AI Business. Low-code apps and automations on Power Platform (AB-410) or custom agents in Copilot Studio (AB-620)."
     },
     {
       "pair": "AB-400 → AB-100",
@@ -504,17 +477,19 @@
       "pair": "AB-650 → MD-102",
       "from": "ai-services-administrator-associate",
       "to": "modern-desktop",
-      "tier": "related",
-      "interest": "device management",
-      "text": "Pairs well with AB-650, at the same level. Go deeper into Intune endpoints, Microsoft Teams administration, or Teams Phone and Rooms."
+      "tier": "direct",
+      "interest": "",
+      "text": "AB-650 and MD-102 are linked both ways, as the two main administration exams of Microsoft 365. Their skills overlap very little (only one of AB-650's 58 skills mentions devices), but they administer the same tenant from two sides: AB-650 the tenant-wide administration of Microsoft 365, users, groups, licensing, governance and AI services, and MD-102 the devices and apps that people use it on with Intune. MD-102's guide expects you to work with Microsoft 365 administrators, so a tenant administrator who goes on to MD-102 learns the endpoint side, and an endpoint administrator who takes AB-650 learns the tenant behind it.",
+      "mutual": true
     },
     {
       "pair": "AB-650 → MS-700",
       "from": "ai-services-administrator-associate",
       "to": "m365-teams-administrator-associate",
-      "tier": "related",
-      "interest": "Teams administration",
-      "text": "Pairs well with AB-650, at the same level. Go deeper into Intune endpoints, Microsoft Teams administration, or Teams Phone and Rooms."
+      "tier": "direct",
+      "interest": "",
+      "text": "AB-650 and MS-700 are linked both ways. They share real ground: AB-650 has skills on creating and managing teams in Microsoft Teams, Copilot settings in Teams meetings, SharePoint sites, Microsoft 365 groups, guest users and external access, and licensing, and MS-700 goes deep into the same things for Teams (Microsoft 365 group creation, expiration and naming policies, guest access, external sharing and licensing for each Teams feature). A tenant administrator goes on to Teams in depth, and a Teams administrator takes AB-650 to learn the tenant that Teams runs in.",
+      "mutual": true
     },
     {
       "pair": "AB-650 → MS-721",
@@ -529,16 +504,18 @@
       "from": "ai-services-administrator-associate",
       "to": "identity-and-access-administrator",
       "tier": "related",
-      "interest": "",
-      "text": "Takes you from Microsoft 365 across to Security. Go deeper into Microsoft Entra identity (SC-300, which also unlocks SC-100) or Microsoft Purview data security (SC-401)."
+      "interest": "identity for Microsoft 365",
+      "text": "AB-650 and SC-300 are linked both ways. AB-650 has 7 of its 58 skills on identity (Microsoft 365 roles with Privileged Identity Management, authentication methods, Password Protection, Conditional Access with ID Protection and MFA, and Entra Agent ID for AI agents), and SC-300 is the exam where Entra identity and access is the whole subject. A Microsoft 365 administrator goes deeper into identity, and an identity administrator learns the tenant and AI services that identities are used in.",
+      "mutual": true
     },
     {
       "pair": "AB-650 → SC-401",
       "from": "ai-services-administrator-associate",
       "to": "information-security-administrator",
       "tier": "related",
-      "interest": "",
-      "text": "Takes you from Microsoft 365 across to Security. Go deeper into Microsoft Entra identity (SC-300, which also unlocks SC-100) or Microsoft Purview data security (SC-401)."
+      "interest": "protecting Microsoft 365 data",
+      "text": "AB-650 and SC-401 are linked both ways. AB-650 has 8 of its 58 skills on data protection (identifying requirements for Microsoft Purview DLP policies, sensitivity labels and retention, responding to DLP alerts, DSPM for AI monitoring, data readiness for Copilot and compliance gaps with Agent 365), and SC-401 is the exam where those policies are configured and run. A Microsoft 365 administrator goes deeper into protecting the tenant's data, and an information security administrator learns the tenant and AI services that the data lives in.",
+      "mutual": true
     },
     {
       "pair": "AI-103 → AB-100",
@@ -571,7 +548,7 @@
       "to": "azure-ai-apps-and-agents-developer-associate",
       "tier": "direct",
       "interest": "",
-      "text": "Pairs well with AI-200, at the same level. Expand from Azure cloud back ends into Microsoft Foundry AI apps, RAG and agents."
+      "text": "AI-103 is a direct next step from AI-200, but a looser one than AI-901 → AI-103. AI-200 and AI-103 are close exams on the same foundations: AI-200 covers the services infrastructure (containers, data stores, messaging and monitoring) that AI applications run on, and AI-103 covers building, deploying and securing those AI applications and agents on Microsoft Foundry. Someone who has run the infrastructure usually moves on to the AI side of the same applications, but it is not the first step into Azure AI that AI-901 is."
     },
     {
       "pair": "AI-200 → AI-300",
@@ -658,9 +635,9 @@
       "pair": "AZ-104 → SC-500",
       "from": "azure-administrator",
       "to": "cloud-and-ai-security-engineer-associate",
-      "tier": "related",
+      "tier": "direct",
       "interest": "",
-      "text": "Takes you from Azure Infrastructure across to Security. Specialize in Azure networking, Azure security, hybrid Windows Server, virtual desktops or SAP workloads (AZ-104 is recommended before AZ-120)."
+      "text": "AZ-104 is the recommended step before SC-500. SC-500 expects practical experience in administering Azure and hybrid environments (compute, network and storage), and it secures exactly those resources, so the administrator exam comes first: it is hard to secure something you do not understand."
     },
     {
       "pair": "AZ-700 → AZ-305",
@@ -675,8 +652,8 @@
       "from": "azure-network-engineer-associate",
       "to": "cybersecurity-architect-expert",
       "tier": "related",
-      "interest": "",
-      "text": "Takes you from Azure Infrastructure across to Security. After AZ-104 or SC-500, step up to Solutions Architect (AZ-305) or Cybersecurity Architect (SC-100)."
+      "interest": "network security design",
+      "text": "This link is shaky. AZ-700 covers Azure networking, and SC-100 has a small network part (4 of its 81 skills: network designs for security, Microsoft Entra Internet Access and Private Access). It is only a distant connection through network security, so earn one of the prerequisites of SC-100 (SC-200, SC-300 or SC-500) first."
     },
     {
       "pair": "AZ-802 → AZ-140",
@@ -692,7 +669,12 @@
       "to": "cloud-and-ai-security-engineer-associate",
       "tier": "related",
       "interest": "",
-      "text": "Takes you from Azure Infrastructure across to Security. Azure networking (AZ-700) or cloud and AI workload security (SC-500)."
+      "text": "Takes you from Azure Infrastructure across to Security. Azure networking (AZ-700) or cloud and AI workload security (SC-500).",
+      "after": [
+        "AZ-104"
+      ],
+      "caution": "firm",
+      "advice": "SC-500 is about securing Azure resources, and it is hard to secure something you do not understand, so Azure administration comes first. Going straight to SC-500 is possible, but not recommended."
     },
     {
       "pair": "DP-300 → AZ-104",
@@ -723,17 +705,17 @@
       "pair": "DP-420 → AI-200",
       "from": "azure-cosmos-db-developer-specialty",
       "to": "azure-ai-cloud-developer-associate",
-      "tier": "direct",
-      "interest": "",
-      "text": "Takes you from Azure Data across to Azure AI. Expand into Azure cloud and AI back ends (AI-200)."
+      "tier": "related",
+      "interest": "application infrastructure around Cosmos DB",
+      "text": "AI-200 is related to DP-420 for someone who works with Azure Cosmos DB. Cosmos DB is mainly a database for applications, so the people who run it are often also involved in the infrastructure of those applications, and AI-200 covers that services infrastructure (containers, data stores, messaging and monitoring) next to AI features such as vector search. It is not a natural next step for someone who only wants to stay with data and databases."
     },
     {
       "pair": "DP-420 → AI-500",
       "from": "azure-cosmos-db-developer-specialty",
       "to": "multi-agent-ai-solutions-expert",
       "tier": "related",
-      "interest": "",
-      "text": "Takes you from Azure Data across to Azure AI. After AI-103, whose certification is its prerequisite: production multi-agent AI systems on Azure."
+      "interest": "Cosmos DB behind agent solutions",
+      "text": "This link is weak. DP-420 administers Azure Cosmos DB, and multi-agent systems do store state, memory and knowledge in databases such as Cosmos DB, so the exam can matter to someone whose agent solutions rely on it. But AI-500 is an AI design exam, not a database one, and it needs the AI-103 certification first, so for most people this is a distant connection."
     },
     {
       "pair": "DP-420 → DP-800",
@@ -748,8 +730,9 @@
       "from": "fabric-analytics-engineer-associate",
       "to": "fabric-data-engineer-associate",
       "tier": "related",
-      "interest": "data engineering in Fabric",
-      "text": "Pairs well with DP-600, at the same level. Pair Fabric analytics with Fabric data ingestion, orchestration and PySpark pipelines."
+      "interest": "Fabric analytics and data engineering",
+      "text": "DP-600 and DP-700 are the two halves of Microsoft Fabric: DP-600 builds the analytical assets (semantic models, warehouses and lakehouses) and DP-700 does the data engineering underneath them (ingesting, orchestrating and monitoring data). Someone who works in Fabric usually needs both, in either order, so the link works both ways.",
+      "mutual": true
     },
     {
       "pair": "DP-600 → DP-750",
@@ -757,7 +740,7 @@
       "to": "implementing-data-engineering-solutions-using-azure-databricks",
       "tier": "related",
       "interest": "",
-      "text": "Related to DP-600, at the same level. Self-service Power BI reports and DAX (PL-300), data pipelines on Azure Databricks (DP-750) or AI-enabled SQL development (DP-800).",
+      "text": "This link is weak, but it stays. DP-600 and DP-750 share the data platform side and the same kind of data work, but not the platform: DP-600 is analytics engineering on Microsoft Fabric and DP-750 is data engineering on Azure Databricks, so it only suits someone who works with both analytics and Databricks. The link works both ways.",
       "mutual": true
     },
     {
@@ -765,8 +748,8 @@
       "from": "fabric-analytics-engineer-associate",
       "to": "developing-ai-enabled-database-solutions",
       "tier": "related",
-      "interest": "",
-      "text": "Related to DP-600, at the same level. Self-service Power BI reports and DAX (PL-300), data pipelines on Azure Databricks (DP-750) or AI-enabled SQL development (DP-800)."
+      "interest": "SQL in Fabric and in the database",
+      "text": "This link is a stretch. DP-600 queries and transforms data with SQL in Fabric warehouses, while DP-800 is SQL development inside the database (T-SQL code, security, CI/CD and AI features on SQL Server and Azure SQL). The two meet only on SQL itself, so it suits someone who wants to go deeper into SQL after analytics work, not a natural next step."
     },
     {
       "pair": "DP-600 → PL-300",
@@ -782,8 +765,9 @@
       "from": "fabric-data-engineer-associate",
       "to": "implementing-data-engineering-solutions-using-azure-databricks",
       "tier": "related",
-      "interest": "Azure Databricks",
-      "text": "Pairs well with DP-700, at the same level. Pair Fabric data engineering with Fabric analytics or Azure Databricks pipelines."
+      "interest": "Azure Databricks and Microsoft Fabric",
+      "text": "DP-700 and DP-750 are the same job on two platforms: data engineering on Microsoft Fabric (DP-700) and on Azure Databricks (DP-750). Someone heading into data engineering usually starts with one of them, so they are alternatives, but they can also be taken in sequence, in either order, because a data engineer often needs to know both areas and not just one. The link works both ways.",
+      "mutual": true
     },
     {
       "pair": "DP-700 → AI-300",
@@ -807,7 +791,7 @@
       "to": "operationalizing-machine-learning-and-generative-ai-solutions",
       "tier": "related",
       "interest": "",
-      "text": "Takes you from Azure Data across to Azure AI. Machine learning and generative AI operations on Azure (AI-300) or analytics engineering in Microsoft Fabric (DP-600)."
+      "text": "This link is shaky. DP-750 covers data engineering on Azure Databricks, and AI-300 covers machine learning and generative AI operations on Azure, so it only suits a data engineer who is moving toward running machine learning and AI workloads, not a natural next step for the exam itself."
     },
     {
       "pair": "DP-800 → AI-200",
@@ -815,15 +799,15 @@
       "to": "azure-ai-cloud-developer-associate",
       "tier": "direct",
       "interest": "",
-      "text": "Takes you from Azure Data across to Azure AI. Expand into Azure cloud and AI back ends (AI-200) or AI applications on Cosmos DB (DP-420)."
+      "text": "AI-200 is a direct next step from DP-800. DP-800 builds the database side of applications, with the code, security, CI/CD and AI features (embeddings, vector search, RAG) that live in the database, and the people who do that are usually also involved in the infrastructure of the applications it serves. AI-200 covers that services infrastructure (containers, data stores, messaging and monitoring) together with AI features such as vector search, so the two exams meet on the same applications from different sides."
     },
     {
-      "pair": "DP-800 → DP-300",
-      "from": "developing-ai-enabled-database-solutions",
-      "to": "azure-database-administrator-associate",
-      "tier": "related",
+      "pair": "DP-300 → DP-800",
+      "from": "azure-database-administrator-associate",
+      "to": "developing-ai-enabled-database-solutions",
+      "tier": "direct",
       "interest": "",
-      "text": "Related to DP-800, at the same level. SQL Server and Azure SQL administration (DP-300).",
+      "text": "DP-800 is the next recommended step after DP-300, and the link works both ways. They are two sides of the same SQL platforms (SQL Server, Azure SQL and SQL databases in Microsoft Fabric): DP-300 administers a database from the outside, with deployment, migration, security, monitoring, high availability and backup and restore, while DP-800 works from the inside of the database, designing and writing it with tables and programmability objects, advanced T-SQL, JSON and graph data, CI/CD with SQL Database Projects, and AI features such as embeddings, vector search and RAG. A database administrator who passed DP-300 gets the developer's view of the same databases with DP-800, and a SQL developer from DP-800 gets the operations view with DP-300. The two share security, query performance and automation topics, so one makes the other easier.",
       "mutual": true
     },
     {
@@ -954,14 +938,6 @@
       "text": "Takes you from Dynamics 365 across to AI Business. Holding an active MB-230 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert."
     },
     {
-      "pair": "MB-230 → AB-620",
-      "from": "d365-functional-consultant-customer-service-v3",
-      "to": "ai-agent-builder-associate",
-      "tier": "related",
-      "interest": "",
-      "text": "Takes you from Dynamics 365 across to AI Business. Dynamics 365 Contact Center (AB-250), Dynamics 365 Sales (AB-210) or custom agents in Copilot Studio (AB-620)."
-    },
-    {
       "pair": "MB-310 → AB-100",
       "from": "d365-functional-consultant-financials",
       "to": "agentic-ai-business-solutions-architect",
@@ -985,14 +961,6 @@
       "tier": "related",
       "interest": "",
       "text": "Takes you from Dynamics 365 across to Power Platform. Dynamics 365 Supply Chain Management (AB-330), low-code apps on Power Platform (AB-410) or custom agents in Copilot Studio (AB-620)."
-    },
-    {
-      "pair": "MB-310 → AB-620",
-      "from": "d365-functional-consultant-financials",
-      "to": "ai-agent-builder-associate",
-      "tier": "related",
-      "interest": "",
-      "text": "Takes you from Dynamics 365 across to AI Business. Dynamics 365 Supply Chain Management (AB-330), low-code apps on Power Platform (AB-410) or custom agents in Copilot Studio (AB-620)."
     },
     {
       "pair": "MB-500 → AB-100",
@@ -1073,16 +1041,9 @@
       "from": "modern-desktop",
       "to": "identity-and-access-administrator",
       "tier": "related",
-      "interest": "",
-      "text": "Takes you from Microsoft 365 across to Security. Multi-session Azure Virtual Desktop (AZ-140), Microsoft Entra identity (SC-300, which unlocks SC-100) or Microsoft Purview data security (SC-401)."
-    },
-    {
-      "pair": "MD-102 → SC-401",
-      "from": "modern-desktop",
-      "to": "information-security-administrator",
-      "tier": "related",
-      "interest": "",
-      "text": "Takes you from Microsoft 365 across to Security. Multi-session Azure Virtual Desktop (AZ-140), Microsoft Entra identity (SC-300, which unlocks SC-100) or Microsoft Purview data security (SC-401)."
+      "interest": "identity for devices",
+      "text": "MD-102 and SC-300 are linked both ways. MD-102 has 7 of its 83 skills in Microsoft Entra territory (choosing a device join type, joining and registering devices to Entra ID, device groups, Conditional Access policies that require a compliance status or protect apps, Windows LAPS), and SC-300 is the exam where Entra identity and access is the whole subject. An endpoint administrator goes deeper into identity, and an identity administrator gains from knowing how devices are joined and kept compliant.",
+      "mutual": true
     },
     {
       "pair": "MS-700 → MS-721",
@@ -1090,7 +1051,8 @@
       "to": "m365-collaboration-communications-systems-engineer",
       "tier": "direct",
       "interest": "Teams Phone and Rooms",
-      "text": "MS-721 (Collaboration Communications Systems Engineer) is the specialist step after MS-700 (Managing Microsoft Teams): Teams Phone, meetings and Rooms build on Teams administration. It is niche, so it suits someone who works with Teams voice and meeting rooms."
+      "text": "MS-700 and MS-721 are linked both ways, and MS-700 is the recommended first step. MS-721 is the specialist step after MS-700: Teams Phone, meetings and Rooms build on Teams administration, and MS-700 already has some of the same ground (phone numbers, calling policies, auto-attendants and call queues, meeting policies, Teams Rooms accounts) at the administrator level. MS-721 is niche, so it suits someone who works with Teams voice, meeting rooms and devices. A voice or rooms engineer can also go the other way, to MS-700, to learn the rest of Teams administration: governance, external collaboration, apps and monitoring.",
+      "mutual": true
     },
     {
       "pair": "MS-700 → SC-300",
@@ -1105,32 +1067,8 @@
       "from": "m365-teams-administrator-associate",
       "to": "information-security-administrator",
       "tier": "related",
-      "interest": "",
-      "text": "Takes you from Microsoft 365 across to Security. Microsoft Entra identity (SC-300, which unlocks SC-100) or Microsoft Purview data security (SC-401)."
-    },
-    {
-      "pair": "MS-721 → AZ-700",
-      "from": "m365-collaboration-communications-systems-engineer",
-      "to": "azure-network-engineer-associate",
-      "tier": "related",
-      "interest": "network design for voice and meetings",
-      "text": "This link is loose. MS-721 has a whole group on preparing the network for Teams (network readiness, network planning, Quality of Service, network topology, locations, and Direct Routing connectivity to a Session Border Controller), so someone who works on it will find that voice and meetings depend on a well-designed network. AZ-700 is Azure networking: virtual networks, VPN, ExpressRoute, Front Door and firewalls. It is not Teams network planning, so the overlap is the networking foundations, not a shared set of skills. It suits a collaboration engineer who wants to understand Azure networking."
-    },
-    {
-      "pair": "MS-721 → SC-300",
-      "from": "m365-collaboration-communications-systems-engineer",
-      "to": "identity-and-access-administrator",
-      "tier": "related",
-      "interest": "",
-      "text": "Takes you from Microsoft 365 across to Security. Azure networking (AZ-700) or Microsoft Entra identity (SC-300)."
-    },
-    {
-      "pair": "PL-300 → AB-410",
-      "from": "data-analyst-associate",
-      "to": "intelligent-applications-builder-associate",
-      "tier": "related",
-      "interest": "",
-      "text": "Related to PL-300, at the same level. Data pipelines in Microsoft Fabric (DP-700) or low-code apps and automations on Power Platform (AB-410)."
+      "interest": "protecting Teams and Microsoft 365 data",
+      "text": "This link is shaky, and it only goes one way, from MS-700 to SC-401. MS-700 has 8 of its 97 skills on security and compliance for Teams (specifying DLP policies, sensitivity labels, retention policies, Information Barriers, and when to use Communication Compliance and Insider Risk Management), and SC-401 is the exam where those Microsoft Purview policies are configured and run. A Teams administrator who wants to go deeper into Purview can take it, but it is a small part of MS-700."
     },
     {
       "pair": "PL-300 → DP-700",
@@ -1153,24 +1091,26 @@
       "from": "security-operations-analyst",
       "to": "identity-and-access-administrator",
       "tier": "related",
-      "interest": "",
-      "text": "Related to SC-200, at the same level. Cloud and AI workload security (SC-500), Microsoft Entra identity (SC-300) or Microsoft Purview data security (SC-401)."
+      "interest": "identity and the SOC",
+      "text": "SC-200 and SC-300 are linked both ways. Most attacks go through identities, and SC-200 uses Microsoft Entra ID and Defender for Identity when it investigates compromised identities, while SC-300 is the exam where Entra itself is configured and governed. Someone who engineers the SOC systems gains from knowing identity, and an identity administrator gains from knowing how identity threats are detected and handled.",
+      "mutual": true
     },
     {
       "pair": "SC-200 → SC-401",
       "from": "security-operations-analyst",
       "to": "information-security-administrator",
       "tier": "related",
-      "interest": "",
-      "text": "Related to SC-200, at the same level. Cloud and AI workload security (SC-500), Microsoft Entra identity (SC-300) or Microsoft Purview data security (SC-401)."
+      "interest": "data security and the SOC",
+      "text": "SC-200 and SC-401 are linked both ways. SC-200 uses Microsoft Purview in its investigations (Purview Audit, eDiscovery content search, entities flagged by Purview), while SC-401 is the Microsoft Purview data security exam, where the protections are set up. The SOC investigates the incidents that those protections raise, so someone in either role gains from knowing the other.",
+      "mutual": true
     },
     {
       "pair": "SC-200 → SC-500",
       "from": "security-operations-analyst",
       "to": "cloud-and-ai-security-engineer-associate",
       "tier": "related",
-      "interest": "",
-      "text": "Related to SC-200, at the same level. Cloud and AI workload security (SC-500), Microsoft Entra identity (SC-300) or Microsoft Purview data security (SC-401).",
+      "interest": "Sentinel and Defender for Cloud",
+      "text": "SC-200 and SC-500 are linked both ways, and they overlap in places. Both cover collecting data into Microsoft Sentinel (data connectors, syslog and Common Event Format, Windows Security events with data collection rules and Windows Event Forwarding, custom log tables, automation rules and playbooks, retention) and both work with Microsoft Defender for Cloud. SC-500 uses Sentinel to collect data from Azure resources and secures those resources, while SC-200 goes on into detections, incident response and threat hunting. Whichever you take first, AZ-104 comes before SC-500.",
       "mutual": true
     },
     {
@@ -1195,25 +1135,9 @@
       "from": "identity-and-access-administrator",
       "to": "cloud-and-ai-security-engineer-associate",
       "tier": "related",
-      "interest": "",
-      "text": "Related to SC-300, at the same level. Cloud and AI workload security (SC-500), Microsoft Purview data security (SC-401) or Microsoft 365 tenant and AI governance (AB-650).",
+      "interest": "identity and Azure security",
+      "text": "SC-300 and SC-500 are linked both ways. SC-500 has 6 skills on Microsoft Entra (Privileged Identity Management, Conditional Access, authentication methods, identity for applications, OAuth consent and managed identities) plus Azure Key Vault and Azure RBAC, and SC-300 is the exam where Entra is the whole subject. An identity administrator goes on to securing the Azure resources identities are used on, and a security engineer goes deeper into identity. Whichever you take first, AZ-104 comes before SC-500.",
       "mutual": true
-    },
-    {
-      "pair": "SC-401 → SC-100",
-      "from": "information-security-administrator",
-      "to": "cybersecurity-architect-expert",
-      "tier": "related",
-      "interest": "",
-      "text": "Related to SC-401, but not a direct next step. SC-401 does not count toward Microsoft Certified: Cybersecurity Architect Expert; an active SC-200, SC-300 or SC-500 certification does."
-    },
-    {
-      "pair": "SC-401 → SC-500",
-      "from": "information-security-administrator",
-      "to": "cloud-and-ai-security-engineer-associate",
-      "tier": "related",
-      "interest": "",
-      "text": "Related to SC-401, at the same level. Cloud and AI workload security."
     },
     {
       "pair": "SC-500 → SC-100",
@@ -1260,16 +1184,17 @@
       "from": "cybersecurity-architect-expert",
       "to": "azure-administrator",
       "tier": "related",
-      "interest": "",
-      "text": "Takes you from Security across to Azure Infrastructure. Azure administration (AZ-104, whose active certification is the prerequisite of Azure Solutions Architect Expert) or Azure networking (AZ-700)."
+      "interest": "Azure administration",
+      "text": "This link is very shaky, even more than most. SC-100 is an Expert exam in the Security column and AZ-104 an Associate exam in Azure Infrastructure. The only connection is that a security architect designs for Azure resources that an administrator runs, and AZ-104 is also what SC-500, one of SC-100's prerequisites, builds on."
     },
     {
       "pair": "AB-730 → AB-731",
       "from": "ai-business-professional",
       "to": "ai-transformation-leader",
       "tier": "related",
-      "interest": "leading AI strategy",
-      "text": "Pairs well with AB-730, at the same level. Move from daily Copilot productivity into leading AI strategy and organizational adoption."
+      "interest": "AI at work and leading AI",
+      "text": "AB-730 and AB-731 are linked both ways. They are the two non-technical exams of the AI Business column, with nothing to build or configure: AB-730 is for people who use Copilot and agents in their daily work, and AB-731 is for people who lead AI adoption and strategy in an organization. A Copilot user who takes on a leading role goes to AB-731, and a leader who wants to understand what using Copilot well involves goes to AB-730.",
+      "mutual": true
     },
     {
       "pair": "AB-730 → AB-900",
@@ -1295,15 +1220,6 @@
       "tier": "related",
       "interest": "",
       "text": "Takes you from AI Business across to Microsoft 365. Explore Microsoft 365 and AI governance fundamentals (AB-900) or low-code Power Platform basics (PL-900)."
-    },
-    {
-      "pair": "AB-731 → PL-900",
-      "from": "ai-transformation-leader",
-      "to": "power-platform-fundamentals",
-      "tier": "related",
-      "interest": "",
-      "text": "Takes you from AI Business across to Power Platform. Explore Microsoft 365 and AI governance fundamentals (AB-900) or low-code Power Platform basics (PL-900).",
-      "review": "the roadmap data only links these downwards"
     },
     {
       "pair": "GH-700 → GH-300",
@@ -1504,7 +1420,12 @@
       "to": "cloud-and-ai-security-engineer-associate",
       "tier": "related",
       "interest": "securing cloud apps",
-      "text": "AI-200 has you deploy and run application services on Azure Kubernetes Service, App Service, Container Apps and Functions, and its guide covers Key Vault. SC-500 is about protecting systems and data across cloud and hybrid environments with security controls, so it suits someone who wants to secure the services that applications run on."
+      "text": "AI-200 has you deploy and run application services on Azure Kubernetes Service, App Service, Container Apps and Functions, and its guide covers Key Vault. SC-500 is about protecting systems and data across cloud and hybrid environments with security controls, so it suits someone who wants to secure the services that applications run on.",
+      "after": [
+        "AZ-104"
+      ],
+      "caution": "firm",
+      "advice": "SC-500 is about securing Azure resources, and it is hard to secure something you do not understand, so Azure administration comes first. Going straight to SC-500 is possible, but not recommended."
     },
     {
       "pair": "DP-300 → SC-500",
@@ -1512,7 +1433,12 @@
       "to": "cloud-and-ai-security-engineer-associate",
       "tier": "related",
       "interest": "securing data platforms",
-      "text": "DP-300 covers Azure SQL Database, SQL Managed Instance and SQL Server on virtual machines. SC-500 covers securing those same services as part of cloud and hybrid environments, so it suits someone who wants to protect the databases they run."
+      "text": "This link is a stretch. DP-300 covers Azure SQL Database, SQL Managed Instance and SQL Server on virtual machines, and SC-500 covers securing those same services as part of cloud and hybrid environments. But securing cloud and hybrid environments is usually the work of a security team, not the database administrator, so it only suits a database administrator who also wants to protect the databases they run and moves toward security.",
+      "after": [
+        "AZ-104"
+      ],
+      "caution": "firm",
+      "advice": "SC-500 is about securing Azure resources, and it is hard to secure something you do not understand, so Azure administration comes first. Going straight to SC-500 is possible, but not recommended."
     },
     {
       "pair": "AZ-120 → SC-500",
@@ -1528,7 +1454,12 @@
       "to": "cloud-and-ai-security-engineer-associate",
       "tier": "related",
       "interest": "securing virtual desktops",
-      "text": "This link is a stretch. AZ-140 covers Azure Virtual Desktop, which runs on virtual machines with Azure Bastion, Azure Firewall and Private Link, and SC-500 covers securing those same services. But Azure Virtual Desktop is usually a specific role in an organization, and security is handled elsewhere, by a security team, so it only suits a virtual desktop administrator who also wants to protect the environment."
+      "text": "This link is a stretch. AZ-140 covers Azure Virtual Desktop, which runs on virtual machines with Azure Bastion, Azure Firewall and Private Link, and SC-500 covers securing those same services. But Azure Virtual Desktop is usually a specific role in an organization, and security is handled elsewhere, by a security team, so it only suits a virtual desktop administrator who also wants to protect the environment.",
+      "after": [
+        "AZ-104"
+      ],
+      "caution": "firm",
+      "advice": "SC-500 is about securing Azure resources, and it is hard to secure something you do not understand, so Azure administration comes first. Going straight to SC-500 is possible, but not recommended."
     },
     {
       "pair": "AI-500 → SC-500",
@@ -1536,7 +1467,12 @@
       "to": "cloud-and-ai-security-engineer-associate",
       "tier": "related",
       "interest": "securing AI apps",
-      "text": "AI-500 and SC-500 both cover Foundry, Azure API Management, Azure Functions and Key Vault. AI-500 is about designing and building multi-agent AI systems on those services, and SC-500 is about securing them, so it suits someone who builds AI solutions and wants to protect them. An Expert exam leading to an Associate exam is a weaker connection than a step up."
+      "text": "AI-500 and SC-500 both cover Foundry, Azure API Management, Azure Functions and Key Vault. AI-500 is about designing and building multi-agent AI systems on those services, and SC-500 is about securing them, so it suits someone who builds AI solutions and wants to protect them. An Expert exam leading to an Associate exam is a weaker connection than a step up.",
+      "after": [
+        "AZ-104"
+      ],
+      "caution": "firm",
+      "advice": "SC-500 is about securing Azure resources, and it is hard to secure something you do not understand, so Azure administration comes first. Going straight to SC-500 is possible, but not recommended."
     },
     {
       "pair": "MD-102 → SC-200",
@@ -1544,7 +1480,8 @@
       "to": "security-operations-analyst",
       "tier": "related",
       "interest": "endpoint security operations",
-      "text": "MD-102 is about managing devices with Microsoft Intune, including Microsoft Defender for Endpoint. SC-200 is about responding to incidents and hunting threats with Microsoft Defender XDR, Defender for Endpoint, Security Copilot and KQL, so it suits an endpoint administrator who wants to work on the security side."
+      "text": "MD-102 is about managing devices with Microsoft Intune, including Microsoft Defender for Endpoint. SC-200 is about engineering and running the SOC systems (Microsoft Defender XDR, Defender for Endpoint, Microsoft Sentinel, Security Copilot and KQL), so it suits an endpoint administrator who wants to work on the security side. The link works both ways: someone who configures Defender for Endpoint in a SOC (device groups, policies, attack surface reduction rules) gains from knowing how devices are managed with Intune.",
+      "mutual": true
     },
     {
       "pair": "AZ-802 → MD-102",
@@ -1552,7 +1489,7 @@
       "to": "modern-desktop",
       "tier": "related",
       "interest": "Windows administration: servers and endpoints",
-      "text": "AZ-802 covers Windows Server administration and MD-102 covers Windows endpoints, and both use Group Policy, BitLocker, Windows LAPS and PowerShell. If you administer Windows servers, MD-102 extends the same skills to the devices."
+      "text": "AZ-802 covers Windows Server administration and MD-102 covers Windows endpoints, and both use Group Policy, BitLocker, Windows LAPS and PowerShell. A server administrator has more reason to go to Intune than the other way around, so this link is one-way: if you administer Windows servers, MD-102 extends the same skills to the devices in the cloud-managed tenant."
     },
     {
       "pair": "AZ-140 → SC-300",
@@ -1568,15 +1505,8 @@
       "to": "security-operations-analyst",
       "tier": "related",
       "interest": "securing Microsoft 365",
-      "text": "AB-650 covers configuring, securing and governing Microsoft 365 tenants and their AI services. SC-200 goes into incident response and threat hunting with Microsoft Defender XDR, Defender for Office 365 and Microsoft Purview, which both guides mention."
-    },
-    {
-      "pair": "MS-700 → SC-200",
-      "from": "m365-teams-administrator-associate",
-      "to": "security-operations-analyst",
-      "tier": "related",
-      "interest": "Teams and Microsoft 365 security",
-      "text": "MS-700 is about managing Teams collaboration in Microsoft 365. SC-200 covers responding to incidents with Defender for Office 365, Microsoft Purview and Microsoft Graph, which both guides mention, so it suits a Teams administrator who wants to work on the security side."
+      "text": "AB-650 covers configuring, securing and governing Microsoft 365 tenants and their AI services. SC-200 covers the SOC systems that watch those tenants (Microsoft Defender XDR, Defender for Office 365, Microsoft Purview and Sentinel), which both guides mention. The link works both ways: a Microsoft 365 administrator learns how the tenant is monitored and defended, and someone who engineers the SOC systems learns what is being protected.",
+      "mutual": true
     },
     {
       "pair": "AB-900 → SC-900",
@@ -1642,6 +1572,14 @@
       "tier": "related",
       "interest": "general Azure architecture",
       "text": "AZ-120 is the most design-heavy exam of the Azure Infrastructure column, and AZ-305 is the architect step: designing identity, governance, data, business continuity and infrastructure solutions across Azure. The two share the design skills, but AZ-305 is general Azure architecture and AZ-120 is one workload, SAP. AZ-305 is an Expert exam, so the AZ-104 certification comes first."
+    },
+    {
+      "pair": "AZ-104 → SC-300",
+      "from": "azure-administrator",
+      "to": "identity-and-access-administrator",
+      "tier": "related",
+      "interest": "identity in Azure",
+      "text": "AZ-104 has a fairly large identity component: its first part, Manage Azure identities and governance, is 15 of its 82 skills (20-25% of the weight), with users and groups, licenses in Microsoft Entra ID and access assignments. SC-300 is the exam where identity and access is the whole subject, so it suits an Azure administrator who wants to go deeper into identity."
     }
   ]
 }

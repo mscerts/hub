@@ -105,7 +105,10 @@
       "name": "Azure Container Instances"
     },
     {
-      "name": "Azure Container Apps"
+      "name": "Azure Container Apps",
+      "aliases": [
+        "Container Apps"
+      ]
     },
     {
       "name": "Azure Container Registry",
@@ -192,7 +195,10 @@
       "name": "Azure Recovery Services Vault"
     },
     {
-      "name": "Azure Site Recovery"
+      "name": "Azure Site Recovery",
+      "aliases": [
+        "Site Recovery"
+      ]
     },
     {
       "name": "Azure Storage Explorer"
@@ -203,7 +209,9 @@
     {
       "name": "Azure Virtual Network",
       "aliases": [
-        "Azure virtual network"
+        "Azure virtual network",
+        "Virtual Network",
+        "VNet"
       ]
     },
     {
@@ -252,7 +260,10 @@
       "name": "Azure NAT Gateway"
     },
     {
-      "name": "Azure Network Watcher"
+      "name": "Azure Network Watcher",
+      "aliases": [
+        "Network Watcher"
+      ]
     },
     {
       "name": "Azure Route Server"
@@ -390,7 +401,10 @@
       "name": "Microsoft Foundry SDK"
     },
     {
-      "name": "Microsoft Agent Framework"
+      "name": "Microsoft Agent Framework",
+      "aliases": [
+        "Agent Framework"
+      ]
     },
     {
       "name": "Microsoft Fabric",
@@ -482,7 +496,9 @@
         "GitHub Advanced Security GHAS",
         "GitHub Secret Protection",
         "GitHub Security Suites",
-        "GHAS"
+        "GHAS",
+        "Secret Protection",
+        "Code Security"
       ]
     },
     {
@@ -552,10 +568,17 @@
       ]
     },
     {
-      "name": "Windows Defender Application Control"
+      "name": "Windows Defender Application Control",
+      "aliases": [
+        "App Control for Business",
+        "Application Control for Windows"
+      ]
     },
     {
-      "name": "Windows Defender Credential Guard"
+      "name": "Windows Defender Credential Guard",
+      "aliases": [
+        "Credential Guard"
+      ]
     },
     {
       "name": "Windows Defender Firewall",
@@ -943,10 +966,16 @@
       "name": "Dynamics 365 Sales"
     },
     {
-      "name": "Dynamics 365 Customer Service"
+      "name": "Dynamics 365 Customer Service",
+      "aliases": [
+        "Customer Service"
+      ]
     },
     {
-      "name": "Dynamics 365 Customer Insights"
+      "name": "Dynamics 365 Customer Insights",
+      "aliases": [
+        "Customer Insights"
+      ]
     },
     {
       "name": "Dynamics 365 Contact Center",
@@ -1058,7 +1087,10 @@
       "name": "Power Query"
     },
     {
-      "name": "Microsoft Agent 365"
+      "name": "Microsoft Agent 365",
+      "aliases": [
+        "Agent 365"
+      ]
     },
     {
       "name": "Work IQ"
@@ -1085,7 +1117,10 @@
       "name": "Microsoft Threat Intelligence"
     },
     {
-      "name": "Microsoft Service Trust Portal"
+      "name": "Microsoft Service Trust Portal",
+      "aliases": [
+        "Service Trust Portal"
+      ]
     },
     {
       "name": "Office Deployment Tool"
@@ -1114,7 +1149,8 @@
     {
       "name": "Azure AI Document Intelligence",
       "aliases": [
-        "Azure Document Intelligence"
+        "Azure Document Intelligence",
+        "Document Intelligence"
       ]
     },
     {
@@ -1172,6 +1208,261 @@
       "only": [
         "GH"
       ]
+    },
+    {
+      "name": "Eventstream"
+    },
+    {
+      "name": "Eventhouse"
+    },
+    {
+      "name": "Lakehouse"
+    },
+    {
+      "name": "Dataflow Gen2",
+      "aliases": [
+        "Dataflows Gen2"
+      ]
+    },
+    {
+      "name": "Real-Time Intelligence"
+    },
+    {
+      "name": "Apache Airflow"
+    },
+    {
+      "name": "Direct Lake",
+      "aliases": [
+        "DirectLake"
+      ]
+    },
+    {
+      "name": "Unity Catalog"
+    },
+    {
+      "name": "Delta Sharing"
+    },
+    {
+      "name": "Lakeflow",
+      "aliases": [
+        "Lakeflow Connect",
+        "Lakeflow Jobs",
+        "Lakeflow Declarative Pipelines",
+        "Declarative Pipelines"
+      ]
+    },
+    {
+      "name": "Auto Loader"
+    },
+    {
+      "name": "Photon"
+    },
+    {
+      "name": "Declarative Automation Bundles"
+    },
+    {
+      "name": "Storage Spaces Direct"
+    },
+    {
+      "name": "Storage Replica"
+    },
+    {
+      "name": "Storage Spaces"
+    },
+    {
+      "name": "Operator Connect"
+    },
+    {
+      "name": "Direct Routing"
+    },
+    {
+      "name": "Calling Plan",
+      "aliases": [
+        "Calling Plans"
+      ]
+    },
+    {
+      "name": "Audio Conferencing"
+    },
+    {
+      "name": "Cloud Voicemail"
+    },
+    {
+      "name": "Cloud Video Interop"
+    },
+    {
+      "name": "Shared Calling"
+    },
+    {
+      "name": "Call Analytics"
+    },
+    {
+      "name": "Communication Compliance"
+    },
+    {
+      "name": "Cloud Security Explorer"
+    },
+    {
+      "name": "Advanced Hunting"
+    },
+    {
+      "name": "Identity Secure Score"
+    },
+    {
+      "name": "Security Store"
+    },
+    {
+      "name": "Global Secure Access"
+    },
+    {
+      "name": "Application Proxy"
+    },
+    {
+      "name": "Endpoint Privilege Management"
+    },
+    {
+      "name": "Endpoint Analytics"
+    },
+    {
+      "name": "Remote Help"
+    },
+    {
+      "name": "Universal Print"
+    },
+    {
+      "name": "Apple Business Manager"
+    },
+    {
+      "name": "Managed Google Play"
+    },
+    {
+      "name": "Samsung Knox Mobile Enrollment"
+    },
+    {
+      "name": "Code Scanning"
+    },
+    {
+      "name": "Dependency Review"
+    },
+    {
+      "name": "Push Protection"
+    },
+    {
+      "name": "GitLab"
+    },
+    {
+      "name": "Postman"
+    },
+    {
+      "name": "Hugging Face Transformers"
+    },
+    {
+      "name": "LangChain"
+    },
+    {
+      "name": "LangGraph"
+    },
+    {
+      "name": "OpenTelemetry"
+    },
+    {
+      "name": "Agent Kit"
+    },
+    {
+      "name": "Lifecycle Services"
+    },
+    {
+      "name": "Planning Optimization"
+    },
+    {
+      "name": "Customer Voice"
+    },
+    {
+      "name": "Sales Development Agent"
+    },
+    {
+      "name": "Sales Qualification Agent"
+    },
+    {
+      "name": "Sales Research Agent"
+    },
+    {
+      "name": "Sales Opportunity Agent"
+    },
+    {
+      "name": "Case Management Agent"
+    },
+    {
+      "name": "Gateway Load Balancer"
+    },
+    {
+      "name": "Accelerated Networking"
+    },
+    {
+      "name": "Performance Monitor"
+    },
+    {
+      "name": "Catalog Explorer"
+    },
+    {
+      "name": "Town Hall"
+    },
+    {
+      "name": "Survivable Branch Appliance",
+      "aliases": [
+        "Survivable Branch Appliances"
+      ]
+    },
+    {
+      "name": "Network Assessment Tool"
+    },
+    {
+      "name": "Enterprise Content Delivery Network"
+    },
+    {
+      "name": "Enterprise App Catalog"
+    },
+    {
+      "name": "Message Encryption"
+    },
+    {
+      "name": "Advanced Message Encryption"
+    },
+    {
+      "name": "Data Lifecycle Management"
+    },
+    {
+      "name": "IdFix"
+    },
+    {
+      "name": "Team Foundation Version Control"
+    },
+    {
+      "name": "Secure Score"
+    },
+    {
+      "name": "Private Endpoint",
+      "aliases": [
+        "Private Endpoints"
+      ]
+    },
+    {
+      "name": "Researcher",
+      "only": [
+        "AB-"
+      ]
+    },
+    {
+      "name": "Analyst",
+      "only": [
+        "AB-"
+      ]
+    },
+    {
+      "name": "Genie One",
+      "only": [
+        "DP-"
+      ]
     }
   ],
   "technologies": [
@@ -1179,7 +1470,10 @@
       "name": "DNS"
     },
     {
-      "name": "DHCP"
+      "name": "DHCP",
+      "aliases": [
+        "Dynamic Host Configuration Protocol"
+      ]
     },
     {
       "name": "TLS",
@@ -1219,7 +1513,9 @@
       "name": "REST",
       "aliases": [
         "REST APIs",
-        "RESTful Web APIs"
+        "RESTful Web APIs",
+        "Representational State Transfer",
+        "RESTful"
       ]
     },
     {
@@ -1241,7 +1537,10 @@
       ]
     },
     {
-      "name": "RAG"
+      "name": "RAG",
+      "aliases": [
+        "Retrieval-Augmented Generation"
+      ]
     },
     {
       "name": "ALM"
@@ -1259,7 +1558,10 @@
       "name": "Zero Trust"
     },
     {
-      "name": "DLP"
+      "name": "DLP",
+      "aliases": [
+        "Data Loss Prevention"
+      ]
     },
     {
       "name": "Responsible AI"
@@ -1283,7 +1585,10 @@
       "name": "Linux"
     },
     {
-      "name": "SQL"
+      "name": "SQL",
+      "aliases": [
+        "Structured Query Language"
+      ]
     },
     {
       "name": "T-SQL"
@@ -1298,7 +1603,10 @@
       ]
     },
     {
-      "name": "Azure Well-Architected Framework"
+      "name": "Azure Well-Architected Framework",
+      "aliases": [
+        "Well-Architected Framework"
+      ]
     },
     {
       "name": "SAML"
@@ -1325,7 +1633,8 @@
     {
       "name": "NSG",
       "aliases": [
-        "NSGs"
+        "NSGs",
+        "Network Security Groups"
       ]
     },
     {
@@ -1352,7 +1661,10 @@
       ]
     },
     {
-      "name": "SBOM"
+      "name": "SBOM",
+      "aliases": [
+        "SBOMs"
+      ]
     },
     {
       "name": "SIEM"
@@ -1444,6 +1756,215 @@
     },
     {
       "name": "KEDA"
+    },
+    {
+      "name": "Delta Lake",
+      "aliases": [
+        "Delta"
+      ],
+      "only": [
+        "DP-"
+      ]
+    },
+    {
+      "name": "Apache Iceberg",
+      "aliases": [
+        "Iceberg"
+      ]
+    },
+    {
+      "name": "PySpark"
+    },
+    {
+      "name": "Always Encrypted"
+    },
+    {
+      "name": "Dynamic Data Masking"
+    },
+    {
+      "name": "Query Store"
+    },
+    {
+      "name": "Extended Events"
+    },
+    {
+      "name": "Resource Governor"
+    },
+    {
+      "name": "Always On"
+    },
+    {
+      "name": "Intelligent Insights",
+      "only": [
+        "DP-"
+      ]
+    },
+    {
+      "name": "Request Units",
+      "aliases": [
+        "RUs",
+        "Request Unit"
+      ]
+    },
+    {
+      "name": "DiskANN"
+    },
+    {
+      "name": "NoSQL"
+    },
+    {
+      "name": "GraphQL"
+    },
+    {
+      "name": "OData"
+    },
+    {
+      "name": "Markdown"
+    },
+    {
+      "name": "Mermaid"
+    },
+    {
+      "name": "ASG",
+      "aliases": [
+        "ASGs",
+        "Application Security Groups"
+      ]
+    },
+    {
+      "name": "QoS",
+      "aliases": [
+        "Quality of Service"
+      ]
+    },
+    {
+      "name": "BFD",
+      "aliases": [
+        "Bidirectional Forwarding Detection"
+      ]
+    },
+    {
+      "name": "RDMA",
+      "aliases": [
+        "Remote Direct Memory Access"
+      ]
+    },
+    {
+      "name": "TPM",
+      "aliases": [
+        "Trusted Platform Module"
+      ]
+    },
+    {
+      "name": "Kerberos"
+    },
+    {
+      "name": "FIDO2"
+    },
+    {
+      "name": "IoT",
+      "aliases": [
+        "Internet of Things"
+      ]
+    },
+    {
+      "name": "DevSecOps"
+    },
+    {
+      "name": "MLOps"
+    },
+    {
+      "name": "GenAIOps"
+    },
+    {
+      "name": "SemVer"
+    },
+    {
+      "name": "CalVer"
+    },
+    {
+      "name": "A2A",
+      "aliases": [
+        "Agent2Agent"
+      ]
+    },
+    {
+      "name": "X++"
+    },
+    {
+      "name": "Cloud Adoption Framework",
+      "aliases": [
+        "Cloud Adoption Framework for Azure"
+      ]
+    },
+    {
+      "name": "PaaS"
+    },
+    {
+      "name": "IaaS"
+    },
+    {
+      "name": "SaaS"
+    },
+    {
+      "name": "UDR",
+      "aliases": [
+        "UDRs"
+      ]
+    },
+    {
+      "name": "DMV",
+      "aliases": [
+        "DMVs"
+      ]
+    },
+    {
+      "name": "DDoS"
+    },
+    {
+      "name": "LLM",
+      "aliases": [
+        "LLMs"
+      ]
+    },
+    {
+      "name": "PAT",
+      "aliases": [
+        "PATs"
+      ]
+    },
+    {
+      "name": "Parquet"
+    },
+    {
+      "name": "Win32"
+    },
+    {
+      "name": "Android"
+    },
+    {
+      "name": "MAM",
+      "aliases": [
+        "Mobile Application Management"
+      ]
+    },
+    {
+      "name": "Managed Identity",
+      "aliases": [
+        "Managed Identities"
+      ]
+    },
+    {
+      "name": "Change Tracking"
+    },
+    {
+      "name": "Query Performance Insight"
+    },
+    {
+      "name": "Structured Streaming",
+      "only": [
+        "DP-"
+      ]
     }
   ],
   "ignore": [
