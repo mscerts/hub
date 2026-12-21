@@ -11,6 +11,7 @@ import {
   buildNextStepTabs,
   buildPrerequisiteGroups,
   combinedLabels,
+  foldOptional,
   heldWithImplied,
   idFromHash,
   isRedundantFundamentals,
@@ -252,6 +253,61 @@ test("a result that recommends an exam behind an area's gateway recommends the g
     resultStages(roadmap.results["r-azure-network"], roadmap.nextSteps)[0]
       .label,
     "Take these in order",
+  );
+});
+
+test("a combined result folds its optional steps from level 3 on into a compact list", () => {
+  const merged = merge(["r-next-az-104", "r-next-sc-300"]);
+  // the merged exams keep their level
+  assert.equal(merged.exams.find((exam) => exam.code === "AZ-305").level, 1);
+  const optional = merged.exams.filter((exam) => exam.role === "optional");
+  assert.ok(optional.length >= 8);
+  const { cards, more } = foldOptional(optional, roadmap.nextSteps, [
+    "AZ-104",
+    "SC-300",
+  ]);
+  assert.deepEqual(cards, []);
+  assert.equal(more.length, optional.length);
+  assert.ok(more.every((step) => step.level >= 3));
+  assert.equal(
+    more.find((step) => step.exam === "AZ-700").interest,
+    "networking",
+  );
+  // ordered by level; a step without an interest names its level; an exam without a level stays a card
+  const steps = {
+    "AA-100": {
+      level: 3,
+      label: "Fits your interest",
+      exams: ["AA-300"],
+      steps: [{ exam: "AA-300", text: "x", interest: "testing" }],
+      after: [
+        {
+          level: 4,
+          label: "Adjacent",
+          exams: ["AA-400"],
+          steps: [{ exam: "AA-400", text: "x" }],
+        },
+      ],
+    },
+  };
+  assert.deepEqual(
+    foldOptional(
+      [
+        { code: "AA-400", level: 4 },
+        { code: "AA-200", level: 2 },
+        { code: "AA-300", level: 3 },
+        { code: "AA-500" },
+      ],
+      steps,
+      ["AA-100"],
+    ),
+    {
+      cards: ["AA-200", "AA-500"],
+      more: [
+        { exam: "AA-300", level: 3, interest: "testing" },
+        { exam: "AA-400", level: 4, levelName: "Adjacent" },
+      ],
+    },
   );
 });
 
@@ -948,7 +1004,7 @@ test("the combined result is labelled for what it is: selections, next exams, wh
     roadmap.steps["certified-gh"].answers.map((answer) => answer.next),
   );
   assert.equal(github.promoted, true);
-  assert.deepEqual(github.exams, [{ code: "AZ-401", role: "start" }]);
+  assert.deepEqual(github.exams, [{ code: "AZ-401", level: 3, role: "start" }]);
   assert.equal(combinedLabels(github, 1).core, "Another exam to consider");
   assert.equal(combinedLabels(github, 2).core, "More exams to consider");
   // everything held: the result says so and offers another area
@@ -1591,7 +1647,7 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
   );
   assert.deepEqual(
     security.exams.filter((e) => e.role === "start"),
-    [{ code: "SC-100", role: "start" }],
+    [{ code: "SC-100", level: 1, role: "start" }],
   );
 
   // the planner produces a sound recommendation for any combination of held certifications

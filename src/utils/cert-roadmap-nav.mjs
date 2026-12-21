@@ -261,7 +261,7 @@ function remainingStages(entry, wanted) {
  * @param {Map<string, { title: string, summary: string, heldExam?: string, exams: { code: string, role: string, level?: number }[], link?: { label: string, href: string }, next?: { label: string, to: string } }>} specsById
  * @param {{ visitedSteps?: string[], nextSteps?: NextSteps, tiers?: ExamTiers, prereqs?: Prerequisites }} [context]
  *   the steps the visitor has been through, and the data the rules read
- * @returns {{ items: { id: string, title: string, summary: string, codes: string[] }[], exams: { code: string, role: string }[], heldCodes: Set<string>, promoted: boolean, links: { label: string, href: string }[], jumps: { label: string, to: string }[] }}
+ * @returns {{ items: { id: string, title: string, summary: string, codes: string[] }[], exams: { code: string, role: string, level?: number }[], heldCodes: Set<string>, promoted: boolean, links: { label: string, href: string }[], jumps: { label: string, to: string }[] }}
  *   `heldCodes` are the exams the visitor holds, the implied ones included
  */
 export function mergeResultSpecs(
@@ -353,6 +353,7 @@ export function mergeResultSpecs(
   );
   let exams = [...rolesByCode].map(([code, roles]) => ({
     code,
+    ...(levels.has(code) ? { level: levels.get(code) } : {}),
     role:
       anyDirect && levels.has(code)
         ? levels.get(code) <= 2
@@ -552,6 +553,54 @@ export function buildPrerequisiteGroups(
     });
   }
   return groups;
+}
+
+/** The level from which an optional step of a combined result folds into "More options" (3 "Fits your interest"). */
+export const FOLD_LEVEL = 3;
+
+/**
+ * The optional exams of a combined result, split for showing: those below FOLD_LEVEL (or without a level, as in
+ * a hand-written result) stay cards, and the rest fold into a compact "More options" list, ordered by level, each
+ * with the interest it is for (from the first held exam whose next steps list it) or else its level's name.
+ * @param {{ code: string, level?: number }[]} optional
+ * @param {Record<string, { level?: number, label?: string, steps?: { exam: string, interest?: string }[], after?: { level?: number, label?: string, steps?: { exam: string, interest?: string }[] }[] }>} nextStepsMap
+ * @param {Iterable<string>} held the exams the visitor holds, in the order they chose them
+ * @returns {{ cards: string[], more: { exam: string, level: number, interest?: string, levelName?: string }[] }}
+ */
+export function foldOptional(optional, nextStepsMap, held = []) {
+  const heldList = [...held];
+  const levelNames = new Map();
+  for (const entry of Object.values(nextStepsMap ?? {}))
+    for (const stage of [entry, ...(entry.after ?? [])])
+      if (stage.level && stage.label && !levelNames.has(stage.level))
+        levelNames.set(stage.level, stage.label);
+  const interestOf = (code) => {
+    for (const from of heldList) {
+      const entry = nextStepsMap?.[from];
+      const step = [entry, ...(entry?.after ?? [])]
+        .flatMap((stage) => stage?.steps ?? [])
+        .find((item) => item.exam === code && item.interest);
+      if (step) return step.interest;
+    }
+    return undefined;
+  };
+  const cards = [];
+  const more = [];
+  for (const exam of optional) {
+    if (!exam.level || exam.level < FOLD_LEVEL) {
+      cards.push(exam.code);
+      continue;
+    }
+    const interest = interestOf(exam.code);
+    const levelName = levelNames.get(exam.level);
+    more.push({
+      exam: exam.code,
+      level: exam.level,
+      ...(interest ? { interest } : levelName ? { levelName } : {}),
+    });
+  }
+  more.sort((a, b) => a.level - b.level);
+  return { cards, more };
 }
 
 /**

@@ -16,6 +16,7 @@ import { certPosterOverlay } from "../../src/data_files/cert-poster-overlay.mjs"
 import {
   certsForExams,
   chipState,
+  foldStages,
   cleanDate,
   cleanOrder,
   cleanTargets,
@@ -1253,4 +1254,32 @@ test("the prerequisites dropdown says whether one or all of them are needed, and
     "This certification must be active for you to earn this certification.",
   );
   assert.equal(prerequisiteNote(1, true), prerequisiteNote(1, false));
+});
+
+test("a section's stages from level 3 on fold into More options, unless nothing would be left open", () => {
+  const stage = (level, slugs) => ({
+    label: `L${level}`,
+    level,
+    direct: level <= 2,
+    slugs,
+  });
+  const folded = foldStages([
+    stage(1, ["a"]),
+    stage(3, ["b", "c"]),
+    stage(4, ["c", "d"]),
+  ]);
+  assert.deepEqual(
+    folded.open.map((s) => s.level),
+    [1],
+  );
+  assert.deepEqual(
+    folded.more.map((s) => s.level),
+    [3, 4],
+  );
+  assert.equal(folded.count, 3);
+  // a section whose best step is level 3 keeps everything open
+  const open = foldStages([stage(3, ["b"]), stage(5, ["e"])]);
+  assert.equal(open.more.length, 0);
+  assert.equal(open.open.length, 2);
+  assert.equal(open.count, 0);
 });

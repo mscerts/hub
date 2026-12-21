@@ -4,6 +4,8 @@
 // Pure: the page's script builds the model below from the tiles and calls these; the tests call them
 // directly (tests/scripts/cert-poster-plan.test.mjs).
 
+import { FOLD_LEVEL } from "./cert-roadmap-nav.mjs";
+
 /**
  * @typedef {object} PlanCert one certification of the poster, as the page knows it
  * @property {string} slug
@@ -312,6 +314,23 @@ export function planPath({ certs, nextSteps, plan, held, shown = () => true }) {
     }
   }
   return { sections, suggested, edges };
+}
+
+/**
+ * The stages of one "After ..." section of the panel, split for showing: when the section has a stage below
+ * FOLD_LEVEL (a next step or a strong follow-on), the stages from FOLD_LEVEL on ("Fits your interest",
+ * "Adjacent", "Stretch or too early") fold into a closed "More options" box, counted by certification; a
+ * section with nothing below FOLD_LEVEL keeps every stage open, so it never shows only a closed box.
+ * @param {NextGroup[]} stages
+ * @returns {{ open: NextGroup[], more: NextGroup[], count: number }}
+ */
+export function foldStages(stages) {
+  const folds = (stage) => (stage.level ?? 0) >= FOLD_LEVEL;
+  if (!stages.some((stage) => !folds(stage)))
+    return { open: stages, more: [], count: 0 };
+  const more = stages.filter(folds);
+  const count = new Set(more.flatMap((stage) => stage.slugs)).size;
+  return { open: stages.filter((stage) => !folds(stage)), more, count };
 }
 
 /**

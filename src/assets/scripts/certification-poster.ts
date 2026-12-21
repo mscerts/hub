@@ -9,6 +9,7 @@ import {
   cleanOrder,
   cleanTargets,
   examBadges,
+  foldStages,
   levelOf,
   orderWarnings,
   planProgress,
@@ -208,6 +209,8 @@ function setUpPoster(root: HTMLElement) {
     mentioned?: string[];
   };
   type PathEdge = { from: string; to: string; next: boolean };
+  // The "After ..." sections whose "More options" box the visitor opened, kept across redraws.
+  const openMore = new Set<string>();
   const nextSteps: Record<string, NextGroup[]> = JSON.parse(
     root.dataset.nextSteps ?? "{}",
   );
@@ -1266,7 +1269,25 @@ function setUpPoster(root: HTMLElement) {
           names.textContent = sources.map((tile) => nameOf(tile)).join(" + ");
           block.append(heading, names);
         }
-        block.append(...section.stages.map(renderStage));
+        // levels 3 to 5 fold into "More options", which stays open across redraws once opened
+        const { open, more, count } = foldStages(section.stages);
+        block.append(...open.map(renderStage));
+        if (more.length) {
+          const key = section.sources.join("+");
+          const box = document.createElement("details");
+          box.className = "cert-next-more";
+          box.dataset.draftNextMore = key;
+          box.open = openMore.has(key);
+          box.addEventListener("toggle", () => {
+            if (box.open) openMore.add(key);
+            else openMore.delete(key);
+          });
+          const summary = document.createElement("summary");
+          summary.className = "cert-next-label";
+          summary.textContent = `More options (${count})`;
+          box.append(summary, ...more.map(renderStage));
+          block.append(box);
+        }
         return block;
       }),
     );
@@ -3526,6 +3547,10 @@ function setUpPoster(root: HTMLElement) {
         ? ""
         : (nextBlock.querySelector("[data-draft-next-groups]")?.innerHTML ??
           "");
+    // the printed poster and the downloads show "More options" opened
+    printPlan
+      .querySelectorAll<HTMLDetailsElement>("[data-print-plan-next] details")
+      .forEach((box) => (box.open = true));
     printPlan.querySelector<HTMLElement>(
       "[data-print-plan-next-block]",
     )!.hidden = nextBlock.hidden;

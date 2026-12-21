@@ -831,6 +831,25 @@ const notesOf = (
     font-weight: 700;
     color: var(--color-card-foreground, inherit);
   }
+  .roadmap :global(.roadmap-more > summary) {
+    cursor: pointer;
+  }
+  .roadmap :global(.roadmap-more-list) {
+    margin: 0.25rem 0 0.75rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--color-muted-foreground, inherit);
+  }
+  .roadmap :global(.roadmap-more-list a) {
+    text-decoration: none;
+  }
+  .roadmap :global(.roadmap-more-list a:hover) {
+    text-decoration: underline;
+  }
   .roadmap :global(.roadmap-step-interest) {
     font-style: italic;
   }
@@ -890,6 +909,7 @@ const notesOf = (
     buildNextStepTabs,
     buildPrerequisiteGroups,
     combinedLabels,
+    foldOptional,
     idFromHash,
     mergeResultSpecs,
     nextWizardState,
@@ -1248,9 +1268,15 @@ const notesOf = (
       const tabJumpSteps = new Set(
         nextTabs.map((t) => t.to?.step).filter(Boolean),
       );
-      const optionalCodes = merged.exams
-        .filter((e) => e.role === "optional" && !shownElsewhere.has(e.code))
-        .map((e) => e.code);
+      // the optional exams below "Fits your interest" stay cards; the rest fold into "More options"
+      const folded = foldOptional(
+        merged.exams.filter(
+          (e) => e.role === "optional" && !shownElsewhere.has(e.code),
+        ),
+        nextStepsData,
+        merged.heldCodes,
+      );
+      const optionalCodes = folded.cards;
       const labels = combinedLabels(merged, coreCodes.length);
       const titleEl = combinedPanel.querySelector<HTMLElement>(
         "[data-combined-title]",
@@ -1348,6 +1374,45 @@ const notesOf = (
               "optional",
             ),
           );
+
+        // A compact list, closed until opened: each exam with its name and the interest it is for.
+        if (folded.more.length > 0) {
+          const more = document.createElement("details");
+          more.className = "roadmap-stage roadmap-more";
+          more.dataset.roadmapMore = "";
+          const summary = document.createElement("summary");
+          summary.className = "roadmap-stage-label";
+          summary.textContent = `More options (${folded.more.length})`;
+          const lead = document.createElement("p");
+          lead.className = "roadmap-next-summary";
+          lead.textContent =
+            "Exams that fit a particular interest or sit beside your path, if one of them is where you want to go.";
+          const list = document.createElement("ul");
+          list.className = "roadmap-more-list";
+          for (const step of folded.more) {
+            const card = examCardTemplates.get(step.exam);
+            const item = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = card?.getAttribute("href") ?? "#";
+            link.className = "roadmap-step-note-code";
+            link.textContent = step.exam;
+            item.append(link);
+            const name = card?.dataset.examName;
+            if (name) item.append(` ${name}`);
+            const why = step.interest
+              ? `Interest: ${step.interest}.`
+              : step.levelName;
+            if (why) {
+              const tag = document.createElement("span");
+              tag.className = "roadmap-step-interest";
+              tag.textContent = ` · ${why}`;
+              item.append(tag);
+            }
+            list.appendChild(item);
+          }
+          more.append(summary, lead, list);
+          stageNodes.push(more);
+        }
 
         if (nextTabs.length > 0) {
           const hasMultipleTabs = nextTabs.length > 1;
