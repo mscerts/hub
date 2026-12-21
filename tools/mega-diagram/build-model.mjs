@@ -1145,6 +1145,13 @@ const edges = [...edgeMap.values()];
       }
       rest.push(line);
     }
+    // The Microsoft Office Specialist guides name the app only in passing ("Import Word document
+    // outlines" in the PowerPoint guide), so products.json lists the app each exam is about instead.
+    const own = vocab.examProducts?.[code];
+    if (own) {
+      const skills = ls.filter((l) => l.startsWith("- ")).length;
+      found.products = new Map(own.map((name) => [name, skills]));
+    }
     perExam.set(code, found);
     for (const line of rest) {
       const words = line

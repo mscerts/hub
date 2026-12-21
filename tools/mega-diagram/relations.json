@@ -908,26 +908,16 @@
       "from": "github-copilot",
       "to": "github-advanced-security",
       "tier": "related",
-      "interest": "",
-      "text": "Related to GH-300, at the same level. Pair GitHub Copilot with GitHub Actions automation (GH-200), GitHub Advanced Security (GH-500) or GitHub Enterprise administration (GH-100).",
-      "mutual": true
+      "interest": "GitHub Advanced Security",
+      "text": "GH-500 is about securing code, secrets and dependencies with GitHub Advanced Security, which is worth adding after GitHub Copilot: GH-300 covers what Copilot suggests and its safeguards, and GH-500 covers how the code and its dependencies are scanned and protected. This link only goes this way: GH-500 does not lead back to GH-300."
     },
     {
-      "pair": "GH-500 → GH-600",
-      "from": "github-advanced-security",
-      "to": "agentic-ai-developer",
+      "pair": "GH-600 → GH-500",
+      "from": "agentic-ai-developer",
+      "to": "github-advanced-security",
       "tier": "related",
-      "interest": "",
-      "text": "Related to GH-500, at the same level. AI-assisted coding with GitHub Copilot (GH-300) or supervising AI coding agents (GH-600).",
-      "mutual": true
-    },
-    {
-      "pair": "GH-500 → GH-700",
-      "from": "github-advanced-security",
-      "to": "agentic-ai-business-professional",
-      "tier": "related",
-      "interest": "",
-      "text": "Related to GH-500, at the same level. Agentic AI workflows on GitHub for product, program and project managers (no coding required)."
+      "interest": "GitHub Advanced Security",
+      "text": "GH-500 is about securing code, secrets and dependencies with GitHub Advanced Security, which is worth adding after GH-600: AI agents write and change code, and GH-500 covers how the code and its dependencies are scanned, protected and remediated. This link only goes this way: GH-500 does not lead back to GH-600."
     },
     {
       "pair": "MB-230 → AB-100",
