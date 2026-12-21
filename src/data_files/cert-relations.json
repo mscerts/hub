@@ -487,8 +487,7 @@
       "level": 3,
       "interest": "low-code and pro-code on the Power Platform",
       "text": "AB-400 extends the Power Platform with code, and AB-410 builds apps and flows with its low-code tools. A developer usually extends what low-code builders have made, so knowing how those apps and flows are built helps; and an app maker who wants to go further with plug-ins, custom connectors, APIs and custom components goes to AB-400, a common move from maker to developer.",
-      "mutual": true,
-      "reverseLevel": 3
+      "mutual": true
     },
     {
       "pair": "AB-400 → AB-620",
@@ -1337,7 +1336,7 @@
       "text": "With the Associate certification, the Excel Expert exam (MO-211) is one of the two that earn Microsoft Office Specialist: Expert (Microsoft 365 Apps). It covers advanced Excel: lookups, what-if analysis, data validation, PivotTables and PivotCharts, and simple macros."
     },
     {
-      "pair": "MO-110 → MO-110+",
+      "pair": "MO-110 → MO-110/MO-210/MO-310",
       "from": "mos-word-associate-m365-apps",
       "to": "microsoft-office-specialist-associate-m365-apps",
       "level": 2,
@@ -1345,7 +1344,7 @@
       "text": "MO-110 is one of the three exams of Microsoft Office Specialist: Associate (Microsoft 365 Apps). With the Word certification in hand, the Excel (MO-210) and PowerPoint (MO-310) exams complete the combined certification."
     },
     {
-      "pair": "MO-210 → MO-110+",
+      "pair": "MO-210 → MO-110/MO-210/MO-310",
       "from": "mos-excel-associate-m365-apps",
       "to": "microsoft-office-specialist-associate-m365-apps",
       "level": 2,
@@ -1353,7 +1352,7 @@
       "text": "MO-210 is one of the three exams of Microsoft Office Specialist: Associate (Microsoft 365 Apps). With the Excel certification in hand, the Word (MO-110) and PowerPoint (MO-310) exams complete the combined certification."
     },
     {
-      "pair": "MO-310 → MOS Associate (combined)",
+      "pair": "MO-310 → MO-110/MO-210/MO-310",
       "from": "mos-powerpoint-associate-m365-apps",
       "to": "microsoft-office-specialist-associate-m365-apps",
       "level": 1,
@@ -1650,8 +1649,7 @@
       "level": 3,
       "interest": "identity in Azure / Azure administration",
       "text": "AZ-104 has a fairly large identity part: its first part, Manage Azure identities and governance, is 20-25% of the exam, with users and groups, licenses in Microsoft Entra ID and access assignments. SC-300 is the exam where identity and access is the whole subject, so it suits an Azure administrator who wants to go deeper into identity. An identity administrator who is interested in Azure gets the Azure resources that identities are used on (role assignments, managed identities, storage, compute and networking) from AZ-104, which is also the route to SC-500 and AZ-305.",
-      "mutual": true,
-      "reverseLevel": 3
+      "mutual": true
     }
   ]
 }
