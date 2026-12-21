@@ -24,6 +24,7 @@
 import { githubHref } from "./course-format.mjs";
 import { foundationKey, groupKeyOf } from "./course-foundations.mjs";
 import { squish } from "./course-guide.mjs";
+import { sideCounts } from "./course-next.mjs";
 
 export const TRACKING = "?WT.mc_id=studentamb_165290";
 
@@ -362,7 +363,7 @@ function headingTexts(course, only) {
  * the page's markdown would be listed in "On this page" once for every version. The ids follow GitHub's rule, so
  * the links between the tasks of one version keep working; `tasks` has the shape headingIds returns.
  */
-function htmlHeadings(course, only, prefix, taskHeading) {
+function htmlHeadings(course, only, prefix, taskHeading, plainHeading = null) {
   const seen = new Map();
   const texts = headingTexts(course, only);
   const ids = texts.map(({ text }) => {
@@ -392,7 +393,7 @@ function htmlHeadings(course, only, prefix, taskHeading) {
     tasks,
     h(level, raw, task = null, suffix = "") {
       const id = ids[at++];
-      const inner = task && taskHeading ? taskHeading(task) : null;
+      const inner = task ? taskHeading?.(task) : plainHeading?.(raw, suffix);
       return `<h${level} id="${id}">${inner ?? esc(`${squish(raw)}${suffix}`)}</h${level}>`;
     },
   };
@@ -548,21 +549,178 @@ export function renderCourse(
 }
 
 /** The markup of a marked task heading: its words, then a badge that says it in words (colour is never the only cue). */
-function taskMarkup(kind, text, labels) {
+function taskMarkup(kind, text, labels, other = null) {
   const badge = (cls, label) =>
     ` <span class="course-mark course-mark--${cls}">${esc(label)}</span>`;
+  // the wording of the other version, under a reworded task: "Was: ..." where the new wording is shown, "Now: ..."
+  // where the old one is
+  const line = (word) =>
+    other ? `<span class="course-was">${esc(word)}: ${esc(other)}</span>` : "";
   switch (kind) {
     case "new":
       return `<ins class="course-ins">${esc(text)}</ins>${badge("added", labels.added)}`;
     case "reworded-upcoming":
-      return `<ins class="course-ins">${esc(text)}</ins>${badge("added", labels.reworded)}`;
+      return `<ins class="course-ins">${esc(text)}</ins>${badge("added", labels.reworded)}${line(labels.was)}`;
     case "reworded-current":
-      return `${esc(text)}${badge("neutral", labels.rewordedCurrent)}`;
+      return `${esc(text)}${badge("neutral", labels.rewordedCurrent)}${line(labels.now)}`;
+    case "reworded-single":
+      return `${esc(text)}${badge("neutral", labels.rewordedSingle)}${line(labels.was)}`;
     case "leaves":
       return `<span class="course-leaves">${esc(text)}</span>${badge("removed", labels.leaves)}`;
+    case "ends":
+      return `<span class="course-ends">${esc(text)}</span>${badge("ending", labels.leaves)}`;
     default:
       return null;
   }
+}
+
+/** The heading of the audience profile, with a badge when the guide changed it (the profile is not compared line by line). */
+const audienceHeading = (side, labels) => (raw) =>
+  side.audience && raw === "Audience profile"
+    ? `${esc(raw)} <span class="course-mark course-mark--neutral">${esc(labels.audience)}</span>`
+    : null;
+
+/** The longest a task's text is when a moved card names it: the tag is a small badge in a narrow card. */
+const MOVE_TASK_CHARS = 70;
+const shorten = (text) =>
+  text.length > MOVE_TASK_CHARS
+    ? `${text.slice(0, MOVE_TASK_CHARS - 1).trimEnd()}…`
+    : text;
+
+/**
+ * One version of a course inside a tab: plain HTML headings with marked tasks, and the cards marked that only this
+ * version has ("added", green), that only the other version has ("removed", red) or that sit under another task in
+ * the other version ("moved", yellow, the tag says which task). `side` is one side of versionMarks; `moved` is the
+ * start of the tag of a moved card ("Moves to" on the old side, "Moves here from" on the new one). `ending` is
+ * the course in force while the change is only upcoming: what leaves is still right for the exam until the day, so
+ * it is grey ("ends"), not red; red is for the previous course once the change has taken effect.
+ */
+function versionSide(course, prefix, side, labels, moved, ending = false) {
+  const headings = htmlHeadings(
+    course,
+    null,
+    prefix,
+    (task) => {
+      let kind = side.task.get(task.key);
+      if (ending && kind === "leaves") kind = "ends";
+      return kind
+        ? taskMarkup(kind, task.text, labels, side.was.get(task.key))
+        : null;
+    },
+    audienceHeading(side, labels),
+  );
+  return courseBody(course, {
+    headings,
+    shown: headings.tasks,
+    changeOf: (task, pick) => {
+      const id = `${task.key}|${pick.target.path}`;
+      const kind = side.card.get(id);
+      if (!kind) return null;
+      if (kind === "moved")
+        return {
+          change: "moved",
+          tag: `${moved}: ${shorten(side.moves.get(id) ?? "")}`,
+        };
+      if (kind === "removed" && ending)
+        return { change: "ending", tag: labels.cardRemoved };
+      return {
+        change: kind,
+        tag: kind === "added" ? labels.cardAdded : labels.cardRemoved,
+      };
+    },
+  });
+}
+
+/**
+ * The line above a version: what the tab is for and what the colours mean, then a strip of what it marks, counted
+ * (a reader checks the numbers against the cards below). Wrapped so that a page with an upcoming course can hide it
+ * on the effective day (CourseVersions.astro). `goneKind` is the colour of what the other version no longer has:
+ * "ending" (grey, the course in force before the day) or "removed" (red, the previous course).
+ */
+function legendNote(text, side, labels, goneKind) {
+  const counts = sideCounts(side);
+  const chip = (kind, n, noun, word) =>
+    n > 0
+      ? `<span class="course-chip course-chip--${kind}">${n} ${noun}${n === 1 ? "" : "s"} ${esc(word)}</span>`
+      : "";
+  const chips = [
+    chip("neutral", counts.reworded, "task", labels.words.reworded),
+    chip("added", counts.taskNew, "task", labels.words.taskNew),
+    chip(goneKind, counts.taskGone, "task", labels.words.taskGone),
+    chip("added", counts.cardNew, "card", labels.words.cardNew),
+    chip(goneKind, counts.cardGone, "card", labels.words.cardGone),
+    chip("moved", counts.cardMoved, "card", labels.words.cardMoved),
+  ].filter(Boolean);
+  return [
+    '<div class="course-legend">',
+    "",
+    `<p>${esc(text)}</p>`,
+    ...(chips.length
+      ? ["", `<p class="course-strip">${chips.join(" ")}</p>`]
+      : []),
+    "",
+    "</div>",
+    "",
+  ];
+}
+
+/**
+ * The page of a course that has a previous course (docs/course-next.md): the course in force first, the course
+ * before it second, and what differs marked in both, like the Changes page of a study guide. `marks` is
+ * versionMarks({ current: previous, next: current }), so the marks of its `upcoming` side belong to the course in
+ * force; `labels` is previousLabels. There is no day on which this page changes, so the component has no script.
+ */
+export function renderCoursePrevious(
+  current,
+  previous,
+  { marks, labels, labPage = null, examPage = null, prepare = null },
+) {
+  const version = current.inputs?.guideAsOf
+    ? ` (${plain(current.inputs.guideAsOf)} version)`
+    : "";
+  const hasFoundations = [current, previous].some((c) =>
+    c.domains.some((d) => (d.groups ?? []).some((g) => g.foundations?.length)),
+  );
+  const out = [
+    "---",
+    `title: ${current.code} Study Guide Course`,
+    `description: "${attr(fullDescription(current))}"`,
+    "---",
+    "import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';",
+    "import CourseVersions from '@components/CourseVersions.astro';",
+    "",
+    ...introNote(current, {
+      labPage,
+      examPage,
+      prepare,
+      version,
+      hasFoundations,
+    }),
+    `<CourseVersions currentLabel="${attr(labels.current)}" previousLabel="${attr(labels.previous)}">`,
+    "",
+    '<div slot="current">',
+    "",
+    ...legendNote(labels.currentLegend, marks.upcoming, labels, "removed"),
+    ...versionSide(current, "current-", marks.upcoming, labels, labels.movedIn),
+    "",
+    "</div>",
+    "",
+    '<div slot="previous">',
+    "",
+    ...legendNote(labels.previousLegend, marks.current, labels, "removed"),
+    ...versionSide(
+      previous,
+      "previous-",
+      marks.current,
+      labels,
+      labels.movedOut,
+    ),
+    "",
+    "</div>",
+    "",
+    "</CourseVersions>",
+  ];
+  return `${out.join("\n").replace(/\n+$/, "")}\n`;
 }
 
 /**
@@ -583,36 +741,6 @@ export function renderCourseVersions(
   const hasFoundations = [current, next].some((c) =>
     c.domains.some((d) => (d.groups ?? []).some((g) => g.foundations?.length)),
   );
-  const side = (course, prefix, taskMarks, cardMarks) => {
-    const headings = htmlHeadings(course, null, prefix, (task) => {
-      const kind = taskMarks.get(task.key);
-      return kind ? taskMarkup(kind, task.text, labels) : null;
-    });
-    return courseBody(course, {
-      headings,
-      shown: headings.tasks,
-      changeOf: (task, pick) => {
-        const kind = cardMarks.get(`${task.key}|${pick.target.path}`);
-        return kind
-          ? {
-              change: kind,
-              tag: kind === "added" ? labels.cardAdded : labels.cardRemoved,
-            }
-          : null;
-      },
-    });
-  };
-  // the notes are wrapped so that they disappear on the effective day (CourseVersions.astro)
-  const note = (text) => [
-    '<div class="course-legend">',
-    "",
-    ":::note",
-    text,
-    ":::",
-    "",
-    "</div>",
-    "",
-  ];
   const out = [
     "---",
     `title: ${next.code} Study Guide Course`,
@@ -624,27 +752,87 @@ export function renderCourseVersions(
     ...introNote(next, { labPage, examPage, prepare, version, hasFoundations }),
     `<CourseVersions effective="${effective}" currentLabel="${attr(labels.current)}" upcomingLabel="${attr(labels.upcoming)}">`,
     "",
-    '<div slot="intro">',
-    "",
-    ":::caution",
-    labels.intro,
-    ":::",
-    "",
-    "</div>",
-    "",
     '<div slot="current">',
     "",
-    ...note(labels.currentLegend),
-    ...side(current, "current-", marks.current.task, marks.current.card),
+    ...legendNote(labels.currentLegend, marks.current, labels, "ending"),
+    ...versionSide(
+      current,
+      "current-",
+      marks.current,
+      labels,
+      labels.movedOut,
+      true,
+    ),
     "",
     "</div>",
     "",
     '<div slot="upcoming">',
     "",
-    ...note(labels.upcomingLegend),
-    ...side(next, "upcoming-", marks.upcoming.task, marks.upcoming.card),
+    ...legendNote(labels.upcomingLegend, marks.upcoming, labels, "ending"),
+    ...versionSide(next, "upcoming-", marks.upcoming, labels, labels.movedIn),
     "",
     "</div>",
+    "",
+    "</CourseVersions>",
+  ];
+  return `${out.join("\n").replace(/\n+$/, "")}\n`;
+}
+
+/**
+ * The page of a course whose two versions differ only in wording: one course, not two tabs with the same pages in
+ * both. `course` is the newer course (the upcoming one, or the course in force that replaced the previous one) and
+ * `side` is the side of versionMarks that belongs to it (`marks.upcoming`); a reworded task keeps the new wording
+ * and says from which day. The ids are those of an ordinary page, so the old links to a task keep working.
+ */
+export function renderCourseSingle(
+  course,
+  { side, labels, labPage = null, examPage = null, prepare = null },
+) {
+  const version = course.inputs?.guideAsOf
+    ? ` (${plain(course.inputs.guideAsOf)} version)`
+    : "";
+  const hasFoundations = course.domains.some((d) =>
+    (d.groups ?? []).some((g) => g.foundations?.length),
+  );
+  const headings = htmlHeadings(
+    course,
+    null,
+    "",
+    (task) =>
+      side.task.has(task.key)
+        ? taskMarkup(
+            "reworded-single",
+            task.text,
+            labels,
+            side.was.get(task.key),
+          )
+        : null,
+    audienceHeading(side, labels),
+  );
+  const out = [
+    "---",
+    `title: ${course.code} Study Guide Course`,
+    `description: "${attr(fullDescription(course))}"`,
+    "---",
+    "import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';",
+    "import CourseVersions from '@components/CourseVersions.astro';",
+    "",
+    ...introNote(course, {
+      labPage,
+      examPage,
+      prepare,
+      version,
+      hasFoundations,
+    }),
+    "<CourseVersions single>",
+    "",
+    '<div class="course-legend">',
+    "",
+    `<p>${esc(labels.singleLegend)}</p>`,
+    "",
+    "</div>",
+    "",
+    ...courseBody(course, { headings, shown: headings.tasks }),
     "",
     "</CourseVersions>",
   ];

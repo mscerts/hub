@@ -107,11 +107,22 @@ test("the repo scan finds Learn URLs with locations and skips generated trackers
     join(dir, "src", "data_files", "applied-skills-cache.json"),
     '{"u":"https://learn.microsoft.com/credentials/applied-skills/x"}',
   );
+  // the RSS Publish tracker holds generated Learn addresses too
+  await writeFile(
+    join(dir, "src", "data_files", "rss-publications.json"),
+    '{"u":"https://learn.microsoft.com/training/modules/generated/x"}',
+  );
   const map = collectRepoUrls(dir, canonical, ["src"]);
   assert.deepEqual([...map.keys()], ["/training/modules/m/exercise"]);
   assert.deepEqual(map.get("/training/modules/m/exercise").locations, [
     "src/content/page.mdx:2",
   ]);
+  assert.ok(
+    ![...map.values()].some((entry) =>
+      entry.locations.some((place) => place.includes("rss-publications.json")),
+    ),
+    "rss-publications.json is written by a script and must be skipped",
+  );
 });
 
 test("every tracker a script writes is skipped by the repo scan, the hand-edited lists are not", async () => {

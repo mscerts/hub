@@ -3,15 +3,7 @@
   "code": "AB-620",
   "decisions": [
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/add-tools-to-agents/@foundations",
-      "target": "/training/modules/introduction-microsoft-ai-agent-solutions",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/add-tools-to-agents/configure-mcp-tools",
+      "task": "integrate-and-extend-agents-in-copilot-studio/extend-agents-by-using-tools-and-enterprise-data/configure-mcp-servers-as-tools",
       "target": "/microsoft-copilot-studio/mcp-create-new-server",
       "decision": "accept",
       "class": "supporting",
@@ -22,7 +14,7 @@
       "title": "Create a new Model Context Protocol (MCP) server"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/add-tools-to-agents/configure-mcp-tools",
+      "task": "integrate-and-extend-agents-in-copilot-studio/extend-agents-by-using-tools-and-enterprise-data/configure-mcp-servers-as-tools",
       "target": "/power-apps/maker/data-platform/data-platform-mcp-disable",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -30,7 +22,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/add-tools-to-agents/configure-mcp-tools",
+      "task": "integrate-and-extend-agents-in-copilot-studio/extend-agents-by-using-tools-and-enterprise-data/configure-mcp-servers-as-tools",
       "target": "/training/modules/consume-dataverse-mcp-servers",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -38,15 +30,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/@foundations",
-      "target": "/microsoft-copilot-studio/agent-extend-action-mcp",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/design-multi-agent-solutions-in-copilot-studio",
+      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-in-copilot-studio/design-multi-agent-solutions-in-copilot-studio",
       "target": "/microsoft-copilot-studio/admin-use-entra-agent-identities",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -54,7 +38,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/design-multi-agent-solutions-in-copilot-studio",
+      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-in-copilot-studio/design-multi-agent-solutions-in-copilot-studio",
       "target": "/microsoft-copilot-studio/agents-experience/authoring-activity-trace",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -62,7 +46,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/design-multi-agent-solutions-in-copilot-studio",
+      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-in-copilot-studio/design-multi-agent-solutions-in-copilot-studio",
       "target": "/power-automate/call-copilot-studio-agent",
       "decision": "reject",
       "reason": "Dropped on review: marked again after an earlier drop; not a teaching step for this task.",
@@ -70,7 +54,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/design-multi-agent-solutions-in-copilot-studio",
+      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-in-copilot-studio/design-multi-agent-solutions-in-copilot-studio",
       "target": "/training/modules/aaai-implement-multi-agent-orchestration-azure-ai-foundry",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -78,144 +62,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-fabric-data-agent",
-      "target": "/azure/foundry/agents/how-to/tools/fabric",
-      "decision": "reject",
-      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-fabric-data-agent",
-      "target": "/azure/foundry/agents/how-to/tools/fabric-iq",
-      "decision": "reject",
-      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-fabric-data-agent",
-      "target": "/fabric/iq/ontology/how-to-create-data-agent",
-      "decision": "reject",
-      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-fabric-data-agent",
-      "target": "/microsoft-copilot-studio/agents-experience/fabric-iq-connect",
-      "decision": "accept",
-      "class": "core",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09",
-      "title": "Connect to Fabric IQ from an agent (GitHub Copilot preview)"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-fabric-data-agent",
-      "target": "/training/modules/build-fabric-data-agent-ontology",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "prerequisite",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-foundry-agent",
-      "target": "/azure/foundry/agents/concepts/agent-endpoint-authorization",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "prerequisite",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09",
-      "title": "Agent endpoint authorization in Microsoft Foundry - Microsoft Foundry"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-foundry-agent",
-      "target": "/azure/foundry/agents/concepts/prompt-agents",
-      "decision": "reject",
-      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-foundry-agent",
-      "target": "/azure/foundry/agents/how-to/agent-applications",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "prerequisite",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09",
-      "title": "Agent applications in Microsoft Foundry"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-foundry-agent",
-      "target": "/azure/foundry/agents/how-to/configure-agent-endpoint-authorization",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "prerequisite",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09",
-      "title": "Configure agent endpoint authorization in Microsoft Foundry - Microsoft Foundry"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-foundry-agent",
-      "target": "/azure/foundry/agents/how-to/enable-agent-to-agent-endpoint",
-      "decision": "accept",
-      "class": "core",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09",
-      "title": "Enable incoming A2A on a Foundry agent"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-foundry-agent",
-      "target": "/azure/foundry/agents/how-to/publish-copilot-virtual-network",
-      "decision": "reject",
-      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-foundry-agent",
-      "target": "/azure/foundry/reference/rest/microsoft365-publishing-get-microsoft365-app-package",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-foundry-agent",
-      "target": "/azure/foundry/reference/rest/microsoft365-publishing-get-microsoft365-publish-defaults",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-foundry-agent",
-      "target": "/training/modules/integrate-foundry-agent-with-m365",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-a-foundry-agent",
-      "target": "/training/modules/intro-ai-agent-service-security-controls",
-      "decision": "reject",
-      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-an-existing-agent-in-copilot-studio",
+      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-in-copilot-studio/integrate-an-existing-copilot-studio-agent",
       "target": "/microsoft-agent-365/admin/agent-details",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -223,7 +70,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-an-existing-agent-in-copilot-studio",
+      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-in-copilot-studio/integrate-an-existing-copilot-studio-agent",
       "target": "/microsoft-agent-365/admin/agent-requests",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -231,7 +78,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-an-existing-agent-in-copilot-studio",
+      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-in-copilot-studio/integrate-an-existing-copilot-studio-agent",
       "target": "/microsoft-agent-365/admin/agent-registry-overview",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -239,7 +86,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-an-existing-agent-in-copilot-studio",
+      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-in-copilot-studio/integrate-an-existing-copilot-studio-agent",
       "target": "/microsoft-copilot-studio/harnesses-overview",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -247,7 +94,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-an-existing-agent-in-copilot-studio",
+      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-in-copilot-studio/integrate-an-existing-copilot-studio-agent",
       "target": "/power-automate/call-copilot-studio-agent",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -255,7 +102,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/integrate-an-existing-agent-in-copilot-studio",
+      "task": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-in-copilot-studio/integrate-an-existing-copilot-studio-agent",
       "target": "/training/modules/design-multi-agent-solutions-copilot-studio",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -263,7 +110,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
+      "task": "integrate-and-extend-agents-in-copilot-studio/extend-agents-by-using-tools-and-enterprise-data/connect-to-copilot-connectors",
       "target": "/microsoft-365/copilot/connectors/frequently-asked-questions",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -271,7 +118,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
+      "task": "integrate-and-extend-agents-in-copilot-studio/extend-agents-by-using-tools-and-enterprise-data/connect-to-copilot-connectors",
       "target": "/microsoft-365/copilot/connectors/jira-cloud-overview",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -279,7 +126,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
+      "task": "integrate-and-extend-agents-in-copilot-studio/extend-agents-by-using-tools-and-enterprise-data/connect-to-copilot-connectors",
       "target": "/microsoft-365/copilot/connectors/manage-connector",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -287,7 +134,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
+      "task": "integrate-and-extend-agents-in-copilot-studio/extend-agents-by-using-tools-and-enterprise-data/connect-to-copilot-connectors",
       "target": "/microsoft-365/copilot/connectors/prerequisites",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -295,7 +142,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
+      "task": "integrate-and-extend-agents-in-copilot-studio/extend-agents-by-using-tools-and-enterprise-data/connect-to-copilot-connectors",
       "target": "/microsoft-365/copilot/connectors/set-up-custom-federated-connectors",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -303,7 +150,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
+      "task": "integrate-and-extend-agents-in-copilot-studio/extend-agents-by-using-tools-and-enterprise-data/connect-to-copilot-connectors",
       "target": "/microsoft-365/copilot/employee-self-service/declarative-agent-servicenow-knowledge",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -311,7 +158,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
+      "task": "integrate-and-extend-agents-in-copilot-studio/extend-agents-by-using-tools-and-enterprise-data/connect-to-copilot-connectors",
       "target": "/plugins/build-connectors-with-people-data",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -319,7 +166,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
+      "task": "integrate-and-extend-agents-in-copilot-studio/extend-agents-by-using-tools-and-enterprise-data/connect-to-copilot-connectors",
       "target": "/plugins/build-declarative-agents-add-knowledge",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -327,7 +174,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
+      "task": "integrate-and-extend-agents-in-copilot-studio/extend-agents-by-using-tools-and-enterprise-data/connect-to-copilot-connectors",
       "target": "/plugins/plugin-type-connectors",
       "decision": "accept",
       "class": "supporting",
@@ -338,7 +185,7 @@
       "title": "Copilot connectors as plugin capabilities"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
+      "task": "integrate-and-extend-agents-in-copilot-studio/extend-agents-by-using-tools-and-enterprise-data/connect-to-copilot-connectors",
       "target": "/microsoft-copilot-studio/agents-experience/foundry-iq-connect",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -346,7 +193,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
+      "task": "integrate-and-extend-agents-in-copilot-studio/extend-agents-by-using-tools-and-enterprise-data/connect-to-copilot-connectors",
       "target": "/training/modules/configure-copilot-settings-extensibility",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -354,7 +201,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
+      "task": "integrate-and-extend-agents-in-copilot-studio/extend-agents-by-using-tools-and-enterprise-data/connect-to-copilot-connectors",
       "target": "/training/modules/copilot-declarative-agent-graph-connector-vsc",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -362,7 +209,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-copilot-connectors",
+      "task": "integrate-and-extend-agents-in-copilot-studio/extend-agents-by-using-tools-and-enterprise-data/connect-to-copilot-connectors",
       "target": "/training/modules/manage-microsoft-365-copilot-extensibility",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -370,214 +217,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-microsoft-power-platform-connectors",
-      "target": "/power-platform/sap/connect/sap-erp-connector",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-microsoft-power-platform-connectors",
-      "target": "/power-platform/sap/connect/sap-odata-connector",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/connect-to-enterprise-knowledge-sources/connect-to-microsoft-power-platform-connectors",
-      "target": "/training/modules/implement-alm-agents-power-platform",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/@foundations",
-      "target": "/azure/foundry/observability/concepts/trace-agent-concept",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09",
-      "title": "Agent tracing overview"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/configure-custom-prompts-to-use-the-foundry-model-catalog",
-      "target": "/azure/foundry/agents/concepts/agent-optimizer-overview",
-      "decision": "reject",
-      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/configure-custom-prompts-to-use-the-foundry-model-catalog",
-      "target": "/azure/foundry/how-to/deploy-models-managed",
-      "decision": "reject",
-      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/configure-custom-prompts-to-use-the-foundry-model-catalog",
-      "target": "/azure/foundry/openai/concepts/content-filter-prompt-shields",
-      "decision": "reject",
-      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/configure-custom-prompts-to-use-the-foundry-model-catalog",
-      "target": "/azure/machine-learning/foundry-models-overview",
-      "decision": "reject",
-      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/configure-custom-prompts-to-use-the-foundry-model-catalog",
-      "target": "/microsoft-copilot-studio/prompt-model-settings",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/configure-custom-prompts-to-use-the-foundry-model-catalog",
-      "target": "/training/modules/create-prompts-for-generative-ai-training-tools",
-      "decision": "reject",
-      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/configure-custom-prompts-to-use-the-foundry-model-catalog",
-      "target": "/training/modules/govern-ai-enabled-resources",
-      "decision": "reject",
-      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/configure-custom-prompts-to-use-the-foundry-model-catalog",
-      "target": "/training/modules/optimize-generative-ai-model-performance",
-      "decision": "reject",
-      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/monitor-agents-by-using-application-insights",
-      "target": "/azure/foundry/agents/how-to/configure-hosted-agent-telemetry",
-      "decision": "reject",
-      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/monitor-agents-by-using-application-insights",
-      "target": "/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "operate",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09",
-      "title": "Monitor agents with the Agent Monitoring Dashboard - Microsoft Foundry"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/monitor-agents-by-using-application-insights",
-      "target": "/azure/foundry/observability/how-to/trace-agent-setup",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "operate",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09",
-      "title": "Set Up Tracing for AI Agents in Microsoft Foundry"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/monitor-agents-by-using-application-insights",
-      "target": "/azure/foundry/observability/how-to/trace-ingestion-entra-authentication",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/monitor-agents-by-using-application-insights",
-      "target": "/power-platform/admin/app-insights-cloud-flow",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "operate",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09",
-      "title": "Set up Application Insights with Power Automate"
-    },
-    {
-      "task": "plan-and-configure-agent-solutions/configure-topics/add-agent-flows-to-a-topic",
-      "target": "/training/modules/build-connected-agent-solutions-github-copilot",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "plan-and-configure-agent-solutions/configure-topics/add-tools-to-a-topic",
-      "target": "/training/modules/introduction-copilot-studio-actions",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "plan-and-configure-agent-solutions/configure-topics/configure-advanced-agent-responses-with-custom-prompts",
-      "target": "/power-platform/release-plan/2025wave1/ai-builder/copilots-process-generate-documents",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/@foundations",
-      "target": "/training/modules/describe-business-value-microsoft-power-platform",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/@foundations",
-      "target": "/training/modules/describe-business-value-microsoft-power-platform-services",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/@foundations",
-      "target": "/training/modules/explore-microsoft-365-copilot-agents",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/@foundations",
-      "target": "/training/modules/extend-agents-tools-github-copilot",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/add-input-and-output-parameters",
+      "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/add-input-and-output-parameters",
       "target": "/training/modules/delegate-agent-tasks-child-agents-copilot-studio",
       "decision": "accept",
       "class": "supporting",
@@ -587,7 +227,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/configure-actions-and-connectors",
+      "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/configure-actions-and-connectors",
       "target": "/azure/logic-apps/add-agent-tools-connector-actions",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -595,7 +235,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/configure-actions-and-connectors",
+      "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/configure-actions-and-connectors",
       "target": "/power-platform/release-plan/2024wave2/microsoft-copilot-studio/create-rest-api-copilot-connectors-copilot-studio",
       "decision": "reject",
       "reason": "A release plan item from 2024, not documentation of the feature.",
@@ -603,7 +243,7 @@
       "at": "2026-11-14"
     },
     {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/configure-actions-and-connectors",
+      "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/configure-actions-and-connectors",
       "target": "/training/modules/use-dataverse-triggers-actions",
       "decision": "accept",
       "class": "supporting",
@@ -613,7 +253,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/create-an-agent-flow",
+      "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/create-a-workflow",
       "target": "/training/modules/get-started-flows",
       "decision": "accept",
       "class": "supporting",
@@ -623,7 +263,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/implement-error-handling-in-agent-flows",
+      "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/implement-error-handling-in-workflows",
       "target": "/training/modules/error-handling",
       "decision": "accept",
       "class": "supporting",
@@ -633,7 +273,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/implement-error-handling-in-agent-flows",
+      "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/implement-error-handling-in-workflows",
       "target": "/training/modules/implement-resilient-cloud-flows",
       "decision": "accept",
       "class": "supporting",
@@ -643,7 +283,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/implement-error-handling-in-agent-flows",
+      "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/implement-error-handling-in-workflows",
       "target": "/training/modules/power-automate-architecture",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -651,7 +291,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/monitor-agent-flows",
+      "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/monitor-workflow-runs",
       "target": "/power-platform/admin/app-insights-cloud-flow",
       "decision": "reject",
       "reason": "Dropped on review: marked again after an earlier drop; not a teaching step for this task.",
@@ -659,7 +299,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/monitor-agent-flows",
+      "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/monitor-workflow-runs",
       "target": "/power-platform/admin/power-automate-licensing/power-automate-usage-report",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -667,7 +307,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/monitor-agent-flows",
+      "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/monitor-workflow-runs",
       "target": "/power-platform/admin/power-platform-inventory",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -675,7 +315,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/monitor-agent-flows",
+      "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/monitor-workflow-runs",
       "target": "/training/modules/analyze-monitor-tune-ai-powered-business-solutions",
       "decision": "accept",
       "class": "supporting",
@@ -685,7 +325,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "plan-and-configure-agent-solutions/create-and-monitor-agent-flows-in-copilot-studio/monitor-agent-flows",
+      "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/monitor-workflow-runs",
       "target": "/training/modules/multiple-data-sources",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -794,14 +434,6 @@
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "by": "maintainer",
       "at": "2026-11-09"
-    },
-    {
-      "task": "test-and-manage-agents/evaluate-agent-performance/@foundations",
-      "target": "/plugins/evaluation-overview",
-      "decision": "reject",
-      "reason": "Learn moved this page; the new address is accepted instead.",
-      "by": "maintainer",
-      "at": "2026-11-17"
     },
     {
       "task": "test-and-manage-agents/evaluate-agent-performance/@foundations",
@@ -1000,14 +632,6 @@
       "by": "maintainer",
       "at": "2026-11-09",
       "title": "Write assertions for Copilot agent evaluation"
-    },
-    {
-      "task": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
-      "target": "/plugins/evaluations-cli-create-tests",
-      "decision": "reject",
-      "reason": "Learn moved this page; the new address is accepted instead.",
-      "by": "maintainer",
-      "at": "2026-11-17"
     },
     {
       "task": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
@@ -1292,7 +916,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/implement-and-extend-microsoft-power-platform-pipelines",
+      "task": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/implement-and-extend-pipelines-in-microsoft-power-platform",
       "target": "/power-platform/alm/faqs-ai-deployment-notes-pipelines",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",

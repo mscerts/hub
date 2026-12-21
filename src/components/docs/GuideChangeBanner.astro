@@ -16,9 +16,18 @@ interface Props {
   basis?: "effective" | "seen";
   dateNote?: string;
   summary: string;
-  href: string;
+  /** How big the change is (src/utils/guide-changes/state.mjs changeSize): the colour and the first words of the banner. */
+  size?: "minor" | "moderate" | "major";
+  /** The change page; left out on the change page itself. */
+  href?: string;
+  /** A line about the page's own subject (the course page says which skills the course follows). */
+  note?: string;
+  /** The same line for the day the change has taken effect, which the script swaps in. */
+  noteAfter?: string;
   /** The upcoming tab of the exam's course page, while a complete upcoming course exists. */
   courseHref?: string;
+  /** The words of that link; "See the course for the upcoming skills" when the page has an Upcoming tab. */
+  courseLabel?: string;
 }
 
 const {
@@ -29,8 +38,12 @@ const {
   basis = "effective",
   dateNote,
   summary,
+  size,
   href,
+  note,
+  noteAfter,
   courseHref,
+  courseLabel = "See the course for the upcoming skills",
 } = Astro.props;
 
 const MONTHS = [
@@ -47,6 +60,29 @@ const MONTHS = [
   "November",
   "December",
 ];
+// grey for a change a reader can ignore, amber for part of the guide, red for a rewrite
+const TONES = {
+  minor: {
+    box: "border-slate-300 border-l-slate-500 bg-slate-50 text-slate-900 dark:border-slate-700 dark:border-l-slate-400 dark:bg-slate-900/50 dark:text-slate-100",
+    link: "text-slate-800 hover:text-slate-950 dark:text-slate-300 dark:hover:text-slate-100",
+    name: "MINOR CHANGE",
+  },
+  moderate: {
+    box: "border-amber-300 border-l-amber-600 bg-amber-50 text-amber-950 dark:border-amber-800 dark:border-l-amber-400 dark:bg-amber-950/40 dark:text-amber-100",
+    link: "text-amber-900 hover:text-amber-950 dark:text-amber-300 dark:hover:text-amber-100",
+    name: "MODERATE CHANGE",
+  },
+  major: {
+    box: "border-red-300 border-l-red-600 bg-red-50 text-red-950 dark:border-red-800 dark:border-l-red-400 dark:bg-red-950/40 dark:text-red-100",
+    link: "text-red-800 hover:text-red-950 dark:text-red-300 dark:hover:text-red-100",
+    name: "MAJOR CHANGE",
+  },
+};
+const tone = (size && TONES[size]) || {
+  box: "border-blue-300 border-l-blue-700 bg-blue-50 text-blue-950 dark:border-blue-800 dark:border-l-blue-400 dark:bg-blue-950/40 dark:text-blue-100",
+  link: "text-blue-800 hover:text-blue-950 dark:text-blue-300 dark:hover:text-blue-100",
+  name: "STUDY GUIDE CHANGE",
+};
 const [y, m, d] = effective.split("-").map(Number);
 const dateLabel = `${MONTHS[m - 1]} ${d}, ${y}`;
 const when = guideChangeSentence(
@@ -59,38 +95,53 @@ const when = guideChangeSentence(
 ---
 
 <div
-  class="mt-6 border border-blue-300 border-l-4 border-l-blue-700 bg-blue-50 px-4 py-3 text-sm text-blue-950 dark:border-blue-800 dark:border-l-blue-400 dark:bg-blue-950/40 dark:text-blue-100"
+  class:list={["mt-6 border border-l-4 px-4 py-3 text-sm", tone.box]}
   role="note"
   data-guide-change={kind}
   data-effective={effective}
   data-date-label={dateLabel}
   data-basis={basis}
   data-window={GUIDE_CHANGE_RECENT_DAYS}
+  data-name={tone.name}
+  data-size={size}
 >
   <strong class="block font-semibold" data-guide-change-label>
-    {kind === "upcoming"
-      ? "STUDY GUIDE CHANGE · UPCOMING"
-      : "STUDY GUIDE CHANGE · RECENT"}
+    {kind === "upcoming" ? `${tone.name} · UPCOMING` : `${tone.name} · RECENT`}
   </strong>
   <span>
     <span data-guide-change-when>{when}</span>
     {dateNote ? ` ${dateNote}` : ""}
     <span class="mt-1 block">{summary}</span>
+    {
+      note && (
+        <span
+          class="mt-1 block"
+          data-guide-change-note
+          data-note-after={noteAfter ?? note}
+        >
+          {note}
+        </span>
+      )
+    }
   </span>
-  <a
-    href={href}
-    class="mt-2 block w-fit font-semibold text-blue-800 underline underline-offset-2 hover:text-blue-950 dark:text-blue-300 dark:hover:text-blue-100"
-  >
-    See what changed
-  </a>
+  {
+    href && (
+      <a
+        href={href}
+        class:list={["mt-2 block w-fit font-semibold underline underline-offset-2", tone.link]}
+      >
+        See what changed
+      </a>
+    )
+  }
   {
     courseHref && (
       <a
         href={courseHref}
         data-guide-change-course
-        class="mt-2 block w-fit font-semibold text-blue-800 underline underline-offset-2 hover:text-blue-950 dark:text-blue-300 dark:hover:text-blue-100"
+        class:list={["mt-2 block w-fit font-semibold underline underline-offset-2", tone.link]}
       >
-        See the course for the upcoming skills
+        {courseLabel}
       </a>
     )
   }
@@ -119,9 +170,16 @@ const when = guideChangeSentence(
         "[data-guide-change-course]",
       );
       if (course) course.hidden = when.kind !== "upcoming";
+      // a line about the page's subject (the course page) says what the course does once the change is in force
+      const note = banner.querySelector<HTMLElement>(
+        "[data-guide-change-note]",
+      );
+      if (note && when.kind === "recent")
+        note.textContent = note.dataset.noteAfter ?? note.textContent;
       banner.dataset.guideChange = when.kind;
       const label = banner.querySelector("[data-guide-change-label]");
-      if (label) label.textContent = `STUDY GUIDE CHANGE · ${word}`;
+      if (label)
+        label.textContent = `${banner.dataset.name ?? "STUDY GUIDE CHANGE"} · ${word}`;
       const text = banner.querySelector("[data-guide-change-when]");
       if (text)
         text.textContent = guideChangeSentence(

@@ -126,3 +126,33 @@ test("every history file is valid, belongs to a known exam code and sits in its 
     "the feature has its runbook",
   );
 });
+
+test("every live exam page has its study guide tracked and recorded, so no guide escapes the monitors", () => {
+  // The New Exam Monitor fetches the guides listed in learn-exams.json (`studyGuides`) and records the live version of
+  // each in src/data_files/study-guide-history/<CODE>.json; the change page, the banner, the course tooling and the
+  // Course Guide Watch all read those. A live exam page missing from either is a guide nobody is watching (GH-900 was
+  // for a time: its skills part is a "## Domains" section, which the recorder did not read). A draft page is skipped,
+  // like in the Missing Resources Audit; a retired exam in the archive has no change page and needs no history.
+  const tracker = JSON.parse(
+    readFileSync(join(root, "src/data_files/learn-exams.json"), "utf8"),
+  );
+  const tracked = new Set(tracker.studyGuides.map((guide) => guide.code));
+  const recorded = new Set(historyCodes(root));
+  const untracked = [];
+  const unrecorded = [];
+  for (const [code, file] of examPages(root)) {
+    if (/^draft:\s*true\s*$/m.test(readFileSync(file, "utf8"))) continue;
+    if (!tracked.has(code)) untracked.push(code);
+    else if (!recorded.has(code)) unrecorded.push(code);
+  }
+  assert.deepEqual(
+    untracked,
+    [],
+    "exam pages whose guide is not in studyGuides of learn-exams.json (the New Exam Monitor does not fetch it)",
+  );
+  assert.deepEqual(
+    unrecorded,
+    [],
+    "exam pages whose guide is tracked but has no history file (run the history recorder, docs/study-guide-changes.md)",
+  );
+});

@@ -1,0 +1,85 @@
+const providers = new Map(
+  Object.entries({
+    "learn.microsoft.com": "Microsoft Learn",
+    "aiskillsnavigator.microsoft.com": "AI Skills Navigator",
+    "esi.microsoft.com": "Microsoft ESI",
+    "azure.microsoft.com": "Azure",
+    "developer.microsoft.com": "Microsoft 365",
+    "techcommunity.microsoft.com": "Microsoft Tech Community",
+    "support.microsoft.com": "Microsoft Support",
+    "microsoft.github.io": "Microsoft GitHub",
+    "microsoftpressstore.com": "Microsoft Press",
+    "amzn.to": "Amazon",
+    "measureup.com": "MeasureUp",
+    "certiace.com": "CertiAce",
+    "whizlabs.com": "Whizlabs",
+    "savemycert.com": "SaveMyCert",
+    "cramhq.com": "CramHQ",
+    "gmetrix.com": "GMetrix",
+    "youtube.com": "YouTube",
+    "youtu.be": "YouTube",
+    "github.com": "GitHub",
+    "trk.udemy.com": "Udemy",
+    "udemy.com": "Udemy",
+    "edx.org": "edX",
+    "linkedin.com": "LinkedIn Learning",
+    "pluralsight.com": "Pluralsight",
+    "coursera.org": "Coursera",
+    "cbtnuggets.com": "CBT Nuggets",
+    "kodekloud.com": "KodeKloud",
+    "cloudguides.com": "Cloudguides",
+    "certiport.pearsonvue.com": "Certiport",
+  }),
+);
+
+// Existing MDX groups supply defaults; individual cards can override any facet.
+export function examResource(group, title, href) {
+  const url = new URL(href, "https://msfthub.com");
+  const host = url.hostname.replace(/^www\./, "");
+  const internal = host === "msfthub.com";
+  const official =
+    /(^|\.)microsoft\.com$/.test(host) ||
+    ["aka.ms", "microsoft.github.io", "microsoftpressstore.com"].includes(
+      host,
+    ) ||
+    (host === "github.com" && /^\/microsoft\//i.test(url.pathname)) ||
+    /Microsoft Learn .*on YouTube/i.test(title);
+  const source = internal ? "MSFTHub" : official ? "Microsoft" : "Third-party";
+  let provider = internal ? "MSFTHub" : (providers.get(host) ?? host);
+  if (/Microsoft Ninja/i.test(title)) provider = "Microsoft Ninja";
+  else if (/Microsoft Learn .*on YouTube/i.test(title))
+    provider = "Microsoft Learn";
+  else if (/John Savill/i.test(title)) provider = "John Savill";
+  else if (host === "aka.ms") provider = "Microsoft";
+
+  let format = "Course";
+  if (group === "Tests") format = "Practice test";
+  else if (group === "Misc") format = "Misc";
+  else if (host === "amzn.to" || /\bbook\b|Exam Ref/i.test(title))
+    format = "Book";
+  else if (provider === "Microsoft ESI") format = "Course,Instructor-led";
+  else if (/video series/i.test(title)) format = "Video";
+  else if (provider === "Udemy") format = "Course,Video";
+  else if (group === "Videos")
+    format = /course/i.test(title) ? "Course,Video" : "Video";
+  else if (/documentation/i.test(title)) format = "Documentation";
+  else if (/labs\b/i.test(title)) format = "Lab";
+
+  let access = "Free";
+  if (
+    group === "Paid" ||
+    format === "Book" ||
+    ["MeasureUp", "Whizlabs", "GMetrix", "Udemy"].includes(provider)
+  )
+    access = "Paid";
+  else if (provider === "CertiAce") access = "Paid,Free preview";
+  else if (provider === "Microsoft ESI" || provider === "Microsoft 365")
+    access = "Restricted";
+  else if (provider === "Azure" || /Sentinel Training Lab/.test(title))
+    access = "Free trial";
+  else if (
+    ["KodeKloud", "Certiport", "CramHQ", "SaveMyCert"].includes(provider)
+  )
+    access = "Check provider";
+  return { source, provider, format, access };
+}

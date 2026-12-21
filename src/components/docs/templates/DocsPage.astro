@@ -23,7 +23,14 @@ interface Props {
   prev?: string | boolean;
   next?: string | boolean;
   archiveNotice?: "retired-exam" | "expired-offer" | "historical";
-  guideChange?: { href: string; state: Record<string, any> | null };
+  guideChange?: {
+    href?: string;
+    state: Record<string, any> | null;
+    courseHref?: string;
+    courseLabel?: string;
+    note?: string;
+    noteAfter?: string;
+  };
   trail?: { label: string; href?: string }[];
 }
 

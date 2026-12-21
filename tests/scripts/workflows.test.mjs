@@ -107,6 +107,7 @@ const KNOWN_PUSHERS = [
   "new-exam-monitor.yml",
   "partner-designations-monitor.yml",
   "retiring-exam-monitor.yml",
+  "rss-publish.yml",
   "skills-hub-watch.yml",
   "source-watch.yml",
   "voucher-challenge-monitor.yml",
@@ -941,6 +942,24 @@ test("CI runs on pull requests, on pushes to main and by hand", () => {
   assert.match(ci.code, /^ {2}push:\n {4}branches: \[main\]$/m);
   assert.match(ci.code, /^ {2}pull_request:$/m);
   assert.match(ci.code, /^ {2}workflow_dispatch:$/m);
+});
+
+test("RSS Publish runs daily at 12:00 UTC and cannot publish to staging", () => {
+  const rss = workflows.find((workflow) => workflow.name === "rss-publish.yml");
+  assert.ok(rss, "no rss-publish.yml");
+  assert.match(
+    rss.code,
+    /^\s*- cron: "0 12 \* \* \*"$/m,
+    "RSS Publish must run every day at 12:00 UTC (no other pusher starts at that slot)",
+  );
+  // A manual workflow_dispatch from a branch (staging) must not commit and push
+  // the tracker from code main has not seen: the job itself is guarded.
+  const [job] = jobsOf(rss.source);
+  assert.match(
+    job.text,
+    /^ {4}if: github\.ref == 'refs\/heads\/main'$/m,
+    "the publish job of RSS Publish must be guarded by if: github.ref == 'refs/heads/main' so a manual dispatch from another ref cannot publish",
+  );
 });
 
 test("Dependabot keeps the pinned actions current, in one pull request", async () => {

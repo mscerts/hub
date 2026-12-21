@@ -96,21 +96,22 @@ h6 {
 /* Nimbus component tokens. These stay local to the copied docs primitives. */
 :root {
   color-scheme: light;
-  --nb-background: oklch(0.99 0 0);
-  --nb-foreground: oklch(0.21 0 0);
-  --nb-card: oklch(1 0 0);
+  --nb-background: #cbd6df;
+  --nb-foreground: #233546;
+  --nb-card: #dfe7ed;
   --nb-card-foreground: var(--nb-foreground);
-  --nb-muted: oklch(0.967 0 0);
-  --nb-muted-foreground: oklch(0.556 0 0);
-  --nb-accent: oklch(0.967 0 0);
+  --nb-muted: #c3d1dc;
+  --nb-muted-foreground: #405467;
+  --nb-accent: #c3d1dc;
   --nb-accent-foreground: var(--nb-foreground);
-  --nb-primary: #1d4ed8;
+  --nb-primary: #104e75;
   --nb-primary-foreground: #fff;
-  --nb-primary-hover: #1e40af;
-  --nb-border: oklch(0.935 0 0);
-  --nb-border-strong: oklch(0.87 0 0);
-  --nb-ring: oklch(0.488 0.243 264.376 / 0.5);
-  --nb-info: oklch(0.45 0.18 255);
+  --nb-primary-hover: #0c3d5c;
+  --nb-border: #afbfcc;
+  --nb-border-strong: #596f82;
+  --nb-ring: rgb(16 78 117 / 0.5);
+  --nb-info: #104e75;
+  --nb-chrome: #d5dfe7;
   --nb-info-muted: oklch(0.965 0.015 255);
   --nb-success: oklch(0.42 0.14 152);
   --nb-success-muted: oklch(0.965 0.015 152);
@@ -147,9 +148,18 @@ h6 {
   --nb-warning-muted: oklch(0.19 0.03 70);
   --nb-danger: oklch(0.72 0.14 25);
   --nb-danger-muted: oklch(0.17 0.03 25);
+  --nb-chrome: oklch(0.205 0 0);
   --nb-shadow-sm: 0 1px 2px oklch(0 0 0 / 0.2);
   --nb-shadow: 0 1px 3px oklch(0 0 0 / 0.3), 0 1px 2px oklch(0 0 0 / 0.2);
   --nb-shadow-lg: 0 4px 12px oklch(0 0 0 / 0.4), 0 2px 4px oklch(0 0 0 / 0.2);
+}
+
+/* Light-only screen pass: form controls keep an essential boundary that clears 3:1 on the light card. */
+@media screen {
+  html:not(.dark) [data-resource-controls] input[type="search"],
+  html:not(.dark) [data-resource-controls] input[type="checkbox"] {
+    border-color: var(--nb-border-strong);
+  }
 }
 
 /* Exam study-material pages get a quiet blue identity without changing status colours. */
@@ -378,6 +388,7 @@ h6 {
   --color-primary-hover: var(--nb-primary-hover);
   --color-border: var(--nb-border);
   --color-border-strong: var(--nb-border-strong);
+  --color-chrome: var(--nb-chrome);
   --color-ring: var(--nb-ring);
   --color-info: var(--nb-info);
   --color-info-muted: var(--nb-info-muted);

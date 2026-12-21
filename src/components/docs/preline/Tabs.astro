@@ -1,21 +1,30 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { renderTabPanels } from "@utils/render-tabs.mjs";
+import ExamResourceControls from "../ExamResourceControls.astro";
 interface Props extends HTMLAttributes<"div"> {
   syncKey?: string;
-  resourceBox?: boolean;
 }
-const { syncKey, resourceBox, class: className, ...attrs } = Astro.props;
+const { syncKey, class: className, ...attrs } = Astro.props;
 const state = Astro.locals as { docsTabsCount?: number };
 const ordinal = (state.docsTabsCount ?? 0) + 1;
 state.docsTabsCount = ordinal;
-const { html, tabs } = renderTabPanels(
+const { html, tabs, resourceBox } = renderTabPanels(
   await Astro.slots.render("default"),
   `docs-tabs-${ordinal}`,
-  resourceBox ? await Astro.slots.render("resource-controls") : undefined,
+  Astro.url.pathname,
 );
 ---
 
+{resourceBox ? (
+  <section class="not-prose" aria-label="Resources">
+    <h3 class="mb-4 text-xl font-semibold text-foreground">Resources</h3>
+    <div data-resource-box>
+      <ExamResourceControls />
+      <Fragment set:html={html} />
+    </div>
+  </section>
+) : (
 <div
   data-docs-tabs
   data-docs-sync-key={syncKey}
@@ -99,6 +108,7 @@ const { html, tabs } = renderTabPanels(
   </div>
   <div data-docs-tabs-content-wrapper class="mt-3" set:html={html} />
 </div>
+)}
 <style>
   [data-docs-tabs-arrow] {
     opacity: 0;

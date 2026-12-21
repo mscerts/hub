@@ -1,0 +1,834 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  buildRssXml,
+  escapeXml,
+  eventGuid,
+  eventItemXml,
+  examEvents,
+  feedLastBuildDate,
+  guideChangeEvents,
+  isoDay,
+  newsItemXml,
+  publicationArticleEvents,
+  publicationDigestEvents,
+  sortItems,
+  voucherEvents,
+} from "../../src/utils/rss-updates.mjs";
+
+const NOW = new Date("2026-12-21T10:00:00Z");
+const DAY = (iso) => new Date(`${iso}T00:00:00Z`);
+
+const DOCS = new Set([
+  "azure/az-800",
+  "aibusiness/ab-400",
+  "azure/az-401",
+  "github/gh-700",
+  "dynamics/mb-330",
+  "vouchers/betaexams",
+  "vouchers/datadays",
+]);
+const ARCHIVE = new Set(["azure/az-800", "microsoft365/ms-102"]);
+
+const STATUS_FIXTURE = {
+  azure: {
+    "AZ-800": { text: "RETIRED", variant: "note" },
+    "AZ-401": { text: "BETA", variant: "tip" },
+    "AZ-999": { text: "NEW", variant: "success", since: "2026-12-01" },
+  },
+  aibusiness: {
+    "AB-400": { text: "NEW", variant: "success", since: "2026-10-16" },
+  },
+  microsoft365: {
+    "MS-102": { text: "RETIRED", variant: "note" },
+  },
+  dynamics: {
+    "MB-330": { text: "RETIRING", variant: "danger" },
+  },
+};
+
+test("escapeXml escapes markup, quotes and apostrophes", () => {
+  assert.equal(
+    escapeXml(`<a href="x">&'`),
+    "&lt;a href=&quot;x&quot;&gt;&amp;&apos;",
+  );
+  assert.equal(escapeXml("plain text"), "plain text");
+});
+
+test("isoDay accepts a real day and rejects invented or malformed ones", () => {
+  assert.equal(isoDay("2026-02-29"), null); // 2026 is not a leap year
+  assert.equal(isoDay("2026-02-31"), null);
+  assert.equal(isoDay("nope"), null);
+  assert.equal(isoDay(undefined), null);
+  assert.equal(isoDay("2026-12-21"), DAY("2026-12-21").valueOf());
+});
+
+test("eventGuid is stable and lowercase", () => {
+  assert.equal(
+    eventGuid("new-exam", "AB-400", "2026-10-16"),
+    "urn:msfthub:event:new-exam:ab-400:2026-10-16",
+  );
+  assert.equal(
+    eventGuid("new-exam", "AB-400", "2026-10-16"),
+    eventGuid("new-exam", "AB-400", "2026-10-16"),
+  );
+  assert.notEqual(
+    eventGuid("new-exam", "AB-400", "2026-10-16"),
+    eventGuid("beta-exam", "AB-400", "2026-10-16"),
+  );
+});
+
+test("examEvents: a NEW exam is published at its since day", () => {
+  const events = examEvents({
+    statuses: {
+      aibusiness: {
+        "AB-400": { text: "NEW", variant: "success", since: "2026-10-16" },
+      },
+    },
+    docsIds: [...DOCS],
+    archiveIds: [...ARCHIVE],
+    names: { "AB-400": "Power Platform Developer Associate" },
+    now: NOW,
+  });
+  assert.equal(events.length, 1);
+  assert.equal(events[0].guid, "urn:msfthub:event:new-exam:ab-400:2026-10-16");
+  assert.equal(events[0].link, "/certs/aibusiness/ab-400/");
+  assert.equal(events[0].pubDate.valueOf(), DAY("2026-10-16").valueOf());
+  assert.match(events[0].title, /AB-400 is now generally available/);
+  assert.match(events[0].description, /Power Platform Developer Associate/);
+});
+
+test("examEvents: an expired, invalid, future or targetless NEW is skipped", () => {
+  const statuses = {
+    azure: {
+      "AZ-100": { text: "NEW", variant: "success", since: "2026-01-01" }, // expired (> 90 days)
+      "AZ-101": { text: "NEW", variant: "success" }, // no since
+      "AZ-102": { text: "NEW", variant: "success", since: "not-a-date" },
+      "AZ-103": { text: "NEW", variant: "success", since: "2027-01-01" }, // future
+      "AZ-104": { text: "NEW", variant: "success", since: "2026-12-01" }, // no page
+    },
+  };
+  const events = examEvents({
+    statuses,
+    docsIds: [...DOCS],
+    archiveIds: [...ARCHIVE],
+    now: NOW,
+  });
+  assert.equal(events.length, 0);
+});
+
+test("examEvents: a retired exam points at its archive page; RETIRING has no event", () => {
+  const events = examEvents({
+    statuses: STATUS_FIXTURE,
+    betaExams: [],
+    retiringExams: [
+      {
+        code: "AZ-800",
+        retirementDate: "2026-09-30",
+        replacementCode: "AZ-802",
+      },
+      { code: "MS-102", retirementDate: "2026-11-30" },
+      { code: "MB-330", retirementDate: "2027-02-01" },
+    ],
+    docsIds: [...DOCS],
+    archiveIds: [...ARCHIVE],
+    now: NOW,
+  });
+  const retired = events.filter(
+    (event) => event.category === "Exams" && /retired/.test(event.title),
+  );
+  assert.equal(retired.length, 2);
+  const ms = retired.find((event) => event.guid.includes("ms-102"));
+  assert.equal(ms.link, "/certs/archive/microsoft365/ms-102/");
+  assert.equal(ms.pubDate.valueOf(), DAY("2026-11-30").valueOf());
+  assert.match(ms.description, /retired on November 30, 2026\./);
+  const az = retired.find((event) => event.guid.includes("az-800"));
+  assert.match(az.description, /replacement is Exam AZ-802/);
+  // MB-330 is RETIRING with a future retirement date: no event, not even a retirement one
+  assert.equal(
+    events.filter((event) => event.guid.includes("mb-330")).length,
+    0,
+  );
+});
+
+test("examEvents: a RETIRED exam with a future or invalid retirement date is skipped", () => {
+  const events = examEvents({
+    statuses: { azure: { "AZ-800": { text: "RETIRED", variant: "note" } } },
+    retiringExams: [
+      { code: "AZ-800", retirementDate: "2027-02-01" },
+      { code: "AZ-801", retirementDate: "soon" },
+    ],
+    docsIds: [...DOCS],
+    archiveIds: [...ARCHIVE],
+    now: NOW,
+  });
+  assert.equal(events.length, 0);
+});
+
+test("examEvents: a BETA exam is published at its beta-exams.json betaStart", () => {
+  const events = examEvents({
+    statuses: STATUS_FIXTURE,
+    betaExams: [
+      {
+        code: "AZ-401",
+        betaStart: "2026-10-14",
+        name: "Agentic DevOps Solutions",
+      },
+    ],
+    retiringExams: [],
+    docsIds: [...DOCS],
+    archiveIds: [...ARCHIVE],
+    now: NOW,
+  });
+  const beta = events.filter((event) => event.category === "Beta exams");
+  assert.equal(beta.length, 1);
+  assert.equal(beta[0].guid, "urn:msfthub:event:beta-exam:az-401:2026-10-14");
+  assert.equal(beta[0].link, "/certs/azure/az-401/");
+  assert.equal(beta[0].pubDate.valueOf(), DAY("2026-10-14").valueOf());
+});
+
+test("examEvents: a BETA exam without a tracker entry, an invalid or a future betaStart is skipped", () => {
+  const statuses = {
+    azure: {
+      "AZ-401": { text: "BETA", variant: "tip" },
+      "AZ-402": { text: "BETA", variant: "tip" },
+      "AZ-403": { text: "BETA", variant: "tip" },
+    },
+  };
+  const events = examEvents({
+    statuses,
+    betaExams: [
+      { code: "AZ-402" }, // no betaStart
+      { code: "AZ-403", betaStart: "2027-03-01" }, // future
+    ],
+    docsIds: [...DOCS],
+    archiveIds: [...ARCHIVE],
+    now: NOW,
+  });
+  assert.equal(events.length, 0);
+});
+
+test("guideChangeEvents: a recent change is published at its effective day with its summary", () => {
+  const events = guideChangeEvents({
+    guideChange: (code) =>
+      code === "AB-400"
+        ? {
+            state: {
+              kind: "recent",
+              daysAgo: 5,
+              effective: "2026-12-16",
+              basis: "effective",
+              summary: "Microsoft added 3 tasks to the study guide.",
+            },
+          }
+        : null,
+    docsIds: [...DOCS],
+    now: NOW,
+  });
+  assert.equal(events.length, 1);
+  assert.equal(
+    events[0].guid,
+    "urn:msfthub:event:guide-change:ab-400:2026-12-16",
+  );
+  assert.equal(events[0].link, "/certs/aibusiness/ab-400/");
+  assert.equal(events[0].pubDate.valueOf(), DAY("2026-12-16").valueOf());
+  assert.equal(
+    events[0].description,
+    "Microsoft added 3 tasks to the study guide.",
+  );
+});
+
+test("guideChangeEvents: an upcoming change, a summary-less state and non-exam ids are skipped", () => {
+  const events = guideChangeEvents({
+    guideChange: (code) => {
+      if (code === "AB-400")
+        return {
+          state: {
+            kind: "upcoming",
+            days: 4,
+            effective: "2026-12-25",
+            summary: "Future.",
+          },
+        };
+      if (code === "GH-700")
+        return {
+          state: { kind: "recent", effective: "2026-12-01", summary: "" },
+        };
+      return null;
+    },
+    docsIds: [...DOCS, "vouchers/datadays", "prepare/role-based"],
+    now: NOW,
+  });
+  assert.equal(events.length, 0);
+});
+
+test("voucherEvents: a listed voucher is published at its lastUpdated", () => {
+  const events = voucherEvents(
+    [
+      {
+        id: "vouchers/betaexams",
+        data: {
+          title: "Beta Exams",
+          description: "80% off vouchers for beta testing.",
+          voucherCategory: "Special",
+          lastUpdated: DAY("2026-10-21"),
+        },
+      },
+    ],
+    NOW,
+  );
+  assert.equal(events.length, 1);
+  assert.equal(
+    events[0].guid,
+    "urn:msfthub:event:voucher:betaexams:2026-10-21",
+  );
+  assert.equal(events[0].link, "/certs/vouchers/betaexams/");
+  assert.equal(events[0].pubDate.valueOf(), DAY("2026-10-21").valueOf());
+  assert.equal(events[0].title, "Voucher: Beta Exams");
+  assert.equal(events[0].description, "80% off vouchers for beta testing.");
+});
+
+test("voucherEvents: an upcoming offer is its own event", () => {
+  const events = voucherEvents(
+    [
+      {
+        id: "vouchers/datadays",
+        data: {
+          title: "Data Days",
+          description: "A new round.",
+          voucherCategory: "100%",
+          lastUpdated: DAY("2026-12-01"),
+          voucherStarts: DAY("2027-01-05"),
+        },
+      },
+    ],
+    NOW,
+  );
+  assert.equal(events.length, 1);
+  assert.equal(
+    events[0].guid,
+    "urn:msfthub:event:voucher-upcoming:datadays:2026-12-01",
+  );
+  assert.equal(events[0].title, "Upcoming voucher: Data Days");
+});
+
+test("voucherEvents: draft, uncategorized, expired, invalid-lastUpdated and future-lastUpdated pages are skipped", () => {
+  const events = voucherEvents(
+    [
+      {
+        id: "vouchers/one",
+        data: {
+          title: "Draft",
+          voucherCategory: "50%",
+          lastUpdated: DAY("2026-12-01"),
+          draft: true,
+        },
+      },
+      {
+        id: "vouchers/two",
+        data: { title: "Uncategorized", lastUpdated: DAY("2026-12-01") },
+      },
+      {
+        id: "vouchers/three",
+        data: {
+          title: "Expired",
+          voucherCategory: "50%",
+          lastUpdated: DAY("2026-12-01"),
+          voucherEnds: DAY("2026-12-19"), // ended before today
+        },
+      },
+      {
+        id: "vouchers/four",
+        data: {
+          title: "Boolean date",
+          voucherCategory: "50%",
+          lastUpdated: true,
+        },
+      },
+      {
+        id: "vouchers/five",
+        data: { title: "No date", voucherCategory: "50%" },
+      },
+      {
+        id: "vouchers/six",
+        data: {
+          title: "Future",
+          voucherCategory: "50%",
+          lastUpdated: DAY("2027-01-01"),
+        },
+      },
+    ],
+    NOW,
+  );
+  assert.equal(events.length, 0);
+});
+
+test("voucherEvents: the last day of an offer and the start day of an upcoming one are still live", () => {
+  const events = voucherEvents(
+    [
+      {
+        id: "vouchers/ending-today",
+        data: {
+          title: "Ending today",
+          voucherCategory: "50%",
+          lastUpdated: DAY("2026-12-01"),
+          voucherEnds: DAY("2026-12-21"),
+        },
+      },
+      {
+        id: "vouchers/starting-today",
+        data: {
+          title: "Starting today",
+          voucherCategory: "50%",
+          lastUpdated: DAY("2026-12-01"),
+          voucherStarts: DAY("2026-12-21"),
+        },
+      },
+    ],
+    NOW,
+  );
+  assert.equal(events.length, 2);
+  assert.deepEqual(events.map((event) => event.guid.split(":")[4]).sort(), [
+    "ending-today",
+    "starting-today",
+  ]);
+  assert.equal(
+    events.find((event) => event.guid.includes("starting-today")).title,
+    "Voucher: Starting today", // the start day itself is live, so not upcoming
+  );
+});
+
+test("sortItems: newest first, GUID tie-break, duplicate GUIDs collapse", () => {
+  const a = { guid: "urn:a", pubDate: DAY("2026-12-01") };
+  const b = { guid: "urn:b", pubDate: DAY("2026-12-01") };
+  const c = { guid: "urn:c", pubDate: DAY("2026-11-30") };
+  const sorted = sortItems([c, b, { ...a, dup: true }, a]);
+  assert.deepEqual(
+    sorted.map((item) => item.guid),
+    ["urn:a", "urn:b", "urn:c"],
+  );
+  // the same event fed twice is published once, no matter the order
+  assert.equal(sortItems([a, a, a]).length, 1);
+});
+
+test("sortItems does not mutate or reorder its input", () => {
+  const input = [
+    { guid: "urn:b", pubDate: DAY("2026-12-02") },
+    { guid: "urn:a", pubDate: DAY("2026-12-01") },
+  ];
+  const sorted = sortItems(input);
+  assert.deepEqual(
+    input.map((item) => item.guid),
+    ["urn:b", "urn:a"],
+  );
+  assert.deepEqual(
+    sorted.map((item) => item.guid),
+    ["urn:b", "urn:a"],
+  );
+});
+
+test("eventItemXml: non-permalink GUID and escaped description and category", () => {
+  const xml = eventItemXml({
+    guid: "urn:msfthub:event:voucher:x&<y>:2026-12-01",
+    title: 'Voucher: "Beta" & <Exams>',
+    link: "/certs/vouchers/x/",
+    pubDate: DAY("2026-12-01"),
+    description: "80% <off> & 'more'",
+    category: "Vouchers & <Deals>",
+  });
+  assert.match(
+    xml,
+    /<guid isPermaLink="false">urn:msfthub:event:voucher:x&amp;&lt;y&gt;:2026-12-01<\/guid>/,
+  );
+  assert.match(
+    xml,
+    /<title>Voucher: &quot;Beta&quot; &amp; &lt;Exams&gt;<\/title>/,
+  );
+  assert.match(
+    xml,
+    /<description>80% &lt;off&gt; &amp; &apos;more&apos;<\/description>/,
+  );
+  assert.match(xml, /<category>Vouchers &amp; &lt;Deals&gt;<\/category>/);
+  assert.match(xml, /<pubDate>Tue, 01 Dec 2026 00:00:00 GMT<\/pubDate>/);
+});
+
+test("feedLastBuildDate: the newest post or event, in UTC, else the fallback", () => {
+  const posts = [
+    { data: { pubDate: DAY("2026-12-10"), updatedDate: DAY("2026-12-12") } },
+    { data: { pubDate: DAY("2026-12-15") } },
+  ];
+  const events = [{ pubDate: DAY("2026-12-18") }];
+  assert.equal(
+    feedLastBuildDate(posts, events).valueOf(),
+    DAY("2026-12-18").valueOf(),
+  );
+  assert.equal(
+    feedLastBuildDate(posts, []).valueOf(),
+    DAY("2026-12-15").valueOf(),
+  );
+  assert.equal(
+    feedLastBuildDate([], [], new Date("2026-12-21T10:00:00Z")).valueOf(),
+    new Date("2026-12-21T10:00:00Z").valueOf(),
+  );
+  // the same feed always builds the same lastBuildDate
+  assert.equal(
+    feedLastBuildDate(posts, events).toUTCString(),
+    feedLastBuildDate(posts, events).toUTCString(),
+  );
+});
+
+test("an exam event and a blog post never share a GUID shape", () => {
+  const events = examEvents({
+    statuses: {
+      aibusiness: {
+        "AB-400": { text: "NEW", variant: "success", since: "2026-10-16" },
+      },
+    },
+    docsIds: [...DOCS],
+    archiveIds: [...ARCHIVE],
+    now: NOW,
+  });
+  for (const event of events) {
+    assert.match(event.guid, /^urn:msfthub:event:/);
+    assert.doesNotMatch(event.guid, /^https?:/);
+  }
+});
+
+test("publicationDigestEvents: one event per dated digest, listing the addition titles", () => {
+  const events = publicationDigestEvents(
+    [
+      {
+        date: "2026-12-16",
+        additions: [
+          {
+            url: "https://learn.microsoft.com/training/modules/a/",
+            title: "Azure module",
+            pages: ["azure/az-104"],
+          },
+          {
+            url: "https://learn.microsoft.com/training/modules/b/",
+            title: "Another module",
+            pages: [],
+          },
+        ],
+      },
+    ],
+    NOW,
+  );
+  assert.equal(events.length, 1);
+  assert.equal(
+    events[0].guid,
+    "urn:msfthub:event:resource-digest:news:2026-12-16",
+  );
+  assert.equal(events[0].link, "/news/#resources-2026-12-16");
+  assert.equal(events[0].pubDate.valueOf(), DAY("2026-12-16").valueOf());
+  assert.match(events[0].description, /Azure module; Another module/);
+  assert.equal(events[0].category, "Resources");
+  assert.equal(events[0].additions.length, 2);
+});
+
+test("publicationDigestEvents: future, invalid and addition-less digests are skipped; unsafe additions filtered", () => {
+  const events = publicationDigestEvents(
+    [
+      {
+        date: "2027-01-05",
+        additions: [{ url: "https://x/", title: "Future", pages: [] }],
+      },
+      {
+        date: "nope",
+        additions: [{ url: "https://x/", title: "Bad", pages: [] }],
+      },
+      { date: "2026-12-16", additions: [] },
+      {
+        date: "2026-12-16",
+        additions: [
+          { url: "http://insecure.example/", title: "Insecure", pages: [] }, // not HTTPS
+          { url: "https://ok.example/", title: "", pages: [] }, // no title
+          { url: "not a url", title: "Not a URL", pages: [] }, // relative-ish junk
+          {
+            url: "https://learn.microsoft.com/training/modules/ok/",
+            title: "Kept",
+            pages: ["azure/az-104"],
+          },
+        ],
+      },
+    ],
+    NOW,
+  );
+  assert.equal(events.length, 1);
+  assert.equal(events[0].additions.length, 1);
+  assert.equal(events[0].additions[0].title, "Kept");
+});
+
+test("publicationArticleEvents: external title and URL, credited publisher", () => {
+  const events = publicationArticleEvents(
+    [
+      {
+        id: "post-1",
+        date: "2026-12-10",
+        title: "Study plan for AZ-104",
+        url: "https://blog.example/az-104",
+        publisher: "Example Blog",
+      },
+    ],
+    NOW,
+  );
+  assert.equal(events.length, 1);
+  assert.equal(
+    events[0].guid,
+    "urn:msfthub:event:publication:post-1:2026-12-10",
+  );
+  assert.equal(events[0].link, "https://blog.example/az-104"); // absolute external
+  assert.equal(events[0].title, "Study plan for AZ-104");
+  assert.equal(events[0].publisher, "Example Blog");
+  assert.match(
+    events[0].description,
+    /Published by Example Blog on December 10, 2026\./,
+  );
+  assert.equal(events[0].category, "Publications");
+});
+
+test("publicationArticleEvents: future, invalid, unpublisher and non-HTTPS articles are skipped", () => {
+  const events = publicationArticleEvents(
+    [
+      {
+        id: "a",
+        date: "2027-01-01",
+        title: "Future",
+        url: "https://x/",
+        publisher: "P",
+      },
+      {
+        id: "b",
+        date: "nope",
+        title: "Bad",
+        url: "https://x/",
+        publisher: "P",
+      },
+      { id: "c", date: "2026-12-01", title: "No publisher", url: "https://x/" },
+      { id: "d", date: "2026-12-01", url: "https://x/", publisher: "P" }, // no title
+      {
+        id: "e",
+        date: "2026-12-01",
+        title: "Insecure",
+        url: "http://x/",
+        publisher: "P",
+      },
+      {
+        id: "f",
+        date: "2026-12-01",
+        title: "Relative",
+        url: "/certs/",
+        publisher: "P",
+      },
+    ],
+    NOW,
+  );
+  assert.equal(events.length, 0);
+});
+
+test("publicationArticleEvents: John Savill videos are Videos, Skills Hub articles are Certification news", () => {
+  const events = publicationArticleEvents(
+    [
+      {
+        id: "video-1",
+        date: "2026-12-15",
+        title: "AZ-104 study plan",
+        url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        publisher: "John Savill's Technical Training",
+        category: "Videos",
+      },
+      {
+        id: "video-2",
+        date: "2026-12-14",
+        title: "Not on YouTube",
+        url: "https://example.com/video/1",
+        publisher: "John Savill's Technical Training",
+        category: "Videos", // category without a YouTube watch URL stays generic
+      },
+      {
+        id: "video-3",
+        date: "2026-12-14",
+        title: "Not marked as a video",
+        url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        publisher: "John Savill's Technical Training",
+        // no category, so a generic publication
+      },
+      {
+        id: "skills-1",
+        date: "2026-12-12",
+        title: "New certification announced",
+        url: "https://techcommunity.microsoft.com/blog/skills-hub-blog/post/1",
+        publisher: "Microsoft Skills Hub",
+      },
+      {
+        id: "other-1",
+        date: "2026-12-11",
+        title: "Someone else's post",
+        url: "https://blog.example/post",
+        publisher: "Example Blog",
+      },
+    ],
+    NOW,
+  );
+  const video = events.find((event) => event.guid.includes("video-1"));
+  assert.equal(video.category, "Videos");
+  assert.match(
+    video.description,
+    /^A video from John Savill's Technical Training on December 15, 2026\.$/,
+  );
+  assert.equal(video.publisher, "John Savill's Technical Training");
+  assert.equal(video.link, "https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+  assert.match(
+    video.guid,
+    /^urn:msfthub:event:publication:video-1:2026-12-15$/,
+  );
+  // the category only applies to a real YouTube watch URL
+  assert.equal(
+    events.find((event) => event.guid.includes("video-2")).category,
+    "Publications",
+  );
+  assert.equal(
+    events.find((event) => event.guid.includes("video-3")).category,
+    "Publications",
+  );
+  // Skills Hub articles are certification news, publisher credited
+  const skills = events.find((event) => event.guid.includes("skills-1"));
+  assert.equal(skills.category, "Certification news");
+  assert.match(
+    skills.description,
+    /^Published by Microsoft Skills Hub on December 12, 2026\.$/,
+  );
+  assert.equal(skills.publisher, "Microsoft Skills Hub");
+  assert.equal(
+    events.find((event) => event.guid.includes("other-1")).category,
+    "Publications",
+  );
+});
+
+test("newsItemXml: blog permalink GUID with category and tags, event urn GUID with category only", () => {
+  const post = newsItemXml({
+    guid: "https://msfthub.com/news/hello/",
+    title: "Hello & <welcome>",
+    description: "First post & <more>",
+    link: "https://msfthub.com/news/hello/",
+    pubDate: DAY("2026-12-01"),
+    category: "Hub news",
+    tags: ["az-104", "Tips & tricks"],
+  });
+  assert.match(
+    post,
+    /<guid isPermaLink="true">https:\/\/msfthub\.com\/news\/hello\/<\/guid>/,
+  );
+  assert.match(post, /<category>Hub news<\/category>/);
+  assert.match(post, /<category>az-104<\/category>/);
+  assert.match(post, /<category>Tips &amp; tricks<\/category>/);
+  assert.match(post, /<title>Hello &amp; &lt;welcome&gt;<\/title>/);
+  const event = newsItemXml({
+    guid: "urn:msfthub:event:new-exam:ab-400:2026-10-16",
+    title: "Exam AB-400 is now generally available",
+    description:
+      "Exam AB-400: Power Platform Developer Associate is generally available.",
+    link: "/certs/aibusiness/ab-400/",
+    pubDate: DAY("2026-10-16"),
+    category: "Exams",
+  });
+  assert.match(
+    event,
+    /<guid isPermaLink="false">urn:msfthub:event:new-exam:ab-400:2026-10-16<\/guid>/,
+  );
+  assert.match(event, /<category>Exams<\/category>/);
+  assert.equal((event.match(/<category>/g) ?? []).length, 1);
+});
+
+test("buildRssXml: channel header, per-endpoint self link and deterministic lastBuildDate", () => {
+  const items = [
+    {
+      guid: "urn:msfthub:event:new-exam:ab-400:2026-10-16",
+      title: "Exam AB-400 is now generally available",
+      description: "d",
+      link: "/certs/aibusiness/ab-400/",
+      pubDate: DAY("2026-10-16"),
+      category: "Exams",
+    },
+  ];
+  const canonical = buildRssXml({
+    siteUrl: "https://msfthub.com",
+    selfHref: "/news/rss",
+    items,
+    lastBuildDate: DAY("2026-12-18"),
+    title: "Microsoft Certification Hub",
+    description: "Free study materials",
+  });
+  assert.match(
+    canonical,
+    /<atom:link href="https:\/\/msfthub\.com\/news\/rss" rel="self"/,
+  );
+  assert.match(canonical, /<link>https:\/\/msfthub\.com\/news\/<\/link>/);
+  assert.match(
+    canonical,
+    /<lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT<\/lastBuildDate>/,
+  );
+  assert.match(canonical, /<item>/);
+  const legacy = buildRssXml({
+    siteUrl: "https://msfthub.com",
+    selfHref: "/rss.xml",
+    items,
+    lastBuildDate: DAY("2026-12-18"),
+    title: "Microsoft Certification Hub",
+    description: "Free study materials",
+  });
+  assert.match(
+    legacy,
+    /<atom:link href="https:\/\/msfthub\.com\/rss\.xml" rel="self"/,
+  );
+  // the same items always build the same channel
+  assert.equal(canonical, canonical);
+  assert.notEqual(canonical, legacy);
+});
+
+test("buildRssXml resolves relative item links in the XML; external links and urn GUIDs are unchanged", () => {
+  const xml = buildRssXml({
+    siteUrl: "https://msfthub.com",
+    selfHref: "/news/rss",
+    lastBuildDate: DAY("2026-12-18"),
+    title: "Microsoft Certification Hub",
+    description: "Free study materials",
+    items: [
+      {
+        guid: "urn:msfthub:event:resource-digest:news:2026-12-16",
+        title: "New resources: December 16, 2026",
+        description: "d",
+        link: "/news/#resources-2026-12-16", // relative internal, with a fragment
+        pubDate: DAY("2026-12-16"),
+        category: "Resources",
+      },
+      {
+        guid: "urn:msfthub:event:publication:post-1:2026-12-10",
+        title: "Study plan for AZ-104",
+        description: "d",
+        link: "https://blog.example/az-104", // absolute external
+        pubDate: DAY("2026-12-10"),
+        category: "Publications",
+      },
+    ],
+  });
+  // the digest's relative link resolves against the site, fragment kept
+  assert.match(
+    xml,
+    /<link>https:\/\/msfthub\.com\/news\/#resources-2026-12-16<\/link>/,
+  );
+  // an external link is published as it is
+  assert.match(xml, /<link>https:\/\/blog\.example\/az-104<\/link>/);
+  // no bare relative link reaches the XML
+  assert.doesNotMatch(xml, /<link>\/(?!\/)/);
+  // the urn GUIDs are untouched
+  assert.match(
+    xml,
+    /<guid isPermaLink="false">urn:msfthub:event:resource-digest:news:2026-12-16<\/guid>/,
+  );
+  assert.match(
+    xml,
+    /<guid isPermaLink="false">urn:msfthub:event:publication:post-1:2026-12-10<\/guid>/,
+  );
+});

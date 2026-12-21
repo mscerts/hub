@@ -92,7 +92,7 @@ interface Props {
         document.documentElement.dataset.theme = theme;
         document
           .querySelector('meta[name="theme-color"]')
-          ?.setAttribute("content", theme === "dark" ? "#222222" : "#e5e5e5");
+          ?.setAttribute("content", theme === "dark" ? "#222222" : "#cbd6df");
       })();
     </script>
     <style is:inline>
@@ -108,11 +108,11 @@ interface Props {
 
       html[data-theme="light"] {
         color-scheme: light;
-        background: #e5e5e5;
+        background: #cbd6df;
       }
 
       html[data-layout="wide"][data-theme="light"] {
-        background: #fafafa;
+        background: #cbd6df;
       }
 
       html[data-theme="dark"] {
@@ -133,8 +133,8 @@ interface Props {
     class:list={[
       "flex min-h-screen flex-col selection:bg-blue-400 selection:text-neutral-900",
       wide
-        ? "bg-neutral-50 dark:bg-neutral-900"
-        : "bg-neutral-200 dark:bg-neutral-800",
+        ? "bg-background dark:bg-neutral-900"
+        : "bg-background dark:bg-neutral-800",
     ]}
   >
     <a class="skip-to-main" href="#main-content">
