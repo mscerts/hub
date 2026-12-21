@@ -664,7 +664,7 @@ test("a link is reported only when it failed on two consecutive days, once per d
   );
 });
 
-test("a confirmed link is frozen, so a link that stays dead causes no weekly change", () => {
+test("a confirmed link is frozen, so a link that stays dead causes no daily change", () => {
   const confirmed = advanceTracker(
     advanceTracker(emptyTracker(), results([DEAD, NOT_FOUND]), "2026-10-12"),
     results([DEAD, NOT_FOUND]),
@@ -1424,7 +1424,7 @@ function judge(world, { report: data, today, env = {}, raw } = {}) {
   };
 }
 
-test("the weekly lifecycle: baseline, confirmation, quiet weeks, change, fix", async () => {
+test("the daily lifecycle: baseline, confirmation, quiet days, change, fix", async () => {
   const world = await makeWorld();
   const dnsFail = fail(DEAD2, DNS, AZ104_PAGE);
   const w = (...failures) => ({ report: lycheeReport({ failures }) });
@@ -2602,7 +2602,7 @@ test("a link that redirects to a parent page follows the streak rules of a dead 
     reportableRedirects({ failing: {}, redirects: second }).map((e) => e.url),
     [A],
   );
-  // then it is frozen, whatever it lands on now: no weekly commit for a persistent demotion
+  // then it is frozen, whatever it lands on now: no extra commit for a persistent demotion
   const third = advance(
     second,
     seen(candidate({ final: "https://www.microsoft.com/", pages: ["/z/"] })),
@@ -3070,7 +3070,7 @@ test("one issue holds both tables: created when either has a link, a comment per
   assert.doesNotMatch(r.issues[0].body, /\| Link \| Problem \|/);
   assert.match(
     r.issues[0].body,
-    /^The weekly external link check of the built site found no dead link\./,
+    /^The daily external link check of the built site found no dead link\./,
   );
   const comment = r.issues[0].comments.at(-1);
   assert.match(
@@ -3739,7 +3739,7 @@ const at = (needle) => {
 };
 
 test("the workflow keeps the internal PR gate and adds a visible, ordered external job", () => {
-  // triggers: the pull request paths (what the links of the site come from), weekly schedule,
+  // triggers: the pull request paths (what the links of the site come from), daily schedule,
   // manual run with a dry run switch
   assert.match(
     workflow,
@@ -3751,7 +3751,7 @@ test("the workflow keeps the internal PR gate and adds a visible, ordered extern
       .matchAll(/- "(.*)"/g),
   ].map((m) => m[1]);
   // sidebar, data and component changes are links of the built site too: they were only
-  // checked on Monday
+  // checked daily
   for (const path of [
     "src/content/**",
     ".github/workflows/link-checker.yml",
@@ -3764,7 +3764,7 @@ test("the workflow keeps the internal PR gate and adds a visible, ordered extern
   ]) {
     assert.ok(prPaths.includes(path), `a pull request path: ${path}`);
   }
-  assert.match(workflow, /- cron: "30 10 \* \* 1"/);
+  assert.match(workflow, /- cron: "30 10 \* \* \*"/);
   assert.match(workflow, /workflow_dispatch:\s+inputs:\s+dry_run:/);
   // the internal check still fails the job, on every event, and is not masked
   assert.doesNotMatch(workflow, /continue-on-error/);
@@ -3847,14 +3847,14 @@ test("the external job, which builds the site with write permission, keeps no cr
   );
 });
 
-test("the schedule is weekly and no other workflow that pushes to main starts in the same minute", () => {
+test("the schedule is daily and no other workflow that pushes to main starts in the same minute", () => {
   const cron = (source) =>
     [...source.matchAll(/^\s*- cron: "(\d+) (\d+) (\S+) (\S+) (\S+)"/gm)].map(
       (match) => match.slice(1, 6),
     );
   const [mine, ...extra] = cron(workflow);
   assert.equal(extra.length, 0, "one schedule");
-  assert.deepEqual(mine.slice(2), ["*", "*", "1"], "once a week, on Monday");
+  assert.deepEqual(mine.slice(2), ["*", "*", "*"], "every day");
   assert.match(workflow, /git push/, "this workflow pushes the tracker");
 
   // Two workflows starting together can reject each other's push. Every pusher retries it on
