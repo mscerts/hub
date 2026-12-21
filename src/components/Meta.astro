@@ -38,6 +38,10 @@ const discordEmbed = isAz104 && JSON.stringify({
     type: 17,
     accent_color: Number.parseInt(themeColor.slice(1), 16),
     components: [
+      {
+        type: 10,
+        content: "## AZ-104: Microsoft Azure Administrator\nPrepare for AZ-104 with study guides, hands-on labs, video courses and practice assessments.",
+      },
       { type: 12, items: [{ media: { url: socialImage }, description: imageAlt }] },
       {
         type: 1,
