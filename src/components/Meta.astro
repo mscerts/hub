@@ -2,7 +2,8 @@
 import { getImage } from "astro:assets";
 import { OG, SITE } from "@data/constants";
 import faviconSvgSrc from "@images/favicon.svg";
-import az104Image from "@images/az-104-social.png";
+import { socialCards } from "@utils/social/catalog";
+import { discordPreview } from "@utils/social/cards.mjs";
 
 const {
   title = SITE.title,
@@ -20,40 +21,18 @@ const pathname = Astro.url.pathname.endsWith("/")
   ? Astro.url.pathname
   : `${Astro.url.pathname}/`;
 const canonical = new URL(pathname, `${siteUrl}/`).href;
-const isAz104 = pathname === "/certs/azure/az-104/";
-const ogTitle = isAz104
-  ? "AZ-104: Microsoft Azure Administrator Study Materials"
-  : customOgTitle || title;
-const ogDescription = isAz104
-  ? "Prepare for AZ-104 with a study guide, hands-on labs, a study guide course and practice tests covering Azure identity, storage, compute and networking."
-  : description;
-const themeColor = isAz104 ? "#0078D4" : "#222222";
-const socialImageRes = isAz104
-  ? az104Image
-  : await getImage({ src: OG.image, width: 1200, height: 600, format: "png" });
-const socialImage = new URL(socialImageRes.src, `${siteUrl}/`).href;
-const imageAlt = "AZ-104: Microsoft Azure Administrator study materials from MSFTHub. Study guide, hands-on labs and course.";
-const discordEmbed = isAz104 && JSON.stringify({
-  component: {
-    type: 17,
-    accent_color: Number.parseInt(themeColor.slice(1), 16),
-    components: [
-      {
-        type: 10,
-        content: "## AZ-104: Microsoft Azure Administrator\nPrepare for AZ-104 with study guides, hands-on labs, video courses and practice assessments.",
-      },
-      { type: 12, items: [{ media: { url: socialImage }, description: imageAlt }] },
-      {
-        type: 1,
-        components: [
-          ["Study materials", canonical],
-          ["Labs", `${siteUrl}/certs/labs/azure/az-104/`],
-          ["Course", `${siteUrl}/certs/courses/az-104/`],
-        ].map(([label, url]) => ({ type: 2, style: 5, label, url })),
-      },
-    ],
-  },
-}).replaceAll("<", "\\u003c");
+const card = (await socialCards()).get(pathname);
+const ogTitle = card?.title || customOgTitle || title;
+const ogDescription = card?.status === "Inactive"
+  ? "This offer is currently unavailable. Browse the voucher collection for active offers."
+  : card?.status ? `${card.status}: ${description}` : description;
+const themeColor = card?.color ?? "#222222";
+const imagePath = card
+  ? `/social/${card.slug}.png`
+  : (await getImage({ src: OG.image, width: 1200, height: 600, format: "png" })).src;
+const socialImage = new URL(imagePath, `${siteUrl}/`).href;
+const imageAlt = card ? `${card.title} | MSFTHub` : SITE.title;
+const discordEmbed = card && discordPreview(card, ogDescription, socialImage, siteUrl);
 const defaultStructuredData = {
   "@context": "https://schema.org",
   "@type": "WebPage",
@@ -61,7 +40,7 @@ const defaultStructuredData = {
   "@id": canonical,
   url: canonical,
   name: title,
-  ...(isAz104 && { image: socialImage }),
+  ...(card && { image: socialImage }),
   description,
   isPartOf: {
     "@type": "WebSite",
@@ -135,15 +114,17 @@ const appleTouchIcon = await getImage({
 {/* Facebook Meta Tags */}
 <meta property="og:locale" content="en_US" />
 <meta property="og:url" content={canonical} />
-<meta property="og:type" content="website" />
+<meta property="og:type" content={card?.published ? "article" : "website"} />
+{card?.published && <meta property="article:published_time" content={card.published} />}
+{card?.modified && <meta property="article:modified_time" content={card.modified} />}
 <meta property="og:title" content={ogTitle} />
 <meta property="og:site_name" content={SITE.title} />
 <meta property="og:description" content={ogDescription} />
 <meta property="og:image" content={socialImage} />
 <meta content="1200" property="og:image:width" />
-<meta content={isAz104 ? String(az104Image.height) : "600"} property="og:image:height" />
+<meta content={card ? "630" : "600"} property="og:image:height" />
 <meta content="image/png" property="og:image:type" />
-{isAz104 && <meta property="og:image:alt" content={imageAlt} />}
+<meta property="og:image:alt" content={imageAlt} />
 
 {/* Twitter Meta Tags */}
 <meta name="twitter:card" content="summary_large_image" />
@@ -152,7 +133,7 @@ const appleTouchIcon = await getImage({
 <meta name="twitter:title" content={ogTitle} />
 <meta name="twitter:description" content={ogDescription} />
 <meta name="twitter:image" content={socialImage} />
-{isAz104 && <meta name="twitter:image:alt" content={imageAlt} />}
+<meta name="twitter:image:alt" content={imageAlt} />
 {discordEmbed && (
   <script is:inline id="discord:component-embed" type="application/json" set:html={discordEmbed} />
 )}
