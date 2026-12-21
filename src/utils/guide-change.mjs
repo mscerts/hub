@@ -73,7 +73,13 @@ export function guideChangeFor(code, now = new Date()) {
     courseHref = courseHref.replace("#upcoming", "");
     courseLabel = "See the course with the new wording";
   }
-  return { href: changePath(code), state, courseHref, courseLabel };
+  return {
+    href: changePath(code),
+    state,
+    courseHref,
+    courseLabel,
+    firstSeen: versions.upcoming?.firstSeen,
+  };
 }
 
 /**

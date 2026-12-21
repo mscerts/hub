@@ -3,3 +3,10 @@
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/rss.xml
+  Content-Type: application/rss+xml; charset=utf-8
+/news/rss
+  Content-Type: application/rss+xml; charset=utf-8
+/news/feeds/*
+  Content-Type: application/rss+xml; charset=utf-8
