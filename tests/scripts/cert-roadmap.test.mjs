@@ -17,6 +17,7 @@ import {
   mergeResultSpecs,
   nextWizardState,
   resultsFromHash,
+  stepNotes,
   toggleSelection,
   trailTo,
   validFrames,
@@ -37,6 +38,7 @@ import {
   heldResultId,
   panelId,
   reachableIds,
+  readRelations,
   readRoadmap,
   resultStages,
   roadmapOutline,
@@ -45,9 +47,14 @@ import {
 } from "../../src/utils/cert-roadmap.mjs";
 import { readRetiredExamCodes } from "../../src/utils/measureup-bundles.mjs";
 import { certPosterOverlay } from "../../src/data_files/cert-poster-overlay.mjs";
-import { posterRowsByExam } from "../../src/utils/cert-poster.mjs";
+import {
+  posterColumn,
+  posterRow,
+  posterRowsByExam,
+} from "../../src/utils/cert-poster.mjs";
 import { loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
 import { serializeMdx } from "../../src/utils/markdown/serializeMdx.ts";
+import { interestFor } from "../../src/utils/cert-relations.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
 const roadmap = readRoadmap(root);
@@ -88,23 +95,217 @@ test("the roadmap is sound: every answer leads somewhere, nothing is unreachable
   assert.deepEqual(roadmapProblems(roadmap), []);
 });
 
-test("an Expert exam is a next step only in a stage that names Expert, never an adjacent one", () => {
+test("a direct step into an Expert comes from an exam that meets its prerequisite", () => {
+  // cert-relations.json: levels 1 and 2 are direct steps. An Expert is one only for the holder of a
+  // prerequisite (an Expert with a single prerequisite counts as holding it too, heldWithImplied).
+  const prereqs = activePrerequisitesMap(root);
   const wrong = [];
   for (const [code, entry] of Object.entries(roadmap.nextSteps)) {
-    const stages = [
-      { label: entry.label ?? "", exams: entry.exams ?? [] },
-      ...(entry.after ?? []),
-    ];
-    for (const stage of stages)
+    const holds = heldWithImplied([code], prereqs);
+    for (const stage of [entry, ...(entry.after ?? [])])
       for (const exam of stage.exams)
-        if (tiers[exam] === "expert" && !/Expert/.test(stage.label))
-          wrong.push(`${code}: ${exam} under "${stage.label}"`);
+        if (
+          tiers[exam] === "expert" &&
+          stage.level <= 2 &&
+          (prereqs[exam]?.hubExams ?? []).length > 0 &&
+          !prereqs[exam].hubExams.some((option) => holds.has(option))
+        )
+          wrong.push(`${code}: ${exam} at level ${stage.level}`);
   }
   assert.deepEqual(
     wrong,
     [],
-    "list the Expert's prerequisite instead, or name Expert in the label",
+    "lower the level of the step in cert-relations.json (3 or below), or step to the prerequisite",
   );
+});
+
+test("next steps come from cert-relations.json: each stage is one level, its exams ranked, each with its text", () => {
+  const relations = readRelations(root);
+  for (const [code, entry] of Object.entries(roadmap.nextSteps)) {
+    const stages = [entry, ...(entry.after ?? [])];
+    const levels = stages.map((stage) => stage.level);
+    assert.deepEqual(
+      levels,
+      [...levels].sort((a, b) => a - b),
+      code,
+    );
+    assert.equal(new Set(levels).size, levels.length, code);
+    // level 5 only when nothing higher is left
+    if (levels.includes(5)) assert.deepEqual(levels, [5], code);
+    for (const stage of stages) {
+      assert.equal(stage.label, relations.levels[stage.level].name, code);
+      assert.match(stage.summary, /:$/, code);
+      assert.deepEqual(
+        stage.steps.map((step) => step.exam),
+        stage.exams,
+        code,
+      );
+      for (const step of stage.steps) assert.ok(step.text.trim(), code);
+    }
+  }
+  // the buttons to a question are the only next-step data the roadmap file keeps
+  assert.equal(dataFile.nextSteps, undefined);
+  for (const code of Object.keys(dataFile.nextStepButtons))
+    assert.ok(roadmap.nextSteps[code]?.to, code);
+});
+
+test("a rank counts both ways of a two-way relationship, as in the mega diagram", () => {
+  // DP-300 → DP-800 is two-way with rank 1, DP-800 → AI-200 has rank 2: after DP-800, DP-300 comes first
+  assert.deepEqual(roadmap.nextSteps["DP-800"].exams, ["DP-300", "AI-200"]);
+});
+
+test("a step says what to take first: the relationship's own advice, the Expert rule or the area's gateway", () => {
+  const stepOf = (from, to) => {
+    const entry = roadmap.nextSteps[from];
+    return [entry, ...(entry.after ?? [])]
+      .flatMap((stage) => stage.steps)
+      .find((step) => step.exam === to);
+  };
+  // a firm advice written on the relationship, with its own words
+  const firm = stepOf("SC-900", "SC-500").first;
+  assert.deepEqual(
+    [firm.exams, firm.firm, firm.any],
+    [["AZ-104"], true, false],
+  );
+  assert.match(
+    firm.text,
+    /^Take AZ-104 first\. SC-500 is about securing Azure/,
+  );
+  // the gateway of the target's area, softly, for a step from Fundamentals or from another area
+  const soft = stepOf("AB-900", "MD-102").first;
+  assert.deepEqual([soft.exams, soft.firm], [["AB-650"], false]);
+  assert.equal(
+    soft.text,
+    "Possible directly, but recommended to take AB-650 first.",
+  );
+  assert.deepEqual(stepOf("AZ-900", "AZ-802").first.exams, ["AZ-104"]);
+  // the way back of a two-way relationship gets the area's rule too (MD-102 ↔ SC-300)
+  assert.deepEqual(stepOf("SC-300", "MD-102").first.exams, ["AB-650"]);
+  // none from the gateway itself, inside the area, to an exception, or where the relationship switches it off
+  assert.equal(stepOf("AZ-104", "SC-500").first, undefined);
+  assert.equal(stepOf("AZ-104", "AZ-700").first, undefined);
+  assert.equal(stepOf("AZ-900", "AI-200").first, undefined);
+  assert.equal(stepOf("AB-650", "MD-102").first, undefined);
+  // the advice is left out for a visitor who holds what it names
+  assert.match(
+    stepNotes(roadmap.nextSteps, "SC-900", ["SC-500"])[0].first,
+    /^Take AZ-104 first/,
+  );
+  assert.equal(
+    stepNotes(roadmap.nextSteps, "SC-900", ["SC-500"], ["AZ-104"])[0].first,
+    undefined,
+  );
+});
+
+test("a result that recommends an exam behind an area's gateway recommends the gateway too", () => {
+  // cert-relations.json's areas: AZ-104 before the rest of Azure Infrastructure, AB-650 before the
+  // Microsoft 365 workload exams. A result for an area of interest lists the gateway with the exam, so the
+  // roadmap and the poster link it hands over do not skip it (a holder of the gateway uses the planner).
+  const { areas } = JSON.parse(
+    readFileSync(join(root, "src/data_files/cert-relations.json"), "utf8"),
+  );
+  const certifications = loadCertPoster(root).certifications;
+  const certOf = new Map();
+  for (const cert of certifications)
+    for (const exam of cert.exams)
+      if (!cert.retired && !certOf.has(exam.code)) certOf.set(exam.code, cert);
+  const columnsOf = (cert) =>
+    certPosterOverlay.posterBridges?.[cert.slug] ?? [
+      posterColumn(cert, certPosterOverlay),
+    ];
+  const missing = [];
+  for (const [id, result] of Object.entries(roadmap.results)) {
+    if (result.heldExam) continue;
+    const codes = new Set(result.exams.map((exam) => exam.code));
+    for (const exam of result.exams) {
+      const cert = certOf.get(exam.code);
+      if (!cert || exam.role !== "start") continue;
+      // an Expert result shows its prerequisites in a section of its own
+      if (
+        ["fundamentals", "expert"].includes(posterRow(cert, certPosterOverlay))
+      )
+        continue;
+      for (const [column, area] of Object.entries(areas))
+        if (
+          columnsOf(cert).includes(column) &&
+          exam.code !== area.gateway &&
+          !(area.exceptions ?? []).includes(exam.code) &&
+          !codes.has(area.gateway)
+        )
+          missing.push(`${id}: ${exam.code} without ${area.gateway}`);
+        // a gateway to start with beside the exam behind it comes first, and the stage says so
+        else if (
+          columnsOf(cert).includes(column) &&
+          exam.code !== area.gateway &&
+          !(area.exceptions ?? []).includes(exam.code) &&
+          result.exams.find((other) => other.code === area.gateway)?.role ===
+            "start" &&
+          (!result.ordered || result.exams[0].code !== area.gateway)
+        )
+          missing.push(
+            `${id}: ${area.gateway} is not first in an ordered result`,
+          );
+    }
+  }
+  assert.deepEqual(missing, []);
+  assert.equal(
+    resultStages(roadmap.results["r-azure-network"], roadmap.nextSteps)[0]
+      .label,
+    "Take these in order",
+  );
+});
+
+test("a step names the interest it is for, read the way the step goes", () => {
+  // "A / B": A from the relationship's from to its to, B on the way back; without a slash, both ways
+  assert.equal(
+    interestFor("networking / Azure administration", true),
+    "networking",
+  );
+  assert.equal(
+    interestFor("networking / Azure administration", false),
+    "Azure administration",
+  );
+  assert.equal(
+    interestFor("identity and the SOC", false),
+    "identity and the SOC",
+  );
+  assert.equal(interestFor("", true), undefined);
+  const interestOf = (from, to) =>
+    [roadmap.nextSteps[from], ...(roadmap.nextSteps[from].after ?? [])]
+      .flatMap((stage) => stage.steps)
+      .find((step) => step.exam === to)?.interest;
+  assert.equal(interestOf("AZ-104", "AZ-700"), "networking");
+  assert.equal(interestOf("AZ-700", "AZ-104"), "Azure administration");
+  assert.equal(interestOf("SC-300", "SC-200"), "identity and the SOC");
+  assert.equal(interestOf("AZ-104", "AZ-305"), undefined);
+  // and the note under the cards carries it
+  assert.equal(
+    stepNotes(roadmap.nextSteps, "AZ-104", ["AZ-700"])[0].interest,
+    "networking",
+  );
+  // a slash is only for a two-way relationship, which has a way back to read it on
+  const relations = JSON.parse(
+    readFileSync(join(root, "src/data_files/cert-relations.json"), "utf8"),
+  ).relations;
+  assert.deepEqual(
+    relations
+      .filter((rel) => rel.interest?.includes(" / ") && !rel.mutual)
+      .map((rel) => rel.pair),
+    [],
+  );
+});
+
+test("a combined result recommends every level 1 and 2 step and makes the rest optional", () => {
+  // AZ-104's best step is level 1, GH-900's level 2: both are recommended, and AZ-104's level 2 steps too
+  const both = merge([heldResultId("AZ-104"), heldResultId("GH-900")]);
+  const role = (code) => both.exams.find((exam) => exam.code === code)?.role;
+  for (const code of ["AZ-305", "AZ-401", "SC-500", "GH-100", "GH-300"])
+    assert.equal(role(code), "start", code);
+  for (const code of ["AZ-700", "GH-500", "GH-600"])
+    assert.equal(role(code), "optional", code);
+  // with no level 1 or 2 step anywhere, each entry's best stage stays recommended
+  const third = merge([heldResultId("SC-401"), heldResultId("AB-730")]);
+  assert.ok(third.exams.some((exam) => exam.role === "start"));
 });
 
 test("roadmapProblems names what is wrong with a broken roadmap", () => {
@@ -251,11 +452,12 @@ test("the Markdown copy lists the roadmap as nested lists with links to the exam
   assert.match(copy, /Why are you interested in Microsoft Certifications\?/);
   assert.match(copy, /\[SC-200[^\]]*\]\(\/certs\/security\/sc-200\/\)/);
   assert.match(copy, /\[AB-400[^\]]*\]\(\/certs\/aibusiness\/ab-400\/\)/);
+  // the next steps by level, each exam with the text of its relationship under it
   assert.match(
     copy,
-    /Baseline role-based exams: AZ-104 for core Azure infrastructure/,
+    /Next step: The exam to take next:\n\s+\* \[AZ-305[^\]]*\]\(\/certs\/azure\/az-305\/\)\n\s+\* AZ-305 is the Expert step above AZ-104/,
   );
-  assert.match(copy, /Then take \(Expert\):[\s\S]*\[SC-100[^\]]*\]/);
+  assert.match(copy, /Next step:[\s\S]*\[SC-100[^\]]*\]/);
   assert.equal(roadmapOutline(roadmap).length, 1);
 });
 
@@ -342,10 +544,10 @@ test("every exam page of the hub that is not retiring is recommended to someone 
       startedWith.has(code),
       `${code} is not a primary "start" exam of any result the questions lead to`,
     );
-    // and the planner knows what comes after it
+    // and the planner has a result for its holders (what comes after it, or that its path ends there)
     assert.ok(
-      roadmap.nextSteps[code],
-      `${code} has no nextSteps entry, so the planner cannot say what comes after it`,
+      roadmap.results[heldResultId(code)],
+      `${code} has no result for its holders`,
     );
   }
   // at most 7 answers to a question about interests or a role; the questions of the held-certification planner
@@ -390,6 +592,7 @@ test("what comes after an exam is written once: the results of the held-certific
     () =>
       withHeldResults({
         ...dataFile,
+        nextSteps: roadmap.nextSteps,
         results: {
           ...dataFile.results,
           [heldResultId("AZ-104")]: { title: "T", summary: "S", exams: [] },
@@ -398,33 +601,51 @@ test("what comes after an exam is written once: the results of the held-certific
     /derived from nextSteps/,
   );
 
-  // every exam of the roadmap has an entry, and the result for its holders is that entry
-  assert.deepEqual(
-    Object.keys(dataFile.nextSteps).sort(),
-    examCodesOf(roadmap),
-  );
+  // every exam of the roadmap has an entry, except one where its path ends (nothing comes after it in
+  // cert-relations.json), and the result for its holders is that entry
+  const ends = examCodesOf(roadmap).filter((code) => !roadmap.nextSteps[code]);
+  assert.deepEqual(ends, ["AB-100", "GH-500"]);
+  for (const code of ends) {
+    const result = roadmap.results[heldResultId(code)];
+    assert.equal(result.heldExam, code);
+    assert.deepEqual(result.exams, []);
+    assert.match(result.summary, /where this path ends/);
+    assert.ok(result.link);
+  }
   assert.equal(heldResultId("AZ-104"), "r-next-az-104");
-  for (const [code, entry] of Object.entries(dataFile.nextSteps)) {
+  for (const [code, entry] of Object.entries(roadmap.nextSteps)) {
+    if (!examCodesOf(roadmap).includes(code)) continue;
     const result = roadmap.results[heldResultId(code)];
     assert.equal(result.heldExam, code);
     assert.equal(result.title, `After ${code}`);
     assert.deepEqual(
       result.exams,
       [
-        ...entry.exams.map((exam) => ({ code: exam, role: "start" })),
+        ...entry.exams.map((exam) => ({
+          code: exam,
+          role: "start",
+          level: entry.level,
+        })),
         ...(entry.after ?? []).flatMap((stage) =>
-          stage.exams.map((exam) => ({ code: exam, role: "optional" })),
+          stage.exams.map((exam) => ({
+            code: exam,
+            role: "optional",
+            level: stage.level,
+          })),
         ),
       ],
-      `the result for holders of ${code} is not its nextSteps entry`,
+      `the result for holders of ${code} is not its nextSteps entry (each exam with the level of its stage)`,
     );
-    // the summary introduces the exams on a tab and is a sentence on the panel of its own
+    // the summary introduces the exams on a tab; the panel of its own says what the stages are
     assert.match(
       entry.summary,
       /:$/,
       `nextSteps["${code}"]: the summary introduces a list of exams and ends with a colon`,
     );
-    assert.equal(result.summary, entry.summary.replace(/:$/, "."));
+    assert.equal(
+      result.summary,
+      `What usually comes after ${code}, the most recommended first.`,
+    );
     // the question an entry points to is a button on the panel of its holders too
     assert.deepEqual(
       result.next,
@@ -493,7 +714,8 @@ test("a result's panel shows its exams in stages: what to start with, then what 
       ...entry.after.map((stage) => ["optional", stage.label, stage.exams]),
     ],
   );
-  assert.equal(stages[0].summary, undefined);
+  // every level introduces its exams, the first one too
+  assert.equal(stages[0].summary, entry.summary);
   assert.equal(stages[1].summary, entry.after[0].summary);
   // an entry without a label of its own
   for (const [code, own] of Object.entries(roadmap.nextSteps)) {
@@ -508,10 +730,16 @@ test("a result's panel shows its exams in stages: what to start with, then what 
   const crossPlatform = entry.after.find((stage) =>
     stage.exams.includes("AZ-401"),
   );
-  assert.deepEqual(crossPlatform.exams, ["AZ-401"]);
-  const trimmed = resultStages(held, roadmap.nextSteps, new Set(["AZ-401"]));
+  assert.equal(crossPlatform.level, 3);
+  const without401 = resultStages(held, roadmap.nextSteps, new Set(["AZ-401"]));
+  assert.equal(without401.length, stages.length);
+  assert.ok(!without401.some((stage) => stage.exams.includes("AZ-401")));
+  const trimmed = resultStages(
+    held,
+    roadmap.nextSteps,
+    new Set(crossPlatform.exams),
+  );
   assert.equal(trimmed.length, stages.length - 1);
-  assert.ok(!trimmed.some((stage) => stage.exams.includes("AZ-401")));
 
   // the Markdown copy writes a result of the planner stage by stage too
   const copy = await serializeMdx("<CertRoadmap />\n");
@@ -519,6 +747,9 @@ test("a result's panel shows its exams in stages: what to start with, then what 
     copy.includes(`${crossPlatform.label}: ${crossPlatform.summary}`),
     "the Markdown copy lacks the stage of AZ-401 under GH-300",
   );
+  // with the text of each step under its exam
+  const az401 = crossPlatform.steps.find((step) => step.exam === "AZ-401");
+  assert.ok(copy.includes(az401.text));
   // and the component renders the same stages
   assert.match(componentSource, /resultStages\(result, nextStepsMap, hidden\)/);
 });
@@ -533,7 +764,7 @@ test("an exam's tier is the one the certification poster shows, and its card nam
     ofTier("fundamentals"),
     roadmap.results["r-fund-unsure"].exams.map((exam) => exam.code).sort(),
   );
-  for (const code of ["AB-730", "AB-731", "GH-700", "MO-110", "MO-211"])
+  for (const code of ["AB-730", "AB-731", "MO-110", "MO-211"])
     assert.equal(tiers[code], "business", `${code} is a Business exam`);
   // the level a certification's title ends with
   assert.equal(tiers["AZ-104"], "associate");
@@ -547,9 +778,16 @@ test("an exam's tier is the one the certification poster shows, and its card nam
       .filter((code) => code in tiers)
       .sort(),
   );
-  // GitHub's role-based certifications name no level: the poster shows them as Associate
-  for (const code of ["GH-100", "GH-200", "GH-300", "GH-500", "GH-600"])
-    if (code in tiers) assert.equal(tiers[code], "associate", code);
+  // GitHub's role-based certifications name no level: the poster shows them all as Specialty
+  for (const code of [
+    "GH-100",
+    "GH-200",
+    "GH-300",
+    "GH-500",
+    "GH-600",
+    "GH-700",
+  ])
+    if (code in tiers) assert.equal(tiers[code], "specialty", code);
   assert.equal(tiers["GH-900"], "fundamentals");
   // one classifier: every exam of the roadmap has the tier of its row on the certification poster
   const rows = posterRowsByExam(
@@ -575,15 +813,16 @@ test("a fundamentals exam is not offered to someone who holds a role-based exam 
   const redundant = (code, ...held) =>
     isRedundantFundamentals(code, new Set(held), roadmap.nextSteps, tiers);
   assert.equal(redundant("AZ-900", "AZ-104"), true);
-  // an Expert the fundamentals exam names in a later stage counts too
-  assert.equal(redundant("AZ-900", "AZ-305"), true);
+  // an exam the fundamentals exam lists at a later level counts too
+  assert.equal(redundant("AZ-900", "AZ-700"), true);
   // another area, another fundamentals exam, or nothing held
   assert.equal(redundant("AZ-900", "SC-200"), false);
   assert.equal(redundant("AZ-900", "DP-900"), false);
   assert.equal(redundant("AZ-900"), false);
   // a Business certification is not a step up from a fundamentals exam
   assert.equal(redundant("PL-900", "AB-730"), false);
-  assert.equal(redundant("GH-900", "GH-700"), false);
+  // GH-700 is a Specialty certification, not a Business one: its holder is past GH-900
+  assert.equal(redundant("GH-900", "GH-700"), true);
   // only a fundamentals exam can be outgrown
   assert.equal(redundant("AZ-104", "AZ-305"), false);
 
@@ -604,24 +843,23 @@ test("a fundamentals exam is not offered to someone who holds a role-based exam 
     ["azure-focus", "security-focus"],
   );
 
-  // the holder of the Business certifications is still offered the fundamentals exams their entries name...
+  // the holder of the Business certifications is still offered the fundamentals exam their entries name...
   const business = merge([heldResultId("AB-730"), heldResultId("AB-731")]);
-  assert.deepEqual(business.exams.map((exam) => exam.code).sort(), [
-    "AB-900",
-    "PL-900",
-  ]);
-  // ...but not the one of an area they hold a role-based certification in
-  const grown = merge([heldResultId("AB-730"), heldResultId("AB-410")]);
-  assert.ok(grown.exams.some((exam) => exam.code === "AB-900"));
-  assert.ok(!grown.exams.some((exam) => exam.code === "PL-900"));
-  // and a tab under a recommended exam leaves it out as well
-  const tab = buildNextStepTabs(
+  assert.deepEqual(
+    business.exams.map((exam) => exam.code),
+    ["AB-900"],
+  );
+  // ...but not when they hold a role-based certification it leads to
+  const grown = merge([heldResultId("AB-730"), heldResultId("AB-650")]);
+  assert.ok(!grown.exams.some((exam) => exam.code === "AB-900"));
+  // and a tab under a recommended exam leaves it out as well (AB-731 leads only to AB-730 and AB-900)
+  const tabs = buildNextStepTabs(
     ["AB-731"],
     new Set(["AB-731", "AB-730"]),
     roadmap.nextSteps,
-    { heldCodes: ["AB-410"], tiers },
-  )[0];
-  assert.deepEqual(tab.exams, ["AB-900"]);
+    { heldCodes: ["AB-650"], tiers },
+  );
+  assert.deepEqual(tabs, []);
 });
 
 test("the holder of an Expert certification with one prerequisite is not sent back to that prerequisite", () => {
@@ -1132,7 +1370,7 @@ test("the wizard's address and history rules: headings, unknown ids, stale frame
   );
   assert.deepEqual(
     roadmap.results["r-m365-teams"].exams.map((e) => e.code),
-    ["MS-700", "MS-721"],
+    ["AB-650", "MS-700", "MS-721"],
   );
   assert.equal(
     roadmap.results["r-partner"].link?.href,
@@ -1349,7 +1587,7 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
   );
   assert.equal(
     security.items[0].summary,
-    "Then take (Expert): SC-100. Adjacent security exams: SC-500, SC-401.",
+    "Next step: SC-100. Fits your interest: SC-401, SC-500, MD-102, AB-650.",
   );
   assert.deepEqual(
     security.exams.filter((e) => e.role === "start"),
@@ -1378,6 +1616,7 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
       );
     }
     // GitHub stays its own track, apart from the one Expert the GitHub Copilot certification counts toward
+    // (AZ-401), which leads on to GitHub Advanced Security (GH-500)
     const onlyGh = comboIds.every((id) => ghLeafIds.includes(id));
     const noGh = comboIds.every((id) => !ghLeafIds.includes(id));
     if (onlyGh) {
@@ -1392,7 +1631,8 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
     if (noGh) {
       for (const ex of m.exams) {
         assert.ok(
-          !ex.code.startsWith("GH-"),
+          !ex.code.startsWith("GH-") ||
+            (ex.code === "GH-500" && m.heldCodes.has("AZ-401")),
           `non-GitHub combo ${combo} leaked GitHub exam ${ex.code}`,
         );
       }
@@ -1494,8 +1734,12 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
       assertValidCombo(subset);
     }
   }
-  // someone who holds everything outside GitHub, or everything, has nothing left
-  assert.deepEqual(assertValidCombo(nonGhLeafIds).exams, []);
+  // someone who holds everything outside GitHub has only GH-500 left (AZ-401 leads to it), and someone
+  // who holds everything has nothing left
+  assert.deepEqual(
+    assertValidCombo(nonGhLeafIds).exams.map((exam) => exam.code),
+    ["GH-500"],
+  );
   assert.deepEqual(assertValidCombo(heldResultIds).exams, []);
 
   // 150 deterministic pseudo-random combinations of sizes 3..25
@@ -1517,12 +1761,15 @@ test("multi-select questions: exclusive toggles, depth-first queueing, deduplica
 
   // a prerequisite held in another area counts: GH-300 + AZ-305 leads to AZ-401 without its prerequisite section
   const crossPrereq = merge([heldResultId("GH-300"), heldResultId("AZ-305")]);
-  const crossCore = crossPrereq.exams
-    .filter((e) => e.role === "start")
-    .map((e) => e.code);
-  assert.ok(crossCore.includes("AZ-401"));
+  // (a level 3 step of both, so optional next to GH-300's level 2 step, GH-600)
+  const crossExams = crossPrereq.exams.map((e) => e.code);
+  assert.ok(crossExams.includes("AZ-401"));
   assert.deepEqual(
-    buildPrerequisiteGroups(crossCore, prereqMap, crossPrereq.heldCodes),
+    crossPrereq.exams.find((e) => e.code === "AZ-401")?.role,
+    "optional",
+  );
+  assert.deepEqual(
+    buildPrerequisiteGroups(["AZ-401"], prereqMap, crossPrereq.heldCodes),
     [],
   );
 
@@ -1659,43 +1906,47 @@ test("core exams build per-exam next-step tabs without repeating exams already o
     tabs.map((t) => t.code),
     core,
   );
-  assert.equal(tabs[0].label, "Role-based exams");
-  assert.deepEqual(tabs[0].exams, ["AB-650", "MD-102", "MS-700", "MS-721"]);
-  assert.deepEqual(tabs[0].after?.[0]?.exams, ["SC-300", "SC-401"]);
-  assert.deepEqual(tabs[1].exams, ["SC-200", "SC-300", "SC-500"]);
-  assert.deepEqual(tabs[1].after?.[0]?.exams, ["SC-100"]);
-  assert.deepEqual(tabs[1].after?.[1]?.exams, ["SC-401"]);
-  assert.equal(tabs[2].label, "Baseline role-based exams");
-  assert.deepEqual(tabs[2].exams, ["AZ-104", "AI-200"]);
-  assert.deepEqual(tabs[2].after?.[0]?.exams, ["AZ-305", "AZ-401"]);
-  assert.deepEqual(tabs[2].after?.[1]?.exams, [
-    "AZ-700",
-    "AZ-802",
-    "AZ-140",
-    "AZ-120",
+  // each tab is the exam's next steps by level (cert-relations.json), the fundamentals of the other tabs left out
+  const levels = (tab) => [
+    [tab.label, tab.exams],
+    ...(tab.after ?? []).map((group) => [group.label, group.exams]),
+  ];
+  assert.deepEqual(levels(tabs[0]), [
+    ["Next step", ["AB-650"]],
+    ["Fits your interest", ["MD-102", "MS-700", "SC-300"]],
+    ["Adjacent", ["MS-721"]],
   ]);
-  // AI-200 is connected to AI-901 but not a direct next step: it is in the adjacent stage.
-  assert.deepEqual(tabs[3].exams, ["AI-103", "AI-300"]);
-  assert.deepEqual(tabs[3].after?.[0]?.exams, ["AI-500"]);
-  assert.deepEqual(tabs[3].after?.[1]?.exams, ["AI-200"]);
-  assert.deepEqual(tabs[4].exams, ["DP-600", "DP-700", "DP-750"]);
-  assert.deepEqual(tabs[4].after?.[0]?.exams, [
-    "PL-300",
-    "DP-300",
-    "DP-420",
-    "DP-800",
+  assert.deepEqual(levels(tabs[1]), [
+    ["Next step", ["SC-300"]],
+    ["Strong follow-on", ["SC-200"]],
+    ["Fits your interest", ["SC-500", "SC-401"]],
   ]);
-  assert.deepEqual(tabs[5].exams, ["AB-410", "AB-400", "AB-620"]);
-  assert.deepEqual(tabs[5].after?.[0]?.exams, ["AB-100"]);
-  assert.deepEqual(tabs[5].after?.[1]?.exams, ["PL-300"]);
-  assert.deepEqual(tabs[6].exams, [
-    "GH-300",
-    "GH-200",
-    "GH-500",
-    "GH-100",
-    "GH-600",
+  assert.deepEqual(levels(tabs[2]), [
+    ["Next step", ["AZ-104"]],
+    ["Strong follow-on", ["AI-200"]],
+    ["Fits your interest", ["AZ-802"]],
+    ["Adjacent", ["AZ-140", "AZ-700"]],
   ]);
-  assert.deepEqual(tabs[6].after?.[0]?.exams, ["GH-700"]);
+  assert.deepEqual(levels(tabs[3]), [
+    ["Next step", ["AI-103"]],
+    ["Fits your interest", ["AI-300"]],
+    ["Adjacent", ["AI-200"]],
+  ]);
+  // with no level 1 step, the first level there is opens the tab
+  assert.deepEqual(levels(tabs[4]), [
+    ["Strong follow-on", ["DP-600", "DP-700", "DP-300"]],
+    ["Fits your interest", ["DP-750", "DP-420", "DP-800", "PL-300"]],
+  ]);
+  assert.deepEqual(levels(tabs[5]), [
+    ["Next step", ["AB-410"]],
+    ["Strong follow-on", ["AB-620"]],
+    ["Fits your interest", ["AB-400"]],
+    ["Adjacent", ["PL-300"]],
+  ]);
+  assert.deepEqual(levels(tabs[6]), [
+    ["Strong follow-on", ["GH-100", "GH-200", "GH-300", "GH-700"]],
+    ["Fits your interest", ["GH-500", "GH-600"]],
+  ]);
 
   // an Expert exam gets no tab: what its holders take next is for the planner
   assert.deepEqual(
@@ -1706,21 +1957,19 @@ test("core exams build per-exam next-step tabs without repeating exams already o
   );
   assert.ok(roadmap.nextSteps["AZ-305"].exams.length > 0);
 
-  // GitHub exams stay in their own area: a GitHub entry lists only GitHub exams and the others list none. The one
-  // exception is the Expert the GitHub Copilot certification (GH-300) counts toward (AZ-401), which GH-300 names in a later stage.
+  // GitHub exams stay in their own area: a GitHub entry lists only GitHub exams and the others list none. The
+  // exception is the Expert the GitHub Copilot certification (GH-300) counts toward (AZ-401), which GH-300 lists and
+  // which leads on to GitHub Advanced Security (GH-500).
   const crossArea = [];
   for (const [code, entry] of Object.entries(roadmap.nextSteps)) {
     const isGh = code.startsWith("GH-");
-    assert.ok(
-      entry.exams.every((target) => target.startsWith("GH-") === isGh),
-      `nextSteps["${code}"] mixes GitHub and non-GitHub exams in its first stage`,
-    );
-    for (const group of entry.after ?? [])
+    for (const group of [entry, ...(entry.after ?? [])])
       for (const target of group.exams)
         if (target.startsWith("GH-") !== isGh)
           crossArea.push(`${code}>${target}`);
   }
-  assert.deepEqual(crossArea, ["GH-300>AZ-401"]);
+  // AZ-401 also leads on to GitHub Advanced Security (cert-relations.json)
+  assert.deepEqual(crossArea.sort(), ["AZ-401>GH-500", "GH-300>AZ-401"]);
   assert.ok(
     prereqMap["AZ-401"].hubExams.includes("GH-300"),
     "GH-300 names AZ-401 because its certification meets the prerequisite of AZ-401",
@@ -1739,23 +1988,6 @@ test("core exams build per-exam next-step tabs without repeating exams already o
         !ans.next.startsWith("r-gh-") && !ans.next.startsWith("gh-"),
         `non-GitHub step "${stepId}" routes to GitHub target "${ans.next}"`,
       );
-    }
-  }
-
-  // PL-300 is always placed in an Adjacent stage whenever suggested in nextSteps
-  for (const [code, entry] of Object.entries(roadmap.nextSteps)) {
-    assert.ok(
-      !entry.exams.includes("PL-300"),
-      `nextSteps["${code}"].exams must not include PL-300 directly; place it in an Adjacent after stage`,
-    );
-    for (const group of entry.after ?? []) {
-      if (group.exams.includes("PL-300")) {
-        assert.match(
-          group.label,
-          /Adjacent/i,
-          `nextSteps["${code}"] places PL-300 under "${group.label}" instead of an Adjacent stage`,
-        );
-      }
     }
   }
 
@@ -1843,29 +2075,40 @@ test("core exams build per-exam next-step tabs without repeating exams already o
     roadmap.nextSteps,
     { tiers },
   );
+  // (AZ-305 is AZ-104's only level 1 step, so its strong follow-ons open the tab, with their own text)
   assert.ok(!archTabs[0].exams.includes("AZ-305"));
   assert.ok(archTabs[0].exams.includes("AZ-401"));
-  assert.equal(archTabs[0].summary, roadmap.nextSteps["AZ-104"].summary);
+  assert.equal(archTabs[0].label, "Strong follow-on");
+  assert.equal(
+    archTabs[0].summary,
+    roadmap.nextSteps["AZ-104"].after[0].summary,
+  );
 
   // the text of a stage is written for everyone: it is left out when it names an exam the visitor holds
-  const sc500 = roadmap.nextSteps["SC-500"];
-  const adjacent = sc500.after.find((group) => group.exams.includes("AZ-700"));
-  assert.match(adjacent.summary, /AZ-700/);
+  const written = {
+    "SC-500": {
+      label: "Next step",
+      summary: "The exam to take next:",
+      exams: ["SC-100"],
+      after: [
+        {
+          label: "Adjacent",
+          summary:
+            "Azure networking (AZ-700) or Azure administration (AZ-104):",
+          exams: ["AZ-700", "AZ-104"],
+        },
+      ],
+    },
+  };
   const [forNetworkEngineer] = buildNextStepTabs(
     ["SC-500"],
     new Set(["SC-500", "AZ-700"]),
-    roadmap.nextSteps,
+    written,
     { heldCodes: ["AZ-700"], tiers },
   );
-  const sameStage = forNetworkEngineer.after.find(
-    (group) => group.label === adjacent.label,
-  );
-  assert.deepEqual(
-    sameStage.exams,
-    adjacent.exams.filter((code) => code !== "AZ-700"),
-  );
-  assert.equal(sameStage.summary, undefined);
-  assert.equal(forNetworkEngineer.summary, sc500.summary);
+  assert.deepEqual(forNetworkEngineer.after[0].exams, ["AZ-104"]);
+  assert.equal(forNetworkEngineer.after[0].summary, undefined);
+  assert.equal(forNetworkEngineer.summary, "The exam to take next:");
   // a stage that takes the place of an emptied first stage brings its own text, not the text of the first one
   const [promotedTab] = buildNextStepTabs(
     ["AZ-900"],

@@ -190,9 +190,20 @@ function setUpPoster(root: HTMLElement) {
   // next (the Certification Roadmap's next steps, by certification). It can be switched off.
   type NextGroup = {
     label: string;
+    // 1 "Next step" to 5 "Stretch or too early" (src/data_files/cert-relations.json)
+    level?: number;
     summary?: string;
     direct: boolean;
     slugs: string[];
+    // Why each certification of the stage follows, by slug: the relationship's own text.
+    notes?: Record<string, string>;
+    // The interest each certification of the stage is for, by slug, when its relationship names one.
+    interests?: Record<string, string>;
+    // What to take before a certification of the stage, by slug (src/utils/cert-relations.mjs).
+    firsts?: Record<
+      string,
+      { exams: string[]; any: boolean; firm: boolean; text: string }
+    >;
     // Other certifications the explanation names (a prerequisite of a next step, say).
     mentioned?: string[];
   };
@@ -1096,11 +1107,48 @@ function setUpPoster(root: HTMLElement) {
     const nextBlock =
       draftPanel.querySelector<HTMLElement>("[data-draft-next]")!;
     nextBlock.hidden = path.sections.length === 0;
+    // No next steps to show while the switch is on: say why, so an empty space does not look like a fault.
+    // Where a path ends (AB-100, GH-500) nothing comes after it; otherwise everything that usually comes
+    // next is planned or earned already.
+    const endNote = draftPanel.querySelector<HTMLElement>(
+      "[data-draft-next-end]",
+    );
+    if (endNote) {
+      const own = tiles.filter((tile) => {
+        const slug = tile.dataset.slug ?? "";
+        return (draft.plan.has(slug) || draft.held.has(slug)) && !tile.hidden;
+      });
+      const ends = own.filter(
+        (tile) => !(nextSteps[tile.dataset.slug ?? ""] ?? []).length,
+      );
+      endNote.hidden =
+        !showNext.checked || path.sections.length > 0 || own.length === 0;
+      endNote.textContent =
+        ends.length === own.length
+          ? `Nothing usually comes after ${own.map((tile) => nameOf(tile)).join(" or ")} on this map: it is where ${own.length > 1 ? "these paths end" : "this path ends"}. To broaden, pick a certification of another area.`
+          : "Everything that usually comes next is in your plan or already earned.";
+    }
     // One section per certification the steps follow from ("After Azure Administrator
     // Associate · AZ-104"); in it each stage of the roadmap: its name, its explanation and the
     // certifications, each finding its tile, with + to add it to the plan.
     // One next step's chip: its name and exams, what it is to the visitor now (chipState in
     // cert-poster-plan.mjs), and Show or + where it can be brought back or added.
+    // What to take before a next step, unless the plan holds it already (one of them, when one is enough).
+    const firstText = (group: NextGroup | undefined, slug: string) => {
+      const first = group?.firsts?.[slug];
+      if (!first) return "";
+      const owned = new Set(
+        [...certs.values()]
+          .filter(
+            (cert) => draft.plan.has(cert.slug) || draft.held.has(cert.slug),
+          )
+          .flatMap((cert) => cert.exams),
+      );
+      const met = first.any
+        ? first.exams.some((code) => owned.has(code))
+        : first.exams.every((code) => owned.has(code));
+      return met ? "" : first.text;
+    };
     const renderStep = (slug: string, group: NextGroup) => {
       const tile = tileBySlug.get(slug)!;
       const item = document.createElement("li");
@@ -1160,10 +1208,35 @@ function setUpPoster(root: HTMLElement) {
         wrap.append(summary);
       }
       const list = document.createElement("ul");
+      // with their texts the steps are a list, one under the other
+      if (group.notes) list.className = "has-notes";
       list.append(
         ...[...group.slugs, ...(group.mentioned ?? [])]
           .filter((slug) => tileBySlug.has(slug))
-          .map((slug) => renderStep(slug, group)),
+          .map((slug) => {
+            const item = renderStep(slug, group);
+            // why this certification follows: the relationship's own text
+            const note = group.notes?.[slug];
+            if (note) {
+              const why = document.createElement("p");
+              why.className = "cert-next-why";
+              const interest = group.interests?.[slug];
+              if (interest) {
+                const span = document.createElement("em");
+                span.textContent = `Interest: ${interest}.`;
+                why.append(span, " ");
+              }
+              const first = firstText(group, slug);
+              if (first) {
+                const strong = document.createElement("strong");
+                strong.textContent = first;
+                why.append(strong, " ");
+              }
+              why.append(note);
+              item.append(why);
+            }
+            return item;
+          }),
       );
       wrap.append(list);
       return wrap;
@@ -1237,7 +1310,10 @@ function setUpPoster(root: HTMLElement) {
       from: string,
       slug: string,
       direct: boolean,
+      note?: string,
     ) => {
+      // The relationship's own text says how the two tie together, when there is one.
+      if (note) return note;
       // What the certification is about, then how it ties to the one it follows.
       const about = aboutText(slug);
       // What a step needs first is in its "Certification prerequisites" dropdown, not in this text.
@@ -1406,12 +1482,20 @@ function setUpPoster(root: HTMLElement) {
           if (step.relation !== relation || !tileBySlug.has(step.slug))
             continue;
           const also = step.also.filter((other) => tileBySlug.has(other));
+          // the relationship from the certification it hangs from, else from the one that lists it
+          const ownGroup = (nextSteps[slug] ?? []).find(
+            (group) => group.notes?.[step.slug],
+          );
+          const interest = (ownGroup ?? step.group).interests?.[step.slug];
           const why = [
+            interest ? `Interest: ${interest}.` : "",
+            firstText(ownGroup ?? step.group, step.slug),
             whyText(
               step.relation,
               slug,
               step.slug,
               step.group.direct !== false,
+              ownGroup?.notes?.[step.slug] ?? step.group.notes?.[step.slug],
             ),
             also.length
               ? `It also follows ${also.map(codesText).join(" and ")}.`

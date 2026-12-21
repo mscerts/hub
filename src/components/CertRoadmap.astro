@@ -25,6 +25,7 @@ import {
   buildNextStepTabs,
   buildPrerequisiteGroups,
   heldWithImplied,
+  stepNotes,
 } from "../utils/cert-roadmap-nav.mjs";
 
 interface Props {
@@ -112,6 +113,12 @@ const stagesOf = (result: (typeof results)[number][1], hidden: Set<string>) =>
     items: stage.exams.map(examMeta),
   }));
 type Stage = ReturnType<typeof stagesOf>[number];
+/** Why each exam of a stage follows `from`: the text of its relationship, under the cards. */
+const notesOf = (
+  from: string | undefined,
+  codes: string[],
+  held: string[] = [],
+) => (from ? stepNotes(nextStepsMap, from, codes, held) : []);
 ---
 
 <div
@@ -249,6 +256,29 @@ type Stage = ReturnType<typeof stagesOf>[number];
     const posterHref = hasPoster
       ? certificationPosterHref(result.exams, heldList)
       : undefined;
+    const notesBlock = (from: string | undefined, codes: string[]) => {
+      const notes = notesOf(from, codes, heldList);
+      return (
+        notes.length > 0 && (
+          <ul class="roadmap-step-notes">
+            {notes.map((note) => (
+              <li>
+                <span class="roadmap-step-note-code">{note.exam}</span>{" "}
+                {note.interest && (
+                  <span class="roadmap-step-interest">
+                    Interest: {note.interest}.
+                  </span>
+                )}{" "}
+                {note.first && (
+                  <strong class="roadmap-step-first">{note.first}</strong>
+                )}{" "}
+                {note.text}
+              </li>
+            ))}
+          </ul>
+        )
+      );
+    };
     const stageBlock = (stage: Stage) => (
       <div class="roadmap-stage">
         {stage.label && <p class="roadmap-stage-label">{stage.label}</p>}
@@ -258,6 +288,7 @@ type Stage = ReturnType<typeof stagesOf>[number];
             <CertRoadmapExamCard exam={exam} role={stage.role} />
           ))}
         </CardGrid>
+        {notesBlock(result.heldExam, stage.exams)}
       </div>
     );
     return (
@@ -269,7 +300,12 @@ type Stage = ReturnType<typeof stagesOf>[number];
         data-held-exam={result.heldExam}
         data-result-exams={
           result.exams.length
-            ? result.exams.map((e) => `${e.code}:${e.role}`).join(",")
+            ? result.exams
+                .map(
+                  (e) =>
+                    `${e.code}:${e.role}${"level" in e && e.level ? `:${e.level}` : ""}`,
+                )
+                .join(",")
             : undefined
         }
         aria-labelledby={`${idOf(id)}-title`}
@@ -359,6 +395,7 @@ type Stage = ReturnType<typeof stagesOf>[number];
                     <CertRoadmapExamCard exam={examMeta(code)} />
                   ))}
                 </CardGrid>
+                {notesBlock(tab.code, tab.exams)}
                 {(tab.after ?? []).map((group) => (
                   <div class="roadmap-stage">
                     <p class="roadmap-stage-label">{group.label}</p>
@@ -370,6 +407,7 @@ type Stage = ReturnType<typeof stagesOf>[number];
                         <CertRoadmapExamCard exam={examMeta(code)} />
                       ))}
                     </CardGrid>
+                    {notesBlock(tab.code, group.exams)}
                   </div>
                 ))}
                 {tab.to && (
@@ -779,6 +817,27 @@ type Stage = ReturnType<typeof stagesOf>[number];
   .roadmap :global(.roadmap-tabpanel[hidden]) {
     display: none;
   }
+  .roadmap :global(.roadmap-step-notes) {
+    margin: 0.25rem 0 0.75rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--color-muted-foreground, inherit);
+  }
+  .roadmap :global(.roadmap-step-note-code) {
+    font-weight: 700;
+    color: var(--color-card-foreground, inherit);
+  }
+  .roadmap :global(.roadmap-step-interest) {
+    font-style: italic;
+  }
+  .roadmap :global(.roadmap-step-first) {
+    font-weight: 600;
+    color: var(--color-card-foreground, inherit);
+  }
   .roadmap :global(.roadmap-next-summary) {
     margin: 0 0 0.5rem;
     font-size: 0.875rem;
@@ -835,6 +894,7 @@ type Stage = ReturnType<typeof stagesOf>[number];
     mergeResultSpecs,
     nextWizardState,
     resultsFromHash,
+    stepNotes,
     toggleSelection,
     trailTo,
     validFrames,
@@ -887,7 +947,23 @@ type Stage = ReturnType<typeof stagesOf>[number];
           label?: string;
           summary: string;
           exams: string[];
-          after?: { label: string; summary?: string; exams: string[] }[];
+          steps?: {
+            exam: string;
+            text: string;
+            interest?: string;
+            first?: { exams: string[]; any: boolean; text: string };
+          }[];
+          after?: {
+            label: string;
+            summary?: string;
+            exams: string[];
+            steps?: {
+              exam: string;
+              text: string;
+              interest?: string;
+              first?: { exams: string[]; any: boolean; text: string };
+            }[];
+          }[];
           to?: { label: string; step: string };
         }
       >
@@ -914,7 +990,7 @@ type Stage = ReturnType<typeof stagesOf>[number];
         title: string;
         summary: string;
         heldExam?: string;
-        exams: { code: string; role: string }[];
+        exams: { code: string; role: string; level?: number }[];
         link?: { label: string; href: string };
         linkNode?: HTMLElement;
         next?: { label: string; to: string };
@@ -934,8 +1010,13 @@ type Stage = ReturnType<typeof stagesOf>[number];
         .split(",")
         .filter(Boolean)
         .map((pair) => {
-          const [code, role] = pair.split(":");
-          return { code, role: role || "start" };
+          // code:role, and for a held certification's step its level (code:role:level)
+          const [code, role, level] = pair.split(":");
+          return {
+            code,
+            role: role || "start",
+            ...(level ? { level: Number(level) } : {}),
+          };
         });
       const domExams: { code: string; role: string }[] = [];
       panel
@@ -1189,6 +1270,35 @@ type Stage = ReturnType<typeof stagesOf>[number];
           }
           return grid;
         };
+        // why each exam follows the one of its tab: the text of the relationship
+        const notesList = (from: string, codes: string[]) => {
+          const notes = stepNotes(nextStepsData, from, codes, merged.heldCodes);
+          if (notes.length === 0) return undefined;
+          const list = document.createElement("ul");
+          list.className = "roadmap-step-notes";
+          for (const note of notes) {
+            const item = document.createElement("li");
+            const code = document.createElement("span");
+            code.className = "roadmap-step-note-code";
+            code.textContent = note.exam;
+            item.append(code, " ");
+            if (note.interest) {
+              const interest = document.createElement("span");
+              interest.className = "roadmap-step-interest";
+              interest.textContent = `Interest: ${note.interest}.`;
+              item.append(interest, " ");
+            }
+            if (note.first) {
+              const first = document.createElement("strong");
+              first.className = "roadmap-step-first";
+              first.textContent = note.first;
+              item.append(first, " ");
+            }
+            item.append(note.text);
+            list.appendChild(item);
+          }
+          return list;
+        };
         const examStage = (
           label: string,
           codes: string[],
@@ -1302,8 +1412,11 @@ type Stage = ReturnType<typeof stagesOf>[number];
               tPanel.appendChild(sumP);
             }
 
-            if (tab.exams.length > 0)
+            if (tab.exams.length > 0) {
               tPanel.appendChild(cardGrid(tab.exams, "optional"));
+              const notes = notesList(tab.code, tab.exams);
+              if (notes) tPanel.appendChild(notes);
+            }
 
             for (const group of tab.after ?? []) {
               if (group.exams.length === 0) continue;
@@ -1320,6 +1433,8 @@ type Stage = ReturnType<typeof stagesOf>[number];
                 afterStage.appendChild(afterSum);
               }
               afterStage.appendChild(cardGrid(group.exams, "optional"));
+              const groupNotes = notesList(tab.code, group.exams);
+              if (groupNotes) afterStage.appendChild(groupNotes);
               tPanel.appendChild(afterStage);
             }
 

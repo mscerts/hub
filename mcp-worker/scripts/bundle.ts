@@ -20,6 +20,7 @@ import {
 } from "../../src/utils/cert-roadmap.mjs";
 import { loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
 import { certNextSteps, posterColumn } from "../../src/utils/cert-poster.mjs";
+import { examNextSteps } from "../../src/utils/cert-relations.mjs";
 import { certPosterOverlay } from "../../src/data_files/cert-poster-overlay.mjs";
 import type {
   BlogPost,
@@ -421,13 +422,16 @@ export function buildBlog(): BlogPost[] {
  */
 export function buildCertifications(root = REPO_ROOT): MapCertification[] {
   const { certifications } = loadCertPoster(root);
-  const roadmap = JSON.parse(
+  const relations = JSON.parse(
     fs.readFileSync(
-      path.join(root, "src/data_files/cert-roadmap.json"),
+      path.join(root, "src/data_files/cert-relations.json"),
       "utf8",
     ),
   );
-  const next = certNextSteps(certifications, roadmap.nextSteps ?? {});
+  const next = certNextSteps(
+    certifications,
+    examNextSteps(relations, certifications),
+  );
   const site = (href: string) =>
     href.startsWith("/") ? `https://msfthub.com${href}` : href;
   return certifications.map((cert) => ({
@@ -463,8 +467,21 @@ export function buildCertifications(root = REPO_ROOT): MapCertification[] {
     partnerDesignations: cert.partner ?? [],
     nextSteps: (next[cert.slug] ?? []).map((group) => ({
       label: group.label,
+      ...(group.level ? { level: group.level } : {}),
       ...(group.summary ? { summary: group.summary } : {}),
       certifications: group.slugs,
+      ...(group.notes ? { notes: group.notes } : {}),
+      ...(group.interests ? { interests: group.interests } : {}),
+      ...(group.firsts
+        ? {
+            takeFirst: Object.fromEntries(
+              Object.entries(group.firsts).map(([slug, first]) => [
+                slug,
+                first.text,
+              ]),
+            ),
+          }
+        : {}),
     })),
   }));
 }

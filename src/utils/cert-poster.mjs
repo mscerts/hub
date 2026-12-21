@@ -676,12 +676,16 @@ const EXAM_CODE = /\b[A-Z]{2}-\d{3}\b/g;
 
 /**
  * What comes after each certification, for the poster's suggested next steps: the Certification
- * Roadmap's `nextSteps` (by exam: the next exams, then later stages) turned into certifications.
+ * Roadmap's `nextSteps` (by exam: the next exams, then later stages; built from the relationships in
+ * src/data_files/cert-relations.json by readRoadmap) turned into certifications. A stage built from the
+ * relationships carries its level (1 to 5): levels 1 and 2 are direct steps, the others are not, and the text
+ * of each step goes along as `notes` (by certification).
  * An exam stands for its most specific live certification (the one with the fewest exams), so a
- * Microsoft Office Specialist exam leads to its own certification, not to a combined one.
- * @param {{ slug: string, retired?: boolean, exams: { code: string }[] }[]} certifications
- * @param {Record<string, { label?: string, summary?: string, exams: string[], after?: { label?: string, summary?: string, exams: string[] }[] }>} [nextSteps]
- * @returns {Record<string, { label: string, summary?: string, direct: boolean, slugs: string[], mentioned?: string[] }[]>}
+ * Microsoft Office Specialist exam leads to its own certification, not to a combined one, and a combined
+ * certification gathers the steps of its exams without its own parts.
+ * @param {{ slug: string, retired?: boolean, exams: { code: string }[], prerequisiteCertifications?: string[] }[]} certifications
+ * @param {Record<string, { label?: string, level?: number, summary?: string, exams: string[], steps?: { exam: string, text: string, interest?: string }[], after?: { label?: string, level?: number, summary?: string, exams: string[], steps?: { exam: string, text: string, interest?: string }[] }[] }>} [nextSteps]
+ * @returns {Record<string, { label: string, level?: number, summary?: string, direct: boolean, slugs: string[], notes?: Record<string, string>, interests?: Record<string, string>, firsts?: Record<string, { exams: string[], any: boolean, firm: boolean, text: string }>, mentioned?: string[] }[]>}
  */
 export function certNextSteps(certifications, nextSteps = {}) {
   const live = certifications
@@ -691,7 +695,7 @@ export function certNextSteps(certifications, nextSteps = {}) {
   for (const cert of live)
     for (const exam of cert.exams)
       if (!certOf.has(exam.code)) certOf.set(exam.code, cert.slug);
-  /** @type {Record<string, { label: string, summary?: string, direct: boolean, slugs: string[], mentioned?: string[] }[]>} */
+  /** @type {Record<string, { label: string, level?: number, summary?: string, direct: boolean, slugs: string[], notes?: Record<string, string>, interests?: Record<string, string>, firsts?: Record<string, { exams: string[], any: boolean, firm: boolean, text: string }>, mentioned?: string[] }[]>} */
   const result = {};
   for (const cert of live) {
     const groups = [];
@@ -701,15 +705,19 @@ export function certNextSteps(certifications, nextSteps = {}) {
       const stages = [
         {
           label: entry.label || "Next steps",
+          level: entry.level,
           summary: entry.summary,
-          direct: true,
+          direct: entry.level ? entry.level <= 2 : true,
           exams: entry.exams,
+          steps: entry.steps,
         },
         ...(entry.after ?? []).map((stage) => ({
           label: stage.label || "Later",
+          level: stage.level,
           summary: stage.summary,
-          direct: false,
+          direct: stage.level ? stage.level <= 2 : false,
           exams: stage.exams,
+          steps: stage.steps,
         })),
       ];
       for (const stage of stages) {
@@ -722,8 +730,24 @@ export function certNextSteps(certifications, nextSteps = {}) {
         ];
         // The other certifications the explanation names (a prerequisite of a next step, the exam
         // that leads to it): the panel shows them with the stage, so the text names no exam that has
-        // no button.
+        // no button. The text of each step (notes) is shown on its own, under "Why these", and adds none.
         const own = new Set(cert.exams.map((e) => e.code));
+        /** @type {Record<string, string>} */
+        const notes = {};
+        // what to take before a step (cert-relations.mjs), shown unless the visitor holds or plans it
+        /** @type {Record<string, { exams: string[], any: boolean, firm: boolean, text: string }>} */
+        const firsts = {};
+        // the interest a step is for, when its relationship names one
+        /** @type {Record<string, string>} */
+        const interests = {};
+        for (const step of stage.steps ?? []) {
+          const slug = certOf.get(step.exam);
+          if (slug && slugs.includes(slug) && !notes[slug]) {
+            notes[slug] = step.text;
+            if (step.first) firsts[slug] = step.first;
+            if (step.interest) interests[slug] = step.interest;
+          }
+        }
         const mentioned = [
           ...new Set(
             (stage.summary?.match(EXAM_CODE) ?? [])
@@ -737,14 +761,52 @@ export function certNextSteps(certifications, nextSteps = {}) {
         if (slugs.length)
           groups.push({
             label: stage.label,
+            ...(stage.level ? { level: stage.level } : {}),
             ...(stage.summary ? { summary: stage.summary } : {}),
             direct: stage.direct,
             slugs,
+            ...(Object.keys(notes).length ? { notes } : {}),
+            ...(Object.keys(interests).length ? { interests } : {}),
+            ...(Object.keys(firsts).length ? { firsts } : {}),
             ...(mentioned.length ? { mentioned } : {}),
           });
       }
     }
-    if (groups.length) result[cert.slug] = groups;
+    // A certification of several exams, such as a combined Microsoft Office Specialist one, gathers the steps of
+    // each exam: not its own parts (the certifications of its exams and those it is earned by collecting), and
+    // one group per level.
+    const merged = [];
+    if (cert.exams.length > 1) {
+      const parts = new Set([
+        ...cert.exams.map((exam) => certOf.get(exam.code)),
+        ...(cert.prerequisiteCertifications ?? []),
+      ]);
+      for (const group of groups) {
+        const slugs = group.slugs.filter((slug) => !parts.has(slug));
+        if (!slugs.length) continue;
+        const same = merged.find(
+          (other) => other.label === group.label && other.level === group.level,
+        );
+        if (!same) {
+          merged.push({ ...group, slugs });
+          continue;
+        }
+        for (const slug of slugs)
+          if (!same.slugs.includes(slug)) {
+            same.slugs.push(slug);
+            if (group.notes?.[slug])
+              same.notes = { ...same.notes, [slug]: group.notes[slug] };
+            if (group.interests?.[slug])
+              same.interests = {
+                ...same.interests,
+                [slug]: group.interests[slug],
+              };
+            if (group.firsts?.[slug])
+              same.firsts = { ...same.firsts, [slug]: group.firsts[slug] };
+          }
+      }
+    } else merged.push(...groups);
+    if (merged.length) result[cert.slug] = merged;
   }
   return result;
 }

@@ -292,7 +292,7 @@ function scaffold(args, env) {
   console.log("");
   console.log("Next steps:");
   console.log(
-    `  0. Add ${code} to the Certification Roadmap, src/data_files/cert-roadmap.json: a result on the branch it belongs to, a nextSteps entry (what comes after it) and an answer in its area's certified-* checklist (AGENTS.md > Certification Roadmap); tests/scripts/cert-roadmap.test.mjs fails until every live exam page that is not retiring has all three`,
+    `  0. Add ${code} to the Certification Roadmap: a result on the branch it belongs to and an answer in its area's certified-* checklist in src/data_files/cert-roadmap.json, and its relationships (what comes after it and what it follows from, each with a level and a text) in src/data_files/cert-relations.json (AGENTS.md > Certification Roadmap); tests/scripts/cert-roadmap.test.mjs fails until every live exam page that is not retiring has a result and an answer`,
   );
   console.log(`  1. Open ${page} and:`);
   console.log(

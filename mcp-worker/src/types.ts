@@ -55,11 +55,18 @@ export interface MapCertification {
   qualifiesToward: string[];
   replacedBy: string[];
   partnerDesignations: { designation: string; required: boolean }[];
-  /** What usually comes next, from the Certification Roadmap, by stage. */
+  /** What usually comes next, by level (1 "Next step" to 5 "Stretch or too early"), from the relationships the Certification Roadmap uses. */
   nextSteps: {
     label: string;
+    level?: number;
     summary?: string;
     certifications: string[];
+    /** Why each certification of the stage is a next step, by certification slug. */
+    notes?: Record<string, string>;
+    /** The interest each certification of the stage is for, by certification slug, when there is one. */
+    interests?: Record<string, string>;
+    /** What to take before a certification of the stage, by certification slug ("Take AZ-104 first. ..."). */
+    takeFirst?: Record<string, string>;
   }[];
 }
 

@@ -157,8 +157,12 @@ export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
           partnerDesignations: cert.partnerDesignations,
           nextSteps: cert.nextSteps.map((stage) => ({
             stage: stage.label,
+            ...(stage.level ? { level: stage.level } : {}),
             ...(stage.summary ? { why: stage.summary } : {}),
             certifications: named(stage.certifications),
+            ...(stage.notes ? { notes: stage.notes } : {}),
+            ...(stage.interests ? { interests: stage.interests } : {}),
+            ...(stage.takeFirst ? { takeFirst: stage.takeFirst } : {}),
           })),
         });
       },

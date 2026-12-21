@@ -258,7 +258,7 @@ function remainingStages(entry, wanted) {
  * - when nothing is left at all, the outcome says so and offers another area.
  *
  * @param {string[]} resultIds
- * @param {Map<string, { title: string, summary: string, heldExam?: string, exams: { code: string, role: string }[], link?: { label: string, href: string }, next?: { label: string, to: string } }>} specsById
+ * @param {Map<string, { title: string, summary: string, heldExam?: string, exams: { code: string, role: string, level?: number }[], link?: { label: string, href: string }, next?: { label: string, to: string } }>} specsById
  * @param {{ visitedSteps?: string[], nextSteps?: NextSteps, tiers?: ExamTiers, prereqs?: Prerequisites }} [context]
  *   the steps the visitor has been through, and the data the rules read
  * @returns {{ items: { id: string, title: string, summary: string, codes: string[] }[], exams: { code: string, role: string }[], heldCodes: Set<string>, promoted: boolean, links: { label: string, href: string }[], jumps: { label: string, to: string }[] }}
@@ -304,10 +304,11 @@ export function mergeResultSpecs(
       .filter((exam) => exam.role === "start")
       .map((exam) => exam.code);
     const anyCodes = allowedExams.map((exam) => exam.code);
-    // a result all of whose exams the visitor holds has nothing to say: no text, no link, no button
+    // a result all of whose exams the visitor holds has nothing to say: no text, no link, no button; nor has
+    // the result for holders of a certification where the path ends (no exams of its own)
     const superseded =
       heldCodes.size > 0 &&
-      (spec.exams?.length ?? 0) > 0 &&
+      ((spec.exams?.length ?? 0) > 0 || Boolean(spec.heldExam)) &&
       anyCodes.length === 0;
     rawItems.push({
       id,
@@ -335,9 +336,31 @@ export function mergeResultSpecs(
     }
   }
 
+  // Several held certifications: what each entry recommends most is not equally strong (AZ-104's best is a
+  // level 1 step, GH-900's level 2), so when any of them has a level 1 or 2 step, those are the recommended
+  // exams and every level 3 to 5 step is optional, whichever stage of its entry it is in.
+  const levels = new Map();
+  for (const id of resultIds) {
+    const spec = specsById.get(id);
+    // an outgrown fundamentals certificate adds nothing, not even a level
+    if (!spec || (spec.heldExam && outgrown(spec.heldExam))) continue;
+    for (const exam of spec.exams ?? [])
+      if (exam.level && wanted(exam.code))
+        levels.set(exam.code, Math.min(levels.get(exam.code) ?? 9, exam.level));
+  }
+  const anyDirect = [...rolesByCode.keys()].some(
+    (code) => (levels.get(code) ?? 9) <= 2,
+  );
   let exams = [...rolesByCode].map(([code, roles]) => ({
     code,
-    role: roles.has("start") ? "start" : "optional",
+    role:
+      anyDirect && levels.has(code)
+        ? levels.get(code) <= 2
+          ? "start"
+          : "optional"
+        : roles.has("start")
+          ? "start"
+          : "optional",
   }));
   // Every primary exam is held already: what was optional is what is left to take.
   const promoted =
@@ -529,6 +552,50 @@ export function buildPrerequisiteGroups(
     });
   }
   return groups;
+}
+
+/**
+ * Why each of some exams follows an exam: the text of the relationship (nextSteps built from
+ * src/data_files/cert-relations.json), for the exams of `codes` that have one, in their order, with what to
+ * take first (`first`) when the step has such advice and the visitor does not hold what it names, and the
+ * interest the step is for (`interest`) when the relationship names one.
+ * @param {Record<string, { steps?: { exam: string, text: string, interest?: string, first?: { exams: string[], any: boolean, text: string } }[], after?: { steps?: { exam: string, text: string, interest?: string, first?: { exams: string[], any: boolean, text: string } }[] }[] }>} nextStepsMap
+ * @param {string} from
+ * @param {string[]} codes
+ * @param {Iterable<string>} [held] the exams the visitor holds
+ * @returns {{ exam: string, text: string, interest?: string, first?: string }[]}
+ */
+export function stepNotes(nextStepsMap, from, codes, held = []) {
+  const entry = nextStepsMap?.[from];
+  if (!entry) return [];
+  const heldSet = new Set(held);
+  const steps = new Map();
+  for (const step of [
+    ...(entry.steps ?? []),
+    ...(entry.after ?? []).flatMap((stage) => stage.steps ?? []),
+  ])
+    if (!steps.has(step.exam)) steps.set(step.exam, step);
+  // what to take first, unless the visitor holds it already (one of them, when one is enough)
+  const firstOf = (step) => {
+    const first = step.first;
+    if (!first) return undefined;
+    const met = first.any
+      ? first.exams.some((code) => heldSet.has(code))
+      : first.exams.every((code) => heldSet.has(code));
+    return met ? undefined : first.text;
+  };
+  return codes
+    .filter((code) => steps.has(code))
+    .map((code) => {
+      const step = steps.get(code);
+      const first = firstOf(step);
+      return {
+        exam: code,
+        text: step.text,
+        ...(step.interest ? { interest: step.interest } : {}),
+        ...(first ? { first } : {}),
+      };
+    });
 }
 
 /**

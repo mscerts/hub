@@ -9,25 +9,31 @@ import { certificationRequirements } from "../data_files/related-certs.ts";
 import { certPosterOverlay } from "../data_files/cert-poster-overlay.mjs";
 import { posterRowsByExam } from "./cert-poster.mjs";
 import { loadCertPoster } from "./cert-poster-data.mjs";
+import { examNextSteps } from "./cert-relations.mjs";
 import {
   buildNextStepTabs,
   buildPrerequisiteGroups,
   heldWithImplied,
+  stepNotes,
 } from "./cert-roadmap-nav.mjs";
 
 // The certification roadmap (`/certs/guide/roadmap/`) is a decision tree kept in `src/data_files/cert-roadmap.json`:
 // `steps` are questions whose answers lead to another step or to a result, every result names the exams to
-// take, and `nextSteps` says what comes after each exam. Nothing here makes up an exam, an address or a status:
+// take, and `nextSteps` says what comes after each exam. `nextSteps` is not written in that file: readRoadmap builds it
+// from the relationships in `src/data_files/cert-relations.json` (src/utils/cert-relations.mjs), the same ones the
+// Certification Poster uses, and the data file only keeps the buttons to a question (`nextStepButtons`, by exam code).
+// Nothing here makes up an exam, an address or a status:
 // a code is turned into the address of the hub's own exam page, and `tests/scripts/cert-roadmap.test.mjs` fails
 // when a code has no page or the exam is retired or retiring.
 
 /**
  * @typedef {{ label: string, next: string, exclusive?: boolean }} RoadmapAnswer
  * @typedef {{ question: string, help?: string, multi?: boolean, answers: RoadmapAnswer[] }} RoadmapStep
- * @typedef {{ code: string, role: "start" | "optional" }} RoadmapExam
- * @typedef {{ title: string, summary: string, heldExam?: string, exams: RoadmapExam[], next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
- * @typedef {{ label: string, summary?: string, exams: string[] }} RoadmapNextStage
- * @typedef {{ label?: string, summary: string, exams: string[], after?: RoadmapNextStage[], to?: { label: string, step: string } }} RoadmapExamNext
+ * @typedef {{ code: string, role: "start" | "optional", level?: number }} RoadmapExam
+ * @typedef {{ title: string, summary: string, heldExam?: string, exams: RoadmapExam[], ordered?: boolean, next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
+ * @typedef {{ exam: string, text: string, interest?: string, first?: { exams: string[], any: boolean, firm: boolean, text: string } }} RoadmapStepNote
+ * @typedef {{ label: string, level?: number, summary?: string, exams: string[], steps?: RoadmapStepNote[] }} RoadmapNextStage
+ * @typedef {{ label?: string, level?: number, summary: string, exams: string[], steps?: RoadmapStepNote[], after?: RoadmapNextStage[], to?: { label: string, step: string } }} RoadmapExamNext
  * @typedef {{ text: string, href?: string, children?: OutlineItem[] }} OutlineItem
  * @typedef {{ start: string, steps: Record<string, RoadmapStep>, results: Record<string, RoadmapResult>, nextSteps?: Record<string, RoadmapExamNext> }} Roadmap
  */
@@ -53,13 +59,25 @@ export function withHeldResults(roadmap) {
       );
     results[id] = {
       title: `After ${code}`,
-      // an entry's summary introduces its exams; on a panel of its own it is a sentence
-      summary: String(entry.summary ?? "").replace(/:\s*$/, "."),
+      // an entry's summary introduces its exams; on a panel of its own it is a sentence (an entry built from
+      // the relationships introduces only its first level, so the panel says what the stages are)
+      summary: entry.level
+        ? `What usually comes after ${code}, the most recommended first.`
+        : String(entry.summary ?? "").replace(/:\s*$/, "."),
       heldExam: code,
+      // each exam keeps the level of its stage, so a combined result can sort several entries by level
       exams: [
-        ...(entry.exams ?? []).map((exam) => ({ code: exam, role: "start" })),
+        ...(entry.exams ?? []).map((exam) => ({
+          code: exam,
+          role: "start",
+          ...(entry.level ? { level: entry.level } : {}),
+        })),
         ...(entry.after ?? []).flatMap((stage) =>
-          (stage.exams ?? []).map((exam) => ({ code: exam, role: "optional" })),
+          (stage.exams ?? []).map((exam) => ({
+            code: exam,
+            role: "optional",
+            ...(stage.level ? { level: stage.level } : {}),
+          })),
         ),
       ],
       // the question an entry points to (a fundamentals exam: "Narrow down your Azure role") is offered to
@@ -69,22 +87,57 @@ export function withHeldResults(roadmap) {
         : {}),
     };
   }
+  // a certification whose path ends (nothing comes after it in the relationships, like GH-500 or AB-100) still
+  // has a result for its holders, so the planner can offer it: it says so and links the certification poster
+  for (const step of Object.values(roadmap.steps ?? {}))
+    for (const answer of step.answers ?? []) {
+      const code = /^r-next-(.+)$/.exec(answer.next)?.[1]?.toUpperCase();
+      if (!code || answer.next in results) continue;
+      results[answer.next] = {
+        title: `After ${code}`,
+        summary: `Nothing usually comes after ${code} on the hub's map of certifications: it is where this path ends. To broaden, pick another area, or see every certification on the poster.`,
+        heldExam: code,
+        exams: [],
+        link: {
+          label: "See every certification on the poster",
+          href: CERTIFICATION_POSTER_HREF,
+        },
+      };
+    }
   return { ...roadmap, results };
 }
 
 /**
- * The roadmap of the data file, with the results derived from `nextSteps` (withHeldResults).
+ * The relationships between certifications (src/data_files/cert-relations.json), parsed.
+ * @returns {{ levels: Record<string, { name: string, short?: string, meaning?: string, lead?: { one: string, plural?: string } }>, relations: object[] }}
+ */
+export function readRelations(root = process.cwd()) {
+  return JSON.parse(
+    readFileSync(
+      path.resolve(root, "src", "data_files", "cert-relations.json"),
+      "utf8",
+    ),
+  );
+}
+
+/**
+ * The roadmap of the data file, with `nextSteps` built from the relationships (examNextSteps, with the
+ * file's `nextStepButtons`) and the results derived from them (withHeldResults).
  * @returns {Roadmap}
  */
 export function readRoadmap(root = process.cwd()) {
-  return withHeldResults(
-    JSON.parse(
-      readFileSync(
-        path.resolve(root, "src", "data_files", "cert-roadmap.json"),
-        "utf8",
-      ),
+  const { nextStepButtons, ...file } = JSON.parse(
+    readFileSync(
+      path.resolve(root, "src", "data_files", "cert-roadmap.json"),
+      "utf8",
     ),
   );
+  const nextSteps = examNextSteps(
+    readRelations(root),
+    loadCertPoster(root).certifications,
+    nextStepButtons ?? {},
+  );
+  return withHeldResults({ ...file, nextSteps });
 }
 
 /** The area folder of an exam code, "AZ-104" -> "azure", else undefined. */
@@ -149,6 +202,8 @@ export function resultStages(result, nextSteps = {}, hidden = new Set()) {
         role: "start",
         label:
           entry.label ?? (entry.exams.length > 1 ? "Next exams" : "Next exam"),
+        // an entry built from the relationships introduces its first level like the later ones
+        ...(entry.level && entry.summary ? { summary: entry.summary } : {}),
         exams: [...entry.exams],
       },
       ...(entry.after ?? []).flatMap((stage) => {
@@ -171,9 +226,12 @@ export function resultStages(result, nextSteps = {}, hidden = new Set()) {
   const optional = result.exams
     .filter((exam) => exam.role === "optional" && !hidden.has(exam.code))
     .map((exam) => exam.code);
+  // `ordered`: the exams to start with are taken one after another (a gateway exam, then the exam behind it)
   const startLabel =
     start.length > 1
-      ? "Start with one of these"
+      ? result.ordered
+        ? "Take these in order"
+        : "Start with one of these"
       : optional.length > 0
         ? "Start here"
         : undefined;
@@ -332,6 +390,8 @@ export function roadmapProblems(roadmap) {
       if (!examAreaOf(exam.code))
         problems.push(`Result "${id}": no area for ${exam.code}`);
     }
+    if (result.ordered !== undefined && result.ordered !== true)
+      problems.push(`Result "${id}": ordered must be true or left out`);
     if (result.heldExam !== undefined) {
       if (typeof result.heldExam !== "string" || !examAreaOf(result.heldExam))
         problems.push(
@@ -586,6 +646,12 @@ export function roadmapOutline(
       href: examHref(code),
     };
   };
+  // an exam that follows another, with the text of their relationship under it
+  const nextLine = (from, code) => {
+    const line = examLine(code);
+    const [note] = stepNotes(roadmap.nextSteps ?? {}, from, [code]);
+    return note ? { ...line, children: [{ text: note.text }] } : line;
+  };
   const result = (id) => {
     const item = roadmap.results[id];
     const startCodes = item.exams
@@ -619,6 +685,12 @@ export function roadmapOutline(
         role === "optional" && !item.heldExam ? "Optional: " : "",
       );
       const children = [];
+      // a result of the planner: why the exam follows the one the visitor holds
+      if (item.heldExam)
+        for (const note of stepNotes(roadmap.nextSteps ?? {}, item.heldExam, [
+          code,
+        ]))
+          children.push({ text: note.text });
       const prereq = role === "start" ? prereqByExpert.get(code) : undefined;
       if (prereq) {
         const prereqChildren = prereq.exams.map((exam) => examLine(exam));
@@ -641,7 +713,7 @@ export function roadmapOutline(
               text: tab.summary
                 ? `${tab.label ?? "Next steps"}: ${tab.summary}`
                 : (tab.label ?? "Next steps"),
-              children: tab.exams.map((exam) => examLine(exam)),
+              children: tab.exams.map((exam) => nextLine(code, exam)),
             });
           }
           for (const group of tab.after ?? []) {
@@ -649,7 +721,7 @@ export function roadmapOutline(
               text: group.summary
                 ? `${group.label}: ${group.summary}`
                 : group.label,
-              children: group.exams.map((exam) => examLine(exam)),
+              children: group.exams.map((exam) => nextLine(code, exam)),
             });
           }
         }

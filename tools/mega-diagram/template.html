@@ -142,6 +142,8 @@ const nodeOfExam = new Map();
 for (const n of M.nodes) for (const c of [...n.exams, ...n.earlierExams]) if (!nodeOfExam.has(c) || n.kind === "cert") nodeOfExam.set(c, n.id);
 const TIER_COLOR = { fundamentals: "var(--fundamentals)", associate: "var(--associate)", expert: "var(--expert)", specialty: "var(--specialty)", business: "var(--business)" };
 const STATUS_COLOR = { BETA: "#22d3ee", NEW: "#4ade80", RETIRING: "#f87171", RETIRED: "#9aa4c4", "AT RISK": "#fbbf24", UPCOMING: "#fbbf24" };
+const levelName = (e, lv = e.level) => (lv ? "Level " + lv + " · " + (M.levels?.[lv]?.name ?? "") : "");
+const levelMeaning = (e) => M.levels?.[e.level]?.meaning ?? "";
 const EDGE = {
   prereq: { name: "Prerequisite certification", color: "var(--prereq)", w: 2.2, dash: "", op: .9, arrow: true },
   next: { name: "Direct next step", color: "var(--next)", w: 1.7, dash: "", op: .62, arrow: true },
@@ -221,8 +223,8 @@ const cardHTML = (n) => {
     const deps = M.edges.filter((e) => e.type === "prereq" && e.from === n.id).map((e) => byId.get(e.to)).filter((t) => t && (n.retired || !t.retired)).map((t) => t.exams.join("/") || t.name);
     dep = deps.length ? `<div class="c-dep">A prerequisite for ${esc(andList([...new Set(deps)]))}.</div>` : "";
     const stepEdges = (e) => e.type === "next" || e.type === "later";
-    const follows = [...new Set(M.edges.filter((e) => stepEdges(e) && e.to === n.id && e.context).sort((a, b) => (a.type === b.type ? 0 : a.type === "next" ? -1 : 1)).map((e) => e.context))];
-    const leads = M.edges.filter((e) => stepEdges(e) && e.from === n.id).sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999)).map((e) => byId.get(e.to)).filter((t) => t && (n.retired || !t.retired)).map((t) => t.exams.join("/") || t.name);
+    const follows = [...new Set(M.edges.filter((e) => stepEdges(e) && e.to === n.id && e.context).sort((a, b) => (a.level ?? 9) - (b.level ?? 9)).map((e) => e.context))];
+    const leads = M.edges.filter((e) => stepEdges(e) && e.from === n.id).sort((a, b) => (a.level ?? 9) - (b.level ?? 9) || (a.rank ?? 999) - (b.rank ?? 999)).map((e) => byId.get(e.to)).filter((t) => t && (n.retired || !t.retired)).map((t) => t.exams.join("/") || t.name);
     rel =
       (follows.length ? `<div class="c-rel"><b>Comes after</b><ul>${follows.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>` : "") +
       (leads.length ? `<div class="c-rel"><b>Leads to</b> ${esc([...new Set(leads)].join(" · "))}</div>` : "");
@@ -378,7 +380,7 @@ for (const e of edges) {
     const A = byId.get(e.from), B = byId.get(e.to);
     tip.innerHTML = `<b>${esc(A.name)} → ${esc(B.name)}</b><small>${esc(EDGE[e.type].name)}${e.interest ? " · interest: " + esc(e.interest) : ""}${e.mutual ? " · two-way" : ""}${e.via ? " · " + esc(e.via) : ""}${e.weight ? " · " + e.weight + " shared pages" : ""}</small>` +
       (e.context ? `<div style="margin:4px 0;font-weight:650">${esc(e.context)}</div>` : "") +
-      (e.retiring ? "" : e.type === "next" ? `<div class="muted">Recommended by default.</div>` : e.type === "later" ? `<div class="muted">Recommended${e.interest ? ` to someone interested in ${esc(e.interest)}` : " to someone interested in this path"}.</div>` : "") +
+      (e.retiring || !e.level ? "" : `<div class="muted"><b>${esc(levelName(e))}</b>${e.reverseLevel && e.reverseLevel !== e.level ? `; the other way, from ${esc(B.name)}: <b>${esc(levelName(e, e.reverseLevel))}</b>` : ""}${e.levelSeed || e.unreviewed ? " (unreviewed)" : ""}. ${esc(levelMeaning(e))}</div>`) +
       (adviceLine(e) ? `<div style="color:${e.retiring ? "#f87171" : "#fbbf24"};margin:3px 0">${esc(adviceLine(e))}</div>` : "") +
       (e.review ? `<div class="muted" style="color:#fbbf24">To review: ${esc(e.review)}.</div>` : "") +
       [...new Set(e.labels)].map((l) => `<div>${esc(l)}</div>`).join("") + [...new Set(e.summaries)].map((s) => `<div class="muted" style="margin-top:4px">${esc(s.replace(/:\s*$/, "."))}</div>`).join("");
@@ -547,10 +549,10 @@ function renderExamFull(code) {
 const renderExamX = (code) => (FULL ? renderExamFull(code) : renderExam(code));
 function relList(items, empty) {
   if (!items.length) return empty ? `<div class="muted">${empty}</div>` : "";
-  return items.map(({ id, edge, dir }) => { const n = byId.get(id); const sum = [edge.context, ([...new Set(edge.summaries)][0] ?? [...new Set(edge.labels)][0] ?? "").replace(/:\s*$/, ".")].filter(Boolean).join(" "); return `<a class="rel" href="#" data-goto="${esc(id)}"><b>${esc(n.name)}</b> <span class="muted code">${esc(n.exams.slice(0, 3).join(" · "))}</span><small>${esc(EDGE[edge.type].name)}${edge.interest ? " · interest: " + esc(edge.interest) : ""}${edge.mutual ? " · two-way" : ""}${edge.retiring ? " · retiring, not recommended" : ""}${edge.after?.length ? " · take " + esc(afterNames(edge)) + " first" + (edge.caution === "firm" ? " (firmly)" : "") : ""}${edge.review ? " · to review" : ""}${edge.weight ? " · " + edge.weight + " shared pages" : ""}${edge.via && edge.type !== "topic" ? " · via " + esc(edge.via) : ""}${sum ? " — " + esc(sum) : ""}</small></a>`; }).join("");
+  return items.map(({ id, edge, dir, lvl }) => { const n = byId.get(id); const sum = [edge.context, ([...new Set(edge.summaries)][0] ?? [...new Set(edge.labels)][0] ?? "").replace(/:\s*$/, ".")].filter(Boolean).join(" "); return `<a class="rel" href="#" data-goto="${esc(id)}"><b>${esc(n.name)}</b> <span class="muted code">${esc(n.exams.slice(0, 3).join(" · "))}</span><small>${edge.level ? esc(levelName(edge, lvl ?? edge.level)) + (edge.levelSeed || edge.unreviewed ? " (unreviewed)" : "") : esc(EDGE[edge.type].name)}${edge.interest ? " · interest: " + esc(edge.interest) : ""}${edge.mutual ? " · two-way" : ""}${edge.retiring ? " · retiring, not recommended" : ""}${edge.after?.length ? " · take " + esc(afterNames(edge)) + " first" + (edge.caution === "firm" ? " (firmly)" : "") : ""}${edge.review ? " · to review" : ""}${edge.weight ? " · " + edge.weight + " shared pages" : ""}${edge.via && edge.type !== "topic" ? " · via " + esc(edge.via) : ""}${sum ? " — " + esc(sum) : ""}</small></a>`; }).join("");
 }
 function renderNode(n) {
-  const out = (t) => (adj.get(n.id) ?? []).filter((e) => (e.from === n.id || (e.mutual && e.to === n.id)) && t.includes(e.type)).map((e) => ({ id: e.from === n.id ? e.to : e.from, edge: e }));
+  const out = (t) => (adj.get(n.id) ?? []).filter((e) => (e.from === n.id || (e.mutual && e.to === n.id)) && t.includes(e.type)).map((e) => ({ id: e.from === n.id ? e.to : e.from, edge: e, lvl: e.from === n.id ? e.level : (e.reverseLevel ?? e.level) }));
   const inn = (t) => (adj.get(n.id) ?? []).filter((e) => e.to === n.id && !e.mutual && t.includes(e.type)).map((e) => ({ id: e.from, edge: e }));
   const topic = (adj.get(n.id) ?? []).filter((e) => e.type === "topic").map((e) => ({ id: e.from === n.id ? e.to : e.from, edge: e })).sort((a, b) => (b.edge.weight ?? 0) - (a.edge.weight ?? 0));
   let h = `<h2>${esc(n.title)}</h2><div class="tags">`;
@@ -581,8 +583,7 @@ function renderNode(n) {
   h += `<h3>Prerequisites</h3>` + (n.prereqList?.length ? `<p class="muted">${esc(n.prereqRule)}</p><ul class="tight">${n.prereqList.map((p) => `<li>${byId.has(p.slug) ? goto(p.slug, p.name) : esc(p.name)} <span class="muted">(${p.codes.map(examChip).join(", ")})</span></li>`).join("")}</ul>` : n.prerequisites.length ? `<p class="muted">To earn it, one of these certifications must be active: ${n.prerequisites.map((p) => p.code).join(", ")}</p>` : "") + relList(inn(["prereq"]), "None: you can take it without holding another certification.");
   h += `<h3>It is a prerequisite for</h3>` + relList(out(["prereq"]), "Nothing on the poster.");
   }
-  h += `<h3>Direct next steps <span class="muted" style="font-weight:400">(recommended by default)</span></h3>` + relList(out(["next"]).sort((a, b) => (a.edge.rank ?? 999) - (b.edge.rank ?? 999)), "No direct next step.");
-  { const rel = out(["later"]); if (rel.length) h += `<h3>Related <span class="muted" style="font-weight:400">(recommended if you are interested in the path)</span></h3>` + relList(rel, ""); }
+  { const steps = out(["next", "later"]); if (!steps.length) h += `<h3>Next steps</h3><div class="muted">No next step.</div>`; for (const lv of [1, 2, 3, 4, 5]) { const rel = steps.filter((s) => s.lvl === lv).sort((a, b) => (a.edge.rank ?? 999) - (b.edge.rank ?? 999)); if (rel.length) h += `<h3>${esc(M.levels?.[lv]?.name ?? "Level " + lv)} <span class="muted" style="font-weight:400">(level ${lv}: ${esc(M.levels?.[lv]?.short ?? "")})</span></h3>` + relList(rel, ""); } }
   h += `<h3>Comes after</h3>` + relList(inn(["next", "later"]), "Nothing on the roadmap leads here.");
   const rep = [...out(["replace"]), ...inn(["replace"]).map((r) => ({ ...r }))];
   if (rep.length) h += `<h3>Replacements</h3>` + relList(rep, "");

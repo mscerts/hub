@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import test from "node:test";
+import { readRoadmap } from "../../src/utils/cert-roadmap.mjs";
 import {
   certNextSteps,
   POSTER_COLUMNS,
@@ -653,9 +654,7 @@ test("the calendar file has an all-day event for each dated exam, in iCalendar's
 
 test("on the real poster, a plan for AZ-900 climbs to AZ-104 and on to its Experts", () => {
   const { certifications } = loadCertPoster(root);
-  const roadmap = JSON.parse(
-    readFileSync(join(root, "src/data_files/cert-roadmap.json"), "utf8"),
-  );
+  const roadmap = readRoadmap(root);
   const rows = posterRowsByExam(certifications);
   assert.ok(rows);
   const certs = new Map(
@@ -694,8 +693,8 @@ test("on the real poster, a plan for AZ-900 climbs to AZ-104 and on to its Exper
     assert.ok(!has("azure-fundamentals", slug), `not past AZ-104: ${slug}`);
   assert.ok(has("azure-administrator", "azure-network-engineer-associate"));
   assert.ok(has("azure-administrator", "windows-server-hybrid-administrator"));
-  // AI-103, AI-300 and AI-200 all take their arrow from AI-901: AI-200 is only connected to it
-  // (an adjacent step), and no other certification of the path lists it.
+  // AI-103 takes its arrow from AI-901 (its next step), and AI-300 and AI-200 from AI-103, which lists
+  // them too (cert-relations.json links AI-103 both ways with AI-300 and with AI-200).
   const ai = planPath({
     certs,
     nextSteps: next,
@@ -709,19 +708,26 @@ test("on the real poster, a plan for AZ-900 climbs to AZ-104 and on to its Exper
   });
   const hasAi = (from, to) =>
     ai.edges.some((edge) => edge.from === from && edge.to === to);
-  for (const slug of [
-    "azure-ai-apps-and-agents-developer-associate",
-    "operationalizing-machine-learning-and-generative-ai-solutions",
-  ])
-    assert.ok(hasAi("azure-ai-fundamentals", slug), slug);
   assert.ok(
-    hasAi("azure-ai-fundamentals", "azure-ai-cloud-developer-associate"),
+    hasAi(
+      "azure-ai-fundamentals",
+      "azure-ai-apps-and-agents-developer-associate",
+    ),
   );
   assert.ok(
-    !hasAi(
+    hasAi(
+      "azure-ai-apps-and-agents-developer-associate",
+      "operationalizing-machine-learning-and-generative-ai-solutions",
+    ),
+  );
+  assert.ok(
+    hasAi(
       "azure-ai-apps-and-agents-developer-associate",
       "azure-ai-cloud-developer-associate",
     ),
+  );
+  assert.ok(
+    !hasAi("azure-ai-fundamentals", "azure-ai-cloud-developer-associate"),
   );
   // No arrow goes down a level.
   const level = {
@@ -843,9 +849,7 @@ test("certifications on one path stack their next steps, each stage once", () =>
 
 test("the plan's diagram hangs each next step from what it really follows", () => {
   const { certifications } = loadCertPoster(root);
-  const roadmap = JSON.parse(
-    readFileSync(join(root, "src/data_files/cert-roadmap.json"), "utf8"),
-  );
+  const roadmap = readRoadmap(root);
   const certs = new Map(
     certifications.map((cert) => [
       cert.slug,
@@ -907,8 +911,8 @@ test("the plan's diagram hangs each next step from what it really follows", () =
         .map((node) => node.slug),
     );
   assert.deepEqual(hangs("azure-ai-apps-and-agents-developer-associate"), []);
-  // Of a few alternatives only the one the certification leads to itself: AZ-700 to SC-500 to
-  // SC-100, not all of SC-200, SC-300 and SC-500.
+  // A certification's own steps hang from it: AZ-700 leads to SC-500 (if security is the area you
+  // want), not on to SC-100, whose prerequisite AZ-700 does not meet.
   const network = {
     plan: new Set(["azure-network-engineer-associate"]),
     held: new Set(["azure-fundamentals"]),
@@ -920,14 +924,15 @@ test("the plan's diagram hangs each next step from what it really follows", () =
     ...network,
     sections: networkPath.sections,
   });
-  const bridge = networkTree
+  const networkSteps = networkTree
     .flatMap((track) => track.nodes)
     .flatMap((node) => node.steps)
-    .find((step) => step.slug === "cybersecurity-architect-expert");
-  assert.deepEqual(bridge?.needs, ["cloud-and-ai-security-engineer-associate"]);
+    .map((step) => step.slug);
+  assert.ok(networkSteps.includes("cloud-and-ai-security-engineer-associate"));
+  assert.ok(!networkSteps.includes("cybersecurity-architect-expert"));
   // Trees of the plan that another certification of the same column leads to join its tree, below
-  // the lowest level above Fundamentals that leads to them: AZ-700, AZ-802 and AZ-120 after
-  // AZ-104 (not AZ-900 or AZ-305); AZ-140 stays beside AZ-802 in the tree of AZ-802.
+  // the lowest level above Fundamentals that leads to them: AZ-700, AZ-802, AZ-120 and AZ-140 after
+  // AZ-104 (not AZ-900 or AZ-305).
   const azure = {
     plan: new Set([
       "azure-fundamentals",
@@ -968,6 +973,11 @@ test("the plan's diagram hangs each next step from what it really follows", () =
       ],
       [
         "azure-for-sap-workloads-specialty",
+        "azure-fundamentals",
+        "azure-administrator",
+      ],
+      [
+        "azure-virtual-desktop-specialty",
         "azure-fundamentals",
         "azure-administrator",
       ],
@@ -1014,12 +1024,20 @@ test("the plan's diagram hangs each next step from what it really follows", () =
   const ai500 = at("AI-500");
   if (ai500 && ai500.needs.length)
     for (const slug of ai500.needs) assert.ok(!under.has(slug));
-  // An Expert is a next step only from a stage that names Expert, never an adjacent one.
+  // An Expert hangs from a stage of a certification that meets its prerequisite: the levels of
+  // cert-relations.json keep a direct step into an Expert for those (tests/scripts/cert-roadmap.test.mjs).
   for (const track of tree)
     for (const node of track.nodes)
       for (const step of node.steps)
-        if (certs.get(step.slug).tier === "expert")
-          assert.match(step.group.label, /Expert/, exam(step.slug));
+        if (certs.get(step.slug).tier === "expert" && step.group.direct)
+          assert.ok(
+            certs.get(step.slug).prerequisites.length === 0 ||
+              certs.get(step.slug).prerequisites.includes(node.slug) ||
+              certs
+                .get(step.slug)
+                .prerequisites.some((p) => plan.has(p) || held.has(p)),
+            exam(step.slug),
+          );
   // Nothing held or planned is a next step, and no step is drawn twice.
   for (const slug of under.keys())
     assert.ok(!plan.has(slug) && !held.has(slug));
@@ -1042,11 +1060,12 @@ test("the plan's diagram hangs each next step from what it really follows", () =
       .slug;
   // Holding AI-500 means holding AI-103, its only prerequisite, which AB-100 accepts too.
   assert.deepEqual(stepOf([], [slugOf("AI-500")], "AB-100")?.needs, []);
-  // Of AB-100's many alternatives only those of the path's column: one of them is enough.
-  const needs = stepOf([slugOf("PL-900")], [], "AB-100")?.needs ?? [];
-  assert.ok(needs.length > 0 && needs.length <= 3, needs.map(exam).join());
-  for (const slug of needs)
-    assert.equal(certs.get(slug).column, certs.get(slugOf("PL-900")).column);
+  // PL-900 leads to AB-410 first (level 1 in cert-relations.json), with nothing to take before it;
+  // AB-100 comes after AB-410, not straight from PL-900.
+  const ab410 = stepOf([slugOf("PL-900")], [], "AB-410");
+  assert.equal(ab410?.group.level, 1);
+  assert.deepEqual(ab410?.needs, []);
+  assert.equal(stepOf([slugOf("PL-900")], [], "AB-100"), undefined);
 });
 
 // --- What ties a next step to the certification it follows --------------------------------------------
@@ -1157,9 +1176,7 @@ test("a step's tie-in says only what the data supports", () => {
 
 test("on the real poster, every next step's tie-in is true to its columns and its stage", () => {
   const { certifications } = loadCertPoster(root);
-  const roadmap = JSON.parse(
-    readFileSync(join(root, "src/data_files/cert-roadmap.json"), "utf8"),
-  );
+  const roadmap = readRoadmap(root);
   const columnNames = new Map(
     POSTER_COLUMNS.map((column) => [column.id, column.name]),
   );

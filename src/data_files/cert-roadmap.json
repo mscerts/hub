@@ -1108,43 +1108,62 @@
     },
     "r-azure-network": {
       "title": "Microsoft Certified: Azure Network Engineer Associate",
-      "summary": "AZ-700 is for network engineers who design, implement and manage Azure networking: core infrastructure, hybrid connectivity, application delivery, private access and network security.",
+      "summary": "AZ-700 is for network engineers who design, implement and manage Azure networking: core infrastructure, hybrid connectivity, application delivery, private access and network security. Take AZ-104 first: AZ-700 goes much deeper into the networking that AZ-104 covers, and AZ-104 gives the rest of Azure administration around it.",
       "exams": [
+        {
+          "code": "AZ-104",
+          "role": "start"
+        },
         {
           "code": "AZ-700",
           "role": "start"
         }
-      ]
+      ],
+      "ordered": true
     },
     "r-windows-server": {
       "title": "Microsoft Certified: Windows Server Administrator Associate",
-      "summary": "AZ-802 is for administrators who deploy, manage and troubleshoot Windows Server on premises, in the cloud or in hybrid setups, including Active Directory Domain Services. Microsoft consolidated the retired AZ-800 and AZ-801 into this exam.",
+      "summary": "AZ-802 is for administrators who deploy, manage and troubleshoot Windows Server on premises, in the cloud or in hybrid setups, including Active Directory Domain Services. Microsoft consolidated the retired AZ-800 and AZ-801 into this exam. AZ-104 is optional: it makes the hybrid part (Azure Arc, Azure Files, Azure Monitor) more familiar.",
       "exams": [
         {
           "code": "AZ-802",
           "role": "start"
+        },
+        {
+          "code": "AZ-104",
+          "role": "optional"
         }
       ]
     },
     "r-azure-avd": {
       "title": "Microsoft Certified: Azure Virtual Desktop Specialty",
-      "summary": "AZ-140 is the specialty exam for server and desktop administrators who plan, deploy and maintain multi-session Azure Virtual Desktop host pools, FSLogix user profiles, networking and remote apps (for client device and Windows 365 management with Intune, see MD-102).",
+      "summary": "AZ-140 is the specialty exam for server and desktop administrators who plan, deploy and maintain multi-session Azure Virtual Desktop host pools, FSLogix user profiles, networking and remote apps (for client device and Windows 365 management with Intune, see MD-102). Take AZ-104 first: the networking, storage, identity and virtual machines that Azure Virtual Desktop sits on are AZ-104 material.",
       "exams": [
+        {
+          "code": "AZ-104",
+          "role": "start"
+        },
         {
           "code": "AZ-140",
           "role": "start"
         }
-      ]
+      ],
+      "ordered": true
     },
     "r-azure-sap": {
       "title": "Microsoft Certified: Azure for SAP Workloads Specialty",
       "summary": "AZ-120 is the specialty exam for architects and engineers who plan, migrate and run SAP landscapes on Azure, including high availability and disaster recovery. It has no mandatory prerequisite certification, though its study guide strongly recommends Microsoft Certified: Azure Administrator Associate (AZ-104) knowledge alongside SAP experience.",
       "exams": [
         {
+          "code": "AZ-104",
+          "role": "start"
+        },
+        {
           "code": "AZ-120",
           "role": "start"
         }
-      ]
+      ],
+      "ordered": true
     },
     "r-devops": {
       "title": "Microsoft Certified: Agentic DevOps Engineer Expert",
@@ -1278,18 +1297,27 @@
     },
     "r-m365-endpoint": {
       "title": "Microsoft 365 Certified: Endpoint Administrator Associate",
-      "summary": "MD-102 is for endpoint administrators who deploy, manage and protect client devices and apps across platforms with Microsoft Intune, Windows Autopilot, Windows 365, Defender for Endpoint and Entra ID (for multi-session Azure Virtual Desktop host pools on Azure, see AZ-140).",
+      "summary": "MD-102 is for endpoint administrators who deploy, manage and protect client devices and apps across platforms with Microsoft Intune, Windows Autopilot, Windows 365, Defender for Endpoint and Entra ID (for multi-session Azure Virtual Desktop host pools on Azure, see AZ-140). AB-650, the core of Microsoft 365 administration, is the recommended step before it, though not a must.",
       "exams": [
+        {
+          "code": "AB-650",
+          "role": "start"
+        },
         {
           "code": "MD-102",
           "role": "start"
         }
-      ]
+      ],
+      "ordered": true
     },
     "r-m365-teams": {
       "title": "Microsoft Teams administration & communications",
-      "summary": "Microsoft splits Microsoft Teams across two Associate certifications depending on where you spend most of your time: MS-700 (Microsoft 365 Certified: Teams Administrator Associate) covers broader day-to-day Teams administration — teams, channels, chat, external collaboration, apps, governance policies and baseline meeting/calling setup — while MS-721 (Microsoft 365 Certified: Collaboration Communications Systems Engineer Associate) goes deep into voice, meetings and room systems — Teams Phone, PSTN connectivity (Direct Routing, Operator Connect, Calling Plans), network readiness, webinars/town halls, Microsoft Teams Rooms and certified devices.",
+      "summary": "Microsoft splits Microsoft Teams across two Associate certifications depending on where you spend most of your time: MS-700 (Microsoft 365 Certified: Teams Administrator Associate) covers broader day-to-day Teams administration — teams, channels, chat, external collaboration, apps, governance policies and baseline meeting/calling setup — while MS-721 (Microsoft 365 Certified: Collaboration Communications Systems Engineer Associate) goes deep into voice, meetings and room systems — Teams Phone, PSTN connectivity (Direct Routing, Operator Connect, Calling Plans), network readiness, webinars/town halls, Microsoft Teams Rooms and certified devices. Take AB-650 first: it is the core of Microsoft 365 administration that both build on.",
       "exams": [
+        {
+          "code": "AB-650",
+          "role": "start"
+        },
         {
           "code": "MS-700",
           "role": "start"
@@ -1298,7 +1326,8 @@
           "code": "MS-721",
           "role": "start"
         }
-      ]
+      ],
+      "ordered": true
     },
     "r-sec-soc": {
       "title": "Microsoft Certified: Security Operations Analyst Associate",
@@ -1332,13 +1361,18 @@
     },
     "r-sec-cloud": {
       "title": "Microsoft Certified: Cloud and AI Security Engineer Associate",
-      "summary": "SC-500 is for security engineers who secure identity, networks, storage, databases, compute and AI workloads across Azure and hybrid environments. It replaced AZ-500 and also counts toward the SC-100 cybersecurity architect certification.",
+      "summary": "SC-500 is for security engineers who secure identity, networks, storage, databases, compute and AI workloads across Azure and hybrid environments. It replaced AZ-500 and also counts toward the SC-100 cybersecurity architect certification. Take AZ-104 first: SC-500 expects hands-on Azure administration, and it is hard to secure what you do not understand.",
       "exams": [
+        {
+          "code": "AZ-104",
+          "role": "start"
+        },
         {
           "code": "SC-500",
           "role": "start"
         }
-      ]
+      ],
+      "ordered": true
     },
     "r-power-apps": {
       "title": "Microsoft Certified: Intelligent Applications Builder Associate",
@@ -1633,793 +1667,34 @@
       ]
     }
   },
-  "nextSteps": {
+  "nextStepButtons": {
     "AZ-900": {
-      "label": "Baseline role-based exams",
-      "summary": "AZ-104 for core Azure infrastructure, or AI-200 for the services infrastructure behind Azure applications:",
-      "exams": ["AZ-104", "AI-200"],
-      "after": [
-        {
-          "label": "Then take (Expert)",
-          "summary": "AZ-104 opens both Expert certifications: Solutions Architect (AZ-305) and Agentic DevOps (AZ-401):",
-          "exams": ["AZ-305", "AZ-401"]
-        },
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Focused Azure networking, hybrid Windows Server, virtual desktop and SAP workload certifications:",
-          "exams": ["AZ-700", "AZ-802", "AZ-140", "AZ-120"]
-        }
-      ],
-      "to": {
-        "label": "Narrow down your Azure role",
-        "step": "azure-focus"
-      }
+      "label": "Narrow down your Azure role",
+      "step": "azure-focus"
     },
     "AI-901": {
-      "label": "Role-based exams",
-      "summary": "Azure AI engineering and MLOps exams after AI-901:",
-      "exams": ["AI-103", "AI-300"],
-      "after": [
-        {
-          "label": "Then take (Expert)",
-          "summary": "Production multi-agent AI solutions on Azure; the Expert certification also needs the AI-103 certification:",
-          "exams": ["AI-500"]
-        },
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Azure cloud back ends for AI (AI-200):",
-          "exams": ["AI-200"]
-        }
-      ],
-      "to": {
-        "label": "Narrow down what you build with AI",
-        "step": "build-focus"
-      }
+      "label": "Narrow down what you build with AI",
+      "step": "build-focus"
     },
     "DP-900": {
-      "label": "Role-based exams",
-      "summary": "Cloud analytics and data engineering exams after DP-900:",
-      "exams": ["DP-600", "DP-700", "DP-750"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Power BI reporting, SQL Server and Azure SQL administration, or AI-enabled database development on Cosmos DB and SQL:",
-          "exams": ["PL-300", "DP-300", "DP-420", "DP-800"]
-        }
-      ],
-      "to": {
-        "label": "Narrow down your data role",
-        "step": "data-focus"
-      }
+      "label": "Narrow down your data role",
+      "step": "data-focus"
     },
     "SC-900": {
-      "label": "Role-based exams",
-      "summary": "Security operations, identity and cloud workload security exams after SC-900:",
-      "exams": ["SC-200", "SC-300", "SC-500"],
-      "after": [
-        {
-          "label": "Then take (Expert)",
-          "summary": "With an active SC-200, SC-300 or SC-500 certification, step up to Microsoft Certified: Cybersecurity Architect Expert:",
-          "exams": ["SC-100"]
-        },
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Microsoft Purview data security, compliance and governance across Microsoft 365 and AI services (does not count toward SC-100):",
-          "exams": ["SC-401"]
-        }
-      ],
-      "to": {
-        "label": "Narrow down your security role",
-        "step": "security-focus"
-      }
+      "label": "Narrow down your security role",
+      "step": "security-focus"
     },
     "PL-900": {
-      "label": "Role-based exams",
-      "summary": "Power Platform and Copilot Studio exams after PL-900:",
-      "exams": ["AB-410", "AB-400", "AB-620"],
-      "after": [
-        {
-          "label": "Then take (Expert)",
-          "summary": "With an active AB-410, AB-400, AB-620 or qualifying Dynamics 365 certification, step up to Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
-          "exams": ["AB-100"]
-        },
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Power BI data analysis (PL-300):",
-          "exams": ["PL-300"]
-        }
-      ],
-      "to": {
-        "label": "Narrow down your Power Platform or Dynamics 365 role",
-        "step": "bizapps-focus"
-      }
+      "label": "Narrow down your Power Platform or Dynamics 365 role",
+      "step": "bizapps-focus"
     },
     "GH-900": {
-      "label": "Role-based exams",
-      "summary": "GitHub coding, automation, security and enterprise administration exams after GH-900:",
-      "exams": ["GH-300", "GH-200", "GH-500", "GH-100", "GH-600"],
-      "after": [
-        {
-          "label": "Adjacent & business exams",
-          "summary": "Agentic AI workflows on GitHub for product, program and project managers (no coding required):",
-          "exams": ["GH-700"]
-        }
-      ],
-      "to": {
-        "label": "Narrow down your GitHub role",
-        "step": "github-focus"
-      }
+      "label": "Narrow down your GitHub role",
+      "step": "github-focus"
     },
     "AB-900": {
-      "label": "Role-based exams",
-      "summary": "Microsoft 365, Intune and Teams administration exams after AB-900:",
-      "exams": ["AB-650", "MD-102", "MS-700", "MS-721"],
-      "after": [
-        {
-          "label": "Adjacent security & governance exams",
-          "summary": "Go deeper into Microsoft Entra identity (SC-300, which also unlocks SC-100) or Microsoft Purview data security (SC-401):",
-          "exams": ["SC-300", "SC-401"]
-        }
-      ],
-      "to": {
-        "label": "Narrow down your Microsoft 365 role",
-        "step": "m365-focus"
-      }
-    },
-    "AB-730": {
-      "label": "Business AI companion",
-      "summary": "Move from daily Copilot productivity into leading AI strategy and organizational adoption:",
-      "exams": ["AB-731"],
-      "after": [
-        {
-          "label": "Adjacent (technical & admin foundations)",
-          "summary": "Explore Microsoft 365 and AI governance fundamentals (AB-900) or low-code Power Platform basics (PL-900):",
-          "exams": ["AB-900", "PL-900"]
-        }
-      ]
-    },
-    "AB-731": {
-      "label": "Business AI companion",
-      "summary": "Pair AI leadership with hands-on Microsoft 365 Copilot workflows:",
-      "exams": ["AB-730"],
-      "after": [
-        {
-          "label": "Adjacent (technical & admin foundations)",
-          "summary": "Explore Microsoft 365 and AI governance fundamentals (AB-900) or low-code Power Platform basics (PL-900):",
-          "exams": ["AB-900", "PL-900"]
-        }
-      ]
-    },
-    "GH-700": {
-      "label": "GitHub coding & agentic exams",
-      "summary": "Move into hands-on AI-assisted coding and agentic SDLC workflows on GitHub:",
-      "exams": ["GH-300", "GH-600"],
-      "after": [
-        {
-          "label": "Adjacent (platform foundations)",
-          "summary": "Cover core Git, repositories, pull requests and GitHub projects:",
-          "exams": ["GH-900"]
-        }
-      ]
-    },
-    "AZ-104": {
-      "label": "Then take (Expert)",
-      "summary": "An active Azure Administrator Associate certification meets the prerequisite of both Expert certifications that AZ-104 opens, Azure Solutions Architect Expert and Agentic DevOps Engineer Expert:",
-      "exams": ["AZ-305", "AZ-401"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Specialize in Azure networking, Azure security, hybrid Windows Server, virtual desktops or SAP workloads (AZ-104 is recommended before AZ-120):",
-          "exams": ["AZ-700", "SC-500", "AZ-802", "AZ-140", "AZ-120"]
-        }
-      ]
-    },
-    "AZ-700": {
-      "label": "Role-based exams",
-      "summary": "Broaden into full Azure administration (AZ-104) or cloud workload security (SC-500):",
-      "exams": ["AZ-104", "SC-500"],
-      "after": [
-        {
-          "label": "Then take (Expert)",
-          "summary": "After AZ-104 or SC-500, step up to Solutions Architect (AZ-305) or Cybersecurity Architect (SC-100):",
-          "exams": ["AZ-305", "SC-100"]
-        },
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Windows Server on premises and in hybrid setups:",
-          "exams": ["AZ-802"]
-        }
-      ]
-    },
-    "AZ-802": {
-      "summary": "Broaden into Azure administration (AZ-104, which unlocks AZ-305) or Azure Virtual Desktop (AZ-140):",
-      "exams": ["AZ-104", "AZ-140"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Azure networking (AZ-700) or cloud and AI workload security (SC-500):",
-          "exams": ["AZ-700", "SC-500"]
-        }
-      ]
-    },
-    "AZ-140": {
-      "label": "Role-based exams",
-      "summary": "Broaden into full Azure administration (AZ-104, which unlocks AZ-305):",
-      "exams": ["AZ-104"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Windows Server (AZ-802) or Azure networking (AZ-700):",
-          "exams": ["AZ-802", "AZ-700"]
-        }
-      ]
-    },
-    "AZ-120": {
-      "label": "Role-based exams",
-      "summary": "Pair SAP workload skills with Azure administration:",
-      "exams": ["AZ-104"],
-      "after": [
-        {
-          "label": "Then take (Expert)",
-          "summary": "With AZ-104, step up to Microsoft Certified: Azure Solutions Architect Expert:",
-          "exams": ["AZ-305"]
-        },
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Azure networking (AZ-700):",
-          "exams": ["AZ-700"]
-        }
-      ]
-    },
-    "AI-200": {
-      "label": "Role-based exams",
-      "summary": "Expand from Azure cloud back ends into Microsoft Foundry AI apps, RAG and agents:",
-      "exams": ["AI-103"],
-      "after": [
-        {
-          "label": "Then take (Expert)",
-          "summary": "After AI-103, whose certification is its prerequisite: production multi-agent AI systems on Azure:",
-          "exams": ["AI-500"]
-        },
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "MLOps and GenAIOps (AI-300):",
-          "exams": ["AI-300"]
-        }
-      ]
-    },
-    "AI-103": {
-      "label": "Then take (Expert)",
-      "summary": "An active AI-103 certification meets the prerequisite of two Expert certifications: production multi-agent AI solutions on Azure (AI-500), and agentic AI business solutions across Power Platform and Dynamics 365 (AB-100):",
-      "exams": ["AI-500", "AB-100"],
-      "after": [
-        {
-          "label": "Adjacent & cross-platform exams",
-          "summary": "Pair with MLOps and GenAIOps (AI-300):",
-          "exams": ["AI-300"]
-        }
-      ]
-    },
-    "AI-300": {
-      "label": "Role-based exams",
-      "summary": "Add Microsoft Foundry AI apps, RAG and agents (AI-103), whose certification is also the prerequisite of the multi-agent Expert certification:",
-      "exams": ["AI-103"],
-      "after": [
-        {
-          "label": "Then take (Expert)",
-          "summary": "AI-500 after AI-103, or AB-100, whose prerequisite an active AI-300 certification meets, if you also architect across Power Platform and Dynamics 365:",
-          "exams": ["AI-500", "AB-100"]
-        }
-      ]
-    },
-    "PL-300": {
-      "summary": "Expand from Power BI into lakehouses, warehouses and semantic models in Microsoft Fabric:",
-      "exams": ["DP-600"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Data pipelines in Microsoft Fabric (DP-700) or low-code apps and automations on Power Platform (AB-410):",
-          "exams": ["DP-700", "AB-410"]
-        }
-      ]
-    },
-    "DP-600": {
-      "label": "Role-based exams",
-      "summary": "Pair Fabric analytics with Fabric data ingestion, orchestration and PySpark pipelines:",
-      "exams": ["DP-700"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Self-service Power BI reports and DAX (PL-300), data pipelines on Azure Databricks (DP-750) or AI-enabled SQL development (DP-800):",
-          "exams": ["PL-300", "DP-750", "DP-800"]
-        }
-      ]
-    },
-    "DP-700": {
-      "summary": "Pair Fabric data engineering with Fabric analytics or Azure Databricks pipelines:",
-      "exams": ["DP-600", "DP-750"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "MLOps and GenAIOps (AI-300) or AI-enabled SQL development (DP-800):",
-          "exams": ["AI-300", "DP-800"]
-        }
-      ]
-    },
-    "DP-750": {
-      "label": "Role-based exams",
-      "summary": "Pair Databricks pipelines with Microsoft Fabric data engineering:",
-      "exams": ["DP-700"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Machine learning and generative AI operations on Azure (AI-300) or analytics engineering in Microsoft Fabric (DP-600):",
-          "exams": ["AI-300", "DP-600"]
-        }
-      ]
-    },
-    "DP-300": {
-      "summary": "Add AI-enabled SQL application development, embeddings and vector search:",
-      "exams": ["DP-800"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Broader Azure administration (AZ-104), data pipelines in Microsoft Fabric (DP-700) or Azure Cosmos DB (DP-420):",
-          "exams": ["AZ-104", "DP-700", "DP-420"]
-        }
-      ]
-    },
-    "DP-420": {
-      "summary": "Expand into Azure cloud and AI back ends (AI-200):",
-      "exams": ["AI-200"],
-      "after": [
-        {
-          "label": "Then take (Expert)",
-          "summary": "After AI-103, whose certification is its prerequisite: production multi-agent AI systems on Azure:",
-          "exams": ["AI-500"]
-        },
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "AI-enabled database development on SQL Server, Azure SQL and SQL databases in Fabric:",
-          "exams": ["DP-800"]
-        }
-      ]
-    },
-    "DP-800": {
-      "label": "Role-based exams",
-      "summary": "Expand into Azure cloud and AI back ends (AI-200) or AI applications on Cosmos DB (DP-420):",
-      "exams": ["AI-200", "DP-420"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "SQL Server and Azure SQL administration (DP-300):",
-          "exams": ["DP-300"]
-        }
-      ]
-    },
-    "AB-650": {
-      "label": "Microsoft 365 workload specializations",
-      "summary": "Go deeper into Intune endpoints, Microsoft Teams administration, or Teams Phone and Rooms:",
-      "exams": ["MD-102", "MS-700", "MS-721"],
-      "after": [
-        {
-          "label": "Adjacent security & governance exams",
-          "summary": "Go deeper into Microsoft Entra identity (SC-300, which also unlocks SC-100) or Microsoft Purview data security (SC-401):",
-          "exams": ["SC-300", "SC-401"]
-        }
-      ]
-    },
-    "MD-102": {
-      "label": "Role-based exams",
-      "summary": "Broaden into tenant-wide Microsoft 365 and AI services administration:",
-      "exams": ["AB-650"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Multi-session Azure Virtual Desktop (AZ-140), Microsoft Entra identity (SC-300, which unlocks SC-100) or Microsoft Purview data security (SC-401):",
-          "exams": ["AZ-140", "SC-300", "SC-401"]
-        }
-      ]
-    },
-    "MS-700": {
-      "summary": "Go deeper into Teams Phone, meetings and Rooms (MS-721), or tenant-wide Microsoft 365 administration (AB-650):",
-      "exams": ["MS-721", "AB-650"],
-      "after": [
-        {
-          "label": "Adjacent security & governance exams",
-          "summary": "Microsoft Entra identity (SC-300, which unlocks SC-100) or Microsoft Purview data security (SC-401):",
-          "exams": ["SC-300", "SC-401"]
-        }
-      ]
-    },
-    "MS-721": {
-      "summary": "Pair with broader Microsoft Teams administration (MS-700) or tenant-wide Microsoft 365 administration (AB-650):",
-      "exams": ["MS-700", "AB-650"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Azure networking (AZ-700) or Microsoft Entra identity (SC-300):",
-          "exams": ["AZ-700", "SC-300"]
-        }
-      ]
-    },
-    "SC-200": {
-      "label": "Then take (Expert)",
-      "summary": "Holding an active SC-200 certification satisfies the prerequisite for Microsoft Certified: Cybersecurity Architect Expert:",
-      "exams": ["SC-100"],
-      "after": [
-        {
-          "label": "Adjacent security exams",
-          "summary": "Cloud and AI workload security (SC-500), Microsoft Entra identity (SC-300) or Microsoft Purview data security (SC-401):",
-          "exams": ["SC-500", "SC-300", "SC-401"]
-        }
-      ]
-    },
-    "SC-300": {
-      "label": "Then take (Expert)",
-      "summary": "Holding an active SC-300 certification satisfies the prerequisite for Microsoft Certified: Cybersecurity Architect Expert:",
-      "exams": ["SC-100"],
-      "after": [
-        {
-          "label": "Adjacent security & governance exams",
-          "summary": "Cloud and AI workload security (SC-500), Microsoft Purview data security (SC-401) or Microsoft 365 tenant and AI governance (AB-650):",
-          "exams": ["SC-500", "SC-401", "AB-650"]
-        }
-      ]
-    },
-    "SC-401": {
-      "summary": "Broaden into Microsoft 365 tenant and AI governance (AB-650) or Microsoft Entra identity (SC-300, which unlocks SC-100):",
-      "exams": ["AB-650", "SC-300"],
-      "after": [
-        {
-          "label": "Then take (Expert)",
-          "summary": "SC-401 does not count toward Microsoft Certified: Cybersecurity Architect Expert; an active SC-200, SC-300 or SC-500 certification does:",
-          "exams": ["SC-100"]
-        },
-        {
-          "label": "Adjacent security exams",
-          "summary": "Cloud and AI workload security:",
-          "exams": ["SC-500"]
-        }
-      ]
-    },
-    "SC-500": {
-      "label": "Then take (Expert)",
-      "summary": "Holding an active SC-500 certification satisfies the prerequisite for Microsoft Certified: Cybersecurity Architect Expert:",
-      "exams": ["SC-100"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Threat detection and response (SC-200), Microsoft Entra identity (SC-300) or Azure networking (AZ-700):",
-          "exams": ["SC-200", "SC-300", "AZ-700"]
-        }
-      ]
-    },
-    "AB-410": {
-      "label": "Then take (Expert)",
-      "summary": "Holding an active AB-410 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
-      "exams": ["AB-100"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Pair low-code apps with custom Copilot Studio agents (AB-620) or pro-code Power Platform extensions (AB-400):",
-          "exams": ["AB-620", "AB-400"]
-        }
-      ]
-    },
-    "AB-400": {
-      "label": "Then take (Expert)",
-      "summary": "Holding an active AB-400 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
-      "exams": ["AB-100"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Pair pro-code extensions with custom Copilot Studio agents (AB-620) or low-code Power Platform apps and flows (AB-410):",
-          "exams": ["AB-620", "AB-410"]
-        }
-      ]
-    },
-    "AB-620": {
-      "label": "Then take (Expert)",
-      "summary": "Holding an active AB-620 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
-      "exams": ["AB-100"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Pro-code Power Platform extensions (AB-400) or low-code apps and flows (AB-410):",
-          "exams": ["AB-400", "AB-410"]
-        }
-      ]
-    },
-    "AB-210": {
-      "label": "Then take (Expert)",
-      "summary": "Holding an active AB-210 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
-      "exams": ["AB-100"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Dynamics 365 Customer Service (MB-230), Contact Center (AB-250) or custom agents in Copilot Studio (AB-620):",
-          "exams": ["MB-230", "AB-250", "AB-620"]
-        }
-      ]
-    },
-    "AB-250": {
-      "label": "Then take (Expert)",
-      "summary": "Holding an active AB-250 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
-      "exams": ["AB-100"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Dynamics 365 Customer Service (MB-230), custom agents in Copilot Studio (AB-620) or Dynamics 365 Sales (AB-210):",
-          "exams": ["MB-230", "AB-620", "AB-210"]
-        }
-      ]
-    },
-    "MB-230": {
-      "label": "Then take (Expert)",
-      "summary": "Holding an active MB-230 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
-      "exams": ["AB-100"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Dynamics 365 Contact Center (AB-250), Dynamics 365 Sales (AB-210) or custom agents in Copilot Studio (AB-620):",
-          "exams": ["AB-250", "AB-210", "AB-620"]
-        }
-      ]
-    },
-    "MB-310": {
-      "label": "Then take (Expert)",
-      "summary": "Holding an active MB-310 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
-      "exams": ["AB-100"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Dynamics 365 Supply Chain Management (AB-330), low-code apps on Power Platform (AB-410) or custom agents in Copilot Studio (AB-620):",
-          "exams": ["AB-330", "AB-410", "AB-620"]
-        }
-      ]
-    },
-    "AB-330": {
-      "label": "Role-based exams",
-      "summary": "Pair supply chain consulting with Dynamics 365 Finance (MB-310, which also qualifies toward AB-100):",
-      "exams": ["MB-310"],
-      "after": [
-        {
-          "label": "Then take (Expert)",
-          "summary": "AB-330 is not on the prerequisite list of AB-100; an active MB-310 certification is:",
-          "exams": ["AB-100"]
-        },
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Low-code apps and automations on Power Platform (AB-410) or custom agents in Copilot Studio (AB-620):",
-          "exams": ["AB-410", "AB-620"]
-        }
-      ]
-    },
-    "GH-100": {
-      "summary": "Pair enterprise governance with GitHub Actions automation (GH-200) or GitHub Advanced Security (GH-500):",
-      "exams": ["GH-200", "GH-500"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "AI-assisted coding with GitHub Copilot (GH-300) or supervising AI coding agents (GH-600):",
-          "exams": ["GH-300", "GH-600"]
-        },
-        {
-          "label": "Adjacent & business exams",
-          "summary": "Agentic AI workflows on GitHub for product, program and project managers (no coding required):",
-          "exams": ["GH-700"]
-        }
-      ]
-    },
-    "GH-200": {
-      "summary": "Pair workflow automation with GitHub Advanced Security (GH-500) or GitHub Copilot (GH-300):",
-      "exams": ["GH-500", "GH-300"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Supervising AI coding agents (GH-600) or GitHub Enterprise administration (GH-100):",
-          "exams": ["GH-600", "GH-100"]
-        },
-        {
-          "label": "Adjacent & business exams",
-          "summary": "Agentic AI workflows on GitHub for product, program and project managers (no coding required):",
-          "exams": ["GH-700"]
-        }
-      ]
-    },
-    "GH-300": {
-      "label": "Role-based exams",
-      "summary": "Go further into configuring, supervising and governing autonomous AI coding agents across the SDLC:",
-      "exams": ["GH-600"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Pair GitHub Copilot with GitHub Actions automation (GH-200), GitHub Advanced Security (GH-500) or GitHub Enterprise administration (GH-100):",
-          "exams": ["GH-200", "GH-500", "GH-100"]
-        },
-        {
-          "label": "Cross-platform Expert",
-          "summary": "The active GitHub Copilot certification is a prerequisite of Agentic DevOps Engineer Expert, which covers DevOps with AI assistance across Azure DevOps and GitHub:",
-          "exams": ["AZ-401"]
-        }
-      ]
-    },
-    "GH-500": {
-      "label": "Role-based exams",
-      "summary": "Pair code and supply-chain security with GitHub Actions (GH-200) or GitHub Enterprise administration (GH-100):",
-      "exams": ["GH-200", "GH-100"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "AI-assisted coding with GitHub Copilot (GH-300) or supervising AI coding agents (GH-600):",
-          "exams": ["GH-300", "GH-600"]
-        },
-        {
-          "label": "Adjacent & business exams",
-          "summary": "Agentic AI workflows on GitHub for product, program and project managers (no coding required):",
-          "exams": ["GH-700"]
-        }
-      ]
-    },
-    "GH-600": {
-      "label": "Role-based exams",
-      "summary": "Pair agentic SDLC governance with day-to-day IDE Copilot skills:",
-      "exams": ["GH-300"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Workflow automation with GitHub Actions (GH-200), code security (GH-500) or GitHub Enterprise administration (GH-100):",
-          "exams": ["GH-200", "GH-500", "GH-100"]
-        },
-        {
-          "label": "Adjacent & business exams",
-          "summary": "Agentic AI workflows on GitHub for product, program and project managers (no coding required):",
-          "exams": ["GH-700"]
-        }
-      ]
-    },
-    "AZ-305": {
-      "label": "Related Expert exam",
-      "summary": "Expand from Azure infrastructure architecture into agentic DevOps (AZ-401, whose prerequisite your active Azure Administrator Associate certification meets):",
-      "exams": ["AZ-401"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Azure networking (AZ-700):",
-          "exams": ["AZ-700"]
-        }
-      ]
-    },
-    "AZ-401": {
-      "label": "Related Expert and development exams",
-      "summary": "Pair agentic DevOps with Azure solution architecture (AZ-305, which needs the active Azure Administrator Associate certification) or Azure services infrastructure (AI-200):",
-      "exams": ["AZ-305", "AI-200"]
-    },
-    "AI-500": {
-      "label": "Related Azure AI exams",
-      "summary": "Complement multi-agent architecture with MLOps and GenAIOps (AI-300) or Azure cloud back ends for AI (AI-200):",
-      "exams": ["AI-300", "AI-200"],
-      "after": [
-        {
-          "label": "Related Expert",
-          "summary": "The active certification that AI-500 requires also meets the prerequisite of Agentic AI Business Solutions Architect Expert (AB-100), for solutions across Power Platform and Dynamics 365:",
-          "exams": ["AB-100"]
-        }
-      ]
-    },
-    "SC-100": {
-      "label": "Security specializations",
-      "summary": "Go deeper into the security domains under SC-100: cloud and AI workloads (SC-500), Microsoft Purview data security (SC-401), security operations (SC-200) or Microsoft Entra identity (SC-300):",
-      "exams": ["SC-500", "SC-401", "SC-200", "SC-300"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Azure administration (AZ-104, whose active certification is the prerequisite of Azure Solutions Architect Expert) or Azure networking (AZ-700):",
-          "exams": ["AZ-104", "AZ-700"]
-        }
-      ]
-    },
-    "AB-100": {
-      "label": "Hands-on building exams",
-      "summary": "Go deeper into building what you design: custom agents in Copilot Studio (AB-620):",
-      "exams": ["AB-620"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Pro-code Power Platform extensions (AB-400):",
-          "exams": ["AB-400"]
-        }
-      ]
-    },
-    "MB-500": {
-      "label": "Then take (Expert)",
-      "summary": "Holding an active MB-500 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
-      "exams": ["AB-100"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "The functional side of the same apps: Dynamics 365 Finance (MB-310) or Supply Chain Management (AB-330):",
-          "exams": ["MB-310", "AB-330"]
-        }
-      ]
-    },
-    "MB-800": {
-      "label": "Then take (Expert)",
-      "summary": "Holding an active MB-800 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
-      "exams": ["AB-100"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Business Central development (MB-820) or low-code apps and automations on Power Platform (AB-410):",
-          "exams": ["MB-820", "AB-410"]
-        }
-      ]
-    },
-    "MB-820": {
-      "label": "Then take (Expert)",
-      "summary": "Holding an active MB-820 certification satisfies the prerequisite for Microsoft Certified: Agentic AI Business Solutions Architect Expert:",
-      "exams": ["AB-100"],
-      "after": [
-        {
-          "label": "Adjacent & specialist exams",
-          "summary": "Business Central functional consulting (MB-800) or pro-code Power Platform extensions (AB-400):",
-          "exams": ["MB-800", "AB-400"]
-        }
-      ]
-    },
-    "MO-110": {
-      "label": "Expert level",
-      "summary": "MO-111 covers the advanced features of Word: managing professional documents, customizing Word and automating tasks:",
-      "exams": ["MO-111"],
-      "after": [
-        {
-          "label": "Other Office apps",
-          "summary": "Three Associate exams in different apps earn Microsoft Office Specialist: Associate (Microsoft 365 Apps):",
-          "exams": ["MO-210", "MO-310"]
-        }
-      ]
-    },
-    "MO-111": {
-      "label": "Other Expert exam",
-      "summary": "Two Expert exams in different apps, on top of the Associate certification, earn Microsoft Office Specialist: Expert (Microsoft 365 Apps):",
-      "exams": ["MO-211"],
-      "after": [
-        {
-          "label": "Associate exams",
-          "summary": "The Expert certification first needs Microsoft Office Specialist: Associate (Microsoft 365 Apps), which is three Associate exams in different apps:",
-          "exams": ["MO-110", "MO-210", "MO-310"]
-        }
-      ]
-    },
-    "MO-210": {
-      "label": "Expert level",
-      "summary": "MO-211 covers the advanced features of Excel: workbook options and settings, advanced formulas and macros, and advanced charts and tables:",
-      "exams": ["MO-211"],
-      "after": [
-        {
-          "label": "Other Office apps",
-          "summary": "Three Associate exams in different apps earn Microsoft Office Specialist: Associate (Microsoft 365 Apps):",
-          "exams": ["MO-110", "MO-310"]
-        }
-      ]
-    },
-    "MO-211": {
-      "label": "Other Expert exam",
-      "summary": "Two Expert exams in different apps, on top of the Associate certification, earn Microsoft Office Specialist: Expert (Microsoft 365 Apps):",
-      "exams": ["MO-111"],
-      "after": [
-        {
-          "label": "Associate exams",
-          "summary": "The Expert certification first needs Microsoft Office Specialist: Associate (Microsoft 365 Apps), which is three Associate exams in different apps:",
-          "exams": ["MO-110", "MO-210", "MO-310"]
-        }
-      ]
-    },
-    "MO-310": {
-      "label": "Other Office apps",
-      "summary": "Three Associate exams in different apps earn Microsoft Office Specialist: Associate (Microsoft 365 Apps):",
-      "exams": ["MO-110", "MO-210"]
+      "label": "Narrow down your Microsoft 365 role",
+      "step": "m365-focus"
     }
   }
 }

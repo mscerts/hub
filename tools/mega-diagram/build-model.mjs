@@ -1,6 +1,6 @@
 // Collects everything the hub knows about the exams and certifications into one model, for the mega
 // diagram: a personal working view, not part of the site or the build. The hand-edited data is
-// relations.json (one relationship per pair of tiles) and products.json (the product-pill vocabulary).
+// src/data_files/cert-relations.json (one relationship per pair of tiles) and products.json (the product-pill vocabulary).
 // Run from anywhere:
 //   node tools/mega-diagram/build-model.mjs
 // It writes model.json and products-unmatched.txt into MEGA_DIAGRAM_OUT (an absolute path, default:
@@ -738,15 +738,15 @@ for (const e of edgeMap.values()) {
   });
 }
 // ── relations: one hand-edited relationship for each pair of tiles ──────────────────────────
-// relations.json is the source of truth for the step lines between tiles. Each entry is ONE relationship between
-// two tiles, with its own text:
-//   tier "direct"  = recommended by default (AZ-104 to AZ-305, AZ-104 to SC-500)
-//   tier "related" = recommended too, but only to someone interested in that path (AZ-104 to AZ-700: networking);
-//                    "interest" names that path.
-// The file is seeded once from the roadmap data (one line per pair, today's generated sentence as the text) and is
-// never overwritten afterwards, so hand edits stay. `node build-model.mjs --reseed` writes it again (the old file is
-// kept as relations.before-reseed.json).
-const RELATIONS_PATH = path.join(HERE, "relations.json");
+// src/data_files/cert-relations.json is the source of truth for the step lines between tiles, and the site's
+// Certification Roadmap and Certification Poster read the same file (src/utils/cert-relations.mjs). Each entry is ONE
+// relationship between two tiles, with its own level (1 to 5, defined in its "levels") and text.
+const RELATIONS_PATH = path.join(
+  ROOT,
+  "src",
+  "data_files",
+  "cert-relations.json",
+);
 
 const nodeById = new Map(nodes.map((n) => [n.id, n]));
 const rowOrder = poster.POSTER_ROWS.map((r) => r.id);
@@ -759,92 +759,16 @@ const pairKey = (a, b) => [a, b].sort().join("|");
 const generatedSteps = [...edgeMap.values()].filter(
   (e) => e.type === "next" || e.type === "later",
 );
-function seedRelations() {
-  const byPair = new Map();
-  for (const e of generatedSteps) {
-    const k = pairKey(e.from, e.to);
-    if (!byPair.has(k)) byPair.set(k, []);
-    byPair.get(k).push(e);
-  }
-  const out = [];
-  for (const list of byPair.values()) {
-    let pick = list[0];
-    let review = null;
-    if (list.length > 1) {
-      review =
-        "the roadmap data linked these two both ways; the direction was chosen by tier, or at the same level the related one";
-      const [a, b] = list;
-      if (tierRowOf(a.from) !== tierRowOf(b.from))
-        pick = tierRowOf(a.from) < tierRowOf(b.from) ? a : b;
-      else if (a.type !== b.type)
-        pick = a.type === "later" ? a : b; // same level: the related direction (a reverse "next" between peers is a roadmap quirk)
-      else pick = nameOf(a.from) < nameOf(b.from) ? a : b;
-    } else if (tierRowOf(pick.from) > tierRowOf(pick.to))
-      review = "the roadmap data only links these downwards";
-    const text = [pick.context, (pick.summaries[0] ?? "").replace(/:\s*$/, ".")]
-      .filter(Boolean)
-      .join(" ");
-    out.push({
-      pair: `${nameOf(pick.from)} → ${nameOf(pick.to)}`,
-      from: pick.from,
-      to: pick.to,
-      tier: pick.type === "next" ? "direct" : "related",
-      interest: "",
-      text,
-      ...(review ? { review } : {}),
-    });
-  }
-  out.sort(
-    (a, b) =>
-      tierRowOf(a.from) - tierRowOf(b.from) ||
-      nameOf(a.from).localeCompare(nameOf(b.from)) ||
-      (a.tier === b.tier ? 0 : a.tier === "direct" ? -1 : 1) ||
-      nameOf(a.to).localeCompare(nameOf(b.to)),
-  );
-  return out;
-}
 let relations;
 let fileAreas = {};
 let fileRules = {};
-if (!fs.existsSync(RELATIONS_PATH) || process.argv.includes("--reseed")) {
-  if (fs.existsSync(RELATIONS_PATH))
-    fs.copyFileSync(
-      RELATIONS_PATH,
-      path.join(HERE, "relations.before-reseed.json"),
-    );
-  relations = seedRelations();
-  if (fs.existsSync(path.join(HERE, "relations.before-reseed.json"))) {
-    try {
-      const old = JSON.parse(
-        fs.readFileSync(
-          path.join(HERE, "relations.before-reseed.json"),
-          "utf8",
-        ),
-      );
-      fileAreas = old.areas ?? {};
-      fileRules = old.rules ?? {};
-    } catch {}
-  }
-  fs.writeFileSync(
-    RELATIONS_PATH,
-    JSON.stringify(
-      {
-        _readme:
-          "One relationship per pair of tiles, hand-edited. tier: direct = recommended by default, related = also recommended to someone interested in the path named in interest. text is shown on the line and in the panel. from/to are certification slugs; pair is only a label for reading. Delete review once checked. rank orders the direct steps of a tile (1 first). after (exam codes) says what is recommended first: the connection stays, it is just not recommended before those exams; caution is soft or strong. areas gives a whole solution area a gateway exam: every connection into that area from outside it (or from Fundamentals) gets after = the gateway automatically, strong for the tiers in strongFor.",
-        rules: fileRules,
-        areas: fileAreas,
-        relations,
-      },
-      null,
-      2,
-    ) + "\n",
-  );
-  console.log("seeded relations.json:", relations.length, "relationships");
-} else {
+let fileLevels = {};
+{
   const file = JSON.parse(fs.readFileSync(RELATIONS_PATH, "utf8"));
   relations = file.relations ?? [];
   fileAreas = file.areas ?? {};
   fileRules = file.rules ?? {};
+  fileLevels = file.levels ?? {};
 }
 for (const [k, e] of [...edgeMap])
   if (e.type === "next" || e.type === "later") edgeMap.delete(k);
@@ -875,10 +799,20 @@ for (const r of relations) {
     );
     continue;
   }
-  if (r.tier !== "direct" && r.tier !== "related") {
-    console.warn("relations.json: tier must be direct or related:", r.pair);
+  // level 1-5 is the one source of how relevant the step is (see "levels" in relations.json); the older
+  // direct/related tier is only its default when a line has no level yet, and is derived from it otherwise.
+  const level = Number.isInteger(r.level)
+    ? r.level
+    : r.tier === "direct"
+      ? 2
+      : r.tier === "related"
+        ? 3
+        : null;
+  if (!(level >= 1 && level <= 5)) {
+    console.warn("relations.json: level must be 1 to 5:", r.pair);
     continue;
   }
+  r.tier = level <= 2 ? "direct" : "related";
   // Retired exams are dead: no relationship touches them (only the replacement lines, which are not in this file).
   if (nodeById.get(r.from).retired || nodeById.get(r.to).retired) {
     console.warn(
@@ -980,6 +914,15 @@ for (const r of relations) {
     mutual: !!r.mutual,
     review: r.review ?? null,
     rank: r.rank ?? null,
+    level,
+    levelSeed: !!r.levelSeed,
+    unreviewed: !!r.unreviewed,
+    // a two-way line has one text; reverseLevel is its level read from the "to" tile back to the "from" tile,
+    // when that differs from level
+    reverseLevel:
+      r.mutual && [1, 2, 3, 4, 5].includes(r.reverseLevel)
+        ? r.reverseLevel
+        : null,
     after,
     afterAny,
     caution: after.length || retiringTo ? caution : null,
@@ -1246,6 +1189,7 @@ const model = {
   exams: examInfo,
   edges,
   rules: fileRules,
+  levels: fileLevels,
 };
 fs.writeFileSync(path.join(OUT, "model.json"), JSON.stringify(model));
 const byType = {};

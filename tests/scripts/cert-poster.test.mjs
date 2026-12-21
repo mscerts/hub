@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import test from "node:test";
+import { readRoadmap } from "../../src/utils/cert-roadmap.mjs";
 import { certPosterOverlay } from "../../src/data_files/cert-poster-overlay.mjs";
 import {
   AREAS,
@@ -312,9 +313,10 @@ test("the real map files the certifications where the hub expects them", () => {
   });
   assert.ok(one("AZ-104").qualifiesToward.includes(one("AZ-305").slug));
   assert.equal(one("AB-730").tier, "business");
-  assert.equal(one("GH-700").tier, "business");
+  // every GitHub role-based certification is Specialty (the overlay), GH-700 included
+  assert.equal(one("GH-700").tier, "specialty");
   assert.equal(one("GH-900").tier, "fundamentals");
-  assert.equal(one("GH-300").tier, "associate");
+  assert.equal(one("GH-300").tier, "specialty");
   assert.equal(one("GH-300").area, "github");
   // A retiring exam keeps its date and replacement.
   const az400 = one("AZ-400").exams.find((exam) => exam.code === "AZ-400");
@@ -535,8 +537,8 @@ test("the real poster places every certification once and matches Microsoft's po
   assert.equal(at("AB-730"), "business|aibusiness");
   assert.equal(at("SC-100"), "expert|security");
   assert.equal(at("GH-900"), "fundamentals|github");
-  assert.equal(at("GH-500"), "associate|github");
-  assert.equal(at("GH-700"), "business|github");
+  assert.equal(at("GH-500"), "specialty|github");
+  assert.equal(at("GH-700"), "specialty|github");
   assert.equal(at("MO-210"), "business|office");
   assert.equal(at("MO-211"), "business|office");
 });
@@ -1006,6 +1008,25 @@ test("certNextSteps turns the roadmap's next exams into certifications", () => {
     },
     "XX-104": { exams: ["XX-305"] },
   });
+  // A combined certification that leads beyond its parts keeps those steps, one group per level.
+  const outer = certNextSteps(
+    [
+      { slug: "word", exams: [{ code: "XX-110" }] },
+      { slug: "excel", exams: [{ code: "XX-210" }] },
+      { slug: "slides", exams: [{ code: "XX-310" }] },
+      {
+        slug: "both",
+        exams: [{ code: "XX-110" }, { code: "XX-210" }],
+      },
+    ],
+    {
+      "XX-110": { label: "Next step", level: 2, exams: ["XX-210", "XX-310"] },
+      "XX-210": { label: "Next step", level: 2, exams: ["XX-110", "XX-310"] },
+    },
+  );
+  assert.deepEqual(outer.both, [
+    { label: "Next step", level: 2, direct: true, slugs: ["slides"] },
+  ]);
   // An exam stands for its most specific live certification; a retired one and the certification
   // itself are left out; a stage without a label gets one; the other certifications an
   // explanation names (not the certification itself) are kept as mentioned.
@@ -1027,18 +1048,16 @@ test("certNextSteps turns the roadmap's next exams into certifications", () => {
   assert.deepEqual(next.admin, [
     { label: "Next steps", direct: true, slugs: ["architect"] },
   ]);
-  assert.deepEqual(next.combined, [
-    { label: "Next steps", direct: true, slugs: ["architect"] },
-  ]);
+  // A certification of several exams gathers their steps without its own parts: XX-104 leads to XX-305,
+  // which is one of its exams, so nothing is left.
+  assert.equal(next.combined, undefined);
   assert.equal(next.architect, undefined);
   assert.equal(next.gone, undefined);
 });
 
 test("every next step of the roadmap is a certification on the poster", () => {
   const { certifications } = realMap();
-  const roadmap = JSON.parse(
-    readFileSync(join(root, "src/data_files/cert-roadmap.json"), "utf8"),
-  );
+  const roadmap = readRoadmap(root);
   const onMap = new Set(
     certifications.flatMap((cert) =>
       cert.retired ? [] : cert.exams.map((exam) => exam.code),
@@ -1052,6 +1071,19 @@ test("every next step of the roadmap is a certification on the poster", () => {
   );
   assert.deepEqual(missing, []);
   const next = certNextSteps(certifications, roadmap.nextSteps);
+  // Each step keeps the interest of its relationship, read the way the step goes.
+  const interestOf = (from, to) =>
+    (next[from] ?? []).find((group) => group.slugs.includes(to))?.interests?.[
+      to
+    ];
+  assert.equal(
+    interestOf("azure-administrator", "azure-network-engineer-associate"),
+    "networking",
+  );
+  assert.equal(
+    interestOf("azure-network-engineer-associate", "azure-administrator"),
+    "Azure administration",
+  );
   // The panel shows a button for every certification a stage lists or its explanation names, so
   // the text names no exam without one, whatever the visitor holds, plans or hides.
   const codesOf = new Map(
@@ -1076,15 +1108,29 @@ test("every next step of the roadmap is a certification on the poster", () => {
   );
   assert.deepEqual(unbuttoned, []);
   assert.deepEqual(
-    next["azure-administrator"].map((group) => group.slugs),
+    next["azure-administrator"].map((group) => [group.level, group.slugs]),
     [
-      ["azure-solutions-architect", "agentic-devops-engineer-expert"],
+      // the levels of cert-relations.json: AZ-305 is the next step, AZ-401 and SC-500 strong follow-ons,
+      // the others fit an interest
+      [1, ["azure-solutions-architect"]],
       [
-        "azure-network-engineer-associate",
-        "cloud-and-ai-security-engineer-associate",
-        "windows-server-hybrid-administrator",
-        "azure-virtual-desktop-specialty",
-        "azure-for-sap-workloads-specialty",
+        2,
+        [
+          "agentic-devops-engineer-expert",
+          "cloud-and-ai-security-engineer-associate",
+        ],
+      ],
+      [
+        3,
+        [
+          "azure-for-sap-workloads-specialty",
+          "azure-virtual-desktop-specialty",
+          "azure-network-engineer-associate",
+          "windows-server-hybrid-administrator",
+          "azure-database-administrator-associate",
+          "azure-ai-cloud-developer-associate",
+          "identity-and-access-administrator",
+        ],
       ],
     ],
   );

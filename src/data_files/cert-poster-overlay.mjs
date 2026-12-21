@@ -23,10 +23,18 @@ export const certPosterOverlay = Object.freeze({
   }),
 
   // A tier other than the one Learn's type and level give. Learn files the
-  // GitHub certifications as "fundamentals" at the intermediate level; the hub
-  // treats GH-700 as a Business exam (AGENTS.md > How to Prepare LinkCard).
+  // GitHub certifications as "fundamentals" at the intermediate level, which would
+  // make them Associate. The maintainers put every GitHub role-based certification
+  // in Specialty, as Microsoft's own poster does (decided 2026-12-21); GH-900 stays in
+  // Fundamentals. GH-700 is one of them: Learn names business roles for it, but it is
+  // a fairly technical exam between GH-900 and GH-300, not a Business one.
   tiers: Object.freeze({
-    "agentic-ai-business-professional": "business",
+    "github-administration": "specialty",
+    "github-actions": "specialty",
+    "github-copilot": "specialty",
+    "github-advanced-security": "specialty",
+    "agentic-ai-developer": "specialty",
+    "agentic-ai-business-professional": "specialty",
   }),
 
   // The poster column of a certification whose hub area is not its product. The AB exams are all in
@@ -215,7 +223,7 @@ export const certPosterOverlay = Object.freeze({
       "for developers, on operating, supervising and governing AI agents inside software development workflows on GitHub",
     // GH-700
     "agentic-ai-business-professional":
-      "for business roles such as product manager and business analyst, on using GitHub and GitHub Copilot to work more efficiently without needing to code",
+      "for business roles such as product manager and business analyst, on creating, configuring and supervising agentic workflows on GitHub with GitHub Copilot: no application code, but hands-on GitHub configuration",
     // GH-900
     "github-foundations":
       "a fundamentals certification for non-developers, developers and all GitHub users, on Git and GitHub basics: repositories, collaboration, projects and security",

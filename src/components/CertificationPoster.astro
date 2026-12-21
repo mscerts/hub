@@ -27,7 +27,8 @@ import {
   certNextSteps,
   partnerDesignations,
 } from "@utils/cert-poster.mjs";
-import certRoadmap from "@data/cert-roadmap.json";
+import certRelations from "@data/cert-relations.json";
+import { examNextSteps } from "@utils/cert-relations.mjs";
 import betaExams from "@data/beta-exams.json";
 import { guideChangeFor } from "@utils/guide-change.mjs";
 
@@ -81,9 +82,12 @@ const { certifications, unplaced } = buildCertPoster({
   partners: partnerDesignations(partnerGuide),
 });
 const poster = buildPoster(certifications, certPosterOverlay);
-// What comes after each certification, from the Certification Roadmap: a plan on the poster shows
-// these as its next steps.
-const nextSteps = certNextSteps(certifications, certRoadmap.nextSteps ?? {});
+// What comes after each certification, from the relationships the Certification Roadmap uses too
+// (src/data_files/cert-relations.json): a plan on the poster shows these as its next steps, ranked by level.
+const nextSteps = certNextSteps(
+  certifications,
+  examNextSteps(certRelations, certifications),
+);
 type Cert = (typeof certifications)[number];
 
 // What a plan shows under each of its exams (examBadges in cert-poster-plan.mjs): its status, the
@@ -915,6 +919,11 @@ const fillersOf = (rowId: string, rowIndex: number) =>
           hidden
         ></div>
       </div>
+      <p
+        class="text-muted-foreground mt-3 text-xs"
+        data-draft-next-end
+        hidden
+      ></p>
       <ul class="cert-draft-missing" data-draft-missing></ul>
     </div>
   </section>
@@ -2973,6 +2982,21 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   .cert-next-groups :global(li) {
     display: inline-flex;
     align-items: stretch;
+  }
+  .cert-next-groups :global(ul.has-notes) {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .cert-next-groups :global(ul.has-notes > li) {
+    flex-wrap: wrap;
+  }
+  .cert-next-groups :global(.cert-next-why) {
+    flex-basis: 100%;
+    max-width: 48rem;
+    margin: 0.25rem 0 0;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    opacity: 0.85;
   }
   .cert-next-groups :global(li .cert-plan-chip) {
     border-top-right-radius: 0;

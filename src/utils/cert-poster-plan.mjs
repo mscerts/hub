@@ -24,9 +24,14 @@
 /**
  * @typedef {object} NextGroup a stage of a certification's next steps (certNextSteps in cert-poster.mjs)
  * @property {string} label
+ * @property {number} [level] 1 "Next step" to 5 "Stretch or too early" (src/data_files/cert-relations.json)
  * @property {string} [summary]
  * @property {boolean} direct
  * @property {string[]} slugs
+ * @property {Record<string, string>} [notes] why each certification of the stage follows, by slug
+ * @property {Record<string, string>} [interests] the interest each certification of the stage is for, by slug
+ * @property {Record<string, { exams: string[], any: boolean, firm: boolean, text: string }>} [firsts] what to take
+ *   before a certification of the stage, by slug
  * @property {string[]} [mentioned]
  */
 
