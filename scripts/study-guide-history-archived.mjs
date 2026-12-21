@@ -13,7 +13,7 @@
  * hub's own record, reads each with the monitor's reader (`parseStudyGuide`) and puts the versions they make in
  * front of the history (`withArchivedVersions`). A copy that is not a readable study guide is reported and skipped.
  * The courses of the exam name their guide version by number, so the `inputs.guideVersion.n` of
- * `src/data_files/courses/<CODE>.json` and `<CODE>.next.json` is moved with it. Without --write nothing is written.
+ * `src/data_files/courses/<CODE>.json`, `<CODE>.next.json` and `<CODE>.previous.json` is moved with it. Without --write nothing is written.
  *
  * --saved <folder> reads copies that a person saved from the archive in a browser instead of asking the archive (for
  * when it keeps answering 429 or 503): files named `<CODE>-<14-digit timestamp>.htm` or `.html`, the timestamp
@@ -115,7 +115,11 @@ function savedSnapshots(folder, code) {
 /** The course files of an exam whose `inputs.guideVersion.n` moves, with the new text: `[{ file, text }]`. */
 export function renumberedCourses(coursesDir, code, renumber) {
   const changed = [];
-  for (const name of [`${code}.json`, `${code}.next.json`]) {
+  for (const name of [
+    `${code}.json`,
+    `${code}.next.json`,
+    `${code}.previous.json`,
+  ]) {
     const file = join(coursesDir, name);
     if (!existsSync(file)) continue;
     const before = readFileSync(file, "utf8");

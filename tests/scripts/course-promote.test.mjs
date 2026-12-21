@@ -199,14 +199,36 @@ test("course-promote --write: the upcoming course becomes the course, the decisi
     decisions.map((d) => d.task).sort(),
     [newKey, w.tasks[1].key].sort(),
   );
-  // the page is the course alone: no component for two versions, the new wording is there
+  // the course it replaced is kept as the previous course, and the page has a tab for each
+  const previous = JSON.parse(
+    readFileSync(w.data("courses", "GH-900.previous.json"), "utf8"),
+  );
+  assert.equal(previous.inputs.guideVersion.n, 1);
+  assert.doesNotMatch(JSON.stringify(previous), /and its history/);
   const page = readFileSync(
     join(w.root, "src", "content", "docs", "courses", "gh-900.mdx"),
     "utf8",
   );
   assert.match(page, /^---\ntitle: GH-900 Study Guide Course/);
-  assert.doesNotMatch(page, /CourseVersions/);
+  assert.match(
+    page,
+    /<CourseVersions currentLabel="Current, from [^"]+" previousLabel="Previous, until [^"]+">/,
+  );
+  assert.doesNotMatch(page, /effective=/);
   assert.match(page, /and its history/);
+  // the pages the course gained and lost are recorded for the course page's banner, by the version it now follows
+  const recorded = JSON.parse(
+    readFileSync(w.data("course-changes.json"), "utf8"),
+  );
+  assert.deepEqual(Object.keys(recorded), ["GH-900"]);
+  const entry = recorded["GH-900"]["2"];
+  assert.equal(entry.from, 1);
+  for (const kind of ["modules", "docs", "other"])
+    assert.ok(
+      Number.isInteger(entry[kind].added) &&
+        Number.isInteger(entry[kind].removed),
+      kind,
+    );
   // a second run has nothing to take over
   assert.equal((await promote(w, ["--write"])).code, 2);
 });

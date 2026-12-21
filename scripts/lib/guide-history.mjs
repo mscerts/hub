@@ -9,6 +9,8 @@
  *
  * What a version is
  * - The version live on Microsoft's page is the FIRST "## Skills measured ..." section of the guide.
+ *   GH-900's page has no such heading: its skills part is a "## Domains" section, which is recorded as
+ *   "## Skills measured" (the stored guide keeps "## Domains", so its hash does not change).
  *   A page can carry a second one ("## Skills measured prior to <date>"); that is Microsoft's own
  *   previous version, kept as `priorOnPage` of the version that carried it.
  * - A version is identified by the date the guide shows ("Skills measured as of October 14, 2026"),
@@ -56,6 +58,7 @@ const MONTHS = [
 ];
 
 const SKILLS_HEADING = /^## Skills measured\b/;
+const DOMAINS_HEADING = /^## Domains$/;
 
 /** "Skills measured as of October 14, 2026" -> "2026-10-14"; a heading without a date -> null. */
 export function asOfOfHeading(heading) {
@@ -73,7 +76,9 @@ export function asOfOfHeading(heading) {
 
 /**
  * The sections of a stored guide: `[{ heading, lines }]`, one per "## Skills measured ..." heading,
- * `lines` starting with the heading. The first is the live version.
+ * `lines` starting with the heading. The first is the live version. A guide with no such heading but a
+ * "## Domains" section (GH-900) has one section, relabelled "## Skills measured" and running to the end of
+ * the stored text (the "Updates to the exam" part comes before it).
  */
 export function skillsSections(lines) {
   if (!Array.isArray(lines)) return [];
@@ -81,6 +86,14 @@ export function skillsSections(lines) {
   lines.forEach((line, index) => {
     if (SKILLS_HEADING.test(line)) starts.push(index);
   });
+  if (starts.length === 0) {
+    const domains = lines.findIndex((line) => DOMAINS_HEADING.test(line));
+    if (domains === -1) return [];
+    const slice = ["## Skills measured", ...lines.slice(domains + 1)];
+    return slice.length > 1
+      ? [{ heading: "Skills measured", lines: slice }]
+      : [];
+  }
   return starts.map((start, i) => {
     const slice = lines.slice(start, starts[i + 1] ?? lines.length);
     return { heading: slice[0].replace(/^## /, ""), lines: slice };

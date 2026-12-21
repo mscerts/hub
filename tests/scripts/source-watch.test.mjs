@@ -1917,8 +1917,9 @@ function committedWatch() {
   return normalizeWatchList(JSON.parse(readFileSync(WATCH_FILE, "utf8")));
 }
 
-test("the committed watch list is valid and every source is cited by a hub page that exists", () => {
+test("the watch list covers cited sources and explicitly reviewed Learn policies", () => {
   const watch = committedWatch();
+  assert.equal(watch.filter((s) => s.policyReview).length, 10);
   assert.ok(watch.length >= 30);
   const contentRoot = join(root, "src/content");
   const urls = scanContentUrls(contentRoot);
@@ -1935,6 +1936,13 @@ test("the committed watch list is valid and every source is cited by a hub page 
       !source.url.includes("WT.mc_id"),
       "the tracker keys on the plain address",
     );
+    if (source.policyReview) {
+      assert.match(
+        source.url,
+        /^https:\/\/learn\.microsoft\.com\/credentials\/support\/[\w-]+$/,
+      );
+      continue;
+    }
     assert.ok(
       citationsOf(source, urls, files).length > 0,
       `${source.url} is cited by no hub page`,

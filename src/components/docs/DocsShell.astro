@@ -19,9 +19,12 @@ interface Props {
   next?: string | boolean;
   archiveNotice?: "retired-exam" | "expired-offer" | "historical";
   guideChange?: {
-    href: string;
+    href?: string;
     state: Record<string, any> | null;
     courseHref?: string;
+    courseLabel?: string;
+    note?: string;
+    noteAfter?: string;
   };
   /** Replaces the last breadcrumb item with a trail (for example exam page, then the change page). */
   trail?: { label: string; href?: string }[];
@@ -63,12 +66,12 @@ const visibleHeadings = (tableOfContents ? headings : []).filter(
 const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
 ---
 
-<div data-docs class="w-full bg-neutral-50 dark:bg-neutral-900">
+<div data-docs class="w-full bg-background dark:bg-neutral-900">
   <CodeBlocks />
   <div class="docs-layout relative flex min-h-[calc(100vh-4rem)] w-full" data-docs-layout>
     <aside
       id="docs-desktop-sidebar"
-      class="docs-sidebar hidden min-h-[calc(100vh-4rem)] w-80 shrink-0 border-r border-neutral-200 bg-neutral-100/70 lg:block dark:border-neutral-700 dark:bg-neutral-900"
+      class="docs-sidebar hidden min-h-[calc(100vh-4rem)] w-80 shrink-0 border-r border-border bg-chrome lg:block dark:border-neutral-700 dark:bg-neutral-900"
       aria-label={`${sectionLabel} navigation`}
     >
       <div
@@ -115,7 +118,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
 
     <button
       type="button"
-      class="docs-sidebar-toggle fixed left-80 top-20 z-40 hidden size-8 -translate-x-1/2 place-items-center rounded-full border border-neutral-300 bg-white text-neutral-700 shadow-md hover:border-blue-400 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 lg:grid dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-blue-500 dark:hover:text-blue-300"
+      class="docs-sidebar-toggle fixed left-80 top-20 z-40 hidden size-8 -translate-x-1/2 place-items-center rounded-full border border-border-strong bg-card text-neutral-700 shadow-md hover:border-blue-400 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 lg:grid dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-blue-500 dark:hover:text-blue-300"
       data-docs-sidebar-toggle
       aria-controls="docs-desktop-sidebar"
       aria-expanded="true"
@@ -178,15 +181,15 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
           )}
         </nav>
 
-        <header class="mt-6 border-b border-neutral-200 pb-8 dark:border-neutral-700">
+        <header class="mt-6 border-b border-border pb-8 dark:border-neutral-700">
           <h1
             data-docs-title
-            class="text-4xl font-bold tracking-tight text-neutral-950 sm:text-5xl dark:text-[#f4f4f4]"
+            class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl dark:text-[#f4f4f4]"
           >
             {hero?.title ?? title}
           </h1>
           <DocsPageActions title={title} />
-          <p class="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-600 dark:text-[#b8b8b8]">
+          <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground dark:text-[#b8b8b8]">
             {hero?.tagline ?? description}
           </p>
           {guideChange?.state && (
@@ -198,8 +201,12 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
               basis={guideChange.state.basis}
               dateNote={guideChange.state.dateNote}
               summary={guideChange.state.summary}
+              size={guideChange.state.size}
               href={guideChange.href}
+              note={guideChange.note}
+              noteAfter={guideChange.noteAfter}
               courseHref={guideChange.courseHref}
+              courseLabel={guideChange.courseLabel}
             />
           )}
           {archiveNotice && (
@@ -261,7 +268,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
         </header>
 
         {visibleHeadings.length > 0 && (
-          <details class="docs-mobile-toc sticky top-16 z-30 mt-4 rounded-xl border border-neutral-200/80 bg-white shadow-sm transition-colors hover:border-blue-300 xl:hidden dark:border-neutral-700/80 dark:bg-neutral-900 dark:hover:border-blue-700">
+          <details class="docs-mobile-toc sticky top-16 z-30 mt-4 rounded-xl border border-border bg-card shadow-sm transition-colors hover:border-blue-300 xl:hidden dark:border-neutral-700/80 dark:bg-neutral-900 dark:hover:border-blue-700">
             <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-neutral-800 transition-colors outline-none marker:hidden hover:bg-neutral-100 focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-[#f4f4f4] dark:hover:bg-neutral-800">
               <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-300">
                 <Icon

@@ -12,7 +12,11 @@ import { join } from "node:path";
 import test, { after } from "node:test";
 import { main as renderMain } from "../../scripts/course-file.mjs";
 import { main } from "../../scripts/course-next.mjs";
-import { renderCourseVersions } from "../../scripts/lib/course-render.mjs";
+import {
+  renderCoursePrevious,
+  renderCourseSingle,
+  renderCourseVersions,
+} from "../../scripts/lib/course-render.mjs";
 import {
   CARRY_SIMILARITY,
   MAJOR_SHARE,
@@ -24,8 +28,11 @@ import {
   planNext,
   rejectPending,
   rekeyDecisions,
+  previousLabels,
+  sideCounts,
   versionLabels,
   versionMarks,
+  versionsDiffer,
 } from "../../scripts/lib/course-next.mjs";
 import { buildAudience } from "../../scripts/lib/course-audience.mjs";
 import { validateCourse } from "../../scripts/lib/course-format.mjs";
@@ -628,7 +635,7 @@ const skillsLines = (lines) => [
 ];
 
 /** A repo root with the example course for GH-900 and its guide history: version 1 is its guide, version 2 an upcoming one. */
-function world({ withEdits = true } = {}) {
+function world({ withEdits = true, rewordOnly = false } = {}) {
   const { course, fixture } = exampleCourse();
   const v1 = skillsLines(fixture.lines);
   const tree = parseGuide(v1);
@@ -639,7 +646,12 @@ function world({ withEdits = true } = {}) {
       "## Skills measured as of December 1, 2026",
     ),
   );
-  if (withEdits) {
+  if (rewordOnly) {
+    const reword = tasks[0].text;
+    v2 = v2.map((l) =>
+      l === `- ${reword}` ? `- ${reword} and its history` : l,
+    );
+  } else if (withEdits) {
     const reword = tasks[0].text;
     const removed = tasks[3].text;
     const added = tasks[5].text;
@@ -861,6 +873,19 @@ function twoVersions() {
   taskOf(next, "Configure data workflow workspace settings").picks = [
     pagePick("/p/workflow"),
   ];
+  // a page that goes from a task that leaves to the new task, and one that hops between two tasks that stay
+  taskOf(course, "Implement database projects").picks.push(
+    pagePick("/p/leaving-and-moving", "A card that changes task"),
+  );
+  taskOf(next, "Configure data workflow workspace settings").picks.push(
+    pagePick("/p/leaving-and-moving", "A card that changes task"),
+  );
+  taskOf(course, "Configure Spark workspace settings").picks.push(
+    pagePick("/p/hop", "A card that hops"),
+  );
+  taskOf(next, "Monitor semantic model refresh").picks.push(
+    pagePick("/p/hop", "A card that hops"),
+  );
   return { course, next };
 }
 
@@ -880,24 +905,32 @@ test("versionMarks: new and reworded tasks, leaving tasks and the cards only one
   assert.equal(cur("Monitor data transformation"), "reworded-current");
   // a moved task is not marked: its words did not change
   assert.equal(up("Monitor semantic model refresh"), undefined);
-  assert.deepEqual(
-    [...marks.upcoming.card],
-    [
-      [
-        `${keyOf(upcoming(edits), "Configure Spark workspace settings")}|/p/new-card`,
-        "added",
-      ],
-    ],
-  );
-  assert.deepEqual(
-    [...marks.current.card],
-    [
-      [
-        `${keyOf(parseGuide(V1), "Configure Spark workspace settings")}|/p/old-card`,
-        "removed",
-      ],
-    ],
-  );
+  // the cards: every card of a new or leaving task is marked too, and a page that only changes task is yellow
+  // on both sides, with the task it goes to or comes from, not red and green
+  const spark = "Configure Spark workspace settings";
+  const workflow = "Configure data workflow workspace settings";
+  const semantic = "Monitor semantic model refresh";
+  const dropped = "Implement database projects";
+  assert.deepEqual(Object.fromEntries(marks.upcoming.card), {
+    [`${keyOf(target, spark)}|/p/new-card`]: "added",
+    [`${keyOf(target, workflow)}|/p/workflow`]: "added",
+    [`${keyOf(target, workflow)}|/p/leaving-and-moving`]: "moved",
+    [`${keyOf(target, semantic)}|/p/hop`]: "moved",
+  });
+  assert.deepEqual(Object.fromEntries(marks.upcoming.moves), {
+    [`${keyOf(target, workflow)}|/p/leaving-and-moving`]: dropped,
+    [`${keyOf(target, semantic)}|/p/hop`]: spark,
+  });
+  assert.deepEqual(Object.fromEntries(marks.current.card), {
+    [`${keyOf(before, spark)}|/p/old-card`]: "removed",
+    [`${keyOf(before, dropped)}|/p/implement-database-projects`]: "removed",
+    [`${keyOf(before, dropped)}|/p/leaving-and-moving`]: "moved",
+    [`${keyOf(before, spark)}|/p/hop`]: "moved",
+  });
+  assert.deepEqual(Object.fromEntries(marks.current.moves), {
+    [`${keyOf(before, dropped)}|/p/leaving-and-moving`]: workflow,
+    [`${keyOf(before, spark)}|/p/hop`]: semantic,
+  });
 });
 
 test("versionMarks: a rewrite is marked like any other change, there is no limit", () => {
@@ -922,9 +955,11 @@ test("versionMarks: a rewrite is marked like any other change, there is no limit
     effective: "2026-12-01",
     labels: versionLabels({ effective: "2026-12-01", counts: marks.counts }),
   });
-  assert.match(rewritePage, /A task that leaves is marked/);
-  assert.match(rewritePage, /marked in words as well as colour/);
+  assert.match(rewritePage, /Grey ends on /);
+  assert.match(rewritePage, /course-chip course-chip--/);
   assert.doesNotMatch(rewritePage, /largely rewritten|nothing is marked/);
+  // no caution box above the tabs: the banner above the page says what the tabs are for
+  assert.doesNotMatch(rewritePage, /slot="intro"|:::caution/);
 });
 
 test("versionLabels: the words come from the day, with the day before for the course in force", () => {
@@ -934,8 +969,18 @@ test("versionLabels: the words come from the day, with the day before for the co
   });
   assert.equal(labels.current, "Current, until November 30, 2026");
   assert.equal(labels.upcoming, "Upcoming, from December 1, 2026");
-  assert.equal(labels.leaves, "Leaves December 1, 2026");
-  assert.equal(labels.cardRemoved, "Until November 30, 2026");
+  // the course in force is still right for the exam until the day: what leaves is ending (grey), not red
+  assert.equal(labels.leaves, "Ends November 30, 2026");
+  assert.equal(labels.cardRemoved, "Ends November 30, 2026");
+  assert.equal(labels.words.taskGone, "ending");
+  assert.equal(
+    previousLabels({ effective: "2026-12-01" }).leaves,
+    "Left December 1, 2026",
+  );
+  assert.equal(
+    previousLabels({ effective: "2026-12-01" }).words.cardGone,
+    "gone",
+  );
   assert.equal(labels.cardAdded, "New from December 1, 2026");
 });
 
@@ -955,8 +1000,9 @@ test("renderCourseVersions: two slots, plain HTML headings with their own ids, a
     page,
     /<CourseVersions effective="2026-12-01" currentLabel="Current, until November 30, 2026" upcomingLabel="Upcoming, from December 1, 2026">/,
   );
-  for (const slot of ["intro", "current", "upcoming"])
+  for (const slot of ["current", "upcoming"])
     assert.match(page, new RegExp(`<div slot="${slot}">`));
+  assert.doesNotMatch(page, /<div slot="intro">/);
   // no markdown heading: the page's table of contents would list every version
   assert.doesNotMatch(page, /^#{1,6} /m);
   assert.match(page, /<h2 id="current-[^"]+">/);
@@ -966,9 +1012,10 @@ test("renderCourseVersions: two slots, plain HTML headings with their own ids, a
     page,
     /<ins class="course-ins">Configure data workflow workspace settings<\/ins> <span class="course-mark course-mark--added">New from December 1, 2026<\/span>/,
   );
+  // the course in force is grey, not red: it is the course for the exam until the day
   assert.match(
     page,
-    /<span class="course-leaves">Implement database projects<\/span> <span class="course-mark course-mark--removed">Leaves December 1, 2026<\/span>/,
+    /<span class="course-ends">Implement database projects<\/span> <span class="course-mark course-mark--ending">Ends November 30, 2026<\/span>/,
   );
   assert.match(
     page,
@@ -976,7 +1023,12 @@ test("renderCourseVersions: two slots, plain HTML headings with their own ids, a
   );
   assert.match(
     page,
-    /title="An old card"[^>]* change="removed" tag="Until November 30, 2026"\/>/,
+    /title="An old card"[^>]* change="ending" tag="Ends November 30, 2026"\/>/,
+  );
+  // the strip says what each tab marks, counted
+  assert.match(
+    page,
+    /<p class="course-strip">.*course-chip--ending">\d+ tasks? ending<\/span>/,
   );
   // the notes can be switched off on the day
   assert.equal((page.match(/<div class="course-legend">/g) ?? []).length, 2);
@@ -1017,4 +1069,331 @@ test("course-file render: a complete upcoming course makes the page with two ver
   writeFileSync(nextPath(root), JSON.stringify(broken));
   assert.equal(await render(), 1);
   assert.match(io.err.join(" | "), /upcoming course has errors/);
+});
+
+test("previousLabels: the course in force counts from the day, the previous one ran until the day before", () => {
+  const labels = previousLabels({ effective: "2026-12-01" });
+  assert.equal(labels.current, "Current, from December 1, 2026");
+  assert.equal(labels.previous, "Previous, until November 30, 2026");
+  assert.equal(labels.leaves, "Left December 1, 2026");
+  assert.equal(labels.cardAdded, "New from December 1, 2026");
+  assert.equal(labels.cardRemoved, "Until November 30, 2026");
+});
+
+test("renderCoursePrevious: the course in force first, the course before it second, every difference marked in words", () => {
+  const { course: before, next: after } = twoVersions();
+  // the course in force is the one that was upcoming; the previous course is the one it replaced
+  const marks = versionMarks({ current: before, next: after });
+  const page = renderCoursePrevious(after, before, {
+    marks,
+    labels: previousLabels({ effective: "2026-12-01" }),
+  });
+  assert.match(
+    page,
+    /<CourseVersions currentLabel="Current, from December 1, 2026" previousLabel="Previous, until November 30, 2026">/,
+  );
+  // no day: the component has nothing to switch
+  assert.doesNotMatch(page, /effective=/);
+  for (const slot of ["current", "previous"])
+    assert.match(page, new RegExp(`<div slot="${slot}">`));
+  assert.doesNotMatch(page, /<div slot="intro">/);
+  // the old course is red here: what it has and the course in force has not is gone
+  assert.match(page, /course-chip--removed">\d+ tasks? gone<\/span>/);
+  assert.doesNotMatch(page, /^#{1,6} /m);
+  assert.match(page, /<h2 id="current-[^"]+">/);
+  assert.match(page, /<h2 id="previous-[^"]+">/);
+  // green in the course in force, red in the previous one, both in words
+  assert.match(
+    page,
+    /<ins class="course-ins">Configure data workflow workspace settings<\/ins> <span class="course-mark course-mark--added">New from December 1, 2026<\/span>/,
+  );
+  assert.match(
+    page,
+    /<span class="course-leaves">Implement database projects<\/span> <span class="course-mark course-mark--removed">Left December 1, 2026<\/span>/,
+  );
+  assert.match(
+    page,
+    /title="A new card"[^>]* change="added" tag="New from December 1, 2026"\/>/,
+  );
+  assert.match(
+    page,
+    /title="An old card"[^>]* change="removed" tag="Until November 30, 2026"\/>/,
+  );
+  // the new card sits in the first tab and the old one in the second
+  assert.ok(page.indexOf("A new card") < page.indexOf('<div slot="previous">'));
+  assert.ok(
+    page.indexOf("An old card") > page.indexOf('<div slot="previous">'),
+  );
+});
+
+test("course-file render: a previous course next to the course in force makes the page with two tabs, a broken one stops the render", async () => {
+  const { root } = world();
+  const out = join(root, "page.mdx");
+  const io = capture();
+  const render = () =>
+    renderMain(["render", "GH-900", "--out", out], {
+      log: io.log,
+      error: io.error,
+      write() {},
+      env: {},
+      root,
+    });
+  const page = () => readFileSync(out, "utf8");
+  const coursePath = join(root, "src", "data_files", "courses", "GH-900.json");
+  const previousPath = join(
+    root,
+    "src",
+    "data_files",
+    "courses",
+    "GH-900.previous.json",
+  );
+  // a previous course that follows the same version as the course in force is no previous course
+  writeFileSync(previousPath, readFileSync(coursePath));
+  assert.equal(await render(), 0);
+  assert.doesNotMatch(page(), /CourseVersions/);
+  assert.match(io.out.join(" | "), /follows the same or a newer version/);
+  // the upcoming course takes over by hand: it is the course in force, the old one the previous course
+  assert.equal(run(root, ["build", "GH-900", "--write"]).code, 0);
+  writeFileSync(join(root, "built.json"), readFileSync(nextPath(root)));
+  assert.equal(
+    run(root, ["merge", "GH-900", "--from", join(root, "built.json")]).code,
+    0,
+  );
+  const upcoming = readFileSync(nextPath(root), "utf8");
+  const old = readFileSync(coursePath, "utf8");
+  const { pending: _done, ...promoted } = JSON.parse(upcoming);
+  writeFileSync(coursePath, JSON.stringify(promoted));
+  writeFileSync(previousPath, old);
+  rmSync(nextPath(root));
+  assert.equal(await render(), 0);
+  assert.match(
+    page(),
+    /<CourseVersions currentLabel="Current, from December 1, 2026" previousLabel="Previous, until November 30, 2026">/,
+  );
+  assert.match(page(), /<h2 id="previous-/);
+  // a broken previous course stops the render
+  const broken = JSON.parse(old);
+  delete broken.domains;
+  writeFileSync(previousPath, JSON.stringify(broken));
+  assert.equal(await render(), 1);
+  assert.match(io.err.join(" | "), /previous course has errors/);
+});
+
+test("a page that moves to another task is yellow on both sides and says which task", () => {
+  const { course, next } = twoVersions();
+  const marks = versionMarks({ current: course, next });
+  const upcomingPage = renderCourseVersions(course, next, {
+    marks,
+    effective: "2026-12-01",
+    labels: versionLabels({ effective: "2026-12-01", counts: marks.counts }),
+  });
+  // the old side says where the page goes, the new side where it came from
+  assert.match(
+    upcomingPage,
+    /title="A card that changes task"[^>]* change="moved" tag="Moves to: Configure data workflow workspace settings"\/>/,
+  );
+  assert.match(
+    upcomingPage,
+    /title="A card that changes task"[^>]* change="moved" tag="Moves here from: Implement database projects"\/>/,
+  );
+  assert.match(
+    upcomingPage,
+    /title="A card that hops"[^>]* change="moved" tag="Moves to: Monitor semantic model refresh"\/>/,
+  );
+  // a leaving task's own card is grey while the change is upcoming (the exam still measures it until the day) and
+  // a new task's own card is green: the heading and the cards agree
+  assert.match(upcomingPage, /change="ending" tag="Ends November 30, 2026"\/>/);
+  assert.doesNotMatch(upcomingPage, /change="removed"/);
+  assert.match(
+    upcomingPage,
+    /<LinkCard title="\/p\/workflow"[^>]* change="added" tag="New from December 1, 2026"\/>/,
+  );
+  assert.match(upcomingPage, /yellow moves to another task/);
+  assert.match(upcomingPage, /yellow moves here from another task/);
+
+  // the page with a previous course says it in the past tense
+  const previousPage = renderCoursePrevious(next, course, {
+    marks,
+    labels: previousLabels({ effective: "2026-12-01" }),
+  });
+  assert.match(
+    previousPage,
+    /title="A card that changes task"[^>]* change="moved" tag="Moved to: Configure data workflow workspace settings"\/>/,
+  );
+  assert.match(
+    previousPage,
+    /title="A card that changes task"[^>]* change="moved" tag="Moved here from: Implement database projects"\/>/,
+  );
+  assert.match(previousPage, /yellow moved here from another task/);
+});
+
+test("the task named on a moved card is cut when it is long", () => {
+  const { course, next } = twoVersions();
+  const long = `${"Configure data workflow workspace settings ".repeat(4)}end`;
+  const dest = next.domains
+    .flatMap((d) => d.groups.flatMap((g) => g.tasks))
+    .find((t) => t.text === "Configure data workflow workspace settings");
+  dest.text = long;
+  const marks = versionMarks({ current: course, next });
+  const page = renderCourseVersions(course, next, {
+    marks,
+    effective: "2026-12-01",
+    labels: versionLabels({ effective: "2026-12-01", counts: marks.counts }),
+  });
+  const tag = page.match(
+    /change="moved" tag="Moves to: (Configure data workflow[^"]*)"/,
+  )?.[1];
+  assert.ok(tag, "a moved card names the task");
+  assert.ok(tag.endsWith("…"), tag);
+  assert.ok(tag.length <= 70, tag);
+});
+
+test("versionMarks: a reworded task keeps the wording of the other version, and a changed audience is marked", () => {
+  const { course, next } = twoVersions();
+  const marks = versionMarks({ current: course, next });
+  const reworded = [...marks.upcoming.task].filter(
+    ([, kind]) => kind === "reworded-upcoming",
+  );
+  assert.ok(reworded.length > 0, "the fixture rewords a task");
+  for (const [key] of reworded) {
+    assert.ok(
+      marks.upcoming.was.get(key),
+      "the new side says what the task was",
+    );
+  }
+  for (const [key, kind] of marks.current.task)
+    if (kind === "reworded-current")
+      assert.ok(
+        marks.current.was.get(key),
+        "the old side says what the task is now",
+      );
+  // the same audience profile on both sides is not a change; a changed one is marked on both
+  const profile = (intro) => ({ intro: [intro], lists: [] });
+  const before = structuredClone(course);
+  const after = structuredClone(next);
+  before.audience = profile("A profile.");
+  after.audience = profile("A profile.");
+  assert.equal(
+    versionMarks({ current: before, next: after }).upcoming.audience,
+    false,
+  );
+  after.audience = profile("A changed profile.");
+  const changed = versionMarks({ current: before, next: after });
+  assert.equal(changed.upcoming.audience, true);
+  assert.equal(changed.current.audience, true);
+});
+
+test("versionsDiffer: two tabs only when more than wording differs", () => {
+  const side = (task = [], card = []) => ({
+    task: new Map(task),
+    card: new Map(card),
+    moves: new Map(),
+  });
+  // only reworded tasks: the same pages in both versions, so there is nothing to compare in two tabs
+  assert.equal(
+    versionsDiffer({
+      current: side([["a", "reworded-current"]]),
+      upcoming: side([["a", "reworded-upcoming"]]),
+    }),
+    false,
+  );
+  // a new or a leaving task, or any card that is added, removed or moves, is a difference
+  for (const marks of [
+    { current: side(), upcoming: side([["b", "new"]]) },
+    { current: side([["b", "leaves"]]), upcoming: side() },
+    { current: side(), upcoming: side([], [["a|/p", "added"]]) },
+    { current: side([], [["a|/p", "moved"]]), upcoming: side() },
+  ])
+    assert.equal(versionsDiffer(marks), true);
+  // and on the real fixture, whose new and leaving tasks and cards are all marked
+  const { course, next } = twoVersions();
+  assert.equal(versionsDiffer(versionMarks({ current: course, next })), true);
+});
+
+test("sideCounts: what one side marks, counted for the strip above its tab", () => {
+  const { course, next } = twoVersions();
+  const marks = versionMarks({ current: course, next });
+  const up = sideCounts(marks.upcoming);
+  const cur = sideCounts(marks.current);
+  assert.ok(up.taskNew > 0 && up.cardNew > 0 && up.cardMoved > 0);
+  assert.ok(cur.taskGone > 0 && cur.cardGone > 0 && cur.cardMoved > 0);
+  assert.equal(
+    up.reworded,
+    [...marks.upcoming.task.values()].filter((k) => k.startsWith("reworded"))
+      .length,
+  );
+});
+
+test("renderCourseSingle: one course when only wording differs, reworded tasks marked and no tabs", () => {
+  const { next } = twoVersions();
+  const keys = next.domains
+    .flatMap((d) => d.groups.flatMap((g) => g.tasks))
+    .slice(0, 2)
+    .map((t) => t.key);
+  const side = {
+    task: new Map(keys.map((k) => [k, "reworded-upcoming"])),
+    card: new Map(),
+    moves: new Map(),
+    was: new Map([[keys[0], "The old wording of the first task"]]),
+    audience: true,
+  };
+  const labels = versionLabels({ effective: "2026-12-01" });
+  const page = renderCourseSingle(next, { side, labels });
+  // the old wording is under a reworded task, and a changed audience profile is marked on its heading
+  assert.match(
+    page,
+    /<span class="course-was">Was: The old wording of the first task<\/span>/,
+  );
+  assert.match(
+    page,
+    /<h2 id="audience-profile">Audience profile <span class="course-mark course-mark--neutral">Updated from December 1, 2026<\/span><\/h2>/,
+  );
+  assert.match(page, /<CourseVersions single>/);
+  // no tabs of versions, no slots, no day for a script to switch on
+  assert.doesNotMatch(page, /slot=|effective=|previousLabel|upcomingLabel/);
+  // the ids are those of an ordinary page, so a link to a task keeps working
+  assert.doesNotMatch(page, /id="(current|upcoming|previous)-/);
+  // a reworded task keeps its new wording and says from which day, in a neutral badge (never red or green)
+  assert.equal(
+    (
+      page.match(
+        /course-mark course-mark--neutral">Reworded from December 1, 2026</g,
+      ) ?? []
+    ).length,
+    2,
+  );
+  assert.doesNotMatch(page, /course-ins|course-leaves|change="/);
+  assert.match(
+    page,
+    /Tasks marked “Reworded from December 1, 2026” use new wording/,
+  );
+  assert.match(
+    page,
+    /The modules and documentation pages are the same as before/,
+  );
+  // no markdown heading: the page's table of contents is read from the HTML headings
+  assert.doesNotMatch(page, /^#{1,6} /m);
+  assert.match(page, /<h2 id="/);
+});
+
+test("course-file render: a change of wording only makes one course, a change of content two tabs", async () => {
+  const { root } = world({ rewordOnly: true });
+  const out = join(root, "page.mdx");
+  const io = capture();
+  const render = () =>
+    renderMain(["render", "GH-900", "--out", out], {
+      log: io.log,
+      error: io.error,
+      write() {},
+      env: {},
+      root,
+    });
+  assert.equal(run(root, ["build", "GH-900", "--write"]).code, 0);
+  assert.equal(await render(), 0, io.err.join("\n"));
+  const page = readFileSync(out, "utf8");
+  // only a task was reworded: the same pages in both versions, so one course with that task marked
+  assert.match(page, /<CourseVersions single>/);
+  assert.doesNotMatch(page, /<Tabs>\s*<TabItem label="Current/);
+  assert.equal((page.match(/Reworded from December 1, 2026/g) ?? []).length, 2);
+  assert.match(page, /and its history/);
 });

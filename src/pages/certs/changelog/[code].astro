@@ -9,7 +9,10 @@ import retiringExams from "@data/retiring-exams.json";
 import { comparisonInput } from "@utils/guide-changes/compare.mjs";
 import { studyGuideHistory } from "@utils/guide-changes/load.mjs";
 import { buildChangePage } from "@utils/guide-changes/render.mjs";
-import { examCodeOfEntry } from "@utils/guide-change.mjs";
+import {
+  examCodeOfEntry,
+  guideChangeForChangesPage,
+} from "@utils/guide-change.mjs";
 import { OUTLINE_PREFIXES } from "@utils/guide-changes/codes.mjs";
 
 export async function getStaticPaths() {
@@ -33,6 +36,8 @@ const exam = docs.find((entry) => examCodeOfEntry(entry.id) === code);
 // The exams being replaced and their replacement have a tab that compares their guides.
 const compare = comparisonInput(code, studyGuideHistory, retiringExams.exams);
 const page = buildChangePage(history, compare ? { compare } : {});
+// The same banner as on the exam page while the change is upcoming or recent, without the link to this page.
+const guideChange = guideChangeForChangesPage(code) ?? undefined;
 // A Microsoft Office Specialist exam has an exam skills outline (a PDF) in place of a study guide: the page
 // links what the exam page's own Study Guide card links (docs/study-guide-changes.md, "Skills outlines").
 const outline = OUTLINE_PREFIXES.has(code.split("-")[0]);
@@ -62,6 +67,7 @@ const trail = exam
     headings={page.headings}
     sectionLabel="Exam Study Materials"
     pagination={false}
+    {guideChange}
     {trail}
   >
     <p>

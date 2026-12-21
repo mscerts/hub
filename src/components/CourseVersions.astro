@@ -1,51 +1,90 @@
 ---
-// The two versions of a study guide course (docs/course-next.md): while a change of the skills measured is
-// upcoming, the page of a course has a tab for the course in force and a tab for the upcoming course. From the
-// effective day on it is the upcoming course alone, without marks. The build decides, and the script below
-// decides again in the browser, so a page built before the day is still right on it.
+// The versions of a study guide course (docs/course-next.md). While a change of the skills measured is upcoming,
+// the page of a course has a tab for the course in force and a tab for the upcoming course; from the effective
+// day on it is the upcoming course alone, without marks. The build decides, and the script below decides again
+// in the browser, so a page built before the day is still right on it. Once the upcoming course has taken over,
+// the page has a tab for the course in force and one for the course it replaced (`previousLabel`): no day, no
+// script, the marks stay. A change that only reworded tasks has no tabs (`single`): one course with the
+// reworded tasks marked. Every version has a switch that hides the tasks that did not change.
 import { Tabs, TabItem } from "@components/docs";
 import { daysUntil } from "@utils/guide-change-date.mjs";
 
 interface Props {
-  /** The day the upcoming skills count from, YYYY-MM-DD (UTC). */
-  effective: string;
-  currentLabel: string;
-  upcomingLabel: string;
+  /** The day the upcoming skills count from, YYYY-MM-DD (UTC). Not given on a page with a previous course. */
+  effective?: string;
+  currentLabel?: string;
+  /** The tab of the upcoming course (with `effective`). */
+  upcomingLabel?: string;
+  /** The tab of the course before the one in force, instead of the upcoming one. */
+  previousLabel?: string;
+  /** One course, no tabs: the two versions differ only in wording. */
+  single?: boolean;
 }
-const { effective, currentLabel, upcomingLabel } = Astro.props;
-const flipped = daysUntil(effective) <= 0;
+const { effective, currentLabel, upcomingLabel, previousLabel, single } =
+  Astro.props;
+const flipped = effective !== undefined && daysUntil(effective) <= 0;
 ---
 
-<div
-  class="course-versions"
-  data-course-versions
-  data-effective={effective}
-  data-flipped={flipped ? "" : undefined}
-  id={flipped ? undefined : "upcoming"}
->
-  {
-    flipped ? (
-      <slot name="upcoming" />
-    ) : (
-      <>
-        <div class="course-legend">
-          <slot name="intro" />
-        </div>
-        <Tabs>
-          <TabItem label={currentLabel}>
-            <slot name="current" />
-          </TabItem>
-          <TabItem label={upcomingLabel}>
-            {/* search finds the course in force until the effective day (the page is rendered without this wrapper from then on) */}
-            <div data-pagefind-ignore>
-              <slot name="upcoming" />
-            </div>
-          </TabItem>
-        </Tabs>
-      </>
-    )
-  }
-</div>
+{
+  single ? (
+    <div class="course-versions" data-course-single>
+      <label class="course-toggle">
+        <input type="checkbox" data-course-only />
+        <span>Show only the tasks that changed</span>
+      </label>
+      <slot />
+    </div>
+  ) : previousLabel ? (
+    <div class="course-versions">
+      <label class="course-toggle">
+        <input type="checkbox" data-course-only />
+        <span>Show only the tasks that changed</span>
+      </label>
+      <Tabs>
+        <TabItem label={currentLabel ?? ""}>
+          <slot name="current" />
+        </TabItem>
+        <TabItem label={previousLabel}>
+          {/* search finds the course in force: the course before it is history */}
+          <div data-pagefind-ignore>
+            <slot name="previous" />
+          </div>
+        </TabItem>
+      </Tabs>
+    </div>
+  ) : (
+    <div
+      class="course-versions"
+      data-course-versions
+      data-effective={effective}
+      data-flipped={flipped ? "" : undefined}
+      id={flipped ? undefined : "upcoming"}
+    >
+      {flipped ? (
+        <slot name="upcoming" />
+      ) : (
+        <>
+          <label class="course-toggle">
+            <input type="checkbox" data-course-only />
+            <span>Show only the tasks that changed</span>
+          </label>
+          <Tabs>
+            <TabItem label={currentLabel ?? ""}>
+              <slot name="current" />
+            </TabItem>
+            <TabItem label={upcomingLabel ?? ""}>
+              {/* search finds the course in force until the effective day (the page is rendered without this wrapper from then on) */}
+              <div data-pagefind-ignore>
+                <slot name="upcoming" />
+              </div>
+            </TabItem>
+          </Tabs>
+        </>
+      )}
+    </div>
+  )
+}
+
 
 <script>
   import { daysUntil } from "@utils/guide-change-date.mjs";
@@ -53,6 +92,20 @@ const flipped = daysUntil(effective) <= 0;
   const roots = document.querySelectorAll<HTMLElement>(
     "[data-course-versions]",
   );
+
+  // "On this page" lists the headings of the first tab (current-...); once the upcoming course is the course
+  // the links go to its headings (upcoming-...), which the page built after the day does by itself
+  const pointTocAtUpcoming = () => {
+    document
+      .querySelectorAll<HTMLAnchorElement>("[data-docs-toc-link]")
+      .forEach((link) => {
+        const slug = link.dataset.docsTocSlug ?? "";
+        if (!slug.startsWith("current-")) return;
+        const next = `upcoming-${slug.slice("current-".length)}`;
+        link.dataset.docsTocSlug = next;
+        link.setAttribute("href", `#${next}`);
+      });
+  };
 
   // the strip of the two tabs of one course page, not the tabs of a task inside them
   const triggersOf = (root: HTMLElement) =>
@@ -80,6 +133,7 @@ const flipped = daysUntil(effective) <= 0;
     if (!root.hasAttribute("data-flipped") && daysUntil(effective) <= 0) {
       root.setAttribute("data-flipped", "");
       root.removeAttribute("id");
+      pointTocAtUpcoming();
       showUpcoming(root, location.hash !== "#upcoming");
       continue;
     }
@@ -90,6 +144,66 @@ const flipped = daysUntil(effective) <= 0;
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
   }
+
+  // The switch that hides the tasks that did not change. A heading and the cards after it are a section, and a
+  // section is changed when its heading or one of its cards is marked; a skill group or domain is shown while
+  // one of its sections is. Worked out once, in the browser: the switch only sets an attribute.
+  const MARKED =
+    ".course-mark, .course-ins, .course-leaves, .course-ends, [data-change]";
+  const LEVEL: Record<string, number> = { H2: 2, H3: 3, H4: 4 };
+  const classify = (container: Element) => {
+    type Block = { head: Element | null; level: number; items: Element[] };
+    const blocks: Block[] = [];
+    let open: Block | null = null;
+    for (const child of Array.from(container.children)) {
+      const level = LEVEL[child.tagName];
+      if (level) {
+        open = { head: child, level, items: [] };
+        blocks.push(open);
+      } else if (open) open.items.push(child);
+    }
+    const changed = (block: Block) =>
+      Boolean(block.head?.querySelector(MARKED)) ||
+      block.items.some((el) => el.matches(MARKED) || el.querySelector(MARKED));
+    blocks.forEach((block, i) => {
+      let any = changed(block);
+      // a heading holds the blocks below it up to the next heading of its own level or higher
+      for (let j = i + 1; j < blocks.length && blocks[j].level > block.level; j++)
+        any = any || changed(blocks[j]);
+      if (!any) {
+        block.head?.classList.add("course-unchanged");
+        block.items.forEach((el) => el.classList.add("course-unchanged"));
+      }
+    });
+  };
+  for (const root of document.querySelectorAll<HTMLElement>(".course-versions")) {
+    const toggle = root.querySelector<HTMLInputElement>("[data-course-only]");
+    if (!toggle) continue;
+    // the container of a version is the parent of its first heading
+    const seen = new Set<Element>();
+    root.querySelectorAll("h2").forEach((h) => {
+      const container = h.parentElement;
+      if (container && !seen.has(container)) {
+        seen.add(container);
+        classify(container);
+      }
+    });
+    toggle.addEventListener("change", () => {
+      if (toggle.checked) root.setAttribute("data-only-changes", "");
+      else root.removeAttribute("data-only-changes");
+      // "On this page" follows: an entry for a task that is hidden would go nowhere
+      document
+        .querySelectorAll<HTMLAnchorElement>("[data-docs-toc-link]")
+        .forEach((link) => {
+          const target = document.getElementById(link.dataset.docsTocSlug ?? "");
+          const item = link.closest("li");
+          if (item)
+            item.hidden =
+              toggle.checked &&
+              Boolean(target?.classList.contains("course-unchanged"));
+        });
+    });
+  }
 </script>
 
 <style is:global>
@@ -99,9 +213,56 @@ const flipped = daysUntil(effective) <= 0;
    * and notes disappear. Unlayered, so they win over the utility classes of the cards.
    */
   .course-versions[data-flipped] .course-legend,
+  .course-versions[data-flipped] .course-toggle,
   .course-versions[data-flipped] .course-mark,
   .course-versions[data-flipped] .docs-link-card__tag,
   .course-versions[data-flipped] > [data-docs-tabs] > [data-docs-tabs-scroll] {
+    display: none;
+  }
+
+  /* the line above a version: what the tab is for and what the colours mean, then the strip of counts */
+  .course-legend {
+    margin-bottom: 1.25rem;
+  }
+  .course-legend p {
+    margin: 0.75rem 0 0;
+    font-size: 0.875rem;
+    opacity: 0.85;
+  }
+  .course-legend .course-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-top: 0.5rem;
+    opacity: 1;
+  }
+  .course-chip {
+    display: inline-block;
+    border: 1px solid;
+    border-radius: 9999px;
+    padding: 0 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  /* the wording of the other version under a reworded task */
+  .course-was {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    opacity: 0.75;
+  }
+  .course-toggle {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0 0.25rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .course-versions[data-only-changes] .course-unchanged {
     display: none;
   }
 
@@ -116,16 +277,35 @@ const flipped = daysUntil(effective) <= 0;
     vertical-align: middle;
   }
   .course-mark--added,
+  .course-chip--added,
   .docs-link-card[data-change="added"] .docs-link-card__tag {
     border-color: #16a34a;
     background: #f0fdf4;
     color: #166534;
   }
   .course-mark--removed,
+  .course-chip--removed,
   .docs-link-card[data-change="removed"] .docs-link-card__tag {
     border-color: #dc2626;
     background: #fef2f2;
     color: #991b1b;
+  }
+  .course-chip--moved,
+  .docs-link-card[data-change="moved"] .docs-link-card__tag {
+    border-color: #d97706;
+    background: #fffbeb;
+    color: #92400e;
+  }
+  /* what the course in force loses on the effective day: still right for the exam until then, so grey, not red */
+  .course-mark--ending,
+  .course-chip--ending,
+  .docs-link-card[data-change="ending"] .docs-link-card__tag {
+    border-color: #64748b;
+    background: #f1f5f9;
+    color: #334155;
+  }
+  .course-chip--neutral {
+    border-color: color-mix(in srgb, currentColor 30%, transparent);
   }
   .course-mark--neutral {
     border-color: color-mix(in srgb, currentColor 30%, transparent);
@@ -139,6 +319,9 @@ const flipped = daysUntil(effective) <= 0;
   .course-versions:not([data-flipped]) .course-leaves {
     color: #dc2626;
   }
+  .course-versions:not([data-flipped]) .course-ends {
+    color: #475569;
+  }
   .course-versions:not([data-flipped]) .docs-link-card[data-change="added"] {
     border-color: #16a34a;
     background: #f0fdf4;
@@ -147,18 +330,50 @@ const flipped = daysUntil(effective) <= 0;
     border-color: #dc2626;
     background: #fef2f2;
   }
+  .course-versions:not([data-flipped]) .docs-link-card[data-change="moved"] {
+    border-color: #d97706;
+    background: #fffbeb;
+  }
+  .course-versions:not([data-flipped]) .docs-link-card[data-change="ending"] {
+    border-color: #64748b;
+    background: #f8fafc;
+  }
 
   :is(.dark) .course-mark--added,
+  :is(.dark) .course-chip--added,
   :is(.dark) .docs-link-card[data-change="added"] .docs-link-card__tag {
     border-color: #4ade80;
     background: rgb(5 46 22 / 0.4);
     color: #86efac;
   }
   :is(.dark) .course-mark--removed,
+  :is(.dark) .course-chip--removed,
   :is(.dark) .docs-link-card[data-change="removed"] .docs-link-card__tag {
     border-color: #f87171;
     background: rgb(69 10 10 / 0.4);
     color: #fca5a5;
+  }
+  :is(.dark) .course-chip--moved,
+  :is(.dark) .docs-link-card[data-change="moved"] .docs-link-card__tag {
+    border-color: #fbbf24;
+    background: rgb(69 26 3 / 0.4);
+    color: #fcd34d;
+  }
+  :is(.dark) .course-mark--ending,
+  :is(.dark) .course-chip--ending,
+  :is(.dark) .docs-link-card[data-change="ending"] .docs-link-card__tag {
+    border-color: #94a3b8;
+    background: rgb(30 41 59 / 0.6);
+    color: #cbd5e1;
+  }
+  :is(.dark) .course-versions:not([data-flipped]) .course-ends {
+    color: #94a3b8;
+  }
+  :is(.dark)
+    .course-versions:not([data-flipped])
+    .docs-link-card[data-change="ending"] {
+    border-color: #94a3b8;
+    background: rgb(30 41 59 / 0.5);
   }
   :is(.dark) .course-versions:not([data-flipped]) .course-ins {
     color: #4ade80;
@@ -177,5 +392,11 @@ const flipped = daysUntil(effective) <= 0;
     .docs-link-card[data-change="removed"] {
     border-color: #f87171;
     background: rgb(69 10 10 / 0.4);
+  }
+  :is(.dark)
+    .course-versions:not([data-flipped])
+    .docs-link-card[data-change="moved"] {
+    border-color: #fbbf24;
+    background: rgb(69 26 3 / 0.4);
   }
 </style>

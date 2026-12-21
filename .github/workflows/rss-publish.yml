@@ -1,0 +1,75 @@
+name: RSS Publish
+
+on:
+  schedule:
+    # Every day at 12:00 UTC. No other workflow that pushes to main starts at
+    # the same time (the other monitors start at minute 20, at other hours, or
+    # at other minutes of other hours), and a test over all of them keeps the
+    # set free of start-time collisions, which is only a convenience because
+    # GitHub often starts a scheduled run hours late: the push retry of the
+    # commit step below is the real protection.
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+# A run is never cancelled half way through (a newer run waits instead): the
+# digest and the commit below belong together.
+concurrency:
+  group: rss-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # The scheduled run always starts on main; this guard keeps a manual
+    # workflow_dispatch from another ref (a branch or a fork default) from
+    # committing and pushing the tracker from code that main has not seen.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      # Full history on purpose: the script reads the exam and lab pages of
+      # two commits straight out of the object database and checks that the
+      # recorded resourceSha is an ancestor of HEAD, so a shallow checkout
+      # would make every run fail.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      - name: Read recent scheduled collections from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          runs=$(gh run list --workflow official-news.yml --branch main --event schedule --limit 8 --json databaseId,status --jq '.[] | select(.status=="completed") | .databaseId') || echo "::warning::Official video collections unavailable"
+          for run in $runs; do
+            gh run download "$run" -n official-videos -D "$RUNNER_TEMP/official/$run" || echo "::warning::No official videos for run $run"
+          done
+          echo "OFFICIAL_VIDEO_DIR=$RUNNER_TEMP/official" >> "$GITHUB_ENV"
+
+      # Nothing new leaves `published` false, and the commit step below is
+      # skipped: a quiet day produces no commit.
+      - name: Publish the daily RSS feed data
+        id: publish
+        run: node scripts/rss-publish.mjs
+
+      - name: Commit updated RSS publications tracker
+        if: steps.publish.outputs.published == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data_files/rss-publications.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update RSS publications tracker"
+          # A push can land on main between the checkout and here: retry on top of it.
+          for attempt in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 5))
+          done
+          exit 1

@@ -905,6 +905,7 @@ export function normalizeWatchList(parsed) {
       url: entry.url,
       kind: entry.kind,
       label: collapse(entry.label),
+      ...(entry.policyReview === true && { policyReview: true }),
       root: entry.root ?? "main",
       skipSections: skipSections.map(collapse),
       note: typeof entry.note === "string" ? collapse(entry.note) : "",
@@ -2067,7 +2068,8 @@ export function attentionState({
       reason: record.lastFailure ?? "",
     }));
   const uncited = watch.filter(
-    (source) => (citations.get(source.url) ?? []).length === 0,
+    (source) =>
+      !source.policyReview && (citations.get(source.url) ?? []).length === 0,
   );
   const heldList = held.map((entry) => ({
     source: entry.source,
@@ -2505,7 +2507,10 @@ export async function main(cfg) {
     );
   }
   for (const source of watch) {
-    if ((citations.get(source.url) ?? []).length === 0) {
+    if (
+      !source.policyReview &&
+      (citations.get(source.url) ?? []).length === 0
+    ) {
       warnLoud(
         `no hub page cites "${source.label}" (${source.url}) any more; remove it from the watch list.`,
       );

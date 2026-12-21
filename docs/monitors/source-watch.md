@@ -1,5 +1,7 @@
 # Source Watch
 
+Ten additional Microsoft Learn policies have `policyReview: true` in the watch list. These cover online proctoring, candidate agreements, exam challenges and Applied Skills assessments. They are watched even without a citation. The first read establishes a silent baseline. Review subsequent text changes in the normal change issue before publishing a policy update as a Hub news post. A timestamp change alone never warrants a news item.
+
 _Runbook of the Source Watch. Repo-wide rules live in [AGENTS.md](../../AGENTS.md); the other monitors are listed in the [index](README.md)._
 
 Daily watch of the Microsoft program and policy pages and of the third-party programme pages that the guide, prepare and voucher pages are written from: retake, reschedule and renewal rules, accommodations, student discounts, the beta exam rules, the Virtual Training Days FAQ, the Partner Certification Week event pages, the YES South Africa and MindHub offers and so on. Those facts are typed by hand, and until now nobody noticed when Microsoft edited the page they came from (the retake policy states an update on 2026-07-27, the available accommodations page 2026-09-04 and the practice assessments page 2026-09-30, none of which raised an alert on the hub). It alerts with the text that changed and the hub pages to re-read. Not rendered on the site, not part of the build.

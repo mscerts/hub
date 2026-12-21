@@ -8,6 +8,13 @@ export const REWRITTEN_SHARE = 0.5;
 export const REWORD_THRESHOLD = 0.55;
 /** Word overlap from which two skill-group headings in the same domain count as the same group renamed. */
 export const GROUP_TITLE_THRESHOLD = 0.55;
+/**
+ * How alike two domain and group titles of the same exam's two versions must be to count as one renamed (AB-730 went
+ * from "Manage prompts and chats by using Microsoft 365 Copilot" to "... Microsoft Copilot": with exact titles only,
+ * the 22 tasks of that domain read as removed and added although their wording did not change). Used for every
+ * comparison of two versions of one guide; the pairs of different exams have their own (compare.mjs).
+ */
+export const VERSION_TITLE_THRESHOLD = 0.6;
 /** The same overlap for lines of the audience profile, which are longer sentences. */
 const AUDIENCE_THRESHOLD = 0.7;
 

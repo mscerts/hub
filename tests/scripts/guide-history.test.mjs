@@ -66,6 +66,43 @@ test("the first section is the live version and Microsoft's own 'prior to' secti
   assert.deepEqual(skillsSections(["## Updates", "- x"]), []);
 });
 
+test("a guide whose skills part is named Domains (GH-900) is recorded as its skills measured", () => {
+  const lines = [
+    "## Updates to the exam",
+    "Some text.",
+    "## Domains",
+    "### Audience profile",
+    "Candidates know GitHub.",
+    "### Skills at a glance as of January 2026",
+    "- Understand Git and GitHub basics (25–30%)",
+    "### Understand Git and GitHub basics (25–30%)",
+    "#### Version control fundamentals",
+    "- Describe the purpose and benefits of version control",
+  ];
+  const sections = skillsSections(lines);
+  assert.equal(sections.length, 1);
+  assert.equal(sections[0].heading, "Skills measured");
+  // the updates part is not in the version, and the heading is the usual one
+  assert.deepEqual(sections[0].lines.slice(0, 2), [
+    "## Skills measured",
+    "### Audience profile",
+  ]);
+  const { history, event } = record(
+    emptyHistory("GH-900"),
+    lines,
+    "2026-12-19",
+  );
+  assert.equal(event.kind, "first");
+  assert.equal(history.versions[0].asOf, null);
+  assert.doesNotThrow(() => validateHistory(history));
+  // the same text again is nothing, and a changed task is a new version of the undated guide
+  assert.equal(record(history, lines, "2026-12-20").event, null);
+  const edited = lines.map((l) => l.replace("benefits of", "value of"));
+  assert.equal(record(history, edited, "2026-12-20").event.kind, "new");
+  // an empty Domains section is not a guide
+  assert.deepEqual(skillsSections(["## Domains"]), []);
+});
+
 test("the first sight of a guide is version 1, seen that day", () => {
   const lines = guide({ asOf: "2026-10-14", domains: domains() });
   const { history, event } = start(lines, "2026-10-15");

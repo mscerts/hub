@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { renderTabPanels } from "../../src/utils/render-tabs.mjs";
+import { examResource } from "../../src/utils/exam-resource.mjs";
 
 const panelsOf = (html) =>
   parseFragment(html).childNodes.filter((node) =>
@@ -13,7 +14,28 @@ const panelsOf = (html) =>
 const attr = (node, name) =>
   node.attrs.find((item) => item.name === name)?.value;
 
-test("resource pilot keeps the full list visible and preserves old tab targets", () => {
+test("exam filters distinguish paid tests, books, hub courses and restricted training", () => {
+  assert.deepEqual(
+    examResource("Tests", "MeasureUp Assessment", "https://www.measureup.com/"),
+    {
+      source: "Third-party",
+      provider: "MeasureUp",
+      format: "Practice test",
+      access: "Paid",
+    },
+  );
+  assert.equal(examResource("Text", "KQL", "https://amzn.to/").format, "Book");
+  assert.equal(
+    examResource("Text", "Study Guide Course", "/certs/courses/az-104/").source,
+    "MSFTHub",
+  );
+  assert.equal(
+    examResource("Videos", "ESI", "https://esi.microsoft.com/").access,
+    "Restricted",
+  );
+});
+
+test("exam resources stay visible and preserve old tab targets", () => {
   const labels = ["Text", "Videos", "Tests", "Paid", "Misc"];
   const markup = labels
     .map(
@@ -21,23 +43,30 @@ test("resource pilot keeps the full list visible and preserves old tab targets",
         `<div data-docs-tabs-content data-docs-tab-label="${label}"><a href="/${label.toLowerCase()}">${label}</a></div>`,
     )
     .join("");
-  const { html, tabs } = renderTabPanels(
+  for (const path of [
+    "/certs/courses/az-104/",
+    "/certs/archive/azure/az-800/",
+    "/certs/labs/azure/az-104/",
+  ]) {
+    assert.equal(renderTabPanels(markup, "tabs", path).tabs.length, 5);
+  }
+  const { html, tabs, resourceBox } = renderTabPanels(
     markup,
     "pilot",
-    "<form hidden>Search resources</form>",
+    "/certs/azure/az-104/",
   );
-  assert.deepEqual(
-    tabs.map(({ label }) => label),
-    ["Resources", "Tests", "Misc"],
-  );
-  const [resources, tests, misc] = panelsOf(html);
-  assert.equal(attr(resources, "hidden"), undefined);
-  for (const label of ["text", "videos", "paid"]) {
-    assert.match(serializeOuter(resources), new RegExp(`href="/${label}"`));
-  }
-  assert.match(serializeOuter(tests), /href="\/tests"/);
-  assert.match(serializeOuter(misc), /href="\/misc"/);
+  assert.deepEqual(tabs, []);
+  assert.doesNotMatch(html, /role="tabpanel"|data-docs-tabs-content/);
+  const box = parseFragment(html);
+  assert.equal(resourceBox, true);
   for (const [index, label] of labels.entries()) {
+    const group = box.childNodes[index];
+    assert.equal(attr(group, "data-resource-group"), label);
+    assert.equal(attr(group, "hidden"), undefined);
+    assert.match(
+      serializeOuter(group),
+      new RegExp(`href="/${label.toLowerCase()}"`),
+    );
     assert.ok(
       html.includes(
         `id="docs-tabs-text-videos-tests-paid-misc-${index}-${label.toLowerCase()}"`,

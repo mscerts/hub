@@ -16,6 +16,7 @@ import {
   diffVersions,
   similarity,
   topicOverlap,
+  VERSION_TITLE_THRESHOLD,
 } from "../../src/utils/guide-changes/diff.mjs";
 import {
   areaGraph,
@@ -29,6 +30,7 @@ import {
   wordDiff,
 } from "../../src/utils/guide-changes/render.mjs";
 import {
+  changeSize,
   daysBetween,
   dayBefore,
   prettyDate,
@@ -275,14 +277,112 @@ test("the summary of each kind says what changed, and nothing for no change", ()
   };
   assert.equal(
     stateOf(REWEIGHED()),
-    "Domain weights change: Implement −5, Ingest +5 points.",
+    "Microsoft changed how much each area counts toward the exam (Implement −5, Ingest +5 points). The tasks themselves are the same.",
   );
-  assert.equal(stateOf(TOPICS()), "1 skill added, 1 removed and 1 reworded.");
+  assert.equal(
+    stateOf(TOPICS()),
+    "Microsoft updated part of the study guide: it added 1 task, removed 1 task and reworded one task. The rest of the guide is largely the same.",
+  );
   assert.match(
     stateOf(REWRITTEN()),
-    /^Largely rewritten: \d+ of 12 skills are new or reworded\.$/,
+    /^Microsoft largely rewrote the study guide: \d+ of its 12 tasks are new or reworded, so expect noticeably different material\.$/,
   );
   assert.equal(stateOf(domains()), "");
+});
+
+test("changeSize: the banner's colour follows the same tiers as the sentence", () => {
+  const stats = (added, removed, total = 40) => ({
+    stats: {
+      added,
+      removed,
+      reworded: 0,
+      moved: 0,
+      totalBefore: total,
+      totalNow: total,
+    },
+  });
+  // nothing new or gone (wording, weights, the audience): minor
+  assert.equal(changeSize(stats(0, 0), "topics"), "minor");
+  assert.equal(changeSize(stats(2, 1), "topics"), "minor");
+  // a part of the guide: moderate, from 15% of the tasks
+  assert.equal(changeSize(stats(4, 3), "topics"), "moderate");
+  // a substantial share, or a rewrite whatever the counts say: major
+  assert.equal(changeSize(stats(12, 8), "topics"), "major");
+  assert.equal(changeSize(stats(0, 0), "rewritten"), "major");
+  // no change, no size
+  assert.equal(changeSize(stats(0, 0), "none"), null);
+  assert.equal(changeSize(null, "topics"), null);
+});
+
+test("the same exam's two versions pair a renamed domain, so a new title is not a rewrite", () => {
+  // AB-730 renamed "... Microsoft 365 Copilot" to "... Microsoft Copilot": with exact titles every task of the
+  // domain read as removed and added, and the banner called a wording change a rewrite
+  const renamed = domains().map((d, i) =>
+    i === 0 ? { ...d, title: `${d.title} by using Microsoft Copilot` } : d,
+  );
+  const before = domains().map((d, i) =>
+    i === 0 ? { ...d, title: `${d.title} by using Microsoft 365 Copilot` } : d,
+  );
+  const diff = diffVersions(
+    guide({ asOf: "2026-10-01", domains: before }),
+    guide({ asOf: "2026-11-16", domains: renamed }),
+    { titleThreshold: VERSION_TITLE_THRESHOLD },
+  );
+  assert.equal(diff.stats.added + diff.stats.removed, 0);
+  assert.notEqual(changeKind(diff), "rewritten");
+});
+
+test("the summary is plain language: wording only, small, partial and substantial changes", () => {
+  const say = (stats, audience = false) =>
+    summarise(
+      {
+        stats: {
+          added: 0,
+          removed: 0,
+          reworded: 0,
+          moved: 0,
+          totalBefore: 40,
+          totalNow: 40,
+          weightsChanged: false,
+          ...stats,
+        },
+        audience: { changed: audience },
+        domains: [],
+      },
+      "topics",
+    );
+  // wording only: nothing the exam asks for changed
+  assert.equal(
+    say({ reworded: 4 }),
+    "Microsoft reworded a few tasks, but the content of the study guide has not materially changed.",
+  );
+  assert.equal(
+    say({ reworded: 1, moved: 2 }),
+    "Microsoft reworded one task and moved two tasks to another place in the guide, but the content of the study guide has not materially changed.",
+  );
+  assert.match(say({ reworded: 20 }), /^Microsoft reworded many tasks, but/);
+  // new or gone tasks, by their share of the guide
+  assert.equal(
+    say({ added: 2, removed: 1 }),
+    "Microsoft made small changes to the study guide: it added 2 tasks and removed 1 task. Most of the guide is the same.",
+  );
+  assert.match(
+    say({ added: 8, removed: 4 }),
+    /^Microsoft updated part of the study guide: it added 8 tasks and removed 4 tasks\. The rest of the guide is largely the same\.$/,
+  );
+  assert.match(
+    say({ added: 15, removed: 10, reworded: 3 }),
+    /^Microsoft made substantial changes to the study guide: it added 15 tasks, removed 10 tasks and reworded a few tasks\. Read the new version/,
+  );
+  // the audience profile alone, and next to a change
+  assert.equal(
+    say({}, true),
+    "Microsoft updated the audience profile of the study guide; the tasks themselves are the same.",
+  );
+  assert.equal(
+    say({ reworded: 2 }, true),
+    "Microsoft reworded two tasks, but the content of the study guide has not materially changed. The audience profile was updated too.",
+  );
 });
 
 test("a version dated ahead is upcoming; the one before it is current", () => {

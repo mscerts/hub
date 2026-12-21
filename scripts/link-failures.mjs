@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Judges the scheduled EXTERNAL link check (see docs/monitors/link-checker.md).
 //
-// The weekly Link Checker workflow runs lychee over the built site (every .html
+// The daily Link Checker workflow runs lychee over the built site (every .html
 // file under dist/) for the host allowlist in lychee-external.toml and writes
 // lychee's JSON report. This script turns that report into one stable,
 // deduplicated alert:
@@ -861,7 +861,7 @@ const dayNumber = (isoDate) =>
  *   record from an earlier day                          -> runs + 1
  *   record from today (a second run on the same day)    -> unchanged: one day counts once
  *   confirmed record (runs >= reportAfterRuns)          -> unchanged, so a link that stays
- *                                                          the same causes no weekly commit
+ *                                                          the same causes no extra commit
  */
 function advanceEntry(old, seen, today, { reportAfterRuns, gapDays }) {
   if (old && old.runs >= reportAfterRuns) return old;
@@ -1142,15 +1142,15 @@ export function extractListedRedirects(body) {
 const oneLine = (value) => String(value).replace(/[\r\n\t]+/g, " ");
 
 const DEAD_INTRO =
-  "These links failed the weekly external link check of the built site on two runs in a row, so they are very likely really gone and not a passing outage. The list is the current state: the next weekly run edits it, comments here when links are added or fixed, and closes this issue when none is left.";
+  "These links failed the daily external link check of the built site on two runs in a row, so they are very likely really gone and not a passing outage. The list is the current state: the next daily run edits it, comments here when links are added or fixed, and closes this issue when none is left.";
 const REDIRECTS_ONLY_INTRO =
-  "The weekly external link check of the built site found no dead link. The list is the current state: the next weekly run edits it, comments here when links are added or fixed, and closes this issue when none is left.";
+  "The daily external link check of the built site found no dead link. The list is the current state: the next daily run edits it, comments here when links are added or fixed, and closes this issue when none is left.";
 const REDIRECTS_INTRO =
   "These links still answer, but a permanent redirect now sends them to a parent page of their own site (often the site root or a hub page) on two runs in a row. That usually means the page behind the link was retired. They are less urgent than a dead link: nothing fails for a visitor, but the card no longer leads where it says.";
 const REDIRECTS_STEP =
   "For a link that redirects to a parent page: open it. If the page is gone, remove the card (and anything on the page that depends on it) or use the verified replacement; never guess an address. If it is still the right page, add its URL to `.lycheeignore` (one regular expression per line, dots escaped): that excludes it from the redirect check, and the next run drops it from this list.";
 const BUILD_STEP =
-  "Run `pnpm build`. The check runs again next Monday; you can also start the Link Checker workflow by hand.";
+  "Run `pnpm build`. The check runs again tomorrow; you can also start the Link Checker workflow by hand.";
 const UNLISTED_DEAD =
   "Links that fail only once, and answers like 403, 429, 5xx or a timeout, are not listed: they say little about the page.";
 const UNLISTED_REDIRECTS =

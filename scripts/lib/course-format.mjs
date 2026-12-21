@@ -103,6 +103,9 @@ const present = (value) => typeof value === "string" && value.trim() !== "";
 /** The suffix of the file of an exam's upcoming course: src/data_files/courses/<CODE>.next.json (docs/courses.md). */
 export const NEXT_SUFFIX = ".next";
 
+/** The suffix of the file of the course an exam had before the one in force: src/data_files/courses/<CODE>.previous.json (docs/course-next.md). */
+export const PREVIOUS_SUFFIX = ".previous";
+
 /**
  * What is wrong with the `inputs.guideVersion` of a course, or null: the version of the study guide the course
  * follows, named as in the guide's history file (src/data_files/study-guide-history/<CODE>.json), `{ n, asOf,

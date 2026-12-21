@@ -8,6 +8,7 @@ import {
   audienceLines,
   diffVersions,
   changeKind,
+  VERSION_TITLE_THRESHOLD,
   entryKind,
 } from "./diff.mjs";
 import { dayBefore, prettyDate, summarise, versionState } from "./state.mjs";
@@ -491,7 +492,9 @@ function historyEntries(history) {
   const entries = [];
   const versions = history.versions;
   const describe = (before, after) => {
-    const diff = diffVersions(before, after);
+    const diff = diffVersions(before, after, {
+      titleThreshold: VERSION_TITLE_THRESHOLD,
+    });
     const kind = changeKind(diff);
     return { diff, kind, summary: summarise(diff, kind) };
   };
