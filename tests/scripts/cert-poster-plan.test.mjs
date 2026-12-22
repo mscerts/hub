@@ -27,9 +27,7 @@ import {
   planExams,
   planFromParams,
   planPath,
-  planTree,
   pngScales,
-  treeAttachments,
   planToParams,
   planProgress,
   prerequisiteNote,
@@ -954,9 +952,8 @@ test("certifications on one path stack their next steps, each stage once", () =>
   );
 });
 
-test("the plan's diagram hangs each next step from what it really follows", () => {
+test("a planned Expert the plan already leads to gets only the plan's own arrow", () => {
   const { certifications } = loadCertPoster(root);
-  const roadmap = readRoadmap(root);
   const certs = new Map(
     certifications.map((cert) => [
       cert.slug,
@@ -967,27 +964,16 @@ test("the plan's diagram hangs each next step from what it really follows", () =
         prerequisites: cert.prerequisites.flatMap(
           (item) => item.certifications,
         ),
-        prerequisitesAll: false,
         retired: Boolean(cert.retired),
         column: posterColumn(cert, certPosterOverlay),
       },
     ]),
   );
-  const nextSteps = certNextSteps(certifications, roadmap.nextSteps);
-  const plan = new Set([
-    "azure-administrator",
-    "azure-solutions-architect",
-    "security-operations-analyst",
-  ]);
-  const held = new Set(["azure-fundamentals"]);
-  const { sections } = planPath({ certs, nextSteps, plan, held });
-  const tree = planTree({ certs, nextSteps, plan, held, sections });
-  // On the poster, a planned Expert the plan already leads to gets only the plan's arrow: not one
-  // from every suggestion that would meet the same prerequisite.
+  // not one from every suggestion that would meet the same prerequisite
   const expert = "agentic-ai-business-solutions-architect";
   const { edges } = planPath({
     certs,
-    nextSteps,
+    nextSteps: certNextSteps(certifications, readRoadmap(root).nextSteps),
     plan: new Set(["intelligent-applications-builder-associate", expert]),
     held: new Set(["power-platform-fundamentals"]),
   });
@@ -995,195 +981,6 @@ test("the plan's diagram hangs each next step from what it really follows", () =
     edges.filter((edge) => edge.to === expert).map((edge) => edge.from),
     ["intelligent-applications-builder-associate"],
   );
-  // A step that no certification of the plan lists is not shown: AI-103, listed by AB-400, AB-620 and
-  // AI-200 but not by AB-100 or AB-410, is no continuation of either.
-  const power = {
-    plan: new Set([
-      "intelligent-applications-builder-associate",
-      "agentic-ai-business-solutions-architect",
-    ]),
-    held: new Set(["power-platform-fundamentals"]),
-  };
-  const powerPath = planPath({ certs, nextSteps, ...power });
-  const powerTree = planTree({
-    certs,
-    nextSteps,
-    ...power,
-    sections: powerPath.sections,
-  });
-  const hangs = (slug) =>
-    powerTree.flatMap((track) =>
-      track.nodes
-        .filter((node) => node.steps.some((step) => step.slug === slug))
-        .map((node) => node.slug),
-    );
-  assert.deepEqual(hangs("azure-ai-apps-and-agents-developer-associate"), []);
-  // A certification's own steps hang from it: AZ-700 leads to SC-500 (if security is the area you
-  // want), not on to SC-100, whose prerequisite AZ-700 does not meet.
-  const network = {
-    plan: new Set(["azure-network-engineer-associate"]),
-    held: new Set(["azure-fundamentals"]),
-  };
-  const networkPath = planPath({ certs, nextSteps, ...network });
-  const networkTree = planTree({
-    certs,
-    nextSteps,
-    ...network,
-    sections: networkPath.sections,
-  });
-  const networkSteps = networkTree
-    .flatMap((track) => track.nodes)
-    .flatMap((node) => node.steps);
-  // AZ-700's level 3 step SC-500 stays a step of its own; its level 5 step SC-100, shown as the
-  // diagram shows it, does not take SC-500 into its chain (its text says what to take first)
-  assert.ok(
-    networkSteps.some(
-      (step) => step.slug === "cloud-and-ai-security-engineer-associate",
-    ),
-  );
-  assert.deepEqual(
-    networkSteps.find((step) => step.slug === "cybersecurity-architect-expert")
-      ?.needs,
-    [],
-  );
-  // Trees of the plan that another certification of the same column leads to join its tree, below
-  // the lowest level above Fundamentals that leads to them: AZ-700, AZ-802, AZ-120 and AZ-140 after
-  // AZ-104 (not AZ-900 or AZ-305).
-  const azure = {
-    plan: new Set([
-      "azure-fundamentals",
-      "azure-administrator",
-      "azure-network-engineer-associate",
-      "windows-server-hybrid-administrator",
-      "azure-for-sap-workloads-specialty",
-      "azure-virtual-desktop-specialty",
-      "azure-solutions-architect",
-    ]),
-    held: new Set(),
-  };
-  const azurePath = planPath({ certs, nextSteps, ...azure });
-  const azureTracks = planTree({
-    certs,
-    nextSteps,
-    ...azure,
-    sections: azurePath.sections,
-  });
-  const joined = treeAttachments({ certs, nextSteps, tracks: azureTracks });
-  const rootOf = (index) => azureTracks[index].nodes[0].slug;
-  assert.deepEqual(
-    [...joined].map(([index, { track, node }]) => [
-      rootOf(index),
-      rootOf(track),
-      node,
-    ]),
-    [
-      [
-        "azure-network-engineer-associate",
-        "azure-fundamentals",
-        "azure-administrator",
-      ],
-      [
-        "windows-server-hybrid-administrator",
-        "azure-fundamentals",
-        "azure-administrator",
-      ],
-      [
-        "azure-for-sap-workloads-specialty",
-        "azure-fundamentals",
-        "azure-administrator",
-      ],
-      [
-        "azure-virtual-desktop-specialty",
-        "azure-fundamentals",
-        "azure-administrator",
-      ],
-    ],
-  );
-  // Each step and every node it hangs from (one in each path's tree that leads to it).
-  const placed = tree.flatMap((track) =>
-    track.nodes.flatMap((node) =>
-      node.steps.map((step) => ({
-        slug: step.slug,
-        node: node.slug,
-        needs: step.needs,
-        relation: step.relation,
-        also: step.also,
-      })),
-    ),
-  );
-  const under = new Map();
-  for (const entry of [...placed].reverse()) under.set(entry.slug, entry);
-  const exam = (slug) => certs.get(slug).exams[0];
-  const at = (code) => [...under].find(([slug]) => exam(slug) === code)?.[1];
-  // A prerequisite decides: AZ-401 follows AZ-104, SC-100 follows SC-200.
-  assert.equal(at("AZ-401")?.node, "azure-administrator");
-  assert.equal(at("SC-100")?.node, "security-operations-analyst");
-  assert.equal(at("AZ-401")?.relation, "requires");
-  assert.equal(at("SC-100")?.relation, "requires");
-  assert.equal(at("AZ-700")?.relation, "same");
-  // Otherwise the nearest level that leads to it: Associates hang from Associates.
-  assert.equal(at("AZ-700")?.node, "azure-administrator");
-  // A step that two paths lead to is drawn once, in the tree of its own area, with a line from
-  // the other path: SC-500 under SC-200, and from AZ-104.
-  assert.deepEqual(
-    placed
-      .filter((entry) => exam(entry.slug) === "SC-500")
-      .map((entry) => [entry.node, entry.also]),
-    [["security-operations-analyst", ["azure-administrator"]]],
-  );
-  // Only the AI exams lead to AI-103 (and so to AI-500): none of this plan's certifications does.
-  assert.equal(at("AI-103"), undefined);
-  assert.equal(at("AI-500"), undefined);
-  // GH-300 is an alternative to AZ-104, which is planned, so it is not needed first.
-  assert.deepEqual(at("AZ-401")?.needs, []);
-  // A step that another one needs first is in that step's chain, not on its own.
-  const ai500 = at("AI-500");
-  if (ai500 && ai500.needs.length)
-    for (const slug of ai500.needs) assert.ok(!under.has(slug));
-  // An Expert hangs from a stage of a certification that meets its prerequisite: the levels of
-  // cert-relations.json keep a direct step into an Expert for those (tests/scripts/cert-roadmap.test.mjs).
-  for (const track of tree)
-    for (const node of track.nodes)
-      for (const step of node.steps)
-        if (certs.get(step.slug).tier === "expert" && step.group.direct)
-          assert.ok(
-            certs.get(step.slug).prerequisites.length === 0 ||
-              certs.get(step.slug).prerequisites.includes(node.slug) ||
-              certs
-                .get(step.slug)
-                .prerequisites.some((p) => plan.has(p) || held.has(p)),
-            exam(step.slug),
-          );
-  // Nothing held or planned is a next step, and no step is drawn twice.
-  for (const slug of under.keys())
-    assert.ok(!plan.has(slug) && !held.has(slug));
-  assert.equal(under.size, placed.length);
-  const stepOf = (plan, held, code) => {
-    const plans = new Set(plan);
-    const helds = new Set(held);
-    const { sections } = planPath({
-      certs,
-      nextSteps,
-      plan: plans,
-      held: helds,
-    });
-    return planTree({ certs, nextSteps, plan: plans, held: helds, sections })
-      .flatMap((track) => track.nodes.flatMap((node) => node.steps))
-      .find((step) => exam(step.slug) === code);
-  };
-  const slugOf = (code) =>
-    [...certs.values()].find((cert) => !cert.retired && cert.exams[0] === code)
-      .slug;
-  // Holding AI-500 means holding AI-103, its only prerequisite, which AB-100 accepts too.
-  assert.deepEqual(stepOf([], [slugOf("AI-500")], "AB-100")?.needs, []);
-  // PL-900 leads to AB-410 first (level 1 in cert-relations.json), with nothing to take before it;
-  // AB-100 is only PL-900's level 5 step, and it does not take AB-410 into its chain.
-  const ab410 = stepOf([slugOf("PL-900")], [], "AB-410");
-  assert.equal(ab410?.group.level, 1);
-  assert.deepEqual(ab410?.needs, []);
-  const ab100 = stepOf([slugOf("PL-900")], [], "AB-100");
-  assert.equal(ab100?.group.level, 5);
-  assert.deepEqual(ab100?.needs, []);
 });
 
 // --- What ties a next step to the certification it follows --------------------------------------------

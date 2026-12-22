@@ -2742,105 +2742,49 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     background: var(--plan-color, #1d4ed8);
     color: var(--mark-ink, #fff);
   }
+  /* The next steps as a diagram: the boxes in columns and rows, the lines in the strips between them
+     (placed and drawn by src/assets/scripts/certification-diagram.ts). It scrolls sideways when it is wider
+     than the panel. What you hold and plan is solid, in the plan's colours; the suggested next steps are a
+     quiet grey, so the path stands out and the suggestions read as options. */
   .cert-next-tree {
-    display: grid;
-    gap: 1.25rem;
-    margin-top: 0.5rem;
+    --tree-box: 11.5rem;
+    --tree-ground: var(--color-card);
+    --tree-line: color-mix(
+      in srgb,
+      var(--plan-color, #1d4ed8) 75%,
+      var(--tree-ground)
+    );
+    --tree-step-line: color-mix(in srgb, currentColor 30%, var(--tree-ground));
+    margin-top: 0.75rem;
   }
   .cert-next-tree[hidden] {
     display: none;
   }
-  /* The plan as a tree that branches from the top down: a box, its branches in a row under it,
-     joined by lines like an organisation chart. It scrolls sideways when it is wider than the
-     panel. */
-  /* Your path (what you hold and plan) in the plan's colours, solid; the suggested next steps in a
-     quiet grey, so the path stands out and the suggestions read as options. */
-  .cert-next-tree {
-    --tree-drop: 1.1rem;
-    --tree-line: color-mix(
-      in srgb,
-      var(--plan-color, #1d4ed8) 75%,
-      transparent
-    );
-    --tree-step-line: color-mix(in srgb, currentColor 30%, transparent);
-    /* A box and the room beside it: one column of the diagram, which the rows line up on. */
-    --tree-box: 11.5rem;
-    --tree-column: calc(var(--tree-box) + 1.3rem);
+  .cert-next-tree :global(.cert-tree-scroll) {
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
   }
-  .cert-next-tree :global(li.is-step) {
-    --tree-line: var(--tree-step-line);
+  .cert-next-tree :global(.cert-tree-scroll.can-drag) {
+    cursor: grab;
   }
-  /* All paths side by side in one diagram, which scrolls sideways when wider than the panel. */
   .cert-next-tree :global(.cert-tree-scroll.is-dragging-scroll),
   .cert-next-tree :global(.cert-tree-scroll.is-dragging-scroll *) {
     cursor: grabbing !important;
     user-select: none;
   }
-  .cert-next-tree :global(.cert-tree-scroll) {
+  .cert-next-tree :global(.cert-tree-grid) {
     position: relative;
-    overflow-x: auto;
-    cursor: grab;
-    /* The lane at the top where a line crosses from one tree to another. */
-    padding: 1rem 0 0.5rem;
-  }
-  .cert-next-tree :global(.cert-tree-forest) {
-    display: flex;
-    align-items: flex-start;
-    gap: 2.5rem;
+    display: grid;
+    align-items: start;
     width: max-content;
   }
-  .cert-next-tree :global(.cert-tree-track) {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  /* A row: the next certification of the path on the left, then the steps of the one above. */
-  /* More room between the rows than inside a chain, so the diagram breathes and a line from
-     another path has a way through. */
-  .cert-next-tree :global(ul.cert-tree-row.is-following) {
-    --tree-drop: 2.25rem;
-  }
-  .cert-next-tree :global(ul.cert-tree-children) {
-    --tree-drop: 1.1rem;
-  }
-  .cert-next-tree :global(ul.cert-tree-row) {
-    position: relative;
-    display: flex;
-    align-items: stretch;
-    gap: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .cert-next-tree
-    :global(ul.cert-tree-row:not(.is-following) > li.cert-tree-item) {
-    padding-top: 0;
-  }
-
-  /* A line from another path's certification to a step drawn in its own area's tree. */
-  .cert-next-tree :global(svg.cert-tree-links) {
-    position: absolute;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    overflow: visible;
-  }
-  /* The lines of the rows (drawn by the page's script over the diagram): the plan's colour along the path,
-     grey to the suggestions, a line from another path's certification included. */
-  .cert-next-tree :global(svg.cert-tree-links path) {
-    fill: none;
-    stroke-width: 2;
-  }
-  .cert-next-tree :global(svg.cert-tree-links path.is-tree) {
-    stroke: var(--tree-line);
-  }
-  .cert-next-tree :global(svg.cert-tree-links path.is-tree.is-step) {
-    stroke: var(--tree-step-line);
-  }
-  .cert-next-tree :global(svg.cert-tree-links path.is-optional) {
-    stroke-dasharray: 5 4;
+  .cert-next-tree :global(.cert-tree-group),
+  .cert-next-tree :global(.cert-tree-list) {
+    display: contents;
   }
   .cert-next-tree :global(.cert-tree-heading) {
+    grid-row: 1;
+    align-self: end;
     margin: 0 0 0.35rem;
     font-size: 0.68rem;
     font-weight: 700;
@@ -2848,95 +2792,84 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     text-transform: uppercase;
     opacity: 0.7;
   }
-  .cert-next-tree :global(ul.cert-tree-children) {
+  .cert-next-tree :global(.cert-tree-cell) {
     position: relative;
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: center;
-    gap: 0;
+    display: block;
     margin: 0;
-    padding: 0;
-    list-style: none;
+    scroll-margin: 1rem;
   }
-  .cert-next-tree :global(ul.cert-tree-children) {
-    padding-top: var(--tree-drop);
-  }
-  /* The line down from a box to the row of its branches. */
-  .cert-next-tree :global(ul.cert-tree-children)::before {
-    content: "";
+  /* Lines of one certification are one group. Where another group crosses, it passes over with a little
+     room beside it, so the two never look joined. */
+  .cert-next-tree :global(.cert-tree-lines) {
     position: absolute;
-    top: 0;
-    left: 50%;
-    height: var(--tree-drop);
-    border-left: 2px solid var(--tree-line);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
   }
-  .cert-next-tree :global(li.cert-tree-item) {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: var(--tree-drop) 0.65rem 0;
+  .cert-next-tree :global(.cert-tree-lines path) {
+    fill: none;
+    stroke: var(--tree-step-line);
+    stroke-width: 2;
   }
-  /* In the rows every item takes exactly one column, so the boxes line up from row to row. */
-  /* An empty column in a shared row of steps (the steps under two trees, with the gap between). */
-  .cert-next-tree :global(ul.cert-tree-row > li.cert-tree-spacer) {
-    flex: none;
-    width: var(--tree-column);
+  .cert-next-tree :global(.cert-tree-lines .is-room) {
+    stroke: var(--tree-ground);
+    stroke-width: 8;
   }
-  .cert-next-tree :global(ul.cert-tree-row > li.cert-tree-item) {
-    flex: none;
-    box-sizing: border-box;
-    width: var(--tree-column);
+  .cert-next-tree :global(.cert-tree-lines .is-plan) {
+    stroke: var(--tree-line);
   }
-  /* The bar across the branches and the line down into each one. */
-  .cert-next-tree :global(.cert-tree-children > li)::before,
-  .cert-next-tree :global(.cert-tree-children > li)::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 50%;
-    width: 50%;
-    height: var(--tree-drop);
-    border-top: 2px solid var(--tree-line);
+  .cert-next-tree :global(.cert-tree-lines .is-optional) {
+    stroke-dasharray: 5 4;
   }
-  .cert-next-tree :global(.cert-tree-children > li)::after {
-    right: auto;
-    left: 50%;
-    border-left: 2px solid var(--tree-line);
+  /* On a phone: one box under the other, each set in under the one it follows. */
+  .cert-next-tree :global(.is-outline),
+  .cert-next-tree :global(.is-outline .cert-tree-group),
+  .cert-next-tree :global(.is-outline .cert-tree-list) {
+    display: block;
+    width: auto;
   }
-  .cert-next-tree :global(.cert-tree-children > li:first-child)::before,
-  .cert-next-tree :global(.cert-tree-children > li:last-child)::after {
-    border-top: 0;
+  .cert-next-tree :global(.is-outline .cert-tree-group + .cert-tree-group) {
+    margin-top: 1.5rem;
   }
-  .cert-next-tree :global(.cert-tree-children > li:last-child)::before {
-    border-right: 2px solid var(--tree-line);
-    border-top-right-radius: 0.4rem;
-  }
-  .cert-next-tree :global(.cert-tree-children > li:first-child)::after {
-    border-top-left-radius: 0.4rem;
-  }
-  .cert-next-tree :global(.cert-tree-children > li:only-child)::before {
-    display: none;
-  }
-  .cert-next-tree :global(.cert-tree-children > li:only-child)::after {
-    border-top: 0;
-    border-radius: 0;
+  .cert-next-tree :global(.is-outline .cert-tree-cell + .cert-tree-cell) {
+    margin-top: 0.75rem;
   }
   .cert-next-tree :global(.cert-tree-node),
   .cert-next-tree :global(.cert-tree-step) {
-    flex: none;
-    width: var(--tree-box);
-  }
-  .cert-next-tree :global(.cert-tree-node) {
     display: grid;
     gap: 0.2rem;
+    border-radius: 0.5rem;
+  }
+  .cert-next-tree :global(.cert-tree-node) {
     padding: 0.35rem 0.6rem;
     border: 2px solid var(--plan-color, #1d4ed8);
-    border-radius: 0.5rem;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-align: left;
+  }
+  .cert-next-tree :global(.cert-tree-node.is-held) {
+    border-color: var(--earned-color, #15803d);
+  }
+  .cert-next-tree :global(.cert-tree-step) {
+    position: relative;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--tree-step-line);
+    background: color-mix(in srgb, currentColor 3%, transparent);
+  }
+  /* A prerequisite still to get is in front of its step, joined to it by a short line. */
+  .cert-next-tree :global(.cert-tree-step + .cert-tree-step) {
+    margin-top: 1.1rem;
+  }
+  .cert-next-tree :global(.cert-tree-step + .cert-tree-step)::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: calc(50% - 1px);
+    height: calc(1.1rem + 1px);
+    border-left: 2px solid var(--tree-step-line);
+  }
+  .cert-next-tree
+    :global(.is-outline .cert-tree-step + .cert-tree-step)::before {
+    left: 0.5rem;
   }
   .cert-next-tree :global(.cert-tree-locate) {
     display: grid;
@@ -2949,13 +2882,10 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     text-align: left;
     cursor: pointer;
   }
-  .cert-next-tree :global(.cert-tree-node.is-held) {
-    border-color: var(--earned-color, #15803d);
-  }
   .cert-next-tree :global(.cert-tree-node strong) {
     font-size: 0.85rem;
   }
-  .cert-next-tree :global(.cert-tree-node span) {
+  .cert-next-tree :global(.cert-tree-locate > span) {
     font-size: 0.72rem;
     opacity: 0.8;
   }
@@ -2964,14 +2894,6 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     font-size: 0.68rem;
     line-height: 1.35;
     opacity: 0.75;
-  }
-  .cert-next-tree :global(.cert-tree-step) {
-    display: grid;
-    gap: 0.2rem;
-    padding: 0.35rem 0.5rem;
-    border: 1px solid var(--tree-step-line);
-    border-radius: 0.5rem;
-    background: color-mix(in srgb, currentColor 3%, transparent);
   }
   .cert-next-tree :global(.cert-tree-step li) {
     width: 100%;
@@ -2989,6 +2911,9 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     font-size: 0.7rem;
     line-height: 1.35;
     opacity: 0.75;
+  }
+  .cert-next-groups :global(.cert-code) {
+    white-space: nowrap;
   }
   .cert-next-tree :global(.cert-tree-more) {
     font-size: 0.7rem;
@@ -3044,8 +2969,13 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     color: #f87171;
   }
   @media (max-width: 47.99rem) {
-    .cert-next-tree {
-      --tree-box: 10rem;
+    .cert-next-tree :global(.cert-tree-more summary) {
+      padding: 0.7rem 0;
+    }
+    .cert-next-tree :global(.cert-tree-more li a),
+    .cert-next-tree :global(a.cert-plan-badge) {
+      display: inline-block;
+      padding-block: 0.7rem;
     }
   }
   .cert-next-groups :global(.cert-next-summary) {
