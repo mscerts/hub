@@ -68,7 +68,10 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
 
 <div data-docs class="w-full bg-background dark:bg-neutral-900">
   <CodeBlocks />
-  <div class="docs-layout relative flex min-h-[calc(100vh-4rem)] w-full" data-docs-layout>
+  <div
+    class="docs-layout relative flex min-h-[calc(100vh-4rem)] w-full"
+    data-docs-layout
+  >
     <aside
       id="docs-desktop-sidebar"
       class="docs-sidebar hidden min-h-[calc(100vh-4rem)] w-80 shrink-0 border-r border-border bg-chrome lg:block dark:border-neutral-700 dark:bg-neutral-900"
@@ -92,18 +95,23 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
             if (!scroller.clientHeight) return;
             try {
               const saved = JSON.parse(
-                sessionStorage.getItem("docs-sidebar:scroll:v1:desktop") ?? "null",
+                sessionStorage.getItem("docs-sidebar:scroll:v1:desktop") ??
+                  "null",
               );
               if (!Number.isFinite(saved?.top)) return;
               const groups = JSON.parse(
                 sessionStorage.getItem("docs-sidebar:groups:v1") ?? "null",
               );
-              for (const group of scroller.querySelectorAll("[data-docs-group-key]")) {
+              for (const group of scroller.querySelectorAll(
+                "[data-docs-group-key]",
+              )) {
                 const stored = groups?.[group.dataset.docsGroupKey];
-                group.open = Boolean(group.querySelector('[aria-current="page"]')) ||
+                group.open =
+                  Boolean(group.querySelector('[aria-current="page"]')) ||
                   (typeof stored === "boolean" ? stored : group.open);
                 group.classList.toggle("active", group.open);
-                group.querySelector(":scope > summary")
+                group
+                  .querySelector(":scope > summary")
                   ?.setAttribute("aria-expanded", String(group.open));
               }
               scroller.scrollTop = Math.max(0, saved.top);
@@ -344,7 +352,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
               href={editUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-sm text-sm font-medium text-neutral-600 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 dark:text-neutral-400 dark:hover:text-blue-300"
+              class="inline-flex min-h-9 items-center gap-2 rounded-sm text-sm font-medium text-neutral-600 md:min-h-0 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 dark:text-neutral-400 dark:hover:text-blue-300"
             >
               <Icon name="ph:pencil-simple" class="size-4" aria-hidden="true" />
               Edit this page

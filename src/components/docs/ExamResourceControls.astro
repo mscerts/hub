@@ -26,7 +26,7 @@
         name="query"
         type="search"
         placeholder="Search resources…"
-        class="w-full min-w-0 rounded-md border-border bg-background py-1.5 pr-3 pl-8 text-sm text-foreground placeholder:text-[#475569] focus-visible:ring-2 focus-visible:ring-primary dark:border-[#536477] dark:bg-[#191f27] dark:placeholder:text-[#aec0d4]"
+        class="min-h-9 w-full min-w-0 rounded-md md:min-h-0 border-border bg-background py-1.5 pr-3 pl-8 text-sm text-foreground placeholder:text-[#475569] focus-visible:ring-2 focus-visible:ring-primary dark:border-[#536477] dark:bg-[#191f27] dark:placeholder:text-[#aec0d4]"
       />
     </label>
     <button
@@ -34,7 +34,7 @@
       data-filters-toggle
       aria-expanded="false"
       aria-controls="resource-filters"
-      class="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none dark:border-[oklch(0.36_0.02_255)] dark:bg-[oklch(0.28_0.018_255)]"
+      class="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md md:min-h-0 border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none dark:border-[oklch(0.36_0.02_255)] dark:bg-[oklch(0.28_0.018_255)]"
     >
       <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="size-4">
         <path
@@ -102,7 +102,7 @@
       type="reset"
       data-resource-clear
       hidden
-      class="rounded-md px-2 py-1 font-medium text-primary hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
+      class="min-h-9 rounded-md px-2 py-1 font-medium text-primary md:min-h-0 hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
     >
       Clear filters
     </button>
@@ -380,7 +380,7 @@
           const tag = document.createElement("button");
           tag.type = "button";
           tag.className =
-            "relative min-h-8 cursor-pointer rounded-md border px-2.5 py-1 text-sm font-medium";
+            "relative min-h-9 md:min-h-8 cursor-pointer rounded-md border px-2.5 py-1 text-sm font-medium";
           const key = `${kind}:${value}`;
           tag.dataset.resourceTag = key;
           tag.setAttribute("aria-label", `Filter by ${kind}: ${value}`);
@@ -501,7 +501,7 @@
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className =
-          "inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium";
+          "inline-flex min-h-9 md:min-h-8 cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium";
         chip.dataset.tone = toneFor(checkbox.value);
         chip.setAttribute(
           "aria-label",
