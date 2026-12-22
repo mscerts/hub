@@ -5,13 +5,13 @@ import {
   LONG_LINK,
   PLAN_PARAMS,
   chipState,
-  cleanDate,
+  dateToKeep,
   cleanOrder,
   cleanTargets,
   examBadges,
   FIRST_DATE,
-  fullYear,
   LAST_DATE,
+  emptyNote,
   linkNotice,
   foldStages,
   orderWarnings,
@@ -724,6 +724,8 @@ function setUpPoster(root: HTMLElement) {
       codes: codesText,
     },
   );
+  // On while the exams of the plan are drawn anew (see keepDate).
+  let redrawing = false;
   const renderDraft = () => {
     const planned = tiles.filter((tile) =>
       draft.plan.has(tile.dataset.slug ?? ""),
@@ -951,6 +953,7 @@ function setUpPoster(root: HTMLElement) {
     draftPanel.querySelector<HTMLElement>("[data-draft-order-reset]")!.hidden =
       draft.order.length === 0;
     showCalendar();
+    redrawing = true;
     draftPanel.querySelector("[data-draft-exams]")!.replaceChildren(
       ...paths.map(({ column, exams: inPath }) => {
         const path = document.createElement("div");
@@ -1045,6 +1048,7 @@ function setUpPoster(root: HTMLElement) {
         return path;
       }),
     );
+    redrawing = false;
     // The hub's voucher offers for the plan's exams.
     const offers = vouchersForPlan(
       paths.flatMap((path) => path.exams.map((exam) => exam.code)),
@@ -1219,14 +1223,14 @@ function setUpPoster(root: HTMLElement) {
       head.hidden = colheads
         .filter((column) => column.dataset.group === head.dataset.group)
         .every((column) => column.hidden);
-    const columns = `2.75rem ${colheads
-      .map((head) => (head.hidden ? "0px" : head.dataset.width))
-      .join(" ")}`;
-    // With few areas left the poster is narrow: its heading and legend wrap.
-    poster.classList.toggle(
-      "is-narrow",
-      colheads.some((head) => head.hidden),
-    );
+    // With few areas left the poster is narrow: a last track then gives its heading and legend the room they
+    // need (--head-room).
+    const isNarrow = colheads.some((head) => head.hidden);
+    const widths = [
+      "2.75rem",
+      ...colheads.map((head) => (head.hidden ? "0px" : head.dataset.width)),
+    ];
+    const columns = `${widths.join(" ")}${isNarrow ? ` max(0px, var(--head-room) - (${widths.join(" + ")}))` : ""}`;
     if (poster.style.gridTemplateColumns !== columns) {
       poster.style.gridTemplateColumns = columns;
       requestAnimationFrame(() => refit?.());
@@ -1337,35 +1341,30 @@ function setUpPoster(root: HTMLElement) {
       ?.querySelector<HTMLButtonElement>(`[data-move="${focus.move}"]`)
       ?.focus();
   };
-  // A target date is kept as it is typed; the page is not redrawn, so the field keeps its focus. A year
-  // typed with two digits (0027 to the browser) is completed once the field is left.
+  // A target date is kept as it is typed; the page is not redrawn, so the field keeps its focus. Once the
+  // field is left, what stands in it counts: a year typed with two digits (0027 to the browser) is completed,
+  // and an empty or impossible date takes the kept one away (the browser reports no change for a field that was
+  // emptied part by part). A field that is redrawn loses its focus too, which is not the visitor leaving it.
   const keepDate = (event: Event) => {
     const input = (event.target as HTMLElement).closest<HTMLInputElement>(
       "input[data-target]",
     );
-    if (!input) return;
+    if (!input || redrawing) return;
     const code = input.dataset.target ?? "";
-    if (event.type === "focusout") {
-      const typed = fullYear(input.value);
-      if (typed === input.value) return;
-      input.value = typed;
-    }
-    const date = cleanDate(input.value);
-    // Still being typed: the date kept so far stays until the new one is complete.
-    if (
-      event.type === "change" &&
-      !date &&
-      (input.value || input.validity.badInput)
-    )
-      return;
-    if (date === (draft.targets[code] ?? "")) return;
+    const left = event.type === "focusout";
+    const date = dateToKeep(input.value, {
+      incomplete: input.validity.badInput,
+      left,
+    });
+    if (left && date && date !== input.value) input.value = date;
+    if (date === null || date === (draft.targets[code] ?? "")) return;
     if (date) draft.targets[code] = date;
     else delete draft.targets[code];
     save();
     showCalendar();
   };
-  examsBox.addEventListener("change", keepDate);
-  examsBox.addEventListener("focusout", keepDate);
+  for (const type of ["input", "change", "focusout"])
+    examsBox.addEventListener(type, keepDate);
   examsBox.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
       "[data-move]",
@@ -1540,8 +1539,6 @@ function setUpPoster(root: HTMLElement) {
     ))
       group.hidden = !group.querySelector(shownItem);
     const listed = listItems.filter((item) => item.matches(shownItem));
-    const empty = root.querySelector<HTMLElement>("[data-list-empty]");
-    if (empty) empty.hidden = listed.length > 0;
     // The jump bar leaves out the areas the list no longer shows; the Filters button counts the
     // filters that are not at their default.
     for (const link of root.querySelectorAll<HTMLElement>("[data-list-jump]"))
@@ -1574,8 +1571,25 @@ function setUpPoster(root: HTMLElement) {
         ? `${found} certification${found === 1 ? "" : "s"} match${found === 1 ? "es" : ""}${words.length ? ". Press Enter to open the best one." : "."}`
         : "No certification matches.";
     }
-    const posterEmpty = root.querySelector<HTMLElement>("[data-poster-empty]");
-    if (posterEmpty) posterEmpty.hidden = !searching || found > 0;
+    const nothingShown = tiles.every((tile) => tile.hidden);
+    const note = emptyNote({
+      nothingShown,
+      hiddenMatches: tiles
+        .filter((tile) => tile.hidden && matches(tile))
+        .map((tile) => tile.dataset.slug ?? "")
+        .filter((slug) => draft.hide.has(slug))
+        .map((slug) => certs.get(slug)?.name ?? slug),
+      advanced,
+    });
+    for (const [selector, isEmpty] of [
+      ["[data-poster-empty]", nothingShown || (searching && found === 0)],
+      ["[data-list-empty]", listed.length === 0],
+    ] as const) {
+      const box = root.querySelector<HTMLElement>(selector);
+      if (!box) continue;
+      box.hidden = !isEmpty;
+      box.textContent = isEmpty ? note : "";
+    }
     placeBridges();
     renderDraft();
   };

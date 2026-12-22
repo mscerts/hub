@@ -522,6 +522,17 @@ export function cleanDate(value) {
 }
 
 /**
+ * The date to keep for what stands in a date field: a date, "" for none, or null while it is still being typed
+ * (the date kept so far then stays). Once the field is left, half a date or an impossible one means none.
+ * @param {string} value
+ * @param {{ incomplete?: boolean, left?: boolean }} [field]
+ */
+export function dateToKeep(value, { incomplete = false, left = false } = {}) {
+  const date = cleanDate(left ? fullYear(value) : value);
+  return date || left || !(value || incomplete) ? date : null;
+}
+
+/**
  * The visitor's target dates, cleaned: exam code to YYYY-MM-DD.
  * @returns {Record<string, string>}
  */
@@ -623,6 +634,26 @@ export function linkNotice({ plan, held, hide }) {
     parts.push(`${plan.size ? held.size : some(held.size)} you already have`);
   if (!parts.length) parts.push(`${some(hide.size)} taken off it`);
   return `This link opened a poster with ${parts.join(" and ")}.`;
+}
+
+/**
+ * What the poster says when none of its certifications is there to see: all of them are hidden, the search only
+ * finds ones the visitor hid, or it finds none.
+ * @param {{ nothingShown: boolean, hiddenMatches: string[], advanced: boolean }} state `hiddenMatches`: the names
+ *   of the certifications that match and that the visitor hid
+ */
+export function emptyNote({ nothingShown, hiddenMatches, advanced }) {
+  const back = advanced
+    ? 'Select "Edit my poster" to show what is hidden, or "Clear" to start over.'
+    : 'Select "Clear" to bring back what is hidden.';
+  if (nothingShown)
+    return `Every certification is hidden on your poster. ${back}`;
+  const [first, ...more] = hiddenMatches;
+  if (first)
+    return `${first}${more.length ? ` and ${more.length} more match, but are` : " is"} hidden on your poster. ${back}`;
+  return advanced
+    ? "No certification matches. Clear the search or the job role to see the whole poster again."
+    : "No certification matches. Retiring and retired certifications are in advanced mode.";
 }
 
 /**

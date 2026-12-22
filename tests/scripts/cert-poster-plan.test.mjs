@@ -22,6 +22,7 @@ import {
   chipState,
   foldStages,
   cleanDate,
+  dateToKeep,
   cleanOrder,
   cleanTargets,
   examBadges,
@@ -42,6 +43,7 @@ import {
   vouchersForPlan,
   emptyNextStepsText,
   fullYear,
+  emptyNote,
   linkNotice,
   searchRank,
   searchWords,
@@ -160,6 +162,21 @@ test("orders, dates and targets are cleaned", () => {
     { "AZ-104": "2027-02-15" },
   );
   assert.deepEqual(cleanTargets(["AZ-104"]), {});
+});
+
+test("a target date is kept once it is complete, and gone once the field is left without one", () => {
+  // While it is typed: a whole date counts, anything else leaves the date kept so far alone.
+  assert.equal(dateToKeep("2027-02-15"), "2027-02-15");
+  assert.equal(dateToKeep("0027-02-15"), null);
+  assert.equal(dateToKeep("", { incomplete: true }), null);
+  assert.equal(dateToKeep(""), "");
+  // Once the field is left, what stands in it counts.
+  const left = true;
+  assert.equal(dateToKeep("0027-02-15", { left }), "2027-02-15");
+  assert.equal(dateToKeep("2027-02-15", { left }), "2027-02-15");
+  assert.equal(dateToKeep("", { left }), "");
+  assert.equal(dateToKeep("", { left, incomplete: true }), "");
+  assert.equal(dateToKeep("3027-02-15", { left }), "");
 });
 
 test("exam codes plan the certifications they earn", () => {
@@ -514,6 +531,30 @@ test("the notice says what a link opened", () => {
     ],
   ])
     assert.equal(linkNotice(draft(...counts)), text);
+});
+
+test("an empty poster says why it is empty", () => {
+  const says = (state) =>
+    emptyNote({ nothingShown: false, hiddenMatches: [], ...state });
+  for (const advanced of [false, true]) {
+    const back = advanced ? /Edit my poster.*Clear/ : /Clear/;
+    assert.match(
+      says({ nothingShown: true, advanced }),
+      /^Every certification is hidden/,
+    );
+    assert.match(says({ nothingShown: true, advanced }), back);
+    // what the visitor looks for is there, but they hid it
+    const one = says({ hiddenMatches: ["Azure Administrator"], advanced });
+    assert.match(one, /^Azure Administrator is hidden on your poster/);
+    assert.match(one, back);
+    assert.match(
+      says({ hiddenMatches: ["A", "B", "C"], advanced }),
+      /^A and 2 more match, but are hidden/,
+    );
+    assert.match(says({ advanced }), /^No certification matches\./);
+  }
+  // the simple view has no filter for retired certifications, so it says where they are
+  assert.match(says({ advanced: false }), /in advanced mode/);
 });
 
 // --- The arrows -------------------------------------------------------------------------------------

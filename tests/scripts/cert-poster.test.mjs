@@ -1205,16 +1205,21 @@ test("every certification on the poster says what it is about", () => {
     assert.ok(bySlug.has(slug), `focus names a certification: ${slug}`);
 });
 
-test("the icons of a certification's details are drawn in place", () => {
-  // astro-icon draws an icon once, where the page uses it first; inside a <template> that drawing is not on the
-  // page, and every other use of the icon (the page's Ask AI and Share menus) stays empty.
+test("the icons of a certification's details have their drawing on the page", () => {
+  // astro-icon draws an icon once, where the page uses it first, and points at that drawing everywhere else. A
+  // drawing inside a <template> is not on the page, and an is:inline icon counts as the first use without leaving a
+  // drawing: either way every other use of the icon (the page's Ask AI and Share menus) stays empty.
   const source = readFileSync(
     join(root, "src/components/CertificationPoster.astro"),
     "utf8",
   );
-  const templates = [
-    ...source.matchAll(/<template\b[^]*?<\/template>/g),
-  ].flatMap(([template]) => [...template.matchAll(/<Icon\b[^>]*>/g)]);
-  assert.ok(templates.length > 0, "no icon found in a template");
-  for (const [icon] of templates) assert.match(icon, /\bis:inline\b/);
+  const template = /<template\b[^]*?<\/template>/g;
+  const inside = [...source.matchAll(template)].map(([text]) => text).join("");
+  const outside = source.replace(template, "");
+  assert.doesNotMatch(inside, /<Icon\b/);
+  assert.doesNotMatch(source, /<Icon\b[^>]*\bis:inline\b/);
+  const pointedAt = [...inside.matchAll(/<use href="#ai:([^"]+)"/g)];
+  assert.ok(pointedAt.length > 0, "no icon found in a template");
+  for (const [, name] of pointedAt)
+    assert.ok(outside.includes(`<Icon name="${name}" />`), name);
 });
