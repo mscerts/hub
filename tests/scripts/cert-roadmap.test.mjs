@@ -2343,7 +2343,7 @@ test("the short route asks for one answer at a time and always ends in one certi
   assert.ok(Math.max(...paths) <= 6, `${Math.max(...paths)} questions`);
 });
 
-test("not being sure on the short route gives the usual next certification", () => {
+test("not being sure on the short route gives the fundamentals exam of the area, or the usual step after a certification", () => {
   const unsure = (id) => {
     const answer = fullRoadmap.steps[id].answers.at(-1);
     assert.equal(answer.label, UNSURE_LABEL, id);
@@ -2357,7 +2357,8 @@ test("not being sure on the short route gives the usual next certification", () 
     1,
   );
   assert.equal(unsure("one-new-area"), "AZ-900");
-  // an area's default is what usually follows its fundamentals exam, so the two routes agree
+  // not sure about an area: its fundamentals exam, with or without experience
+  assert.equal(unsure("one-pro-area"), "AZ-900");
   for (const [focus, fundamentals] of [
     ["azure-focus", "AZ-900"],
     ["build-focus", "AI-901"],
@@ -2367,11 +2368,7 @@ test("not being sure on the short route gives the usual next certification", () 
     ["bizapps-focus", "PL-900"],
     ["github-focus", "GH-900"],
   ])
-    assert.equal(
-      unsure(`one-${focus}`),
-      unsure(`one-after-${fundamentals.toLowerCase()}`),
-      focus,
-    );
+    assert.equal(unsure(`one-${focus}`), fundamentals, focus);
   // for a certification someone holds: the most recommended step of its relationships, unless
   // several are equal and the data file settles it
   for (const id of Object.keys(fullRoadmap.steps)) {
@@ -2403,6 +2400,6 @@ test("a certification that needs another one first gives way to it on the short 
 test("the Markdown copy describes the short route once and writes the learning plan out", async () => {
   const copy = await serializeMdx("<CertRoadmap />\n");
   assert.match(copy, /What are you looking for\?/);
-  assert.match(copy, /What do you mostly do in security\?\n\s+\* \[SC-300/);
+  assert.match(copy, /What do you mostly do in security\?\n\s+\* \[SC-900/);
   assert.doesNotMatch(copy, /What would you like to do after/);
 });
