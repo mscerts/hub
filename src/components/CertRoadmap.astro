@@ -987,6 +987,7 @@ const notesOf = (
     validFrames,
     visitedStepsForResults,
   } from "../utils/cert-roadmap-nav.mjs";
+  import { ignoreStrayClicks } from "../utils/double-click.mjs";
 
   type Frame = {
     current: string;
@@ -1928,6 +1929,7 @@ const notesOf = (
         });
     };
 
+    ignoreStrayClicks(root);
     root.addEventListener("keydown", (event) => {
       const target = event.target as Element | null;
       const tabBtn = target?.closest<HTMLButtonElement>("[data-next-tab]");

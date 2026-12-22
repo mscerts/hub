@@ -36,6 +36,7 @@ import { dependentsOf, planForest } from "@utils/cert-poster-diagram.mjs";
 import { posterScaler, sheetScale } from "@utils/cert-poster-scale.mjs";
 import scaleSource from "@utils/cert-poster-scale.mjs?raw";
 import { storedText, storeText } from "@utils/browser-storage.mjs";
+import { ignoreStrayClicks } from "@utils/double-click.mjs";
 import { setUpDiagram, type DiagramCell } from "./certification-diagram";
 import { dragToScroll } from "./drag-to-scroll";
 
@@ -54,6 +55,24 @@ type PlanCert = {
   columns: string[];
 };
 
+/** Whether a key press is meant for a field. An extension's may come without an element. */
+const inField = (target: EventTarget | null) =>
+  target instanceof Element &&
+  target.closest("input, textarea, select, [contenteditable]") !== null;
+
+/** Saves a file the page has made. */
+function saveFile(blob: Blob, name: string) {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = name;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  // Not at once: a phone first asks whether to download, and reads the file only after the answer.
+  setTimeout(() => URL.revokeObjectURL(url), 5 * 60 * 1000);
+}
+
 function setUpPoster(root: HTMLElement) {
   const toolbar = root.querySelector<HTMLElement>("[data-poster-toolbar]");
   const poster = root.querySelector<HTMLElement>(".cert-poster");
@@ -62,6 +81,7 @@ function setUpPoster(root: HTMLElement) {
     "[data-poster-fullscreen]",
   );
   if (!toolbar || !poster || !dialog) return;
+  ignoreStrayClicks(root);
   const tiles = [...root.querySelectorAll<HTMLElement>("[data-tile]")];
   // The list shown in place of the poster on small screens, one item per certification and column.
   const certList = root.querySelector<HTMLElement>("[data-cert-list]");
@@ -1309,19 +1329,12 @@ function setUpPoster(root: HTMLElement) {
   }
   draftPanel
     .querySelector("[data-draft-calendar]")
-    ?.addEventListener("click", () => {
-      const blob = new Blob([planCalendar(datedExams())], {
-        type: "text/calendar",
-      });
-      const url = URL.createObjectURL(blob);
-      const anchor = document.createElement("a");
-      anchor.href = url;
-      anchor.download = "certification-exams.ics";
-      document.body.append(anchor);
-      anchor.click();
-      anchor.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    });
+    ?.addEventListener("click", () =>
+      saveFile(
+        new Blob([planCalendar(datedExams())], { type: "text/calendar" }),
+        "certification-exams.ics",
+      ),
+    );
   // Reordering the exams of a path: by dragging an exam within its path, or with its arrow buttons
   // (which work by keyboard and touch too). The order of all the paths is kept as one list of exam
   // codes, draft.order; "Reset order" goes back to Fundamentals to Expert.
@@ -2115,6 +2128,40 @@ function setUpPoster(root: HTMLElement) {
     if (!dialog.open) dialog.showModal();
   };
 
+  // What the visitor looks at stays where it is on the screen when the panel above it grows or shrinks: the tile
+  // or list item whose button was pressed or, after "Undo", the one nearest to the middle of the screen. Safari
+  // moves the page instead, by more than a screen on a phone, and no browser holds a tile of the poster in place.
+  const keepPlace = (change: () => void, pressed?: HTMLElement) => {
+    const topOf = (element: HTMLElement) => element.getBoundingClientRect().top;
+    const isShown = (element: HTMLElement) => element.offsetParent !== null;
+    const at = pressed ? topOf(pressed) : window.innerHeight / 2;
+    const hadFocus = pressed && document.activeElement === pressed;
+    const panel = draftPanel.getBoundingClientRect();
+    if (!pressed && panel.top < at && panel.bottom > at) return change();
+    // The next one takes over when the change takes the first off the page.
+    const near = [...(pressed ? [pressed] : []), ...tiles, ...listItems]
+      .filter(isShown)
+      .map((element) => ({ element, top: topOf(element) }))
+      .sort((a, b) => Math.abs(a.top - at) - Math.abs(b.top - at));
+    change();
+    const still = near.find(({ element }) => isShown(element));
+    if (still) {
+      const top = topOf(still.element) - still.top;
+      const box = root.classList.contains("is-fullscreen") ? root : window;
+      if (Math.abs(top) >= 1) box.scrollBy({ top, behavior: "instant" });
+    }
+    // The item that left (the list shows only the plan) took the focus with it: the same button of the item that
+    // took over gets it.
+    if (!hadFocus || isShown(pressed)) return;
+    const same = ["plan", "held", "hide"]
+      .map((name) => `[data-draft-${name}]`)
+      .find((button) => pressed.matches(button));
+    const next = same
+      ? still?.element.querySelector<HTMLElement>(same)
+      : undefined;
+    (next ?? draftToggle).focus({ preventScroll: true });
+  };
+
   // "+" and "Show" among the next steps draw them again, so the button that was pressed is gone: the focus
   // goes to the same certification where it is now, which comes into view.
   const returnTo = (slug: string) => {
@@ -2176,9 +2223,10 @@ function setUpPoster(root: HTMLElement) {
         draft.hide.delete(slug);
         draft.held.delete(slug);
       } else draft.plan.delete(slug);
-      const among = control.closest("[data-draft-next]");
-      update();
-      if (among) returnTo(slug);
+      if (control.closest("[data-draft-next]")) {
+        update();
+        returnTo(slug);
+      } else keepPlace(update, control);
       return;
     }
     const listOpener = target.closest<HTMLElement>("[data-list-open]");
@@ -2255,11 +2303,10 @@ function setUpPoster(root: HTMLElement) {
       : "Copy link";
   const copyLabel = copyButton?.querySelector("[data-label]");
   if (copyLabel) copyLabel.textContent = copyWord();
-  copyButton?.addEventListener("click", async (event) => {
+  const copyStatus = draftPanel.querySelector("[data-copy-status]");
+  let copyTimer = 0;
+  copyButton?.addEventListener("click", async () => {
     const url = shareUrl();
-    const label = (event.currentTarget as HTMLElement).querySelector(
-      "[data-label]",
-    );
     const long = url.toString().length > LONG_LINK;
     // A phone opens its own share sheet (messages, mail, notes); a computer copies the link.
     if (narrow.matches && typeof navigator.share === "function") {
@@ -2276,16 +2323,20 @@ function setUpPoster(root: HTMLElement) {
     }
     try {
       await navigator.clipboard.writeText(url.toString());
-      if (label)
-        label.textContent = long
-          ? "Link copied (it is long: some apps may cut it off)"
-          : "Link copied";
     } catch {
       window.prompt("Copy this link", url.toString());
+      return;
     }
-    setTimeout(
+    const done = long
+      ? "Link copied (it is long: some apps may cut it off)"
+      : "Link copied";
+    if (copyLabel) copyLabel.textContent = done;
+    if (copyStatus) copyStatus.textContent = done;
+    clearTimeout(copyTimer);
+    copyTimer = window.setTimeout(
       () => {
-        if (label) label.textContent = copyWord();
+        if (copyLabel) copyLabel.textContent = copyWord();
+        if (copyStatus) copyStatus.textContent = "";
       },
       long ? 5000 : 2000,
     );
@@ -2434,14 +2485,13 @@ function setUpPoster(root: HTMLElement) {
   // + and - zoom in and out and 0 fits, while the poster is shown and no field has the focus;
   // Ctrl (or a pinch on a touchpad) with the wheel zooms smoothly around the pointer.
   document.addEventListener("keydown", (event) => {
-    const target = event.target as HTMLElement;
     if (
       event.ctrlKey ||
       event.metaKey ||
       event.altKey ||
       dialog.open ||
       poster.offsetParent === null ||
-      target.closest("input, textarea, select, [contenteditable]")
+      inField(event.target)
     )
       return;
     const step =
@@ -2587,6 +2637,12 @@ function setUpPoster(root: HTMLElement) {
   root.querySelector("[data-poster-about]")?.addEventListener("click", () => {
     setFullscreen(false);
     window.scrollTo({ top: 0 });
+    // The button is gone with the full screen: the page's title, now at the top, takes the focus.
+    const title = document.querySelector("h1");
+    if (!title) return;
+    title.tabIndex = -1;
+    title.style.outline = "none";
+    title.focus({ preventScroll: true });
   });
   // The explanations (the introduction and the legend) can be taken off the poster: on the page,
   // in print and in the downloads, which copy the poster as it is. Kept in the browser.
@@ -3076,22 +3132,36 @@ li { display: flex; gap: 8pt; padding: 4pt 0; break-inside: avoid; }
 a { color: inherit; }
 </style></head><body>${body}</body></html>`;
   };
-  const printChecklist = () => {
+  // Prints a page of its own from a hidden frame, so that the dialog shows only that page.
+  let printed: HTMLIFrameElement | null = null;
+  const printPage = (page: string) => {
+    printed?.remove();
     const frame = document.createElement("iframe");
+    printed = frame;
     frame.className = "cert-print-frame";
     frame.setAttribute("aria-hidden", "true");
     frame.addEventListener("load", () => {
       const view = frame.contentWindow;
       if (!view) return;
+      const from = document.activeElement as HTMLElement | null;
       view.addEventListener("afterprint", () =>
-        setTimeout(() => frame.remove(), 100),
+        setTimeout(() => {
+          // The frame took the focus for the dialog: it goes back to where it was.
+          const hadFocus = document.activeElement === frame;
+          frame.remove();
+          if (hadFocus) from?.focus({ preventScroll: true });
+        }, 100),
       );
-      view.focus();
-      view.print();
+      // Give the fonts a moment, then print.
+      void (view.document.fonts?.ready ?? Promise.resolve()).then(() => {
+        view.focus();
+        view.print();
+      });
     });
-    frame.srcdoc = checklistHtml();
+    frame.srcdoc = page;
     document.body.append(frame);
   };
+  const printChecklist = () => printPage(checklistHtml());
   draftPanel
     .querySelector("[data-draft-checklist]")
     ?.addEventListener("click", printChecklist);
@@ -3200,15 +3270,12 @@ a { color: inherit; }
       frame.remove();
     }
   };
-  const saveFile = (blob: Blob, name: string) => {
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = name;
-    document.body.append(anchor);
-    anchor.click();
-    anchor.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  // A choice closes the menu and takes the button that was pressed off the page: the focus goes to the menu.
+  const closeDownload = () => {
+    if (!download?.open) return;
+    const hadFocus = download.contains(document.activeElement);
+    download.open = false;
+    if (hadFocus) download.querySelector("summary")?.focus();
   };
   const pngStatus = download?.querySelector<HTMLElement>("[data-png-status]");
   let makingPng = false;
@@ -3218,9 +3285,10 @@ a { color: inherit; }
     // The menu stays open to say what is happening: a big picture takes a few seconds.
     if (pngStatus) pngStatus.textContent = "Making the picture...";
     try {
-      saveFile(await posterPng(theme, parts), "certification-poster.png");
+      const picture = await posterPng(theme, parts);
       if (pngStatus) pngStatus.textContent = "";
-      if (download) download.open = false;
+      closeDownload();
+      saveFile(picture, "certification-poster.png");
     } catch {
       if (pngStatus)
         pngStatus.textContent =
@@ -3235,13 +3303,13 @@ a { color: inherit; }
     );
     if (!button) return;
     if (button.dataset.download === "checklist") {
-      download.open = false;
+      closeDownload();
       printChecklist();
       return;
     }
     const parts = chosenParts();
     if (!parts.poster && !parts.plan && !parts.next) return;
-    if (button.dataset.download !== "png") download.open = false;
+    if (button.dataset.download !== "png") closeDownload();
     const theme =
       download.querySelector<HTMLInputElement>(
         '[name="download-theme"]:checked',
@@ -3253,24 +3321,7 @@ a { color: inherit; }
       return;
     }
     if (button.dataset.download === "pdf") {
-      // Printed from a frame holding the downloaded page: the dialog shows only the poster.
-      const frame = document.createElement("iframe");
-      frame.className = "cert-print-frame";
-      frame.setAttribute("aria-hidden", "true");
-      frame.addEventListener("load", () => {
-        const view = frame.contentWindow;
-        if (!view) return;
-        view.addEventListener("afterprint", () =>
-          setTimeout(() => frame.remove(), 100),
-        );
-        // Give the fonts a moment, then print.
-        (view.document.fonts?.ready ?? Promise.resolve()).then(() => {
-          view.focus();
-          view.print();
-        });
-      });
-      frame.srcdoc = posterHtml(theme, parts);
-      document.body.append(frame);
+      printPage(posterHtml(theme, parts));
       return;
     }
     saveFile(
@@ -3406,19 +3457,18 @@ a { color: inherit; }
     draft = parseDraft(previous);
     lastSaved = previous;
     showUndo(null);
-    update();
+    keepPlace(update);
     return true;
   };
   toast
     ?.querySelector("[data-undo]")
     ?.addEventListener("click", () => void undo());
   document.addEventListener("keydown", (event) => {
-    const target = event.target as HTMLElement;
     if (
       (event.ctrlKey || event.metaKey) &&
       !event.shiftKey &&
       event.key.toLowerCase() === "z" &&
-      !target.closest("input, textarea, select, [contenteditable]") &&
+      !inField(event.target) &&
       undo()
     )
       event.preventDefault();
