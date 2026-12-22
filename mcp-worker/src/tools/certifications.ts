@@ -21,30 +21,45 @@ function notFound(msg: string): ToolResult {
   return { content: [{ type: "text", text: msg }], isError: true };
 }
 
-/** A certification by its slug, one of its exam codes, or its name ("Azure Administrator"). */
-export function findCertification(
+/**
+ * The certifications a question can mean: the one with that slug, exam code ("AZ-104", "az104", "Exam AZ-104") or
+ * name, otherwise every one whose name has it as it stands ("Azure Administrator") or, without one, all its words
+ * (retired ones only when no other has them).
+ */
+export function matchCertifications(
   certifications: MapCertification[],
   query: string,
-): MapCertification | undefined {
+): MapCertification[] {
   const wanted = query.trim().toLowerCase();
-  if (!wanted) return undefined;
+  if (!wanted) return [];
   const live = [...certifications].sort(
     (a, b) =>
       Number(a.retired) - Number(b.retired) || a.exams.length - b.exams.length,
   );
-  return (
+  const bare = (code: string) => code.toLowerCase().replace(/[\s-]/g, "");
+  const code = bare(wanted.replace(/^exam\s+/, ""));
+  const exact =
     live.find((cert) => cert.slug === wanted) ??
-    live.find((cert) =>
-      cert.exams.some((exam) => exam.code.toLowerCase() === wanted),
-    ) ??
+    live.find((cert) => cert.exams.some((exam) => bare(exam.code) === code)) ??
     live.find(
       (cert) =>
         cert.name.toLowerCase() === wanted ||
         cert.title.toLowerCase() === wanted,
-    ) ??
-    live.find((cert) => cert.title.toLowerCase().includes(wanted))
-  );
+    );
+  if (exact) return [exact];
+  const having = (parts: string[]) => {
+    const named = live.filter((cert) =>
+      parts.every((part) => cert.title.toLowerCase().includes(part)),
+    );
+    const open = named.filter((cert) => !cert.retired);
+    return open.length ? open : named;
+  };
+  const phrase = having([wanted]);
+  return phrase.length ? phrase : having(wanted.split(/\s+/));
 }
+
+/** How many certifications an answer names when a name fits several. */
+const NAMED = 10;
 
 const summary = (cert: MapCertification) => ({
   slug: cert.slug,
@@ -69,7 +84,8 @@ export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
         name: "msfthub_list_certifications",
         description:
           "List the Microsoft certifications on msfthub's Certification Poster, with their tier " +
-          "and exams. Filter by tier or by a word of the name; retired ones are left out unless asked.",
+          "and exams. Filter by tier, by words of the name or by an exam code; retired ones are left " +
+          "out unless asked.",
         inputSchema: {
           type: "object",
           properties: {
@@ -82,7 +98,7 @@ export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
             query: {
               type: "string",
               description:
-                "A word of the certification's name, e.g. 'Azure' or 'Security'",
+                "Words of the certification's name or an exam code, e.g. 'Azure', 'Security' or 'AZ-104'",
             },
             includeRetired: {
               type: "boolean",
@@ -101,9 +117,12 @@ export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
           certifications: certifications
             .filter((cert) => includeRetired === true || !cert.retired)
             .filter((cert) => !tier || cert.tier === tier)
-            .filter((cert) =>
-              words.every((word) => cert.title.toLowerCase().includes(word)),
-            )
+            .filter((cert) => {
+              const text = [cert.title, ...cert.exams.map((exam) => exam.code)]
+                .join(" ")
+                .toLowerCase();
+              return words.every((word) => text.includes(word));
+            })
             .map(summary),
         });
       },
@@ -131,11 +150,28 @@ export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
         },
       },
       handler({ certification }) {
-        const cert = findCertification(certifications, String(certification));
+        const found = matchCertifications(
+          certifications,
+          String(certification),
+        );
+        const [cert] = found;
         if (!cert)
           return notFound(
             `Certification '${certification}' not found. Use msfthub_list_certifications to see them.`,
           );
+        if (found.length > 1) {
+          const names = found
+            .slice(0, NAMED)
+            .map(
+              (item) =>
+                `${item.title} (${item.exams.map((exam) => exam.code).join(", ")})`,
+            )
+            .join("; ");
+          const more = found.length - NAMED;
+          return notFound(
+            `'${certification}' fits several certifications: ${names}${more > 0 ? `; and ${more} more` : ""}. Pass an exam code.`,
+          );
+        }
         return json({
           slug: cert.slug,
           name: cert.title,

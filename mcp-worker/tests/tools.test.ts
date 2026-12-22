@@ -10,7 +10,10 @@ import {
   unwrapActiveCourseVersion,
 } from "../scripts/bundle.ts";
 import { examTools } from "../src/tools/exams.ts";
-import { certificationTools } from "../src/tools/certifications.ts";
+import {
+  certificationTools,
+  matchCertifications,
+} from "../src/tools/certifications.ts";
 import {
   blogTools,
   courseTools,
@@ -490,6 +493,30 @@ describe("certification poster tools", () => {
     );
   });
 
+  test("an exam code in any spelling, and a name that fits several certifications", () => {
+    const slug = (certification: string) =>
+      (parseResult(get!.handler({ certification })) as { slug: string }).slug;
+    for (const spelling of ["AZ-104", "az104", " Exam AZ-104 ", "exam az 104"])
+      assert.equal(slug(spelling), "azure-administrator", spelling);
+    assert.equal(slug("solutions"), "azure-solutions-architect");
+    // a retired one is meant only when no other certification has the words
+    assert.equal(slug("developer"), "azure-developer");
+    const several = get!.handler({ certification: "azure" });
+    assert.equal(several.isError, true);
+    assert.match(
+      several.content[0]!.text,
+      /^'azure' fits several certifications: .*\(AZ-104\); .*\(AZ-305\)\. Pass an exam code\.$/,
+    );
+    assert.doesNotMatch(several.content[0]!.text, /AZ-204/);
+    const byCode = parseResult(list!.handler({ query: "az-305" })) as {
+      certifications: { slug: string }[];
+    };
+    assert.deepEqual(
+      byCode.certifications.map((c) => c.slug),
+      ["azure-solutions-architect"],
+    );
+  });
+
   test("the bundle's certifications come from the hub's map, every next step among them", () => {
     const certifications = buildCertifications();
     const slugs = new Set(certifications.map((c) => c.slug));
@@ -497,6 +524,25 @@ describe("certification poster tools", () => {
     const admin = certifications.find((c) => c.slug === "azure-administrator");
     assert.ok(admin);
     assert.ok(admin.qualifiesToward.includes("azure-solutions-architect"));
+    const meant = (query: string) =>
+      matchCertifications(certifications, query).map((c) => c.slug);
+    // the words of AZ-104's name are in DP-300's too, but only AZ-104 has them as they stand
+    assert.deepEqual(meant("Azure Administrator"), ["azure-administrator"]);
+    assert.ok(meant("Fabric").length > 1);
+    // every certification is found by its slug, its title and its exams' codes (an exam of a combined
+    // certification stands for its own)
+    for (const c of certifications) {
+      assert.deepEqual(meant(c.slug), [c.slug]);
+      assert.deepEqual(meant(c.title), [c.slug]);
+      for (const exam of c.exams) {
+        const [one, ...others] = matchCertifications(certifications, exam.code);
+        assert.equal(others.length, 0);
+        assert.ok(
+          one?.exams.some((e) => e.code === exam.code),
+          exam.code,
+        );
+      }
+    }
     assert.ok(
       admin.exams.every((e) => e.url.startsWith("https://msfthub.com/")),
     );
