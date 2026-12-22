@@ -9,12 +9,15 @@
     --bg: #0a0f1d; --panel: #111830; --panel2: #162040; --line: #26335c; --text: #e6ebff; --muted: #93a0c9;
     --fundamentals: #34d399; --associate: #60a5fa; --expert: #c084fc; --specialty: #fb923c; --business: #2dd4bf;
     --prereq: #fbbf24; --next: #4f9dff; --later: #a78bfa; --replace: #f87171; --topic: #2dd4bf;
+    --bar: 52px; /* the height of the bar, which takes one row or several (script) */
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, "Segoe UI", sans-serif; overflow: hidden; }
   #bar { position: fixed; z-index: 5; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 8px 14px; background: rgba(10,15,29,.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(6px); }
   #bar h1 { font-size: 14px; margin: 0 6px 0 0; white-space: nowrap; }
   #bar input[type=search] { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; width: 230px; }
+  /* on a phone the bar is one row to swipe through: its rows would take half the screen */
+  @media (max-width: 640px) { #bar { flex-wrap: nowrap; overflow-x: auto; } #bar > * { flex: none; } #types { display: flex; } }
   .chip { display: inline-flex; gap: 6px; align-items: center; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; user-select: none; white-space: nowrap; }
   .chip input { margin: 0; accent-color: currentColor; }
   .chip svg { width: 28px; height: 10px; flex: none; }
@@ -24,7 +27,7 @@
   label.slider { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
   #stage { position: fixed; inset: 0; top: 0; cursor: grab; user-select: none; -webkit-user-select: none; }
   #stage.drag { cursor: grabbing; }
-  svg#poster { width: 100%; height: 100%; display: block; }
+  svg#poster { width: 100%; height: 100%; display: block; touch-action: none; }
   .band { fill: #0e1530; } .band.alt { fill: #0b1228; }
   .colhead { fill: var(--text); font-weight: 700; font-size: 32px; }
   .rowlabel { fill: var(--muted); font-size: 13px; font-weight: 600; }
@@ -74,16 +77,16 @@
   #tip { position: fixed; z-index: 9; pointer-events: none; max-width: 380px; background: #0c1330; border: 1px solid #3b4d8f; border-radius: 10px; padding: 9px 12px; display: none; box-shadow: 0 10px 40px #000a; }
   #tip b { display: block; margin-bottom: 3px; }
   #tip small { color: var(--muted); }
-  #panel { position: fixed; z-index: 6; top: 52px; right: 0; bottom: 0; width: 470px; max-width: 94vw; background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; padding: 14px 16px 40px; transform: translateX(100%); transition: transform .18s; }
+  #panel { position: fixed; z-index: 6; top: var(--bar); right: 0; bottom: 0; width: 470px; max-width: 94vw; background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; padding: 14px 16px 40px; transform: translateX(100%); transition: transform .18s; }
   #panel.open { transform: none; }
-  #panel h2 { margin: 2px 0 6px; font-size: 18px; line-height: 1.25; }
+  #panel h2 { margin: 2px 22px 6px 0; font-size: 18px; line-height: 1.25; }
   #panel h3 { margin: 18px 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
   #panel a { color: #8db8ff; text-decoration: none; } #panel a:hover { text-decoration: underline; }
   #panel details { margin: 6px 0; border: 1px solid var(--line); border-radius: 10px; background: #0e1630; }
   #panel details > summary { cursor: pointer; padding: 8px 10px; font-weight: 650; }
   #panel details > div { padding: 2px 12px 10px; }
   #panel details details { background: #0b1228; }
-  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 6px 0; }
   .pillgroup { margin: 8px 0 2px; }
   .pilllabel { display: block; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #8b97c2); margin-bottom: 3px; }
   .tag.prod { border-color: #2f5d8f; background: #0f2540; color: #bcdcff; }
@@ -111,7 +114,7 @@
   <label class="slider" title="Topic links join two certifications whose Study Guide Courses pick the same Learn pages">Topic links: at least <input id="minTopic" type="range" min="6" max="150" value="30" /><b id="minTopicV">30</b> shared pages</label>
   <label class="chip" id="onlyChip" title="With a tile selected, hide every line except that tile's own. With nothing selected, all lines show."><input type="checkbox" id="only" /> Only the selected tile's lines</label>
   <label class="chip" id="fullChip" title="Show everything: the prerequisite lines, the exam-page details and the extra card information that the default view leaves out"><input type="checkbox" id="full" /> Full mode</label>
-  <span class="chip" id="retChip"><input type="checkbox" id="showRetired" checked /> Show retired</span>
+  <label class="chip" id="retChip"><input type="checkbox" id="showRetired" checked /> Show retired</label>
   <button class="btn" id="fit">Fit</button><button class="btn" id="zin">+</button><button class="btn" id="zout">−</button>
   <span id="count"></span>
 </div>
@@ -389,20 +392,28 @@ for (const e of edges) {
       (e.mutual && adviceLine(e, false) ? `<div style="color:#fbbf24;margin:3px 0">The other way, from ${esc(B.name)}: ${esc(adviceLine(e, false))}</div>` : "") +
       (e.review ? `<div class="muted" style="color:#fbbf24">To review: ${esc(e.review)}.</div>` : "") +
       [...new Set(e.labels)].map((l) => `<div>${esc(l)}</div>`).join("") + [...new Set(e.summaries)].map((s) => `<div class="muted" style="margin-top:4px">${esc(s.replace(/:\s*$/, "."))}</div>`).join("");
-    tip.style.display = "block"; move(ev); highlightEdge(e, true);
+    tip.style.display = "block"; move(ev); e.el.classList.add("hot");
   });
   hit.addEventListener("pointermove", move);
-  hit.addEventListener("pointerleave", () => { tip.style.display = "none"; highlightEdge(e, false); });
+  hit.addEventListener("pointerleave", () => { tip.style.display = "none"; refresh(); });
 }
-function move(ev) { tip.style.left = Math.min(innerWidth - 400, ev.clientX + 14) + "px"; tip.style.top = Math.min(innerHeight - 160, ev.clientY + 14) + "px"; }
+// Below the pointer, above it where there is no room, and always inside the window.
+function move(ev) {
+  const w = tip.offsetWidth, h = tip.offsetHeight, below = ev.clientY + 14, above = ev.clientY - 14 - h;
+  const top = below + h + 8 <= innerHeight ? below : above >= 8 ? above : innerHeight - h - 8;
+  tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, ev.clientX + 14)) + "px";
+  tip.style.top = Math.max(8, top) + "px";
+}
 const visible = (e) => state.on[e.type] && (e.type !== "topic" || (e.weight ?? 0) >= state.minTopic) && (state.retired || (!byId.get(e.from).retired && !byId.get(e.to).retired));
 const adj = new Map(M.nodes.map((n) => [n.id, []]));
 for (const e of edges) { adj.get(e.from)?.push(e); adj.get(e.to)?.push(e); }
-function highlightEdge(e, on) { if (on) e.el.classList.add("hot"); else e.el.classList.remove("hot"); }
 
 // ── drawing state: visibility, search, hover/selection ───────────────────────────────────────
-const hay = (n) => [n.title, n.name, n.exams.join(" "), n.earlierExams.join(" "), (n.roles ?? []).join(" "), (n.products ?? []).join(" "), n.focus ?? ""].join(" ").toLowerCase();
+const codesOf = (n) => [...n.exams, ...n.earlierExams];
+const hay = (n) => [n.title, n.name, ...codesOf(n), ...codesOf(n).map((c) => c.replace("-", "")), (n.roles ?? []).join(" "), (n.products ?? []).join(" "), n.focus ?? ""].join(" ").toLowerCase();
 const hayCache = new Map(M.nodes.map((n) => [n.id, hay(n)]));
+// What Enter opens: the certification of the exam code typed, then a name with these words, then any other match, retired ones last.
+const matchRank = (n, q) => (codesOf(n).some((c) => c.replace("-", "").toLowerCase() === q.replace(/[-\s]/g, "")) ? 0 : n.name.toLowerCase().includes(q) ? 1 : 2) + (n.retired ? 0.5 : 0);
 function refresh() {
   // "Only the selected tile's lines": while a tile is selected, every other line is hidden and hovering another tile changes nothing.
   const only = state.only && !!state.sel;
@@ -410,7 +421,7 @@ function refresh() {
   const near = new Set();
   if (focus) { near.add(focus); for (const e of adj.get(focus) ?? []) if (visible(e)) { near.add(e.from); near.add(e.to); } }
   const q = state.q.trim().toLowerCase();
-  const matches = q ? new Set(M.nodes.filter((n) => q.split(/\s+/).every((t) => hayCache.get(n.id).includes(t))).map((n) => n.id)) : null;
+  const matches = q ? new Set(M.nodes.filter((n) => (state.retired || !n.retired) && q.split(/\s+/).every((t) => hayCache.get(n.id).includes(t))).map((n) => n.id)) : null;
   let shown = 0;
   for (const e of edges) {
     const vis = visible(e) && (!only || e.from === state.sel || e.to === state.sel);
@@ -455,9 +466,10 @@ $("#full").addEventListener("change", (ev) => {
   location.reload();
 });
 if (FULL) document.body.insertAdjacentHTML("beforeend", `<div id="legend"><b>How to read it</b><br />Fundamentals at the top, then Associate, Expert, Specialty and Business, one column per solution area. Hover a certification to light up its connections; click it for everything the hub knows. Hover a line for why it is there. Full mode is on: every card, line and panel section is shown.</div>`);
-$("#showRetired").addEventListener("change", (ev) => { state.retired = ev.target.checked; refresh(); });
+const showRetired = (on) => { state.retired = $("#showRetired").checked = on; $("#retChip").classList.toggle("off", !on); };
+$("#showRetired").addEventListener("change", (ev) => { showRetired(ev.target.checked); if (!state.retired && byId.get(state.sel)?.retired) select(null); else refresh(); });
 $("#q").addEventListener("input", (ev) => { state.q = ev.target.value; refresh(); });
-$("#q").addEventListener("keydown", (ev) => { if (ev.key === "Enter") { const m = refresh(); const first = m && [...m][0]; if (first) { select(first); centerOn(first); } } });
+$("#q").addEventListener("keydown", (ev) => { if (ev.key === "Enter") { const q = state.q.trim().toLowerCase(); const first = [...(refresh() ?? [])].sort((a, b) => matchRank(byId.get(a), q) - matchRank(byId.get(b), q))[0]; if (first) { select(first); centerOn(first); } } });
 nodeEls.forEach((el, id) => {
   el.addEventListener("pointerenter", () => { state.hover = id; refresh(); });
   el.addEventListener("pointerleave", () => { state.hover = null; refresh(); });
@@ -466,18 +478,40 @@ nodeEls.forEach((el, id) => {
 
 // ── pan and zoom ──────────────────────────────────────────────────────────────────────────────
 let view = { x: 0, y: 0, k: 1 };
+let fitted = true; // the whole diagram is in view: it stays so when the window or the bar changes its size
+const bar = $("#bar"), barH = () => bar.offsetHeight;
 const apply = () => { world.setAttribute("transform", `translate(${view.x},${view.y}) scale(${view.k})`); svg.classList.toggle("z-hi", view.k >= ZOOM_CARD); };
-function fit() { const r = svg.getBoundingClientRect(); const k = Math.min(r.width / WIDTH, (r.height - 60) / HEIGHT); view = { k, x: (r.width - WIDTH * k) / 2, y: 52 + (r.height - 52 - HEIGHT * k) / 2 }; apply(); }
-function zoomAt(f, cx, cy) { const k = Math.max(.04, Math.min(4, view.k * f)); view.x = cx - ((cx - view.x) / view.k) * k; view.y = cy - ((cy - view.y) / view.k) * k; view.k = k; apply(); }
-function centerOn(id) { const p = pos.get(id); const r = svg.getBoundingClientRect(); const k = Math.max(view.k, .85); view.k = k; const panelW = $("#panel").classList.contains("open") ? 470 : 0; view.x = (r.width - panelW) / 2 - (p.x + p.w / 2) * k; view.y = r.height / 2 - (p.y + p.h / 2) * k; apply(); }
-svg.addEventListener("wheel", (ev) => { ev.preventDefault(); zoomAt(ev.deltaY < 0 ? 1.12 : 1 / 1.12, ev.clientX, ev.clientY); }, { passive: false });
-let drag = null;
+function fit() { const r = svg.getBoundingClientRect(), top = barH(), k = Math.min(r.width / WIDTH, (r.height - top) / HEIGHT); view = { k, x: (r.width - WIDTH * k) / 2, y: top + (r.height - top - HEIGHT * k) / 2 }; fitted = true; apply(); }
+function zoomAt(f, cx, cy) { const k = Math.max(.04, Math.min(4, view.k * f)); view.x = cx - ((cx - view.x) / view.k) * k; view.y = cy - ((cy - view.y) / view.k) * k; view.k = k; fitted = false; apply(); }
+function centerOn(id) { const p = pos.get(id); const r = svg.getBoundingClientRect(); const k = Math.max(view.k, .85); view.k = k; const over = $("#panel").classList.contains("open") ? $("#panel").offsetWidth : 0, panelW = over > r.width / 2 ? 0 : over; view.x = (r.width - panelW) / 2 - (p.x + p.w / 2) * k; view.y = (r.height + barH()) / 2 - (p.y + p.h / 2) * k; fitted = false; apply(); }
+// A notch of a wheel is one step; a touchpad sends many small moves (a pinch with ctrlKey), a sideways one is no zoom.
+svg.addEventListener("wheel", (ev) => { ev.preventDefault(); const dy = ev.deltaY * (ev.deltaMode ? 33 : 1) * (ev.ctrlKey ? 10 : 1); if (dy) zoomAt(1.12 ** (-Math.max(-100, Math.min(100, dy)) / 100), ev.clientX, ev.clientY); }, { passive: false });
 svg.addEventListener("selectstart", (ev) => ev.preventDefault());
-svg.addEventListener("pointerdown", (ev) => { if (ev.target.closest(".node") || ev.target.closest(".hit")) return; drag = { x: ev.clientX, y: ev.clientY, vx: view.x, vy: view.y, moved: false }; svg.setPointerCapture(ev.pointerId); $("#stage").classList.add("drag"); });
-svg.addEventListener("pointermove", (ev) => { if (!drag) return; const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true; view.x = drag.vx + dx; view.y = drag.vy + dy; apply(); });
-svg.addEventListener("pointerup", () => { if (drag && !drag.moved) select(null); drag = null; $("#stage").classList.remove("drag"); });
+// One pointer moves the diagram, from a tile as well (a press that does not move still opens the tile); two fingers zoom it.
+const down = new Map();
+let from = null, moved = false;
+const grip = () => { const [a, b = a] = [...down.values()]; return a && { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) }; };
+const letGo = (ev) => { if (!down.delete(ev.pointerId)) return; from = grip(); if (!down.size) $("#stage").classList.remove("drag"); };
+svg.addEventListener("pointerdown", (ev) => { if (ev.button) return; if (!down.size) moved = false; down.set(ev.pointerId, { x: ev.clientX, y: ev.clientY }); from = grip(); });
+svg.addEventListener("pointermove", (ev) => {
+  if (!down.has(ev.pointerId)) return;
+  if (ev.pointerType === "mouse" && !ev.buttons) return letGo(ev); // released outside the window
+  down.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+  const to = grip();
+  if (!moved && Math.abs(to.x - from.x) + Math.abs(to.y - from.y) + Math.abs(to.d - from.d) <= 3) return;
+  moved = true; $("#stage").classList.add("drag"); svg.setPointerCapture(ev.pointerId); tip.style.display = "none";
+  view.x += to.x - from.x; view.y += to.y - from.y; fitted = false;
+  if (to.d && from.d) zoomAt(to.d / from.d, to.x, to.y); else apply();
+  from = to;
+});
+svg.addEventListener("pointerup", letGo);
+svg.addEventListener("pointercancel", letGo);
+svg.addEventListener("click", (ev) => { if (!moved) return; moved = false; ev.stopPropagation(); ev.preventDefault(); }, true);
+svg.addEventListener("click", (ev) => { if (!ev.target.closest(".hit")) select(null); });
 $("#fit").onclick = fit; $("#zin").onclick = () => zoomAt(1.3, innerWidth / 2, innerHeight / 2); $("#zout").onclick = () => zoomAt(1 / 1.3, innerWidth / 2, innerHeight / 2);
-addEventListener("resize", () => { if (!state.sel) fit(); });
+const onSize = () => { document.documentElement.style.setProperty("--bar", `${barH()}px`); if (fitted) fit(); };
+addEventListener("resize", onSize);
+new ResizeObserver(onSize).observe(bar);
 
 // ── the detail panel ──────────────────────────────────────────────────────────────────────────
 const panel = $("#panel"), detail = $("#detail");
@@ -486,6 +520,7 @@ const panel = $("#panel"), detail = $("#detail");
 $("#close").onclick = () => panel.classList.remove("open");
 addEventListener("keydown", (ev) => { if (ev.key === "Escape") select(null); });
 function select(id) {
+  if (byId.get(id)?.retired && !state.retired) showRetired(true); // a link of the panel leads to a hidden tile
   state.sel = id; refresh();
   if (!id) { panel.classList.remove("open"); return; }
   detail.innerHTML = renderNode(byId.get(id)); panel.classList.add("open"); panel.scrollTop = 0;

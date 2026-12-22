@@ -1,5 +1,5 @@
 // Builds the model (build-model.mjs) and writes the one-file diagram, mega-diagram.html, into
-// MEGA_DIAGRAM_OUT (an absolute path, default: this folder; gitignored).
+// MEGA_DIAGRAM_OUT (an absolute path, default: this folder, where the page is committed).
 //   node tools/mega-diagram/build.mjs
 import fs from "node:fs";
 import path from "node:path";
