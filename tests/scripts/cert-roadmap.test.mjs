@@ -2307,7 +2307,7 @@ test("the first question chooses between one certification and a learning plan",
   );
 });
 
-test("the short route asks for one answer at a time and always ends in one certification", () => {
+test("the short route asks for one answer at a time and always ends in one certification, or the list of Office exams", () => {
   const live = new Set(examCodesOf(roadmap));
   const paths = [];
   const walk = (id, depth) => {
@@ -2322,6 +2322,17 @@ test("the short route asks for one answer at a time and always ends in one certi
     if (!result.single) {
       // where a path ends, or a retired exam without a successor
       assert.ok(result.exams.length === 0 && result.link, id);
+      return;
+    }
+    if (result.list) {
+      // the Office apps: the three Associate exams to choose from, and no other list
+      assert.equal(id, "r-one-office");
+      assert.deepEqual(
+        result.exams.map((exam) => exam.code),
+        ["MO-110", "MO-210", "MO-310"],
+      );
+      for (const exam of result.exams) assert.ok(live.has(exam.code));
+      assert.equal(result.next.to, "business-focus");
       return;
     }
     assert.equal(result.exams.length, 1, id);
@@ -2339,6 +2350,13 @@ test("the short route asks for one answer at a time and always ends in one certi
     if (group) assert.match(id, /^r-one-new-/, `${id} skips a prerequisite`);
   };
   walk("one-start", 1);
+  assert.equal(
+    fullRoadmap.steps["one-business-focus"].answers.filter((answer) =>
+      /Word|Excel|PowerPoint/.test(answer.label),
+    ).length,
+    1,
+    "one answer for the Office apps",
+  );
   // the goal, then at most 5 questions
   assert.ok(Math.max(...paths) <= 6, `${Math.max(...paths)} questions`);
 });

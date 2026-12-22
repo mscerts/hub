@@ -133,6 +133,17 @@
           }
         ]
       }
+    },
+    "lists": {
+      "business-focus": {
+        "id": "r-one-office",
+        "label": "I want to certify my Word, Excel or PowerPoint skills",
+        "replaces": ["r-office-word", "r-office-excel", "r-office-powerpoint"],
+        "title": "Microsoft Office Specialist: Associate exams",
+        "summary": "Pick the app you use: MO-110 for Word, MO-210 for Excel or MO-310 for PowerPoint. Each exam earns a certification of its own, and none of them has to come first. The exams are performance-based: you complete projects in the live app, and Certiport delivers them.",
+        "exams": ["MO-110", "MO-210", "MO-310"],
+        "next": "Build a learning plan with the Expert exams"
+      }
     }
   },
   "steps": {

@@ -1,5 +1,5 @@
 // The short route of the Certification Roadmap: one answer per question, ending in exactly one certification to
-// take next. Nothing of it is written twice. Its questions are single-choice copies of the learning plan's
+// take next (the Office apps list their three Associate exams instead). Nothing of it is written twice. Its questions are single-choice copies of the learning plan's
 // questions, its results are picked from the plan's results, and for someone who holds a certification both come
 // from the relationships (cert-relations.json, as `nextSteps`). What cannot be derived is in the
 // `oneCertification` block of src/data_files/cert-roadmap.json: the first question, the wording of a question
@@ -160,6 +160,19 @@ export function withOneCertification(plan, config, { titles, experts }) {
     return `one-after-${key}`;
   };
 
+  /** A result that lists a few exams to choose from, in place of the answers it `replaces` (the Office apps). */
+  const listOf = (list, id) => {
+    results[list.id] = {
+      title: list.title,
+      summary: list.summary,
+      single: true,
+      list: true,
+      exams: list.exams.map((code) => ({ code, role: "start" })),
+      next: { label: list.next, to: id },
+    };
+    return list.id;
+  };
+
   const copied = new Set();
   const copy = (id, replacing) => {
     const target = oneStepId(id);
@@ -167,6 +180,7 @@ export function withOneCertification(plan, config, { titles, experts }) {
     copied.add(id);
     const step = plan.steps[id];
     const wording = config.questions?.[id] ?? {};
+    const list = config.lists?.[id];
     const help = "help" in wording ? wording.help : step.help;
     const lead = (next) =>
       next in plan.steps
@@ -187,8 +201,12 @@ export function withOneCertification(plan, config, { titles, experts }) {
     };
     steps[target].answers = [
       ...step.answers
-        .filter((answer) => !answer.exclusive)
+        .filter(
+          (answer) =>
+            !answer.exclusive && !list?.replaces.includes(answer.next),
+        )
         .map((answer) => ({ label: answer.label, next: lead(answer.next) })),
+      ...(list ? [{ label: list.label, next: listOf(list, id) }] : []),
       ...(wording.unsure
         ? [{ label: UNSURE_LABEL, next: pickOf(wording.unsure, false) }]
         : []),

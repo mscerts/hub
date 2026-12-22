@@ -33,7 +33,7 @@ import { UNSURE_LABEL, withOneCertification } from "./cert-roadmap-one.mjs";
  * @typedef {{ label: string, next: string, exclusive?: boolean }} RoadmapAnswer
  * @typedef {{ question: string, help?: string, multi?: boolean, one?: boolean, answers: RoadmapAnswer[] }} RoadmapStep
  * @typedef {{ code: string, role: "start" | "optional", level?: number }} RoadmapExam
- * @typedef {{ title: string, summary: string, single?: boolean, heldExam?: string, exams: RoadmapExam[], ordered?: boolean, next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
+ * @typedef {{ title: string, summary: string, single?: boolean, list?: boolean, heldExam?: string, exams: RoadmapExam[], ordered?: boolean, next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
  * @typedef {{ exam: string, text: string, interest?: string, first?: { exams: string[], any: boolean, firm: boolean, text: string } }} RoadmapStepNote
  * @typedef {{ label: string, level?: number, summary?: string, exams: string[], steps?: RoadmapStepNote[] }} RoadmapNextStage
  * @typedef {{ label?: string, level?: number, summary: string, exams: string[], steps?: RoadmapStepNote[], after?: RoadmapNextStage[], to?: { label: string, step: string } }} RoadmapExamNext
@@ -446,11 +446,14 @@ export function roadmapProblems(roadmap) {
         `Result "${id}": the link "${result.link.href}" is not an https address or a lowercase /certs/ path with a trailing slash`,
       );
     // the button of a one-certification result leads to the plan's result, any other to a question
-    if (result.next && !(result.next.to in (result.single ? results : steps)))
+    if (
+      result.next &&
+      !(result.next.to in (result.single && !result.list ? results : steps))
+    )
       problems.push(
-        `Result "${id}": "${result.next.to}" is not a ${result.single ? "result" : "step"}`,
+        `Result "${id}": "${result.next.to}" is not a ${result.single && !result.list ? "result" : "step"}`,
       );
-    if (result.single && result.exams.length !== 1)
+    if (result.single && !result.list && result.exams.length !== 1)
       problems.push(`Result "${id}" must name exactly one certification`);
   }
   for (const [code, entry] of Object.entries(roadmap.nextSteps ?? {})) {

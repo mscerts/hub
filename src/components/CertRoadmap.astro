@@ -312,7 +312,11 @@ const notesOf = (
         aria-labelledby={`${idOf(id)}-title`}
       >
         <p class="roadmap-kicker roadmap-kicker--result">
-          {result.single ? "Your next certification" : "Your roadmap"}
+          {result.list
+            ? "Choose your next certification"
+            : result.single
+              ? "Your next certification"
+              : "Your roadmap"}
         </p>
         <h2 class="roadmap-heading" tabindex="-1">
           <span id={`${idOf(id)}-title`}>{result.title}</span>
