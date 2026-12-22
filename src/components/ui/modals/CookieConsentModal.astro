@@ -4,11 +4,11 @@
 ---
 
 <div id="cookie-consent-modal" class="cookie-consent-modal hidden">
-  <!-- Backdrop -->
-  <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 transition-opacity duration-300" id="consent-backdrop"></div>
+  <!-- Backdrop. Above everything else on a page: the banner that opens it and the full-screen certification poster are at 60. -->
+  <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[70] transition-opacity duration-300" id="consent-backdrop"></div>
   
   <!-- Modal -->
-  <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="fixed inset-0 z-[70] flex items-center justify-center p-4">
     <div
       class="bg-[#dfe7ed] dark:bg-neutral-800 rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-neutral-200 dark:border-neutral-700"
       role="dialog"
