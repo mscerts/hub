@@ -1054,6 +1054,17 @@ test("the help of the held-certification planner names answers and prerequisites
     );
     assert.ok(!recommended.has(code), `${code} is an exam of the roadmap`);
   }
+  // and the other way round: a retired exam is either named in the help or, when its certification goes
+  // on with another exam (AZ-800 and AZ-801 with AZ-802), next to that exam in a checklist
+  const heldLabels = Object.entries(roadmap.steps)
+    .filter(([id]) => id.startsWith("certified-"))
+    .flatMap(([, step]) => step.answers.map((answer) => answer.label));
+  for (const code of retiredLabels.join(" ").match(/\b[A-Z]{2}-\d{3}\b/g))
+    assert.notEqual(
+      named.includes(code),
+      heldLabels.some((label) => label.includes(code)),
+      `${code} has to be either in the help of certified-next or in the label of the exam that replaced it, not both`,
+    );
   const quoted = /"([^"]+)"/.exec(help)?.[1];
   const goal = roadmap.steps["certified-goal"].answers.find(
     (answer) => answer.label === quoted,

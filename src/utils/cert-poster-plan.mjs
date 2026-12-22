@@ -1169,6 +1169,16 @@ const fold = (line) => {
 };
 
 /**
+ * Why the Download menu has no next steps to include: nothing planned or earned yet, the "Show next
+ * steps" switch is off, or nothing follows that is not planned or earned already.
+ * @param {{ planned: boolean, shown: boolean }} state
+ */
+export function emptyNextStepsText({ planned, shown }) {
+  if (!planned) return "(none to suggest yet)";
+  return shown ? "(nothing left to suggest)" : '("Show next steps" is off)';
+}
+
+/**
  * A calendar file (iCalendar, RFC 5545) with an all-day event on the target date of each exam that
  * has one, for any calendar app.
  * @param {{ code: string, name?: string, date: string, href?: string }[]} exams

@@ -26,6 +26,7 @@ import {
   roundedPath,
   routePoints,
   vouchersForPlan,
+  emptyNextStepsText,
 } from "@utils/cert-poster-plan.mjs";
 
 type PlanCert = {
@@ -3994,6 +3995,14 @@ a { color: inherit; }
         ?.querySelector<HTMLElement>(`[data-part-empty="${value}"]`)
         ?.toggleAttribute("hidden", has[value]);
     }
+    const emptyNext = download?.querySelector<HTMLElement>(
+      '[data-part-empty="next"]',
+    );
+    if (emptyNext)
+      emptyNext.textContent = emptyNextStepsText({
+        planned: draft.plan.size > 0 || draft.held.size > 0,
+        shown: showNext.checked,
+      });
     const parts = chosenParts();
     const none = !parts.poster && !parts.plan && !parts.next;
     download

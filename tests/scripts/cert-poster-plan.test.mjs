@@ -37,6 +37,7 @@ import {
   stepContext,
   undoMessage,
   vouchersForPlan,
+  emptyNextStepsText,
 } from "../../src/utils/cert-poster-plan.mjs";
 import { loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
 
@@ -1396,4 +1397,13 @@ test("a section's stages from level 3 on fold into More options, unless nothing 
   assert.equal(open.more.length, 0);
   assert.equal(open.open.length, 2);
   assert.equal(open.count, 0);
+});
+
+test("the Download menu says why there are no next steps to include", () => {
+  const text = (planned, shown) => emptyNextStepsText({ planned, shown });
+  assert.equal(text(false, true), "(none to suggest yet)");
+  assert.equal(text(false, false), "(none to suggest yet)");
+  // the steps exist but the visitor switched them off
+  assert.equal(text(true, false), '("Show next steps" is off)');
+  assert.equal(text(true, true), "(nothing left to suggest)");
 });

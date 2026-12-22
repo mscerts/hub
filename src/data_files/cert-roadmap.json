@@ -437,7 +437,7 @@
     "certified-next": {
       "question": "Which exam areas do you hold certifications in?",
       "multi": true,
-      "help": "Select every area where you hold an active certification; you can combine areas. For a certification Microsoft has retired or is retiring (AZ-204, AZ-400, AZ-500, AI-102, DP-100, PL-200, MB-330), go back and choose \"Replace an exam that is retiring or retired\" to see its successor.",
+      "help": "Select every area where you hold an active certification; you can combine areas. A certification that continues under a new exam is listed by the new exam, with the old code next to it. For a certification Microsoft has retired or is retiring (AZ-204, AZ-400, AZ-500, AI-102, DP-100, DP-203, SC-400, MS-102, MS-900, PL-200, PL-500, PL-600, MB-240, MB-280, MB-330, MB-910, MB-920), go back and choose \"Replace an exam that is retiring or retired\" to see its successor.",
       "answers": [
         {
           "label": "Azure infrastructure, hybrid & DevOps (AZ)",
@@ -510,7 +510,7 @@
           "next": "r-next-az-700"
         },
         {
-          "label": "AZ-802 (Windows Server Administrator)",
+          "label": "AZ-802 (Windows Server Administrator, or AZ-800 and AZ-801)",
           "next": "r-next-az-802"
         },
         {
