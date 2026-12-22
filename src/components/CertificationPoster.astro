@@ -3515,6 +3515,10 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     .cert-draft :global(button:not(.cert-area-chip):not(.cert-next-add)) {
       min-height: 2.25rem;
     }
+    /* A button in a sentence keeps that size to the touch without pushing the lines (1rem) apart. */
+    .cert-draft [data-advanced-on] {
+      margin-block: -0.625rem;
+    }
     .cert-plan-paths :global(.cert-plan-move button) {
       width: 2.5rem;
       height: 2.5rem;
