@@ -95,11 +95,15 @@ export function isExamStatusVisible(status, today = new Date()) {
 
 /**
  * examStatuses as the site shows them: expired and invalid NEW entries left
- * out, and `since` dropped, so a badge is just { text, variant }.
+ * out, and `since` dropped, so a badge is just { text, variant }. `statuses`
+ * is only given by the tests, whose examples must not change with the file.
  */
-export function visibleExamStatuses(today = new Date()) {
+export function visibleExamStatuses(
+  today = new Date(),
+  statuses = examStatuses,
+) {
   return Object.fromEntries(
-    Object.entries(examStatuses).map(([area, exams]) => [
+    Object.entries(statuses).map(([area, exams]) => [
       area,
       Object.fromEntries(
         Object.entries(exams)
@@ -125,22 +129,29 @@ export const RETIRED_LISTED_DAYS = 90;
  * (YYYY-MM-DD) of its retiring-exams.json entry; a RETIRED exam without a real
  * date there, or whose date is still ahead, is left out of the list (the
  * Retiring Exam Monitor reports a RETIRED badge without a tracker entry).
+ * `statuses` as in visibleExamStatuses.
  */
-export function recentExamStatuses(retirementDates, today = new Date()) {
+export function recentExamStatuses(
+  retirementDates,
+  today = new Date(),
+  statuses = examStatuses,
+) {
   const now = todayDay(today);
   return Object.fromEntries(
-    Object.entries(visibleExamStatuses(today)).map(([area, exams]) => [
-      area,
-      Object.fromEntries(
-        Object.entries(exams).filter(([code, status]) => {
-          if (status.text !== "RETIRED") return true;
-          const retired = utcDay(retirementDates?.[code]);
-          if (retired === null) return false;
-          const age = Math.round((now - retired) / DAY_MS);
-          return age >= 0 && age < RETIRED_LISTED_DAYS;
-        }),
-      ),
-    ]),
+    Object.entries(visibleExamStatuses(today, statuses)).map(
+      ([area, exams]) => [
+        area,
+        Object.fromEntries(
+          Object.entries(exams).filter(([code, status]) => {
+            if (status.text !== "RETIRED") return true;
+            const retired = utcDay(retirementDates?.[code]);
+            if (retired === null) return false;
+            const age = Math.round((now - retired) / DAY_MS);
+            return age >= 0 && age < RETIRED_LISTED_DAYS;
+          }),
+        ),
+      ],
+    ),
   );
 }
 
