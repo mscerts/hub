@@ -1,56 +1,656 @@
 {
-  "lastRun": "2026-12-16",
+  "lastRun": "2026-12-22",
   "lastMode": "changes",
   "lastFullAudit": "2026-12-02",
   "learnsync": {
-    "sha": "bc64e1709a7196280e85518fb4e12d6b59845782",
-    "learnGeneratedAt": "2026-12-15T03:44:31.655Z",
-    "docsGeneratedAt": "2026-12-15T04:16:22.049Z"
+    "sha": "f75ef09acdd4e57ec9a668f16b1d004f0f205903",
+    "learnGeneratedAt": "2026-12-21T16:55:18.375Z",
+    "docsGeneratedAt": "2026-12-21T17:34:08.338Z"
   },
   "open": {
-    "https://learn.microsoft.com/microsoft-365/admin/manage/apps/visibility-monitoring": {
-      "firstSeen": "2026-12-16",
-      "issue": 250,
-      "lastSeen": "2026-12-16",
+    "https://learn.microsoft.com/microsoft-365/admin/manage/agent-map": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
       "kind": "moved",
-      "reason": "moved to /copilot/managed-runtime/admin/apps/visibility-monitoring; first recorded 2026-12-11, last verified 2026-12-11"
+      "reason": "moved to /microsoft-agent-365/admin/agent-map; first recorded 2026-12-21, last verified 2026-12-21"
     },
-    "https://learn.microsoft.com/dynamics365/customer-service/administer/admin-km-agent": {
-      "firstSeen": "2026-12-16",
-      "issue": 250,
-      "lastSeen": "2026-12-16",
+    "https://learn.microsoft.com/dynamics365/sales/edit-sales-opportunity-agent-settings": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
       "kind": "broken",
-      "reason": "/dynamics365/customer-service/administer/admin-km-agent was removed [retired]; first recorded 2026-12-11, last verified 2026-12-11"
+      "reason": "/dynamics365/sales/edit-sales-opportunity-agent-settings was removed [gone]; first recorded 2026-12-21, last verified 2026-12-21"
     },
-    "https://learn.microsoft.com/microsoft-365/admin/manage/apps": {
-      "firstSeen": "2026-12-16",
-      "issue": 250,
-      "lastSeen": "2026-12-16",
+    "https://learn.microsoft.com/dynamics365/customer-service/administer/presence-custom-presence": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
       "kind": "moved",
-      "reason": "moved to /copilot/managed-runtime/admin/apps; first recorded 2026-12-11, last verified 2026-12-11"
+      "reason": "moved to /dynamics365/contact-center/administer/manage-presence; first recorded 2026-12-17, last verified 2026-12-17"
     },
-    "https://learn.microsoft.com/microsoft-365/admin/manage/apps/roles-responsibilities": {
-      "firstSeen": "2026-12-16",
-      "issue": 250,
-      "lastSeen": "2026-12-16",
+    "https://learn.microsoft.com/microsoft-365/admin/manage/plan-for-change-management": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
       "kind": "moved",
-      "reason": "moved to /copilot/managed-runtime/admin/apps/roles-responsibilities; first recorded 2026-12-11, last verified 2026-12-11"
+      "reason": "moved to /microsoft-365/change-management/plan-for-change-management; first recorded 2026-12-21, last verified 2026-12-21"
     },
-    "https://learn.microsoft.com/training/modules/evaluate-strategies-for-migrating-to-azure-sql": {
-      "firstSeen": "2026-12-16",
-      "issue": 250,
-      "lastSeen": "2026-12-16",
+    "https://learn.microsoft.com/microsoft-365/admin/admin-overview/admin-center-overview": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/admin-center/admin-center-overview; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/get-help-with-domains/remove-a-domain": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/domains/remove-a-domain; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/setup/add-domain": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/domains/add-domain; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/domains/create-dns-records-at-any-dns-hosting-provider; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/get-help-with-domains/information-for-dns-records": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/domains/information-for-dns-records; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/setup/add-or-replace-your-onmicrosoftcom-domain": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/domains/add-or-replace-your-onmicrosoftcom-domain; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/external-domain-name-system-records": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/networking/external-domain-name-system-records; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/dns/update-dns-records-to-retain-current-hosting-provider": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/domains/update-dns-records-to-retain-current-hosting-provider; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/get-help-with-domains/buy-a-domain-name": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/domains/buy-a-domain-name; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/get-help-with-domains/find-and-fix-issues": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/domains/find-and-fix-issues; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/get-help-with-domains/find-your-domain-registrar": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/domains/find-your-domain-registrar; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/misc/become-the-admin": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/become-the-admin; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/misc/remove-a-domain-from-another-account": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/domains/remove-a-domain-from-another-account; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/setup/domains-faq": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/domains/domains-faq; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/manage/idle-session-timeout-web-apps": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/security/idle-session-timeout-web-apps; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/commerce/licenses/buy-licenses": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/commerce/buy-licenses; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/commerce/licenses/subscriptions-and-licenses": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/commerce/subscriptions-and-licenses; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/office-365-network-mac-perf-insights": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/networking/office-365-network-mac-perf-insights; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/office-365-network-mac-perf-overview": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/networking/office-365-network-mac-perf-overview; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/office-365-network-mac-perf-connection-blockers": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/networking/office-365-network-mac-perf-connection-blockers; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/assessing-network-connectivity": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/networking/assessing-network-connectivity; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/manage/message-center": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/change-management/message-center; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-4": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/remove-former-employee-step-4; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/add-users": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/add-users; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/change-a-user-name-and-email-address": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/change-a-user-name-and-email-address; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/change-user-profile-photos": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/change-user-profile-photos; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/create-and-use-a-template-to-add-users": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/create-and-use-a-template-to-add-users; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/delete-a-user": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/delete-a-user; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/remove-former-employee; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-1": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/remove-former-employee-step-1; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-7": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/remove-former-employee-step-7; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/reset-passwords": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/reset-passwords; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/restore-user": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/restore-user; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/add-several-users-at-the-same-time": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/add-several-users-at-the-same-time; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/block-user-accounts-with-microsoft-365-powershell": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/block-user-accounts-with-microsoft-365-powershell; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/cloud-only-identities": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/cloud-only-identities; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/configure-user-account-properties-with-microsoft-365-powershell": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/configure-user-account-properties-with-microsoft-365-powershell; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/create-user-accounts-with-microsoft-365-powershell": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/create-user-accounts-with-microsoft-365-powershell; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/delete-and-restore-user-accounts-with-microsoft-365-powershell": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/delete-and-restore-user-accounts-with-microsoft-365-powershell; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/manage-microsoft-365-accounts": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/manage-microsoft-365-accounts; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/manage-microsoft-365-passwords": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/manage-microsoft-365-passwords; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/manage-user-accounts-and-licenses-with-microsoft-365-powershell": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/manage-user-accounts-and-licenses-with-microsoft-365-powershell; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/view-user-accounts-with-microsoft-365-powershell": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/view-user-accounts-with-microsoft-365-powershell; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-2": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/remove-former-employee-step-2; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-3": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/remove-former-employee-step-3; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-5": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/remove-former-employee-step-5; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-6": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/remove-former-employee-step-6; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/setup/manage-domain-users": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/domains/manage-domain-users; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/manage-microsoft-365-with-microsoft-365-powershell": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/manage-microsoft-365-with-microsoft-365-powershell; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/prepare-a-non-routable-domain-for-directory-synchronization": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/prepare-a-non-routable-domain-for-directory-synchronization; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/prepare-for-directory-synchronization": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/prepare-for-directory-synchronization; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/subscriptions-licenses-accounts-and-tenants-for-microsoft-cloud-offerings": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/tenant/subscriptions-licenses-accounts-and-tenants-for-microsoft-cloud-offerings; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/about-guest-users": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/about-guest-users; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/manage-groups; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/add-or-remove-members-from-groups; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-guest-access-in-groups": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/manage-guest-access-in-groups; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/create-groups/office-365-groups": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/office-365-groups; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/create-groups/ownerless-groups-teams": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/ownerless-groups-teams; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/create-groups/create-groups": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/create-groups; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/create-groups/restore-deleted-group": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/restore-deleted-group; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/email/create-edit-or-delete-a-security-group": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/create-edit-or-delete-a-security-group; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/setup/create-distribution-lists": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/create-distribution-lists; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/manage-microsoft-365-groups": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/manage-microsoft-365-groups; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/manage-security-groups-with-microsoft-365-powershell": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/manage-security-groups-with-microsoft-365-powershell; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/create-groups/compare-groups": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/compare-groups; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/create-groups/group-mailbox-size-management": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/group-mailbox-size-management; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/about-admin-roles": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/admin-center/about-admin-roles; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/assign-admin-roles": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/assign-admin-roles; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/assign-licenses-to-user-accounts-with-microsoft-365-powershell; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/add-users/let-users-reset-passwords": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/let-users-reset-passwords; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/commerce/manage-self-service-purchases-admins; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/change-management/release-options-in-office-365; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/data-residency/m365-dr-service-copilot; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/commerce/services/error-request-disallowed-by-policy": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/commerce/error-request-disallowed-by-policy; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
+      "kind": "moved",
+      "reason": "moved to /microsoft-365/identity/assign-licenses-to-user-accounts; first recorded 2026-12-21, last verified 2026-12-21"
+    },
+    "https://learn.microsoft.com/training/modules/transition-prepare-fundamentals-level-security-compliance-identity": {
+      "firstSeen": "2026-12-22",
+      "issue": 270,
+      "lastSeen": "2026-12-22",
       "kind": "broken",
-      "reason": "/training/modules/evaluate-strategies-for-migrating-to-azure-sql was removed [landing]; first recorded 2026-12-11, last verified 2026-12-15"
+      "reason": "/training/modules/transition-prepare-fundamentals-level-security-compliance-identity was removed [landing]; first recorded 2026-12-17, last verified 2026-12-21"
     }
   },
   "issues": {
-    "250": [
-      "https://learn.microsoft.com/microsoft-365/admin/manage/apps/visibility-monitoring",
-      "https://learn.microsoft.com/dynamics365/customer-service/administer/admin-km-agent",
-      "https://learn.microsoft.com/microsoft-365/admin/manage/apps",
-      "https://learn.microsoft.com/microsoft-365/admin/manage/apps/roles-responsibilities",
-      "https://learn.microsoft.com/training/modules/evaluate-strategies-for-migrating-to-azure-sql"
+    "270": [
+      "https://learn.microsoft.com/microsoft-365/admin/manage/agent-map",
+      "https://learn.microsoft.com/dynamics365/sales/edit-sales-opportunity-agent-settings",
+      "https://learn.microsoft.com/dynamics365/customer-service/administer/presence-custom-presence",
+      "https://learn.microsoft.com/microsoft-365/admin/manage/plan-for-change-management",
+      "https://learn.microsoft.com/microsoft-365/admin/admin-overview/admin-center-overview",
+      "https://learn.microsoft.com/microsoft-365/admin/get-help-with-domains/remove-a-domain",
+      "https://learn.microsoft.com/microsoft-365/admin/setup/add-domain",
+      "https://learn.microsoft.com/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider",
+      "https://learn.microsoft.com/microsoft-365/admin/get-help-with-domains/information-for-dns-records",
+      "https://learn.microsoft.com/microsoft-365/admin/setup/add-or-replace-your-onmicrosoftcom-domain",
+      "https://learn.microsoft.com/microsoft-365/enterprise/external-domain-name-system-records",
+      "https://learn.microsoft.com/microsoft-365/admin/dns/update-dns-records-to-retain-current-hosting-provider",
+      "https://learn.microsoft.com/microsoft-365/admin/get-help-with-domains/buy-a-domain-name",
+      "https://learn.microsoft.com/microsoft-365/admin/get-help-with-domains/find-and-fix-issues",
+      "https://learn.microsoft.com/microsoft-365/admin/get-help-with-domains/find-your-domain-registrar",
+      "https://learn.microsoft.com/microsoft-365/admin/misc/become-the-admin",
+      "https://learn.microsoft.com/microsoft-365/admin/misc/remove-a-domain-from-another-account",
+      "https://learn.microsoft.com/microsoft-365/admin/setup/domains-faq",
+      "https://learn.microsoft.com/microsoft-365/admin/manage/idle-session-timeout-web-apps",
+      "https://learn.microsoft.com/microsoft-365/commerce/licenses/buy-licenses",
+      "https://learn.microsoft.com/microsoft-365/commerce/licenses/subscriptions-and-licenses",
+      "https://learn.microsoft.com/microsoft-365/enterprise/office-365-network-mac-perf-insights",
+      "https://learn.microsoft.com/microsoft-365/enterprise/office-365-network-mac-perf-overview",
+      "https://learn.microsoft.com/microsoft-365/enterprise/office-365-network-mac-perf-connection-blockers",
+      "https://learn.microsoft.com/microsoft-365/enterprise/assessing-network-connectivity",
+      "https://learn.microsoft.com/microsoft-365/admin/manage/message-center",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-4",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/add-users",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/change-a-user-name-and-email-address",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/change-user-profile-photos",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/create-and-use-a-template-to-add-users",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/delete-a-user",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-1",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-7",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/reset-passwords",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/restore-user",
+      "https://learn.microsoft.com/microsoft-365/enterprise/add-several-users-at-the-same-time",
+      "https://learn.microsoft.com/microsoft-365/enterprise/block-user-accounts-with-microsoft-365-powershell",
+      "https://learn.microsoft.com/microsoft-365/enterprise/cloud-only-identities",
+      "https://learn.microsoft.com/microsoft-365/enterprise/configure-user-account-properties-with-microsoft-365-powershell",
+      "https://learn.microsoft.com/microsoft-365/enterprise/create-user-accounts-with-microsoft-365-powershell",
+      "https://learn.microsoft.com/microsoft-365/enterprise/delete-and-restore-user-accounts-with-microsoft-365-powershell",
+      "https://learn.microsoft.com/microsoft-365/enterprise/manage-microsoft-365-accounts",
+      "https://learn.microsoft.com/microsoft-365/enterprise/manage-microsoft-365-passwords",
+      "https://learn.microsoft.com/microsoft-365/enterprise/manage-user-accounts-and-licenses-with-microsoft-365-powershell",
+      "https://learn.microsoft.com/microsoft-365/enterprise/view-user-accounts-with-microsoft-365-powershell",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-2",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-3",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-5",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-6",
+      "https://learn.microsoft.com/microsoft-365/admin/setup/manage-domain-users",
+      "https://learn.microsoft.com/microsoft-365/enterprise/manage-microsoft-365-with-microsoft-365-powershell",
+      "https://learn.microsoft.com/microsoft-365/enterprise/prepare-a-non-routable-domain-for-directory-synchronization",
+      "https://learn.microsoft.com/microsoft-365/enterprise/prepare-for-directory-synchronization",
+      "https://learn.microsoft.com/microsoft-365/enterprise/subscriptions-licenses-accounts-and-tenants-for-microsoft-cloud-offerings",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/about-guest-users",
+      "https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups",
+      "https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups",
+      "https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-guest-access-in-groups",
+      "https://learn.microsoft.com/microsoft-365/admin/create-groups/office-365-groups",
+      "https://learn.microsoft.com/microsoft-365/admin/create-groups/ownerless-groups-teams",
+      "https://learn.microsoft.com/microsoft-365/admin/create-groups/create-groups",
+      "https://learn.microsoft.com/microsoft-365/admin/create-groups/restore-deleted-group",
+      "https://learn.microsoft.com/microsoft-365/admin/email/create-edit-or-delete-a-security-group",
+      "https://learn.microsoft.com/microsoft-365/admin/setup/create-distribution-lists",
+      "https://learn.microsoft.com/microsoft-365/enterprise/manage-microsoft-365-groups",
+      "https://learn.microsoft.com/microsoft-365/enterprise/manage-security-groups-with-microsoft-365-powershell",
+      "https://learn.microsoft.com/microsoft-365/admin/create-groups/compare-groups",
+      "https://learn.microsoft.com/microsoft-365/admin/create-groups/group-mailbox-size-management",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/about-admin-roles",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/assign-admin-roles",
+      "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "https://learn.microsoft.com/microsoft-365/admin/add-users/let-users-reset-passwords",
+      "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+      "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
+      "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot",
+      "https://learn.microsoft.com/microsoft-365/commerce/services/error-request-disallowed-by-policy",
+      "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts",
+      "https://learn.microsoft.com/training/modules/transition-prepare-fundamentals-level-security-compliance-identity"
     ]
   }
 }
