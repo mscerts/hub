@@ -872,9 +872,11 @@ const fillersOf = (rowId: string, rowIndex: number) =>
           </button>
         </div>
         <p class="text-muted-foreground text-xs">
-          One path for each area of the poster. Drag an exam, or use its arrows,
-          to change the order, and give it a target date if you like: the
-          calendar file has an event for each date.
+          One path for each area of the poster.{" "}
+          <span class="cert-drag-words">Drag an exam, or use its arrows,</span>
+          <span class="cert-touch-words">Use an exam's arrows</span> to change
+          the order, and give it a target date if you like: the calendar file
+          has an event for each date.
         </p>
         <div class="cert-plan-paths" data-draft-exams></div>
       </div>
@@ -3353,8 +3355,17 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     justify-content: space-between;
     gap: 0.5rem;
   }
-  /* Dragging works with a mouse; a touch screen reorders with the arrows. */
+  /* Dragging works with a mouse; a touch screen reorders with the arrows, and its help names only those. */
+  .cert-touch-words {
+    display: none;
+  }
   @media (pointer: coarse) {
+    .cert-drag-words {
+      display: none;
+    }
+    .cert-touch-words {
+      display: inline;
+    }
     .cert-plan-paths :global(.cert-plan-grip) {
       display: none;
     }

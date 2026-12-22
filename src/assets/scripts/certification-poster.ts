@@ -3177,7 +3177,8 @@ function setUpPoster(root: HTMLElement) {
     lastSaved = serialize(draft);
     showUndo(null);
   };
-  if (handed.some((name) => params.has(name))) {
+  const arrivedWithPlan = handed.some((name) => params.has(name));
+  if (arrivedWithPlan) {
     const previous = draft;
     // planFromParams (cert-poster-plan.mjs) reads the plan; an older link's areas become hidden ones.
     const { areas, ...linked } = planFromParams(params, certs);
@@ -4109,6 +4110,12 @@ a { color: inherit; }
   window.addEventListener("hashchange", openHash);
   filter();
   openHash();
+  // On a small screen a link with a plan opens on that plan: it would otherwise sit folded under the
+  // page's introduction. (A wide screen opens on the poster in full screen.)
+  if (arrivedWithPlan && !wide.matches && !location.hash) {
+    setFolded(false);
+    draftPanel.scrollIntoView({ block: "start" });
+  }
 }
 
 for (const root of document.querySelectorAll<HTMLElement>("[data-cert-poster]"))
