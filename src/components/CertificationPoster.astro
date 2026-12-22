@@ -642,6 +642,17 @@ const fillersOf = (rowId: string, rowIndex: number) =>
             size: the poster comes out turned or split over two pages.
           </p>
         </Aside>
+        <button type="button" data-download="png">
+          <span class="font-medium">PNG image</span>
+          <span class="text-muted-foreground text-xs">
+            One picture, to share or put in a presentation
+          </span>
+        </button>
+        <p
+          class="cert-download-status text-xs"
+          data-png-status
+          role="status"
+        ></p>
         <button type="button" data-download="html">
           <span class="font-medium">HTML file</span>
           <span class="text-muted-foreground text-xs">
@@ -3118,6 +3129,13 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   .cert-print-plan :global(.cert-next-add) {
     display: none;
   }
+  /* On paper and in a picture there is no "+" beside a next step: a whole label, its text under it. */
+  .cert-print-plan :global(.cert-next-groups li .cert-plan-chip) {
+    border-radius: 999px;
+  }
+  .cert-print-plan :global(.cert-next-groups ul.has-notes > li) {
+    display: block;
+  }
   .cert-print-plan-label {
     margin: 0.6rem 0 0;
     font-size: 0.8rem;
@@ -3827,6 +3845,12 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   }
   .cert-download-menu :global(aside > div > div p + p) {
     margin-top: 0.35rem;
+  }
+  .cert-download-status {
+    padding: 0 0.6rem;
+  }
+  .cert-download-status:empty {
+    display: none;
   }
   .cert-download-menu button {
     display: flex;

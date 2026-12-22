@@ -28,6 +28,7 @@ import {
   planFromParams,
   planPath,
   planTree,
+  pngScales,
   treeAttachments,
   planToParams,
   planProgress,
@@ -1463,6 +1464,7 @@ test("the poster opens in a simple view, with the planning controls behind advan
     "data-poster-download",
     "data-poster-fullscreen",
     'data-download="pdf"',
+    'data-download="png"',
     'data-download="html"',
     "data-draft-reset",
     "data-draft-exams",
@@ -1472,4 +1474,14 @@ test("the poster opens in a simple view, with the planning controls behind advan
     markup,
     /\.cert-poster-wrap:not\(\.is-advanced\) \[data-advanced\]/,
   );
+});
+
+test("the PNG is tried at twice the size, then at one a phone can make", () => {
+  const [sharp, phone] = pngScales(2400, 2200);
+  assert.equal(sharp, 2);
+  assert.ok(2400 * phone * 2200 * phone <= 16.7e6 && phone > 1);
+  // a long plan under the poster: no side over what a browser allows
+  for (const scale of pngScales(2400, 9000)) assert.ok(9000 * scale <= 16000);
+  // a small picture (only the plan) needs one try
+  assert.deepEqual(pngScales(1000, 600), [2]);
 });

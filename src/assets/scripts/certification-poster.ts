@@ -13,6 +13,7 @@ import {
   levelOf,
   orderWarnings,
   planProgress,
+  pngScales,
   undoMessage,
   planCalendar,
   prerequisiteNote,
@@ -3649,7 +3650,16 @@ function setUpPoster(root: HTMLElement) {
       if (attribute.name.startsWith("data-astro-cid"))
         wrap.setAttribute(attribute.name, attribute.value);
     wrap.className = `cert-poster-wrap cert-poster-sheet not-prose show-poster${parts.poster ? "" : " is-plan-only"}`;
+    // Copied at full size and in view (a phone shows the list), so the tiles between two columns and
+    // the plan's arrows are placed for the size they are saved at; then put back.
+    const listed = !root.classList.contains("show-poster");
+    root.classList.add("show-poster");
+    poster.style.zoom = "";
+    placeBridges();
+    drawPath();
     const copy = scroller!.cloneNode(true) as HTMLElement;
+    if (listed) root.classList.remove("show-poster");
+    fit();
     copy
       .querySelectorAll("[hidden], .is-removed, [data-poster-links-paths]")
       .forEach((element) => element.remove());
@@ -3967,6 +3977,135 @@ a { color: inherit; }
   draftPanel
     .querySelector("[data-draft-checklist]")
     ?.addEventListener("click", printChecklist);
+  // The poster as a picture: the downloaded page laid out in a hidden frame, then drawn through an SVG
+  // image. Such an image loads nothing from the network, so the fonts are put into it first.
+  const embeddedFonts = async (css: string) => {
+    const address = css.match(
+      /@import (?:url\()?["']?(https:\/\/fonts\.googleapis\.com[^"')]+)/,
+    )?.[1];
+    if (!address) return "";
+    try {
+      const sheet = await (await fetch(address)).text();
+      // The Latin faces only: the poster is in English.
+      const faces = [
+        ...sheet.matchAll(/\/\* latin \*\/\s*(@font-face\s*\{[^}]*\})/g),
+      ].map((match) => match[1]);
+      return (
+        await Promise.all(
+          faces.map(async (face) => {
+            const file = face.match(/url\(([^)]+)\)/)?.[1];
+            if (!file) return "";
+            const blob = await (await fetch(file.replace(/["']/g, ""))).blob();
+            const data = await new Promise<string>((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result));
+              reader.onerror = () => reject(reader.error);
+              reader.readAsDataURL(blob);
+            });
+            return face.replace(/url\([^)]+\)/, `url("${data}")`);
+          }),
+        )
+      ).join("\n");
+    } catch {
+      return ""; // Offline or blocked: the browser's own font.
+    }
+  };
+  const posterPng = async (theme: "light" | "dark", parts: Parts) => {
+    const frame = document.createElement("iframe");
+    frame.className = "cert-print-frame";
+    frame.setAttribute("aria-hidden", "true");
+    // As wide as a big screen, so a phone gets the same picture.
+    frame.style.width = "2800px";
+    frame.style.height = "2000px";
+    try {
+      await new Promise((resolve) => {
+        frame.addEventListener("load", resolve, { once: true });
+        frame.srcdoc = posterHtml(theme, parts);
+        document.body.append(frame);
+      });
+      const view = frame.contentWindow!;
+      const page = frame.contentDocument!;
+      await page.fonts.ready;
+      page.querySelector(".cert-download-head")?.remove();
+      // The page's own script puts the poster at full size with its arrows in place.
+      view.dispatchEvent(new Event("beforeprint"));
+      const box = page
+        .querySelector(".cert-poster-sheet")!
+        .getBoundingClientRect();
+      const margin = 24;
+      const width = Math.ceil(box.width) + margin * 2;
+      const height = Math.ceil(box.height) + margin * 2;
+      const styles = [...page.querySelectorAll("style")];
+      const fonts = await embeddedFonts(
+        styles.map((style) => style.textContent).join("\n"),
+      );
+      for (const style of styles)
+        style.textContent = (style.textContent ?? "").replace(
+          /@import [^;]+;/g,
+          "",
+        );
+      const faces = page.createElement("style");
+      faces.textContent = fonts;
+      page.head.prepend(faces);
+      page.querySelectorAll("script").forEach((script) => script.remove());
+      const markup = new XMLSerializer().serializeToString(
+        page.documentElement,
+      );
+      for (const scale of pngScales(width, height)) {
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.floor(width * scale);
+        canvas.height = Math.floor(height * scale);
+        const context = canvas.getContext("2d");
+        if (!context) continue;
+        const image = new Image();
+        image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}" viewBox="0 0 ${width} ${height}"><foreignObject width="${width}" height="${height}">${markup}</foreignObject></svg>`,
+        )}`;
+        await image.decode();
+        context.fillStyle = theme === "dark" ? "#0e0f11" : "#eef2f6";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0);
+        // A canvas bigger than the browser allows stays empty.
+        if (!context.getImageData(2, 2, 1, 1).data[3]) continue;
+        const blob = await new Promise<Blob | null>((resolve) =>
+          canvas.toBlob(resolve, "image/png"),
+        );
+        if (blob) return blob;
+      }
+      throw new Error("This browser cannot make a picture of this size.");
+    } finally {
+      frame.remove();
+    }
+  };
+  const saveFile = (blob: Blob, name: string) => {
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = name;
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const pngStatus = download?.querySelector<HTMLElement>("[data-png-status]");
+  let makingPng = false;
+  const savePng = async (theme: "light" | "dark", parts: Parts) => {
+    if (makingPng) return;
+    makingPng = true;
+    // The menu stays open to say what is happening: a big picture takes a few seconds.
+    if (pngStatus) pngStatus.textContent = "Making the picture...";
+    try {
+      saveFile(await posterPng(theme, parts), "certification-poster.png");
+      if (pngStatus) pngStatus.textContent = "";
+      if (download) download.open = false;
+    } catch {
+      if (pngStatus)
+        pngStatus.textContent =
+          "Your browser could not make the picture. Try PDF or the HTML file.";
+    } finally {
+      makingPng = false;
+    }
+  };
   download?.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement).closest<HTMLElement>(
       "[data-download]",
@@ -3979,13 +4118,17 @@ a { color: inherit; }
     }
     const parts = chosenParts();
     if (!parts.poster && !parts.plan && !parts.next) return;
-    download.open = false;
+    if (button.dataset.download !== "png") download.open = false;
     const theme =
       download.querySelector<HTMLInputElement>(
         '[name="download-theme"]:checked',
       )?.value === "dark"
         ? "dark"
         : "light";
+    if (button.dataset.download === "png") {
+      void savePng(theme, parts);
+      return;
+    }
     if (button.dataset.download === "pdf") {
       // Printed from a frame holding the downloaded page: the dialog shows only the poster.
       const frame = document.createElement("iframe");
@@ -4007,15 +4150,10 @@ a { color: inherit; }
       document.body.append(frame);
       return;
     }
-    const blob = new Blob([posterHtml(theme, parts)], { type: "text/html" });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = "certification-poster.html";
-    document.body.append(anchor);
-    anchor.click();
-    anchor.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    saveFile(
+      new Blob([posterHtml(theme, parts)], { type: "text/html" }),
+      "certification-poster.html",
+    );
   });
   // What goes into the download: the poster, the plan and the next steps, each by choice (kept in
   // the browser). A part with nothing in it is shown as empty and left out.

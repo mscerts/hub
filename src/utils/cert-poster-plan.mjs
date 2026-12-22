@@ -1588,3 +1588,21 @@ export function prerequisiteNote(count, all) {
     ? "All of these certifications must be active for you to earn this certification."
     : "At least one of these certifications must be active for you to earn this certification.";
 }
+
+/**
+ * The sizes to try for the PNG of a poster of width x height, the sharpest first: twice the size, held
+ * under what browsers allow for a canvas, then what phones allow (16.7 million pixels). A browser that
+ * cannot make one gives an empty picture, and the next is tried.
+ * @param {number} width
+ * @param {number} height
+ * @returns {number[]}
+ */
+export function pngScales(width, height) {
+  const within = (/** @type {number} */ side, /** @type {number} */ area) =>
+    Math.min(
+      2,
+      side / Math.max(width, height),
+      Math.sqrt(area / (width * height)),
+    );
+  return [...new Set([within(16000, 120e6), within(4096, 16.7e6)])];
+}
