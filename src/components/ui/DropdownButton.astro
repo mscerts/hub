@@ -32,26 +32,32 @@ const { label, actions } = Astro.props;
     role="menu"
     aria-label={label}
   >
-    {actions.map((action) => (
-      <a
-        href={action.href}
-        target={action.target}
-        rel={linkRel(action.target)}
-        class="flex items-center gap-x-3 rounded-md px-3 py-2.5 text-sm text-gray-100 no-underline transition hover:bg-gray-700 focus-visible:bg-gray-700 focus-visible:outline-none"
-        role="menuitem"
-      >
-        {action.icon && (
-          <Icon name={action.icon} class="size-4 shrink-0" aria-hidden="true" />
-        )}
-        <span class="min-w-0 flex-1">{action.label}</span>
-        {action.target === "_blank" && (
-          <Icon
-            name="ph:arrow-square-out"
-            class="size-4 shrink-0 text-gray-400"
-            aria-hidden="true"
-          />
-        )}
-      </a>
-    ))}
+    {
+      actions.map((action) => (
+        <a
+          href={action.href}
+          target={action.target}
+          rel={linkRel(action.target)}
+          class="flex items-center gap-x-3 rounded-md px-3 py-2.5 text-sm text-gray-100 no-underline transition hover:bg-gray-700 focus-visible:bg-gray-700 focus-visible:outline-none"
+          role="menuitem"
+        >
+          {action.icon && (
+            <Icon
+              name={action.icon}
+              class="size-4 shrink-0"
+              aria-hidden="true"
+            />
+          )}
+          <span class="min-w-0 flex-1">{action.label}</span>
+          {action.target === "_blank" && (
+            <Icon
+              name="ph:arrow-square-out"
+              class="size-4 shrink-0 text-gray-400"
+              aria-hidden="true"
+            />
+          )}
+        </a>
+      ))
+    }
   </div>
 </div>
