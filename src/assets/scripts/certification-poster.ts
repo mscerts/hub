@@ -850,6 +850,18 @@ function setUpPoster(root: HTMLElement) {
   } catch {
     // Storage blocked: the path and the next steps are shown.
   }
+  // The simple view (the default) shows the poster, the search and the download; advanced mode adds the
+  // filters, editing and everything about a plan but its list of exams. Kept in the browser.
+  const ADVANCED_STORE = "msfthub.certPoster.advanced";
+  let advanced = false;
+  try {
+    advanced = localStorage.getItem(ADVANCED_STORE) === "on";
+  } catch {
+    // Storage blocked: the simple view.
+  }
+  // The simple view draws the plan's path and no next steps, whatever the switches were left at.
+  const pathShown = () => !advanced || showMyPath.checked;
+  const stepsShown = () => advanced && showNext.checked;
   let pathEdges: PathEdge[] = [];
   let pathFrame = 0;
   const known = new Set(tiles.map((tile) => tile.dataset.slug ?? ""));
@@ -1031,8 +1043,8 @@ function setUpPoster(root: HTMLElement) {
   // Two switches: "Show my path" draws the arrows from what the visitor holds through the plan,
   // "Show next steps" outlines what usually comes next, with its arrows and the panel's list.
   const pathOf = () => {
-    const showPath = showMyPath.checked;
-    const showSteps = showNext.checked;
+    const showPath = pathShown();
+    const showSteps = stepsShown();
     if (!showPath && !showSteps)
       return {
         sections: [] as {
@@ -1127,7 +1139,7 @@ function setUpPoster(root: HTMLElement) {
         (tile) => !(nextSteps[tile.dataset.slug ?? ""] ?? []).length,
       );
       endNote.hidden =
-        !showNext.checked || path.sections.length > 0 || own.length === 0;
+        !stepsShown() || path.sections.length > 0 || own.length === 0;
       endNote.textContent =
         ends.length === own.length
           ? `Nothing usually comes after ${own.map((tile) => nameOf(tile)).join(" or ")} on this map: it is where ${own.length > 1 ? "these paths end" : "this path ends"}. To broaden, pick a certification of another area.`
@@ -1978,7 +1990,7 @@ function setUpPoster(root: HTMLElement) {
         list.append(
           ...inPath.map(({ code }, index) => {
             const item = document.createElement("li");
-            item.draggable = true;
+            item.draggable = advanced;
             item.dataset.code = code;
             const grip = document.createElement("span");
             grip.className = "cert-plan-grip";
@@ -2155,6 +2167,46 @@ function setUpPoster(root: HTMLElement) {
     if (label) label.textContent = on ? "Done editing" : "Edit my poster";
     filter();
   };
+  const advancedToggle = toolbar.querySelector<HTMLButtonElement>(
+    "[data-advanced-toggle]",
+  );
+  const showAdvanced = () => {
+    root.classList.toggle("is-advanced", advanced);
+    advancedToggle?.setAttribute("aria-pressed", String(advanced));
+    // Taken out rather than styled away, so a downloaded poster leaves them out too.
+    for (const element of poster.querySelectorAll<HTMLElement>(
+      "[data-legend-advanced]",
+    ))
+      element.hidden = !advanced;
+  };
+  const setAdvanced = (on: boolean) => {
+    advanced = on;
+    try {
+      if (on) localStorage.setItem(ADVANCED_STORE, "on");
+      else localStorage.removeItem(ADVANCED_STORE);
+    } catch {
+      // Storage blocked: the choice lasts for this visit.
+    }
+    showAdvanced();
+    if (!on) {
+      // Nothing stays filtered by a control the simple view does not show.
+      role.value = "";
+      retired.checked = false;
+      retiring.checked = false;
+      planOnly.checked = false;
+    }
+    restoreExplanations();
+    setEditing(on && editing);
+    fit();
+  };
+  showAdvanced();
+  advancedToggle?.addEventListener("click", () => setAdvanced(!advanced));
+  draftPanel
+    .querySelector("[data-advanced-on]")
+    ?.addEventListener("click", () => {
+      setAdvanced(true);
+      advancedToggle?.focus();
+    });
   const update = () => {
     save();
     filter();
@@ -3191,7 +3243,7 @@ function setUpPoster(root: HTMLElement) {
     draft = linked;
     for (const id of cleanAreas(areas)) setArea(id, true);
     for (const slug of [...draft.plan, ...draft.held]) draft.hide.delete(slug);
-    planOnly.checked = draft.plan.size > 0;
+    planOnly.checked = advanced && draft.plan.size > 0;
     const notice = draftPanel.querySelector<HTMLElement>(
       "[data-draft-notice]",
     )!;
@@ -3493,11 +3545,17 @@ function setUpPoster(root: HTMLElement) {
         ?.classList.toggle("hidden", on);
     }
   };
-  try {
-    showExplanations(localStorage.getItem(EXPLAIN_STORE) !== "hidden");
-  } catch {
-    showExplanations(true);
-  }
+  // The simple view always shows them: it has no button to bring them back.
+  const restoreExplanations = () => {
+    try {
+      showExplanations(
+        !advanced || localStorage.getItem(EXPLAIN_STORE) !== "hidden",
+      );
+    } catch {
+      showExplanations(true);
+    }
+  };
+  restoreExplanations();
   explain?.addEventListener("click", () => {
     const on = explain.getAttribute("aria-pressed") !== "true";
     showExplanations(on);
@@ -3988,6 +4046,8 @@ a { color: inherit; }
   };
   const chosenParts = (): Parts => {
     const has = available();
+    // The simple view has no choice of parts: the poster, with the plan under it when there is one.
+    if (!advanced) return has;
     const on = (value: keyof Parts) =>
       has[value] &&
       Boolean(partBoxes.find((box) => box.value === value)?.checked);

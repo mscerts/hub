@@ -1425,3 +1425,51 @@ test("the search puts a certification's own code and name before its job roles",
   assert.equal(searchRank("", developer), 3);
   assert.equal(searchRank("developer", undefined), 3);
 });
+
+test("the poster opens in a simple view, with the planning controls behind advanced mode", () => {
+  const markup = readFileSync(
+    "src/components/CertificationPoster.astro",
+    "utf8",
+  )
+    .split("---")
+    .slice(2)
+    .join("---");
+  // the opening tag that holds a marker
+  const tagWith = (marker) => {
+    const at = markup.search(new RegExp(`${marker}(?![\\w-])`));
+    assert.ok(at > 0, `${marker} is not on the page`);
+    const start = markup.lastIndexOf("<", at);
+    return markup.slice(start, markup.indexOf(">", at) + 1);
+  };
+  for (const marker of [
+    "data-filters-toggle",
+    "data-filters",
+    "data-draft-toggle",
+    "data-poster-explain",
+    "data-poster-about",
+    "data-draft-copy",
+    "data-draft-areas",
+    "data-draft-calendar",
+    "data-draft-checklist",
+    "data-draft-order-reset",
+    "data-draft-vouchers",
+    "data-checklist-download",
+  ])
+    assert.match(tagWith(marker), /\sdata-advanced(?![\w-])/, marker);
+  // what the simple view keeps
+  for (const marker of [
+    'name="q"',
+    "data-advanced-toggle",
+    "data-poster-download",
+    "data-poster-fullscreen",
+    'data-download="pdf"',
+    'data-download="html"',
+    "data-draft-reset",
+    "data-draft-exams",
+  ])
+    assert.doesNotMatch(tagWith(marker), /\sdata-advanced(?![\w-])/, marker);
+  assert.match(
+    markup,
+    /\.cert-poster-wrap:not\(\.is-advanced\) \[data-advanced\]/,
+  );
+});
