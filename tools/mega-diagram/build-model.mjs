@@ -51,8 +51,9 @@ const { certPosterOverlay: overlay } = await imp(
 const { examStatuses, examStatusNames } = await imp(
   "src/data_files/exam-status.mjs",
 );
-const { TIER_ORDER, examBadges, stepContext, prerequisiteNote, levelOf } =
-  await imp("src/utils/cert-poster-plan.mjs");
+const { TIER_ORDER, examBadges, prerequisiteNote } = await imp(
+  "src/utils/cert-poster-plan.mjs",
+);
 const { relationSteps, interestFor } = await imp(
   "src/utils/cert-relations.mjs",
 );
@@ -71,7 +72,6 @@ const guideChangeFor = (code) => {
 
 const data = loadCertPoster(ROOT);
 const certs = data.certifications;
-const roadmap = readJson("src/data_files/cert-roadmap.json", { nextSteps: {} });
 const learnExams = readJson("src/data_files/learn-exams.json", {
   exams: [],
   certifications: [],
@@ -427,7 +427,6 @@ function buildExam(code, certSlugs, fromCert) {
           : {}),
       });
     })(),
-    roadmap: roadmap.nextSteps?.[code] ?? null,
     replacement: overlay.replacements?.[code] ?? null,
     replaces: Object.entries(overlay.replacements ?? {})
       .filter(([, to]) => to === code)
@@ -669,15 +668,6 @@ for (const [from, to] of Object.entries(overlay.replacements ?? {}))
     label: `${from} is replaced by ${to}`,
     via: from,
   });
-const stepsByCert = poster.certNextSteps(certs, roadmap.nextSteps ?? {});
-for (const [slug, groups] of Object.entries(stepsByCert)) {
-  for (const g of groups)
-    for (const to of g.slugs ?? [])
-      addEdge(slug, to, g.direct ? "next" : "later", {
-        label: g.label,
-        summary: g.summary,
-      });
-}
 
 // Topic overlap: the Learn pages that two Study Guide Courses both pick
 const pickSets = new Map();
@@ -712,34 +702,6 @@ for (const o of overlaps) {
 }
 for (const e of Object.values(examInfo)) delete e.course?.paths; // only needed for the overlap
 
-const certMap = new Map(
-  nodes.map((n) => [
-    n.id,
-    {
-      slug: n.id,
-      name: n.name,
-      tier: n.tier,
-      exams: n.exams,
-      column: n.col,
-      columns: n.cols?.length ? n.cols : [n.col],
-    },
-  ]),
-);
-const columnName = (id) => COLS.find((c) => c.id === id)?.name ?? id;
-for (const e of edgeMap.values()) {
-  if (e.type !== "next" && e.type !== "later") continue;
-  const lf = levelOf(certMap, e.from);
-  const lt = levelOf(certMap, e.to);
-  const relation = lt > lf ? "up" : lt === lf ? "same" : "other";
-  e.context = stepContext({
-    relation,
-    direct: e.type === "next",
-    from: e.from,
-    to: e.to,
-    certs: certMap,
-    columnName,
-  });
-}
 // ── relations: one hand-edited relationship for each pair of tiles ──────────────────────────
 // src/data_files/cert-relations.json is the source of truth for the step lines between tiles, and the site's
 // Certification Roadmap and Certification Poster read the same file (src/utils/cert-relations.mjs). Each entry is ONE
@@ -759,9 +721,6 @@ const nameOf = (id) => {
   return n?.exams?.length ? n.exams.join("/") : (n?.name ?? id);
 };
 const pairKey = (a, b) => [a, b].sort().join("|");
-const generatedSteps = [...edgeMap.values()].filter(
-  (e) => e.type === "next" || e.type === "later",
-);
 let relations;
 let fileAreas = {};
 let fileRules = {};
@@ -775,8 +734,6 @@ let relFile = {};
   fileRules = file.rules ?? {};
   fileLevels = file.levels ?? {};
 }
-for (const [k, e] of [...edgeMap])
-  if (e.type === "next" || e.type === "later") edgeMap.delete(k);
 const seenPairs = new Map();
 const resolveTile = (x) => (nodeIds.has(x) ? x : (nodeOfExam.get(x) ?? null));
 const gateways = new Map(); // column id -> { tile, exceptions, strongFor, text }
@@ -984,17 +941,6 @@ for (const r of relations) {
     advice: r.advice ?? null,
   });
 }
-const unlisted = [
-  ...new Set(generatedSteps.map((e) => pairKey(e.from, e.to))),
-].filter((k) => !seenPairs.has(k));
-if (unlisted.length)
-  console.log(
-    `${unlisted.length} pairs in the roadmap data are not in relations.json (not drawn):`,
-    unlisted
-      .slice(0, 8)
-      .map((k) => k.split("|").map(nameOf).join(" / "))
-      .join("; "),
-  );
 const edges = [...edgeMap.values()];
 // ── Product pills: the names from products.json that an exam's latest local study guide mentions.
 // Exact, case-sensitive, whole words, longest name first (each match is cut out so a shorter name

@@ -508,10 +508,6 @@ function renderExam(code) {
   if (e.replacement) h += `<p>Replaced by ${examChip(e.replacement)}.</p>`;
   if (e.replaces?.length) h += `<p>Replaces ${e.replaces.map(examChip).join(", ")}.</p>`;
   if (e.beta) h += `<p>${statusTag("BETA")} Beta started <b>${fmtDate(e.beta.start)}</b>${e.beta.flaggedGA ? " · Learn now lists it as generally available" : ""}</p>`;
-  if (e.roadmap) {
-    const stage = (s) => `<div style="margin:6px 0"><b>${esc(s.label)}</b><div class="muted">${esc(String(s.summary ?? "").replace(/:\s*$/, "."))}</div><div class="tags">${(s.exams ?? []).map((c) => `<span class="tag">${examChip(c)}</span>`).join("")}</div></div>`;
-    h += `<details><summary>Roadmap: what comes after ${esc(code)}</summary><div>${stage(e.roadmap)}${(e.roadmap.after ?? []).map(stage).join("")}</div></details>`;
-  }
   return h + "</div>";
 }
 function renderExamFull(code) {
@@ -545,10 +541,6 @@ function renderExamFull(code) {
   if (e.measureUp?.length) h += `<details><summary>MeasureUp · ${e.measureUp.length} product${e.measureUp.length === 1 ? "" : "s"}</summary><div><ul class="tight">${e.measureUp.map((p) => `<li>${link(p.url, p.name)}</li>`).join("")}</ul></div></details>`;
   if (e.playlist || e.savillVideos?.length) h += `<details><summary>Videos</summary><div>${e.playlist ? `<p>${link(e.playlist, "Microsoft Learn YouTube course playlist")}</p>` : ""}<ul class="tight">${(e.savillVideos ?? []).map((v) => `<li>${link(v.url, v.title)} <span class="muted">${esc(v.published ?? "")}</span></li>`).join("")}</ul></div></details>`;
   if (e.resources?.length) h += `<details><summary>All resource cards on the hub page · ${e.resources.reduce((s, t) => s + t.cards.length, 0)}</summary><div>${e.resources.map((t) => `<b>${esc(t.label)}</b><ul class="tight">${t.cards.map((c) => `<li>${link(c.href, c.title)}</li>`).join("")}</ul>`).join("")}</div></details>`;
-  if (e.roadmap) {
-    const stage = (s) => `<div style="margin:6px 0"><b>${esc(s.label)}</b><div class="muted">${esc(s.summary)}</div><div class="tags">${(s.exams ?? []).map((c) => `<span class="tag">${examChip(c)}</span>`).join("")}</div></div>`;
-    h += `<details><summary>Roadmap: what comes after ${esc(code)}</summary><div>${stage(e.roadmap)}${(e.roadmap.after ?? []).map(stage).join("")}</div></details>`;
-  }
   return h + "</div></details>";
 }
 const renderExamX = (code) => (FULL ? renderExamFull(code) : renderExam(code));
