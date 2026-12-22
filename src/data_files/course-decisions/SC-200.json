@@ -233,6 +233,16 @@
     },
     {
       "task": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/@foundations",
+      "target": "/training/modules/describe-basic-cybersecurity-threats-attacks-mitigations",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Teaches the basics of cyberattacks, attack vectors, malware and the threat landscape that threat hunting starts from. Replaces a module on the same basics that Learn removed on 2026-12-17.",
+      "by": "maintainer",
+      "at": "2026-12-22",
+      "pinned": true
+    },
+    {
+      "task": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/@foundations",
       "target": "/training/modules/m365-security-threat-protect",
       "decision": "reject",
       "reason": "Not part of this task; preview or other-product module, generic overview, or a page that belongs to a neighbouring task.",
@@ -991,6 +1001,72 @@
       "reason": "Also covers this task; the module is shown once, under \"Manage data retention for XDR and Microsoft Sentinel tables, including Analytics, Data lake, and XDR tiers\".",
       "by": "maintainer",
       "at": "2026-11-15"
+    },
+    {
+      "task": "manage-a-security-operations-environment/configure-automation-for-microsoft-defender-xdr-and-microsof/configure-email-notifications-in-microsoft-defender-xdr-incl",
+      "target": "/defender-xdr/m365d-notifications-incidents",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shows how to set up the email notifications for incidents that this task names.",
+      "by": "maintainer",
+      "at": "2026-12-22",
+      "pinned": true,
+      "title": "Get incident notifications by email"
+    },
+    {
+      "task": "manage-a-security-operations-environment/configure-automation-for-microsoft-defender-xdr-and-microsof/configure-email-notifications-in-microsoft-defender-xdr-incl",
+      "target": "/defender-xdr/m365d-response-actions-notifications",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shows how to set up the email notifications for response actions that this task names.",
+      "by": "maintainer",
+      "at": "2026-12-22",
+      "pinned": true,
+      "title": "Get email notifications for response actions"
+    },
+    {
+      "task": "manage-a-security-operations-environment/configure-automation-for-microsoft-defender-xdr-and-microsof/configure-email-notifications-in-microsoft-defender-xdr-incl",
+      "target": "/defender-xdr/m365d-threat-analytics-notifications",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shows how to set up the email notifications for threat analytics that this task names.",
+      "by": "maintainer",
+      "at": "2026-12-22",
+      "pinned": true,
+      "title": "Get email notifications for Threat analytics updates"
+    },
+    {
+      "task": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/interpret-threat-analytics-in-microsoft-defender-xdr",
+      "target": "/defender-xdr/threat-analytics",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Explains the threat analytics dashboard and what each report shows, the subject of this task.",
+      "by": "maintainer",
+      "at": "2026-12-22",
+      "pinned": true,
+      "title": "Threat analytics in Microsoft Defender - Microsoft Defender XDR"
+    },
+    {
+      "task": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/interpret-threat-analytics-in-microsoft-defender-xdr",
+      "target": "/defender-xdr/threat-analytics-analyst-reports",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Explains the analyst report of a threat analytics report, the part that has to be interpreted.",
+      "by": "maintainer",
+      "at": "2026-12-22",
+      "pinned": true,
+      "title": "Understand the analyst report section in threat analytics in Microsoft Defender"
+    },
+    {
+      "task": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/analyze-relationships-between-entities-by-using-sentinel-gra",
+      "target": "/azure/sentinel/datalake/sentinel-graph-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Explains Sentinel graph, the feature this task analyses relationships with.",
+      "by": "maintainer",
+      "at": "2026-12-22",
+      "pinned": true,
+      "title": "What is Microsoft Sentinel graph?"
     }
   ],
   "excludedFamilies": []

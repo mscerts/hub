@@ -329,6 +329,10 @@
         "058e2d8f6750b7b462e885517f756a3378c8db61"
       ],
       [
+        "/training/modules/describe-basic-cybersecurity-threats-attacks-mitigations",
+        "f3e9decc72cfe37cc19ec119e1fd8b3e9231249b"
+      ],
+      [
         "/training/modules/describe-identity-principles-concepts",
         "ee4f6625fd492608b15caef29b2f853608db0999"
       ],
@@ -443,10 +447,6 @@
       [
         "/training/modules/security-copilot-describe-agents",
         "423e591ee47c5177d084da7cd00176ee5cc93f6a"
-      ],
-      [
-        "/training/modules/transition-prepare-fundamentals-level-security-compliance-identity",
-        "6f9fcba28fcb813f0b328c8e8b377c3e68d6cdfe"
       ],
       [
         "/training/modules/understand-azure-active-directory",
@@ -646,7 +646,50 @@
             {
               "key": "manage-a-security-operations-environment/configure-automation-for-microsoft-defender-xdr-and-microsof/configure-email-notifications-in-microsoft-defender-xdr-incl",
               "text": "Configure email notifications in Microsoft Defender XDR, including incidents, actions, and threat analytics",
-              "picks": [],
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/m365d-notifications-incidents"
+                  },
+                  "title": "Get incident notifications by email",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Set up email notifications to get notified of new incidents or updates to incidents in the Microsoft Defender portal.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/m365d-response-actions-notifications"
+                  },
+                  "title": "Get email notifications for response actions",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Set up email notifications to get notified of manual and automated response actions in Microsoft Defender XDR.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/m365d-threat-analytics-notifications"
+                  },
+                  "title": "Get email notifications for Threat analytics updates",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Set up email notifications to get notified of new Threat analytics reports in Microsoft Defender XDR.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                }
+              ],
               "overlaps": [
                 {
                   "path": "/training/modules/configure-settings-for-alerts-detections-microsoft-defender-for-endpoint",
@@ -3446,16 +3489,16 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/transition-prepare-fundamentals-level-security-compliance-identity"
+                "path": "/training/modules/describe-basic-cybersecurity-threats-attacks-mitigations"
               },
-              "title": "Transition to and prepare for fundamentals-level security, compliance, and identity course",
+              "title": "Describe basic cybersecurity threats, attacks, and mitigations",
               "class": "foundation",
-              "source": "P3",
+              "source": "P4",
               "why": "Teaches the basics of cyberattacks, attack vectors, malware and the threat landscape that threat hunting starts from.",
-              "evidence": "Understand types of attacks and threat landscape",
+              "evidence": "concepts like the threat landscape, attack vectors, security breaches",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
+                "by": "maintainer",
+                "at": "2026-12-22"
               }
             }
           ],
@@ -3688,6 +3731,34 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/defender-xdr/threat-analytics"
+                  },
+                  "title": "Threat analytics in Microsoft Defender - Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Threat analytics is an in-product threat intelligence solution from expert Microsoft security researchers.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/threat-analytics-analyst-reports"
+                  },
+                  "title": "Understand the analyst report section in threat analytics in Microsoft Defender",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Understand how it provides information about threats, mitigations, detections, advanced hunting queries, and more.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/defender-xdr/defender-threat-intelligence"
                   },
                   "title": "Microsoft Threat Intelligence in Microsoft Defender XDR",
@@ -3769,6 +3840,20 @@
               "key": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/analyze-relationships-between-entities-by-using-sentinel-gra",
               "text": "Analyze relationships between entities by using Sentinel Graph",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/sentinel/datalake/sentinel-graph-overview"
+                  },
+                  "title": "What is Microsoft Sentinel graph?",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "empowering security teams to model, analyze, and visualize complex relationships across their digital estate",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",

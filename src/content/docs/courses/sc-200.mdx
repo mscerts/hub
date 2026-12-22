@@ -3,14 +3,23 @@ title: SC-200 Study Guide Course
 description: "Follow a structured SC-200 course organized by study guide task, with Microsoft Learn training and documentation for Microsoft Security Operations Analyst."
 ---
 import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import CourseVersions from '@components/CourseVersions.astro';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official SC-200 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-200?WT.mc_id=studentamb_165290) (October 21, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [SC-200 labs page](/certs/labs/security/sc-200/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official SC-200 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-200?WT.mc_id=studentamb_165290) (January 19, 2027 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [SC-200 labs page](/certs/labs/security/sc-200/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [SC-200 Study Materials](/certs/security/sc-200/) page.
 :::
 
-## Audience profile
+<CourseVersions single>
+
+<div class="course-legend">
+
+<p>Tasks marked “Reworded from January 19, 2027” use new wording from that day, with the old wording under them. The modules and documentation pages are the same as before.</p>
+
+</div>
+
+<h2 id="audience-profile">Audience profile</h2>
 
 As a candidate for this exam, you're a security operations analyst who reduces organizational risk by performing triage, responding to incidents, hunting for threats, and engineering detections.
 
@@ -18,7 +27,7 @@ As a security operations analyst, you monitor, identify, investigate, and respon
 
 You collaborate with business and security leadership to define security standards for the organization. You work with other roles across the digital enterprise to implement the standards, to enhance the security posture of an organization, and to raise security awareness.
 
-### As a candidate, you should be familiar with
+<h3 id="as-a-candidate-you-should-be-familiar-with">As a candidate, you should be familiar with</h3>
 
 - Microsoft security, compliance, and identity solutions
 - Microsoft 365
@@ -26,11 +35,11 @@ You collaborate with business and security leadership to define security standar
 - AI agents and Copilots
 - Windows, Linux, and mobile operating systems.
 
-## Manage a security operations environment (40–45%)
+<h2 id="manage-a-security-operations-environment-40-45">Manage a security operations environment (40–45%)</h2>
 
-### Configure automation for Microsoft Defender XDR and Microsoft Sentinel
+<h3 id="configure-automation-for-microsoft-defender-xdr-and-microsoft-sentinel">Configure automation for Microsoft Defender XDR and Microsoft Sentinel</h3>
 
-#### Fundamentals
+<h4 id="fundamentals">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -54,16 +63,26 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Configure email notifications in Microsoft Defender XDR, including incidents, actions, and threat analytics
+<h4 id="configure-email-notifications-in-microsoft-defender-xdr-including-incidents-actions-and-threat-intelligence">Configure email notifications in Microsoft Defender XDR, including incidents, actions, and Threat intelligence <span class="course-mark course-mark--neutral">Reworded from January 19, 2027</span><span class="course-was">Was: Configure email notifications in Microsoft Defender XDR, including incidents, actions, and threat analytics</span></h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Configure for alerts and detections in Microsoft Defender for Endpoint": under [Configure alert notifications in Microsoft Defender XDR, including tuning, suppression, and correlation](#configure-alert-notifications-in-microsoft-defender-xdr-including-tuning-suppression-and-correlation)
+- "Configure for alerts and detections in Microsoft Defender for Endpoint": under [Configure alerts in Microsoft Defender XDR, including tuning, suppression, and correlation](#configure-alerts-in-microsoft-defender-xdr-including-tuning-suppression-and-correlation)
 - "Mitigate incidents using Microsoft Defender": under [Manage automated investigation and response capabilities in Microsoft Defender XDR](#manage-automated-investigation-and-response-capabilities-in-microsoft-defender-xdr)
 :::
 
-#### Configure alert notifications in Microsoft Defender XDR, including tuning, suppression, and correlation
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Get incident notifications by email" href="https://learn.microsoft.com/defender-xdr/m365d-notifications-incidents?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Get email notifications for response actions" href="https://learn.microsoft.com/defender-xdr/m365d-response-actions-notifications?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Get email notifications for Threat analytics updates" href="https://learn.microsoft.com/defender-xdr/m365d-threat-analytics-notifications?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="configure-alerts-in-microsoft-defender-xdr-including-tuning-suppression-and-correlation">Configure alerts in Microsoft Defender XDR, including tuning, suppression, and correlation <span class="course-mark course-mark--neutral">Reworded from January 19, 2027</span><span class="course-was">Was: Configure alert notifications in Microsoft Defender XDR, including tuning, suppression, and correlation</span></h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -73,7 +92,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure Microsoft Defender for Endpoint advanced features
+<h4 id="configure-microsoft-defender-for-endpoint-advanced-features">Configure Microsoft Defender for Endpoint advanced features</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -90,7 +109,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure rules settings in Microsoft Defender for Endpoint
+<h4 id="configure-rules-settings-in-microsoft-defender-for-endpoint">Configure rules settings in Microsoft Defender for Endpoint</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -106,7 +125,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure custom data collection in Microsoft Defender for Endpoint
+<h4 id="configure-custom-data-collection-in-microsoft-defender-for-endpoint">Configure custom data collection in Microsoft Defender for Endpoint</h4>
 
 :::note
 The Microsoft Learn module "Deploy the Microsoft Defender for Endpoint environment" also covers this task. It is listed once, under [Configure Microsoft Defender for Endpoint advanced features](#configure-microsoft-defender-for-endpoint-advanced-features).
@@ -121,7 +140,7 @@ The Microsoft Learn module "Deploy the Microsoft Defender for Endpoint environme
   </TabItem>
 </Tabs>
 
-#### Configure security policies for Microsoft Defender for Endpoint, including attack surface reduction (ASR) rules
+<h4 id="configure-security-policies-for-microsoft-defender-for-endpoint-including-attack-surface-reduction-asr-rules">Configure security policies for Microsoft Defender for Endpoint, including attack surface reduction (ASR) rules</h4>
 
 :::note
 The Microsoft Learn module "Implement Windows security enhancements with Microsoft Defender for Endpoint" also covers this task. It is listed once, under [Configure rules settings in Microsoft Defender for Endpoint](#configure-rules-settings-in-microsoft-defender-for-endpoint).
@@ -136,7 +155,7 @@ The Microsoft Learn module "Implement Windows security enhancements with Microso
   </TabItem>
 </Tabs>
 
-#### Manage automated investigation and response capabilities in Microsoft Defender XDR
+<h4 id="manage-automated-investigation-and-response-capabilities-in-microsoft-defender-xdr">Manage automated investigation and response capabilities in Microsoft Defender XDR</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -148,13 +167,13 @@ The Microsoft Learn module "Implement Windows security enhancements with Microso
   </TabItem>
 </Tabs>
 
-#### Configure automatic attack disruption in Microsoft Defender XDR
+<h4 id="configure-automatic-attack-disruption-in-microsoft-defender-xdr">Configure automatic attack disruption in Microsoft Defender XDR</h4>
 
 :::note
 The Microsoft Learn module "Remediate threats using Microsoft Defender" also covers this task. It is listed once, under [Manage automated investigation and response capabilities in Microsoft Defender XDR](#manage-automated-investigation-and-response-capabilities-in-microsoft-defender-xdr).
 :::
 
-#### Configure and manage device groups, permissions, and automation levels in Microsoft Defender for Endpoint
+<h4 id="configure-and-manage-device-groups-permissions-and-automation-levels-in-microsoft-defender-for-endpoint">Configure and manage device groups, permissions, and automation levels in Microsoft Defender for Endpoint</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -163,7 +182,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 - "Deploy the Microsoft Defender for Endpoint environment": under [Configure Microsoft Defender for Endpoint advanced features](#configure-microsoft-defender-for-endpoint-advanced-features)
 :::
 
-#### Create and configure automation rules in Microsoft Sentinel
+<h4 id="create-and-configure-automation-rules-in-microsoft-sentinel">Create and configure automation rules in Microsoft Sentinel</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -195,7 +214,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Create and configure Microsoft Sentinel playbooks
+<h4 id="create-and-configure-microsoft-sentinel-playbooks">Create and configure Microsoft Sentinel playbooks</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -223,9 +242,9 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-### Configure the Microsoft Sentinel SIEM and platform
+<h3 id="configure-the-microsoft-sentinel-siem-and-platform">Configure the Microsoft Sentinel SIEM and platform</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-1">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -245,7 +264,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Specify Microsoft Sentinel roles
+<h4 id="specify-microsoft-sentinel-roles">Specify Microsoft Sentinel roles</h4>
 
 :::note
 The Microsoft Learn module "Create and manage Microsoft Sentinel workspaces" also covers this task. It is listed once, under [Create and configure automation rules in Microsoft Sentinel](#create-and-configure-automation-rules-in-microsoft-sentinel) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel.
@@ -259,7 +278,7 @@ The Microsoft Learn module "Create and manage Microsoft Sentinel workspaces" als
   </TabItem>
 </Tabs>
 
-#### Manage data retention for XDR and Microsoft Sentinel tables, including Analytics, Data lake, and XDR tiers
+<h4 id="manage-data-retention-for-xdr-and-microsoft-sentinel-tables-including-analytics-data-lake-and-xdr-tiers">Manage data retention for XDR and Microsoft Sentinel tables, including Analytics, Data lake, and XDR tiers</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -274,7 +293,7 @@ The Microsoft Learn module "Create and manage Microsoft Sentinel workspaces" als
   </TabItem>
 </Tabs>
 
-#### Create and configure Microsoft Sentinel workbooks
+<h4 id="create-and-configure-microsoft-sentinel-workbooks">Create and configure Microsoft Sentinel workbooks</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -292,7 +311,7 @@ The Microsoft Learn module "Create and manage Microsoft Sentinel workspaces" als
   </TabItem>
 </Tabs>
 
-#### Optimize the Microsoft Sentinel platform, including SOC optimization recommendations
+<h4 id="optimize-the-microsoft-sentinel-platform-including-soc-optimization-recommendations">Optimize the Microsoft Sentinel platform, including SOC optimization recommendations</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -303,9 +322,9 @@ The Microsoft Learn module "Create and manage Microsoft Sentinel workspaces" als
   </TabItem>
 </Tabs>
 
-### Ingest data into the Microsoft Sentinel SIEM and platform
+<h3 id="ingest-data-into-the-microsoft-sentinel-siem-and-platform">Ingest data into the Microsoft Sentinel SIEM and platform</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-2">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -318,7 +337,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Select data connectors based on data source requirements, including Windows logs and security events
+<h4 id="select-data-connectors-based-on-data-source-requirements-including-windows-logs-and-security-events">Select data connectors based on data source requirements, including Windows logs and security events</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -331,19 +350,19 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Configure collection of Windows Security events by using Windows Security Events via AMA, including data collection rules
+<h4 id="configure-collection-of-windows-security-events-by-using-windows-security-events-via-ama-including-data-collection-rules">Configure collection of Windows Security events by using Windows Security Events via AMA, including data collection rules</h4>
 
 :::note
 The Microsoft Learn module "Connect Windows hosts to Microsoft Sentinel" also covers this task. It is listed once, under [Select data connectors based on data source requirements, including Windows logs and security events](#select-data-connectors-based-on-data-source-requirements-including-windows-logs-and-security-events).
 :::
 
-#### Plan and configure collection of Windows Security events by using Windows Event Forwarding (WEF)
+<h4 id="plan-and-configure-collection-of-windows-security-events-by-using-windows-event-forwarding-wef">Plan and configure collection of Windows Security events by using Windows Event Forwarding (WEF)</h4>
 
 :::note
 The Microsoft Learn module "Connect Windows hosts to Microsoft Sentinel" also covers this task. It is listed once, under [Select data connectors based on data source requirements, including Windows logs and security events](#select-data-connectors-based-on-data-source-requirements-including-windows-logs-and-security-events).
 :::
 
-#### Plan and configure Syslog via AMA and Common Event Format (CEF) via AMA connectors
+<h4 id="plan-and-configure-syslog-via-ama-and-common-event-format-cef-via-ama-connectors">Plan and configure Syslog via AMA and Common Event Format (CEF) via AMA connectors</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -358,7 +377,7 @@ The Microsoft Learn module "Connect Windows hosts to Microsoft Sentinel" also co
   </TabItem>
 </Tabs>
 
-#### Configure collection of Azure activity logs by using Azure Policy and resource diagnostic settings
+<h4 id="configure-collection-of-azure-activity-logs-by-using-azure-policy-and-resource-diagnostic-settings">Configure collection of Azure activity logs by using Azure Policy and resource diagnostic settings</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -368,7 +387,7 @@ The Microsoft Learn module "Connect Windows hosts to Microsoft Sentinel" also co
   </TabItem>
 </Tabs>
 
-#### Ingest threat indicators into Microsoft Sentinel
+<h4 id="ingest-threat-indicators-into-microsoft-sentinel">Ingest threat indicators into Microsoft Sentinel</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -391,15 +410,15 @@ The Microsoft Learn module "Connect Windows hosts to Microsoft Sentinel" also co
   </TabItem>
 </Tabs>
 
-#### Create custom log tables in the workspace to store ingested data
+<h4 id="create-custom-log-tables-in-the-workspace-to-store-ingested-data">Create custom log tables in the workspace to store ingested data</h4>
 
 :::note
 The Microsoft Learn module "Manage data storage and query audit logs in Microsoft Sentinel" also covers this task. It is listed once, under [Manage data retention for XDR and Microsoft Sentinel tables, including Analytics, Data lake, and XDR tiers](#manage-data-retention-for-xdr-and-microsoft-sentinel-tables-including-analytics-data-lake-and-xdr-tiers) in the skill group Configure the Microsoft Sentinel SIEM and platform.
 :::
 
-### Configure detections
+<h3 id="configure-detections">Configure detections</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-3">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -411,22 +430,22 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Create custom detection rules by using Advanced Hunting in Microsoft Defender XDR
+<h4 id="create-custom-detection-rules-by-using-advanced-hunting-in-microsoft-defender-xdr">Create custom detection rules by using Advanced Hunting in Microsoft Defender XDR</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
 - "Protect against threats with Microsoft Defender for Endpoint": under [Configure Microsoft Defender for Endpoint advanced features](#configure-microsoft-defender-for-endpoint-advanced-features) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel
-- "Configure for alerts and detections in Microsoft Defender for Endpoint": under [Configure alert notifications in Microsoft Defender XDR, including tuning, suppression, and correlation](#configure-alert-notifications-in-microsoft-defender-xdr-including-tuning-suppression-and-correlation) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel
+- "Configure for alerts and detections in Microsoft Defender for Endpoint": under [Configure alerts in Microsoft Defender XDR, including tuning, suppression, and correlation](#configure-alerts-in-microsoft-defender-xdr-including-tuning-suppression-and-correlation) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel
 - "Mitigate incidents using Microsoft Defender": under [Manage automated investigation and response capabilities in Microsoft Defender XDR](#manage-automated-investigation-and-response-capabilities-in-microsoft-defender-xdr) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel
 :::
 
-#### Manage custom detection rules in Microsoft Defender XDR
+<h4 id="manage-custom-detection-rules-in-microsoft-defender-xdr">Manage custom detection rules in Microsoft Defender XDR</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Configure for alerts and detections in Microsoft Defender for Endpoint": under [Configure alert notifications in Microsoft Defender XDR, including tuning, suppression, and correlation](#configure-alert-notifications-in-microsoft-defender-xdr-including-tuning-suppression-and-correlation) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel
+- "Configure for alerts and detections in Microsoft Defender for Endpoint": under [Configure alerts in Microsoft Defender XDR, including tuning, suppression, and correlation](#configure-alerts-in-microsoft-defender-xdr-including-tuning-suppression-and-correlation) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel
 - "Mitigate incidents using Microsoft Defender": under [Manage automated investigation and response capabilities in Microsoft Defender XDR](#manage-automated-investigation-and-response-capabilities-in-microsoft-defender-xdr) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel
 :::
 
@@ -438,7 +457,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure and manage analytics rules in Microsoft Sentinel SIEM, including scheduled, near-real time (NRT), threat intelligence, and machine learning
+<h4 id="configure-and-manage-analytics-rules-in-microsoft-sentinel-siem-including-scheduled-near-real-time-nrt-threat-intelligence-and-machine-learning">Configure and manage analytics rules in Microsoft Sentinel SIEM, including scheduled, near-real time (NRT), threat intelligence, and machine learning</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -456,7 +475,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Analyze attack vector coverage by using the MITRE ATT&CK matrix
+<h4 id="analyze-attack-vector-coverage-by-using-the-mitre-attck-matrix">Analyze attack vector coverage by using the MITRE ATT&amp;CK matrix</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -466,7 +485,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure anomalies in Microsoft Sentinel
+<h4 id="configure-anomalies-in-microsoft-sentinel">Configure anomalies in Microsoft Sentinel</h4>
 
 :::note
 The Microsoft Learn module "Identify threats with Behavioral Analytics" also covers this task. It is listed once, under [Configure and manage analytics rules in Microsoft Sentinel SIEM, including scheduled, near-real time (NRT), threat intelligence, and machine learning](#configure-and-manage-analytics-rules-in-microsoft-sentinel-siem-including-scheduled-near-real-time-nrt-threat-intelligence-and-machine-learning).
@@ -483,11 +502,11 @@ The Microsoft Learn module "Identify threats with Behavioral Analytics" also cov
   </TabItem>
 </Tabs>
 
-## Respond to security incidents (35–40%)
+<h2 id="respond-to-security-incidents-35-40">Respond to security incidents (35–40%)</h2>
 
-### Respond to alerts and incidents in Microsoft Defender XDR
+<h3 id="respond-to-alerts-and-incidents-in-microsoft-defender-xdr">Respond to alerts and incidents in Microsoft Defender XDR</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-4">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -530,13 +549,13 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Investigate and remediate threats by using Microsoft Defender for Office 365, including automatic attack disruption
+<h4 id="investigate-and-remediate-threats-by-using-microsoft-defender-for-office-365-including-automatic-attack-disruption">Investigate and remediate threats by using Microsoft Defender for Office 365, including automatic attack disruption</h4>
 
 :::note
 The Microsoft Learn module "Remediate threats using Microsoft Defender" also covers this task. It is listed once, under [Manage automated investigation and response capabilities in Microsoft Defender XDR](#manage-automated-investigation-and-response-capabilities-in-microsoft-defender-xdr) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel.
 :::
 
-#### Investigate and remediate threats or compromised entities identified by Microsoft Purview
+<h4 id="investigate-and-remediate-threats-or-compromised-entities-identified-by-microsoft-purview">Investigate and remediate threats or compromised entities identified by Microsoft Purview</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -546,7 +565,7 @@ The Microsoft Learn module "Remediate threats using Microsoft Defender" also cov
   </TabItem>
 </Tabs>
 
-#### Investigate and remediate alerts and incidents identified by Microsoft Defender for Cloud workload protections
+<h4 id="investigate-and-remediate-alerts-and-incidents-identified-by-microsoft-defender-for-cloud-workload-protections">Investigate and remediate alerts and incidents identified by Microsoft Defender for Cloud workload protections</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -559,7 +578,7 @@ The Microsoft Learn module "Remediate threats using Microsoft Defender" also cov
   </TabItem>
 </Tabs>
 
-#### Investigate and remediate security risks identified by Microsoft Defender for Cloud Apps
+<h4 id="investigate-and-remediate-security-risks-identified-by-microsoft-defender-for-cloud-apps">Investigate and remediate security risks identified by Microsoft Defender for Cloud Apps</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -569,7 +588,7 @@ The Microsoft Learn module "Remediate threats using Microsoft Defender" also cov
   </TabItem>
 </Tabs>
 
-#### Investigate and remediate compromised identities that are identified by Microsoft Entra ID
+<h4 id="investigate-and-remediate-compromised-identities-that-are-identified-by-microsoft-entra-id">Investigate and remediate compromised identities that are identified by Microsoft Entra ID</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -584,7 +603,7 @@ The Microsoft Learn module "Remediate threats using Microsoft Defender" also cov
   </TabItem>
 </Tabs>
 
-#### Investigate and remediate security alerts from Microsoft Defender for Identity
+<h4 id="investigate-and-remediate-security-alerts-from-microsoft-defender-for-identity">Investigate and remediate security alerts from Microsoft Defender for Identity</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -594,7 +613,7 @@ The Microsoft Learn module "Remediate threats using Microsoft Defender" also cov
   </TabItem>
 </Tabs>
 
-#### Investigate and remediate alerts and incidents identified by Microsoft Sentinel
+<h4 id="investigate-and-remediate-alerts-and-incidents-identified-by-microsoft-sentinel">Investigate and remediate alerts and incidents identified by Microsoft Sentinel</h4>
 
 :::note
 The Microsoft Learn module "Security incident management in Microsoft Sentinel" also covers this task. It is listed once, under [Create and configure automation rules in Microsoft Sentinel](#create-and-configure-automation-rules-in-microsoft-sentinel) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel.
@@ -608,7 +627,7 @@ The Microsoft Learn module "Security incident management in Microsoft Sentinel" 
   </TabItem>
 </Tabs>
 
-#### Investigate incidents by using agentic AI, including embedded Microsoft Security Copilot
+<h4 id="investigate-incidents-by-using-agentic-ai-including-embedded-microsoft-security-copilot">Investigate incidents by using agentic AI, including embedded Microsoft Security Copilot</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -624,13 +643,13 @@ The Microsoft Learn module "Security incident management in Microsoft Sentinel" 
   </TabItem>
 </Tabs>
 
-#### Investigate complex attacks, such as multi-stage, multi-domain, and lateral movement
+<h4 id="investigate-complex-attacks-such-as-multi-stage-multi-domain-and-lateral-movement">Investigate complex attacks, such as multi-stage, multi-domain, and lateral movement</h4>
 
 :::note
 No Learn module or documentation page covers this task yet.
 :::
 
-#### Manage security incidents by using case management
+<h4 id="manage-security-incidents-by-using-case-management">Manage security incidents by using case management</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -648,9 +667,9 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-### Respond to alerts and incidents in Microsoft Defender for Endpoint
+<h3 id="respond-to-alerts-and-incidents-in-microsoft-defender-for-endpoint">Respond to alerts and incidents in Microsoft Defender for Endpoint</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-5">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -663,7 +682,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Investigate device timelines
+<h4 id="investigate-device-timelines">Investigate device timelines</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -673,13 +692,13 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Perform actions on the device, including live response and collecting investigation packages
+<h4 id="perform-actions-on-the-device-including-live-response-and-collecting-investigation-packages">Perform actions on the device, including live response and collecting investigation packages</h4>
 
 :::note
 The Microsoft Learn module "Perform actions on a device using Microsoft Defender for Endpoint" also covers this task. It is listed once, under [Manage automated investigation and response capabilities in Microsoft Defender XDR](#manage-automated-investigation-and-response-capabilities-in-microsoft-defender-xdr) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel.
 :::
 
-#### Perform evidence and entity investigation
+<h4 id="perform-evidence-and-entity-investigation">Perform evidence and entity investigation</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -689,15 +708,15 @@ The Microsoft Learn module "Perform actions on a device using Microsoft Defender
   </TabItem>
 </Tabs>
 
-#### Investigate and remediate incidents identified by automatic attack disruption
+<h4 id="investigate-and-remediate-incidents-identified-by-automatic-attack-disruption">Investigate and remediate incidents identified by automatic attack disruption</h4>
 
 :::note
 The Microsoft Learn module "Remediate threats using Microsoft Defender" also covers this task. It is listed once, under [Manage automated investigation and response capabilities in Microsoft Defender XDR](#manage-automated-investigation-and-response-capabilities-in-microsoft-defender-xdr) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel.
 :::
 
-### Investigate Microsoft 365 activities to identify threats
+<h3 id="investigate-microsoft-365-activities-to-identify-threats">Investigate Microsoft 365 activities to identify threats</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-6">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -711,7 +730,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Investigate threats by using Microsoft Purview Audit
+<h4 id="investigate-threats-by-using-microsoft-purview-audit">Investigate threats by using Microsoft Purview Audit</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -730,7 +749,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Investigate threats by using Content search in Microsoft Purview eDiscovery
+<h4 id="investigate-threats-by-using-content-search-in-microsoft-purview-ediscovery">Investigate threats by using Content search in Microsoft Purview eDiscovery</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -749,7 +768,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Investigate threats by using Microsoft Graph activity logs
+<h4 id="investigate-threats-by-using-microsoft-graph-activity-logs">Investigate threats by using Microsoft Graph activity logs</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -759,23 +778,23 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 - "Mitigate incidents using Microsoft Defender": under [Manage automated investigation and response capabilities in Microsoft Defender XDR](#manage-automated-investigation-and-response-capabilities-in-microsoft-defender-xdr) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel
 :::
 
-## Perform threat hunting (20–25%)
+<h2 id="perform-threat-hunting-20-25">Perform threat hunting (20–25%)</h2>
 
-### Detect threats by using Microsoft Defender XDR
+<h3 id="detect-threats-by-using-microsoft-defender-xdr">Detect threats by using Microsoft Defender XDR</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-7">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
-      <LinkCard title="Transition to and prepare for fundamentals-level security, compliance, and identity course" href="https://learn.microsoft.com/training/modules/transition-prepare-fundamentals-level-security-compliance-identity?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Describe basic cybersecurity threats, attacks, and mitigations" href="https://learn.microsoft.com/training/modules/describe-basic-cybersecurity-threats-attacks-mitigations?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-#### Identify the appropriate table to use in a KQL query
+<h4 id="identify-the-appropriate-table-to-use-in-a-kql-query">Identify the appropriate table to use in a KQL query</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -795,7 +814,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Identify threats by using Kusto Query Language (KQL)
+<h4 id="identify-threats-by-using-kusto-query-language-kql">Identify threats by using Kusto Query Language (KQL)</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -811,7 +830,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Create Advanced Hunting queries
+<h4 id="create-advanced-hunting-queries">Create Advanced Hunting queries</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -827,7 +846,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Interpret threat analytics in Microsoft Defender XDR
+<h4 id="interpret-threat-intelligence-in-microsoft-defender-xdr">Interpret Threat intelligence in Microsoft Defender XDR <span class="course-mark course-mark--neutral">Reworded from January 19, 2027</span><span class="course-was">Was: Interpret threat analytics in Microsoft Defender XDR</span></h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -835,19 +854,21 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 - "Experience Security Copilot through guided simulations": under [Investigate incidents by using agentic AI, including embedded Microsoft Security Copilot](#investigate-incidents-by-using-agentic-ai-including-embedded-microsoft-security-copilot) in the skill group Respond to alerts and incidents in Microsoft Defender XDR
 - "Protect against threats with Microsoft Defender for Endpoint": under [Configure Microsoft Defender for Endpoint advanced features](#configure-microsoft-defender-for-endpoint-advanced-features) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel
 - "Remediate threats using Microsoft Defender": under [Manage automated investigation and response capabilities in Microsoft Defender XDR](#manage-automated-investigation-and-response-capabilities-in-microsoft-defender-xdr) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel
-- "Configure for alerts and detections in Microsoft Defender for Endpoint": under [Configure alert notifications in Microsoft Defender XDR, including tuning, suppression, and correlation](#configure-alert-notifications-in-microsoft-defender-xdr-including-tuning-suppression-and-correlation) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel
+- "Configure for alerts and detections in Microsoft Defender for Endpoint": under [Configure alerts in Microsoft Defender XDR, including tuning, suppression, and correlation](#configure-alerts-in-microsoft-defender-xdr-including-tuning-suppression-and-correlation) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel
 - "Mitigate incidents using Microsoft Defender": under [Manage automated investigation and response capabilities in Microsoft Defender XDR](#manage-automated-investigation-and-response-capabilities-in-microsoft-defender-xdr) in the skill group Configure automation for Microsoft Defender XDR and Microsoft Sentinel
 :::
 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Threat analytics in Microsoft Defender - Microsoft Defender XDR" href="https://learn.microsoft.com/defender-xdr/threat-analytics?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Understand the analyst report section in threat analytics in Microsoft Defender" href="https://learn.microsoft.com/defender-xdr/threat-analytics-analyst-reports?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Threat Intelligence in Microsoft Defender XDR" href="https://learn.microsoft.com/defender-xdr/defender-threat-intelligence?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-#### Create hunting graphs, including blast radius
+<h4 id="create-hunting-graphs-including-blast-radius">Create hunting graphs, including blast radius</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -864,7 +885,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Analyze relationships between entities by using Sentinel Graph
+<h4 id="analyze-relationships-between-entities-by-using-microsoft-sentinel-graph">Analyze relationships between entities by using Microsoft Sentinel graph <span class="course-mark course-mark--neutral">Reworded from January 19, 2027</span><span class="course-was">Was: Analyze relationships between entities by using Sentinel Graph</span></h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -876,14 +897,15 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="What is Microsoft Sentinel graph?" href="https://learn.microsoft.com/azure/sentinel/datalake/sentinel-graph-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Get Started with Custom Graphs in Microsoft Sentinel (Preview)" href="https://learn.microsoft.com/azure/sentinel/datalake/create-custom-graphs?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-### Detect threats by using the Microsoft Sentinel platform
+<h3 id="detect-threats-by-using-the-microsoft-sentinel-platform">Detect threats by using the Microsoft Sentinel platform</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-8">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -897,7 +919,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Create and monitor hunting queries
+<h4 id="create-and-monitor-hunting-queries">Create and monitor hunting queries</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -918,7 +940,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Create and manage KQL jobs in Data lake
+<h4 id="create-and-manage-kql-jobs-in-data-lake">Create and manage KQL jobs in Data lake</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -937,7 +959,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Create and manage Summary rule tables for querying
+<h4 id="create-and-manage-summary-rule-tables-for-querying">Create and manage Summary rule tables for querying</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -947,7 +969,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Hunt for threats by using Notebooks, including connection to the Sentinel MCP Server
+<h4 id="hunt-for-threats-by-using-notebooks-including-connection-to-the-sentinel-mcp-server">Hunt for threats by using Notebooks, including connection to the Sentinel MCP Server</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -962,3 +984,6 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
     </CardGrid>
   </TabItem>
 </Tabs>
+
+
+</CourseVersions>
