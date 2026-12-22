@@ -292,7 +292,7 @@ function scaffold(args, env) {
   console.log("");
   console.log("Next steps:");
   console.log(
-    `  0. Add ${code} to the Certification Roadmap: a result on the branch it belongs to and an answer in its area's certified-* checklist in src/data_files/cert-roadmap.json, its relationships (what comes after it and what it follows from, each with a level and a text) in src/data_files/cert-relations.json, and what its certification is about (focus) in src/data_files/cert-poster-overlay.mjs (AGENTS.md > Certification Roadmap); the cert-*.test.mjs files in tests/scripts fail until every live exam page that is not retiring has them`,
+    `  0. Add ${code} to the Certification Roadmap: a result on the branch it belongs to and an answer in its area's certified-* checklist in src/data_files/cert-roadmap.json, its relationships (what comes after it and what it follows from, each with a level and a text) in src/data_files/cert-relations.json, and what its certification is about (focus) in src/data_files/cert-poster-overlay.mjs (AGENTS.md > Certification Roadmap); then rebuild the mega diagram (node tools/mega-diagram/build.mjs). The cert-*.test.mjs files and mega-diagram.test.mjs in tests/scripts fail until every live exam page that is not retiring has them`,
   );
   console.log(`  1. Open ${page} and:`);
   console.log(
