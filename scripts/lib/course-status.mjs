@@ -43,15 +43,20 @@ const weightText = (w) =>
  * What the study guide changed for this course. `guide` is the parsed current guide (with `hash`), `course` the
  * course file. Added tasks need picks; removed tasks drop theirs; a moved task (same wording, new place) keeps
  * its picks under the new key; a rename hint pairs a removed and an added task with similar wording (the
- * maintainer decides whether the picks carry over).
+ * maintainer decides whether the picks carry over). A task counts as unchanged when its key and its words are the
+ * same: a key holds only the first 60 characters of a task (course-guide.mjs), so a long task whose end was
+ * reworded has the same key, and is a removed and an added task with a rename hint like any other reworded one.
  */
 export function planGuideChanges(guide, course) {
   const guideTasks = flattenTasks(guide);
   const courseTasks = flattenTasks(course);
-  const inGuide = new Set(guideTasks.map((t) => t.key));
-  const inCourse = new Set(courseTasks.map((t) => t.key));
-  const added = guideTasks.filter((t) => !inCourse.has(t.key));
-  const removed = courseTasks.filter((t) => !inGuide.has(t.key));
+  const inGuide = new Map(guideTasks.map((t) => [t.key, t]));
+  const inCourse = new Map(courseTasks.map((t) => [t.key, t]));
+  // the words as the key has them (no case, no punctuation), but all of them
+  const sameWords = (a, b) =>
+    a !== undefined && (a.text === b.text || overlap(a.text, b.text) === 1);
+  const added = guideTasks.filter((t) => !sameWords(inCourse.get(t.key), t));
+  const removed = courseTasks.filter((t) => !sameWords(inGuide.get(t.key), t));
 
   const moved = [];
   for (const task of [...removed]) {
@@ -61,9 +66,15 @@ export function planGuideChanges(guide, course) {
     added.splice(at, 1);
     removed.splice(removed.indexOf(task), 1);
   }
-  const renameHints = [];
-  const taken = new Set();
+  // the same key is the same task, whatever its end says now; the others are paired by their words
+  const nowIs = new Map(); // removed task -> the added task that looks like its new wording
   for (const task of removed) {
+    const inPlace = added.find((candidate) => candidate.key === task.key);
+    if (inPlace) nowIs.set(task, inPlace);
+  }
+  const taken = new Set(nowIs.values());
+  for (const task of removed) {
+    if (nowIs.has(task)) continue;
     let best = null;
     for (const candidate of added) {
       if (taken.has(candidate)) continue;
@@ -73,13 +84,17 @@ export function planGuideChanges(guide, course) {
     }
     if (best) {
       taken.add(best.candidate);
-      renameHints.push({
-        from: task,
-        to: best.candidate,
-        similarity: Math.round(best.similarity * 100) / 100,
-      });
+      nowIs.set(task, best.candidate);
     }
   }
+  const renameHints = removed
+    .filter((task) => nowIs.has(task))
+    .map((task) => ({
+      from: task,
+      to: nowIs.get(task),
+      similarity:
+        Math.round(overlap(task.text, nowIs.get(task).text) * 100) / 100,
+    }));
 
   const weights = new Map(
     (course.domains ?? []).map((d) => [squish(d.title), d.weight]),

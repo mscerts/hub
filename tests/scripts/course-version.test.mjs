@@ -99,6 +99,43 @@ test("versions: a course follows the versions with its tasks, and the newest the
   assert.equal(findVersion(history, null), null);
 });
 
+test("versions: two versions that differ only after the characters a task key holds are told apart", () => {
+  const ending = (words, asOf) =>
+    guide({
+      asOf,
+      domains: domains((d) =>
+        d[0].groups[0].tasks.push(
+          `Configure the alerts of a workspace, including tuning, suppression, and ${words}`,
+        ),
+      ),
+    });
+  const before = ending("exports", "2026-06-01");
+  const now = ending("correlation", "2026-12-01");
+  const keys = (lines) =>
+    guideOfVersion({ lines }).domains.flatMap((d) =>
+      d.groups.flatMap((g) => g.tasks.map((t) => t.key)),
+    );
+  assert.deepEqual(keys(before), keys(now), "the keys alone are the same");
+  const both = {
+    ...history,
+    versions: [
+      { n: 1, asOf: "2026-06-01", firstSeen: "2026-06-01", lines: before },
+      { n: 2, asOf: "2026-12-01", firstSeen: "2026-11-10", lines: now },
+    ],
+  };
+  const matching = (lines) =>
+    versionsMatching(both, courseOf(lines, "2026-12-05")).map((v) => v.n);
+  assert.deepEqual(matching(before), [1]);
+  assert.deepEqual(matching(now), [2]);
+  assert.equal(
+    followsGuide(
+      courseOf(before, "2026-06-05"),
+      guideOfVersion({ lines: now }),
+    ),
+    false,
+  );
+});
+
 test("withVersion keeps the order of inputs and replaces an earlier version", () => {
   const course = {
     inputs: {

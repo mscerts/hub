@@ -134,6 +134,26 @@ import { Tabs, TabItem, LinkCard } from '@components/docs';
     assert.match(currentBody, /## Current Domain/);
     assert.doesNotMatch(currentBody, /Upcoming Domain|Leaves|Legend/);
   });
+
+  test("keeps the whole course of a page whose versions differ only in wording, without the marks", () => {
+    const mdx = `
+<CourseVersions single>
+<div class="course-legend">
+<p>Tasks marked are new wording.</p>
+</div>
+<h2 id="a-domain">A Domain</h2>
+<h4 id="a-task">Configure alerts <span class="course-mark course-mark--neutral">Reworded from January 19, 2027</span><span class="course-was">Was: Configure alert notifications</span></h4>
+<LinkCard title="A Module" href="https://learn.microsoft.com/module" />
+</CourseVersions>
+`;
+    assert.deepEqual(extractLinks(mdx, "2026-12-22"), [
+      { title: "A Module", href: "https://learn.microsoft.com/module" },
+    ]);
+    const body = cleanDocBody(mdx, "2026-12-22");
+    assert.match(body, /^## A Domain$/m);
+    assert.match(body, /^#### Configure alerts$/m);
+    assert.doesNotMatch(body, /Was:|Reworded|Tasks marked/);
+  });
 });
 
 describe("MCP content tools", () => {

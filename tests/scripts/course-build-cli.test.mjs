@@ -367,8 +367,16 @@ test("the gated file's manual list becomes picks: learnsync's catalog gives a mo
 
 test("the built course names the version of the guide it follows when the hub has the guide's history", async () => {
   const w = world();
+  // the version a course follows has the same keys and the same words. The example exam's keys are not slugs of its
+  // texts, so here its tasks are named with the key's own words, which are also the lines of the guide below
+  const named = guide();
+  for (const task of named.domains.flatMap((d) =>
+    d.groups.flatMap((g) => g.tasks),
+  ))
+    task.text = task.key.split("/")[2];
+  const loadGuide = () => ({ guide: named, name: "Network Administrator" });
   // the first build, without a history: nothing to name
-  const first = await run(["NET-100"], w);
+  const first = await run(["NET-100"], w, capture(), { loadGuide });
   assert.equal(first.code, 0, first.io.err.join(" | "));
   const file = join(w.tmp, "course-build", "NET-100.json");
   const built = readJson(file);
@@ -377,7 +385,6 @@ test("the built course names the version of the guide it follows when the hub ha
   // a history with a version that has the course's tasks, as the New Exam Monitor keeps it
   const historyDir = join(w.base, "history");
   mkdirSync(historyDir, { recursive: true });
-  // the example exam's keys are not slugs of its texts, so the guide is written with the key's own words
   const lines = guideLines({
     asOf: "2026-06-01",
     domains: built.domains.map((d) => ({
@@ -386,7 +393,7 @@ test("the built course names the version of the guide it follows when the hub ha
       max: 35,
       groups: d.groups.map((g) => ({
         title: g.tasks[0].key.split("/")[1],
-        tasks: g.tasks.map((t) => t.key.split("/")[2]),
+        tasks: g.tasks.map((t) => t.text),
       })),
     })),
   });
@@ -400,6 +407,7 @@ test("the built course names the version of the guide it follows when the hub ha
   );
   const second = await run(["NET-100"], w, capture(), {
     env: { HISTORY_DIR: historyDir },
+    loadGuide,
   });
   assert.equal(second.code, 0, second.io.err.join(" | "));
   assert.deepEqual(readJson(file).inputs.guideVersion, {

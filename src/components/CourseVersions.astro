@@ -170,10 +170,11 @@ const flipped = effective !== undefined && daysUntil(effective) <= 0;
       // a heading holds the blocks below it up to the next heading of its own level or higher
       for (let j = i + 1; j < blocks.length && blocks[j].level > block.level; j++)
         any = any || changed(blocks[j]);
-      if (!any) {
-        block.head?.classList.add("course-unchanged");
-        block.items.forEach((el) => el.classList.add("course-unchanged"));
-      }
+      // an attribute, not a class: the docs shell styles the headings that have no class (DocsShell.astro)
+      if (!any)
+        [block.head, ...block.items].forEach((el) =>
+          el?.setAttribute("data-course-unchanged", ""),
+        );
     });
   };
   for (const root of document.querySelectorAll<HTMLElement>(".course-versions")) {
@@ -200,7 +201,7 @@ const flipped = effective !== undefined && daysUntil(effective) <= 0;
           if (item)
             item.hidden =
               toggle.checked &&
-              Boolean(target?.classList.contains("course-unchanged"));
+              Boolean(target?.hasAttribute("data-course-unchanged"));
         });
     });
   }
@@ -262,8 +263,9 @@ const flipped = effective !== undefined && daysUntil(effective) <= 0;
     font-size: 0.875rem;
     cursor: pointer;
   }
-  .course-versions[data-only-changes] .course-unchanged {
-    display: none;
+  /* !important: the docs shell gives every heading without a class a display of its own */
+  .course-versions[data-only-changes] [data-course-unchanged] {
+    display: none !important;
   }
 
   .course-mark {

@@ -8,8 +8,9 @@
  *   same        the task is in the same place with the same words: its picks and decisions carry over untouched
  *   moved       the same words in another place: the picks carry over under the new key
  *   reworded    other words, same task (the old and the new wording share at least CONFIRM_SIMILARITY of their
- *               words): the picks carry over; from CARRY_SIMILARITY up they are trusted, below it a person
- *               confirms them (`pending.confirm`), so the course is not complete until they have
+ *               words, or have the same key: a key holds only the start of a long task): the picks carry over;
+ *               from CARRY_SIMILARITY up they are trusted, below it a person confirms them (`pending.confirm`),
+ *               so the course is not complete until they have
  *   added       a task with no counterpart: it has no picks yet (`pending.added`) and goes through the pipeline
  *   removed     a task of the old guide with no counterpart: its picks leave with it
  *
@@ -63,60 +64,79 @@ function rowsOf(tree) {
   );
 }
 
+/** How alike two wordings are, from 0 to 1; 1 is the same words (case, punctuation and a plural s aside). */
+const likeness = (a, b) =>
+  norm(a) === norm(b) ? 1 : Math.round(wordOverlap(a, b) * 100) / 100;
+
 /**
  * How the tasks of the course pair with the tasks of the upcoming guide. Returns
  * [{ kind: "same" | "moved" | "reworded" | "added" | "removed", old?, new?, similarity? }]: the new tasks in the
  * guide's order (each as same, moved, reworded or added), then the removed ones.
+ *
+ * The same key is not enough for "same": a key holds only the first 60 characters of a task (`slug` in
+ * course-guide.mjs), so Microsoft can change the end of a long task without changing its key.
  */
 export function pairTasks(course, guide) {
   const olds = rowsOf(course);
   const news = rowsOf(guide);
+  const oldAt = new Map(olds.map((o) => [o.key, o]));
   const pairs = new Map(); // new key -> { old, kind, similarity }
-  const keys = new Set(olds.map((o) => o.key));
-  // 1. the same key: the task did not move (its words are the same by construction of the key)
-  for (const n of news)
-    if (keys.has(n.key))
-      pairs.set(n.key, {
-        old: olds.find((o) => o.key === n.key),
-        kind: "same",
-        similarity: 1,
-      });
-  const takenOld = new Set([...pairs.values()].map((p) => p.old.key));
-  const restOld = olds.filter((o) => !takenOld.has(o.key));
-  const restNew = news.filter((n) => !pairs.has(n.key));
-  // 2. what is left, by words: equal words (a move), then the most alike
-  const queueOf = (rows) => {
-    const byWords = new Map();
-    for (const row of rows) {
-      const list = byWords.get(row.text) ?? [];
-      list.push(row);
-      byWords.set(row.text, list);
-    }
-    return (text) => byWords.get(text)?.shift();
+  const takenOld = new Set(); // the keys of the old tasks that have a pair
+  const match = (old, now, similarity, kind) => {
+    pairs.set(now.key, { old, kind, similarity });
+    takenOld.add(old.key);
   };
-  const nextOld = queueOf(restOld);
-  const nextNew = queueOf(restNew);
-  for (const entry of align(
-    restOld.map((r) => r.text),
-    restNew.map((r) => r.text),
-    CONFIRM_SIMILARITY,
-  )) {
-    if (!entry.old || entry.new === undefined) continue;
-    const old = nextOld(entry.old);
-    const now = nextNew(entry.new);
-    const score =
-      norm(entry.old) === norm(entry.new)
-        ? 1
-        : Math.round(wordOverlap(entry.old, entry.new) * 100) / 100;
-    pairs.set(now.key, {
-      old,
-      kind: score === 1 ? "moved" : "reworded",
-      similarity: score,
-    });
+  // what is left on both sides, by words: equal words (a move), then the most alike down to `threshold`
+  const pairByWords = (threshold) => {
+    const queueOf = (rows) => {
+      const byWords = new Map();
+      for (const row of rows) {
+        const list = byWords.get(row.text) ?? [];
+        list.push(row);
+        byWords.set(row.text, list);
+      }
+      return (text) => byWords.get(text)?.shift();
+    };
+    const restOld = olds.filter((o) => !takenOld.has(o.key));
+    const restNew = news.filter((n) => !pairs.has(n.key));
+    const nextOld = queueOf(restOld);
+    const nextNew = queueOf(restNew);
+    for (const entry of align(
+      restOld.map((r) => r.text),
+      restNew.map((r) => r.text),
+      threshold,
+    )) {
+      if (!entry.old || entry.new === undefined) continue;
+      const score = likeness(entry.old, entry.new);
+      match(
+        nextOld(entry.old),
+        nextNew(entry.new),
+        score,
+        score === 1 ? "moved" : "reworded",
+      );
+    }
+  };
+  // 1. the same key and the same words: the task did not change
+  for (const n of news) {
+    const old = oldAt.get(n.key);
+    if (old && likeness(old.text, n.text) === 1) match(old, n, 1, "same");
   }
-  // 3. a skill group that kept most of its tasks under a new title and has as many tasks left over on each side: what is left is paired by position, as a reworded task, when each pair
-  // shares at least one word ("Create an agent flow" and "Create a workflow": a rename the words alone miss).
-  // The pair carries a low similarity, so a person confirms it before its picks are trusted.
+  // 2. the same words under another key: a move. Before the next step, because tasks of a group that start with
+  // the same 60 characters have keys that only end in a number (`-2`), and the number follows their order
+  pairByWords(1);
+  // 3. the same key with other words: reworded, however few words are left (a low similarity is confirmed by a
+  // person). A key that is in both guides is therefore never removed and added, which would drop its decisions
+  for (const n of news) {
+    const old = oldAt.get(n.key);
+    if (old && !takenOld.has(old.key) && !pairs.has(n.key))
+      match(old, n, likeness(old.text, n.text), "reworded");
+  }
+  // 4. what is left, the most alike first
+  pairByWords(CONFIRM_SIMILARITY);
+  // 5. a skill group that kept most of its tasks under a new title and has as many tasks left over on each side:
+  // what is left is paired by position, as a reworded task, when each pair shares at least one word ("Create an
+  // agent flow" and "Create a workflow": a rename the words alone miss). The pair carries a low similarity, so a
+  // person confirms it before its picks are trusted.
   const groupOf = (row) => `${row.domain}\u0000${row.group}`;
   const claimed = new Set();
   const newGroups = [...new Set(news.map(groupOf))];
@@ -131,9 +151,8 @@ export function pairTasks(course, guide) {
       .filter(([group]) => !claimed.has(group))
       .sort((a, b) => b[1] - a[1])[0]?.[0];
     if (oldGroup === undefined) continue;
-    const taken = new Set([...pairs.values()].map((x) => x.old.key));
     const leftOld = olds.filter(
-      (o) => groupOf(o) === oldGroup && !taken.has(o.key),
+      (o) => groupOf(o) === oldGroup && !takenOld.has(o.key),
     );
     const leftNew = news.filter(
       (n) => groupOf(n) === newGroup && !pairs.has(n.key),
@@ -146,14 +165,9 @@ export function pairTasks(course, guide) {
     if (scores.some((score) => score <= 0)) continue;
     claimed.add(oldGroup);
     leftOld.forEach((o, i) =>
-      pairs.set(leftNew[i].key, {
-        old: o,
-        kind: "reworded",
-        similarity: Math.round(scores[i] * 100) / 100,
-      }),
+      match(o, leftNew[i], Math.round(scores[i] * 100) / 100, "reworded"),
     );
   }
-  const used = new Set([...pairs.values()].map((p) => p.old.key));
   return [
     ...news.map((n) =>
       pairs.has(n.key)
@@ -161,7 +175,7 @@ export function pairTasks(course, guide) {
         : { kind: "added", new: n },
     ),
     ...olds
-      .filter((o) => !used.has(o.key))
+      .filter((o) => !takenOld.has(o.key))
       .map((o) => ({ kind: "removed", old: o })),
   ];
 }

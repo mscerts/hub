@@ -137,8 +137,9 @@ export function versionsFor({ history, stored = null, now = new Date() }) {
 }
 
 /**
- * planGuideChanges lists a reworded task twice: as a removed and an added task, and as a rename hint that pairs
- * the two. Here each task is in one list only: added, removed, reworded (the hints) or moved.
+ * planGuideChanges lists a reworded task twice: as a removed and an added task (with the same key when only the
+ * end of a long task changed), and as a rename hint that pairs the two. Here each task is in one list only: added,
+ * removed, reworded (the hints) or moved.
  */
 function disjoint(plan) {
   const from = new Set(plan.renameHints.map((h) => h.from.key));
@@ -410,7 +411,7 @@ function stepsFor({ result }) {
   const steps = [
     `\`node scripts/course-status.mjs ${code}\` prints this plan again, with what Learn changed for the picks since the course was built.`,
     `Run ${playbook} for the exam. The remembered decisions (\`src/data_files/course-decisions/${code}.json\`) are applied by themselves to every task whose key is unchanged, the hand-placed picks and pointer notes included (\`docs/course-gates.md\`).`,
-    "A decision is remembered per task key, and a reworded or moved task has a new key: for each one listed above, copy the decisions that should carry over to the new key in the decisions file, and leave out what no longer fits.",
+    "A decision is remembered per task key, and a reworded or moved task has a new key (a long task whose end was reworded keeps it): for each one listed above whose key changed, copy the decisions that should carry over to the new key in the decisions file, and leave out what no longer fits.",
     `\`node scripts/course-build.mjs ${code}\`, move the result to \`src/data_files/courses/${code}.json\`, then \`node scripts/course-file.mjs validate ${code} --live\` and \`${render}\`.`,
     "Merge it as soon as it is ready: the page is behind the exam.",
   ];

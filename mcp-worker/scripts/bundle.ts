@@ -119,7 +119,8 @@ export function unwrapActiveCourseVersion(
           "",
         )
         .replace(
-          /<span\b[^>]*\bclass=(["'])[^"']*\bcourse-mark\b[^"']*\1[^>]*>[\s\S]*?<\/span>/g,
+          // the badges, and the other version's wording under a reworded task ("Was: ...", "Now: ...")
+          /<span\b[^>]*\bclass=(["'])[^"']*\bcourse-(?:mark|was)\b[^"']*\1[^>]*>[\s\S]*?<\/span>/g,
           "",
         );
     },
