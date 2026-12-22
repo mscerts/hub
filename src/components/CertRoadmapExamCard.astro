@@ -25,21 +25,18 @@ const { exam, role = "optional" } = Astro.props;
 function statusPillClass(status: string): string {
   switch (status) {
     case "BETA":
-      return "border-[#f0abfc] bg-[#fae8ff] text-[#86198f] dark:border-[#d946ef]/60 dark:bg-[#d946ef]/15 dark:text-[#f0abfc]";
+      return "is-beta";
     case "NEW":
     case "GA":
-      return "border-green-300 bg-green-100 text-green-800 dark:border-[#22c55e]/60 dark:bg-[#22c55e]/15 dark:text-[#86efac]";
+      return "is-new";
     case "AT RISK":
-      return "border-amber-300 bg-amber-100 text-amber-950 dark:border-[#f59e0b]/60 dark:bg-[#f59e0b]/15 dark:text-[#fcd34d]";
+      return "is-at-risk";
     case "RETIRING":
-      return "border-red-300 bg-red-100 text-red-800 dark:border-red-400/60 dark:bg-red-400/15 dark:text-red-300";
+      return "is-retiring";
     default:
-      return "border-gray-300 bg-gray-100 text-gray-700 dark:border-[#7f8da0]/60 dark:bg-[#64748b]/15 dark:text-[#cbd5e1]";
+      return "is-other";
   }
 }
-
-const CHIP =
-  "border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium";
 ---
 
 <a
@@ -47,53 +44,102 @@ const CHIP =
   data-exam-card={exam.code}
   data-exam-name={exam.name}
   data-exam-role={role}
-  class="docs-link-card docs-card border-border bg-card hover:border-border-strong group hover:shadow-default flex items-center justify-between gap-3 rounded-xl border p-4 text-inherit no-underline shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:gap-4 sm:p-5"
+  class="docs-link-card docs-card group exam-card"
 >
-  <span class="flex min-w-0 flex-1 items-start gap-2 sm:gap-3">
-    <span
-      class="border-border bg-muted text-card-foreground grid size-9 shrink-0 place-items-center rounded-lg border"
-      aria-hidden="true"
-    >
+  <span class="exam-card-main">
+    <span class="exam-card-icon" aria-hidden="true">
       <Icon name={exam.areaIcon} class="size-4.5" />
     </span>
-    <span class="min-w-0 flex-1">
-      <span class="flex flex-wrap items-center gap-1.5">
-        <span class="text-card-foreground group-hover:text-primary text-base leading-snug font-semibold transition-colors">
-          {exam.code}
-        </span>
+    <span class="exam-card-body">
+      <span class="exam-card-head">
+        <span class="exam-card-code">{exam.code}</span>
         {exam.status && (
-          <span
-            class:list={[
-              "rounded-full border px-1.5 py-0.5 text-[0.62rem] leading-none font-bold tracking-wide uppercase",
-              statusPillClass(exam.status),
-            ]}
-          >
+          <span class:list={["exam-card-pill", statusPillClass(exam.status)]}>
             {exam.status}
           </span>
         )}
         {exam.changeKind && (
-          <span class="rounded-full border border-blue-300 bg-blue-100 px-1.5 py-0.5 text-[0.62rem] leading-none font-bold tracking-wide text-blue-800 uppercase dark:border-blue-400/50 dark:bg-blue-400/15 dark:text-blue-200">
+          <span class="exam-card-pill is-guide">
             {exam.changeKind === "upcoming"
               ? "Study guide update soon"
               : "Study guide updated"}
           </span>
         )}
       </span>
-      <span class="text-muted-foreground mt-1 block text-sm leading-normal">
-        {exam.name}
-      </span>
-      <span class="mt-2 flex flex-wrap items-center gap-1.5">
-        <span class={CHIP}>{exam.tier}</span>
+      <span class="exam-card-name">{exam.name}</span>
+      <span class="exam-card-chips">
+        <span class="exam-card-chip">{exam.tier}</span>
         {exam.hasCourse && (
-          <span class={CHIP}>Study guide course available</span>
+          <span class="exam-card-chip">Study guide course available</span>
         )}
-        {exam.hasLabs && <span class={CHIP}>Labs available</span>}
+        {exam.hasLabs && <span class="exam-card-chip">Labs available</span>}
       </span>
     </span>
   </span>
-  <Icon
-    name="ph:caret-right"
-    class="text-muted-foreground group-hover:text-primary size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
-    aria-hidden="true"
-  />
+  <Icon name="ph:caret-right" class="exam-card-caret" aria-hidden="true" />
 </a>
+
+{/* Hundreds of these cards are on the roadmap page, so their styles are classes here and not a list of
+     utilities on every element: that list was about a third of the page. */}
+<style is:global>
+  @reference "../assets/styles/global.css";
+
+  /* No @layer: this file loads before the site's styles, so a layer here would lose to their reset. */
+  .exam-card-pill {
+    @apply rounded-full border px-1.5 py-0.5 text-[0.62rem] leading-none font-bold tracking-wide uppercase;
+  }
+  .exam-card-pill.is-beta {
+    @apply border-[#f0abfc] bg-[#fae8ff] text-[#86198f] dark:border-[#d946ef]/60 dark:bg-[#d946ef]/15 dark:text-[#f0abfc];
+  }
+  .exam-card-pill.is-new {
+    @apply border-green-300 bg-green-100 text-green-800 dark:border-[#22c55e]/60 dark:bg-[#22c55e]/15 dark:text-[#86efac];
+  }
+  .exam-card-pill.is-at-risk {
+    @apply border-amber-300 bg-amber-100 text-amber-950 dark:border-[#f59e0b]/60 dark:bg-[#f59e0b]/15 dark:text-[#fcd34d];
+  }
+  .exam-card-pill.is-retiring {
+    @apply border-red-300 bg-red-100 text-red-800 dark:border-red-400/60 dark:bg-red-400/15 dark:text-red-300;
+  }
+  .exam-card-pill.is-other {
+    @apply border-gray-300 bg-gray-100 text-gray-700 dark:border-[#7f8da0]/60 dark:bg-[#64748b]/15 dark:text-[#cbd5e1];
+  }
+  .exam-card {
+    @apply border-border bg-card hover:border-border-strong hover:shadow-default flex items-center justify-between gap-3 rounded-xl border p-4 text-inherit no-underline shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:gap-4 sm:p-5;
+  }
+  .exam-card-main {
+    @apply flex min-w-0 flex-1 items-start gap-2 sm:gap-3;
+  }
+  .exam-card-icon {
+    @apply border-border bg-muted text-card-foreground grid size-9 shrink-0 place-items-center rounded-lg border;
+  }
+  .exam-card-body {
+    @apply min-w-0 flex-1;
+  }
+  .exam-card-head {
+    @apply flex flex-wrap items-center gap-1.5;
+  }
+  .roadmap-option-label,
+  .exam-card-code {
+    @apply text-card-foreground group-hover:text-primary text-base leading-snug font-semibold transition-colors;
+  }
+  .exam-card-pill.is-guide {
+    @apply border-blue-300 bg-blue-100 text-blue-800 dark:border-blue-400/50 dark:bg-blue-400/15 dark:text-blue-200;
+  }
+  .exam-card-name {
+    @apply text-muted-foreground mt-1 block text-sm leading-normal;
+  }
+  .exam-card-chips {
+    @apply mt-2 flex flex-wrap items-center gap-1.5;
+  }
+  .exam-card-chip {
+    @apply border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium;
+  }
+  .roadmap-option-chevron,
+  .exam-card-caret {
+    @apply text-muted-foreground group-hover:text-primary size-4 shrink-0 transition-transform group-hover:translate-x-0.5;
+  }
+  /* The answers of a question (CertRoadmap.astro). */
+  .roadmap-option {
+    @apply border-border bg-card hover:border-border-strong hover:shadow-default flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-inherit no-underline shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:px-5 sm:py-4;
+  }
+</style>

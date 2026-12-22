@@ -38,6 +38,7 @@ import {
   undoMessage,
   vouchersForPlan,
   emptyNextStepsText,
+  searchRank,
 } from "../../src/utils/cert-poster-plan.mjs";
 import { loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
 
@@ -1406,4 +1407,21 @@ test("the Download menu says why there are no next steps to include", () => {
   // the steps exist but the visitor switched them off
   assert.equal(text(true, false), '("Show next steps" is off)');
   assert.equal(text(true, true), "(nothing left to suggest)");
+});
+
+test("the search puts a certification's own code and name before its job roles", () => {
+  const developer = {
+    name: "Azure AI Cloud Developer Associate",
+    exams: ["AI-200"],
+  };
+  const foundations = { name: "GitHub Foundations", exams: ["GH-900"] };
+  assert.equal(searchRank("ai-200", developer), 0);
+  assert.equal(searchRank(" GitHub  foundations", foundations), 1);
+  assert.equal(searchRank("GitHub Foundations", foundations), 0);
+  assert.equal(searchRank("developer", developer), 1);
+  assert.equal(searchRank("azure ai-2", developer), 2);
+  // GitHub Foundations is found by "developer" only because it lists that job role
+  assert.equal(searchRank("developer", foundations), 3);
+  assert.equal(searchRank("", developer), 3);
+  assert.equal(searchRank("developer", undefined), 3);
 });

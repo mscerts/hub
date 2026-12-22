@@ -170,7 +170,7 @@ const notesOf = (
         {step.answers.map((answer, index) => (
           <a
             href={`#${idOf(answer.next)}`}
-            class="roadmap-option docs-card border-border bg-card hover:border-border-strong group hover:shadow-default flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-inherit no-underline shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:px-5 sm:py-4"
+            class="roadmap-option docs-card group"
             data-roadmap-answer={answer.next}
             data-label={answer.label}
             data-option-index={String(index)}
@@ -185,13 +185,11 @@ const notesOf = (
                   />
                 </span>
               )}
-              <span class="text-card-foreground group-hover:text-primary text-base leading-snug font-semibold transition-colors">
-                {answer.label}
-              </span>
+              <span class="roadmap-option-label">{answer.label}</span>
             </span>
             <Icon
               name="ph:caret-right"
-              class="roadmap-option-chevron text-muted-foreground group-hover:text-primary size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+              class="roadmap-option-chevron"
               aria-hidden="true"
             />
           </a>

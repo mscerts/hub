@@ -1169,6 +1169,25 @@ const fold = (line) => {
 };
 
 /**
+ * How well a certification that matches the search answers it, best first: 0 its exam code or whole name,
+ * 1 every word in its name, 2 every word in its name or exam codes, 3 only in what else it is found by (its
+ * exam titles, job roles, products or partner designations).
+ * @param {string} query
+ * @param {{ name: string, exams: string[] } | undefined} cert
+ */
+export function searchRank(query, cert) {
+  const text = query.trim().toLowerCase();
+  if (!text || !cert) return 3;
+  const name = cert.name.toLowerCase();
+  const codes = cert.exams.map((code) => code.toLowerCase());
+  if (name === text || codes.includes(text)) return 0;
+  const words = text.split(/\s+/);
+  if (words.every((word) => name.includes(word))) return 1;
+  const own = [name, ...codes].join(" ");
+  return words.every((word) => own.includes(word)) ? 2 : 3;
+}
+
+/**
  * Why the Download menu has no next steps to include: nothing planned or earned yet, the "Show next
  * steps" switch is off, or nothing follows that is not planned or earned already.
  * @param {{ planned: boolean, shown: boolean }} state

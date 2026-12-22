@@ -27,6 +27,7 @@ import {
   routePoints,
   vouchersForPlan,
   emptyNextStepsText,
+  searchRank,
 } from "@utils/cert-poster-plan.mjs";
 
 type PlanCert = {
@@ -2499,7 +2500,7 @@ function setUpPoster(root: HTMLElement) {
     if (counter) {
       counter.hidden = !searching;
       counter.textContent = found
-        ? `${found} certification${found === 1 ? "" : "s"} match${found === 1 ? "es" : ""}${words.length ? ". Press Enter to open the first." : "."}`
+        ? `${found} certification${found === 1 ? "" : "s"} match${found === 1 ? "es" : ""}${words.length ? ". Press Enter to open the best one." : "."}`
         : "No certification matches.";
     }
     const posterEmpty = root.querySelector<HTMLElement>("[data-poster-empty]");
@@ -2509,15 +2510,20 @@ function setUpPoster(root: HTMLElement) {
   };
   toolbar.addEventListener("input", filter);
   toolbar.addEventListener("change", filter);
-  // Enter in the search box brings the first match into view and opens it.
+  // Enter in the search box brings the best match (searchRank in cert-poster-plan.mjs) into view and opens it:
+  // "developer" is a certification with that word in its name before one that only lists the job role.
   search.addEventListener("keydown", (event) => {
     if (event.key !== "Enter") return;
     event.preventDefault();
-    const first = narrow.matches
-      ? listItems.find((item) => !item.hidden)
-      : tiles.find(
+    const shown = narrow.matches
+      ? listItems.filter((item) => !item.hidden)
+      : tiles.filter(
           (tile) => !tile.hidden && !tile.classList.contains("is-dimmed"),
         );
+    const rankOf = (element: HTMLElement) =>
+      searchRank(search.value, certs.get(element.dataset.slug ?? ""));
+    // sort is stable: equal matches keep the poster's order
+    const [first] = shown.sort((a, b) => rankOf(a) - rankOf(b));
     if (!first) return;
     first.scrollIntoView({ block: "center", inline: "center" });
     first
