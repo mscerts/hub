@@ -171,7 +171,26 @@ function planOf({ nextStepButtons, ...file }, root) {
     loadCertPoster(root).certifications,
     nextStepButtons ?? {},
   );
-  return withHeldResults({ ...file, nextSteps });
+  return withHeldResults(
+    withTitles({ ...file, nextSteps }, certificationTitles(root)),
+  );
+}
+
+/**
+ * Names each result that has no title of its own after the certification it leads to: the one its last exam
+ * to start with earns, as Microsoft Learn titles it. So a certification Learn renames is renamed on the roadmap at the
+ * next build. A result nothing names is left without a title, which roadmapProblems reports.
+ * @param {Roadmap} roadmap
+ * @param {Map<string, string>} titles
+ * @returns {Roadmap}
+ */
+export function withTitles(roadmap, titles) {
+  const results = Object.entries(roadmap.results).map(([id, result]) => {
+    const last = result.exams.filter((exam) => exam.role === "start").at(-1);
+    const title = result.title ?? titles.get(last?.code ?? "") ?? "";
+    return [id, { ...result, title }];
+  });
+  return { ...roadmap, results: Object.fromEntries(results) };
 }
 
 /** The area folder of an exam code, "AZ-104" -> "azure", else undefined. */
@@ -587,7 +606,8 @@ export function examTiers(codes, root = process.cwd()) {
  * The prerequisites of the Expert certifications the roadmap can recommend, from `src/data_files/related-certs.ts`.
  * `hubExams` are the prerequisite exams with a live page that is neither retiring nor at risk: they are shown as
  * cards. `otherNote` names what Microsoft accepts besides them: a retiring exam (until its date) and an exam the
- * hub has no page for. A retired prerequisite is left out: it can no longer be earned. `single` marks a
+ * hub has no page for; it is all there is while the only prerequisite is being retired and its successor is not
+ * recorded yet. A retired prerequisite is left out: it can no longer be earned. `single` marks a
  * certification with one recorded prerequisite: whoever holds it holds that prerequisite too.
  * @returns {Record<string, { certTitle?: string, kind: "exam" | "certification", hubExams: string[], otherNote?: string, single?: true }>}
  */
@@ -646,14 +666,19 @@ export function activePrerequisitesMap(
       else if (state === "retiring") retiring.push(named(code));
       else if (state === "other") other.push(named(code));
     }
-    if (hubExams.length === 0) continue;
+    if (hubExams.length + retiring.length + other.length === 0) continue;
+    const accepts = hubExams.length > 0 ? "also accepts" : "accepts";
     const notes = [
       ...(retiring.length > 0
         ? [
-            `Microsoft also accepts ${listed(retiring)} until ${retiring.length > 1 ? "they retire" : "it retires"}.`,
+            `Microsoft ${accepts} ${listed(retiring)} until ${retiring.length > 1 ? "they retire" : "it retires"}.`,
           ]
         : []),
-      ...(other.length > 0 ? [`Microsoft also accepts ${listed(other)}.`] : []),
+      ...(other.length > 0
+        ? [
+            `Microsoft ${retiring.length > 0 ? "also accepts" : accepts} ${listed(other)}.`,
+          ]
+        : []),
     ];
     const certTitle = titles.get(req.expert);
     out[req.expert] = {

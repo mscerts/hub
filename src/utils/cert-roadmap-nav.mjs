@@ -13,20 +13,42 @@
  */
 
 /**
- * The step an address (`location.hash`, with or without the `#`) names for a roadmap with this prefix, or null
- * when it names something else. The `-title` id on a panel's heading span (`<prefix>-<step>-title`, used by
- * `aria-labelledby`) is resolved to its panel id too.
+ * The known ids an address (`location.hash`, with or without the `#`) names for a roadmap with this prefix, each
+ * once and in its order. A mail or chat app can write the `+` of a combined address as `%2B` or as a space, and a
+ * result it names can be gone since it was shared: what is still known is kept.
+ * @param {string} hash
+ * @param {string} prefix
+ * @param {{ has(id: string): boolean }} known
+ * @returns {string[]}
+ */
+function idsInHash(hash, prefix, known) {
+  let text = String(hash ?? "").replace(/^#/, "");
+  try {
+    text = decodeURIComponent(text);
+  } catch {
+    // Not a well-formed address: read as it is written.
+  }
+  const lead = `${prefix}-`;
+  if (!text.startsWith(lead)) return [];
+  const ids = text.slice(lead.length).split(/[+\s]+/);
+  return [...new Set(ids)].filter((id) => known.has(id));
+}
+
+/**
+ * The step or result an address names, or null when it names none or several (`resultsFromHash`). The `-title` id
+ * on a panel's heading span (`<prefix>-<step>-title`, used by `aria-labelledby`) is resolved to its panel id too.
  * @param {string} hash
  * @param {string} prefix
  * @param {{ has(id: string): boolean }} known the steps and results of the roadmap
  * @returns {string | null}
  */
 export function idFromHash(hash, prefix, known) {
-  const text = String(hash ?? "").replace(/^#/, "");
-  const lead = `${prefix}-`;
-  if (!text.startsWith(lead)) return null;
-  const id = text.slice(lead.length).replace(/-title$/, "");
-  return known.has(id) ? id : null;
+  const ids = idsInHash(
+    String(hash ?? "").replace(/-title$/, ""),
+    prefix,
+    known,
+  );
+  return ids.length === 1 ? ids[0] : null;
 }
 
 /**
@@ -66,25 +88,16 @@ export const COMPLETED_ITEM_ID = "__completed__";
 export const COMPLETED_JUMP_STEP = "pro-area";
 
 /**
- * Multiple result ids encoded in a shared address (`#<prefix>-r-one+r-two`), or null when the address does not
- * name two or more known results.
+ * The results of a combined address (`#<prefix>-r-one+r-two`), or null when it does not name two or more known
+ * results. (With one left, `idFromHash` opens that one.)
  * @param {string} hash
  * @param {string} prefix
  * @param {{ has(id: string): boolean }} knownResults
  * @returns {string[] | null}
  */
 export function resultsFromHash(hash, prefix, knownResults) {
-  const text = String(hash ?? "").replace(/^#/, "");
-  const lead = `${prefix}-`;
-  if (!text.startsWith(lead)) return null;
-  const rest = text.slice(lead.length);
-  if (!rest.includes("+")) return null;
-  const parts = [];
-  for (const part of rest.split("+")) {
-    if (!knownResults.has(part)) return null;
-    if (!parts.includes(part)) parts.push(part);
-  }
-  return parts.length >= 2 ? parts : null;
+  const ids = idsInHash(hash, prefix, knownResults);
+  return ids.length >= 2 ? ids : null;
 }
 
 /**
@@ -506,9 +519,10 @@ export function visitedStepsForResults(
 /**
  * The prerequisite sections of the Expert exams in `coreCodes`: one for every Expert whose prerequisite the
  * visitor does not hold. `kind` says what Microsoft asks for: "certification" is an active certification of one
- * of the exams, "exam" a pass in one of them. A prerequisite that is itself among the core exams is named
- * instead of repeated as a card. The holder of an Expert certification with a single prerequisite counts as
- * holding that prerequisite (heldWithImplied).
+ * of the exams, "exam" a pass in one of them. A prerequisite that is itself among the core exams, or that the
+ * section of an earlier Expert shows (AZ-104 for AZ-305 and AZ-401), is named instead of repeated as a card.
+ * The holder of an Expert certification with a single prerequisite counts as holding that prerequisite
+ * (heldWithImplied).
  * @param {string[]} coreCodes
  * @param {Prerequisites} prereqMap
  * @param {Iterable<string>} [heldCodes]
@@ -521,25 +535,41 @@ export function buildPrerequisiteGroups(
   const coreSet = new Set(coreCodes);
   const heldSet = heldWithImplied(heldCodes, prereqMap);
   const groups = [];
+  const shown = new Set();
   for (const code of coreCodes) {
     const req = prereqMap?.[code];
-    if (!req || !Array.isArray(req.hubExams) || req.hubExams.length === 0)
-      continue;
-    if (req.hubExams.some((p) => heldSet.has(p))) continue;
+    if (!req || !Array.isArray(req.hubExams)) continue;
     const targetName = req.certTitle ?? `the ${code} Expert certification`;
+    if (req.hubExams.length === 0) {
+      // no exam to show: the only prerequisite is being retired, and the note names it
+      if (req.otherNote)
+        groups.push({
+          expert: code,
+          label: `Prerequisite for ${targetName}`,
+          summary: `To earn ${targetName}, you must hold an active prerequisite certification.`,
+          exams: [],
+          otherNote: req.otherNote,
+        });
+      continue;
+    }
+    if (req.hubExams.some((p) => heldSet.has(p))) continue;
     const byExam = req.kind === "exam";
-    const satisfiedBy = req.hubExams.filter((p) => coreSet.has(p));
+    const inCore = req.hubExams.filter((p) => coreSet.has(p));
+    const satisfiedBy =
+      inCore.length > 0 ? inCore : req.hubExams.filter((p) => shown.has(p));
     if (satisfiedBy.length > 0) {
+      const where = inCore.length > 0 ? "in your core exams above" : "above";
       groups.push({
         expert: code,
         label: `Prerequisite for ${targetName}`,
         summary: byExam
-          ? `Passing ${satisfiedBy.join(" or ")} (in your core exams above) meets the exam prerequisite for ${targetName}.`
-          : `Holding an active certification from ${satisfiedBy.join(" or ")} (in your core exams above) satisfies the prerequisite for ${targetName} — keep it renewed, as an expired certification is not eligible.`,
+          ? `Passing ${satisfiedBy.join(" or ")} (${where}) meets the exam prerequisite for ${targetName}.`
+          : `Holding an active certification from ${satisfiedBy.join(" or ")} (${where}) satisfies the prerequisite for ${targetName} — keep it renewed, as an expired certification is not eligible.`,
         exams: [],
       });
       continue;
     }
+    for (const exam of req.hubExams) shown.add(exam);
     const multiple = req.hubExams.length > 1 || Boolean(req.otherNote);
     const which = multiple
       ? "at least one of the exams below"

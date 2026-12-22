@@ -918,6 +918,7 @@ const notesOf = (
     .roadmap .roadmap-back,
     .roadmap .roadmap-trail-step,
     .roadmap .roadmap-tab,
+    .roadmap .roadmap-button,
     .roadmap .roadmap-actions a,
     .roadmap .roadmap-actions button,
     .roadmap .roadmap-more-list a {
@@ -980,7 +981,8 @@ const notesOf = (
   type Saved = {
     roadmap: string;
     frames?: Frame[];
-    pushed: boolean;
+    // Whether the browser's previous entry is the question above this one.
+    above?: boolean;
   };
   type Tier =
     "fundamentals" | "business" | "associate" | "expert" | "specialty";
@@ -1218,8 +1220,10 @@ const notesOf = (
       label: "",
     });
     let frames: Frame[] = [initialFrame()];
-    let pushed = false;
-    let focusAfterPop = false;
+    // Whether the browser's previous entry is the question above the one shown: Back then uses the browser's
+    // own Back. It is not after a jump up the trail, whose previous entry is the deeper question just left.
+    let above = false;
+    let backTo: Frame[] | null = null;
     let copyResetTimer: ReturnType<typeof setTimeout> | undefined;
 
     const syncMultiControls = (panel: HTMLElement, selected: number[]) => {
@@ -1246,6 +1250,14 @@ const notesOf = (
             ? `Continue (${selected.length} selected)`
             : "Continue";
       }
+    };
+
+    // A copy of a part of the page. An icon is drawn where the page uses it first (a <symbol> with an id); the
+    // copy leaves that drawing out and points at the page's own, so no id is there twice.
+    const copyOf = (part: HTMLElement) => {
+      const copy = part.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll("symbol").forEach((drawing) => drawing.remove());
+      return copy;
     };
 
     const renderCombined = (frame: Frame) => {
@@ -1341,8 +1353,9 @@ const notesOf = (
           const grid = document.createElement("div");
           grid.className = "roadmap-cards";
           for (const code of codes) {
-            const card = examCardTemplates.get(code)?.cloneNode(true);
-            if (!(card instanceof HTMLElement)) continue;
+            const template = examCardTemplates.get(code);
+            if (!template) continue;
+            const card = copyOf(template);
             card.dataset.examRole = role;
             const note = from ? stepNoteNode(from, code) : undefined;
             if (!note) {
@@ -1598,7 +1611,7 @@ const notesOf = (
           const own = ownLinks.get(link.href);
           const template = own ?? fallbackLinkTpl;
           if (!template) continue;
-          const clone = template.cloneNode(true) as HTMLElement;
+          const clone = copyOf(template);
           clone.className = "";
           if (!own) {
             const anchor = clone.querySelector<HTMLAnchorElement>("a[href]");
@@ -1632,7 +1645,7 @@ const notesOf = (
           const own = ownJumps.get(jump.to);
           const template = own ?? fallbackJumpTpl;
           if (!template) continue;
-          const clone = template.cloneNode(true) as HTMLAnchorElement;
+          const clone = copyOf(template) as HTMLAnchorElement;
           if (!own) {
             clone.href = `#${prefix}-${jump.to}`;
             clone.dataset.roadmapJump = jump.to;
@@ -1760,30 +1773,31 @@ const notesOf = (
         : `#${prefix}-${activeFrame.current}`;
     };
 
-    const writeHistory = (mode: "push" | "replace") => {
+    const writeHistory = (
+      mode: "push" | "replace",
+      previousIsAbove = above,
+    ) => {
       if (!useHistory) return;
+      above = previousIsAbove;
       const hash = currentHash();
-      if (mode === "push") {
-        pushed = true;
-        history.pushState(
-          { roadmap: prefix, frames, pushed } as Saved,
-          "",
-          hash,
-        );
-      } else {
-        const was = (history.state as Saved | null)?.pushed === true;
-        history.replaceState(
-          { roadmap: prefix, frames, pushed: was } as Saved,
-          "",
-          hash,
-        );
+      const state: Saved = { roadmap: prefix, frames, above };
+      try {
+        if (mode === "push") history.pushState(state, "", hash);
+        else history.replaceState(state, "", hash);
+      } catch {
+        // Refused below.
       }
+      // A browser refuses (Safari) or ignores (Chrome) too many changes of the address in a short time: the
+      // roadmap goes on without them, and Back then finds the question above by itself.
+      if (location.hash !== hash) above = false;
       saveSessionFrames();
     };
 
     const commitTargets = (targets: string[], labels: string[]) => {
       if (targets.length === 0) return;
       const activeFrame = frames[frames.length - 1];
+      // The entry left behind is this question, unless the address names something else on the page.
+      const fromHere = framesMatchLocation(frames);
       if (
         targets.length === 1 &&
         activeFrame.queue.length === 0 &&
@@ -1792,7 +1806,7 @@ const notesOf = (
         const existing = frames.findIndex((f) => f.current === targets[0]);
         if (existing >= 0) {
           frames = frames.slice(0, existing + 1);
-          writeHistory("push");
+          writeHistory("push", false);
           render(true);
           return;
         }
@@ -1811,7 +1825,7 @@ const notesOf = (
           label: summaryLabel,
         },
       ];
-      writeHistory("push");
+      writeHistory("push", fromHere);
       render(true);
     };
 
@@ -1847,23 +1861,23 @@ const notesOf = (
       if (!Number.isInteger(index) || index < 1 || index >= frames.length)
         return;
       frames = frames.slice(0, index);
-      writeHistory("push");
+      writeHistory("push", false);
       render(true);
     };
     const reset = () => {
       frames = [initialFrame()];
-      writeHistory("push");
+      writeHistory("push", false);
       render(true);
     };
     const goBack = () => {
       if (frames.length < 2) return;
-      if (useHistory && (history.state as Saved | null)?.pushed) {
-        focusAfterPop = true;
+      if (useHistory && above) {
+        backTo = frames.slice(0, -1);
         history.back();
         return;
       }
       frames = frames.slice(0, -1);
-      writeHistory("replace");
+      writeHistory("replace", false);
       render(true);
     };
 
@@ -2039,29 +2053,34 @@ const notesOf = (
     if (useHistory) {
       window.addEventListener("popstate", () => {
         const state = history.state as Saved | null;
+        const wanted = backTo;
+        backTo = null;
         const savedFrames = framesOfState(state);
         const sessionFrames = framesMatchLocation(savedFrames)
           ? null
           : readSessionFrames();
         const fromHash = restoreFromLocation();
+        above = false;
         if (framesMatchLocation(savedFrames) && savedFrames) {
           frames = savedFrames;
-          pushed = state?.pushed === true;
+          above = state?.above === true;
         } else if (framesMatchLocation(sessionFrames) && sessionFrames) {
           frames = sessionFrames;
-          pushed = false;
         } else if (fromHash) {
           frames = fromHash;
-          pushed = false;
         } else if (location.hash === "" || location.hash === "#") {
           frames = [initialFrame()];
-          pushed = false;
-        } else {
+        } else if (!wanted) {
+          // An address of something else on the page: the roadmap stays as it is.
           return;
         }
+        // The Back button shows the question above, also when that entry was changed since.
+        if (wanted && frames.at(-1)?.current !== wanted.at(-1)?.current) {
+          frames = wanted;
+          writeHistory("replace", false);
+        }
         saveSessionFrames();
-        const focus = focusAfterPop;
-        focusAfterPop = false;
+        const focus = wanted !== null;
         render(focus, !focus, focus);
         // The browser's own Back hides the question that had the focus: hand it to the one now shown.
         const active = document.activeElement as HTMLElement | null;
@@ -2080,8 +2099,7 @@ const notesOf = (
 
     if (framesMatchLocation(initialHistoryFrames) && initialHistoryFrames) {
       frames = initialHistoryFrames;
-      pushed = initialState?.pushed === true;
-      writeHistory("replace");
+      writeHistory("replace", initialState?.above === true);
     } else if (
       framesMatchLocation(initialSessionFrames) &&
       initialSessionFrames
