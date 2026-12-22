@@ -25,6 +25,7 @@ import {
 } from "../../src/utils/cert-poster.mjs";
 import { EXAM_AREAS } from "../../scripts/lib/areas.mjs";
 import { hubPages, loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
+import { sampleNextSteps } from "./helpers/cert-sample.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
 const readJson = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
@@ -300,17 +301,19 @@ test("the real map files the certifications where the hub expects them", () => {
     one("AZ-305").prerequisites.map((item) => item.code),
     ["AZ-104"],
   );
-  // A retired prerequisite links its archived page and its retired certification (Azure Developer,
-  // from Learn's table of recently retired certifications).
-  const az204 = one("AZ-400").prerequisites.find(
-    (item) => item.code === "AZ-204",
-  );
-  assert.deepEqual(az204, {
-    code: "AZ-204",
-    href: "/certs/archive/azure/az-204/",
-    archived: true,
-    certifications: ["azure-developer"],
-  });
+  // A retired prerequisite links its archived page and its retired certification (Azure Developer), as long
+  // as Learn's table of recently retired certifications lists that one, which is about a year.
+  const devops = of("AZ-400")[0];
+  if (devops)
+    assert.deepEqual(
+      devops.prerequisites.find((item) => item.code === "AZ-204"),
+      {
+        code: "AZ-204",
+        href: "/certs/archive/azure/az-204/",
+        archived: true,
+        certifications: of("AZ-204").map((cert) => cert.slug),
+      },
+    );
   assert.ok(one("AZ-104").qualifiesToward.includes(one("AZ-305").slug));
   assert.equal(one("AB-730").tier, "business");
   // every GitHub role-based certification is Specialty (the overlay), GH-700 included
@@ -318,10 +321,22 @@ test("the real map files the certifications where the hub expects them", () => {
   assert.equal(one("GH-900").tier, "fundamentals");
   assert.equal(one("GH-300").tier, "specialty");
   assert.equal(one("GH-300").area, "github");
-  // A retiring exam keeps its date and replacement.
-  const az400 = one("AZ-400").exams.find((exam) => exam.code === "AZ-400");
-  assert.equal(az400.status, "RETIRING");
-  assert.equal(az400.replacementCode, "AZ-401");
+  // A retiring exam has its date, and the replacement its tracker names.
+  const tracked = new Map(
+    readJson("src/data_files/retiring-exams.json").exams.map((exam) => [
+      exam.code,
+      exam,
+    ]),
+  );
+  for (const cert of certifications)
+    for (const exam of cert.exams.filter((e) => e.status === "RETIRING")) {
+      assert.ok(exam.retirementDate, exam.code);
+      if (tracked.get(exam.code)?.replacementCode)
+        assert.equal(
+          exam.replacementCode,
+          tracked.get(exam.code).replacementCode,
+        );
+    }
   // MOS: each exam earns its own certification and counts toward a combined one.
   for (const code of ["MO-110", "MO-111", "MO-210", "MO-211", "MO-310"]) {
     const certs = of(code);
@@ -707,9 +722,9 @@ test("every certification Learn retired in the last year is on the poster when t
       `${row.name} is not on the poster as retired`,
     );
   }
-  // Retired exams whose certification goes on with a newer exam are listed with it.
+  // Retired exams whose certification goes on with a newer exam are listed with it, while Learn lists them.
   for (const code of ["AI-900", "AZ-800", "AZ-801"])
-    if (pages.has(code))
+    if (pages.has(code) && rows.some((row) => row.code === code))
       assert.ok(
         certifications.some((cert) =>
           cert.earlierExams.some((exam) => exam.code === code),
@@ -846,6 +861,9 @@ test("a retiring or retired certification leads to the certification of its repl
   const { certifications, problems } = realMap();
   assert.deepEqual(problems, []);
   const bySlug = new Map(certifications.map((cert) => [cert.slug, cert]));
+  const onPoster = new Set(
+    certifications.flatMap((cert) => cert.exams.map((exam) => exam.code)),
+  );
   const replaced = Object.fromEntries(
     certifications
       .filter((cert) => cert.replacedBy.length)
@@ -864,7 +882,9 @@ test("a retiring or retired certification leads to the certification of its repl
     ["MS-102", "AB-650"],
     ["MB-330", "AB-330"],
   ])
-    assert.deepEqual(replaced[from], [to], `${from} → ${to}`);
+    // Learn's tables, and so the poster, drop a certification about a year after it retired.
+    if (onPoster.has(from))
+      assert.deepEqual(replaced[from], [to], `${from} → ${to}`);
   // Microsoft named no direct replacement for these.
   for (const code of ["MB-240", "PL-500", "PL-600"])
     assert.equal(replaced[code], undefined);
@@ -1071,11 +1091,11 @@ test("every next step of the roadmap is a certification on the poster", () => {
   );
   assert.deepEqual(missing, []);
   const next = certNextSteps(certifications, roadmap.nextSteps);
-  // Each step keeps the interest of its relationship, read the way the step goes.
+  // Examples, on the frozen data of helpers/cert-sample.mjs: each step keeps the interest of its
+  // relationship, read the way the step goes.
   const interestOf = (from, to) =>
-    (next[from] ?? []).find((group) => group.slugs.includes(to))?.interests?.[
-      to
-    ];
+    (sampleNextSteps[from] ?? []).find((group) => group.slugs.includes(to))
+      ?.interests?.[to];
   assert.equal(
     interestOf("azure-administrator", "azure-network-engineer-associate"),
     "networking",
@@ -1108,9 +1128,12 @@ test("every next step of the roadmap is a certification on the poster", () => {
   );
   assert.deepEqual(unbuttoned, []);
   assert.deepEqual(
-    next["azure-administrator"].map((group) => [group.level, group.slugs]),
+    sampleNextSteps["azure-administrator"].map((group) => [
+      group.level,
+      group.slugs,
+    ]),
     [
-      // the levels of cert-relations.json: AZ-305 is the next step, AZ-401 and SC-500 strong follow-ons,
+      // the levels of the relationships: AZ-305 is the next step, AZ-401 and SC-500 strong follow-ons,
       // the others fit an interest
       [1, ["azure-solutions-architect"]],
       [
@@ -1152,9 +1175,9 @@ test("a certification's focus note comes from the overlay and names a real certi
       certifications.find((cert) => cert.slug === slug)?.focus ?? "",
       /mostly a data certification/,
     );
-  // A retired certification carries none (it cannot be planned).
-  const retired = certifications.find((cert) => cert.retired);
-  if (retired) assert.equal(retired.focus, null);
+  // A retired certification carries none (it cannot be planned), also when the overlay still has one.
+  for (const cert of certifications.filter((cert) => cert.retired))
+    assert.equal(cert.focus, null, cert.slug);
 });
 
 test("every certification on the poster says what it is about", () => {
@@ -1169,7 +1192,10 @@ test("every certification on the poster says what it is about", () => {
     const code = cert.exams[0].code;
     // "<CODE> is <focus>." reads as a sentence: it starts in lower case, ends without a full
     // stop (the page adds it) and is long enough to say something.
-    assert.ok(focus.length > 25, `${code} has a description`);
+    assert.ok(
+      focus.length > 25,
+      `${code}: "${cert.slug}" needs a sentence of what it is about, under focus in src/data_files/cert-poster-overlay.mjs`,
+    );
     assert.match(focus, /^[a-z]/, `${code}: starts in lower case`);
     assert.ok(!focus.endsWith("."), `${code}: no full stop at the end`);
     assert.ok(!/undefined|\{|\}/.test(focus), `${code}: ${focus}`);
@@ -1177,4 +1203,18 @@ test("every certification on the poster says what it is about", () => {
   // A description belongs to a certification that exists.
   for (const slug of Object.keys(certPosterOverlay.focus ?? {}))
     assert.ok(bySlug.has(slug), `focus names a certification: ${slug}`);
+});
+
+test("the icons of a certification's details are drawn in place", () => {
+  // astro-icon draws an icon once, where the page uses it first; inside a <template> that drawing is not on the
+  // page, and every other use of the icon (the page's Ask AI and Share menus) stays empty.
+  const source = readFileSync(
+    join(root, "src/components/CertificationPoster.astro"),
+    "utf8",
+  );
+  const templates = [
+    ...source.matchAll(/<template\b[^]*?<\/template>/g),
+  ].flatMap(([template]) => [...template.matchAll(/<Icon\b[^>]*>/g)]);
+  assert.ok(templates.length > 0, "no icon found in a template");
+  for (const [icon] of templates) assert.match(icon, /\bis:inline\b/);
 });

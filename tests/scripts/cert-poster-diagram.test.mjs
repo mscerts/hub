@@ -20,47 +20,48 @@ import {
 import { planPath } from "../../src/utils/cert-poster-plan.mjs";
 import { certNextSteps, posterColumn } from "../../src/utils/cert-poster.mjs";
 import { readRoadmap } from "../../src/utils/cert-roadmap.mjs";
+import {
+  sampleCertifications,
+  sampleNextSteps,
+} from "./helpers/cert-sample.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
 const { certifications } = loadCertPoster(root);
 const nextSteps = certNextSteps(certifications, readRoadmap(root).nextSteps);
-// The certifications as the page's script reads them from the tiles.
-const certs = new Map(
-  certifications.map((cert) => {
-    const columns = certPosterOverlay.posterBridges?.[cert.slug] ?? [
-      posterColumn(cert, certPosterOverlay),
-    ];
-    return [
-      cert.slug,
-      {
-        slug: cert.slug,
-        tier: cert.tier,
-        exams: cert.exams.map((exam) => exam.code),
-        prerequisites: cert.prerequisites.flatMap(
-          (item) => item.certifications,
-        ),
-        prerequisitesAll: cert.prerequisiteCertifications.length > 0,
-        retired: Boolean(cert.retired),
-        retiring:
-          !cert.retired &&
-          cert.exams.length > 0 &&
-          cert.exams.every((exam) => exam.status === "RETIRING"),
-        replacedBy: cert.replacedBy ?? [],
-        column: columns[0],
-        columns: [...columns],
-      },
-    ];
-  }),
-);
+/** The certifications as the page's script reads them from the tiles. */
+const tilesOf = (list) =>
+  new Map(
+    list.map((cert) => {
+      const columns = certPosterOverlay.posterBridges?.[cert.slug] ?? [
+        posterColumn(cert, certPosterOverlay),
+      ];
+      return [
+        cert.slug,
+        {
+          slug: cert.slug,
+          tier: cert.tier,
+          exams: cert.exams.map((exam) => exam.code),
+          prerequisites: cert.prerequisites.flatMap(
+            (item) => item.certifications,
+          ),
+          prerequisitesAll: cert.prerequisiteCertifications.length > 0,
+          retired: Boolean(cert.retired),
+          retiring:
+            !cert.retired &&
+            cert.exams.length > 0 &&
+            cert.exams.every((exam) => exam.status === "RETIRING"),
+          replacedBy: cert.replacedBy ?? [],
+          column: columns[0],
+          columns: [...columns],
+        },
+      ];
+    }),
+  );
+const certs = tilesOf(certifications);
 const live = [...certs.values()]
   .filter((cert) => !cert.retired)
   .map((cert) => cert.slug);
 const codeOf = (slug) => certs.get(slug)?.exams.join("+") ?? slug;
-const slugOf = (code) => {
-  const slug = live.find((entry) => codeOf(entry) === code);
-  assert.ok(slug, `${code} is on the map`);
-  return slug;
-};
 const nameOf = ({ plan, held }) =>
   `plan ${[...plan].map(codeOf).join(", ") || "nothing"}, held ${[...held].map(codeOf).join(", ") || "nothing"}`;
 /** assert.ok for the checks that run a million times: the message is only written when one fails. */
@@ -192,28 +193,40 @@ test("the box of a certification never depends on the order it was planned in", 
     );
 });
 
+// The examples below read the frozen data of helpers/cert-sample.mjs, so that a changed level in
+// cert-relations.json or a retirement does not fail them; the rules around them read the live data.
+const tiles = tilesOf(sampleCertifications);
+/** The exam codes of an example's certification, and back. */
+const named = (slug) => tiles.get(slug).exams.join("+");
+const slugOf = (code) => {
+  const slug = [...tiles.keys()].find(
+    (entry) => named(entry) === code && !tiles.get(entry).retired,
+  );
+  assert.ok(slug, `${code} is not in the sample`);
+  return slug;
+};
 /** The diagram of a plan written with exam codes. */
 const draw = (plan, held = []) =>
   planForest({
-    certs,
-    nextSteps,
+    certs: tiles,
+    nextSteps: sampleNextSteps,
     ...planOf(plan.map(slugOf), held.map(slugOf)),
   });
 /** [code, the codes of the certifications under it] of each tree, all the way down. */
 const shape = (forest) =>
   forest.map(({ slug, next }) => [
-    codeOf(slug),
+    named(slug),
     ...(next.length ? [shape(next)] : []),
   ]);
 const stepOf = (forest, code) => {
   for (const { node } of nodesOf(forest))
     for (const step of [...node.steps, ...node.before])
-      if (codeOf(step.slug) === code)
+      if (named(step.slug) === code)
         return {
-          from: codeOf(node.slug),
+          from: named(node.slug),
           relation: step.relation,
-          needs: step.needs.map(codeOf),
-          also: step.also.map(codeOf),
+          needs: step.needs.map(named),
+          also: step.also.map(named),
           level: step.group.level,
         };
   return undefined;
@@ -313,11 +326,11 @@ test("a prerequisite still to get goes in front of its step, once", () => {
 test("a step recommended before the next certification of the plan sits beside the one above", () => {
   const [github] = draw(["GH-300", "GH-900"]);
   assert.deepEqual(
-    github.before.map((step) => codeOf(step.slug)),
+    github.before.map((step) => named(step.slug)),
     ["GH-700"],
   );
   const { items, nets } = diagramPlaces([github]);
-  const at = (code) => items.find((item) => codeOf(item.slug) === code);
+  const at = (code) => items.find((item) => named(item.slug) === code);
   assert.deepEqual(
     [at("GH-700").row, at("GH-700").column - at("GH-900").column],
     [at("GH-900").row, 1],
@@ -326,7 +339,7 @@ test("a step recommended before the next certification of the plan sits beside t
   assert.deepEqual(
     nets
       .filter((net) => net.kind === "beside" || net.kind === "optional")
-      .map((net) => [net.kind, codeOf(net.from), codeOf(net.to[0].slug)]),
+      .map((net) => [net.kind, named(net.from), named(net.to[0].slug)]),
     [
       ["beside", "GH-900", "GH-700"],
       ["optional", "GH-700", "GH-300"],
@@ -337,9 +350,9 @@ test("a step recommended before the next certification of the plan sits beside t
 test("a certification of the plan names what it is a prerequisite for", () => {
   const forest = draw(["AZ-305", "AZ-700"], ["AZ-104"]);
   assert.deepEqual(
-    [...dependentsOf(forest, certs)].map(([slug, list]) => [
-      codeOf(slug),
-      list.map(codeOf).sort(),
+    [...dependentsOf(forest, tiles)].map(([slug, list]) => [
+      named(slug),
+      list.map(named).sort(),
     ]),
     [["AZ-104", ["AZ-305", "AZ-401"]]],
   );

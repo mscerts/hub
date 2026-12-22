@@ -7,6 +7,10 @@ import { join, resolve } from "node:path";
 import test from "node:test";
 import { readRoadmap } from "../../src/utils/cert-roadmap.mjs";
 import {
+  sampleCertifications,
+  sampleNextSteps,
+} from "./helpers/cert-sample.mjs";
+import {
   certNextSteps,
   POSTER_COLUMNS,
   posterColumn,
@@ -37,7 +41,10 @@ import {
   undoMessage,
   vouchersForPlan,
   emptyNextStepsText,
+  fullYear,
+  linkNotice,
   searchRank,
+  searchWords,
 } from "../../src/utils/cert-poster-plan.mjs";
 import { loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
 
@@ -135,6 +142,15 @@ test("orders, dates and targets are cleaned", () => {
   assert.equal(cleanDate("2027-02-15"), "2027-02-15");
   assert.equal(cleanDate("2027-02-31"), "");
   assert.equal(cleanDate("15.2.2027"), "");
+  // A date field gives these while the year is typed, or when only two digits of it are.
+  for (const typed of ["0002-02-15", "0020-02-15", "0202-02-15"])
+    assert.equal(cleanDate(typed), "");
+  assert.equal(cleanDate("2100-01-01"), "");
+  assert.equal(cleanDate("+12027-02-15"), "");
+  assert.equal(fullYear("0027-02-15"), "2027-02-15");
+  assert.equal(fullYear("0227-02-15"), "0227-02-15");
+  assert.equal(fullYear("2027-02-15"), "2027-02-15");
+  assert.equal(fullYear(""), "");
   assert.deepEqual(
     cleanTargets({
       "AZ-104": "2027-02-15",
@@ -348,6 +364,37 @@ test("the plan's exams are one path per column, Fundamentals first or in the vis
       codesOf(planExams({ certs, plan: new Set(order), columns })),
       [["XX-104", "XX-700", "XX-305"]],
     );
+  // An exam that two planned certifications need is listed for the one of its own.
+  const shared = new Map(
+    [
+      { slug: "word", exams: ["MO-111"] },
+      { slug: "both", exams: ["MO-111", "MO-211"] },
+      { slug: "excel", exams: ["MO-211"] },
+    ].map((cert) => [
+      cert.slug,
+      { tier: "business", column: "office", prerequisites: [], ...cert },
+    ]),
+  );
+  for (const planned of [
+    ["word", "both", "excel"],
+    ["both", "excel", "word"],
+  ])
+    assert.deepEqual(planExams({ certs: shared, plan: new Set(planned) }), [
+      {
+        column: "office",
+        exams: [
+          { code: "MO-111", slug: "word" },
+          { code: "MO-211", slug: "excel" },
+        ],
+      },
+    ]);
+  assert.deepEqual(
+    planExams({ certs: shared, plan: new Set(["both", "excel"]) })[0].exams,
+    [
+      { code: "MO-111", slug: "both" },
+      { code: "MO-211", slug: "excel" },
+    ],
+  );
   const reordered = planExams({
     certs,
     plan,
@@ -435,6 +482,38 @@ test("a link from the roadmap plans by exam code; earned is not planned, planned
   assert.deepEqual([...back.held], ["admin"]);
   assert.deepEqual([...back.hide], []);
   assert.deepEqual(back.targets, {});
+});
+
+test("an earned certification taken off the poster stays off it in a link", () => {
+  const draft = {
+    plan: new Set(["arch"]),
+    hide: new Set(["fun", "net"]),
+    held: new Set(["fun"]),
+  };
+  const back = planFromParams(planToParams(draft), model());
+  assert.deepEqual([...back.held], ["fun"]);
+  assert.deepEqual([...back.hide], ["fun", "net"]);
+});
+
+test("the notice says what a link opened", () => {
+  const draft = (plan, held = 0, hide = 0) => ({
+    plan: new Set(Array.from({ length: plan }, (_, i) => `p${i}`)),
+    held: new Set(Array.from({ length: held }, (_, i) => `h${i}`)),
+    hide: new Set(Array.from({ length: hide }, (_, i) => `x${i}`)),
+  });
+  const opened = "This link opened a poster with";
+  for (const [counts, text] of [
+    [[1], `${opened} 1 planned certification.`],
+    [[2, 1, 4], `${opened} 2 planned certifications and 1 you already have.`],
+    [[0, 1], `${opened} 1 certification you already have.`],
+    [[0, 3], `${opened} 3 certifications you already have.`],
+    [[0, 0, 1], `${opened} 1 certification taken off it.`],
+    [
+      [0],
+      "This link names no certification of this poster, so yours has not changed.",
+    ],
+  ])
+    assert.equal(linkNotice(draft(...counts)), text);
 });
 
 // --- The arrows -------------------------------------------------------------------------------------
@@ -668,8 +747,7 @@ test("the calendar file has an all-day event for each dated exam, in iCalendar's
 // --- With the real data -----------------------------------------------------------------------------
 
 test("on the real poster, a plan for AZ-900 climbs to AZ-104 and on to its Experts", () => {
-  const { certifications } = loadCertPoster(root);
-  const roadmap = readRoadmap(root);
+  const certifications = sampleCertifications;
   const rows = posterRowsByExam(certifications);
   assert.ok(rows);
   const certs = new Map(
@@ -688,7 +766,7 @@ test("on the real poster, a plan for AZ-900 climbs to AZ-104 and on to its Exper
       },
     ]),
   );
-  const next = certNextSteps(certifications, roadmap.nextSteps);
+  const next = sampleNextSteps;
   const path = planPath({
     certs,
     nextSteps: next,
@@ -760,8 +838,7 @@ test("on the real poster, a plan for AZ-900 climbs to AZ-104 and on to its Exper
 });
 
 test("on the real poster, an outgrown fundamentals certification adds no next steps, as on the roadmap", () => {
-  const { certifications } = loadCertPoster(root);
-  const roadmap = readRoadmap(root);
+  const certifications = sampleCertifications;
   const certs = new Map(
     certifications.map((cert) => [
       cert.slug,
@@ -778,7 +855,7 @@ test("on the real poster, an outgrown fundamentals certification adds no next st
       },
     ]),
   );
-  const next = certNextSteps(certifications, roadmap.nextSteps);
+  const next = sampleNextSteps;
   const stageOf = (path, slug) =>
     path.sections
       .flatMap((section) => section.stages)
@@ -953,7 +1030,7 @@ test("certifications on one path stack their next steps, each stage once", () =>
 });
 
 test("a planned Expert the plan already leads to gets only the plan's own arrow", () => {
-  const { certifications } = loadCertPoster(root);
+  const certifications = sampleCertifications;
   const certs = new Map(
     certifications.map((cert) => [
       cert.slug,
@@ -973,7 +1050,7 @@ test("a planned Expert the plan already leads to gets only the plan's own arrow"
   const expert = "agentic-ai-business-solutions-architect";
   const { edges } = planPath({
     certs,
-    nextSteps: certNextSteps(certifications, readRoadmap(root).nextSteps),
+    nextSteps: sampleNextSteps,
     plan: new Set(["intelligent-applications-builder-associate", expert]),
     held: new Set(["power-platform-fundamentals"]),
   });
@@ -1214,7 +1291,8 @@ test("the search puts a certification's own code and name before its job roles",
   };
   const foundations = { name: "GitHub Foundations", exams: ["GH-900"] };
   assert.equal(searchRank("ai-200", developer), 0);
-  assert.equal(searchRank(" GitHub  foundations", foundations), 1);
+  assert.equal(searchRank(" GitHub  foundations", foundations), 0);
+  assert.equal(searchRank("foundations github", foundations), 1);
   assert.equal(searchRank("GitHub Foundations", foundations), 0);
   assert.equal(searchRank("developer", developer), 1);
   assert.equal(searchRank("azure ai-2", developer), 2);
@@ -1222,6 +1300,28 @@ test("the search puts a certification's own code and name before its job roles",
   assert.equal(searchRank("developer", foundations), 3);
   assert.equal(searchRank("", developer), 3);
   assert.equal(searchRank("developer", undefined), 3);
+  assert.equal(searchRank("AI200", developer), 0);
+});
+
+test("a search finds an exam code however it is typed", () => {
+  assert.deepEqual(searchWords("  Fabric  DATA "), ["fabric", "data"]);
+  assert.deepEqual(searchWords("AZ-104"), ["az-104"]);
+  assert.deepEqual(searchWords("AZ104 sc300"), ["az-104", "sc-300"]);
+  // on the way to the whole code
+  assert.deepEqual(searchWords("az1"), ["az-1"]);
+  // pasted from a text editor, with a dash or a hyphen that does not break
+  assert.deepEqual(searchWords("AZ\u2011104 AZ\u2013305"), [
+    "az-104",
+    "az-305",
+  ]);
+  // not codes: a product with one letter, a longer number, a word around it
+  assert.deepEqual(searchWords("M365 D365 ws2025 xaz104"), [
+    "m365",
+    "d365",
+    "ws2025",
+    "xaz104",
+  ]);
+  assert.deepEqual(searchWords(" \t\n "), []);
 });
 
 test("the poster opens in a simple view, with the planning controls behind advanced mode", () => {

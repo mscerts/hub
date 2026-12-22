@@ -1012,523 +1012,508 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     tabindex="0"
     aria-label="Certification poster"
   >
-    <div
-      class="cert-poster"
-      style={`grid-template-columns: 2.75rem ${poster.columns.map((column) => columnWidth(column)).join(" ")};`}
-    >
-      <div class="cert-poster-head">
-        <div class="cert-poster-brand">
-          <p class="cert-poster-title">Become Certified</p>
-          <p class="cert-poster-sub" data-explanation>
-            Every Microsoft certification with study materials on the hub.
-            Select a certification for its exams and path; exam codes open their
-            study materials.
-            {roadmapHref && (
-              <>
-                {" "}
-                Not sure where to start? Try the{" "}
-                <a href={roadmapHref}>Certification Roadmap</a>.
-              </>
-            )}
-          </p>
-        </div>
-        <div
-          class="cert-legend"
-          aria-label="How to read the poster"
-          data-explanation
-        >
-          <section class="cert-legend-panel">
-            <p class="cert-legend-title">Certification type</p>
-            <ul class="cert-legend-list">
-              {Object.entries(KIND_NAMES).map(([kind, name]) => (
-                <li>
-                  <span
-                    class:list={["cert-legend-dot", `kind-${kind}`]}
-                    aria-hidden="true"
-                  >
-                    {KIND_ICONS[kind] && (
-                      <Icon name={KIND_ICONS[kind]} class="size-3" />
-                    )}
-                  </span>
-                  <span class="cert-legend-rule" aria-hidden="true" />
-                  {name}
-                </li>
-              ))}
-            </ul>
-          </section>
-          <section class="cert-legend-panel">
-            <p class="cert-legend-title">Exam status</p>
-            <ul class="cert-legend-list">
-              {STATUS_MEANINGS.map(([status, meaning]) => (
-                <li
-                  data-legend-advanced={
-                    ["RETIRING", "RETIRED"].includes(status) ? "" : undefined
-                  }
-                >
-                  <span class:list={["cert-tag", statusClass(status)]}>
-                    {statusName(status)}
-                  </span>
-                  {meaning}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {example && (
+    <div class="cert-poster-room" data-poster-room>
+      <div
+        class="cert-poster"
+        style={`grid-template-columns: 2.75rem ${poster.columns.map((column) => columnWidth(column)).join(" ")};`}
+      >
+        <div class="cert-poster-head">
+          <div class="cert-poster-brand">
+            <p class="cert-poster-title">Become Certified</p>
+            <p class="cert-poster-sub" data-explanation>
+              Every Microsoft certification with study materials on the hub.
+              Select a certification for its exams and path; exam codes open
+              their study materials.
+              {roadmapHref && (
+                <>
+                  {" "}
+                  Not sure where to start? Try the{" "}
+                  <a href={roadmapHref}>Certification Roadmap</a>.
+                </>
+              )}
+            </p>
+          </div>
+          <div
+            class="cert-legend"
+            aria-label="How to read the poster"
+            data-explanation
+          >
             <section class="cert-legend-panel">
-              <p class="cert-legend-title">Reading a tile</p>
-              <div class="cert-legend-anatomy">
-                <div
-                  class:list={[
-                    "cert-tile",
-                    "cert-tile-example",
-                    `kind-${kindOf(example)}`,
-                  ]}
-                  aria-hidden="true"
-                >
-                  <div class="cert-tile-body">
-                    <span class="cert-tile-name">{example.name}</span>
-                    <span class="cert-tile-icons">
-                      <Icon name="ph:star-fill" class="size-3" />
-                      <Icon name="ph:lock-simple-fill" class="size-3" />
-                      {example.partner.length > 0 && (
-                        <Icon name="ph:handshake-fill" class="size-3" />
+              <p class="cert-legend-title">Certification type</p>
+              <ul class="cert-legend-list">
+                {Object.entries(KIND_NAMES).map(([kind, name]) => (
+                  <li>
+                    <span
+                      class:list={["cert-legend-dot", `kind-${kind}`]}
+                      aria-hidden="true"
+                    >
+                      {KIND_ICONS[kind] && (
+                        <Icon name={KIND_ICONS[kind]} class="size-3" />
                       )}
                     </span>
-                  </div>
-                  <div class="cert-tile-bar">
-                    {example.exams.map((exam) => (
-                      <span>{exam.code}</span>
-                    ))}
-                  </div>
-                </div>
-                <p class="cert-legend-callout is-star">
-                  <span class="cert-legend-leader" aria-hidden="true" />
-                  Expert level: the top of a job role's path
-                </p>
-                <p class="cert-legend-callout is-lock">
-                  <span class="cert-legend-leader" aria-hidden="true" />
-                  Requires another certification first
-                </p>
-                {example.partner.length > 0 && (
-                  <p class="cert-legend-callout is-partner">
-                    <span class="cert-legend-leader" aria-hidden="true" />
-                    <a class="cert-legend-link" href={PARTNER_GUIDE_HREF}>
-                      Counts towards a Microsoft Partner Designation
-                    </a>
-                  </p>
-                )}
-                <p class="cert-legend-callout is-bar">
-                  <span class="cert-legend-leader" aria-hidden="true" />
-                  The exams to pass; each code opens its study materials
-                </p>
-              </div>
-              <p class="cert-legend-note">
-                Select the name to see what the certification requires, where it
-                leads, its exam status and its Microsoft Learn page. Hover it to
-                draw its path on the poster.
-              </p>
+                    <span class="cert-legend-rule" aria-hidden="true" />
+                    {name}
+                  </li>
+                ))}
+              </ul>
             </section>
-          )}
-
-          {example && examplePrerequisite && (
             <section class="cert-legend-panel">
-              <p class="cert-legend-title">Prerequisites</p>
-              <div class="cert-legend-path" aria-hidden="true">
-                {[examplePrerequisite, example].map((cert) => (
+              <p class="cert-legend-title">Exam status</p>
+              <ul class="cert-legend-list">
+                {STATUS_MEANINGS.map(([status, meaning]) => (
+                  <li
+                    data-legend-advanced={
+                      ["RETIRING", "RETIRED"].includes(status) ? "" : undefined
+                    }
+                  >
+                    <span class:list={["cert-tag", statusClass(status)]}>
+                      {statusName(status)}
+                    </span>
+                    {meaning}
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {example && (
+              <section class="cert-legend-panel">
+                <p class="cert-legend-title">Reading a tile</p>
+                <div class="cert-legend-anatomy">
                   <div
                     class:list={[
                       "cert-tile",
                       "cert-tile-example",
-                      `kind-${kindOf(cert)}`,
+                      `kind-${kindOf(example)}`,
                     ]}
+                    aria-hidden="true"
                   >
                     <div class="cert-tile-body">
-                      <span class="cert-tile-name">{cert.name}</span>
+                      <span class="cert-tile-name">{example.name}</span>
                       <span class="cert-tile-icons">
-                        {cert.tier === "expert" && (
-                          <Icon name="ph:star-fill" class="size-3" />
-                        )}
-                        {cert.prerequisites.length > 0 && (
-                          <Icon name="ph:lock-simple-fill" class="size-3" />
-                        )}
-                        {cert.partner.length > 0 && (
+                        <Icon name="ph:star-fill" class="size-3" />
+                        <Icon name="ph:lock-simple-fill" class="size-3" />
+                        {example.partner.length > 0 && (
                           <Icon name="ph:handshake-fill" class="size-3" />
                         )}
                       </span>
                     </div>
                     <div class="cert-tile-bar">
-                      {cert.exams.map((exam) => (
+                      {example.exams.map((exam) => (
                         <span>{exam.code}</span>
                       ))}
                     </div>
                   </div>
-                ))}
-                <svg class="cert-legend-arrow" viewBox="0 0 48 12">
-                  <path d="M2 6 H40" />
-                  <path d="M38 1.5 L46 6 L38 10.5 z" class="is-head" />
-                </svg>
-              </div>
-              <p class="cert-legend-note">
-                {examplePrerequisite.name} (
-                {examplePrerequisite.exams.map((exam) => exam.code).join(", ")})
-                is the prerequisite of {example.name}: earn it, then pass{" "}
-                {example.exams.map((exam) => exam.code).join(" and ")}. Hover a
-                certification on the poster to draw its arrows: in from its
-                prerequisites, out to the Experts it counts toward.
-              </p>
-              <p
-                class="cert-legend-note cert-legend-replaced"
-                data-legend-advanced
-              >
-                <svg
-                  class="cert-legend-arrow is-replaced"
-                  viewBox="0 0 48 12"
-                  aria-hidden="true"
-                >
-                  <path d="M2 6 H40" />
-                  <path d="M38 1.5 L46 6 L38 10.5 z" class="is-head" />
-                </svg>
-                <span>
-                  A retiring or retired certification leads to its replacement.
-                </span>
-              </p>
-            </section>
-          )}
-        </div>
-      </div>
+                  <p class="cert-legend-callout is-star">
+                    <span class="cert-legend-leader" aria-hidden="true" />
+                    Expert level: the top of a job role's path
+                  </p>
+                  <p class="cert-legend-callout is-lock">
+                    <span class="cert-legend-leader" aria-hidden="true" />
+                    Requires another certification first
+                  </p>
+                  {example.partner.length > 0 && (
+                    <p class="cert-legend-callout is-partner">
+                      <span class="cert-legend-leader" aria-hidden="true" />
+                      <a class="cert-legend-link" href={PARTNER_GUIDE_HREF}>
+                        Counts towards a Microsoft Partner Designation
+                      </a>
+                    </p>
+                  )}
+                  <p class="cert-legend-callout is-bar">
+                    <span class="cert-legend-leader" aria-hidden="true" />
+                    The exams to pass; each code opens its study materials
+                  </p>
+                </div>
+                <p class="cert-legend-note">
+                  Select the name to see what the certification requires, where
+                  it leads, its exam status and its Microsoft Learn page. Hover
+                  it to draw its path on the poster.
+                </p>
+              </section>
+            )}
 
-      {/* Grid lines: 1 title, 2 solution areas, 3 columns, then one per poster row. */}
-      <div
-        class="cert-poster-corner"
-        style="grid-area: 2 / 1 / 4 / 2;"
-        aria-hidden="true"
-      ></div>
-      {poster.groups.map((group) => (
-        <div
-          class="cert-poster-grouphead"
-          data-group={group.id}
-          style={`grid-row: 2; grid-column: ${columnLine(poster.columns.findIndex((column) => column.group === group.id))} / span ${group.span};`}
-        >
-          {group.name}
-        </div>
-      ))}
-      {poster.columns.map((column, index) => (
-        <div
-          class:list={[
-            "cert-poster-colhead",
-            !column.group && "is-solo",
-            index === 0 && "is-first",
-            index === poster.columns.length - 1 && "is-last",
-          ]}
-          style={`grid-row: ${column.group ? "3" : "2 / span 2"}; grid-column: ${columnLine(index)};`}
-          data-column={column.id}
-          data-group={column.group || undefined}
-          data-width={columnWidth(column)}
-        >
-          {column.name}
-        </div>
-      ))}
-
-      {poster.rows.map((row, rowIndex) => (
-        <>
-          <div
-            class="cert-poster-rowhead"
-            style={`grid-row: ${rowLine(rowIndex)} / span 2; grid-column: 1;`}
-          >
-            <span class="cert-poster-rowname">{row.name}</span>
-            <span class="cert-poster-rowtag">{row.tagline}</span>
-          </div>
-          {fillersOf(row.id, rowIndex).map((filler) => (
-            <div
-              class="cert-poster-filler"
-              style={filler.style}
-              data-columns={filler.column}
-              aria-hidden="true"
-            />
-          ))}
-          {itemsOf(row, rowIndex).map((item) => (
-            <div
-              class={item.cls}
-              style={item.style}
-              role="group"
-              aria-label={item.label}
-              data-columns={item.columns.join(" ")}
-              data-row={row.id}
-            >
-              {item.stacks.map((stack) => (
-                <div class="cert-poster-stack">
-                  {stack.map((cert) => {
-                    const tags = tagsOf(cert);
-                    return (
-                      <article
-                        class:list={["cert-tile", `kind-${kindOf(cert)}`]}
-                        id={cert.slug}
-                        data-tile
-                        data-slug={cert.slug}
-                        data-roles={cert.roles.join("|")}
-                        data-search={searchText(cert)}
-                        data-related={related(cert)}
-                        data-prerequisites={prerequisiteSlugs(cert).join(" ")}
-                        data-toward={cert.qualifiesToward.join(" ")}
-                        data-replaced-by={
-                          cert.replacedBy.join(" ") || undefined
-                        }
-                        data-prerequisites-all={
-                          cert.prerequisiteCertifications.length > 0
-                            ? "true"
-                            : undefined
-                        }
-                        data-retired={cert.retired ? "true" : undefined}
-                        data-retiring={isRetiring(cert) ? "true" : undefined}
-                        data-tier={cert.tier}
-                        data-focus={cert.focus ?? undefined}
-                        hidden={cert.retired}
-                      >
-                        <CertDraftControls name={cert.name} />
-                        <span class="cert-plan-flag" aria-hidden="true">
-                          <Icon name="ph:flag-fill" class="size-2.5" />
-                        </span>
-                        <span
-                          class="cert-earned-badge"
-                          title="You have this certification"
-                        >
-                          <Icon
-                            name="ph:seal-check-fill"
-                            class="size-2.5"
-                            aria-hidden="true"
-                          />
-                          <span class="sr-only">
-                            You have this certification
-                          </span>
-                        </span>
-                        {tags.length > 0 && (
-                          <span class="cert-tile-tags">
-                            {tags.map((tag) => (
-                              <span class:list={["cert-tag", statusClass(tag)]}>
-                                {statusName(tag)}
-                              </span>
-                            ))}
-                          </span>
-                        )}
-                        <div class="cert-tile-body">
-                          <a
-                            class="cert-tile-name"
-                            href={cert.exams[0].href}
-                            data-tile-open
-                            aria-haspopup="dialog"
-                          >
-                            {cert.name}
-                          </a>
-                          <span class="cert-tile-icons">
-                            {cert.tier === "expert" && (
-                              <Icon
-                                name="ph:star-fill"
-                                class="size-3"
-                                aria-label="Expert level"
-                              />
-                            )}
-                            {hasPrerequisite(cert) && (
-                              <Icon
-                                name="ph:lock-simple-fill"
-                                class="size-3"
-                                aria-label="Requires another certification first"
-                              />
-                            )}
-                            {cert.partner.length > 0 && (
-                              <Icon
-                                name="ph:handshake-fill"
-                                class="size-3"
-                                aria-label={partnerLabel(cert)}
-                              >
-                                <title>{partnerLabel(cert)}</title>
-                              </Icon>
-                            )}
-                          </span>
-                        </div>
-                        <div class="cert-tile-bar">
-                          {cert.exams.map((exam) => (
-                            <a
-                              href={exam.href}
-                              title={
-                                exam.name
-                                  ? `${exam.code}: ${exam.name}`
-                                  : exam.code
-                              }
-                              class:list={[
-                                exam.status === "RETIRING" && "is-retiring",
-                              ]}
-                            >
-                              {exam.code}
-                            </a>
-                          ))}
-                          {KIND_ICONS[kindOf(cert)] && (
-                            <Icon
-                              name={KIND_ICONS[kindOf(cert)]}
-                              class="ms-auto size-3"
-                              aria-hidden="true"
-                            />
-                          )}
-                        </div>
-                        <template data-tile-details>
-                          <p class="text-muted-foreground text-sm">
-                            {cert.title}
-                          </p>
-                          {cert.note && <p class="text-sm">{cert.note}</p>}
-                          {cert.retired && (
-                            <p class="text-sm">
-                              {cert.retirementDate
-                                ? `Microsoft retired this certification on ${longDate(cert.retirementDate)}. It can no longer be earned; if you hold it, it stays on your transcript.`
-                                : "Every exam of this certification is retired, so it can no longer be earned."}
-                            </p>
-                          )}
-                          <h3 class="mt-3 text-sm font-semibold">
-                            {cert.exams.length > 1 && cert.note
-                              ? "Exams"
-                              : cert.exams.length > 1
-                                ? "Required exams"
-                                : "Required exam"}
-                          </h3>
-                          <ul class="mt-1 space-y-1.5 text-sm">
-                            {cert.exams.map((exam) => (
-                              <li>
-                                <a
-                                  class="text-primary font-semibold hover:underline"
-                                  href={exam.href}
-                                >
-                                  {exam.code}
-                                  {exam.name && `: ${exam.name}`}
-                                </a>
-                                {exam.status && (
-                                  <span
-                                    class:list={[
-                                      "cert-tag ms-1",
-                                      statusClass(exam.status),
-                                    ]}
-                                  >
-                                    {statusName(exam.status)}
-                                  </span>
-                                )}
-                                {exam.retirementDate && (
-                                  <span class="text-muted-foreground block text-xs">
-                                    {retiresWord(exam.retirementDate)}{" "}
-                                    {longDate(exam.retirementDate)}
-                                    {exam.replacementCode &&
-                                      `, replaced by ${exam.replacementCode}`}
-                                    .
-                                  </span>
-                                )}
-                              </li>
-                            ))}
-                          </ul>
-                          {cert.earlierExams.length > 0 && (
-                            <>
-                              <h3 class="mt-3 text-sm font-semibold">
-                                Earlier exams
-                              </h3>
-                              <p class="text-muted-foreground text-sm">
-                                Retired; the certification goes on with the exam
-                                above.
-                              </p>
-                              <ul class="mt-1 space-y-1.5 text-sm">
-                                {cert.earlierExams.map((exam) => (
-                                  <li>
-                                    <a
-                                      class="text-primary font-semibold hover:underline"
-                                      href={exam.href}
-                                    >
-                                      {exam.code}
-                                      {exam.name && `: ${exam.name}`}
-                                    </a>
-                                    {exam.retirementDate && (
-                                      <span class="text-muted-foreground block text-xs">
-                                        Retired {longDate(exam.retirementDate)}.
-                                      </span>
-                                    )}
-                                  </li>
-                                ))}
-                              </ul>
-                            </>
+            {example && examplePrerequisite && (
+              <section class="cert-legend-panel">
+                <p class="cert-legend-title">Prerequisites</p>
+                <div class="cert-legend-path" aria-hidden="true">
+                  {[examplePrerequisite, example].map((cert) => (
+                    <div
+                      class:list={[
+                        "cert-tile",
+                        "cert-tile-example",
+                        `kind-${kindOf(cert)}`,
+                      ]}
+                    >
+                      <div class="cert-tile-body">
+                        <span class="cert-tile-name">{cert.name}</span>
+                        <span class="cert-tile-icons">
+                          {cert.tier === "expert" && (
+                            <Icon name="ph:star-fill" class="size-3" />
                           )}
                           {cert.prerequisites.length > 0 && (
-                            <>
-                              <h3 class="mt-3 text-sm font-semibold">
-                                Prerequisite
-                              </h3>
-                              <p class="text-muted-foreground text-sm">
-                                {cert.requirement?.kind === "exam"
-                                  ? cert.prerequisites.length > 1
-                                    ? "Pass at least one of these exams before you earn this certification:"
-                                    : "Pass this exam before you earn this certification:"
-                                  : cert.prerequisites.length > 1
-                                    ? "Hold at least one of the certifications of these exams:"
-                                    : "Hold the certification of this exam:"}
-                              </p>
-                              <ul class="mt-1 flex flex-wrap gap-1.5 text-xs">
-                                {cert.prerequisites.map((item) => (
-                                  <li>
-                                    {item.href ? (
-                                      <a
-                                        class="border-border bg-muted hover:border-border-strong inline-block rounded-md border px-1.5 py-0.5 font-medium"
-                                        href={
-                                          item.certifications[0]
-                                            ? `#${item.certifications[0]}`
-                                            : item.href
-                                        }
-                                        data-tile-jump={item.certifications[0]}
-                                      >
-                                        {item.code}
-                                        {item.certifications[0] &&
-                                          `: ${byslug.get(item.certifications[0])?.name ?? ""}`}
-                                        {item.archived && " (retired)"}
-                                      </a>
-                                    ) : (
-                                      item.code
-                                    )}
-                                  </li>
-                                ))}
-                              </ul>
-                            </>
+                            <Icon name="ph:lock-simple-fill" class="size-3" />
                           )}
-                          {cert.prerequisiteCertifications.length > 0 && (
-                            <>
-                              <h3 class="mt-3 text-sm font-semibold">
-                                Prerequisite
-                              </h3>
-                              <p class="text-muted-foreground text-sm">
-                                {cert.prerequisiteCertifications.length > 1
-                                  ? "Hold all of these certifications before you earn this one:"
-                                  : "Hold this certification before you earn this one:"}
+                          {cert.partner.length > 0 && (
+                            <Icon name="ph:handshake-fill" class="size-3" />
+                          )}
+                        </span>
+                      </div>
+                      <div class="cert-tile-bar">
+                        {cert.exams.map((exam) => (
+                          <span>{exam.code}</span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                  <svg class="cert-legend-arrow" viewBox="0 0 48 12">
+                    <path d="M2 6 H40" />
+                    <path d="M38 1.5 L46 6 L38 10.5 z" class="is-head" />
+                  </svg>
+                </div>
+                <p class="cert-legend-note">
+                  {examplePrerequisite.name} (
+                  {examplePrerequisite.exams
+                    .map((exam) => exam.code)
+                    .join(", ")}
+                  ) is the prerequisite of {example.name}: earn it, then pass{" "}
+                  {example.exams.map((exam) => exam.code).join(" and ")}. Hover
+                  a certification on the poster to draw its arrows: in from its
+                  prerequisites, out to the Experts it counts toward.
+                </p>
+                <p
+                  class="cert-legend-note cert-legend-replaced"
+                  data-legend-advanced
+                >
+                  <svg
+                    class="cert-legend-arrow is-replaced"
+                    viewBox="0 0 48 12"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 6 H40" />
+                    <path d="M38 1.5 L46 6 L38 10.5 z" class="is-head" />
+                  </svg>
+                  <span>
+                    A retiring or retired certification leads to its
+                    replacement.
+                  </span>
+                </p>
+              </section>
+            )}
+          </div>
+        </div>
+
+        {/* Grid lines: 1 title, 2 solution areas, 3 columns, then one per poster row. */}
+        <div
+          class="cert-poster-corner"
+          style="grid-area: 2 / 1 / 4 / 2;"
+          aria-hidden="true"
+        ></div>
+        {poster.groups.map((group) => (
+          <div
+            class="cert-poster-grouphead"
+            data-group={group.id}
+            style={`grid-row: 2; grid-column: ${columnLine(poster.columns.findIndex((column) => column.group === group.id))} / span ${group.span};`}
+          >
+            {group.name}
+          </div>
+        ))}
+        {poster.columns.map((column, index) => (
+          <div
+            class:list={[
+              "cert-poster-colhead",
+              !column.group && "is-solo",
+              index === 0 && "is-first",
+              index === poster.columns.length - 1 && "is-last",
+            ]}
+            style={`grid-row: ${column.group ? "3" : "2 / span 2"}; grid-column: ${columnLine(index)};`}
+            data-column={column.id}
+            data-group={column.group || undefined}
+            data-width={columnWidth(column)}
+          >
+            {column.name}
+          </div>
+        ))}
+
+        {poster.rows.map((row, rowIndex) => (
+          <>
+            <div
+              class="cert-poster-rowhead"
+              style={`grid-row: ${rowLine(rowIndex)} / span 2; grid-column: 1;`}
+            >
+              <span class="cert-poster-rowname">{row.name}</span>
+              <span class="cert-poster-rowtag">{row.tagline}</span>
+            </div>
+            {fillersOf(row.id, rowIndex).map((filler) => (
+              <div
+                class="cert-poster-filler"
+                style={filler.style}
+                data-columns={filler.column}
+                aria-hidden="true"
+              />
+            ))}
+            {itemsOf(row, rowIndex).map((item) => (
+              <div
+                class={item.cls}
+                style={item.style}
+                role="group"
+                aria-label={item.label}
+                data-columns={item.columns.join(" ")}
+                data-row={row.id}
+              >
+                {item.stacks.map((stack) => (
+                  <div class="cert-poster-stack">
+                    {stack.map((cert) => {
+                      const tags = tagsOf(cert);
+                      return (
+                        <article
+                          class:list={["cert-tile", `kind-${kindOf(cert)}`]}
+                          id={cert.slug}
+                          data-tile
+                          data-slug={cert.slug}
+                          data-roles={cert.roles.join("|")}
+                          data-search={searchText(cert)}
+                          data-related={related(cert)}
+                          data-prerequisites={prerequisiteSlugs(cert).join(" ")}
+                          data-toward={cert.qualifiesToward.join(" ")}
+                          data-replaced-by={
+                            cert.replacedBy.join(" ") || undefined
+                          }
+                          data-prerequisites-all={
+                            cert.prerequisiteCertifications.length > 0
+                              ? "true"
+                              : undefined
+                          }
+                          data-retired={cert.retired ? "true" : undefined}
+                          data-retiring={isRetiring(cert) ? "true" : undefined}
+                          data-tier={cert.tier}
+                          data-focus={cert.focus ?? undefined}
+                          hidden={cert.retired}
+                        >
+                          <CertDraftControls name={cert.name} />
+                          <span class="cert-plan-flag" aria-hidden="true">
+                            <Icon name="ph:flag-fill" class="size-2.5" />
+                          </span>
+                          <span
+                            class="cert-earned-badge"
+                            title="You have this certification"
+                          >
+                            <Icon
+                              name="ph:seal-check-fill"
+                              class="size-2.5"
+                              aria-hidden="true"
+                            />
+                            <span class="sr-only">
+                              You have this certification
+                            </span>
+                          </span>
+                          {tags.length > 0 && (
+                            <span class="cert-tile-tags">
+                              {tags.map((tag) => (
+                                <span
+                                  class:list={["cert-tag", statusClass(tag)]}
+                                >
+                                  {statusName(tag)}
+                                </span>
+                              ))}
+                            </span>
+                          )}
+                          <div class="cert-tile-body">
+                            <a
+                              class="cert-tile-name"
+                              href={cert.exams[0].href}
+                              data-tile-open
+                              aria-haspopup="dialog"
+                            >
+                              {cert.name}
+                            </a>
+                            <span class="cert-tile-icons">
+                              {cert.tier === "expert" && (
+                                <Icon
+                                  name="ph:star-fill"
+                                  class="size-3"
+                                  aria-label="Expert level"
+                                />
+                              )}
+                              {hasPrerequisite(cert) && (
+                                <Icon
+                                  name="ph:lock-simple-fill"
+                                  class="size-3"
+                                  aria-label="Requires another certification first"
+                                />
+                              )}
+                              {cert.partner.length > 0 && (
+                                <Icon
+                                  name="ph:handshake-fill"
+                                  class="size-3"
+                                  aria-label={partnerLabel(cert)}
+                                >
+                                  <title>{partnerLabel(cert)}</title>
+                                </Icon>
+                              )}
+                            </span>
+                          </div>
+                          <div class="cert-tile-bar">
+                            {cert.exams.map((exam) => (
+                              <a
+                                href={exam.href}
+                                title={
+                                  exam.name
+                                    ? `${exam.code}: ${exam.name}`
+                                    : exam.code
+                                }
+                                class:list={[
+                                  exam.status === "RETIRING" && "is-retiring",
+                                ]}
+                              >
+                                {exam.code}
+                              </a>
+                            ))}
+                            {KIND_ICONS[kindOf(cert)] && (
+                              <Icon
+                                name={KIND_ICONS[kindOf(cert)]}
+                                class="ms-auto size-3"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </div>
+                          {/* The icons in here are drawn in place (is:inline): astro-icon draws an icon where the
+                              page uses it first, and a drawing inside a template is not on the page. */}
+                          <template data-tile-details>
+                            <p class="text-muted-foreground text-sm">
+                              {cert.title}
+                            </p>
+                            {cert.note && <p class="text-sm">{cert.note}</p>}
+                            {cert.retired && (
+                              <p class="text-sm">
+                                {cert.retirementDate
+                                  ? `Microsoft retired this certification on ${longDate(cert.retirementDate)}. It can no longer be earned; if you hold it, it stays on your transcript.`
+                                  : "Every exam of this certification is retired, so it can no longer be earned."}
                               </p>
-                              <ul class="mt-1 flex flex-wrap gap-1.5 text-xs">
-                                {cert.prerequisiteCertifications.map((slug) => (
-                                  <li>
-                                    <a
-                                      class="border-border bg-muted hover:border-border-strong inline-block rounded-md border px-1.5 py-0.5 font-medium"
-                                      href={`#${slug}`}
-                                      data-tile-jump={slug}
+                            )}
+                            <h3 class="mt-3 text-sm font-semibold">
+                              {cert.exams.length > 1 && cert.note
+                                ? "Exams"
+                                : cert.exams.length > 1
+                                  ? "Required exams"
+                                  : "Required exam"}
+                            </h3>
+                            <ul class="mt-1 space-y-1.5 text-sm">
+                              {cert.exams.map((exam) => (
+                                <li>
+                                  <a
+                                    class="text-primary font-semibold hover:underline"
+                                    href={exam.href}
+                                  >
+                                    {exam.code}
+                                    {exam.name && `: ${exam.name}`}
+                                  </a>
+                                  {exam.status && (
+                                    <span
+                                      class:list={[
+                                        "cert-tag ms-1",
+                                        statusClass(exam.status),
+                                      ]}
                                     >
-                                      {byslug.get(slug)?.name ?? slug}
-                                    </a>
-                                  </li>
-                                ))}
-                              </ul>
-                            </>
-                          )}
-                          {(
-                            [
-                              ["Replaced by", cert.replacedBy],
-                              ["Replaces", cert.replaces],
-                            ] as [string, string[]][]
-                          ).map(
-                            ([heading, slugs]) =>
-                              slugs.length > 0 && (
-                                <>
-                                  <h3 class="mt-3 text-sm font-semibold">
-                                    {heading}
-                                  </h3>
-                                  <ul class="mt-1 flex flex-wrap gap-1.5 text-xs">
-                                    {slugs.map((slug) => (
+                                      {statusName(exam.status)}
+                                    </span>
+                                  )}
+                                  {exam.retirementDate && (
+                                    <span class="text-muted-foreground block text-xs">
+                                      {retiresWord(exam.retirementDate)}{" "}
+                                      {longDate(exam.retirementDate)}
+                                      {exam.replacementCode &&
+                                        `, replaced by ${exam.replacementCode}`}
+                                      .
+                                    </span>
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                            {cert.earlierExams.length > 0 && (
+                              <>
+                                <h3 class="mt-3 text-sm font-semibold">
+                                  Earlier exams
+                                </h3>
+                                <p class="text-muted-foreground text-sm">
+                                  Retired; the certification goes on with the
+                                  exam above.
+                                </p>
+                                <ul class="mt-1 space-y-1.5 text-sm">
+                                  {cert.earlierExams.map((exam) => (
+                                    <li>
+                                      <a
+                                        class="text-primary font-semibold hover:underline"
+                                        href={exam.href}
+                                      >
+                                        {exam.code}
+                                        {exam.name && `: ${exam.name}`}
+                                      </a>
+                                      {exam.retirementDate && (
+                                        <span class="text-muted-foreground block text-xs">
+                                          Retired{" "}
+                                          {longDate(exam.retirementDate)}.
+                                        </span>
+                                      )}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </>
+                            )}
+                            {cert.prerequisites.length > 0 && (
+                              <>
+                                <h3 class="mt-3 text-sm font-semibold">
+                                  Prerequisite
+                                </h3>
+                                <p class="text-muted-foreground text-sm">
+                                  {cert.requirement?.kind === "exam"
+                                    ? cert.prerequisites.length > 1
+                                      ? "Pass at least one of these exams before you earn this certification:"
+                                      : "Pass this exam before you earn this certification:"
+                                    : cert.prerequisites.length > 1
+                                      ? "Hold at least one of the certifications of these exams:"
+                                      : "Hold the certification of this exam:"}
+                                </p>
+                                <ul class="mt-1 flex flex-wrap gap-1.5 text-xs">
+                                  {cert.prerequisites.map((item) => (
+                                    <li>
+                                      {item.href ? (
+                                        <a
+                                          class="border-border bg-muted hover:border-border-strong inline-block rounded-md border px-1.5 py-0.5 font-medium"
+                                          href={
+                                            item.certifications[0]
+                                              ? `#${item.certifications[0]}`
+                                              : item.href
+                                          }
+                                          data-tile-jump={
+                                            item.certifications[0]
+                                          }
+                                        >
+                                          {item.code}
+                                          {item.certifications[0] &&
+                                            `: ${byslug.get(item.certifications[0])?.name ?? ""}`}
+                                          {item.archived && " (retired)"}
+                                        </a>
+                                      ) : (
+                                        item.code
+                                      )}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </>
+                            )}
+                            {cert.prerequisiteCertifications.length > 0 && (
+                              <>
+                                <h3 class="mt-3 text-sm font-semibold">
+                                  Prerequisite
+                                </h3>
+                                <p class="text-muted-foreground text-sm">
+                                  {cert.prerequisiteCertifications.length > 1
+                                    ? "Hold all of these certifications before you earn this one:"
+                                    : "Hold this certification before you earn this one:"}
+                                </p>
+                                <ul class="mt-1 flex flex-wrap gap-1.5 text-xs">
+                                  {cert.prerequisiteCertifications.map(
+                                    (slug) => (
                                       <li>
                                         <a
                                           class="border-border bg-muted hover:border-border-strong inline-block rounded-md border px-1.5 py-0.5 font-medium"
@@ -1536,187 +1521,219 @@ const fillersOf = (rowId: string, rowIndex: number) =>
                                           data-tile-jump={slug}
                                         >
                                           {byslug.get(slug)?.name ?? slug}
-                                          {byslug.get(slug)?.retired &&
-                                            " (retired)"}
                                         </a>
                                       </li>
-                                    ))}
-                                  </ul>
-                                </>
-                              ),
-                          )}
-                          {cert.qualifiesToward.length > 0 && (
-                            <>
-                              <h3 class="mt-3 text-sm font-semibold">
-                                Counts toward
-                              </h3>
-                              <ul class="mt-1 flex flex-wrap gap-1.5 text-xs">
-                                {cert.qualifiesToward.map((slug) => (
-                                  <li>
-                                    <a
-                                      class="border-border bg-muted hover:border-border-strong inline-block rounded-md border px-1.5 py-0.5 font-medium"
-                                      href={`#${slug}`}
-                                      data-tile-jump={slug}
-                                    >
-                                      {byslug.get(slug)?.name ?? slug}
-                                    </a>
-                                  </li>
-                                ))}
-                              </ul>
-                            </>
-                          )}
-                          {cert.partner.length > 0 && (
-                            <>
-                              <h3 class="mt-3 flex items-center gap-1.5 text-sm font-semibold">
-                                <Icon
-                                  name="ph:handshake-fill"
-                                  class="size-4"
-                                  aria-hidden="true"
-                                />
-                                Microsoft partner designations
-                              </h3>
-                              <p class="text-muted-foreground mt-1 text-xs">
-                                Counts toward the skilling score of a Solutions
-                                Partner designation in the Microsoft AI Cloud
-                                Partner Program
-                                {cert.retired &&
-                                  ", for a year after it retired"}
-                                .
+                                    ),
+                                  )}
+                                </ul>
+                              </>
+                            )}
+                            {(
+                              [
+                                ["Replaced by", cert.replacedBy],
+                                ["Replaces", cert.replaces],
+                              ] as [string, string[]][]
+                            ).map(
+                              ([heading, slugs]) =>
+                                slugs.length > 0 && (
+                                  <>
+                                    <h3 class="mt-3 text-sm font-semibold">
+                                      {heading}
+                                    </h3>
+                                    <ul class="mt-1 flex flex-wrap gap-1.5 text-xs">
+                                      {slugs.map((slug) => (
+                                        <li>
+                                          <a
+                                            class="border-border bg-muted hover:border-border-strong inline-block rounded-md border px-1.5 py-0.5 font-medium"
+                                            href={`#${slug}`}
+                                            data-tile-jump={slug}
+                                          >
+                                            {byslug.get(slug)?.name ?? slug}
+                                            {byslug.get(slug)?.retired &&
+                                              " (retired)"}
+                                          </a>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </>
+                                ),
+                            )}
+                            {cert.qualifiesToward.length > 0 && (
+                              <>
+                                <h3 class="mt-3 text-sm font-semibold">
+                                  Counts toward
+                                </h3>
+                                <ul class="mt-1 flex flex-wrap gap-1.5 text-xs">
+                                  {cert.qualifiesToward.map((slug) => (
+                                    <li>
+                                      <a
+                                        class="border-border bg-muted hover:border-border-strong inline-block rounded-md border px-1.5 py-0.5 font-medium"
+                                        href={`#${slug}`}
+                                        data-tile-jump={slug}
+                                      >
+                                        {byslug.get(slug)?.name ?? slug}
+                                      </a>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </>
+                            )}
+                            {cert.partner.length > 0 && (
+                              <>
+                                <h3 class="mt-3 flex items-center gap-1.5 text-sm font-semibold">
+                                  <Icon
+                                    name="ph:handshake-fill"
+                                    class="size-4"
+                                    aria-hidden="true"
+                                    is:inline
+                                  />
+                                  Microsoft partner designations
+                                </h3>
+                                <p class="text-muted-foreground mt-1 text-xs">
+                                  Counts toward the skilling score of a
+                                  Solutions Partner designation in the Microsoft
+                                  AI Cloud Partner Program
+                                  {cert.retired &&
+                                    ", for a year after it retired"}
+                                  .
+                                </p>
+                                <ul class="mt-1.5 flex flex-wrap gap-1.5 text-xs">
+                                  {cert.partner.map((entry) => (
+                                    <li class="border-border bg-muted inline-block rounded-md border px-1.5 py-0.5 font-medium">
+                                      {entry.designation}
+                                      {entry.required && (
+                                        <span class="text-muted-foreground font-normal">
+                                          {" "}
+                                          (required)
+                                        </span>
+                                      )}
+                                    </li>
+                                  ))}
+                                </ul>
+                                <p class="mt-1.5 text-xs">
+                                  <a
+                                    class="text-primary font-medium hover:underline"
+                                    href={PARTNER_GUIDE_HREF}
+                                  >
+                                    The skilling requirements of each
+                                    designation
+                                  </a>
+                                </p>
+                              </>
+                            )}
+                            {cert.roles.length > 0 && (
+                              <p class="mt-3 text-sm">
+                                <span class="font-semibold">Job role: </span>
+                                {cert.roles.join(", ")}
                               </p>
-                              <ul class="mt-1.5 flex flex-wrap gap-1.5 text-xs">
-                                {cert.partner.map((entry) => (
-                                  <li class="border-border bg-muted inline-block rounded-md border px-1.5 py-0.5 font-medium">
-                                    {entry.designation}
-                                    {entry.required && (
-                                      <span class="text-muted-foreground font-normal">
-                                        {" "}
-                                        (required)
-                                      </span>
-                                    )}
-                                  </li>
-                                ))}
-                              </ul>
-                              <p class="mt-1.5 text-xs">
-                                <a
-                                  class="text-primary font-medium hover:underline"
-                                  href={PARTNER_GUIDE_HREF}
-                                >
-                                  The skilling requirements of each designation
-                                </a>
-                              </p>
-                            </>
-                          )}
-                          {cert.roles.length > 0 && (
+                            )}
                             <p class="mt-3 text-sm">
-                              <span class="font-semibold">Job role: </span>
-                              {cert.roles.join(", ")}
+                              <a
+                                class="text-primary inline-flex items-center gap-1 font-medium hover:underline"
+                                href={cert.learnUrl}
+                                target="_blank"
+                                rel="noopener"
+                              >
+                                Certification page on Microsoft Learn
+                                <Icon
+                                  name="ph:arrow-square-out"
+                                  class="size-3.5"
+                                  aria-hidden="true"
+                                  is:inline
+                                />
+                              </a>
                             </p>
-                          )}
-                          <p class="mt-3 text-sm">
-                            <a
-                              class="text-primary inline-flex items-center gap-1 font-medium hover:underline"
-                              href={cert.learnUrl}
-                              target="_blank"
-                              rel="noopener"
-                            >
-                              Certification page on Microsoft Learn
-                              <Icon
-                                name="ph:arrow-square-out"
-                                class="size-3.5"
-                                aria-hidden="true"
-                              />
-                            </a>
-                          </p>
-                        </template>
-                      </article>
-                    );
-                  })}
-                </div>
-              ))}
-            </div>
-          ))}
-        </>
-      ))}
+                          </template>
+                        </article>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </>
+        ))}
 
-      <svg class="cert-poster-links" aria-hidden="true" data-poster-links>
-        <defs>
-          <marker
-            id="cert-link-arrow"
-            viewBox="0 0 10 10"
-            refX="9"
-            refY="5"
-            markerUnits="userSpaceOnUse"
-            markerWidth="10"
-            markerHeight="10"
-            orient="auto"
-          >
-            <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
-          </marker>
-          <marker
-            id="cert-link-arrow-replaced"
-            class="cert-link-replaced-head"
-            viewBox="0 0 10 10"
-            refX="9"
-            refY="5"
-            markerUnits="userSpaceOnUse"
-            markerWidth="10"
-            markerHeight="10"
-            orient="auto"
-          >
-            <path d="M0 0 L10 5 L0 10 z"></path>
-          </marker>
-          <marker
-            id="cert-path-arrow"
-            class="cert-path-head"
-            viewBox="0 0 10 10"
-            refX="9"
-            refY="5"
-            markerUnits="userSpaceOnUse"
-            markerWidth="10"
-            markerHeight="10"
-            orient="auto"
-          >
-            <path d="M0 0 L10 5 L0 10 z"></path>
-          </marker>
-          <marker
-            id="cert-path-arrow-next"
-            class="cert-path-head is-next"
-            viewBox="0 0 10 10"
-            refX="9"
-            refY="5"
-            markerUnits="userSpaceOnUse"
-            markerWidth="10"
-            markerHeight="10"
-            orient="auto"
-          >
-            <path d="M0 0 L10 5 L0 10 z"></path>
-          </marker>
-        </defs>
-        <g class="cert-path-layer" data-poster-path></g>
-        <g data-poster-links-paths></g>
-      </svg>
+        <svg class="cert-poster-links" aria-hidden="true" data-poster-links>
+          <defs>
+            <marker
+              id="cert-link-arrow"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerUnits="userSpaceOnUse"
+              markerWidth="10"
+              markerHeight="10"
+              orient="auto"
+            >
+              <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+            </marker>
+            <marker
+              id="cert-link-arrow-replaced"
+              class="cert-link-replaced-head"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerUnits="userSpaceOnUse"
+              markerWidth="10"
+              markerHeight="10"
+              orient="auto"
+            >
+              <path d="M0 0 L10 5 L0 10 z"></path>
+            </marker>
+            <marker
+              id="cert-path-arrow"
+              class="cert-path-head"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerUnits="userSpaceOnUse"
+              markerWidth="10"
+              markerHeight="10"
+              orient="auto"
+            >
+              <path d="M0 0 L10 5 L0 10 z"></path>
+            </marker>
+            <marker
+              id="cert-path-arrow-next"
+              class="cert-path-head is-next"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerUnits="userSpaceOnUse"
+              markerWidth="10"
+              markerHeight="10"
+              orient="auto"
+            >
+              <path d="M0 0 L10 5 L0 10 z"></path>
+            </marker>
+          </defs>
+          <g class="cert-path-layer" data-poster-path></g>
+          <g data-poster-links-paths></g>
+        </svg>
 
-      <div
-        class="cert-poster-foot"
-        style={`grid-row: ${rowLine(poster.rows.length)};`}
-      >
-        <span>
-          {`Built from Microsoft Learn's certification data${checked ? `, checked ${longDate(checked)}` : ""}. `}
-          {
-            "For the certifications the hub does not cover, see Microsoft's own poster at "
-          }
-          <a
-            href="https://aka.ms/TrainCertPoster"
-            target="_blank"
-            rel="noopener"
-          >
-            aka.ms/TrainCertPoster
+        <div
+          class="cert-poster-foot"
+          style={`grid-row: ${rowLine(poster.rows.length)};`}
+        >
+          <span>
+            {`Built from Microsoft Learn's certification data${checked ? `, checked ${longDate(checked)}` : ""}. `}
+            {
+              "For the certifications the hub does not cover, see Microsoft's own poster at "
+            }
+            <a
+              href="https://aka.ms/TrainCertPoster"
+              target="_blank"
+              rel="noopener"
+            >
+              aka.ms/TrainCertPoster
+            </a>
+            .
+          </span>
+          <a href="https://msfthub.com/certs/guide/certification-poster/">
+            msfthub.com/certs/guide/certification-poster/
           </a>
-          .
-        </span>
-        <a href="https://msfthub.com/certs/guide/certification-poster/">
-          msfthub.com/certs/guide/certification-poster/
-        </a>
+        </div>
       </div>
     </div>
   </div>
@@ -1910,6 +1927,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     width: max-content;
     gap: 0;
     padding: 1.25rem 1.25rem 1rem;
+    transform-origin: 0 0;
     background: var(--poster-bg);
     color: var(--tile-fg);
     border-radius: 1rem;
@@ -2201,6 +2219,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     position: relative;
     z-index: 2;
     display: grid;
+    align-self: start;
     justify-content: center;
     padding: 0.2rem 0 0.8rem;
   }
@@ -2246,9 +2265,16 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     position: absolute;
     inset: calc(-2px - var(--ring-width, 3px));
     z-index: -1;
-    border: var(--ring-width, 3px) var(--ring, solid transparent);
+    border: var(--ring-width, 3px) var(--ring, none);
     border-radius: calc(5px + var(--ring-width, 3px));
     pointer-events: none;
+  }
+  /* High contrast takes the shadow that is a tile's edge away. */
+  @media (forced-colors: active) {
+    .cert-tile {
+      --ring-width: 1px;
+      --ring: solid CanvasText;
+    }
   }
   .cert-tile-body {
     display: flex;
@@ -2757,6 +2783,14 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     --tree-step-line: color-mix(in srgb, currentColor 30%, var(--tree-ground));
     margin-top: 0.75rem;
   }
+  /* High contrast (forced colours) leaves the lines' own colours alone, so they take the system's. */
+  @media (forced-colors: active) {
+    .cert-next-tree {
+      --tree-ground: Canvas;
+      --tree-line: Highlight;
+      --tree-step-line: CanvasText;
+    }
+  }
   .cert-next-tree[hidden] {
     display: none;
   }
@@ -3163,10 +3197,11 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     line-height: 1;
     cursor: pointer;
   }
-  .cert-plan-paths :global(.cert-plan-move button:hover:not(:disabled)) {
+  .cert-plan-paths
+    :global(.cert-plan-move button:hover:not([aria-disabled="true"])) {
     border-color: var(--plan-color, #1d4ed8);
   }
-  .cert-plan-paths :global(.cert-plan-move button:disabled) {
+  .cert-plan-paths :global(.cert-plan-move button[aria-disabled="true"]) {
     opacity: 0.3;
     cursor: default;
   }
@@ -3517,7 +3552,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     .cert-list-jump a.is-current {
       border-color: transparent;
       background: var(--link-color);
-      color: #fff !important;
+      color: var(--mark-ink) !important;
     }
     .cert-list-column {
       scroll-margin-top: 7.5rem;
@@ -3912,7 +3947,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    opacity: 0.7;
+    opacity: 0.8;
   }
   button.cert-areas-label:hover,
   button.cert-areas-label:focus-visible {
@@ -3920,7 +3955,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     text-decoration: underline;
   }
   .cert-areas-label[aria-pressed="false"] {
-    opacity: 0.45;
+    opacity: 0.6;
     text-decoration: line-through;
   }
   .cert-areas-chips {
@@ -4020,8 +4055,21 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     .cert-poster {
       zoom: var(--print-zoom, 0.55) !important;
     }
+    /* Where CSS zoom does not work (cert-poster-scale.mjs), the whole poster on one sheet. */
+    .cert-poster-wrap.is-transformed .cert-poster {
+      zoom: 1 !important;
+      transform: scale(var(--sheet-scale, 0.33)) !important;
+    }
+    .cert-poster-wrap.is-transformed .cert-poster-room {
+      width: var(--sheet-width) !important;
+      height: var(--sheet-height) !important;
+      contain: size;
+      break-inside: avoid;
+    }
+    /* Not clipped, so the browser shrinks the poster to the paper's width. */
     .cert-poster-wrap.is-fullscreen {
       position: static;
+      overflow: visible;
       padding: 0;
     }
     :global(html) {

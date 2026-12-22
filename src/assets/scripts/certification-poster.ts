@@ -9,6 +9,10 @@ import {
   cleanOrder,
   cleanTargets,
   examBadges,
+  FIRST_DATE,
+  fullYear,
+  LAST_DATE,
+  linkNotice,
   foldStages,
   orderWarnings,
   planProgress,
@@ -26,8 +30,12 @@ import {
   vouchersForPlan,
   emptyNextStepsText,
   searchRank,
+  searchWords,
 } from "@utils/cert-poster-plan.mjs";
 import { dependentsOf, planForest } from "@utils/cert-poster-diagram.mjs";
+import { posterScaler, sheetScale } from "@utils/cert-poster-scale.mjs";
+import scaleSource from "@utils/cert-poster-scale.mjs?raw";
+import { storedText, storeText } from "@utils/browser-storage.mjs";
 import { setUpDiagram, type DiagramCell } from "./certification-diagram";
 import { dragToScroll } from "./drag-to-scroll";
 
@@ -162,7 +170,7 @@ function setUpPoster(root: HTMLElement) {
   // How the panel shows the next steps: as lists by stage, or as a diagram (kept in the browser).
   const NEXT_VIEW_STORE = "msfthub.certPoster.nextView";
   let nextView: "list" | "diagram" =
-    localStorage.getItem(NEXT_VIEW_STORE) === "list" ? "list" : "diagram";
+    storedText(NEXT_VIEW_STORE) === "list" ? "list" : "diagram";
   const applyNextView = () => {
     const block = draftPanel.querySelector<HTMLElement>("[data-draft-next]");
     if (!block) return;
@@ -184,21 +192,12 @@ function setUpPoster(root: HTMLElement) {
   const showMyPath =
     draftPanel.querySelector<HTMLInputElement>('[name="my-path"]')!;
   const PATH_STORE = "msfthub.certPoster.path";
-  try {
-    showNext.checked = localStorage.getItem(NEXT_STORE) !== "off";
-    showMyPath.checked = localStorage.getItem(PATH_STORE) !== "off";
-  } catch {
-    // Storage blocked: the path and the next steps are shown.
-  }
+  showNext.checked = storedText(NEXT_STORE) !== "off";
+  showMyPath.checked = storedText(PATH_STORE) !== "off";
   // The simple view (the default) shows the poster, the search and the download; advanced mode adds the
   // filters, hiding, next steps, dates and the rest of the planning tools. Kept in the browser.
   const ADVANCED_STORE = "msfthub.certPoster.advanced";
-  let advanced = false;
-  try {
-    advanced = localStorage.getItem(ADVANCED_STORE) === "on";
-  } catch {
-    // Storage blocked: the simple view.
-  }
+  let advanced = storedText(ADVANCED_STORE) === "on";
   // The simple view draws the plan's path and no next steps, whatever the switches were left at.
   const pathShown = () => !advanced || showMyPath.checked;
   const stepsShown = () => advanced && showNext.checked;
@@ -295,7 +294,7 @@ function setUpPoster(root: HTMLElement) {
       : [];
   const readStored = (): Draft => {
     try {
-      const saved = JSON.parse(localStorage.getItem(STORE) ?? "{}");
+      const saved = JSON.parse(storedText(STORE) ?? "{}");
       const stored: Draft = {
         plan: new Set(cleanList(saved.plan)),
         hide: new Set(cleanList(saved.hide)),
@@ -355,13 +354,15 @@ function setUpPoster(root: HTMLElement) {
       undoMessage(before, draft, (slug) => certs.get(slug)?.name ?? slug),
     );
   };
+  // Whether the browser keeps the plan (it may block or run out of storage).
+  let stored = true;
   const save = () => {
     record();
-    try {
-      if (!isEmpty(draft))
-        localStorage.setItem(
-          STORE,
-          JSON.stringify({
+    stored = storeText(
+      STORE,
+      isEmpty(draft)
+        ? null
+        : JSON.stringify({
             plan: [...draft.plan],
             hide: [...draft.hide],
             held: [...draft.held],
@@ -370,11 +371,7 @@ function setUpPoster(root: HTMLElement) {
               ? { targets: draft.targets }
               : {}),
           }),
-        );
-      else localStorage.removeItem(STORE);
-    } catch {
-      // Storage can be blocked; the draft still works until the page is left.
-    }
+    );
   };
   // The certifications a list of exam codes earns: those whose exams are all in the list, or else
   // every certification that has the exam.
@@ -1002,7 +999,8 @@ function setUpPoster(root: HTMLElement) {
               button.type = "button";
               button.dataset.move = direction;
               button.textContent = arrow;
-              button.disabled = disabled;
+              // Not `disabled`: the focus stays on it when the exam reaches the end of its path.
+              button.setAttribute("aria-disabled", String(disabled));
               button.setAttribute("aria-label", `Move ${code} ${word}`);
               button.title = `Move ${word}`;
               moves.append(button);
@@ -1011,6 +1009,8 @@ function setUpPoster(root: HTMLElement) {
             date.type = "date";
             date.className = "cert-plan-date";
             date.dataset.target = code;
+            date.min = FIRST_DATE;
+            date.max = LAST_DATE;
             date.value = draft.targets[code] ?? "";
             date.setAttribute("aria-label", `Target date for ${code}`);
             date.title = "Target date";
@@ -1164,13 +1164,9 @@ function setUpPoster(root: HTMLElement) {
   };
   const setAdvanced = (on: boolean) => {
     advanced = on;
-    try {
-      if (on) localStorage.setItem(ADVANCED_STORE, "on");
-      else localStorage.removeItem(ADVANCED_STORE);
-    } catch {
-      // Storage blocked: the choice lasts for this visit.
-    }
+    storeText(ADVANCED_STORE, on ? "on" : null);
     showAdvanced();
+    asked.clear();
     if (!on) {
       // Nothing stays filtered by a control the simple view does not show.
       role.value = "";
@@ -1266,7 +1262,7 @@ function setUpPoster(root: HTMLElement) {
     );
     if (view) {
       nextView = view.dataset.nextView === "list" ? "list" : "diagram";
-      localStorage.setItem(NEXT_VIEW_STORE, nextView);
+      storeText(NEXT_VIEW_STORE, nextView);
       applyNextView();
       return;
     }
@@ -1337,29 +1333,44 @@ function setUpPoster(root: HTMLElement) {
     const item = examsBox.querySelector<HTMLElement>(
       `li[data-code="${focus.code}"]`,
     );
-    const button = item?.querySelector<HTMLButtonElement>(
-      `[data-move="${focus.move}"]`,
-    );
-    (button && !button.disabled ? button : item?.querySelector("a"))?.focus();
+    item
+      ?.querySelector<HTMLButtonElement>(`[data-move="${focus.move}"]`)
+      ?.focus();
   };
-  // A target date is kept as it is typed; the page is not redrawn, so the field keeps its focus.
-  examsBox.addEventListener("change", (event) => {
+  // A target date is kept as it is typed; the page is not redrawn, so the field keeps its focus. A year
+  // typed with two digits (0027 to the browser) is completed once the field is left.
+  const keepDate = (event: Event) => {
     const input = (event.target as HTMLElement).closest<HTMLInputElement>(
       "input[data-target]",
     );
     if (!input) return;
     const code = input.dataset.target ?? "";
+    if (event.type === "focusout") {
+      const typed = fullYear(input.value);
+      if (typed === input.value) return;
+      input.value = typed;
+    }
     const date = cleanDate(input.value);
+    // Still being typed: the date kept so far stays until the new one is complete.
+    if (
+      event.type === "change" &&
+      !date &&
+      (input.value || input.validity.badInput)
+    )
+      return;
+    if (date === (draft.targets[code] ?? "")) return;
     if (date) draft.targets[code] = date;
     else delete draft.targets[code];
     save();
     showCalendar();
-  });
+  };
+  examsBox.addEventListener("change", keepDate);
+  examsBox.addEventListener("focusout", keepDate);
   examsBox.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
       "[data-move]",
     );
-    if (!button) return;
+    if (!button || button.getAttribute("aria-disabled") === "true") return;
     const item = button.closest<HTMLElement>("li")!;
     if (button.dataset.move === "up") item.previousElementSibling?.before(item);
     else item.nextElementSibling?.after(item);
@@ -1416,47 +1427,61 @@ function setUpPoster(root: HTMLElement) {
     update();
   });
   // A tile across the line between two columns sits in a lane under its poster row (where it stays
-  // without JavaScript); lifted to just under the taller of its two columns, with a negative margin
-  // so the lane shrinks with it.
+  // without JavaScript). The script moves it into the row itself, to just under the taller of its two
+  // columns: measured from the top of the row, which nothing about the tile or the row's height changes.
+  const bridges = [
+    ...poster.querySelectorAll<HTMLElement>(".cert-poster-bridge"),
+  ].map((bridge) => {
+    const columns = (bridge.dataset.columns ?? "").split(" ");
+    const cells = [
+      ...poster.querySelectorAll<HTMLElement>(
+        `.cert-poster-cell[data-row="${bridge.dataset.row}"]`,
+      ),
+    ].filter((cell) => columns.includes(cell.dataset.columns ?? ""));
+    bridge.style.gridRow = `${cells[0].style.gridRowStart} / span 2`;
+    return { bridge, cells };
+  });
   const placeBridges = () => {
     const scale =
       poster.getBoundingClientRect().width / (poster.offsetWidth || 1) || 1;
-    const bridges = [
-      ...poster.querySelectorAll<HTMLElement>(".cert-poster-bridge"),
-    ];
-    for (const bridge of bridges) bridge.style.marginTop = "";
-    for (const bridge of bridges) {
-      const tile = bridge.querySelector<HTMLElement>(
-        "[data-tile]:not([hidden])",
-      );
-      if (!tile) continue;
-      const columns = (bridge.dataset.columns ?? "").split(" ");
-      const cells = [
-        ...poster.querySelectorAll<HTMLElement>(
-          `.cert-poster-cell[data-row="${bridge.dataset.row}"]`,
-        ),
-      ].filter((cell) => columns.includes(cell.dataset.columns ?? ""));
-      if (!cells.length) continue;
-      const top = Math.min(
-        ...cells.map((cell) => cell.getBoundingClientRect().top),
-      );
-      const bottom = Math.max(
-        top,
-        ...cells.flatMap((cell) =>
-          [
-            ...cell.querySelectorAll<HTMLElement>("[data-tile]:not([hidden])"),
-          ].map((other) => other.getBoundingClientRect().bottom),
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const boxOf = (element: Element) => element.getBoundingClientRect();
+    const places = bridges.map(({ bridge, cells }) => {
+      const shown = cells.filter((cell) => !cell.hidden);
+      const tile = bridge.querySelector("[data-tile]:not([hidden])");
+      if (!tile || !shown.length) return 0;
+      const top = boxOf(shown[0]).top;
+      const above = shown.flatMap((cell) =>
+        [...cell.querySelectorAll("[data-tile]:not([hidden])")].map(
+          (other) => boxOf(other).bottom,
         ),
       );
-      // A tile's gap (0.65rem) under the taller column, and the cell's top padding when the two
-      // columns are empty in this row.
-      const room = bottom === top ? 14.4 : 10.4;
-      const lift = (tile.getBoundingClientRect().top - bottom) / scale - room;
-      if (lift > 0) bridge.style.marginTop = `${-lift}px`;
-    }
+      // The gap between two tiles under it, or where the first tile of a column is.
+      const from = above.length
+        ? (Math.max(...above) - top) / scale + 0.65 * rem
+        : 0.9 * rem + 2;
+      return from - (boxOf(tile).top - boxOf(bridge).top) / scale;
+    });
+    bridges.forEach(({ bridge }, index) => {
+      bridge.style.marginTop = places[index] ? `${places[index]}px` : "";
+    });
+  };
+  // Retired and retiring certifications a link or a jump asked for, shown although their filter is off.
+  const asked = new Set<string>();
+  // Brings a certification that is off the poster back, to show it: one the visitor hid, or a retired or
+  // retiring one. Advanced mode switches on its filter, which can be switched off again; the simple view has no
+  // such switch, so it shows that certification only.
+  const reveal = (tile: HTMLElement) => {
+    const slug = tile.dataset.slug ?? "";
+    if (draft.hide.delete(slug)) update();
+    if (!tile.hidden) return;
+    if (!advanced) asked.add(slug);
+    else if (tile.dataset.retired) retired.checked = true;
+    else retiring.checked = true;
+    filter();
   };
   const filter = () => {
-    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const words = searchWords(search.value);
     const matches = (element: HTMLElement) =>
       words.every((word) => (element.dataset.search ?? "").includes(word)) &&
       (!role.value ||
@@ -1466,11 +1491,12 @@ function setUpPoster(root: HTMLElement) {
       // "Show retiring" off (the default) takes the retiring certifications away, except those in the plan or
       // already earned.
       const gone =
-        (Boolean(element.dataset.retired) && !retired.checked) ||
-        (Boolean(element.dataset.retiring) &&
-          !retiring.checked &&
-          !draft.plan.has(slug) &&
-          !draft.held.has(slug)) ||
+        (!asked.has(slug) &&
+          ((Boolean(element.dataset.retired) && !retired.checked) ||
+            (Boolean(element.dataset.retiring) &&
+              !retiring.checked &&
+              !draft.plan.has(slug) &&
+              !draft.held.has(slug)))) ||
         (draft.hide.has(slug) && !(editing && advanced));
       element.classList.toggle("is-removed", draft.hide.has(slug));
       element.classList.toggle("is-planned", draft.plan.has(slug));
@@ -1478,11 +1504,19 @@ function setUpPoster(root: HTMLElement) {
       for (const [name, set] of [
         ["plan", draft.plan],
         ["held", draft.held],
-        ["hide", draft.hide],
       ] as const)
         element
           .querySelector(`[data-draft-${name}]`)
           ?.setAttribute("aria-pressed", String(set.has(slug)));
+      const hider = element.querySelector<HTMLElement>("[data-draft-hide]");
+      if (hider) {
+        const hidden = draft.hide.has(slug);
+        hider.setAttribute(
+          "aria-label",
+          `${hidden ? "Show" : "Hide"} ${certs.get(slug)?.name ?? slug}`,
+        );
+        hider.title = hidden ? "Put back on the poster" : "Take off the poster";
+      }
       return gone;
     };
     applyAreas();
@@ -1505,8 +1539,9 @@ function setUpPoster(root: HTMLElement) {
       "[data-list-row], [data-list-column]",
     ))
       group.hidden = !group.querySelector(shownItem);
+    const listed = listItems.filter((item) => item.matches(shownItem));
     const empty = root.querySelector<HTMLElement>("[data-list-empty]");
-    if (empty) empty.hidden = listItems.some((item) => !item.hidden);
+    if (empty) empty.hidden = listed.length > 0;
     // The jump bar leaves out the areas the list no longer shows; the Filters button counts the
     // filters that are not at their default.
     for (const link of root.querySelectorAll<HTMLElement>("[data-list-jump]"))
@@ -1527,7 +1562,7 @@ function setUpPoster(root: HTMLElement) {
     const searching = words.length > 0 || Boolean(role.value);
     const found = (
       narrow.matches
-        ? listItems.filter((item) => !item.hidden)
+        ? listed
         : tiles.filter(
             (tile) => !tile.hidden && !tile.classList.contains("is-dimmed"),
           )
@@ -1552,7 +1587,7 @@ function setUpPoster(root: HTMLElement) {
     if (event.key !== "Enter") return;
     event.preventDefault();
     const shown = narrow.matches
-      ? listItems.filter((item) => !item.hidden)
+      ? listItems.filter((item) => item.offsetParent !== null)
       : tiles.filter(
           (tile) => !tile.hidden && !tile.classList.contains("is-dimmed"),
         );
@@ -1662,10 +1697,12 @@ function setUpPoster(root: HTMLElement) {
     cancelAnimationFrame(pathFrame);
     pathFrame = requestAnimationFrame(drawPath);
   }
+  // What the arrows on the poster were worked out from: they are drawn again only when it has changed
+  // (every letter typed in the search and every zoom step asks for them).
+  let pathDrawn = "";
   function drawPath() {
     const layer = poster!.querySelector<SVGGElement>("[data-poster-path]");
     if (!layer) return;
-    layer.replaceChildren();
     const pairs = pathEdges
       .map((edge) => ({
         edge,
@@ -1684,12 +1721,30 @@ function setUpPoster(root: HTMLElement) {
           pair.from!.offsetParent !== null &&
           pair.to!.offsetParent !== null,
       );
-    if (!pairs.length) return;
     // The dashed arrows to suggestions first, so where one shares a stretch with an arrow of the
     // plan, the plan's solid line is drawn over it and the trunk reads as one line.
     pairs.sort((a, b) => Number(b.edge.next) - Number(a.edge.next));
     const origin = poster!.getBoundingClientRect();
     const scale = origin.width ? poster!.offsetWidth / origin.width : 1;
+    const boxes = new Map(
+      tiles
+        .filter((tile) => !tile.hidden && tile.offsetParent !== null)
+        .map((tile) => [tile, boxOf(tile, origin, scale)]),
+    );
+    const wanted = !pairs.length
+      ? ""
+      : JSON.stringify([
+          pairs.map(({ edge }) => [edge.from, edge.to, edge.next]),
+          [...boxes].map(([tile, box]) => [
+            tile.dataset.slug,
+            tile.classList.contains("is-removed"),
+            Object.values(box).map(Math.round),
+          ]),
+        ]);
+    if (wanted === pathDrawn) return;
+    pathDrawn = wanted;
+    layer.replaceChildren();
+    if (!pairs.length) return;
     // Where an arrow goes down the gutter of a column, it takes the left side of the tiles (a plan's
     // arrows from a Fundamentals certification, and every suggestion) or the right (the rest of the
     // plan's), and the other side when a tile in the gutter blocks it. Each certification whose arrows
@@ -1720,24 +1775,22 @@ function setUpPoster(root: HTMLElement) {
         ? "left"
         : "right";
     const others = (pair: (typeof pairs)[number]) =>
-      tiles
+      [...boxes]
         .filter(
-          (other) =>
+          ([other]) =>
             other !== pair.from &&
             other !== pair.to &&
-            !other.hidden &&
-            !other.classList.contains("is-removed") &&
-            other.offsetParent !== null,
+            !other.classList.contains("is-removed"),
         )
-        .map((other) => boxOf(other, origin, scale));
+        .map(([, box]) => box);
     const routeOne = (
       pair: (typeof pairs)[number],
       side: "left" | "right",
       lane: number,
     ) =>
       routePoints(
-        boxOf(pair.from, origin, scale),
-        boxOf(pair.to, origin, scale),
+        boxes.get(pair.from)!,
+        boxes.get(pair.to)!,
         cellBounds(pair.from, pair.to, origin, scale),
         others(pair),
         {
@@ -1813,8 +1866,8 @@ function setUpPoster(root: HTMLElement) {
     for (const pair of pairs) {
       const { edge, from, to } = pair;
       const points = routed.get(pair)!;
-      const fromBox = boxOf(from, origin, scale);
-      const toBox = boxOf(to, origin, scale);
+      const fromBox = boxes.get(from)!;
+      const toBox = boxes.get(to)!;
       const path = document.createElementNS(
         "http://www.w3.org/2000/svg",
         "path",
@@ -1860,6 +1913,10 @@ function setUpPoster(root: HTMLElement) {
     }
   }
   // A chip of the plan panel finds its certification: the poster scrolls to it and it pulses.
+  const scrolling = (): ScrollBehavior =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
   const locate = (slug: string) => {
     const item = listItems.find(
       (element) =>
@@ -1872,7 +1929,7 @@ function setUpPoster(root: HTMLElement) {
       item ?? (tile && tile.offsetParent !== null ? tile : undefined);
     if (!target) return;
     target.scrollIntoView({
-      behavior: "smooth",
+      behavior: scrolling(),
       block: "center",
       inline: "center",
     });
@@ -2055,9 +2112,7 @@ function setUpPoster(root: HTMLElement) {
     if (!again) return;
     again.focus({ preventScroll: true });
     (again.closest(".cert-tree-cell") ?? again).scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
+      behavior: scrolling(),
       block: "nearest",
       inline: "nearest",
     });
@@ -2131,12 +2186,7 @@ function setUpPoster(root: HTMLElement) {
       const tile = tileBySlug.get(jump.dataset.tileJump);
       if (tile) {
         event.preventDefault();
-        if (draft.hide.delete(tile.dataset.slug ?? "")) update();
-        if (tile.hidden) {
-          retired.checked = true;
-          retiring.checked = true;
-          filter();
-        }
+        reveal(tile);
         tile.scrollIntoView({ block: "center", inline: "center" });
         openTile(tile);
       }
@@ -2170,11 +2220,7 @@ function setUpPoster(root: HTMLElement) {
     [showMyPath, PATH_STORE],
   ] as const)
     box.addEventListener("change", () => {
-      try {
-        localStorage.setItem(key, box.checked ? "on" : "off");
-      } catch {
-        // Storage blocked: the choice lasts for this visit.
-      }
+      storeText(key, box.checked ? "on" : "off");
       renderDraft();
     });
   draftPanel
@@ -2245,18 +2291,18 @@ function setUpPoster(root: HTMLElement) {
     const previous = draft;
     // planFromParams (cert-poster-plan.mjs) reads the plan; an older link's areas become hidden ones.
     const { areas, ...linked } = planFromParams(params, certs);
-    draft = linked;
-    for (const id of cleanAreas(areas)) setArea(id, true);
-    for (const slug of [...draft.plan, ...draft.held]) draft.hide.delete(slug);
-    planOnly.checked = advanced && draft.plan.size > 0;
+    for (const id of cleanAreas(areas)) setArea(id, true, linked);
+    // A link that was cut off, or that names only certifications the poster no longer has, takes nothing away.
+    const usable = !isEmpty(linked);
+    if (usable) draft = linked;
+    planOnly.checked = usable && advanced && draft.plan.size > 0;
     const notice = draftPanel.querySelector<HTMLElement>(
       "[data-draft-notice]",
     )!;
     const text = notice.querySelector("[data-draft-notice-text]");
-    if (text)
-      text.textContent = `This link opened a poster with ${draft.plan.size} planned certification${draft.plan.size === 1 ? "" : "s"}${draft.held.size ? ` and ${draft.held.size} you already have` : ""}.`;
+    if (text) text.textContent = linkNotice(linked);
     const undo = notice.querySelector<HTMLElement>("[data-draft-undo]")!;
-    undo.hidden = isEmpty(previous);
+    undo.hidden = !usable || isEmpty(previous);
     notice.hidden = false;
     undo.addEventListener("click", () => {
       draft = previous;
@@ -2264,7 +2310,7 @@ function setUpPoster(root: HTMLElement) {
       notice.hidden = true;
       update();
     });
-    save();
+    if (usable) save();
     forgetHistory();
     for (const name of handed) params.delete(name);
     const rest = params.toString();
@@ -2293,6 +2339,9 @@ function setUpPoster(root: HTMLElement) {
   const hint = root.querySelector<HTMLElement>("[data-poster-hint]");
   const zoomLabel = root.querySelector<HTMLElement>("[data-zoom-label]");
   const STEPS = [0.5, 0.65, 0.8, 1];
+  const room = root.querySelector<HTMLElement>("[data-poster-room]")!;
+  const scaler = posterScaler(poster, room);
+  root.classList.toggle("is-transformed", scaler.transforms);
   let level: number | null = null; // null: fitted
   let fitted = 1;
   // What scrolls the poster: the full-screen view itself, or the strip around the poster.
@@ -2301,15 +2350,16 @@ function setUpPoster(root: HTMLElement) {
   const fit = () => {
     clearHover();
     refit = fit;
-    poster.style.zoom = "";
+    scaler.to(1);
     placeBridges();
-    const room = root.classList.contains("is-fullscreen")
+    const width = root.classList.contains("is-fullscreen")
       ? root.clientWidth - 24
       : (scroller?.clientWidth ?? root.clientWidth);
-    fitted = Math.min(1, room / poster.scrollWidth);
+    // Without a size while the list is shown instead (a phone): fitted when it comes back.
+    fitted = Math.min(1, width / poster.scrollWidth) || 1;
     if (level !== null && level <= fitted + 0.01) level = null;
     const scale = level ?? fitted;
-    poster.style.zoom = String(scale);
+    scaler.to(scale);
     restHover();
     schedulePath();
     if (zoomLabel)
@@ -2424,8 +2474,38 @@ function setUpPoster(root: HTMLElement) {
       if (on) clearHover();
     },
   });
+  // What lies behind the full-screen poster is out of reach too: Tab would walk through the header and the
+  // sidebar with nothing to see. The cookie banner, its settings and the site search open on top of it.
+  const covered: HTMLElement[] = [];
+  const cover = (on: boolean) => {
+    for (const element of covered.splice(0)) element.inert = false;
+    if (!on) return;
+    for (
+      let inner: HTMLElement = root;
+      inner !== document.body && inner.parentElement;
+      inner = inner.parentElement
+    )
+      for (const element of inner.parentElement.children) {
+        if (
+          element === inner ||
+          !(element instanceof HTMLElement) ||
+          element.inert ||
+          element.matches(
+            "script, style, dialog, cookie-consent-banner, #cookie-consent-modal",
+          )
+        )
+          continue;
+        element.inert = true;
+        covered.push(element);
+      }
+  };
+  // The page is shorter while the poster covers it, so the browser scrolls it up: put back afterwards.
+  let pageTop = 0;
   const setFullscreen = (on: boolean) => {
+    const was = root.classList.contains("is-fullscreen");
+    if (on && !was) pageTop = window.scrollY;
     root.classList.toggle("is-fullscreen", on);
+    cover(on);
     document.documentElement.style.overflow = on ? "hidden" : "";
     if (fullscreen) {
       fullscreen.setAttribute("aria-pressed", String(on));
@@ -2433,17 +2513,28 @@ function setUpPoster(root: HTMLElement) {
       if (label) label.textContent = on ? "Exit full screen" : "Full screen";
     }
     fit();
+    if (was && !on) window.scrollTo({ top: pageTop, behavior: "instant" });
   };
   fullscreen?.addEventListener("click", () =>
     setFullscreen(!root.classList.contains("is-fullscreen")),
   );
+  // Esc closes what is open first: the Download menu, then the text of the search, then full screen.
   document.addEventListener("keydown", (event) => {
+    // A dialog closes itself: the details, the site search and the cookie settings.
     if (
-      event.key === "Escape" &&
-      !dialog.open &&
-      root.classList.contains("is-fullscreen")
+      event.key !== "Escape" ||
+      event.defaultPrevented ||
+      document.querySelector("dialog[open], #cookie-consent-modal.show")
     )
-      setFullscreen(false);
+      return;
+    if (download?.open) {
+      download.open = false;
+      download.querySelector("summary")?.focus();
+    } else if (event.target === search && search.value) {
+      event.preventDefault();
+      search.value = "";
+      filter();
+    } else if (root.classList.contains("is-fullscreen")) setFullscreen(false);
   });
   // While the cookie banner is up, the full-screen poster keeps room under it, so its bottom row
   // can be scrolled above the banner instead of staying behind it.
@@ -2466,8 +2557,18 @@ function setUpPoster(root: HTMLElement) {
     new ResizeObserver(consentRoom).observe(consent);
     consentRoom();
   }
-  // Refit whenever the room for the poster changes (window, sidebar, full screen).
-  new ResizeObserver(() => fit()).observe(scroller ?? root);
+  // Refit whenever the room for the poster changes (window, sidebar, full screen) or the fonts arrive. In the
+  // next frame: fitting changes the size of what is observed, which a browser reports as an error in here.
+  let refitFrame = 0;
+  const sizes = new ResizeObserver(() => {
+    refitFrame ||= requestAnimationFrame(() => {
+      refitFrame = 0;
+      fit();
+    });
+  });
+  sizes.observe(scroller ?? root);
+  // A transformed poster has a box of a set size around it, so its own changes are watched as well.
+  if (scaler.transforms) sizes.observe(poster);
   // "About this poster" leaves full screen for the page around the poster (its introduction).
   root.querySelector("[data-poster-about]")?.addEventListener("click", () => {
     setFullscreen(false);
@@ -2498,25 +2599,13 @@ function setUpPoster(root: HTMLElement) {
     }
   };
   // The simple view always shows them: it has no button to bring them back.
-  const restoreExplanations = () => {
-    try {
-      showExplanations(
-        !advanced || localStorage.getItem(EXPLAIN_STORE) !== "hidden",
-      );
-    } catch {
-      showExplanations(true);
-    }
-  };
+  const restoreExplanations = () =>
+    showExplanations(!advanced || storedText(EXPLAIN_STORE) !== "hidden");
   restoreExplanations();
   explain?.addEventListener("click", () => {
     const on = explain.getAttribute("aria-pressed") !== "true";
     showExplanations(on);
-    try {
-      if (on) localStorage.removeItem(EXPLAIN_STORE);
-      else localStorage.setItem(EXPLAIN_STORE, "hidden");
-    } catch {
-      // Private browsing without storage: the choice lasts for this visit.
-    }
+    storeText(EXPLAIN_STORE, on ? null : "hidden");
     fit();
   });
   // Downloads: the poster as the visitor sees it (planned, earned, hidden certifications and the
@@ -2572,8 +2661,34 @@ function setUpPoster(root: HTMLElement) {
     printPlan.querySelector<HTMLElement>(
       "[data-print-plan-next-block]",
     )!.hidden = nextBlock.hidden;
+    // Only to be read: labels in place of the buttons, which do nothing on paper or in a file.
+    printPlan
+      .querySelectorAll(
+        ".cert-plan-move, .cert-plan-grip, [data-draft-add], [data-draft-show]",
+      )
+      .forEach((control) => control.remove());
+    for (const button of printPlan.querySelectorAll("button")) {
+      const label = document.createElement("span");
+      label.className = button.className;
+      label.append(...button.childNodes);
+      button.replaceWith(label);
+    }
     printPlan.hidden = !draft.plan.size && !draft.held.size;
   };
+  // The page printed from the browser's own menu has the plan of this moment under the poster too. Where the
+  // poster is transformed it goes on one sheet.
+  window.addEventListener("beforeprint", () => {
+    fillPrintPlan();
+    if (!scaler.transforms) return;
+    const listed = !root.classList.contains("show-poster");
+    root.classList.add("show-poster");
+    const { offsetWidth: width, offsetHeight: height } = poster;
+    if (listed) root.classList.remove("show-poster");
+    const scale = sheetScale(width, height);
+    root.style.setProperty("--sheet-scale", String(scale));
+    root.style.setProperty("--sheet-width", `${width * scale}px`);
+    root.style.setProperty("--sheet-height", `${height * scale}px`);
+  });
   const CLEAN_CLASSES = [
     "is-located",
     "is-hovered",
@@ -2585,6 +2700,29 @@ function setUpPoster(root: HTMLElement) {
     "has-hover",
     "has-focus",
   ];
+  // An icon's drawing (a <symbol>) is in the page once, where the page uses the icon first, which can be
+  // outside the poster or in a part a copy leaves out: a copy gets the drawings it lacks.
+  const bringIcons = (copy: HTMLElement) => {
+    const has = new Set(
+      [...copy.querySelectorAll("symbol")].map((symbol) => symbol.id),
+    );
+    const drawings = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "svg",
+    );
+    for (const use of copy.querySelectorAll("use")) {
+      const id = use.getAttribute("href")?.replace(/^#/, "") ?? "";
+      const symbol = has.has(id) ? null : document.getElementById(id);
+      if (symbol) drawings.append(symbol.cloneNode(true));
+      has.add(id);
+    }
+    if (!drawings.childElementCount) return;
+    drawings.setAttribute("aria-hidden", "true");
+    drawings.setAttribute("width", "0");
+    drawings.setAttribute("height", "0");
+    drawings.style.position = "absolute";
+    copy.prepend(drawings);
+  };
   // The downloaded page (and the PDF, which is printed from it): the visitor's poster without the
   // edit controls, hidden certifications and hidden areas, in the colours they picked, on one
   // page the size of the poster when printed.
@@ -2605,7 +2743,7 @@ function setUpPoster(root: HTMLElement) {
     // the plan's arrows are placed for the size they are saved at; then put back.
     const listed = !root.classList.contains("show-poster");
     root.classList.add("show-poster");
-    poster.style.zoom = "";
+    scaler.to(1);
     placeBridges();
     drawPath();
     const copy = scroller!.cloneNode(true) as HTMLElement;
@@ -2619,8 +2757,6 @@ function setUpPoster(root: HTMLElement) {
       .forEach((element) => element.remove());
     for (const element of [copy, ...copy.querySelectorAll<HTMLElement>("*")])
       element.classList.remove(...CLEAN_CLASSES);
-    const copyPoster = copy.querySelector<HTMLElement>(".cert-poster");
-    copyPoster?.style.removeProperty("zoom");
     copy.removeAttribute("tabindex");
     for (const link of copy.querySelectorAll<HTMLAnchorElement>("a[href]"))
       link.setAttribute("href", link.href);
@@ -2651,6 +2787,7 @@ function setUpPoster(root: HTMLElement) {
         link.setAttribute("href", link.href);
       wrap.append(plan);
     }
+    bringIcons(wrap);
     // Every rule of the page, with @import first (it only works there) and site addresses made
     // absolute, so the file finds the fonts when it is opened elsewhere.
     const imports: string[] = [];
@@ -2680,12 +2817,13 @@ function setUpPoster(root: HTMLElement) {
       day: "numeric",
     });
     const fitScript = `(() => {
+${scaleSource.replaceAll("export function", "function")}
 const html = document.documentElement;
 const poster = document.querySelector(".cert-poster");
+const scaler = poster && posterScaler(poster, poster.parentElement);
 const sheet = document.querySelector(".cert-poster-sheet");
 const pageSize = document.getElementById("page-size");
 const themeButton = document.querySelector("[data-theme-switch]");
-// One page as big as the poster (and the plan under it), so the PDF is the whole poster.
 // The path of the plan, moved with its tiles: each point follows the tile it belongs to.
 const roundedPath = (points) => {
   let d = "M " + points[0][0] + " " + points[0][1];
@@ -2728,20 +2866,34 @@ const relink = () => {
     path.setAttribute("d", roundedPath(points));
   }
 };
+// Safari does not always make the page as big as it is asked to. On ordinary paper, which is narrower than
+// the sheet, the poster goes on one page of it.
+const onPaper = (width) => {
+  if (!scaler?.transforms) return "";
+  const wide = poster.offsetWidth;
+  const high = poster.offsetHeight;
+  const scale = sheetScale(wide, high);
+  return "@media print { body { container-type: inline-size; } @container (max-width: " + (width - 8) + "px) {" +
+    " .cert-poster-sheet .cert-poster.cert-poster { transform: scale(" + scale + ") !important; }" +
+    " .cert-poster-sheet .cert-poster-room { width: " + wide * scale + "px !important; height: " + high * scale + "px !important; contain: size; break-inside: avoid; }" +
+    " .cert-poster-sheet .cert-print-plan { break-before: page; }" +
+    " } }";
+};
+// One page as big as the poster (and the plan under it), so the PDF is the whole poster.
 const size = () => {
-  if (poster) poster.style.zoom = "1";
+  scaler?.to(1);
   relink();
   // The exact size, rounded up with a few pixels to spare: a page even a fraction of a pixel
   // shorter than the sheet sends its last line to a second page.
   const box = sheet.getBoundingClientRect();
   const width = Math.ceil(Math.max(sheet.scrollWidth, box.width)) + 4;
   const height = Math.ceil(Math.max(sheet.scrollHeight, box.height)) + 4;
-  pageSize.textContent = "@page { size: " + width + "px " + height + "px; margin: 0; }";
+  pageSize.textContent = "@page { size: " + width + "px " + height + "px; margin: 0; }" + onPaper(width);
 };
 const fit = () => {
   if (!poster) return;
-  poster.style.zoom = "1";
-  poster.style.zoom = String(Math.max(0.1, Math.min(1, (html.clientWidth - 48) / poster.scrollWidth)));
+  scaler.to(1);
+  scaler.to(Math.max(0.1, Math.min(1, (html.clientWidth - 48) / poster.scrollWidth)));
 };
 const label = () => {
   themeButton.textContent = html.classList.contains("dark") ? "Light colours" : "Dark colours";
@@ -2778,7 +2930,7 @@ body { margin: 0; padding: 24px; }
 .cert-download-head p { flex: 1 1 24rem; margin: 0; }
 .cert-download-head a { color: inherit; }
 .cert-download-head button { padding: 6px 12px; border: 1px solid currentColor; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
-.cert-poster-sheet { width: max-content; }
+.cert-poster-sheet { width: fit-content; }
 .cert-poster-sheet.is-plan-only { width: min(100%, 60rem); }
 .cert-poster-sheet.is-plan-only .cert-print-plan { border-radius: 1rem; }
 .cert-poster-scroll { overflow: visible !important; border-radius: 1rem; }
@@ -2790,7 +2942,8 @@ html.dark .cert-poster-sheet .cert-print-plan.cert-print-plan { background: #171
   html, html.dark { background: none; }
   body { padding: 0; }
   .cert-download-head { display: none; }
-  .cert-poster-sheet .cert-poster.cert-poster { zoom: 1 !important; border-radius: 0 !important; }
+  .cert-poster-sheet .cert-poster.cert-poster { zoom: 1 !important; transform: none !important; border-radius: 0 !important; }
+  .cert-poster-sheet .cert-poster-room { width: auto !important; height: auto !important; }
   .cert-poster-scroll { border-radius: 0; }
 }
 </style>
@@ -2996,7 +3149,10 @@ a { color: inherit; }
           "",
         );
       const faces = page.createElement("style");
-      faces.textContent = fonts;
+      // The tiles' thin edge as a border: Safari misplaces a shadow with a spread in an enlarged picture.
+      faces.textContent = `${fonts}
+.cert-poster .cert-tile.cert-tile { box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+.cert-poster .cert-tile.cert-tile::after { content: ""; position: absolute; inset: -1px; z-index: -1; border: 1px solid var(--tile-edge, transparent); border-radius: 4px; }`;
       page.head.prepend(faces);
       page.querySelectorAll("script").forEach((script) => script.remove());
       const markup = new XMLSerializer().serializeToString(
@@ -3009,8 +3165,10 @@ a { color: inherit; }
         const context = canvas.getContext("2d");
         if (!context) continue;
         const image = new Image();
+        // Enlarged with CSS, not by the SVG's viewBox: Safari draws positioned and see-through parts
+        // of a page inside an SVG without the SVG's own scaling.
         image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}" viewBox="0 0 ${width} ${height}"><foreignObject width="${width}" height="${height}">${markup}</foreignObject></svg>`,
+          `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}"><foreignObject width="${canvas.width}" height="${canvas.height}"><div xmlns="http://www.w3.org/1999/xhtml" style="width: ${width}px; height: ${height}px; transform: scale(${scale}); transform-origin: 0 0">${markup}</div></foreignObject></svg>`,
         )}`;
         await image.decode();
         context.fillStyle = theme === "dark" ? "#0e0f11" : "#eef2f6";
@@ -3115,13 +3273,13 @@ a { color: inherit; }
     ) ?? []),
   ];
   try {
-    const saved = JSON.parse(localStorage.getItem(PARTS_STORE) ?? "null");
+    const saved = JSON.parse(storedText(PARTS_STORE) ?? "null");
     if (saved)
       for (const box of partBoxes)
         if (typeof saved[box.value] === "boolean")
           box.checked = saved[box.value];
   } catch {
-    // Storage blocked or unreadable: everything is included.
+    // Not what the page wrote: everything is included.
   }
   const available = () => {
     fillPrintPlan();
@@ -3174,16 +3332,12 @@ a { color: inherit; }
   };
   for (const box of partBoxes)
     box.addEventListener("change", () => {
-      try {
-        localStorage.setItem(
-          PARTS_STORE,
-          JSON.stringify(
-            Object.fromEntries(partBoxes.map((b) => [b.value, b.checked])),
-          ),
-        );
-      } catch {
-        // Storage blocked: the choice lasts for this visit.
-      }
+      storeText(
+        PARTS_STORE,
+        JSON.stringify(
+          Object.fromEntries(partBoxes.map((b) => [b.value, b.checked])),
+        ),
+      );
       showParts();
     });
   // The menu opens on the colours the visitor is looking at.
@@ -3225,6 +3379,12 @@ a { color: inherit; }
   // On a wide screen the page opens on the poster in full screen; Esc or "Exit full screen" shows the
   // page around it. A small screen opens on the list.
   if (wide.matches) setFullscreen(true);
+  // A phone turned upright, or a window made narrow, goes from the full-screen poster to the list, which has
+  // no "Exit full screen".
+  wide.addEventListener("change", () => {
+    if (!wide.matches && !root.classList.contains("show-poster"))
+      setFullscreen(false);
+  });
 
   const undo = () => {
     const previous = undoStack.pop();
@@ -3250,15 +3410,33 @@ a { color: inherit; }
       event.preventDefault();
   });
 
+  // The plan may have changed in another tab, or on a later visit when the Back button brings this page back
+  // as it was: it takes over what is saved, so its next change does not undo the other one.
+  const takeOver = () => {
+    const saved = readStored();
+    if (!stored || serialize(saved) === serialize(draft)) return;
+    draft = saved;
+    forgetHistory();
+    update();
+  };
+  window.addEventListener("storage", (event) => {
+    if (event.key === STORE || event.key === null) takeOver();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) takeOver();
+  });
+
   // A link to a certification (#azure-administrator) opens it.
   const openHash = () => {
-    const tile = tileBySlug.get(decodeURIComponent(location.hash.slice(1)));
-    if (!tile) return;
-    if (tile.hidden) {
-      retired.checked = true;
-      retiring.checked = true;
-      filter();
+    let slug = location.hash.slice(1);
+    try {
+      slug = decodeURIComponent(slug);
+    } catch {
+      return; // Not a well-formed address: it names nothing here.
     }
+    const tile = tileBySlug.get(slug);
+    if (!tile) return;
+    reveal(tile);
     tile.scrollIntoView({ block: "center", inline: "center" });
     openTile(tile);
   };

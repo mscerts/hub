@@ -401,7 +401,8 @@ export function chipState({ slug, group, certs, plan, held, hidden }) {
 
 /**
  * The exams to take: each planned certification's exams once, in one path for each poster column,
- * from Fundamentals to Expert or in the visitor's order.
+ * from Fundamentals to Expert or in the visitor's order. An exam of several planned certifications is
+ * listed for the one that needs the fewest exams (MO-211 for Excel Expert, not for the combined one).
  * @param {object} input
  * @param {Map<string, PlanCert>} input.certs
  * @param {Set<string>} input.plan
@@ -410,20 +411,20 @@ export function chipState({ slug, group, certs, plan, held, hidden }) {
  * @returns {{ column: string, exams: { code: string, slug: string }[] }[]}
  */
 export function planExams({ certs, plan, order = [], columns = [] }) {
-  const seen = new Set();
-  const exams = [...plan]
+  const planned = [...plan]
     .filter((slug) => certs.has(slug))
-    .sort(byTierThenExam(certs))
-    .flatMap((slug) =>
-      certs
-        .get(slug)
-        .exams.filter((code) => !seen.has(code) && seen.add(code))
-        .map((code) => ({
-          code,
-          slug,
-          column: certs.get(slug).column ?? "",
-        })),
-    );
+    .sort(byTierThenExam(certs));
+  const needs = (slug) => certs.get(slug).exams.length;
+  const owner = new Map();
+  for (const slug of planned)
+    for (const code of certs.get(slug).exams)
+      if (!owner.has(code) || needs(slug) < needs(owner.get(code)))
+        owner.set(code, slug);
+  const exams = planned.flatMap((slug) =>
+    [...new Set(certs.get(slug).exams)]
+      .filter((code) => owner.get(code) === slug)
+      .map((code) => ({ code, slug, column: certs.get(slug).column ?? "" })),
+  );
   const rank = (code) => {
     const index = order.indexOf(code);
     return index === -1 ? Infinity : index;
@@ -498,10 +499,21 @@ export function orderWarnings({ certs, paths, plan, held }) {
   return warnings;
 }
 
-/** A date as the page writes it: YYYY-MM-DD, a real day. */
+/** The days a date field takes: a year that is only half typed (0002, 0020) is not a date yet. */
+export const FIRST_DATE = "2000-01-01";
+export const LAST_DATE = "2099-12-31";
+
+/**
+ * A date typed with a two-digit year, which a date field reads as the year 27, meant as 2027.
+ * @param {string} value
+ */
+export const fullYear = (value) => value.replace(/^00(?=\d{2}-)/, "20");
+
+/** A date as the page writes it: YYYY-MM-DD, a real day of this century. */
 export function cleanDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value))
     return "";
+  if (value < FIRST_DATE || value > LAST_DATE) return "";
   const day = new Date(`${value}T00:00:00Z`);
   return !Number.isNaN(day.getTime()) &&
     day.toISOString().slice(0, 10) === value
@@ -527,8 +539,6 @@ export function cleanTargets(value) {
 /**
  * The query of a share link for a plan: plan, hide, earned (certification slugs), order (exam codes)
  * and targets (CODE:YYYY-MM-DD). Only what is set, and the order and dates only with a plan.
- */
-/**
  * @param {{ plan: Set<string>, hide: Set<string>, held: Set<string>, order?: string[], targets?: Record<string, string> }} draft
  */
 export function planToParams({ plan, hide, held, order = [], targets = {} }) {
@@ -561,8 +571,8 @@ export const PLAN_PARAMS = [
 /**
  * A plan from a link: certification slugs (plan, hide, earned) and exam codes (exams for the plan, held
  * for what the visitor has, from the Certification Roadmap), plus the order and target dates. An
- * earned certification is not planned, and nothing planned or earned is hidden. `areas` (links from
- * before areas were hidden certifications) is returned for the page to turn into hidden ones.
+ * earned certification is not planned and a planned one is not hidden (an earned one may be). `areas` (links
+ * from before areas were hidden certifications) is returned for the page to turn into hidden ones.
  * @param {URLSearchParams} params
  * @param {Map<string, PlanCert>} certs
  */
@@ -579,9 +589,7 @@ export function planFromParams(params, certs) {
     ...certsForExams(codesOf("held"), certs),
   ]);
   for (const slug of held) plan.delete(slug);
-  const hide = new Set(
-    listOf("hide").filter((slug) => !plan.has(slug) && !held.has(slug)),
-  );
+  const hide = new Set(listOf("hide").filter((slug) => !plan.has(slug)));
   const targets = cleanTargets(
     Object.fromEntries(
       codesOf("targets").map((pair) => {
@@ -600,7 +608,23 @@ export function planFromParams(params, certs) {
   };
 }
 
-/** Over this many characters some apps cut a link off, so the page warns before copying it. */
+/**
+ * What a link opened, for the notice above the plan.
+ * @param {{ plan: Set<string>, hide: Set<string>, held: Set<string> }} draft
+ */
+export function linkNotice({ plan, held, hide }) {
+  const some = (count, words = "") =>
+    `${count}${words} certification${count === 1 ? "" : "s"}`;
+  if (!plan.size && !held.size && !hide.size)
+    return "This link names no certification of this poster, so yours has not changed.";
+  const parts = [];
+  if (plan.size) parts.push(some(plan.size, " planned"));
+  if (held.size)
+    parts.push(`${plan.size ? held.size : some(held.size)} you already have`);
+  if (!parts.length) parts.push(`${some(hide.size)} taken off it`);
+  return `This link opened a poster with ${parts.join(" and ")}.`;
+}
+
 /**
  * What the visitor's last change took away, for the notice with its Undo button; null for a change
  * that only adds (nothing to warn about, though Undo still reverses it).
@@ -669,6 +693,7 @@ export function planProgress({ certs, plan, held }) {
   return { earned, total, columns };
 }
 
+/** Over this many characters some apps cut a link off, so the page warns before copying it. */
 export const LONG_LINK = 2000;
 
 // --- Arrows ---------------------------------------------------------------------------------------
@@ -806,51 +831,61 @@ function gridRoute(simple, tileFrom, tileTo, blocks, avoid = []) {
   const egy = Math.round((ey - minY) / CELL);
   const inside = (gx, gy) => gx >= 0 && gy >= 0 && gx < cols && gy < rows;
   if (!inside(sgx, sgy) || !inside(egx, egy)) return null;
-  const moves = [
-    [1, 0],
-    [-1, 0],
-    [0, 1],
-    [0, -1],
-  ];
+  // The four directions of a state: right, left, down, up.
   const states = cols * rows * 4;
   const cost = new Float64Array(states).fill(Infinity);
   const back = new Int32Array(states).fill(-1);
-  const heap = [];
+  // The states still to look at, cheapest first: a binary heap in two plain arrays of numbers (a poster has half
+  // a million states, and an array for each entry made a big plan answer a click half a second late).
+  const values = [];
+  const nodes = [];
   const push = (value, state) => {
-    heap.push([value, state]);
-    let i = heap.length - 1;
+    let i = values.length;
+    values.push(value);
+    nodes.push(state);
     while (i > 0) {
       const parent = (i - 1) >> 1;
-      if (heap[parent][0] <= heap[i][0]) break;
-      [heap[parent], heap[i]] = [heap[i], heap[parent]];
+      if (values[parent] <= value) break;
+      values[i] = values[parent];
+      nodes[i] = nodes[parent];
       i = parent;
     }
+    values[i] = value;
+    nodes[i] = state;
   };
-  const pop = () => {
-    const top = heap[0];
-    const last = heap.pop();
-    if (heap.length) {
-      heap[0] = last;
-      let i = 0;
-      for (;;) {
-        const l = i * 2 + 1;
-        const r = l + 1;
-        let m = i;
-        if (l < heap.length && heap[l][0] < heap[m][0]) m = l;
-        if (r < heap.length && heap[r][0] < heap[m][0]) m = r;
-        if (m === i) break;
-        [heap[m], heap[i]] = [heap[i], heap[m]];
-        i = m;
+  // Takes the first entry off: the last one goes down from the top to its place.
+  const drop = () => {
+    const value = values.pop();
+    const state = nodes.pop();
+    const length = values.length;
+    if (!length) return;
+    let i = 0;
+    for (;;) {
+      const l = i * 2 + 1;
+      const r = l + 1;
+      let m = i;
+      let least = value;
+      if (l < length && values[l] < least) {
+        m = l;
+        least = values[l];
       }
+      if (r < length && values[r] < least) m = r;
+      if (m === i) break;
+      values[i] = values[m];
+      nodes[i] = nodes[m];
+      i = m;
     }
-    return top;
+    values[i] = value;
+    nodes[i] = state;
   };
   const startState = (sgy * cols + sgx) * 4 + outDir;
   cost[startState] = 0;
   push(0, startState);
   let goal = -1;
-  while (heap.length) {
-    const [value, state] = pop();
+  while (values.length) {
+    const value = values[0];
+    const state = nodes[0];
+    drop();
     if (value > cost[state]) continue;
     const dir = state & 3;
     const index = state >> 2;
@@ -861,12 +896,13 @@ function gridRoute(simple, tileFrom, tileTo, blocks, avoid = []) {
       break;
     }
     for (let next = 0; next < 4; next++) {
-      const nx = gx + moves[next][0];
-      const ny = gy + moves[next][1];
-      if (!inside(nx, ny) || blocked[ny * cols + nx]) continue;
-      const nextState = (ny * cols + nx) * 4 + next;
+      const nx = next === 0 ? gx + 1 : next === 1 ? gx - 1 : gx;
+      const ny = next === 2 ? gy + 1 : next === 3 ? gy - 1 : gy;
+      const cell = ny * cols + nx;
+      if (!inside(nx, ny) || blocked[cell]) continue;
+      const nextState = cell * 4 + next;
       const nextValue =
-        value + 1 + (next === dir ? 0 : TURN) + (near[ny * cols + nx] ? 6 : 0);
+        value + 1 + (next === dir ? 0 : TURN) + (near[cell] ? 6 : 0);
       if (nextValue < cost[nextState]) {
         cost[nextState] = nextValue;
         back[nextState] = state;
@@ -1171,6 +1207,21 @@ const fold = (line) => {
 };
 
 /**
+ * The words of a search, in lower case. An exam code is found however it is typed: "AZ104", "az1" on the way to
+ * it, and a code pasted with a typographic dash.
+ * @param {string} query
+ * @returns {string[]}
+ */
+export function searchWords(query) {
+  return query
+    .toLowerCase()
+    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .replace(/\b([a-z]{2})(\d{1,3})\b/g, "$1-$2")
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+/**
  * How well a certification that matches the search answers it, best first: 0 its exam code or whole name,
  * 1 every word in its name, 2 every word in its name or exam codes, 3 only in what else it is found by (its
  * exam titles, job roles, products or partner designations).
@@ -1178,12 +1229,12 @@ const fold = (line) => {
  * @param {{ name: string, exams: string[] } | undefined} cert
  */
 export function searchRank(query, cert) {
-  const text = query.trim().toLowerCase();
-  if (!text || !cert) return 3;
+  const words = searchWords(query);
+  if (!words.length || !cert) return 3;
+  const text = words.join(" ");
   const name = cert.name.toLowerCase();
   const codes = cert.exams.map((code) => code.toLowerCase());
   if (name === text || codes.includes(text)) return 0;
-  const words = text.split(/\s+/);
   if (words.every((word) => name.includes(word))) return 1;
   const own = [name, ...codes].join(" ");
   return words.every((word) => own.includes(word)) ? 2 : 3;

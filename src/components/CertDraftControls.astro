@@ -1,7 +1,8 @@
 ---
 // The draft-mode buttons of one certification on the certification poster (CertificationPoster.astro):
 // add it to the plan, mark it as already earned, take it off the poster. The poster's script handles
-// them through their data attributes, on the poster tiles and in the list shown on small screens.
+// them through their data attributes, on the poster tiles and in the list shown on small screens. Each
+// button's name starts with the words it shows there, so it can be pressed by saying them.
 import { Icon } from "astro-icon/components";
 
 interface Props {
@@ -15,7 +16,7 @@ const { name } = Astro.props;
     type="button"
     data-draft-plan
     aria-pressed="false"
-    aria-label={`Add ${name} to my plan`}
+    aria-label={`Plan ${name}`}
     title="Add to my plan"
   >
     <Icon name="ph:flag-fill" class="size-3" aria-hidden="true" />
@@ -27,7 +28,7 @@ const { name } = Astro.props;
     type="button"
     data-draft-held
     aria-pressed="false"
-    aria-label={`I have ${name}`}
+    aria-label={`I have it: ${name}`}
     title="I have this certification"
   >
     <Icon name="ph:seal-check-fill" class="size-3" aria-hidden="true" />
@@ -38,8 +39,7 @@ const { name } = Astro.props;
   <button
     type="button"
     data-draft-hide
-    aria-pressed="false"
-    aria-label={`Take ${name} off the poster`}
+    aria-label={`Hide ${name}`}
     title="Take off the poster"
   >
     <Icon

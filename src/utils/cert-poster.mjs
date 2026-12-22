@@ -350,6 +350,8 @@ export function buildCertPoster({
     const area = [...count].reduce((best, entry) =>
       entry[1] > best[1] ? entry : best,
     )[0];
+    // Every exam retired: the certification can no longer be earned this way.
+    const retired = exams.every((exam) => exam.status === "RETIRED");
     certifications.push({
       slug: cert.slug,
       title: cert.title,
@@ -363,11 +365,11 @@ export function buildCertPoster({
       beta: cert.beta === true,
       learnUrl: `https://learn.microsoft.com/credentials/certifications/${cert.slug}/${TRACKING}`,
       note: overlay.notes?.[cert.slug] ?? null,
-      focus: overlay.focus?.[cert.slug] ?? null,
+      // What to prepare for, so nothing for a certification nobody can plan any more.
+      focus: retired ? null : (overlay.focus?.[cert.slug] ?? null),
       exams,
       earlierExams: [],
-      // Every exam retired: the certification can no longer be earned this way.
-      retired: exams.every((exam) => exam.status === "RETIRED"),
+      retired,
       retirementDate: retiredCerts.get(cert.slug)?.date ?? null,
       prerequisites: [],
       requirement: null,
