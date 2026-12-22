@@ -102,12 +102,15 @@ export function parseArgs(args) {
       const names = value.split(",").filter(Boolean);
       if (arg === "--only") options.only = names;
       else options.skip.push(...names);
-    } else throw new Error(`unknown argument ${arg}`);
+    } else
+      throw new Error(
+        `unknown argument ${arg} (use --only <steps>, --skip <steps> or --list)`,
+      );
   }
   return options;
 }
 
-/** The steps the options keep; an unknown step name is an error. */
+/** The steps the options keep; an unknown step name is an error, and so is keeping none. */
 export function selectSteps(steps, { only, skip }) {
   const known = new Set(steps.map((step) => step.name));
   for (const name of [...(only ?? []), ...skip]) {
@@ -117,10 +120,12 @@ export function selectSteps(steps, { only, skip }) {
       );
     }
   }
-  return steps.filter(
+  const kept = steps.filter(
     (step) =>
       (only === null || only.includes(step.name)) && !skip.includes(step.name),
   );
+  if (kept.length === 0) throw new Error("no step is left to run");
+  return kept;
 }
 
 /** Runs one step in the shell, its output to `logFile`: { code, ms }. */

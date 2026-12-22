@@ -875,30 +875,25 @@ async function mapPool(
  * its credential type other than "certification" (role-based, fundamentals,
  * specialty, business, mos), `levels` its levels (beginner, intermediate,
  * advanced) and `roles` the job roles it is for, by their display names.
- * Read by the certification poster of the site, not by the monitor's alerts.
+ * Read by the certification poster of the site, not by the monitor's alerts, so
+ * whatever is not a list of texts counts as missing (mergeTracker then keeps what
+ * was known).
  */
 export function certificationKind(item) {
-  const types = Array.isArray(item?.credential_types)
-    ? item.credential_types
-    : [];
-  const type =
-    types
-      .map((value) => collapse(value).toLowerCase())
-      .find((value) => value && value !== "certification") ?? "";
-  const levels = sortedStrings(
-    (Array.isArray(item?.levels) ? item.levels : []).map((value) =>
-      collapse(value).toLowerCase(),
-    ),
-  ).filter(Boolean);
-  const roles = sortedStrings(
-    (item?.display_roles?.length
-      ? item.display_roles
-      : Array.isArray(item?.roles)
-        ? item.roles
-        : []
-    ).map(collapse),
-  ).filter(Boolean);
-  return { type, levels, roles };
+  const texts = (list) =>
+    (Array.isArray(list) ? list : [])
+      .filter((value) => typeof value === "string")
+      .map(collapse)
+      .filter(Boolean);
+  const lower = (list) => texts(list).map((value) => value.toLowerCase());
+  const named = texts(item?.display_roles);
+  return {
+    type:
+      lower(item?.credential_types).find((type) => type !== "certification") ??
+      "",
+    levels: sortedStrings(lower(item?.levels)),
+    roles: sortedStrings(named.length ? named : texts(item?.roles)),
+  };
 }
 
 export function parseListing(results) {

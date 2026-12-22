@@ -245,6 +245,24 @@ test("a certification records its type, levels and roles as the listing files th
     { type: "mos", levels: ["advanced"], roles: ["business-user"] },
   );
   assert.deepEqual(certificationKind({}), { type: "", levels: [], roles: [] });
+  // A listing in another shape counts as one without them: no crash, and no "[object Object]" on the poster.
+  for (const odd of [
+    null,
+    "Administrator",
+    3,
+    {},
+    [{ name: "Admin" }, null, 3],
+  ])
+    assert.deepEqual(
+      certificationKind({
+        credential_types: odd,
+        levels: odd,
+        display_roles: odd,
+        roles: ["administrator"],
+      }),
+      { type: "", levels: [], roles: ["administrator"] },
+      JSON.stringify(odd),
+    );
 });
 
 test("the listing keeps certifications and standalone exams and ignores the rest", () => {

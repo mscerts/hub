@@ -94,7 +94,7 @@ test("a linter that is not installed is skipped and says so", () => {
   );
 });
 
-test("--only and --skip choose steps, and an unknown name is an error", () => {
+test("--only and --skip choose steps, and an unknown name or nothing left is an error", () => {
   const steps = stepsFor(scripts, { has: installed });
   assert.deepEqual(
     selectSteps(steps, parseArgs(["--only", "tests,format"])).map(
@@ -111,6 +111,16 @@ test("--only and --skip choose steps, and an unknown name is an error", () => {
     () => selectSteps(steps, parseArgs(["--only", "deploy"])),
     /unknown step "deploy"/,
   );
+  // Nothing checked must not look like everything passed.
+  for (const args of [
+    ["--only", "lint", "--skip", "lint"],
+    ["--only", ","],
+  ])
+    assert.throws(
+      () => selectSteps(steps, parseArgs(args)),
+      /no step is left to run/,
+      args.join(" "),
+    );
   assert.throws(() => parseArgs(["--only"]), /needs a comma-separated list/);
   assert.throws(() => parseArgs(["--fast"]), /unknown argument/);
   assert.equal(parseArgs(["--list"]).list, true);
