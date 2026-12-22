@@ -93,7 +93,10 @@ function buildExamItems(area: keyof typeof examStatuses): DocsSidebarItem[] {
 const guideItems: DocsSidebarItem[] = [
   { label: "Introduction", href: docsPath("guide/introduction") },
   { label: "Overview", href: docsPath("guide/overview") },
-  { label: "Certification Poster", href: docsPath("guide/certification-poster") },
+  {
+    label: "Certification Poster",
+    href: docsPath("guide/certification-poster"),
+  },
   { label: "Certification Roadmap", href: docsPath("guide/roadmap") },
   { label: "Scheduling an Exam", href: docsPath("guide/schedulingexam") },
   { label: "Exam Accommodations", href: docsPath("guide/exam-accommodations") },
@@ -301,6 +304,18 @@ function indexSidebarIcons(
 
 indexSidebarIcons(docsSidebar);
 
+/** The app of a Microsoft Office Specialist exam, by the first digit of its number: 1 Word, 2 Excel, 3 PowerPoint. */
+const officeAppIcons: Record<string, string> = {
+  "mo-1": "simple-icons:microsoftword",
+  "mo-2": "simple-icons:microsoftexcel",
+  "mo-3": "simple-icons:microsoftpowerpoint",
+};
+
 export function sidebarIconForHref(href: string): string | undefined {
-  return sidebarIconByHref.get(sidebarPath(href));
+  const path = sidebarPath(href);
+  const officeApp = /\/office\/(mo-\d)\d\d\/?$/i.exec(path)?.[1];
+  return (
+    (officeApp && officeAppIcons[officeApp.toLowerCase()]) ??
+    sidebarIconByHref.get(path)
+  );
 }
