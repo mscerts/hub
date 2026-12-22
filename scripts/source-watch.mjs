@@ -1724,7 +1724,8 @@ export function durationText(ms) {
 
 /**
  * Reads every source in order, one at a time, `fetchDelayMs` apart. The deadline
- * (`runDeadlineMs` since `startedAt`) is checked before each source starts: once it
+ * (`runDeadlineMs` since `startedAt`) is checked before each source after the first,
+ * which is always requested (a pause of a loaded machine must not skip them all): once it
  * has passed, the remaining sources are not requested and come back as a failed read
  * ({ ok: false, kind: "fetch", skipped: true }), which keeps their record and counts
  * as a failure for the day. Without this a handful of hosts that hang (each costs
@@ -1740,7 +1741,7 @@ export async function readAllSources(
   const begin = startedAt ?? now();
   const reads = [];
   for (let i = 0; i < watch.length; i++) {
-    if (now() - begin > cfg.runDeadlineMs) {
+    if (i > 0 && now() - begin > cfg.runDeadlineMs) {
       reads.push({
         ok: false,
         kind: "fetch",

@@ -2977,6 +2977,30 @@ test("end to end: a host that is too slow cuts the run off at its deadline, noth
   }
 });
 
+test("the first source is always requested, even when the deadline passes before it starts", async () => {
+  // every look at the clock is past the deadline, as after a pause of a loaded runner
+  let clock = 0;
+  const asked = [];
+  const reads = await readAllSources(
+    { runDeadlineMs: 1, fetchDelayMs: 0 },
+    ["a", "b", "c"],
+    {
+      startedAt: 0,
+      now: () => (clock += 50),
+      wait: async () => {},
+      read: async (_cfg, source) => {
+        asked.push(source);
+        return { ok: true };
+      },
+    },
+  );
+  assert.deepEqual(asked, ["a"]);
+  assert.deepEqual(
+    reads.map((read) => Boolean(read.skipped)),
+    [false, true, true],
+  );
+});
+
 test("end to end: the deadline counts from the first request, so slow setup never cuts off the first source", async () => {
   const world = await makeWorld();
   try {
