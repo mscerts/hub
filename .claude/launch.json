@@ -4,36 +4,14 @@
     {
       "name": "hub-dev",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": [
-        "dev"
-      ],
+      "runtimeArgs": ["dev"],
       "port": 4321
     },
     {
       "name": "hub-preview",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": [
-        "exec",
-        "astro",
-        "preview",
-        "--port",
-        "4323"
-      ],
+      "runtimeArgs": ["exec", "astro", "preview", "--port", "4323"],
       "port": 4323
-    },
-    {
-      "name": "landing-beta-ga",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": [
-        "-C",
-        "../hub-1-landing-beta-ga",
-        "exec",
-        "astro",
-        "dev",
-        "--port",
-        "4341"
-      ],
-      "port": 4341
     }
   ]
 }
