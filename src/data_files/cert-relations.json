@@ -173,7 +173,7 @@
       "from": "azure-fundamentals",
       "to": "azure-for-sap-workloads-specialty",
       "level": 5,
-      "interest": "",
+      "interest": "SAP on Azure",
       "text": "AZ-120 is Azure for SAP workloads: planning, migrating and operating an SAP landscape on Azure.",
       "after": ["AZ-104"],
       "caution": "firm",
@@ -528,7 +528,7 @@
       "from": "ai-services-administrator-associate",
       "to": "modern-desktop",
       "level": 2,
-      "interest": "",
+      "interest": "device management with Intune / administering the Microsoft 365 tenant",
       "text": "AB-650 and MD-102 are the two main administration exams of Microsoft 365. Their skills overlap very little (AB-650 barely touches devices), but they administer the same tenant from two sides: AB-650 the tenant-wide administration of Microsoft 365, users, groups, licensing, governance and AI services, and MD-102 the devices and apps that people use it on with Intune. MD-102's guide expects you to work with Microsoft 365 administrators, so a tenant administrator who goes on to MD-102 learns the endpoint side, and an endpoint administrator who takes AB-650 learns the tenant behind it.",
       "mutual": true
     },
@@ -537,7 +537,7 @@
       "from": "ai-services-administrator-associate",
       "to": "m365-teams-administrator-associate",
       "level": 2,
-      "interest": "",
+      "interest": "Teams administration / administering the Microsoft 365 tenant",
       "text": "AB-650 and MS-700 share real ground: AB-650 has skills on creating and managing teams in Microsoft Teams, Copilot settings in Teams meetings, SharePoint sites, Microsoft 365 groups, guest users and external access, and licensing, and MS-700 goes deep into the same things for Teams (Microsoft 365 group creation, expiration and naming policies, guest access, external sharing and licensing for each Teams feature). A tenant administrator goes on to Teams in depth, and a Teams administrator takes AB-650 to learn the tenant that Teams runs in.",
       "mutual": true
     },
@@ -799,7 +799,7 @@
       "from": "fabric-analytics-engineer-associate",
       "to": "implementing-data-engineering-solutions-using-azure-databricks",
       "level": 5,
-      "interest": "",
+      "interest": "data engineering on Azure Databricks / analytics in Microsoft Fabric",
       "text": "DP-600 and DP-750 share the same kind of data work but not the platform: DP-600 is analytics engineering on Microsoft Fabric and DP-750 is data engineering on Azure Databricks, so it only suits someone who works with both analytics and Databricks.",
       "mutual": true
     },
@@ -851,7 +851,7 @@
       "from": "implementing-data-engineering-solutions-using-azure-databricks",
       "to": "operationalizing-machine-learning-and-generative-ai-solutions",
       "level": 5,
-      "interest": "",
+      "interest": "AI operations",
       "text": "DP-750 covers data engineering on Azure Databricks, and AI-300 covers machine learning and generative AI operations on Azure, so it only suits a data engineer who is moving toward running machine learning and AI workloads; it is not a natural next step after DP-750 itself."
     },
     {
@@ -868,7 +868,7 @@
       "from": "azure-database-administrator-associate",
       "to": "developing-ai-enabled-database-solutions",
       "level": 1,
-      "interest": "",
+      "interest": "SQL database development / Azure SQL administration",
       "text": "DP-800 is the next recommended step after DP-300, and the two go together in either order. They are two sides of the same SQL platforms (SQL Server, Azure SQL and SQL databases in Microsoft Fabric): DP-300 administers a database from the outside, with deployment, migration, security, monitoring, high availability and backup and restore, while DP-800 works from the inside of the database, designing and writing it with tables and programmability objects, advanced T-SQL, JSON and graph data, CI/CD with SQL Database Projects, and AI features such as embeddings, vector search and RAG. A database administrator who passed DP-300 gets the developer's view of the same databases with DP-800, and a SQL developer from DP-800 gets the operations view with DP-300. The two share security, query performance and automation topics, so one makes the other easier.",
       "mutual": true,
       "rank": 1
@@ -1282,7 +1282,7 @@
       "from": "ai-business-professional",
       "to": "power-platform-fundamentals",
       "level": 5,
-      "interest": "",
+      "interest": "low-code apps and automation",
       "text": "AB-730 uses Copilot and agents in daily work; PL-900 describes the Power Platform, where business users build apps, flows and agents themselves. It only suits a Copilot user who wants to start building, and it is a move across to another area, not a next step."
     },
     {
