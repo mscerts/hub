@@ -1445,7 +1445,6 @@ test("the poster opens in a simple view, with the planning controls behind advan
   for (const marker of [
     "data-filters-toggle",
     "data-filters",
-    "data-draft-toggle",
     "data-poster-explain",
     "data-poster-about",
     "data-draft-copy",
@@ -1466,6 +1465,7 @@ test("the poster opens in a simple view, with the planning controls behind advan
     'data-download="pdf"',
     'data-download="png"',
     'data-download="html"',
+    "data-draft-toggle",
     "data-draft-reset",
     "data-draft-exams",
   ])
@@ -1474,6 +1474,8 @@ test("the poster opens in a simple view, with the planning controls behind advan
     markup,
     /\.cert-poster-wrap:not\(\.is-advanced\) \[data-advanced\]/,
   );
+  // planned and earned can be marked in both; taking a certification off the poster is advanced
+  assert.match(markup, /:not\(\.is-advanced\) :global\(\[data-draft-hide\]\)/);
 });
 
 test("the PNG is tried at twice the size, then at one a phone can make", () => {

@@ -852,7 +852,7 @@ function setUpPoster(root: HTMLElement) {
     // Storage blocked: the path and the next steps are shown.
   }
   // The simple view (the default) shows the poster, the search and the download; advanced mode adds the
-  // filters, editing and everything about a plan but its list of exams. Kept in the browser.
+  // filters, hiding, next steps, dates and the rest of the planning tools. Kept in the browser.
   const ADVANCED_STORE = "msfthub.certPoster.advanced";
   let advanced = false;
   try {
@@ -2197,7 +2197,7 @@ function setUpPoster(root: HTMLElement) {
       planOnly.checked = false;
     }
     restoreExplanations();
-    setEditing(on && editing);
+    setEditing(editing);
     fit();
   };
   showAdvanced();
@@ -2219,9 +2219,10 @@ function setUpPoster(root: HTMLElement) {
   let refit: (() => void) | null = null;
   const areasBox = draftPanel.querySelector<HTMLElement>("[data-draft-areas]");
   const applyAreas = () => {
-    // The checklist shows while editing, or while an area is off so it can come back.
+    // The checklist shows while editing, or while an area is off so it can come back (advanced mode;
+    // in the simple view what was hidden stays hidden while editing).
     const gone = new Set(
-      editing ? [] : [...knownAreas].filter((id) => areaGone(id)),
+      editing && advanced ? [] : [...knownAreas].filter((id) => areaGone(id)),
     );
     const anyOff = [...knownAreas].some((id) => areaOff(id));
     if (areasBox) areasBox.hidden = !editing && !anyOff;
@@ -2488,7 +2489,7 @@ function setUpPoster(root: HTMLElement) {
           !retiring.checked &&
           !draft.plan.has(slug) &&
           !draft.held.has(slug)) ||
-        (draft.hide.has(slug) && !editing);
+        (draft.hide.has(slug) && !(editing && advanced));
       element.classList.toggle("is-removed", draft.hide.has(slug));
       element.classList.toggle("is-planned", draft.plan.has(slug));
       element.classList.toggle("is-earned", draft.held.has(slug));

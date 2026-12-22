@@ -537,7 +537,6 @@ const fillersOf = (rowId: string, rowIndex: number) =>
       type="button"
       class="border-border bg-background hover:border-border-strong inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium"
       data-draft-toggle
-      data-advanced
       aria-pressed="false"
     >
       <Icon name="ph:pencil-simple" class="size-4" aria-hidden="true" />
@@ -710,7 +709,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
       class="cert-advanced-toggle border-border bg-background hover:border-border-strong inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium"
       data-advanced-toggle
       aria-pressed="false"
-      title="Filters, your own plan, next steps, target dates and more download options"
+      title="Filters, next steps, target dates, hiding certifications and more download options"
     >
       <Icon name="ph:sliders-horizontal" class="size-4" aria-hidden="true" />
       Advanced mode
@@ -753,8 +752,20 @@ const fillersOf = (rowId: string, rowIndex: number) =>
           data-draft-help
           data-simple
         >
-          Your plan, saved in this browser. To change it or see what comes next,
-          turn on{" "}
+          Choose Edit my poster, then select{" "}
+          <Icon
+            name="ph:flag-fill"
+            class="inline size-3.5 align-[-2px]"
+            aria-label="the flag"
+          />{" "}
+          on a certification to plan it or{" "}
+          <Icon
+            name="ph:seal-check-fill"
+            class="inline size-3.5 align-[-2px]"
+            aria-label="the check"
+          />{" "}
+          if you already have it. Your choices are saved in this browser. For
+          what comes next and target dates, turn on{" "}
           <button type="button" class="underline" data-advanced-on>
             advanced mode
           </button>
@@ -3408,6 +3419,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
      the plan's list loses its order buttons and target dates. */
   .cert-poster-wrap:not(.is-advanced) [data-advanced],
   .cert-poster-wrap.is-advanced [data-simple],
+  .cert-poster-wrap:not(.is-advanced) :global([data-draft-hide]),
   .cert-poster-wrap:not(.is-advanced) :global(.cert-plan-grip),
   .cert-poster-wrap:not(.is-advanced) :global(.cert-plan-move),
   .cert-poster-wrap:not(.is-advanced) :global(.cert-plan-date) {
