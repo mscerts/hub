@@ -71,10 +71,42 @@ export const retiringUnlessReplaced = (certs, slug, inPlan) => {
   );
 };
 
+/**
+ * A Fundamentals certification the visitor has outgrown, as the roadmap's isRedundantFundamentals has it:
+ * they hold it and also hold a role-based certification it leads to (AZ-900 with AZ-104), so its own next
+ * steps no longer count; AZ-104's do. A Business certification is not such a step.
+ * @param {Map<string, PlanCert>} certs
+ * @param {Record<string, NextGroup[]>} nextSteps
+ * @param {Set<string>} held
+ * @param {string} slug
+ */
+export const outgrownFundamentals = (certs, nextSteps, held, slug) =>
+  held.has(slug) &&
+  certs.get(slug)?.tier === "fundamentals" &&
+  (nextSteps[slug] ?? []).some((group) =>
+    group.slugs.some(
+      (step) =>
+        held.has(step) &&
+        !["fundamentals", "business"].includes(certs.get(step)?.tier),
+    ),
+  );
+
 /** @param {Map<string, PlanCert>} certs */
 export const levelOf = (certs, slug) => LEVEL[certs.get(slug)?.tier] ?? 1;
 
 const tierRank = (certs, slug) => TIER_ORDER.indexOf(certs.get(slug)?.tier);
+
+/**
+ * Fundamentals to Expert, and by first exam code within a tier: an order that does not depend on how a
+ * set of certifications was put together (a link, the browser's storage and Undo each rebuild it).
+ * @param {Map<string, PlanCert>} certs
+ */
+const byTierThenExam = (certs) => {
+  const firstExam = (slug) => certs.get(slug)?.exams[0] ?? slug;
+  return (a, b) =>
+    tierRank(certs, a) - tierRank(certs, b) ||
+    firstExam(a).localeCompare(firstExam(b));
+};
 
 /** An exam code as the page and its links write it ("AZ-104"). */
 const EXAM_CODE = /^[A-Z]{2,3}-\d{3,4}$/;
@@ -130,16 +162,18 @@ export function planPath({ certs, nextSteps, plan, held, shown = () => true }) {
     !certs.get(slug).retired &&
     shown(slug) &&
     !(!inPlan(slug) && retiringUnlessReplaced(certs, slug, inPlan));
-  // What the visitor holds first, then the plan from Fundamentals to Expert.
+  // What the visitor holds first, then the plan, each from Fundamentals to Expert, so the sections
+  // do not depend on the order the sets were put together in (AZ-900 before AZ-104, whatever Undo or
+  // a link did).
   const seeds = [
-    ...[...held].filter(visible),
-    ...[...plan]
-      .filter(visible)
-      .sort((a, b) => tierRank(certs, a) - tierRank(certs, b)),
+    ...[...held].filter(visible).sort(byTierThenExam(certs)),
+    ...[...plan].filter(visible).sort(byTierThenExam(certs)),
   ];
+  // An outgrown Fundamentals certification stays on the path but adds no next steps of its own.
+  const outgrown = (slug) => outgrownFundamentals(certs, nextSteps, held, slug);
   const candidates = [];
   for (const seed of seeds)
-    for (const group of nextSteps[seed] ?? [])
+    for (const group of outgrown(seed) ? [] : (nextSteps[seed] ?? []))
       for (const slug of group.slugs) {
         if (slug === seed || !visible(slug)) continue;
         candidates.push({
@@ -175,7 +209,7 @@ export function planPath({ certs, nextSteps, plan, held, shown = () => true }) {
   for (const sources of stacks) {
     const merged = [];
     for (const source of sources)
-      for (const group of nextSteps[source] ?? []) {
+      for (const group of outgrown(source) ? [] : (nextSteps[source] ?? [])) {
         const same = merged.find((stage) => stage.label === group.label);
         if (!same) {
           merged.push({
@@ -377,7 +411,7 @@ export function planExams({ certs, plan, order = [], columns = [] }) {
   const seen = new Set();
   const exams = [...plan]
     .filter((slug) => certs.has(slug))
-    .sort((a, b) => tierRank(certs, a) - tierRank(certs, b))
+    .sort(byTierThenExam(certs))
     .flatMap((slug) =>
       certs
         .get(slug)
@@ -1213,7 +1247,9 @@ export function planTree({ certs, nextSteps, plan, held, sections }) {
   /** @type {Map<string, { node: string, group: NextGroup }[]>} */
   const leads = new Map();
   for (const node of order)
-    for (const group of nextSteps[node] ?? [])
+    for (const group of outgrownFundamentals(certs, nextSteps, held, node)
+      ? []
+      : (nextSteps[node] ?? []))
       for (const slug of group.slugs)
         if (usable(slug)) {
           if (!leads.has(slug)) leads.set(slug, []);
@@ -1263,7 +1299,19 @@ export function planTree({ certs, nextSteps, plan, held, sections }) {
   /** @type {Map<string, { slug: string, group: NextGroup, needs: string[] }[]>} */
   const hung = new Map(order.map((node) => [node, []]));
   const steps = [...leads.keys()];
-  const needed = new Set(steps.flatMap(needsOf));
+  // A step moves into the chain of a step it is a prerequisite of only when that step is ranked at
+  // least as high: a stretch step (level 5, AB-100 after PL-900) never swallows the next step that
+  // leads to it (AB-410, level 1), which stays a step of its own as in the mega diagram.
+  const bestLevel = (slug) =>
+    Math.min(...(leads.get(slug) ?? []).map((entry) => entry.group.level ?? 9));
+  const needed = new Set(
+    steps.flatMap((slug) =>
+      needsOf(slug).filter(
+        (p) => !leads.has(p) || bestLevel(p) >= bestLevel(slug),
+      ),
+    ),
+  );
+  const alone = (slug) => leads.has(slug) && !needed.has(slug);
   const track = (node) =>
     sections.findIndex((section) => section.sources.includes(node));
   for (const slug of steps) {
@@ -1294,7 +1342,13 @@ export function planTree({ certs, nextSteps, plan, held, sections }) {
           ),
           group: listers[0].group,
         });
-      const needs = needsOf(slug).filter((p) => !inPlan(p));
+      const missing = needsOf(slug).filter((p) => !inPlan(p));
+      // One of a few alternatives is enough: when one of them is already a step of its own, none is
+      // drawn in this step's chain.
+      const needs =
+        !certs.get(slug).prerequisitesAll && missing.some(alone)
+          ? []
+          : missing.filter((p) => !alone(p));
       const level = Math.min(
         levelOf(certs, slug),
         ...needs.map((p) => levelOf(certs, p)),

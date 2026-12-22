@@ -66,7 +66,9 @@ function stepAdvice(file, rel, forward, from, to, bySlug, slugOfExam) {
       after = pre.map(codeOf).filter(Boolean);
       any = true;
       firm = true;
-      advice = file.rules?.expert?.text;
+      advice = [file.rules?.expert?.text, file.rules?.expert?.exception]
+        .filter(Boolean)
+        .join(" ");
     }
   }
   if (after === null) {
@@ -107,8 +109,8 @@ function stepAdvice(file, rel, forward, from, to, bySlug, slugOfExam) {
 /**
  * Every step out of each certification, both directions of a two-way relationship included (the way back
  * at its `reverseLevel` when it has one), without steps into a retired, retiring or combined certification.
- * Level 5 steps are kept only for a certification that has no step at levels 1 to 4 ("suggested only when
- * nothing higher exists"). Each list is ordered by level, then by `rank` (which counts both ways of a two-way
+ * Every level is kept, as the mega diagram shows it (the pages fold levels 3 to 5 behind "More options").
+ * Each list is ordered by level, then by `rank` (which counts both ways of a two-way
  * relationship, as in the mega diagram), then as written in the file. A step carries `first` when something
  * should be taken before it (stepAdvice).
  * @param {{ relations?: { from: string, to: string, level: number, reverseLevel?: number, mutual?: boolean, interest?: string, text: string, rank?: number, unreviewed?: boolean }[] }} file
@@ -157,10 +159,7 @@ export function relationSteps(file, certifications) {
       add(rel.to, rel.from, rel.reverseLevel ?? rel.level, rel, false);
   }
   for (const [slug, steps] of out) {
-    const kept = steps.some((step) => step.level < 5)
-      ? steps.filter((step) => step.level < 5)
-      : steps;
-    kept.sort(
+    steps.sort(
       (a, b) =>
         a.level - b.level ||
         (a.rank ?? 999) - (b.rank ?? 999) ||
@@ -168,7 +167,7 @@ export function relationSteps(file, certifications) {
     );
     out.set(
       slug,
-      kept.map(({ order: _order, ...step }) => step),
+      steps.map(({ order: _order, ...step }) => step),
     );
   }
   return out;

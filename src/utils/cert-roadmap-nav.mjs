@@ -288,6 +288,9 @@ export function mergeResultSpecs(
   const rawItems = [];
   /** @type {Map<string, Set<string>>} */
   const rolesByCode = new Map();
+  // the exams a hand-written result (one without levels) recommends: no level of a held entry overrides that
+  /** @type {Set<string>} */
+  const chosenStart = new Set();
   const links = [];
   const seenHrefs = new Set();
   const jumps = [];
@@ -325,6 +328,7 @@ export function mergeResultSpecs(
     for (const exam of allowedExams) {
       if (!rolesByCode.has(exam.code)) rolesByCode.set(exam.code, new Set());
       rolesByCode.get(exam.code)?.add(exam.role);
+      if (exam.role === "start" && !exam.level) chosenStart.add(exam.code);
     }
     if (spec.link && !seenHrefs.has(spec.link.href)) {
       seenHrefs.add(spec.link.href);
@@ -355,7 +359,7 @@ export function mergeResultSpecs(
     code,
     ...(levels.has(code) ? { level: levels.get(code) } : {}),
     role:
-      anyDirect && levels.has(code)
+      anyDirect && levels.has(code) && !chosenStart.has(code)
         ? levels.get(code) <= 2
           ? "start"
           : "optional"

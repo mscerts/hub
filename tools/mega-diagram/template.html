@@ -135,9 +135,13 @@ const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const byId = new Map(M.nodes.map((n) => [n.id, n]));
 // A connection can say what is recommended first. It stays a connection (you can go straight there), it is just advised against.
-const afterNames = (e) => (e.after ?? []).map((s) => byId.get(s)?.exams.join("/") || byId.get(s)?.name || s).join(e.afterAny ? " or " : " and ");
 const longDate = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-const adviceLine = (e) => (e.retiring ? (M.rules?.retiring?.text ?? "").replace("{date}", longDate(e.retiring.date)).replace("{replacement}", e.retiring.replacement ?? "its replacement") : !e.after?.length ? "" : e.caution === "firm" ? (e.advice ? `Take ${afterNames(e)} first. ${e.advice}` : `Take ${afterNames(e)} first. ${M.rules?.expert?.text ?? ""} ${M.rules?.expert?.exception ?? ""}`.trim()) : `Possible directly, but recommended to take ${afterNames(e)} first.`);
+// The advice of each way of a line (adviceFwd from -> to, adviceBack the way back of a two-way line) is worked out in
+// build-model.mjs by the roadmap's own code (relationSteps), so the two never disagree. A retiring target only forward.
+const adviceOf = (e, fwd = true) => (fwd ? e.adviceFwd : e.adviceBack) ?? null;
+const adviceLine = (e, fwd = true) => (fwd && e.retiring ? (M.rules?.retiring?.text ?? "").replace("{date}", longDate(e.retiring.date)).replace("{replacement}", e.retiring.replacement ?? "its replacement") : adviceOf(e, fwd)?.text ?? "");
+// The interest of each way: "A / B" is A forward and B on the way back (interestFor in src/utils/cert-relations.mjs).
+const interestOf = (e, fwd = true) => (fwd ? e.interestFwd : e.interestBack) ?? "";
 const nodeOfExam = new Map();
 for (const n of M.nodes) for (const c of [...n.exams, ...n.earlierExams]) if (!nodeOfExam.has(c) || n.kind === "cert") nodeOfExam.set(c, n.id);
 const TIER_COLOR = { fundamentals: "var(--fundamentals)", associate: "var(--associate)", expert: "var(--expert)", specialty: "var(--specialty)", business: "var(--business)" };
@@ -378,10 +382,11 @@ for (const e of edges) {
   e.el = g;
   hit.addEventListener("pointerenter", (ev) => {
     const A = byId.get(e.from), B = byId.get(e.to);
-    tip.innerHTML = `<b>${esc(A.name)} → ${esc(B.name)}</b><small>${esc(EDGE[e.type].name)}${e.interest ? " · interest: " + esc(e.interest) : ""}${e.mutual ? " · two-way" : ""}${e.via ? " · " + esc(e.via) : ""}${e.weight ? " · " + e.weight + " shared pages" : ""}</small>` +
+    tip.innerHTML = `<b>${esc(A.name)} → ${esc(B.name)}</b><small>${esc(EDGE[e.type].name)}${interestOf(e) ? " · interest: " + esc(interestOf(e)) : ""}${e.mutual && interestOf(e, false) && interestOf(e, false) !== interestOf(e) ? "; the other way: " + esc(interestOf(e, false)) : ""}${e.mutual ? " · two-way" : ""}${e.via ? " · " + esc(e.via) : ""}${e.weight ? " · " + e.weight + " shared pages" : ""}</small>` +
       (e.context ? `<div style="margin:4px 0;font-weight:650">${esc(e.context)}</div>` : "") +
       (e.retiring || !e.level ? "" : `<div class="muted"><b>${esc(levelName(e))}</b>${e.reverseLevel && e.reverseLevel !== e.level ? `; the other way, from ${esc(B.name)}: <b>${esc(levelName(e, e.reverseLevel))}</b>` : ""}${e.levelSeed || e.unreviewed ? " (unreviewed)" : ""}. ${esc(levelMeaning(e))}</div>`) +
       (adviceLine(e) ? `<div style="color:${e.retiring ? "#f87171" : "#fbbf24"};margin:3px 0">${esc(adviceLine(e))}</div>` : "") +
+      (e.mutual && adviceLine(e, false) ? `<div style="color:#fbbf24;margin:3px 0">The other way, from ${esc(B.name)}: ${esc(adviceLine(e, false))}</div>` : "") +
       (e.review ? `<div class="muted" style="color:#fbbf24">To review: ${esc(e.review)}.</div>` : "") +
       [...new Set(e.labels)].map((l) => `<div>${esc(l)}</div>`).join("") + [...new Set(e.summaries)].map((s) => `<div class="muted" style="margin-top:4px">${esc(s.replace(/:\s*$/, "."))}</div>`).join("");
     tip.style.display = "block"; move(ev); highlightEdge(e, true);
@@ -549,10 +554,10 @@ function renderExamFull(code) {
 const renderExamX = (code) => (FULL ? renderExamFull(code) : renderExam(code));
 function relList(items, empty) {
   if (!items.length) return empty ? `<div class="muted">${empty}</div>` : "";
-  return items.map(({ id, edge, dir, lvl }) => { const n = byId.get(id); const sum = [edge.context, ([...new Set(edge.summaries)][0] ?? [...new Set(edge.labels)][0] ?? "").replace(/:\s*$/, ".")].filter(Boolean).join(" "); return `<a class="rel" href="#" data-goto="${esc(id)}"><b>${esc(n.name)}</b> <span class="muted code">${esc(n.exams.slice(0, 3).join(" · "))}</span><small>${edge.level ? esc(levelName(edge, lvl ?? edge.level)) + (edge.levelSeed || edge.unreviewed ? " (unreviewed)" : "") : esc(EDGE[edge.type].name)}${edge.interest ? " · interest: " + esc(edge.interest) : ""}${edge.mutual ? " · two-way" : ""}${edge.retiring ? " · retiring, not recommended" : ""}${edge.after?.length ? " · take " + esc(afterNames(edge)) + " first" + (edge.caution === "firm" ? " (firmly)" : "") : ""}${edge.review ? " · to review" : ""}${edge.weight ? " · " + edge.weight + " shared pages" : ""}${edge.via && edge.type !== "topic" ? " · via " + esc(edge.via) : ""}${sum ? " — " + esc(sum) : ""}</small></a>`; }).join("");
+  return items.map(({ id, edge, lvl, fwd = true }) => { const adv = adviceOf(edge, fwd), intr = interestOf(edge, fwd); const n = byId.get(id); const sum = [edge.context, ([...new Set(edge.summaries)][0] ?? [...new Set(edge.labels)][0] ?? "").replace(/:\s*$/, ".")].filter(Boolean).join(" "); return `<a class="rel" href="#" data-goto="${esc(id)}"><b>${esc(n.name)}</b> <span class="muted code">${esc(n.exams.slice(0, 3).join(" · "))}</span><small>${edge.level ? esc(levelName(edge, lvl ?? edge.level)) + (edge.levelSeed || edge.unreviewed ? " (unreviewed)" : "") : esc(EDGE[edge.type].name)}${intr ? " · interest: " + esc(intr) : ""}${edge.mutual ? " · two-way" : ""}${fwd && edge.retiring ? " · retiring, not recommended" : ""}${adv ? " · take " + esc(adv.names) + " first" + (adv.firm ? " (firmly)" : "") : ""}${edge.review ? " · to review" : ""}${edge.weight ? " · " + edge.weight + " shared pages" : ""}${edge.via && edge.type !== "topic" ? " · via " + esc(edge.via) : ""}${sum ? " — " + esc(sum) : ""}</small></a>`; }).join("");
 }
 function renderNode(n) {
-  const out = (t) => (adj.get(n.id) ?? []).filter((e) => (e.from === n.id || (e.mutual && e.to === n.id)) && t.includes(e.type)).map((e) => ({ id: e.from === n.id ? e.to : e.from, edge: e, lvl: e.from === n.id ? e.level : (e.reverseLevel ?? e.level) }));
+  const out = (t) => (adj.get(n.id) ?? []).filter((e) => (e.from === n.id || (e.mutual && e.to === n.id)) && t.includes(e.type)).map((e) => ({ id: e.from === n.id ? e.to : e.from, edge: e, lvl: e.from === n.id ? e.level : (e.reverseLevel ?? e.level), fwd: e.from === n.id }));
   const inn = (t) => (adj.get(n.id) ?? []).filter((e) => e.to === n.id && !e.mutual && t.includes(e.type)).map((e) => ({ id: e.from, edge: e }));
   const topic = (adj.get(n.id) ?? []).filter((e) => e.type === "topic").map((e) => ({ id: e.from === n.id ? e.to : e.from, edge: e })).sort((a, b) => (b.edge.weight ?? 0) - (a.edge.weight ?? 0));
   let h = `<h2>${esc(n.title)}</h2><div class="tags">`;

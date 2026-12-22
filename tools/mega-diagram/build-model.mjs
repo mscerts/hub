@@ -53,6 +53,9 @@ const { examStatuses, examStatusNames } = await imp(
 );
 const { TIER_ORDER, examBadges, stepContext, prerequisiteNote, levelOf } =
   await imp("src/utils/cert-poster-plan.mjs");
+const { relationSteps, interestFor } = await imp(
+  "src/utils/cert-relations.mjs",
+);
 // guide-change.mjs loads its data with Vite's import.meta.glob, which plain Node lacks: the same
 // banner is built here from the history file with the module that decides it.
 const { versionState } = await imp("src/utils/guide-changes/state.mjs");
@@ -763,8 +766,10 @@ let relations;
 let fileAreas = {};
 let fileRules = {};
 let fileLevels = {};
+let relFile = {};
 {
   const file = JSON.parse(fs.readFileSync(RELATIONS_PATH, "utf8"));
+  relFile = file;
   relations = file.relations ?? [];
   fileAreas = file.areas ?? {};
   fileRules = file.rules ?? {};
@@ -901,6 +906,51 @@ for (const r of relations) {
     caution = "retiring";
   }
   if (after.length && !caution) caution = "soft";
+  // Each way of the line as the roadmap reads it (relationSteps in src/utils/cert-relations.mjs, run on this one
+  // relationship): its interest ("A / B" is A forward, B on the way back) and what to take first (the relationship's
+  // own after/caution/advice only forward; else the Expert rule, else the area gateway). The roadmap leaves out a step
+  // into a retiring or combined certification; only then does the diagram's own advice above stand.
+  const one = relationSteps({ ...relFile, relations: [r] }, certs);
+  const stepOf = (a, b) => one.get(a)?.find((s) => s.slug === b);
+  const fwdStep = stepOf(r.from, r.to);
+  const backStep = r.mutual ? stepOf(r.to, r.from) : undefined;
+  const adviceOf = (s) =>
+    s?.first
+      ? {
+          text: s.first.text,
+          names: s.first.exams.join(s.first.any ? " or " : " and "),
+          firm: s.first.firm,
+        }
+      : null;
+  let adviceFwd = null;
+  if (fwdStep && !retiringTo) {
+    adviceFwd = adviceOf(fwdStep);
+    after = fwdStep.first
+      ? fwdStep.first.exams.map(resolveTile).filter(Boolean)
+      : [];
+    afterAny = !!fwdStep.first?.any;
+    caution = fwdStep.first ? (fwdStep.first.firm ? "firm" : "soft") : null;
+  } else if (after.length) {
+    const names = after
+      .map((t) => nodeById.get(t)?.exams.join("/") || nameOf(t))
+      .join(afterAny ? " or " : " and ");
+    const advice =
+      r.advice ??
+      (caution === "firm"
+        ? [fileRules.expert?.text, fileRules.expert?.exception]
+            .filter(Boolean)
+            .join(" ")
+        : "");
+    adviceFwd = {
+      text:
+        caution === "firm"
+          ? `Take ${names} first.${advice ? ` ${advice}` : ""}`
+          : `Possible directly, but recommended to take ${names} first.`,
+      names,
+      firm: caution === "firm",
+    };
+  }
+  const adviceBack = adviceOf(backStep);
   edgeMap.set(`${r.tier}|${r.from}|${r.to}`, {
     from: r.from,
     to: r.to,
@@ -911,6 +961,10 @@ for (const r of relations) {
     via: null,
     context: r.text ?? "",
     interest: r.interest ?? "",
+    interestFwd: interestFor(r.interest, true) ?? "",
+    interestBack: r.mutual ? (interestFor(r.interest, false) ?? "") : "",
+    adviceFwd,
+    adviceBack,
     mutual: !!r.mutual,
     review: r.review ?? null,
     rank: r.rank ?? null,

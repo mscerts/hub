@@ -1012,7 +1012,7 @@
     },
     "r-fund-m365": {
       "title": "Microsoft 365 Certified: Copilot and Agent Administration Fundamentals",
-      "summary": "AB-900 covers IT and admin basics across Microsoft 365 services, Entra, Purview, Microsoft 365 Copilot and agents. From there, the role-based Microsoft 365 exams branch by workload: AB-650 for tenant and AI services administration, MD-102 for Intune endpoints, MS-700 for Microsoft Teams administration and MS-721 for Teams Phone, meetings and Rooms.",
+      "summary": "AB-900 covers IT and admin basics across Microsoft 365 services, Entra, Purview, Microsoft 365 Copilot and agents. The next step after it is AB-650, the core of Microsoft 365 administration for the tenant and AI services. If your interest is devices or Teams, MD-102 (Intune endpoints) and MS-700 (Teams administration) go deeper, ideally after AB-650, and MS-721 (Teams Phone, meetings and Rooms) is a niche step that comes after MS-700.",
       "exams": [
         {
           "code": "AB-900",
@@ -1040,7 +1040,7 @@
     },
     "r-fund-power": {
       "title": "Microsoft Certified: Power Platform Fundamentals",
-      "summary": "PL-900 shows what Power Apps, Power Automate, Dataverse and Copilot Studio agents can do, for people starting to build with Power Platform. There is no Dynamics 365 fundamentals exam any more, and the Dynamics 365 Sales and Contact Center exams expect Power Platform knowledge, so PL-900 is a good start there too.",
+      "summary": "PL-900 shows what Power Apps, Power Automate, Dataverse and Copilot Studio agents can do, for people starting to build with Power Platform. There is no Dynamics 365 fundamentals exam any more.",
       "exams": [
         {
           "code": "PL-900",
@@ -1123,7 +1123,7 @@
     },
     "r-windows-server": {
       "title": "Microsoft Certified: Windows Server Administrator Associate",
-      "summary": "AZ-802 is for administrators who deploy, manage and troubleshoot Windows Server on premises, in the cloud or in hybrid setups, including Active Directory Domain Services. Microsoft consolidated the retired AZ-800 and AZ-801 into this exam. AZ-104 is optional: it makes the hybrid part (Azure Arc, Azure Files, Azure Monitor) more familiar.",
+      "summary": "AZ-802 is for administrators who deploy, manage and troubleshoot Windows Server on premises, in the cloud or in hybrid setups, including Active Directory Domain Services. Microsoft consolidated the retired AZ-800 and AZ-801 into this exam. AZ-104 is a strong follow-on after it: it broadens a Windows Server administrator into Azure administration (identity, storage, compute, networking and monitoring in Azure).",
       "exams": [
         {
           "code": "AZ-802",
@@ -1207,7 +1207,7 @@
     },
     "r-azure-mlops": {
       "title": "Microsoft Certified: Machine Learning Operations Engineer Associate",
-      "summary": "AI-300 is for engineers with a data science and Python background who operationalize models and agents: MLOps with Azure Machine Learning, GenAIOps with Microsoft Foundry, GitHub Actions and Bicep/Azure CLI (replacing DP-100). It also counts toward AB-100, and pairs naturally with AI-500 for multi-agent production systems.",
+      "summary": "AI-300 is for engineers with a data science and Python background who operationalize models and agents: MLOps with Azure Machine Learning, GenAIOps with Microsoft Foundry, GitHub Actions and Bicep/Azure CLI (replacing DP-100). It also counts toward AB-100. AI-103 is a strong follow-on after it, and the AI-500 multi-agent Expert certification needs an active AI-103 certification, so take AI-103 before AI-500.",
       "exams": [
         {
           "code": "AI-300",
@@ -1237,7 +1237,7 @@
     },
     "r-power-analyst": {
       "title": "Microsoft Certified: Power BI Data Analyst Associate",
-      "summary": "PL-300 is for data analysts who prepare, model, visualize and govern self-service analytics in Power BI using Power Query and DAX. If you also build lakehouses, warehouses and enterprise semantic models in Microsoft Fabric with SQL and KQL, DP-600 is the next step.",
+      "summary": "PL-300 is for data analysts who prepare, model, visualize and govern self-service analytics in Power BI using Power Query and DAX. If you also build lakehouses, warehouses and enterprise semantic models in Microsoft Fabric with SQL and KQL, DP-600 is a strong follow-on after it.",
       "exams": [
         {
           "code": "PL-300",
@@ -1312,7 +1312,7 @@
     },
     "r-m365-teams": {
       "title": "Microsoft Teams administration & communications",
-      "summary": "Microsoft splits Microsoft Teams across two Associate certifications depending on where you spend most of your time: MS-700 (Microsoft 365 Certified: Teams Administrator Associate) covers broader day-to-day Teams administration — teams, channels, chat, external collaboration, apps, governance policies and baseline meeting/calling setup — while MS-721 (Microsoft 365 Certified: Collaboration Communications Systems Engineer Associate) goes deep into voice, meetings and room systems — Teams Phone, PSTN connectivity (Direct Routing, Operator Connect, Calling Plans), network readiness, webinars/town halls, Microsoft Teams Rooms and certified devices. Take AB-650 first: it is the core of Microsoft 365 administration that both build on.",
+      "summary": "Microsoft splits Microsoft Teams across two Associate certifications: MS-700 (Microsoft 365 Certified: Teams Administrator Associate) covers day-to-day Teams administration (teams, channels, chat, external collaboration, apps, governance policies and baseline meeting and calling setup), while MS-721 (Microsoft 365 Certified: Collaboration Communications Systems Engineer Associate) goes deep into voice, meetings and room systems (Teams Phone, PSTN connectivity through Direct Routing, Operator Connect and Calling Plans, network readiness, webinars and town halls, Microsoft Teams Rooms and certified devices). Take AB-650 first: it is the core of Microsoft 365 administration. Then take MS-700 before MS-721: MS-721 is a niche step that builds on Teams administration, for someone who works with Teams voice, meeting rooms and devices.",
       "exams": [
         {
           "code": "AB-650",
@@ -1396,7 +1396,7 @@
     },
     "r-ai-copilot-studio": {
       "title": "Microsoft Certified: AI Agent Builder Associate",
-      "summary": "AB-620 is for developers and advanced builders who configure, extend and evaluate custom agents in Copilot Studio with REST APIs, connectors, MCP servers, Foundry IQ, Fabric IQ and multi-agent workflows (if you are new to low-code Power Platform and Copilot Studio basics, start with PL-900 or AB-410 first). It also counts toward AB-100.",
+      "summary": "AB-620 is for developers and advanced builders who configure, extend and evaluate custom agents in Copilot Studio with REST APIs, connectors, MCP servers, Foundry IQ, Fabric IQ and multi-agent workflows (if you are new to Power Platform, AB-620 is a strong follow-on after PL-900, which introduces Copilot Studio). It also counts toward AB-100.",
       "exams": [
         {
           "code": "AB-620",
@@ -1630,7 +1630,7 @@
     },
     "r-office-word": {
       "title": "Microsoft Office Specialist: Word",
-      "summary": "Microsoft Office Specialist exams are performance-based: you complete projects in the live app, and Certiport delivers them. MO-110 (Microsoft Office Specialist: Word Associate) covers the principal features of Word for professional reports, multicolumn newsletters, resumes and business correspondence, while MO-111 (Microsoft Office Specialist: Word Expert) covers the advanced features: managing professional documents, customizing Word and automating tasks.",
+      "summary": "Microsoft Office Specialist exams are performance-based: you complete projects in the live app, and Certiport delivers them. MO-110 (Microsoft Office Specialist: Word Associate) covers the principal features of Word for professional reports, multicolumn newsletters, resumes and business correspondence, while MO-111 (Microsoft Office Specialist: Word Expert) covers the advanced features: managing professional documents, customizing Word and automating tasks. The usual order is MO-110 first, then MO-111.",
       "exams": [
         {
           "code": "MO-110",
@@ -1644,7 +1644,7 @@
     },
     "r-office-excel": {
       "title": "Microsoft Office Specialist: Excel",
-      "summary": "Microsoft Office Specialist exams are performance-based: you complete projects in the live app, and Certiport delivers them. MO-210 (Microsoft Office Specialist: Excel Associate) covers worksheets, cells, ranges and tables, formulas and functions, and charts, while MO-211 (Microsoft Office Specialist: Excel Expert) covers workbook options and settings, managing and formatting data, advanced formulas and macros, and advanced charts and tables.",
+      "summary": "Microsoft Office Specialist exams are performance-based: you complete projects in the live app, and Certiport delivers them. MO-210 (Microsoft Office Specialist: Excel Associate) covers worksheets, cells, ranges and tables, formulas and functions, and charts, while MO-211 (Microsoft Office Specialist: Excel Expert) covers workbook options and settings, managing and formatting data, advanced formulas and macros, and advanced charts and tables. The usual order is MO-210 first, then MO-211.",
       "exams": [
         {
           "code": "MO-210",

@@ -883,6 +883,24 @@ const notesOf = (
   .roadmap :global(.docs-link-card *) {
     text-decoration: none !important;
   }
+  /* On a phone every button and exam code a thumb presses is at least 2.25rem high. */
+  @media (max-width: 47.99rem) {
+    .roadmap-back,
+    .roadmap :global(.roadmap-trail-step),
+    .roadmap :global(.roadmap-tab),
+    .roadmap-actions :global(a),
+    .roadmap-actions :global(button),
+    .roadmap :global(.roadmap-more-list a) {
+      min-height: 2.25rem;
+    }
+    .roadmap :global(.roadmap-more > summary) {
+      padding-block: 0.55rem;
+    }
+    .roadmap :global(.roadmap-more-list a) {
+      display: inline-flex;
+      align-items: center;
+    }
+  }
   @media print {
     .roadmap-bar,
     .roadmap-restart,
@@ -1927,8 +1945,11 @@ const notesOf = (
         event.preventDefault();
         const url = new URL(`#${copy.dataset.roadmapCopy ?? ""}`, location.href)
           .href;
-        navigator.clipboard?.writeText(url).then(
-          () => {
+        // Where the browser refuses the clipboard, the link is shown to copy by hand, as on the poster.
+        const showLink = () => void window.prompt("Copy this link", url);
+        if (!navigator.clipboard) showLink();
+        else
+          navigator.clipboard.writeText(url).then(() => {
             const labelEl = copy.querySelector<HTMLElement>(
               "[data-roadmap-copy-label]",
             );
@@ -1940,9 +1961,7 @@ const notesOf = (
               }, 2000);
             }
             if (live) live.textContent = "Link copied to clipboard";
-          },
-          () => {},
-        );
+          }, showLink);
       } else if (target?.closest("[data-roadmap-back]")) {
         event.preventDefault();
         goBack();
@@ -2009,6 +2028,12 @@ const notesOf = (
         const focus = focusAfterPop;
         focusAfterPop = false;
         render(focus, !focus, focus);
+        // The browser's own Back hides the question that had the focus: hand it to the one now shown.
+        const active = document.activeElement as HTMLElement | null;
+        if (!focus && active && root.contains(active) && !active.offsetParent)
+          [...root.querySelectorAll<HTMLElement>(".roadmap-heading")]
+            .find((heading) => heading.offsetParent)
+            ?.focus({ preventScroll: true });
       });
     }
 

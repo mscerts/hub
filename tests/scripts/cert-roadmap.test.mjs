@@ -131,8 +131,6 @@ test("next steps come from cert-relations.json: each stage is one level, its exa
       code,
     );
     assert.equal(new Set(levels).size, levels.length, code);
-    // level 5 only when nothing higher is left
-    if (levels.includes(5)) assert.deepEqual(levels, [5], code);
     for (const stage of stages) {
       assert.equal(stage.label, relations.levels[stage.level].name, code);
       assert.match(stage.summary, /:$/, code);
@@ -179,13 +177,14 @@ test("a step says what to take first: the relationship's own advice, the Expert 
     soft.text,
     "Possible directly, but recommended to take AB-650 first.",
   );
-  assert.deepEqual(stepOf("AZ-900", "AZ-802").first.exams, ["AZ-104"]);
+  assert.deepEqual(stepOf("AZ-900", "AZ-700").first.exams, ["AZ-104"]);
   // the way back of a two-way relationship gets the area's rule too (MD-102 ↔ SC-300)
   assert.deepEqual(stepOf("SC-300", "MD-102").first.exams, ["AB-650"]);
   // none from the gateway itself, inside the area, to an exception, or where the relationship switches it off
   assert.equal(stepOf("AZ-104", "SC-500").first, undefined);
   assert.equal(stepOf("AZ-104", "AZ-700").first, undefined);
   assert.equal(stepOf("AZ-900", "AI-200").first, undefined);
+  assert.equal(stepOf("AZ-900", "AZ-802").first, undefined);
   assert.equal(stepOf("AB-650", "MD-102").first, undefined);
   // the advice is left out for a visitor who holds what it names
   assert.match(
@@ -902,8 +901,12 @@ test("a fundamentals exam is not offered to someone who holds a role-based exam 
   // the holder of the Business certifications is still offered the fundamentals exam their entries name...
   const business = merge([heldResultId("AB-730"), heldResultId("AB-731")]);
   assert.deepEqual(
-    business.exams.map((exam) => exam.code),
-    ["AB-900"],
+    business.exams.map((exam) => [exam.code, exam.role]),
+    [
+      ["AB-900", "start"],
+      // AB-730's level 5 step, kept as the diagram shows it, and only optional
+      ["PL-900", "optional"],
+    ],
   );
   // ...but not when they hold a role-based certification it leads to
   const grown = merge([heldResultId("AB-730"), heldResultId("AB-650")]);
@@ -1971,22 +1974,26 @@ test("core exams build per-exam next-step tabs without repeating exams already o
     ["Next step", ["AB-650"]],
     ["Fits your interest", ["MD-102", "MS-700", "SC-300"]],
     ["Adjacent", ["MS-721"]],
+    ["Stretch or too early", ["AB-620"]],
   ]);
   assert.deepEqual(levels(tabs[1]), [
     ["Next step", ["SC-300"]],
     ["Strong follow-on", ["SC-200"]],
     ["Fits your interest", ["SC-500", "SC-401"]],
+    ["Stretch or too early", ["SC-100"]],
   ]);
   assert.deepEqual(levels(tabs[2]), [
     ["Next step", ["AZ-104"]],
     ["Strong follow-on", ["AI-200"]],
     ["Fits your interest", ["AZ-802"]],
     ["Adjacent", ["AZ-140", "AZ-700"]],
+    ["Stretch or too early", ["AZ-120", "AZ-305", "AZ-401"]],
   ]);
   assert.deepEqual(levels(tabs[3]), [
     ["Next step", ["AI-103"]],
     ["Fits your interest", ["AI-300"]],
     ["Adjacent", ["AI-200"]],
+    ["Stretch or too early", ["AI-500"]],
   ]);
   // with no level 1 step, the first level there is opens the tab
   assert.deepEqual(levels(tabs[4]), [
@@ -1998,6 +2005,7 @@ test("core exams build per-exam next-step tabs without repeating exams already o
     ["Strong follow-on", ["AB-620"]],
     ["Fits your interest", ["AB-400"]],
     ["Adjacent", ["PL-300"]],
+    ["Stretch or too early", ["AB-100"]],
   ]);
   assert.deepEqual(levels(tabs[6]), [
     ["Strong follow-on", ["GH-100", "GH-200", "GH-300", "GH-700"]],

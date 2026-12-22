@@ -22,6 +22,7 @@ import {
   cleanTargets,
   examBadges,
   orderWarnings,
+  outgrownFundamentals,
   planCalendar,
   planExams,
   planFromParams,
@@ -334,6 +335,18 @@ test("the plan's exams are one path per column, Fundamentals first or in the vis
       ],
     },
   ]);
+  // Within a tier the default order is by exam code, whatever order the plan was put together in (a
+  // link, the browser's storage and Undo each rebuild it).
+  const codesOf = (paths) =>
+    paths.map((path) => path.exams.map((exam) => exam.code));
+  for (const order of [
+    ["net", "admin", "arch"],
+    ["arch", "admin", "net"],
+  ])
+    assert.deepEqual(
+      codesOf(planExams({ certs, plan: new Set(order), columns })),
+      [["XX-104", "XX-700", "XX-305"]],
+    );
   const reordered = planExams({
     certs,
     plan,
@@ -745,6 +758,96 @@ test("on the real poster, a plan for AZ-900 climbs to AZ-104 and on to its Exper
     );
 });
 
+test("on the real poster, an outgrown fundamentals certification adds no next steps, as on the roadmap", () => {
+  const { certifications } = loadCertPoster(root);
+  const roadmap = readRoadmap(root);
+  const certs = new Map(
+    certifications.map((cert) => [
+      cert.slug,
+      {
+        slug: cert.slug,
+        tier: cert.tier,
+        exams: cert.exams.map((exam) => exam.code),
+        prerequisites: cert.prerequisites.flatMap(
+          (item) => item.certifications,
+        ),
+        prerequisitesAll: false,
+        retired: Boolean(cert.retired),
+        column: "",
+      },
+    ]),
+  );
+  const next = certNextSteps(certifications, roadmap.nextSteps);
+  const stageOf = (path, slug) =>
+    path.sections
+      .flatMap((section) => section.stages)
+      .find((stage) => stage.slugs.includes(slug))?.label;
+  // Holding only AZ-900, AI-200 is one of its strong follow-ons.
+  const beginner = planPath({
+    certs,
+    nextSteps: next,
+    plan: new Set(),
+    held: new Set(["azure-fundamentals"]),
+  });
+  assert.equal(
+    stageOf(beginner, "azure-ai-cloud-developer-associate"),
+    "Strong follow-on",
+  );
+  assert.ok(
+    !outgrownFundamentals(
+      certs,
+      next,
+      new Set(["azure-fundamentals"]),
+      "azure-fundamentals",
+    ),
+  );
+  // Holding AZ-104 too, AZ-900 is outgrown: AI-200 is what AZ-104 makes of it, a step that fits an
+  // interest, and the section still names AZ-900 as part of the path.
+  const held = new Set(["azure-fundamentals", "azure-administrator"]);
+  assert.ok(outgrownFundamentals(certs, next, held, "azure-fundamentals"));
+  const holder = planPath({ certs, nextSteps: next, plan: new Set(), held });
+  assert.equal(
+    stageOf(holder, "azure-ai-cloud-developer-associate"),
+    "Fits your interest",
+  );
+  assert.ok(
+    holder.sections.some((section) =>
+      section.sources.includes("azure-fundamentals"),
+    ),
+  );
+  assert.ok(
+    !holder.edges.some((edge) => edge.from === "azure-fundamentals"),
+    "no arrow leaves the outgrown certification",
+  );
+  // The sections are the same whatever order the held set was put together in (Undo sorts it by slug,
+  // which puts AZ-104 before AZ-900).
+  const reversed = planPath({
+    certs,
+    nextSteps: next,
+    plan: new Set(),
+    held: new Set(["azure-administrator", "azure-fundamentals"]),
+  });
+  assert.deepEqual(
+    reversed.sections.map((section) => section.sources),
+    holder.sections.map((section) => section.sources),
+  );
+  assert.deepEqual(holder.sections[0].sources, [
+    "azure-fundamentals",
+    "azure-administrator",
+  ]);
+  // Planning AZ-104 is not holding it: the beginner keeps AZ-900's steps.
+  const planned = planPath({
+    certs,
+    nextSteps: next,
+    plan: new Set(["azure-administrator"]),
+    held: new Set(["azure-fundamentals"]),
+  });
+  assert.equal(
+    stageOf(planned, "azure-ai-cloud-developer-associate"),
+    "Strong follow-on",
+  );
+});
+
 // --- Undo and progress ----------------------------------------------------------------------------
 
 test("the undo notice says what a change took away, and nothing for a change that only adds", () => {
@@ -927,10 +1030,19 @@ test("the plan's diagram hangs each next step from what it really follows", () =
   });
   const networkSteps = networkTree
     .flatMap((track) => track.nodes)
-    .flatMap((node) => node.steps)
-    .map((step) => step.slug);
-  assert.ok(networkSteps.includes("cloud-and-ai-security-engineer-associate"));
-  assert.ok(!networkSteps.includes("cybersecurity-architect-expert"));
+    .flatMap((node) => node.steps);
+  // AZ-700's level 3 step SC-500 stays a step of its own; its level 5 step SC-100, shown as the
+  // diagram shows it, does not take SC-500 into its chain (its text says what to take first)
+  assert.ok(
+    networkSteps.some(
+      (step) => step.slug === "cloud-and-ai-security-engineer-associate",
+    ),
+  );
+  assert.deepEqual(
+    networkSteps.find((step) => step.slug === "cybersecurity-architect-expert")
+      ?.needs,
+    [],
+  );
   // Trees of the plan that another certification of the same column leads to join its tree, below
   // the lowest level above Fundamentals that leads to them: AZ-700, AZ-802, AZ-120 and AZ-140 after
   // AZ-104 (not AZ-900 or AZ-305).
@@ -1062,11 +1174,13 @@ test("the plan's diagram hangs each next step from what it really follows", () =
   // Holding AI-500 means holding AI-103, its only prerequisite, which AB-100 accepts too.
   assert.deepEqual(stepOf([], [slugOf("AI-500")], "AB-100")?.needs, []);
   // PL-900 leads to AB-410 first (level 1 in cert-relations.json), with nothing to take before it;
-  // AB-100 comes after AB-410, not straight from PL-900.
+  // AB-100 is only PL-900's level 5 step, and it does not take AB-410 into its chain.
   const ab410 = stepOf([slugOf("PL-900")], [], "AB-410");
   assert.equal(ab410?.group.level, 1);
   assert.deepEqual(ab410?.needs, []);
-  assert.equal(stepOf([slugOf("PL-900")], [], "AB-100"), undefined);
+  const ab100 = stepOf([slugOf("PL-900")], [], "AB-100");
+  assert.equal(ab100?.group.level, 5);
+  assert.deepEqual(ab100?.needs, []);
 });
 
 // --- What ties a next step to the certification it follows --------------------------------------------

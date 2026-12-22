@@ -44,8 +44,8 @@
     "5": {
       "name": "Stretch or too early",
       "short": "Better than nothing, or not yet",
-      "meaning": "Only vaguely related, or closely related but not recommended yet: an Expert before its prerequisite certification, or an exam that builds on one you do not have. Suggested only when nothing higher exists; better than no suggestion.",
-      "use": "Shown only when nothing at levels 1 to 4 is left for the exam. For a too-early step, say what has to come first.",
+      "meaning": "Only vaguely related, or closely related but not recommended yet: an Expert before its prerequisite certification, or an exam that builds on one you do not have. Listed last; better than no suggestion.",
+      "use": "Listed last, folded behind More options with levels 3 and 4. For a too-early step, say what has to come first.",
       "lead": {
         "one": "Only loosely related, or not recommended yet; its text says what to take first:",
         "plural": "Only loosely related, or not recommended yet; their texts say what to take first:"
@@ -65,8 +65,8 @@
   "areas": {
     "azure-infrastructure": {
       "gateway": "AZ-104",
-      "exceptions": ["AI-200"],
-      "text": "AZ-104 is the core of Azure infrastructure. Take it before any other exam in this area: it is the introduction to the whole area, networking included. Going straight there from AZ-900 is possible but not recommended. AI-200, which covers the services infrastructure behind Azure applications rather than core Azure infrastructure, is the exception."
+      "exceptions": ["AI-200", "AZ-802"],
+      "text": "AZ-104 is the core of Azure infrastructure. Take it before any other exam in this area: it is the introduction to the whole area, networking included. Going straight there from AZ-900 is possible but not recommended. AI-200, which covers the services infrastructure behind Azure applications rather than core Azure infrastructure, and AZ-802, which is Windows Server administration with Azure only as the hybrid layer, are the exceptions."
     },
     "microsoft365": {
       "gateway": "AB-650",
@@ -139,7 +139,7 @@
       "from": "azure-ai-fundamentals",
       "to": "azure-ai-cloud-developer-associate",
       "level": 4,
-      "interest": "",
+      "interest": "services infrastructure",
       "text": "AI-200 is about the services that AI-enabled applications run on (containers, data stores with vector search, messaging, Key Vault, monitoring), which is infrastructure rather than AI. It broadens an AI-901 holder toward the platform side, but it builds on Azure administration more than on AI-901."
     },
     {
@@ -155,7 +155,7 @@
       "from": "azure-fundamentals",
       "to": "azure-ai-cloud-developer-associate",
       "level": 2,
-      "interest": "",
+      "interest": "services infrastructure",
       "text": "AI-200 is about the services infrastructure behind Azure applications, not core server infrastructure like AZ-104. Despite the Developer in its certification title, most of it is about deploying, configuring and operating those services rather than writing applications: container hosting (Container Registry, App Service, Container Apps, AKS), data stores tuned for vector search (Cosmos DB, PostgreSQL, Redis), messaging and eventing (Service Bus, Event Grid, Functions), secrets and configuration (Key Vault, App Configuration) and monitoring (OpenTelemetry, KQL). The AI part is that these are the services AI-enabled applications run on. After AZ-900, AZ-104 is the route into core Azure infrastructure and AI-200 the route into Azure services infrastructure.",
       "rank": 2
     },
@@ -174,7 +174,7 @@
       "to": "azure-for-sap-workloads-specialty",
       "level": 5,
       "interest": "",
-      "text": "AZ-120 is Azure for SAP workloads: planning, migrating and operating an SAP landscape on Azure. You can go straight to it from AZ-900, but it is not recommended: AZ-120 essentially builds on AZ-104, so take AZ-104 first.",
+      "text": "AZ-120 is Azure for SAP workloads: planning, migrating and operating an SAP landscape on Azure.",
       "after": ["AZ-104"],
       "caution": "firm",
       "advice": "AZ-120 builds on top of AZ-104 for one specialized use case, SAP, and its study guide strongly recommends the Azure Administrator Associate certification. Passing AZ-120 without that foundation is possible, but it is not a good idea."
@@ -184,7 +184,7 @@
       "from": "azure-fundamentals",
       "to": "azure-virtual-desktop-specialty",
       "level": 4,
-      "interest": "",
+      "interest": "virtual desktops",
       "text": "AZ-140 is Azure Virtual Desktop from end to end: host pools, images, the user environment, and the networking, storage and identity they sit on. AZ-900 mentions Azure Virtual Desktop only as one of the compute services, and the networking, storage and identity groundwork is what AZ-104 covers."
     },
     {
@@ -208,7 +208,7 @@
       "from": "azure-fundamentals",
       "to": "azure-network-engineer-associate",
       "level": 4,
-      "interest": "",
+      "interest": "networking",
       "text": "AZ-700 is the deep Azure networking exam: choosing and configuring VPN gateways, ExpressRoute, load balancing and private access, and fixing connectivity. AZ-900 only names these services, and the networking part of AZ-104 is the hands-on step between the two."
     },
     {
@@ -360,7 +360,7 @@
       "from": "power-platform-fundamentals",
       "to": "data-analyst-associate",
       "level": 4,
-      "interest": "",
+      "interest": "Power BI reporting",
       "text": "PL-300 is the Power BI data analyst exam. Power BI is not part of the current PL-900 study guide, so little of PL-900 carries over: it is a move across to reporting rather than a next step."
     },
     {
@@ -385,7 +385,7 @@
       "to": "cloud-and-ai-security-engineer-associate",
       "level": 3,
       "interest": "Azure and AI workload security",
-      "text": "SC-500 secures Azure, hybrid and AI workloads with security controls. SC-900 gives the concepts, but SC-500 expects hands-on Azure administration. Go straight to SC-500 only if you already run Azure day to day.",
+      "text": "SC-500 secures Azure, hybrid and AI workloads with security controls. SC-900 gives the security concepts behind it, and SC-500 puts them into practice on Azure.",
       "after": ["AZ-104"],
       "caution": "firm",
       "advice": "SC-500 is about securing Azure resources, and it is hard to secure something you do not understand, so Azure administration comes first. Going straight to SC-500 is possible, but not recommended."
@@ -468,7 +468,7 @@
       "from": "supply-chain-management-ai-consultant-associate",
       "to": "intelligent-applications-builder-associate",
       "level": 4,
-      "interest": "",
+      "interest": "low-code apps and automation",
       "text": "AB-330 implements Dynamics 365 Supply Chain Management, and AB-410 builds low-code apps and automation on the Power Platform, which is often used to extend Dynamics 365 processes. It broadens a supply chain consultant toward building, but it is a different job.",
       "unreviewed": true
     },
@@ -648,7 +648,7 @@
       "from": "azure-administrator",
       "to": "agentic-devops-engineer-expert",
       "level": 2,
-      "interest": "",
+      "interest": "DevOps with AI assistance / Azure administration",
       "text": "AZ-401 is the Expert exam for DevOps with AI assistance: pipelines, quality gates, releases and operations with GitHub Copilot and AI agents. An active AZ-104 certification meets its prerequisite, so it is the other Expert that AZ-104 opens, for an administrator who moves toward delivering software rather than designing infrastructure. AZ-401's prerequisite can also be GH-300, and someone who came from the GitHub side gets from AZ-104 the Azure administration that much of AZ-401's Azure DevOps and Azure work runs on.",
       "mutual": true,
       "reverseLevel": 3
@@ -698,7 +698,7 @@
       "from": "azure-administrator",
       "to": "cloud-and-ai-security-engineer-associate",
       "level": 2,
-      "interest": "",
+      "interest": "securing Azure resources",
       "text": "AZ-104 is the recommended step before SC-500. SC-500 expects practical experience in administering Azure and hybrid environments (compute, network and storage), and it secures exactly those resources, so the administrator exam comes first: it is hard to secure something you do not understand."
     },
     {
@@ -730,7 +730,7 @@
       "from": "windows-server-hybrid-administrator",
       "to": "cloud-and-ai-security-engineer-associate",
       "level": 4,
-      "interest": "",
+      "interest": "securing hybrid servers",
       "text": "The hybrid part of AZ-802 protects Windows Server with Defender for Servers and Azure Arc, and SC-500 secures Azure and hybrid systems more broadly. It is a move across to security for a server administrator.",
       "after": ["AZ-104"],
       "caution": "firm",
@@ -750,7 +750,7 @@
       "from": "azure-database-administrator-associate",
       "to": "azure-cosmos-db-developer-specialty",
       "level": 4,
-      "interest": "",
+      "interest": "NoSQL with Azure Cosmos DB",
       "text": "DP-300 administers SQL databases; DP-420 designs and operates Azure Cosmos DB, a NoSQL document database for applications. Both run operational databases, so a database administrator broadens to a second kind of database with it, but the product and its data model are different, so little carries over directly."
     },
     {
@@ -758,7 +758,7 @@
       "from": "azure-database-administrator-associate",
       "to": "fabric-data-engineer-associate",
       "level": 4,
-      "interest": "",
+      "interest": "data engineering in Microsoft Fabric",
       "text": "DP-300 runs the SQL databases that are often the source systems of analytics; DP-700 ingests and transforms data from such sources in Microsoft Fabric. It broadens a database administrator toward data engineering, but it is a different job, not a next step."
     },
     {
@@ -835,7 +835,7 @@
       "from": "fabric-data-engineer-associate",
       "to": "operationalizing-machine-learning-and-generative-ai-solutions",
       "level": 4,
-      "interest": "",
+      "interest": "AI operations",
       "text": "DP-700 builds the data pipelines that machine learning and AI depend on; AI-300 runs the infrastructure and lifecycle of the models themselves. It broadens a data engineer toward running AI workloads, but it is a move to another area, not a next step."
     },
     {
@@ -843,7 +843,7 @@
       "from": "fabric-data-engineer-associate",
       "to": "developing-ai-enabled-database-solutions",
       "level": 4,
-      "interest": "",
+      "interest": "SQL database development",
       "text": "DP-700 moves and transforms data in Fabric, warehouses included; DP-800 develops SQL databases from the inside, with T-SQL code, security, CI/CD and AI features, SQL databases in Fabric among them. They meet on SQL and on Fabric, so it broadens a data engineer into database development."
     },
     {
@@ -859,7 +859,7 @@
       "from": "developing-ai-enabled-database-solutions",
       "to": "azure-ai-cloud-developer-associate",
       "level": 1,
-      "interest": "",
+      "interest": "services infrastructure",
       "text": "AI-200 is a direct next step from DP-800. DP-800 builds the database side of applications, with the code, security, CI/CD and AI features (embeddings, vector search, RAG) that live in the database, and the people who do that are usually also involved in the infrastructure of the applications it serves. AI-200 covers that services infrastructure (containers, data stores, messaging and monitoring) together with AI features such as vector search, so the two exams meet on the same applications from different sides.",
       "rank": 2
     },
@@ -895,7 +895,7 @@
       "from": "github-administration",
       "to": "agentic-ai-developer",
       "level": 4,
-      "interest": "",
+      "interest": "governing AI coding agents",
       "text": "GH-600 sets guardrails, permissions and autonomy levels for AI coding agents, which touches the policies an enterprise administrator sets in GH-100. The two meet only on governance, though: GH-600 is about running agents, GH-100 about running the enterprise.",
       "mutual": true
     },
@@ -930,7 +930,7 @@
       "from": "github-actions",
       "to": "agentic-ai-business-professional",
       "level": 4,
-      "interest": "",
+      "interest": "agentic workflows for business users",
       "text": "GH-700 has business users create agentic workflow files with triggers, permissions and outputs, which look like GitHub Actions workflows from the outside. A workflow author would find them familiar, but GH-700 is aimed at business roles, so it is a move across rather than a next step."
     },
     {
@@ -1009,7 +1009,7 @@
       "from": "d365-functional-consultant-financials",
       "to": "intelligent-applications-builder-associate",
       "level": 4,
-      "interest": "",
+      "interest": "low-code apps and automation",
       "text": "MB-310 configures Dynamics 365 Finance, and AB-410 builds low-code apps and automation on the Power Platform, which is often used to extend Dynamics 365 processes. It broadens a Finance consultant toward building, but it is a different job.",
       "unreviewed": true
     },
@@ -1056,7 +1056,7 @@
       "from": "d365-business-central-functional-consultant-associate",
       "to": "intelligent-applications-builder-associate",
       "level": 4,
-      "interest": "",
+      "interest": "low-code apps and automation",
       "text": "MB-800 implements Business Central, and AB-410 builds low-code apps and automation on the Power Platform, which Business Central connects to. It broadens a Business Central consultant toward building around the product, but it is a different job.",
       "unreviewed": true
     },
@@ -1084,7 +1084,7 @@
       "from": "d365-business-central-developer-associate",
       "to": "power-platform-developer-associate",
       "level": 4,
-      "interest": "",
+      "interest": "pro-code development",
       "text": "MB-820 extends Business Central with AL, and AB-400 extends the Power Platform with code (plug-ins, connectors, APIs). Both are developer exams for Microsoft business applications, but the languages and platforms differ, so it broadens a Business Central developer rather than building on MB-820.",
       "unreviewed": true
     },
@@ -1121,7 +1121,7 @@
       "from": "m365-teams-administrator-associate",
       "to": "identity-and-access-administrator",
       "level": 4,
-      "interest": "",
+      "interest": "identity and access",
       "text": "Teams depends on Microsoft Entra for guest access and external collaboration, but MS-700 only uses those settings for Teams; SC-300 is identity and access as the whole subject. It broadens a Teams administrator toward identity, but it is not a next step."
     },
     {
@@ -1137,7 +1137,7 @@
       "from": "data-analyst-associate",
       "to": "fabric-data-engineer-associate",
       "level": 4,
-      "interest": "",
+      "interest": "data engineering in Microsoft Fabric",
       "text": "PL-300 builds Power BI reports on data that someone has prepared; DP-700 is that preparation at scale, ingesting and transforming data in Microsoft Fabric, where Power BI also lives. It broadens a data analyst into data engineering, but it is a different job."
     },
     {
@@ -1290,7 +1290,7 @@
       "from": "ai-transformation-leader",
       "to": "copilot-and-agent-administration-fundamentals",
       "level": 4,
-      "interest": "",
+      "interest": "administering Copilot and agents",
       "text": "AB-731 is about understanding generative AI and adopting it in an organization; AB-900 is the fundamentals of administering Microsoft 365, Copilot and agents. It suits someone leading adoption who wants to know what administering Copilot involves, but it is a move across to administration, not a next step."
     },
     {
@@ -1375,7 +1375,7 @@
       "to": "mos-word-expert-m365-apps",
       "level": 2,
       "interest": "",
-      "text": "The recommended order is Word Associate (MO-110) first, then Word Expert (MO-111), because the Expert certification needs the Associate certification. If you are already working toward the Expert, taking the exams the other way round is possible.",
+      "text": "The usual order is Word Associate (MO-110) first, then Word Expert (MO-111), since the Expert exam covers the advanced features on top of the Associate exam's skills. The Word Expert certification has no prerequisite certification, so taking the exams the other way round is possible.",
       "mutual": true,
       "after": []
     },
@@ -1458,7 +1458,7 @@
       "to": "mos-excel-expert-m365-apps",
       "level": 2,
       "interest": "",
-      "text": "The recommended order is Excel Associate (MO-210) first, then Excel Expert (MO-211), because the Expert certification needs the Associate certification. If you are already working toward the Expert, taking the exams the other way round is possible.",
+      "text": "The usual order is Excel Associate (MO-210) first, then Excel Expert (MO-211), since the Expert exam covers the advanced features on top of the Associate exam's skills. The Excel Expert certification has no prerequisite certification, so taking the exams the other way round is possible.",
       "mutual": true,
       "after": []
     },
