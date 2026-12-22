@@ -1150,7 +1150,6 @@ const fillersOf = (rowId: string, rowIndex: number) =>
           data-column={column.id}
           data-group={column.group || undefined}
           data-width={columnWidth(column)}
-          role="columnheader"
         >
           {column.name}
         </div>
@@ -1161,7 +1160,6 @@ const fillersOf = (rowId: string, rowIndex: number) =>
           <div
             class="cert-poster-rowhead"
             style={`grid-row: ${rowLine(rowIndex)} / span 2; grid-column: 1;`}
-            role="rowheader"
           >
             <span class="cert-poster-rowname">{row.name}</span>
             <span class="cert-poster-rowtag">{row.tagline}</span>
@@ -1178,6 +1176,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
             <div
               class={item.cls}
               style={item.style}
+              role="group"
               aria-label={item.label}
               data-columns={item.columns.join(" ")}
               data-row={row.id}
@@ -1661,7 +1660,9 @@ const fillersOf = (rowId: string, rowIndex: number) =>
         data-list-column
         data-columns={column.id}
       >
-        <h3 class="cert-list-heading">{column.name}</h3>
+        <h3 class="cert-list-heading" aria-level="2">
+          {column.name}
+        </h3>
         {rows.map(({ row, certs }) => (
           <div class="cert-list-row" data-list-row>
             <p class="cert-list-tier">{row.name}</p>
@@ -2438,11 +2439,14 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     --plan-color: #1d4ed8;
     --earned-color: #15803d;
     --next-color: #7c3aed;
+    /* Words and icons on those colours. */
+    --mark-ink: #fff;
   }
   :global(.dark) .cert-poster-wrap {
     --plan-color: #60a5fa;
     --earned-color: #4ade80;
     --next-color: #a78bfa;
+    --mark-ink: #0b1220;
   }
   /* Inside the tile, above its name: clear of the plan and earned outlines and of the status tags on
      the tile's top edge. */
@@ -2481,11 +2485,11 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   }
   :global(.cert-draft-controls [data-draft-plan][aria-pressed="true"]) {
     background: var(--plan-color);
-    color: #fff;
+    color: var(--mark-ink, #fff);
   }
   :global(.cert-draft-controls [data-draft-held][aria-pressed="true"]) {
     background: var(--earned-color);
-    color: #fff;
+    color: var(--mark-ink, #fff);
   }
   :global(.cert-draft-restore-icon),
   .is-removed :global(.cert-draft-hide-icon) {
@@ -2506,7 +2510,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     height: 1rem;
     border-radius: 999px;
     background: var(--plan-color);
-    color: #fff;
+    color: var(--mark-ink, #fff);
   }
   .cert-tile.is-planned {
     --ring-width: 3px;
@@ -2527,7 +2531,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     height: 1rem;
     border-radius: 999px;
     background: var(--earned-color);
-    color: #fff;
+    color: var(--mark-ink, #fff);
   }
   .cert-tile.is-earned {
     --ring-width: 2px;
@@ -2661,7 +2665,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   }
   .cert-next-view button[aria-pressed="true"] {
     background: var(--plan-color, #1d4ed8);
-    color: #fff;
+    color: var(--mark-ink, #fff);
   }
   .cert-next-tree {
     display: grid;
@@ -3588,7 +3592,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    opacity: 0.7;
+    color: var(--color-muted-foreground);
   }
   .cert-list ul {
     display: grid;
@@ -3655,7 +3659,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     display: none;
     padding: 0 0.4rem;
     border-radius: 999px;
-    color: #fff;
+    color: var(--mark-ink, #fff);
     font-size: 0.7rem;
     font-weight: 600;
   }
@@ -3688,7 +3692,7 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     padding: 0 0.4rem;
     border-radius: 999px;
     background: var(--next-color);
-    color: #fff;
+    color: var(--mark-ink, #fff);
     font-size: 0.65rem;
     font-weight: 700;
     line-height: 1.1rem;

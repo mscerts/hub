@@ -256,39 +256,35 @@ const notesOf = (
     const posterHref = hasPoster
       ? certificationPosterHref(result.exams, heldList)
       : undefined;
-    const notesBlock = (from: string | undefined, codes: string[]) => {
-      const notes = notesOf(from, codes, heldList);
-      return (
-        notes.length > 0 && (
-          <ul class="roadmap-step-notes">
-            {notes.map((note) => (
-              <li>
-                <span class="roadmap-step-note-code">{note.exam}</span>{" "}
-                {note.interest && (
-                  <span class="roadmap-step-interest">
-                    Interest: {note.interest}.
-                  </span>
-                )}{" "}
-                {note.first && (
-                  <strong class="roadmap-step-first">{note.first}</strong>
-                )}{" "}
-                {note.text}
-              </li>
-            ))}
-          </ul>
-        )
-      );
-    };
+    // The text of each step comes right after its card, which is how a phone and a screen reader show it; a
+    // wide screen puts the texts together below the cards (.roadmap-step-note).
+    const noteOf = (from: string | undefined, code: string) =>
+      notesOf(from, [code], heldList).map((note) => (
+        <p class="roadmap-step-note">
+          <span class="roadmap-step-note-code">{note.exam}</span>{" "}
+          {note.interest && (
+            <span class="roadmap-step-interest">
+              Interest: {note.interest}.
+            </span>
+          )}{" "}
+          {note.first && (
+            <strong class="roadmap-step-first">{note.first}</strong>
+          )}{" "}
+          {note.text}
+        </p>
+      ));
     const stageBlock = (stage: Stage) => (
       <div class="roadmap-stage">
         {stage.label && <p class="roadmap-stage-label">{stage.label}</p>}
         {stage.summary && <p class="roadmap-next-summary">{stage.summary}</p>}
         <CardGrid class="my-2.5">
           {stage.items.map((exam) => (
-            <CertRoadmapExamCard exam={exam} role={stage.role} />
+            <>
+              <CertRoadmapExamCard exam={exam} role={stage.role} />
+              {noteOf(result.heldExam, exam.code)}
+            </>
           ))}
         </CardGrid>
-        {notesBlock(result.heldExam, stage.exams)}
       </div>
     );
     return (
@@ -392,10 +388,12 @@ const notesOf = (
                 )}
                 <CardGrid class="my-2.5">
                   {tab.exams.map((code) => (
-                    <CertRoadmapExamCard exam={examMeta(code)} />
+                    <>
+                      <CertRoadmapExamCard exam={examMeta(code)} />
+                      {noteOf(tab.code, code)}
+                    </>
                   ))}
                 </CardGrid>
-                {notesBlock(tab.code, tab.exams)}
                 {(tab.after ?? []).map((group) => (
                   <div class="roadmap-stage">
                     <p class="roadmap-stage-label">{group.label}</p>
@@ -404,10 +402,12 @@ const notesOf = (
                     )}
                     <CardGrid class="my-2.5">
                       {group.exams.map((code) => (
-                        <CertRoadmapExamCard exam={examMeta(code)} />
+                        <>
+                          <CertRoadmapExamCard exam={examMeta(code)} />
+                          {noteOf(tab.code, code)}
+                        </>
                       ))}
                     </CardGrid>
-                    {notesBlock(tab.code, group.exams)}
                   </div>
                 ))}
                 {tab.to && (
@@ -817,15 +817,28 @@ const notesOf = (
   .roadmap :global(.roadmap-tabpanel[hidden]) {
     display: none;
   }
-  .roadmap :global(.roadmap-step-notes) {
-    margin: 0.25rem 0 0.75rem;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 0.5rem;
+  .roadmap :global(.roadmap-step-note) {
+    margin: -0.5rem 0 0.5rem;
     font-size: 0.85rem;
     line-height: 1.5;
     color: var(--color-muted-foreground, inherit);
+  }
+  /* Two columns of cards: the texts go below them, across both columns. */
+  @media (min-width: 40rem) {
+    .roadmap :global(.roadmap-step-note) {
+      grid-column: 1 / -1;
+      order: 1;
+      margin-bottom: 0;
+    }
+  }
+  /* One column: the text sits under its own card, which already names the exam. */
+  @media (max-width: 39.99rem) {
+    .roadmap :global(.roadmap-step-note > .roadmap-step-note-code) {
+      display: none;
+    }
+    .roadmap :global(.roadmap-tab) {
+      height: 2.25rem;
+    }
   }
   .roadmap :global(.roadmap-step-note-code) {
     font-weight: 700;
@@ -1302,7 +1315,12 @@ const notesOf = (
       if (titleEl) titleEl.textContent = labels.heading;
 
       if (stagesEl) {
-        const cardGrid = (codes: string[], role: "start" | "optional") => {
+        // `from`: the exam the steps follow, whose relationship text comes right after each card
+        const cardGrid = (
+          codes: string[],
+          role: "start" | "optional",
+          from?: string,
+        ) => {
           const grid = document.createElement("div");
           grid.className =
             "not-prose my-2.5 grid grid-cols-1 gap-4 sm:grid-cols-2 [&>*]:my-0";
@@ -1311,38 +1329,35 @@ const notesOf = (
             if (!(card instanceof HTMLElement)) continue;
             card.dataset.examRole = role;
             grid.appendChild(card);
+            if (from) grid.append(...stepNoteNodes(from, code));
           }
           return grid;
         };
-        // why each exam follows the one of its tab: the text of the relationship
-        const notesList = (from: string, codes: string[]) => {
-          const notes = stepNotes(nextStepsData, from, codes, merged.heldCodes);
-          if (notes.length === 0) return undefined;
-          const list = document.createElement("ul");
-          list.className = "roadmap-step-notes";
-          for (const note of notes) {
-            const item = document.createElement("li");
-            const code = document.createElement("span");
-            code.className = "roadmap-step-note-code";
-            code.textContent = note.exam;
-            item.append(code, " ");
-            if (note.interest) {
-              const interest = document.createElement("span");
-              interest.className = "roadmap-step-interest";
-              interest.textContent = `Interest: ${note.interest}.`;
-              item.append(interest, " ");
-            }
-            if (note.first) {
-              const first = document.createElement("strong");
-              first.className = "roadmap-step-first";
-              first.textContent = note.first;
-              item.append(first, " ");
-            }
-            item.append(note.text);
-            list.appendChild(item);
-          }
-          return list;
-        };
+        const stepNoteNodes = (from: string, exam: string) =>
+          stepNotes(nextStepsData, from, [exam], merged.heldCodes).map(
+            (note) => {
+              const item = document.createElement("p");
+              item.className = "roadmap-step-note";
+              const code = document.createElement("span");
+              code.className = "roadmap-step-note-code";
+              code.textContent = note.exam;
+              item.append(code, " ");
+              if (note.interest) {
+                const interest = document.createElement("span");
+                interest.className = "roadmap-step-interest";
+                interest.textContent = `Interest: ${note.interest}.`;
+                item.append(interest, " ");
+              }
+              if (note.first) {
+                const first = document.createElement("strong");
+                first.className = "roadmap-step-first";
+                first.textContent = note.first;
+                item.append(first, " ");
+              }
+              item.append(note.text);
+              return item;
+            },
+          );
         const examStage = (
           label: string,
           codes: string[],
@@ -1496,9 +1511,7 @@ const notesOf = (
             }
 
             if (tab.exams.length > 0) {
-              tPanel.appendChild(cardGrid(tab.exams, "optional"));
-              const notes = notesList(tab.code, tab.exams);
-              if (notes) tPanel.appendChild(notes);
+              tPanel.appendChild(cardGrid(tab.exams, "optional", tab.code));
             }
 
             for (const group of tab.after ?? []) {
@@ -1515,9 +1528,9 @@ const notesOf = (
                 afterSum.textContent = group.summary;
                 afterStage.appendChild(afterSum);
               }
-              afterStage.appendChild(cardGrid(group.exams, "optional"));
-              const groupNotes = notesList(tab.code, group.exams);
-              if (groupNotes) afterStage.appendChild(groupNotes);
+              afterStage.appendChild(
+                cardGrid(group.exams, "optional", tab.code),
+              );
               tPanel.appendChild(afterStage);
             }
 
