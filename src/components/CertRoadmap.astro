@@ -904,8 +904,17 @@ const notesOf = (
   .roadmap:not([data-enhanced]) .roadmap-tablist {
     display: none;
   }
-  .roadmap:not([data-enhanced]) .roadmap-tabpanel[hidden] {
-    display: block;
+  /* Without the script, and on paper, every exam's next steps show, each under its name. In the base layer: only
+     there does an important rule win over Tailwind's own for [hidden]. */
+  @layer base {
+    .roadmap:not([data-enhanced]) .roadmap-tabpanel[hidden] {
+      display: block !important;
+    }
+    @media print {
+      .roadmap .roadmap-tabpanel[hidden] {
+        display: block !important;
+      }
+    }
   }
   .roadmap .roadmap-option,
   .roadmap .roadmap-option *,
@@ -941,9 +950,18 @@ const notesOf = (
     .roadmap .roadmap-actions {
       display: none !important;
     }
-    .roadmap .roadmap-tabpanel[hidden],
     .roadmap .roadmap-next-fallback {
       display: block !important;
+    }
+    .roadmap .roadmap-step,
+    .roadmap .docs-link-card,
+    .roadmap .roadmap-more-list li {
+      break-inside: avoid;
+    }
+    .roadmap .roadmap-stage-label,
+    .roadmap .roadmap-next-summary,
+    .roadmap .roadmap-next-fallback {
+      break-after: avoid;
     }
   }
 </style>
@@ -1532,6 +1550,14 @@ const notesOf = (
             tPanel.dataset.nextPanel = tab.code;
             tPanel.hidden = tIdx !== 0;
 
+            if (hasMultipleTabs) {
+              // on paper, where there are no tabs to press
+              const nameP = document.createElement("p");
+              nameP.className = "roadmap-next-fallback";
+              nameP.textContent = `After ${tab.code}`;
+              tPanel.appendChild(nameP);
+            }
+
             if (tab.label) {
               const stageLabelP = document.createElement("p");
               stageLabelP.className = "roadmap-stage-label";
@@ -2017,6 +2043,21 @@ const notesOf = (
       }
     });
 
+    // Paper cannot open a fold.
+    let unfolded: HTMLDetailsElement[] = [];
+    window.addEventListener("beforeprint", () => {
+      unfolded = [
+        ...root.querySelectorAll<HTMLDetailsElement>(
+          "details.roadmap-more:not([open])",
+        ),
+      ];
+      for (const fold of unfolded) fold.open = true;
+    });
+    window.addEventListener("afterprint", () => {
+      for (const fold of unfolded) fold.open = false;
+      unfolded = [];
+    });
+
     const framesMatchLocation = (candidate: Frame[] | null): boolean => {
       if (!candidate || candidate.length === 0) return false;
       const last = candidate[candidate.length - 1];
@@ -2042,6 +2083,16 @@ const notesOf = (
       const named = idFromHash(location.hash, prefix, knownSingle);
       if (named) return framesFromTarget(named);
       return null;
+    };
+
+    // A browser scrolls to the section an address names, but not to a combined result, whose address names
+    // several, and Firefox and Safari look for the section before it is shown.
+    const showAddressed = () => {
+      const panel = panels.get(frames[frames.length - 1].current);
+      panel?.scrollIntoView({ block: "start", behavior: "instant" });
+      panel
+        ?.querySelector<HTMLElement>(".roadmap-heading")
+        ?.focus({ preventScroll: true });
     };
 
     // The frames of a history entry, if they are for this roadmap and still fit the page.
@@ -2082,6 +2133,12 @@ const notesOf = (
         saveSessionFrames();
         const focus = wanted !== null;
         render(focus, !focus, focus);
+        // An address the visitor opened on the page: a step of the roadmap and an entry of the way back have a state.
+        if (!state && fromHash) {
+          writeHistory("replace", false);
+          showAddressed();
+          return;
+        }
         // The browser's own Back hides the question that had the focus: hand it to the one now shown.
         const active = document.activeElement as HTMLElement | null;
         if (!focus && active && root.contains(active) && !active.offsetParent)
@@ -2091,6 +2148,7 @@ const notesOf = (
       });
     }
 
+    const addressed = restoreFromLocation() !== null;
     const initialState = useHistory ? (history.state as Saved | null) : null;
     const initialHistoryFrames = framesOfState(initialState);
     const initialSessionFrames = framesMatchLocation(initialHistoryFrames)
@@ -2115,6 +2173,15 @@ const notesOf = (
     }
     root.setAttribute("data-enhanced", "");
     render(false);
+    // On a reload and on the way back the browser puts the page where it was.
+    const [visit] = performance.getEntriesByType("navigation");
+    if (
+      addressed &&
+      !["reload", "back_forward"].includes(
+        (visit as PerformanceNavigationTiming | undefined)?.type ?? "",
+      )
+    )
+      showAddressed();
   }
 
   document
