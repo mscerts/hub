@@ -16,26 +16,29 @@ import {
   heldWithImplied,
   stepNotes,
 } from "./cert-roadmap-nav.mjs";
+import { UNSURE_LABEL, withOneCertification } from "./cert-roadmap-one.mjs";
 
 // The certification roadmap (`/certs/guide/roadmap/`) is a decision tree kept in `src/data_files/cert-roadmap.json`:
 // `steps` are questions whose answers lead to another step or to a result, every result names the exams to
 // take, and `nextSteps` says what comes after each exam. `nextSteps` is not written in that file: readRoadmap builds it
 // from the relationships in `src/data_files/cert-relations.json` (src/utils/cert-relations.mjs), the same ones the
 // Certification Poster uses, and the data file only keeps the buttons to a question (`nextStepButtons`, by exam code).
+// The first question chooses between that learning plan and the short route to one certification, which is derived from
+// the plan (src/utils/cert-roadmap-one.mjs).
 // Nothing here makes up an exam, an address or a status:
 // a code is turned into the address of the hub's own exam page, and `tests/scripts/cert-roadmap.test.mjs` fails
 // when a code has no page or the exam is retired or retiring.
 
 /**
  * @typedef {{ label: string, next: string, exclusive?: boolean }} RoadmapAnswer
- * @typedef {{ question: string, help?: string, multi?: boolean, answers: RoadmapAnswer[] }} RoadmapStep
+ * @typedef {{ question: string, help?: string, multi?: boolean, one?: boolean, answers: RoadmapAnswer[] }} RoadmapStep
  * @typedef {{ code: string, role: "start" | "optional", level?: number }} RoadmapExam
- * @typedef {{ title: string, summary: string, heldExam?: string, exams: RoadmapExam[], ordered?: boolean, next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
+ * @typedef {{ title: string, summary: string, single?: boolean, heldExam?: string, exams: RoadmapExam[], ordered?: boolean, next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
  * @typedef {{ exam: string, text: string, interest?: string, first?: { exams: string[], any: boolean, firm: boolean, text: string } }} RoadmapStepNote
  * @typedef {{ label: string, level?: number, summary?: string, exams: string[], steps?: RoadmapStepNote[] }} RoadmapNextStage
  * @typedef {{ label?: string, level?: number, summary: string, exams: string[], steps?: RoadmapStepNote[], after?: RoadmapNextStage[], to?: { label: string, step: string } }} RoadmapExamNext
  * @typedef {{ text: string, href?: string, children?: OutlineItem[] }} OutlineItem
- * @typedef {{ start: string, steps: Record<string, RoadmapStep>, results: Record<string, RoadmapResult>, nextSteps?: Record<string, RoadmapExamNext> }} Roadmap
+ * @typedef {{ start: string, planStart?: string, steps: Record<string, RoadmapStep>, results: Record<string, RoadmapResult>, nextSteps?: Record<string, RoadmapExamNext> }} Roadmap
  */
 
 /** The id of the result for a visitor who holds the certification of an exam, "AZ-104" -> "r-next-az-104". */
@@ -126,12 +129,43 @@ export function readRelations(root = process.cwd()) {
  * @returns {Roadmap}
  */
 export function readRoadmap(root = process.cwd()) {
-  const { nextStepButtons, ...file } = JSON.parse(
+  const { oneCertification, ...plan } = readPlanFile(root);
+  return withOneCertification(planOf(plan, root), oneCertification, {
+    titles: oneTitles(plan, root),
+    experts: new Set(Object.keys(activePrerequisitesMap(root))),
+  });
+}
+
+/** The certification an exam earns; an Office Specialist exam goes by its own name (Learn groups them). */
+function oneTitles(plan, root) {
+  const titles = certificationTitles(root);
+  for (const step of Object.values(plan.steps))
+    for (const { next } of step.answers) {
+      const code = /^r-next-(mo-.+)$/.exec(next)?.[1]?.toUpperCase();
+      if (code) titles.set(code, examNameOf(readExamPage(code, root)));
+    }
+  return titles;
+}
+
+/**
+ * The learning plan alone, without the first question and the short route to one certification.
+ * @returns {Roadmap}
+ */
+export function readPlan(root = process.cwd()) {
+  const { oneCertification: _short, ...plan } = readPlanFile(root);
+  return planOf(plan, root);
+}
+
+function readPlanFile(root) {
+  return JSON.parse(
     readFileSync(
       path.resolve(root, "src", "data_files", "cert-roadmap.json"),
       "utf8",
     ),
   );
+}
+
+function planOf({ nextStepButtons, ...file }, root) {
   const nextSteps = examNextSteps(
     readRelations(root),
     loadCertPoster(root).certifications,
@@ -411,8 +445,13 @@ export function roadmapProblems(roadmap) {
       problems.push(
         `Result "${id}": the link "${result.link.href}" is not an https address or a lowercase /certs/ path with a trailing slash`,
       );
-    if (result.next && !(result.next.to in steps))
-      problems.push(`Result "${id}": "${result.next.to}" is not a step`);
+    // the button of a one-certification result leads to the plan's result, any other to a question
+    if (result.next && !(result.next.to in (result.single ? results : steps)))
+      problems.push(
+        `Result "${id}": "${result.next.to}" is not a ${result.single ? "result" : "step"}`,
+      );
+    if (result.single && result.exams.length !== 1)
+      problems.push(`Result "${id}" must name exactly one certification`);
   }
   for (const [code, entry] of Object.entries(roadmap.nextSteps ?? {})) {
     if (!examAreaOf(code))
@@ -482,6 +521,9 @@ function readData(root, name, fallback) {
 }
 
 /** The source of an exam's hub page, or "" when the exam has no live page. */
+const examNameOf = (page) =>
+  /^examName:\s*"?(.*?)"?\s*$/m.exec(page)?.[1] ?? "";
+
 function readExamPage(code, root) {
   const area = examAreaOf(code);
   if (!area) return "";
@@ -770,8 +812,23 @@ export function roadmapOutline(
     }
   }
   const written = new Set();
+  // The short route asks the plan's questions again, so it is described rather than written out: what it does
+  // and the exam each "I am not sure" leads to.
+  const shortRoute = () => ({
+    text: "One certification to take next: the questions of the learning plan with one answer each. For someone who holds a certification it is one of the exams listed after it in the plan, by default the first. Someone without one who is not sure gets:",
+    children: Object.entries(roadmap.steps).flatMap(([id, item]) => {
+      if (id.startsWith("one-after-")) return [];
+      const unsure =
+        item.one &&
+        item.answers.find((answer) => answer.label === UNSURE_LABEL);
+      if (!unsure) return [];
+      const [exam] = roadmap.results[unsure.next].exams;
+      return [{ text: item.question, children: [examLine(exam.code)] }];
+    }),
+  });
   const step = (id, depth) => {
     const item = roadmap.steps[id];
+    if (item.one) return shortRoute();
     if (written.has(id))
       return { text: `${item.question} (the answers are listed above)` };
     if (depth > (minDepth.get(id) ?? depth))
@@ -816,7 +873,7 @@ export function activeRoadmapStatuses(today = new Date()) {
 export function describeExam(code, root = process.cwd(), today = new Date()) {
   const text = readExamPage(code, root);
   if (!text) return "";
-  const name = /^examName:\s*"?(.*?)"?\s*$/m.exec(text)?.[1] ?? "";
+  const name = examNameOf(text);
   const status = activeRoadmapStatuses(today)[code]?.text;
   const word = ROADMAP_STATUS_WORDS[status ?? ""];
   return name ? `${name}${word ? ` (${word})` : ""}` : "";

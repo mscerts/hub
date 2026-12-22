@@ -39,6 +39,7 @@ import {
   heldResultId,
   panelId,
   reachableIds,
+  readPlan,
   readRelations,
   readRoadmap,
   resultStages,
@@ -55,10 +56,16 @@ import {
 } from "../../src/utils/cert-poster.mjs";
 import { loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
 import { serializeMdx } from "../../src/utils/markdown/serializeMdx.ts";
+import {
+  UNSURE_LABEL,
+  nextCandidates,
+} from "../../src/utils/cert-roadmap-one.mjs";
 import { interestFor } from "../../src/utils/cert-relations.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
-const roadmap = readRoadmap(root);
+// the learning plan; the short route in front of it (readRoadmap) has its own tests at the end of this file
+const roadmap = readPlan(root);
+const fullRoadmap = readRoadmap(root);
 // the data file as it is written, without the results readRoadmap derives from it
 const dataFile = JSON.parse(
   readFileSync(join(root, "src/data_files/cert-roadmap.json"), "utf8"),
@@ -2278,4 +2285,124 @@ test("a result links the certification poster with the exams to take, once the p
     componentSource,
     /url\.search = coreCodes\.length\s*\? `\?exams=\$\{coreCodes\.join\(","\)\}\$\{heldCodes\.length/,
   );
+});
+
+test("the first question chooses between one certification and a learning plan", () => {
+  assert.deepEqual(roadmapProblems(fullRoadmap), []);
+  assert.equal(fullRoadmap.planStart, roadmap.start);
+  const goal = fullRoadmap.steps[fullRoadmap.start];
+  assert.deepEqual(
+    goal.answers.map((answer) => answer.next),
+    ["one-start", roadmap.start],
+  );
+  // the learning plan behind it is the plan, unchanged
+  for (const [id, step] of Object.entries(roadmap.steps))
+    assert.deepEqual(fullRoadmap.steps[id], step);
+  for (const [id, result] of Object.entries(roadmap.results))
+    assert.deepEqual(fullRoadmap.results[id], result);
+  assert.equal(
+    reachableIds(fullRoadmap).size,
+    Object.keys(fullRoadmap.steps).length +
+      Object.keys(fullRoadmap.results).length,
+  );
+});
+
+test("the short route asks for one answer at a time and always ends in one certification", () => {
+  const live = new Set(examCodesOf(roadmap));
+  const paths = [];
+  const walk = (id, depth) => {
+    const step = fullRoadmap.steps[id];
+    if (step) {
+      assert.ok(step.one && !step.multi, `${id} is not a single choice`);
+      for (const answer of step.answers) walk(answer.next, depth + 1);
+      return;
+    }
+    const result = fullRoadmap.results[id];
+    paths.push(depth);
+    if (!result.single) {
+      // where a path ends, or a retired exam without a successor
+      assert.ok(result.exams.length === 0 && result.link, id);
+      return;
+    }
+    assert.equal(result.exams.length, 1, id);
+    assert.ok(live.has(result.exams[0].code), id);
+    assert.ok(!result.title.startsWith("Exam "), `${id} has no title`);
+    assert.ok(result.next.to in roadmap.results, id);
+    assert.notEqual(result.exams[0].code, result.heldExam);
+    // an Expert certification is only next for someone who can earn it: the holder of a prerequisite, or
+    // of the retired exam it replaces
+    const [group] = buildPrerequisiteGroups(
+      [result.exams[0].code],
+      prereqMap,
+      result.heldExam ? [result.heldExam] : [],
+    );
+    if (group) assert.match(id, /^r-one-new-/, `${id} skips a prerequisite`);
+  };
+  walk("one-start", 1);
+  // the goal, then at most 5 questions
+  assert.ok(Math.max(...paths) <= 6, `${Math.max(...paths)} questions`);
+});
+
+test("not being sure on the short route gives the usual next certification", () => {
+  const unsure = (id) => {
+    const answer = fullRoadmap.steps[id].answers.at(-1);
+    assert.equal(answer.label, UNSURE_LABEL, id);
+    return fullRoadmap.results[answer.next].exams[0].code;
+  };
+  // no copy of the plan's own "not sure" answer, which lists every fundamentals exam
+  assert.equal(
+    fullRoadmap.steps["one-new-area"].answers.filter((answer) =>
+      /not sure/i.test(answer.label),
+    ).length,
+    1,
+  );
+  assert.equal(unsure("one-new-area"), "AZ-900");
+  // an area's default is what usually follows its fundamentals exam, so the two routes agree
+  for (const [focus, fundamentals] of [
+    ["azure-focus", "AZ-900"],
+    ["build-focus", "AI-901"],
+    ["data-focus", "DP-900"],
+    ["m365-focus", "AB-900"],
+    ["security-focus", "SC-900"],
+    ["bizapps-focus", "PL-900"],
+    ["github-focus", "GH-900"],
+  ])
+    assert.equal(
+      unsure(`one-${focus}`),
+      unsure(`one-after-${fundamentals.toLowerCase()}`),
+      focus,
+    );
+  // for a certification someone holds: the most recommended step of its relationships, unless
+  // several are equal and the data file settles it
+  for (const id of Object.keys(fullRoadmap.steps)) {
+    const code = /^one-after-(.+)$/.exec(id)?.[1].toUpperCase();
+    if (!code) continue;
+    const [first] = nextCandidates(roadmap.nextSteps[code]);
+    const settled = dataFile.oneCertification.unsureAfter[code];
+    assert.equal(unsure(id), settled ?? first.pick, id);
+    if (settled)
+      assert.ok(roadmap.nextSteps[code].exams.includes(settled), code);
+  }
+});
+
+test("a certification that needs another one first gives way to it on the short route", () => {
+  const next = (id) => fullRoadmap.results[id];
+  assert.equal(next("r-one-az-900-az-700").exams[0].code, "AZ-104");
+  assert.match(next("r-one-az-900-az-700").summary, /AZ-104, then AZ-700\./);
+  assert.match(
+    next("r-one-ab-900-ms-721").summary,
+    /AB-650, then MS-700, then MS-721\./,
+  );
+  // too early is not next
+  assert.equal(next("r-one-az-900-az-305"), undefined);
+  // the holder of a retired exam gets its successor, not the exam before it
+  assert.equal(next("r-one-new-sec-cloud").exams[0].code, "SC-500");
+  assert.equal(next("r-one-sec-cloud").exams[0].code, "AZ-104");
+});
+
+test("the Markdown copy describes the short route once and writes the learning plan out", async () => {
+  const copy = await serializeMdx("<CertRoadmap />\n");
+  assert.match(copy, /What are you looking for\?/);
+  assert.match(copy, /What do you mostly do in security\?\n\s+\* \[SC-300/);
+  assert.doesNotMatch(copy, /What would you like to do after/);
 });

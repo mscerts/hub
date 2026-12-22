@@ -1,7 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import { getCollection } from "astro:content";
-import { CardGrid, LinkButton, LinkCard } from "@components/docs";
+import { LinkCard } from "@components/docs";
 import { sidebarIconForHref } from "@data/docs-sidebar";
 import { guideChangeFor } from "@utils/guide-change.mjs";
 import CertRoadmapExamCard from "./CertRoadmapExamCard.astro";
@@ -166,7 +166,7 @@ const notesOf = (
           Select one or more options, then continue.
         </p>
       )}
-      <CardGrid>
+      <div class="roadmap-cards">
         {step.answers.map((answer, index) => (
           <a
             href={`#${idOf(answer.next)}`}
@@ -176,7 +176,7 @@ const notesOf = (
             data-option-index={String(index)}
             data-exclusive={answer.exclusive ? "true" : undefined}
           >
-            <span class="flex min-w-0 items-center gap-3">
+            <span class="roadmap-option-main">
               {step.multi && (
                 <span class="roadmap-checkbox" aria-hidden="true">
                   <Icon
@@ -187,14 +187,10 @@ const notesOf = (
               )}
               <span class="roadmap-option-label">{answer.label}</span>
             </span>
-            <Icon
-              name="ph:caret-right"
-              class="roadmap-option-chevron"
-              aria-hidden="true"
-            />
+            <span class="roadmap-option-chevron" aria-hidden="true"></span>
           </a>
         ))}
-      </CardGrid>
+      </div>
       {step.multi && (
         <div class="roadmap-multi-footer mt-4 flex flex-wrap items-center gap-2">
           <button
@@ -209,14 +205,14 @@ const notesOf = (
       )}
       {id !== start && (
         <p class="roadmap-restart mt-4">
-          <LinkButton
+          <a
+            class="roadmap-button is-ghost"
+            data-docs-link-button
             href={`#${idOf(start)}`}
-            variant="ghost"
-            size="sm"
             data-roadmap-reset
           >
             Start over
-          </LinkButton>
+          </a>
         </p>
       )}
     </section>
@@ -229,16 +225,15 @@ const notesOf = (
     const heldList = result.heldExam
       ? [...heldWithImplied([result.heldExam], prereqMap)]
       : [];
-    const prereqGroups = buildPrerequisiteGroups(
-      startCodes,
-      prereqMap,
-      heldList,
-    );
+    // the short route names one certification: its prerequisites and what comes after it are in the full plan
+    const prereqGroups = result.single
+      ? []
+      : buildPrerequisiteGroups(startCodes, prereqMap, heldList);
     const prereqExams = prereqGroups.flatMap((group) => group.exams);
     // Every exam has one card on the panel: the stages of the result keep theirs (their text names them), and
     // the tab of an exam adds only what the stages and the prerequisite sections do not show.
     const nextTabs = buildNextStepTabs(
-      startCodes,
+      result.single ? [] : startCodes,
       new Set([
         ...heldList,
         ...result.exams.map((exam) => exam.code),
@@ -250,7 +245,9 @@ const notesOf = (
     const tabJumpSteps = new Set(
       nextTabs.map((tab) => tab.to?.step).filter(Boolean),
     );
-    const stages = stagesOf(result, new Set(prereqExams));
+    const stages: Stage[] = result.single
+      ? [{ role: "start", exams: startCodes, items: startCodes.map(examMeta) }]
+      : stagesOf(result, new Set(prereqExams));
     const posterHref = hasPoster
       ? certificationPosterHref(result.exams, heldList)
       : undefined;
@@ -284,11 +281,15 @@ const notesOf = (
       <div class="roadmap-stage">
         {stage.label && <p class="roadmap-stage-label">{stage.label}</p>}
         {stage.summary && <p class="roadmap-next-summary">{stage.summary}</p>}
-        <CardGrid class="my-2.5">
+        <div class="roadmap-cards">
           {stage.items.map((exam) =>
-            stepCard(result.heldExam, exam, stage.role),
+            stepCard(
+              result.single ? undefined : result.heldExam,
+              exam,
+              stage.role,
+            ),
           )}
-        </CardGrid>
+        </div>
       </div>
     );
     return (
@@ -310,7 +311,9 @@ const notesOf = (
         }
         aria-labelledby={`${idOf(id)}-title`}
       >
-        <p class="roadmap-kicker roadmap-kicker--result">Your roadmap</p>
+        <p class="roadmap-kicker roadmap-kicker--result">
+          {result.single ? "Your next certification" : "Your roadmap"}
+        </p>
         <h2 class="roadmap-heading" tabindex="-1">
           <span id={`${idOf(id)}-title`}>{result.title}</span>
         </h2>
@@ -324,11 +327,11 @@ const notesOf = (
             <p class="roadmap-stage-label">{prereq.label}</p>
             <p class="roadmap-next-summary">{prereq.summary}</p>
             {prereq.exams.length > 0 && (
-              <CardGrid class="my-2.5">
+              <div class="roadmap-cards">
                 {prereq.exams.map((code) => (
                   <CertRoadmapExamCard exam={examMeta(code)} />
                 ))}
-              </CardGrid>
+              </div>
             )}
             {prereq.otherNote && (
               <p class="roadmap-next-summary mt-2">{prereq.otherNote}</p>
@@ -390,32 +393,32 @@ const notesOf = (
                 {tab.summary && (
                   <p class="roadmap-next-summary">{tab.summary}</p>
                 )}
-                <CardGrid class="my-2.5">
+                <div class="roadmap-cards">
                   {tab.exams.map((code) => stepCard(tab.code, examMeta(code)))}
-                </CardGrid>
+                </div>
                 {(tab.after ?? []).map((group) => (
                   <div class="roadmap-stage">
                     <p class="roadmap-stage-label">{group.label}</p>
                     {group.summary && (
                       <p class="roadmap-next-summary">{group.summary}</p>
                     )}
-                    <CardGrid class="my-2.5">
+                    <div class="roadmap-cards">
                       {group.exams.map((code) =>
                         stepCard(tab.code, examMeta(code)),
                       )}
-                    </CardGrid>
+                    </div>
                   </div>
                 ))}
                 {tab.to && (
                   <p class="mt-2">
-                    <LinkButton
+                    <a
+                      class="roadmap-button is-secondary"
+                      data-docs-link-button
                       href={`#${idOf(tab.to.step)}`}
-                      variant="secondary"
-                      size="sm"
                       data-roadmap-jump={tab.to.step}
                     >
                       {tab.to.label}
-                    </LinkButton>
+                    </a>
                   </p>
                 )}
               </div>
@@ -429,33 +432,33 @@ const notesOf = (
         )}
         <p class="roadmap-actions mt-4 flex flex-wrap items-center gap-2">
           {result.next && !tabJumpSteps.has(result.next.to) && (
-            <LinkButton
+            <a
+              class="roadmap-button is-primary"
+              data-docs-link-button
               href={`#${idOf(result.next.to)}`}
-              variant="primary"
-              size="sm"
               data-roadmap-jump={result.next.to}
             >
               {result.next.label}
-            </LinkButton>
+            </a>
           )}
           {posterHref && (
-            <LinkButton
+            <a
+              class="roadmap-button is-secondary"
+              data-docs-link-button
               href={posterHref}
-              variant="secondary"
-              size="sm"
               data-roadmap-map
             >
               See it on the certification poster
-            </LinkButton>
+            </a>
           )}
-          <LinkButton
+          <a
+            class="roadmap-button is-secondary"
+            data-docs-link-button
             href={`#${idOf(start)}`}
-            variant="secondary"
-            size="sm"
             data-roadmap-reset
           >
             Start over
-          </LinkButton>
+          </a>
           {history && (
             <button
               type="button"
@@ -489,24 +492,24 @@ const notesOf = (
     <p class="roadmap-actions mt-4 flex flex-wrap items-center gap-2">
       <span class="contents" data-combined-jumps></span>
       {hasPoster && (
-        <LinkButton
+        <a
+          class="roadmap-button is-secondary"
+          data-docs-link-button
           href={CERTIFICATION_POSTER_HREF}
-          variant="secondary"
-          size="sm"
           data-roadmap-map
           data-combined-map
         >
           See it on the certification poster
-        </LinkButton>
+        </a>
       )}
-      <LinkButton
+      <a
+        class="roadmap-button is-secondary"
+        data-docs-link-button
         href={`#${idOf(start)}`}
-        variant="secondary"
-        size="sm"
         data-roadmap-reset
       >
         Start over
-      </LinkButton>
+      </a>
       {history && (
         <button
           type="button"
@@ -521,8 +524,10 @@ const notesOf = (
   </section>
 </div>
 
-<style>
-  .roadmap-panel {
+{/* Global, every selector under .roadmap: a scoped style puts an attribute on each of the page's thousands of
+     elements. The styles of the parts there are hundreds of are in CertRoadmapExamCard.astro. */}
+<style is:global>
+  .roadmap .roadmap-panel {
     display: none;
     scroll-margin-top: 6rem;
   }
@@ -540,7 +545,7 @@ const notesOf = (
   .roadmap[data-enhanced] .roadmap-panel[data-active] {
     display: block;
   }
-  .roadmap-bar,
+  .roadmap .roadmap-bar,
   .roadmap:not([data-enhanced]) .roadmap-kicker:not(.roadmap-kicker--result),
   .roadmap:not([data-enhanced]) .roadmap-copy,
   .roadmap:not([data-enhanced]) .roadmap-multi-hint,
@@ -561,13 +566,13 @@ const notesOf = (
   .roadmap[data-enhanced] .roadmap-restart {
     display: none;
   }
-  .roadmap-multi-hint {
+  .roadmap .roadmap-multi-hint {
     margin: -0.375rem 0 1rem;
     font-size: 0.8125rem;
     font-weight: 500;
     color: var(--color-muted-foreground);
   }
-  .roadmap-checkbox {
+  .roadmap .roadmap-checkbox {
     display: inline-grid;
     place-items: center;
     width: 1.25rem;
@@ -581,22 +586,22 @@ const notesOf = (
       background-color 120ms ease,
       border-color 120ms ease;
   }
-  .roadmap-checkbox-icon {
+  .roadmap .roadmap-checkbox-icon {
     opacity: 0;
     transition: opacity 120ms ease;
   }
-  .roadmap-option[data-checked] {
+  .roadmap .roadmap-option[data-checked] {
     border-color: var(--color-primary);
     background: color-mix(in oklch, var(--color-primary) 7%, var(--color-card));
   }
-  .roadmap-option[data-checked] .roadmap-checkbox {
+  .roadmap .roadmap-option[data-checked] .roadmap-checkbox {
     border-color: var(--color-primary);
     background: var(--color-primary);
   }
-  .roadmap-option[data-checked] .roadmap-checkbox-icon {
+  .roadmap .roadmap-option[data-checked] .roadmap-checkbox-icon {
     opacity: 1;
   }
-  .roadmap-continue {
+  .roadmap .roadmap-continue {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -613,25 +618,25 @@ const notesOf = (
       background-color 120ms ease,
       opacity 120ms ease;
   }
-  .roadmap-continue:hover:not(:disabled) {
+  .roadmap .roadmap-continue:hover:not(:disabled) {
     background: var(--color-primary-hover);
   }
-  .roadmap-continue:disabled {
+  .roadmap .roadmap-continue:disabled {
     opacity: 0.45;
     cursor: default;
   }
-  .roadmap-combined-summaries {
+  .roadmap .roadmap-combined-summaries {
     display: grid;
     gap: 0.625rem;
     margin-bottom: 1.25rem;
   }
-  .roadmap-combined-summaries :global(.roadmap-combined-item) {
+  .roadmap .roadmap-combined-summaries .roadmap-combined-item {
     padding: 0.75rem 1rem;
     border-radius: 0.75rem;
     border: 1px solid var(--color-border);
     background: var(--color-card);
   }
-  .roadmap-combined-summaries :global(.roadmap-combined-item-title) {
+  .roadmap .roadmap-combined-summaries .roadmap-combined-item-title {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -641,7 +646,7 @@ const notesOf = (
     font-weight: 700;
     color: var(--color-card-foreground);
   }
-  .roadmap-combined-summaries :global(.roadmap-combined-code) {
+  .roadmap .roadmap-combined-summaries .roadmap-combined-code {
     display: inline-flex;
     align-items: center;
     padding: 0.0625rem 0.4375rem;
@@ -653,14 +658,14 @@ const notesOf = (
     font-weight: 700;
     line-height: 1.4;
   }
-  .roadmap-combined-summaries :global(.roadmap-combined-item-body) {
+  .roadmap .roadmap-combined-summaries .roadmap-combined-item-body {
     margin: 0;
     font-size: 0.8125rem;
     line-height: 1.5;
     color: var(--color-muted-foreground);
   }
-  .roadmap-back,
-  .roadmap-copy {
+  .roadmap .roadmap-back,
+  .roadmap .roadmap-copy {
     display: inline-flex;
     flex: none;
     align-items: center;
@@ -675,22 +680,22 @@ const notesOf = (
     font-weight: 600;
     cursor: pointer;
   }
-  .roadmap-back:hover:not(:disabled),
-  .roadmap-copy:hover {
+  .roadmap .roadmap-back:hover:not(:disabled),
+  .roadmap .roadmap-copy:hover {
     background: var(--color-muted);
   }
-  .roadmap-back:focus-visible,
-  .roadmap-copy:focus-visible,
-  .roadmap-continue:focus-visible,
-  .roadmap-trail :global(.roadmap-trail-step:focus-visible) {
+  .roadmap .roadmap-back:focus-visible,
+  .roadmap .roadmap-copy:focus-visible,
+  .roadmap .roadmap-continue:focus-visible,
+  .roadmap .roadmap-trail .roadmap-trail-step:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
-  .roadmap-back:disabled {
+  .roadmap .roadmap-back:disabled {
     opacity: 0.45;
     cursor: default;
   }
-  .roadmap-trail {
+  .roadmap .roadmap-trail {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -698,15 +703,15 @@ const notesOf = (
     font-size: 0.8125rem;
     color: var(--color-muted-foreground);
   }
-  .roadmap-trail :global(.roadmap-trail-item) {
+  .roadmap .roadmap-trail .roadmap-trail-item {
     display: inline-flex;
     align-items: center;
   }
-  .roadmap-trail :global(.roadmap-trail-item + .roadmap-trail-item)::before {
+  .roadmap .roadmap-trail .roadmap-trail-item + .roadmap-trail-item::before {
     content: "\203A" / "";
     margin-right: 0.5rem;
   }
-  .roadmap-trail :global(.roadmap-trail-step) {
+  .roadmap .roadmap-trail .roadmap-trail-step {
     padding: 0.125rem 0.375rem;
     border: 0;
     border-radius: 0.375rem;
@@ -719,16 +724,16 @@ const notesOf = (
       background-color 120ms ease,
       color 120ms ease;
   }
-  .roadmap-trail :global(.roadmap-trail-step:hover) {
+  .roadmap .roadmap-trail .roadmap-trail-step:hover {
     background: var(--color-muted);
     color: var(--color-card-foreground);
     text-decoration: underline;
   }
-  .roadmap-trail :global(.roadmap-trail-last) {
+  .roadmap .roadmap-trail .roadmap-trail-last {
     color: var(--color-card-foreground);
     font-weight: 600;
   }
-  .roadmap-live {
+  .roadmap .roadmap-live {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -737,13 +742,13 @@ const notesOf = (
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
-  .roadmap-kicker {
+  .roadmap .roadmap-kicker {
     margin: 0 0 0.25rem;
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--color-muted-foreground);
   }
-  .roadmap-heading {
+  .roadmap .roadmap-heading {
     margin-top: 0;
     margin-bottom: 1rem;
     font-size: 1.5rem;
@@ -751,19 +756,19 @@ const notesOf = (
     font-weight: 700;
     outline: none;
   }
-  .roadmap-help {
+  .roadmap .roadmap-help {
     margin: 0 0 1rem;
     font-size: 0.875rem;
     color: var(--color-muted-foreground);
   }
-  .roadmap-summary {
+  .roadmap .roadmap-summary {
     margin: 0 0 1rem;
     line-height: 1.6;
   }
-  .roadmap :global(.roadmap-stage + .roadmap-stage) {
+  .roadmap .roadmap-stage + .roadmap-stage {
     margin-top: 1rem;
   }
-  .roadmap :global(.roadmap-stage-label) {
+  .roadmap .roadmap-stage-label {
     margin: 0.75rem 0 0.375rem;
     font-size: 0.75rem;
     font-weight: 700;
@@ -771,7 +776,7 @@ const notesOf = (
     text-transform: uppercase;
     color: var(--color-muted-foreground);
   }
-  .roadmap :global(.roadmap-tablist) {
+  .roadmap .roadmap-tablist {
     display: flex;
     flex-wrap: wrap;
     gap: 0.375rem;
@@ -779,7 +784,7 @@ const notesOf = (
     padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--color-border);
   }
-  .roadmap :global(.roadmap-tab) {
+  .roadmap .roadmap-tab {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -797,32 +802,32 @@ const notesOf = (
       border-color 120ms ease,
       color 120ms ease;
   }
-  .roadmap :global(.roadmap-tab:hover) {
+  .roadmap .roadmap-tab:hover {
     background: var(--color-muted);
     color: var(--color-card-foreground);
   }
-  .roadmap :global(.roadmap-tab[aria-selected="true"]) {
+  .roadmap .roadmap-tab[aria-selected="true"] {
     border-color: var(--color-primary);
     background: var(--color-primary);
     color: var(--color-primary-foreground);
   }
-  .roadmap :global(.roadmap-tab:focus-visible) {
+  .roadmap .roadmap-tab:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
-  .roadmap :global(.roadmap-tabpanel[hidden]) {
+  .roadmap .roadmap-tabpanel[hidden] {
     display: none;
   }
   /* An exam and why it follows, in one box: the exam at the top is the link. */
-  .roadmap :global(.roadmap-step) {
+  .roadmap .roadmap-step {
     border: 1px solid var(--color-border);
     border-radius: 0.75rem;
     background: var(--color-card);
   }
-  .roadmap :global(.roadmap-step:only-child) {
+  .roadmap .roadmap-step:only-child {
     grid-column: 1 / -1;
   }
-  .roadmap :global(.roadmap-step > .docs-link-card) {
+  .roadmap .roadmap-step > .docs-link-card {
     border-color: transparent;
     background: none;
     box-shadow: none;
@@ -830,10 +835,10 @@ const notesOf = (
     translate: none;
     padding-bottom: 0.5rem;
   }
-  .roadmap :global(.roadmap-step:has(> .docs-link-card:hover)) {
+  .roadmap .roadmap-step:has(> .docs-link-card:hover) {
     border-color: var(--color-border-strong);
   }
-  .roadmap :global(.roadmap-step-note) {
+  .roadmap .roadmap-step-note {
     margin: 0;
     padding: 0 1.25rem 1.1rem;
     font-size: 0.85rem;
@@ -841,21 +846,21 @@ const notesOf = (
     color: var(--color-muted-foreground, inherit);
   }
   @media (max-width: 39.99rem) {
-    .roadmap :global(.roadmap-step-note) {
+    .roadmap .roadmap-step-note {
       padding: 0 1rem 1rem;
     }
-    .roadmap :global(.roadmap-tab) {
+    .roadmap .roadmap-tab {
       height: 2.25rem;
     }
   }
-  .roadmap :global(.roadmap-step-note-code) {
+  .roadmap .roadmap-step-note-code {
     font-weight: 700;
     color: var(--color-card-foreground, inherit);
   }
-  .roadmap :global(.roadmap-more > summary) {
+  .roadmap .roadmap-more > summary {
     cursor: pointer;
   }
-  .roadmap :global(.roadmap-more-list) {
+  .roadmap .roadmap-more-list {
     margin: 0.25rem 0 0.75rem;
     padding: 0;
     list-style: none;
@@ -865,74 +870,74 @@ const notesOf = (
     line-height: 1.5;
     color: var(--color-muted-foreground, inherit);
   }
-  .roadmap :global(.roadmap-more-list a) {
+  .roadmap .roadmap-more-list a {
     text-decoration: none;
   }
-  .roadmap :global(.roadmap-more-list a:hover) {
+  .roadmap .roadmap-more-list a:hover {
     text-decoration: underline;
   }
-  .roadmap :global(.roadmap-step-interest) {
+  .roadmap .roadmap-step-interest {
     font-style: italic;
   }
-  .roadmap :global(.roadmap-step-first) {
+  .roadmap .roadmap-step-first {
     font-weight: 600;
     color: var(--color-card-foreground, inherit);
   }
-  .roadmap :global(.roadmap-next-summary) {
+  .roadmap .roadmap-next-summary {
     margin: 0 0 0.5rem;
     font-size: 0.875rem;
     color: var(--color-muted-foreground);
   }
-  .roadmap :global(.roadmap-next-fallback) {
+  .roadmap .roadmap-next-fallback {
     margin: 0.75rem 0 0.25rem;
     font-size: 0.875rem;
     font-weight: 700;
     color: var(--color-card-foreground);
   }
-  .roadmap[data-enhanced] :global(.roadmap-next-fallback) {
+  .roadmap[data-enhanced] .roadmap-next-fallback {
     display: none;
   }
-  .roadmap:not([data-enhanced]) :global(.roadmap-tablist) {
+  .roadmap:not([data-enhanced]) .roadmap-tablist {
     display: none;
   }
-  .roadmap:not([data-enhanced]) :global(.roadmap-tabpanel[hidden]) {
+  .roadmap:not([data-enhanced]) .roadmap-tabpanel[hidden] {
     display: block;
   }
-  .roadmap-option,
-  .roadmap-option :global(*),
-  .roadmap :global(.docs-link-card),
-  .roadmap :global(.docs-link-card *) {
+  .roadmap .roadmap-option,
+  .roadmap .roadmap-option *,
+  .roadmap .docs-link-card,
+  .roadmap .docs-link-card * {
     text-decoration: none !important;
   }
   /* On a phone every button and exam code a thumb presses is at least 2.25rem high. */
   @media (max-width: 47.99rem) {
-    .roadmap-back,
-    .roadmap :global(.roadmap-trail-step),
-    .roadmap :global(.roadmap-tab),
-    .roadmap-actions :global(a),
-    .roadmap-actions :global(button),
-    .roadmap :global(.roadmap-more-list a) {
+    .roadmap .roadmap-back,
+    .roadmap .roadmap-trail-step,
+    .roadmap .roadmap-tab,
+    .roadmap .roadmap-actions a,
+    .roadmap .roadmap-actions button,
+    .roadmap .roadmap-more-list a {
       min-height: 2.25rem;
     }
-    .roadmap :global(.roadmap-more > summary) {
+    .roadmap .roadmap-more > summary {
       padding-block: 0.55rem;
     }
-    .roadmap :global(.roadmap-more-list a) {
+    .roadmap .roadmap-more-list a {
       display: inline-flex;
       align-items: center;
     }
   }
   @media print {
-    .roadmap-bar,
-    .roadmap-restart,
-    .roadmap-multi-hint,
-    .roadmap-multi-footer,
-    .roadmap :global(.roadmap-tablist),
-    .roadmap-actions {
+    .roadmap .roadmap-bar,
+    .roadmap .roadmap-restart,
+    .roadmap .roadmap-multi-hint,
+    .roadmap .roadmap-multi-footer,
+    .roadmap .roadmap-tablist,
+    .roadmap .roadmap-actions {
       display: none !important;
     }
-    .roadmap :global(.roadmap-tabpanel[hidden]),
-    .roadmap :global(.roadmap-next-fallback) {
+    .roadmap .roadmap-tabpanel[hidden],
+    .roadmap .roadmap-next-fallback {
       display: block !important;
     }
   }
@@ -1330,8 +1335,7 @@ const notesOf = (
           from?: string,
         ) => {
           const grid = document.createElement("div");
-          grid.className =
-            "not-prose my-2.5 grid grid-cols-1 gap-4 sm:grid-cols-2 [&>*]:my-0";
+          grid.className = "roadmap-cards";
           for (const code of codes) {
             const card = examCardTemplates.get(code)?.cloneNode(true);
             if (!(card instanceof HTMLElement)) continue;
@@ -1555,8 +1559,7 @@ const notesOf = (
               const jumpA = document.createElement("a");
               jumpA.href = `#${prefix}-${tab.to.step}`;
               jumpA.dataset.roadmapJump = tab.to.step;
-              jumpA.className =
-                "group not-prose inline-flex h-8 max-w-full min-w-0 items-center justify-center gap-1 rounded-lg border border-border bg-card px-3 text-center text-xs font-medium text-card-foreground no-underline shadow-sm transition hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2";
+              jumpA.className = "roadmap-button is-secondary";
               jumpA.textContent = tab.to.label;
               jumpWrap.appendChild(jumpA);
               tPanel.appendChild(jumpWrap);

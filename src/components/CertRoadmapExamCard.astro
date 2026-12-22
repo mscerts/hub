@@ -76,7 +76,7 @@ function statusPillClass(status: string): string {
       </span>
     </span>
   </span>
-  <Icon name="ph:caret-right" class="exam-card-caret" aria-hidden="true" />
+  <span class="exam-card-caret" aria-hidden="true"></span>
 </a>
 
 {/* Hundreds of these cards are on the roadmap page, so their styles are classes here and not a list of
@@ -137,9 +137,32 @@ function statusPillClass(status: string): string {
   .roadmap-option-chevron,
   .exam-card-caret {
     @apply text-muted-foreground group-hover:text-primary size-4 shrink-0 transition-transform group-hover:translate-x-0.5;
+    /* ph:caret-right as a mask: an inline icon on every card and answer is a tenth of the page */
+    background: currentColor;
+    print-color-adjust: exact;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='m181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128L90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32'/%3E%3C/svg%3E")
+      center / contain no-repeat;
   }
   /* The answers of a question (CertRoadmap.astro). */
   .roadmap-option {
     @apply border-border bg-card hover:border-border-strong hover:shadow-default flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-inherit no-underline shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:px-5 sm:py-4;
+  }
+  .roadmap-option-main {
+    @apply flex min-w-0 items-center gap-3;
+  }
+  .roadmap-cards {
+    @apply my-5 grid grid-cols-1 gap-4 sm:grid-cols-2;
+  }
+  .roadmap-button {
+    @apply inline-flex h-8 max-w-full min-w-0 items-center justify-center gap-1 rounded-lg px-3 text-center text-xs font-medium no-underline transition focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+  .roadmap-button.is-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary-hover focus:bg-primary-hover;
+  }
+  .roadmap-button.is-secondary {
+    @apply border-border bg-card text-card-foreground hover:bg-muted border shadow-sm;
+  }
+  .roadmap-button.is-ghost {
+    @apply text-muted-foreground hover:bg-muted hover:text-foreground;
   }
 </style>

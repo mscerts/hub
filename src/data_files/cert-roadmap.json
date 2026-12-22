@@ -1,5 +1,140 @@
 {
   "start": "experience",
+  "oneCertification": {
+    "goal": {
+      "id": "goal",
+      "question": "What are you looking for?",
+      "help": "Your next certification is one recommendation, after a few quick questions. A learning plan covers every area you pick, with the certifications that fit and what comes after them.",
+      "one": "My next certification",
+      "plan": "A learning plan"
+    },
+    "start": {
+      "id": "one-start",
+      "question": "Where are you starting from?",
+      "answers": [
+        {
+          "label": "I am new to this and want to learn the basics",
+          "next": "new-area"
+        },
+        {
+          "label": "I have hands-on experience, but no certification yet",
+          "next": "pro-area"
+        },
+        {
+          "label": "I already hold a Microsoft or GitHub certification",
+          "next": "certified-next"
+        },
+        {
+          "label": "My exam is retiring or was retired",
+          "next": "retired-area"
+        }
+      ]
+    },
+    "questions": {
+      "new-area": {
+        "question": "Which area interests you most?",
+        "unsure": "r-fund-azure"
+      },
+      "new-azure": {
+        "question": "What would you like to learn about on Azure?",
+        "unsure": "r-fund-azure"
+      },
+      "business-focus": {
+        "question": "Which of these fits you best?",
+        "unsure": "r-ai-professional"
+      },
+      "pro-area": {
+        "question": "Which area do you want to get certified in?",
+        "unsure": "r-azure-admin"
+      },
+      "azure-focus": {
+        "question": "What do you mostly do on Azure?",
+        "unsure": "r-azure-admin"
+      },
+      "build-focus": {
+        "question": "What do you mostly build?",
+        "unsure": "r-azure-ai-apps"
+      },
+      "dev-db": {
+        "question": "Which database do you mostly build on?"
+      },
+      "data-focus": {
+        "question": "What do you mostly do with data?",
+        "unsure": "r-fabric-analytics"
+      },
+      "m365-focus": {
+        "question": "What do you mostly do in Microsoft 365?",
+        "unsure": "r-m365-admin"
+      },
+      "security-focus": {
+        "question": "What do you mostly do in security?",
+        "unsure": "r-sec-identity"
+      },
+      "bizapps-focus": {
+        "question": "What do you mostly do on Power Platform or Dynamics 365?",
+        "unsure": "r-power-apps"
+      },
+      "dynamics-focus": {
+        "question": "Which Dynamics 365 app do you mostly work with?"
+      },
+      "github-focus": {
+        "question": "What do you mostly do with GitHub?",
+        "unsure": "r-gh-copilot"
+      },
+      "certified-next": {
+        "question": "In which area is the certification you want to build on?",
+        "help": "If you hold several, pick the area closest to the work you do or want to do. For a certification Microsoft has retired or is retiring, go back and choose \"My exam is retiring or was retired\"."
+      },
+      "certified-ab": {
+        "help": null
+      },
+      "retired-area": {
+        "question": "Which area was the exam in?"
+      },
+      "retired-azure": {
+        "question": "Which retired or retiring Azure, data or Windows Server exam?"
+      },
+      "retired-azure-ai": {
+        "question": "Which retired or retiring Azure AI or data science exam?"
+      },
+      "retired-security": {
+        "question": "Which retired or retiring security or compliance exam?"
+      },
+      "retired-m365": {
+        "question": "Which retired or retiring Microsoft 365 exam?"
+      },
+      "retired-bizapps": {
+        "question": "Which retired or retiring Power Platform or Dynamics 365 exam?"
+      }
+    },
+    "unsureAfter": {
+      "GH-900": "GH-300"
+    },
+    "picks": {
+      "r-devops": "AZ-104",
+      "r-arch-azure": "AZ-104",
+      "r-azure-multi-agent": "AI-103",
+      "r-arch-security": "SC-300",
+      "r-arch-ai": "AB-620"
+    },
+    "splits": {
+      "r-dyn-bc": {
+        "question": "What do you do in Business Central?",
+        "answers": [
+          {
+            "label": "Set it up and implement it for customers",
+            "exam": "MB-800",
+            "summary": "MB-800 is for functional consultants who implement core application setup processes for small and medium businesses in Business Central. It also counts toward the AB-100 architect certification."
+          },
+          {
+            "label": "Develop extensions for it",
+            "exam": "MB-820",
+            "summary": "MB-820 is for developers who design, develop, test and maintain solutions based on Business Central. It also counts toward the AB-100 architect certification."
+          }
+        ]
+      }
+    }
+  },
   "steps": {
     "experience": {
       "question": "Why are you interested in Microsoft Certifications?",

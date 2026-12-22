@@ -47,7 +47,7 @@ describe("bundle extraction helpers", () => {
     const body = expandCertRoadmap("Intro\n\n<CertRoadmap />\n");
     assert.match(
       body,
-      /^- Why are you interested in Microsoft Certifications\?/m,
+      /^- What are you looking for\?[\s\S]*Why are you interested in Microsoft Certifications\?/m,
     );
     assert.match(
       body,
