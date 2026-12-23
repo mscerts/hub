@@ -3,10 +3,11 @@
 // counts when the upcoming course takes over (src/data_files/course-changes.json), and the course page's banner
 // says them in words (docs/course-next.md).
 
+// name of the count, the kinds of the picks it counts (a page of the PostgreSQL manual is a documentation page)
 const KINDS = [
-  ["modules", "module"],
-  ["docs", "docs"],
-  ["other", "github"],
+  ["modules", ["module"]],
+  ["docs", ["docs", "postgresql"]],
+  ["other", ["github"]],
 ];
 
 /** The pages a course links, once each: `<kind>|<path>` of every pick of every task and every group's fundamentals. */
@@ -34,8 +35,8 @@ export function courseContentChanges(before, after) {
   const was = courseContent(before);
   const now = courseContent(after);
   const changes = {};
-  for (const [name, kind] of KINDS) {
-    const has = (key) => key.startsWith(`${kind}|`);
+  for (const [name, kinds] of KINDS) {
+    const has = (key) => kinds.some((kind) => key.startsWith(`${kind}|`));
     changes[name] = {
       added: [...now].filter((key) => has(key) && !was.has(key)).length,
       removed: [...was].filter((key) => has(key) && !now.has(key)).length,

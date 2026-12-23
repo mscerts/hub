@@ -11,12 +11,12 @@ import {
   gateJudged,
   gateStats,
   indexDecisions,
-  kindOfPath,
   learnUrl,
   manualAccepts,
   parseNumbers,
   validateDecisions,
 } from "../../scripts/lib/course-gates.mjs";
+import { kindOfPath } from "../../scripts/lib/course-format.mjs";
 import { exampleJudged } from "./helpers/example-judging.mjs";
 
 const TASK = {
@@ -1279,7 +1279,9 @@ test("a page of GitHub's own sites is kind github, and Learn's validator is neve
     kindOfPath("/well-architected/governance/recommendations/governing-agents"),
     "github",
   );
+  assert.equal(kindOfPath("/docs/current/ddl-partitioning.html"), "postgresql");
   assert.equal(kindOfPath("/training/modules/m"), "module");
+  assert.equal(kindOfPath("/training/modules/m/2-unit"), "unit");
   assert.equal(kindOfPath("/azure/storage/blobs"), "docs");
   const asked = [];
   const store = {

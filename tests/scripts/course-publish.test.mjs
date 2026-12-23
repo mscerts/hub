@@ -10,6 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test, { after } from "node:test";
+import { courseCard } from "../../scripts/course-cards.mjs";
 import { main as publishMain } from "../../scripts/course-publish.mjs";
 import {
   REQUIRED_CACHE_FILES,
@@ -286,5 +287,60 @@ test("course-publish: checks public-routes.json paths array without false-positi
   assert.doesNotMatch(
     capPresent.out.join("\n"),
     /is not in src\/data_files\/public-routes\.json yet/,
+  );
+});
+
+test("course-publish: the course of an exam with a four-digit survey code gets a card that names the survey", async () => {
+  const root = makeWorld();
+  const survey = {
+    source: "https://techcommunity.microsoft.com/discussions/x/y/1",
+    posted: "2026-12-22",
+  };
+  const files = join(root, "src", "data_files");
+  mkdirSync(join(files, "blueprint-surveys"));
+  writeFileSync(
+    join(files, "blueprint-surveys", "DP-9999.json"),
+    JSON.stringify({
+      code: "DP-9999",
+      name: "An exam",
+      ...survey,
+      lines: readGuideFixture("GH-900").lines,
+    }),
+  );
+  const exam = join(root, "src", "content", "docs", "azure", "DP-9999.mdx");
+  mkdirSync(dirname(exam));
+  writeFileSync(
+    exam,
+    '<Tabs>\n  <TabItem label="Text">\n    <CardGrid>\n    </CardGrid>\n  </TabItem>\n</Tabs>\n',
+  );
+  const { course } = exampleCourse();
+  const built = join(root, "DP-9999.json");
+  writeFileSync(
+    built,
+    JSON.stringify({
+      ...course,
+      code: "DP-9999",
+      inputs: { ...course.inputs, survey },
+    }),
+  );
+  const io = capture();
+  const code = await publishMain(["DP-9999", "--from", built, "--offline"], {
+    root,
+    env: {},
+    verdictsFor: verdicts(),
+    ...io,
+  });
+  assert.equal(code, 0, io.err.join("\n"));
+  assert.ok(
+    readFileSync(exam, "utf8").includes(
+      courseCard("DP-9999", { survey: true }),
+    ),
+  );
+  assert.match(
+    readFileSync(
+      join(root, "src", "content", "docs", "courses", "dp-9999.mdx"),
+      "utf8",
+    ),
+    /Microsoft has not confirmed this exam/,
   );
 });

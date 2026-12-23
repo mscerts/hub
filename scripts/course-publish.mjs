@@ -58,7 +58,8 @@ function parseArgs(argv) {
     else if (options.code) throw new Error("Only one exam code can be given");
     else options.code = arg.toUpperCase();
   }
-  if (!options.code || !/^[A-Z]{2,3}-\d{3}$/.test(options.code)) {
+  // four digits: the code of a blueprint survey (the course file has to say so, see course-format.mjs)
+  if (!options.code || !/^[A-Z]{2,3}-\d{3,4}$/.test(options.code)) {
     throw new Error("A valid exam code (for example AB-650) is required");
   }
   return options;
@@ -194,7 +195,12 @@ export async function main(argv, deps = {}) {
   const before = readFileSync(examFile, "utf8");
   const statusBefore = cardStatus(before, code);
   if (statusBefore === "missing") {
-    writeFileSync(examFile, withCard(before, code));
+    writeFileSync(
+      examFile,
+      withCard(before, code, {
+        survey: parsedSource.inputs?.survey !== undefined,
+      }),
+    );
     log(`Added ${code} Study Guide Course card to ${examFile}`);
   }
   const statusAfter = cardStatus(readFileSync(examFile, "utf8"), code);

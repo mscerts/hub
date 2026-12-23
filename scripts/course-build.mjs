@@ -28,11 +28,15 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { currentFromVerdict, learnsyncVerdicts } from "./course-file.mjs";
-import { currentScope, learnsyncDir, readGuides } from "./course-source.mjs";
+import {
+  currentScope,
+  learnsyncDir,
+  parsedGuide,
+  readGuides,
+} from "./course-source.mjs";
 import { decisionsProblems } from "./lib/course-audience.mjs";
 import { buildCourse } from "./lib/course-build.mjs";
 import { eachPick } from "./lib/course-format.mjs";
-import { parseGuide } from "./lib/course-guide.mjs";
 import {
   builtForVersion,
   versionRef,
@@ -83,7 +87,7 @@ function storedGuide({ code, root, env }) {
     env.LEARN_EXAMS_FILE || join(root, "src", "data_files", "learn-exams.json"),
   ).get(code);
   if (!stored) return null;
-  const guide = { ...parseGuide(stored.lines), hash: stored.hash };
+  const guide = parsedGuide(stored);
   return { guide, name: stored.name ?? guide.name ?? null };
 }
 

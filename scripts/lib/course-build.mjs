@@ -42,14 +42,18 @@
 
 import {
   COURSE_SCHEMA_VERSION,
+  DOC_KINDS,
+  PICK_KINDS,
   courseStats,
+  isLearnKind,
+  kindOfPath,
   moduleOfPick,
   validateCourse,
 } from "./course-format.mjs";
 import { isClassic } from "./course-classic.mjs";
 import { CONCEPT_TITLE } from "./course-candidates.mjs";
 import { isConceptPath } from "./course-toc.mjs";
-import { ACCEPTED_BY_MAINTAINER, kindOfPath } from "./course-gates.mjs";
+import { ACCEPTED_BY_MAINTAINER } from "./course-gates.mjs";
 import { buildAudience } from "./course-audience.mjs";
 import { handsOnReason } from "./course-handson.mjs";
 import {
@@ -62,7 +66,7 @@ import {
 
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const SOURCE_ORDER = { P1: 0, P2: 1, P3: 2, P4: 3, P5: 4, P6: 5 };
-const KIND_ORDER = { module: 0, unit: 1, docs: 2, github: 3 };
+const KIND_ORDER = Object.fromEntries(PICK_KINDS.map((kind, i) => [kind, i]));
 // a page that fits a task as core stays there; a page of the fundamentals comes before one that only supports a task
 const CLASS_ORDER = { core: 0, [FOUNDATION_CLASS]: 1, supporting: 2 };
 
@@ -523,13 +527,12 @@ export function buildCourse({
       continue;
     }
     const kind = m.target.kind ?? kindOfPath(path);
-    const modulePath =
-      kind === "docs" || kind === "github"
-        ? null
-        : path.split("/").slice(0, 4).join("/");
+    const modulePath = DOC_KINDS.includes(kind)
+      ? null
+      : path.split("/").slice(0, 4).join("/");
     const moduleInfo = modulePath ? (describe?.(modulePath) ?? null) : null;
     const title =
-      (kind === "docs" || kind === "github"
+      (DOC_KINDS.includes(kind)
         ? null
         : (describe?.(path)?.title ??
           (kind === "module" ? moduleInfo?.title : null))) ??
@@ -561,16 +564,15 @@ export function buildCourse({
             },
           }
         : {}),
-      source:
-        kind === "github"
-          ? "P6"
-          : own
-            ? "P1"
-            : modulePath
-              ? "P3"
-              : listedBy.has(path)
-                ? "P2"
-                : "P4",
+      source: !isLearnKind(kind)
+        ? "P6"
+        : own
+          ? "P1"
+          : modulePath
+            ? "P3"
+            : listedBy.has(path)
+              ? "P2"
+              : "P4",
       ...(!modulePath && listedBy.has(path) ? { via: listedBy.get(path) } : {}),
       ...(unitSig ? { unitSig } : {}),
       signals: {},
@@ -703,14 +705,14 @@ export function buildCourse({
                   shownUnder: r.shownUnder,
                 }));
           // likewise, a task without documentation of its own points to accepted docs placed once under sibling tasks
-          const docOverlaps = picks.some(
-            (p) => p.target.kind === "docs" || p.target.kind === "github",
+          const docOverlaps = picks.some((p) =>
+            DOC_KINDS.includes(p.target.kind),
           )
             ? []
             : routed.repeats
                 .filter(
                   (r) =>
-                    (r.kind === "docs" || r.kind === "github") &&
+                    DOC_KINDS.includes(r.kind) &&
                     r.alsoFits.includes(t.key) &&
                     !isFoundationKey(r.shownUnder),
                 )
@@ -738,6 +740,7 @@ export function buildCourse({
     inputs: {
       guideHash: guide.hash,
       ...(guide.asOf?.text ? { guideAsOf: guide.asOf.text } : {}),
+      ...(guide.survey ? { survey: guide.survey } : {}),
       scopeFingerprint: scope.inputs.fingerprint,
       scope: structuredClone(scope.inputs.snapshot),
       picked: [...picked].sort((a, b) => byText(a[0], b[0])),

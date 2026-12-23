@@ -646,7 +646,7 @@ export function readCourses({ coursesDir, historyDir, examsFile }) {
   }
   if (!existsSync(coursesDir)) return { rows, problems };
   for (const name of readdirSync(coursesDir).sort()) {
-    if (!/^[A-Z]{2,3}-\d{3}\.json$/.test(name)) continue;
+    if (!/^[A-Z]{2,3}-\d{3,4}\.json$/.test(name)) continue;
     const file = join(coursesDir, name);
     let course;
     try {
@@ -660,6 +660,8 @@ export function readCourses({ coursesDir, historyDir, examsFile }) {
       problems.push(`${file} cannot be read: ${error.message}`);
       continue;
     }
+    // a course that follows a blueprint survey: the exam has no study guide, so there is nothing to compare it with
+    if (course.inputs?.survey) continue;
     let history;
     try {
       history = readHistory(historyDir, course.code);

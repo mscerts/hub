@@ -1168,6 +1168,14 @@ test("the real allowlist selects resource links and skips share buttons, Learn a
   const patterns = readIncludePatterns(realToml);
   assert.ok(patterns.length >= 15, `${patterns.length} patterns`);
   for (const p of patterns) new RegExp(p); // every pattern is valid for the JS engine too
+  // the PostgreSQL manual, which no other check opens
+  assert.ok(
+    patterns.some((p) =>
+      new RegExp(p).test(
+        "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+      ),
+    ),
+  );
   // the fixture site is not called dist/ (the repo's .gitignore would drop it); the pages are
   // named relative to it
   const site = join(fixtures, "built-site");

@@ -26,7 +26,6 @@ import {
   eachPick,
   validateCourse,
 } from "./lib/course-format.mjs";
-import { parseGuide } from "./lib/course-guide.mjs";
 import { AREA_BY_PREFIX } from "./lib/areas.mjs";
 import {
   numberReview,
@@ -45,7 +44,7 @@ import {
 import { NEXT_SUFFIX, PREVIOUS_SUFFIX } from "./lib/course-format.mjs";
 import { findVersion, guideOfVersion } from "./lib/course-version.mjs";
 import { readHistory } from "./lib/guide-history.mjs";
-import { learnsyncDir, readGuides } from "./course-source.mjs";
+import { learnsyncDir, parsedGuide, readGuides } from "./course-source.mjs";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const USAGE = `Usage: node scripts/course-file.mjs validate <CODE|file> [--live]
@@ -116,9 +115,12 @@ function parseArgs(argv) {
   return options;
 }
 
-/** An exam code, or `<CODE>.next` / `<CODE>.previous` for the upcoming or the previous course of the exam. */
+/**
+ * An exam code, or `<CODE>.next` / `<CODE>.previous` for the upcoming or the previous course of the exam. A code of
+ * four digits is that of a blueprint survey.
+ */
 const isCode = (value) =>
-  /^[A-Za-z]{2,3}-\d{3}(\.next|\.previous)?$/i.test(value);
+  /^[A-Za-z]{2,3}-\d{3,4}(\.next|\.previous)?$/i.test(value);
 
 /** The address of the exam's lab page when the hub has one (the course page points there), else null. */
 function labPageOf(code, root) {
@@ -294,7 +296,7 @@ export async function main(argv, deps = {}) {
         env.LEARN_EXAMS_FILE ||
           join(root, "src", "data_files", "learn-exams.json"),
       ).get(course.code);
-      if (stored) guide = { ...parseGuide(stored.lines), hash: stored.hash };
+      if (stored) guide = parsedGuide(stored);
     } catch (e) {
       error(e.message);
       return 2;

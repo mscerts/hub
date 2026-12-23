@@ -494,6 +494,47 @@ test("the command: a current course exits 0, a stale one exits 1 and prints the 
   assert.equal(parsed.guide.added.length, 1);
 });
 
+test("a course that follows a blueprint survey is compared with the survey's outline", async () => {
+  const w = world({ course: null, guide: false });
+  const survey = {
+    source: "https://techcommunity.microsoft.com/discussions/x/y/1",
+    posted: "2026-12-22",
+  };
+  const { course } = exampleCourse();
+  const files = join(w.root, "src", "data_files");
+  mkdirSync(join(files, "blueprint-surveys"));
+  const outline = (lines) =>
+    writeFileSync(
+      join(files, "blueprint-surveys", "DP-9999.json"),
+      JSON.stringify({ code: "DP-9999", name: "An exam", ...survey, lines }),
+    );
+  writeFileSync(
+    join(files, "courses", "DP-9999.json"),
+    JSON.stringify({
+      ...course,
+      code: "DP-9999",
+      inputs: { ...course.inputs, survey },
+    }),
+  );
+  const status = async () => {
+    const c = capture();
+    await main(["dp-9999", "--json"], {
+      root: w.root,
+      env: { LEARNSYNC_DIR: w.dir },
+      fetchImpl: w.fetchImpl,
+      ...c,
+    });
+    assert.deepEqual(c.err, []);
+    return JSON.parse(c.out.join("\n")).guide;
+  };
+  const { lines } = readGuideFixture("GH-900");
+  outline(lines);
+  const same = await status();
+  assert.deepEqual([same.added, same.removed, same.moved], [[], [], []]);
+  outline([...lines, "- One more task of the last skill group"]);
+  assert.equal((await status()).added.length, 1);
+});
+
 test("--all with no course files says so; with one it summarises", async () => {
   const none = world({ course: null });
   const c = capture();

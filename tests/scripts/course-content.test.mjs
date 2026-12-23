@@ -121,3 +121,21 @@ test("every recorded content change names a course, a guide version and whole co
     }
   }
 });
+
+test("a page of the PostgreSQL manual counts as documentation", () => {
+  const before = course(group([task(pick("docs", "/d/a"))]));
+  const after = course(
+    group([
+      task(
+        pick("docs", "/d/a"),
+        pick("postgresql", "/docs/current/x.html"),
+        pick("postgresql", "/docs/current/y.html"),
+      ),
+    ]),
+  );
+  assert.deepEqual(courseContentChanges(before, after), {
+    modules: { added: 0, removed: 0 },
+    docs: { added: 2, removed: 0 },
+    other: { added: 0, removed: 0 },
+  });
+});

@@ -9,6 +9,7 @@ import {
   eachPick,
   moduleOfPick,
   pickProblems,
+  surveyProblem,
   validateCourse,
 } from "../../scripts/lib/course-format.mjs";
 import { exampleCourse, pick } from "./helpers/example-course.mjs";
@@ -139,6 +140,160 @@ test("only the courses of the GitHub exams may show a github page", () => {
   assert.ok(
     other.errors.some((e) => /only the courses of the GitHub exams/.test(e)),
     other.errors.join("|"),
+  );
+});
+
+const manual = (extra = {}) =>
+  pick({
+    target: { kind: "postgresql", path: "/docs/current/ddl-partitioning.html" },
+    title: "Table Partitioning - PostgreSQL documentation",
+    source: "P6",
+    evidence: "Shows how partition bounds and pruning work.",
+    ...extra,
+  });
+
+test("a postgresql pick is a page of the current PostgreSQL manual with the source P6 and an evidence quote", () => {
+  assert.deepEqual(pickProblems(manual()), []);
+  assert.match(
+    pickProblems(manual({ source: "P4" })).join("|"),
+    /a postgresql page is a P6 pick/,
+  );
+  assert.match(
+    pickProblems(manual({ evidence: undefined })).join("|"),
+    /evidence/,
+  );
+  // a P6 pick names every other site it can be a page of
+  assert.match(
+    pickProblems(
+      pick({ target: { kind: "docs", path: "/azure/x" }, source: "P6" }),
+    ).join("|"),
+    /a P6 pick is a page of GitHub's own sites \(kind github\) or of the PostgreSQL manual \(kind postgresql\)/,
+  );
+  for (const path of [
+    "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+    "/docs/18/ddl-partitioning.html",
+    "/docs/current/",
+    "/docs/current/ddl-partitioning.html#DDL-PARTITIONING-OVERVIEW",
+    "/docs/current/ddl-partitioning",
+    "/docs/current/DDL-Partitioning.html",
+    "/about/news/postgresql-18-released-3142/",
+  ])
+    assert.match(
+      pickProblems(manual({ target: { kind: "postgresql", path } })).join("|"),
+      /a postgresql target must be a page of the current PostgreSQL manual/,
+      path,
+    );
+});
+
+test("only the course of an exam about PostgreSQL may show a page of its manual", () => {
+  const { course, guide } = exampleCourse();
+  course.domains[0].groups[0].tasks[0].picks.push(manual());
+  const other = validateCourse(structuredClone(course), { guide });
+  assert.ok(
+    other.errors.some((e) =>
+      /ddl-partitioning\.html is a PostgreSQL manual page; only the course of an exam about PostgreSQL/.test(
+        e,
+      ),
+    ),
+    other.errors.join("|"),
+  );
+  const own = validateCourse(
+    { ...course, name: "Developing AI applications with PostgreSQL on Azure" },
+    { guide },
+  );
+  assert.deepEqual(own.errors, []);
+});
+
+test("Learn's validator and its catalog are not asked about a page of another site", () => {
+  const { course, guide } = exampleCourse();
+  course.name = "Developing AI applications with PostgreSQL on Azure";
+  course.domains[0].groups[0].tasks[0].picks.push(manual());
+  const asked = [];
+  const result = validateCourse(course, {
+    guide,
+    isCurrent: (path) => {
+      asked.push(path);
+      return { ok: true };
+    },
+    titleOf: (path) => {
+      asked.push(path);
+      return null;
+    },
+  });
+  assert.deepEqual(result.errors, []);
+  assert.ok(asked.length > 0);
+  assert.ok(!asked.some((path) => path.startsWith("/docs/current/")));
+});
+
+const SURVEY = {
+  source:
+    "https://techcommunity.microsoft.com/discussions/skills-hub-discussions/an-exam/1",
+  posted: "2026-12-22",
+};
+
+test("a course can follow a blueprint survey: the exam has no study guide, and only then its code may have four digits", () => {
+  const { course, guide } = exampleCourse();
+  const survey = { ...structuredClone(course), code: "DP-9999" };
+  assert.match(
+    validateCourse(survey).errors.join("|"),
+    /code "DP-9999" is not an exam code/,
+  );
+  survey.inputs.survey = SURVEY;
+  assert.deepEqual(
+    validateCourse(survey, { guide: { ...guide, survey: SURVEY } }).errors,
+    [],
+  );
+  // three digits stay possible: a survey can also use the real code
+  assert.deepEqual(
+    validateCourse(
+      { ...survey, code: "DP-999" },
+      { guide: { ...guide, survey: SURVEY } },
+    ).errors,
+    [],
+  );
+  assert.match(
+    validateCourse({ ...survey, code: "DP-99999" }).errors.join("|"),
+    /is not an exam code/,
+  );
+});
+
+test("the survey of a course names Microsoft's post and its day, and never stands beside a study guide", () => {
+  assert.equal(surveyProblem(undefined), null);
+  assert.equal(surveyProblem(SURVEY), null);
+  for (const [survey, problem] of [
+    [null, /must be \{ source, posted \}/],
+    ["a survey", /must be \{ source, posted \}/],
+    [{ ...SURVEY, source: undefined }, /source must be/],
+    // the survey itself is not the source: a visitor cannot read it without answering it
+    [{ ...SURVEY, source: "https://www.starttest.com/x" }, /source must be/],
+    [{ ...SURVEY, source: `${SURVEY.source}?WT.mc_id=x` }, /without a query/],
+    [{ ...SURVEY, posted: "December 22, 2026" }, /posted must be YYYY-MM-DD/],
+  ])
+    assert.match(surveyProblem(survey), problem);
+
+  const { course, guide } = exampleCourse();
+  const errorsOf = (inputs, against) =>
+    validateCourse(
+      { ...course, inputs: { ...course.inputs, ...inputs } },
+      { guide: against },
+    ).errors.join("|");
+  assert.match(
+    errorsOf({ survey: SURVEY }, guide),
+    /but the exam has a study guide: build the course from it/,
+  );
+  assert.match(
+    errorsOf({}, { ...guide, survey: SURVEY }),
+    /only a blueprint survey, no study guide: inputs\.survey must name it/,
+  );
+  assert.match(
+    errorsOf(
+      {
+        survey: SURVEY,
+        guideVersion: { n: 1, asOf: "2026-12-22", hash: "x" },
+      },
+      { ...guide, survey: SURVEY },
+    ),
+    /has no version of a study guide/,
   );
 });
 

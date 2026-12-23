@@ -14,14 +14,23 @@
  *       Compares the domain / group / task headings of a course page with the guide. Exit 1 on a difference.
  *
  * Inputs (nothing is fetched for the guide):
- *   the guide text   src/data_files/learn-exams.json (LEARN_EXAMS_FILE), as the New Exam Monitor stores it
+ *   the guide text   src/data_files/learn-exams.json (LEARN_EXAMS_FILE), as the New Exam Monitor stores it; for an
+ *                    exam that has no study guide yet, the outline of its blueprint survey in the folder
+ *                    blueprint-surveys next to that file
  *   learnsync data   a checkout in LEARNSYNC_DIR (default: ../learnsync next to this repo), else the files
  *                    of mscerts/learnsync main on raw.githubusercontent.com; module-links.json is optional
  *   the course list  https://learn.microsoft.com/api/catalog/?type=courses (one request; the cached
  *                    learn-content.json has no course -> learning path edges)
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -38,7 +47,52 @@ export const COURSES_URL =
 export const LEARNSYNC_RAW =
   "https://raw.githubusercontent.com/mscerts/learnsync/main/data";
 
-/** The stored guides of the tracker file: Map code -> { code, name, hash, updatedAt, lines }. */
+/** The folder of the blueprint surveys, next to the tracker file. */
+export const SURVEYS_DIR = "blueprint-surveys";
+
+/**
+ * The outlines of the blueprint surveys (<dir>/<CODE>.json, docs/course-source.md): the skills of an exam Microsoft
+ * is only considering, written down as the lines of a study guide because the exam has none. Each has the shape of a
+ * stored guide, with `survey` ({ source, posted }), Microsoft's post and its day, to tell it from one.
+ */
+export function readSurveys(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((name) => name.endsWith(".json"))
+    .sort()
+    .map((name) => {
+      const file = join(dir, name);
+      let outline;
+      try {
+        outline = JSON.parse(readFileSync(file, "utf8"));
+      } catch (error) {
+        throw new Error(`Cannot read ${file}: ${error.message}`);
+      }
+      if (
+        `${outline?.code}.json` !== name ||
+        !Array.isArray(outline.lines) ||
+        !outline.source ||
+        !outline.posted
+      )
+        throw new Error(
+          `${file} is not the outline of a blueprint survey (code, name, source, posted, lines)`,
+        );
+      return {
+        code: outline.code,
+        name: outline.name,
+        hash: createHash("sha256")
+          .update(outline.lines.join("\n"))
+          .digest("hex"),
+        lines: outline.lines,
+        survey: { source: outline.source, posted: outline.posted },
+      };
+    });
+}
+
+/**
+ * The stored guides of the tracker file: Map code -> { code, name, hash, updatedAt, lines }. An exam that has only a
+ * blueprint survey is in it with the outline of the survey (`survey` is set); its study guide, once there is one, wins.
+ */
 export function readGuides(file) {
   let tracker;
   try {
@@ -48,12 +102,22 @@ export function readGuides(file) {
   }
   if (!Array.isArray(tracker?.studyGuides))
     throw new Error(`${file} has no studyGuides list`);
-  return new Map(
+  const guides = new Map(
     tracker.studyGuides
       .filter((g) => Array.isArray(g.lines))
       .map((g) => [g.code, g]),
   );
+  for (const outline of readSurveys(join(dirname(file), SURVEYS_DIR)))
+    if (!guides.has(outline.code)) guides.set(outline.code, outline);
+  return guides;
 }
+
+/** A stored guide, parsed, with its hash and, when it is the outline of a blueprint survey, the `survey`. */
+export const parsedGuide = (stored) => ({
+  ...parseGuide(stored.lines),
+  hash: stored.hash,
+  ...(stored.survey ? { survey: stored.survey } : {}),
+});
 
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
 
@@ -294,7 +358,7 @@ export async function main(argv, deps = {}) {
   const guide = guides.get(options.code);
   if (!guide) {
     error(
-      `No stored study guide text for ${options.code} (the New Exam Monitor stores the guides of the exams the hub covers).`,
+      `No stored study guide text for ${options.code} (the New Exam Monitor stores the guides of the exams the hub covers; the outline of a blueprint survey is a file of src/data_files/${SURVEYS_DIR}).`,
     );
     return 2;
   }

@@ -115,6 +115,8 @@ test("GA4 loader pushes native Arguments objects rather than arrays", () => {
 test("generated course pages get no legacy aliases, the older course pages keep theirs", () => {
   const rules = redirectRules({}, [
     "certs/courses/ab-100/",
+    // the course of an exam that has only a blueprint survey
+    "certs/courses/dp-1000/",
     "certs/courses/az-104course-v3/",
   ]);
   const sources = rules
@@ -122,5 +124,6 @@ test("generated course pages get no legacy aliases, the older course pages keep 
     .split("\n")
     .map((line) => line.split(" ")[0]);
   assert.ok(!sources.some((source) => source.includes("ab-100")));
+  assert.ok(!sources.some((source) => source.includes("dp-1000")));
   assert.ok(sources.includes("/courses/az-104course-v3/"));
 });

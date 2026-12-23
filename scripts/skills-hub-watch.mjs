@@ -1785,7 +1785,7 @@ function surveyChecklist(posts, ctx) {
   ];
   if (kinds.has("considering") || kinds.has("")) {
     items.push(
-      'An exam Microsoft is considering: decide whether the hub gets a page for it now. If it does, follow "Potential Exam Treatment" in `AGENTS.md` (the `POTENTIAL` badge and never `UPCOMING`, the boxes at the top of the page, no study guide cards, none of the skills of the survey). ' +
+      'An exam Microsoft is considering: decide whether the hub gets a page for it now, and a course that follows the skills in the survey. If it does, follow "Potential Exam Treatment" in `AGENTS.md` (the `POTENTIAL` badge and never `UPCOMING`, the boxes at the top of the page, no study guide cards). ' +
         'If it could replace an exam the hub covers, see "At Risk Exam Treatment" for the page of that exam.',
     );
   }

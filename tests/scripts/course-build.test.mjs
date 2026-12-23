@@ -712,3 +712,38 @@ test("a course edited by hand comes out of a rebuild as it went in: the pinned p
     "the task it also covers points to it",
   );
 });
+
+test("a course of an exam about PostgreSQL takes the manual pages the maintainer accepted as P6 picks", () => {
+  const path = "/docs/current/ddl-partitioning.html";
+  const result = build({
+    name: "Developing applications with PostgreSQL",
+    gated: gatedWith(
+      store([
+        decided(T1, path, {
+          title: "Table Partitioning - PostgreSQL documentation",
+          reason: "Shows how partition bounds and pruning work.",
+        }),
+      ]),
+    ),
+    describe: describeModule,
+  });
+  assert.equal(result.ok, true, result.problems.join("\n"));
+  const { pick } = picksOf(result.course).find(
+    (p) => p.pick.target.path === path,
+  );
+  assert.equal(pick.target.kind, "postgresql");
+  assert.equal(pick.source, "P6");
+  assert.equal(pick.evidence, "Shows how partition bounds and pruning work.");
+});
+
+test("a course built on the outline of a blueprint survey records the survey", () => {
+  const survey = {
+    source:
+      "https://techcommunity.microsoft.com/discussions/skills-hub-discussions/an-exam/1",
+    posted: "2026-12-22",
+  };
+  const result = build({ guide: { ...guide(), survey } });
+  assert.equal(result.ok, true, result.problems.join("\n"));
+  assert.deepEqual(result.course.inputs.survey, survey);
+  assert.equal("survey" in build().course.inputs, false);
+});
