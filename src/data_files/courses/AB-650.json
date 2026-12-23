@@ -349,9 +349,9 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/microsoft-365/admin/manage/plan-for-change-management"
+                "path": "/microsoft-365/change-management/plan-for-change-management"
               },
-              "title": "Modern change management for Microsoft 365 - Overview - Microsoft 365 admin",
+              "title": "Modern change management for Microsoft 365 - Overview",
               "class": "foundation",
               "source": "P4",
               "why": "Explains modern Microsoft 365 change management concepts behind release preferences in organizational settings and tenant health communications.",
@@ -379,7 +379,7 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/microsoft-365/admin/admin-overview/admin-center-overview"
+                "path": "/microsoft-365/admin-center/admin-center-overview"
               },
               "title": "Microsoft 365 admin center - Overview",
               "class": "foundation",
@@ -477,7 +477,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/get-help-with-domains/remove-a-domain"
+                    "path": "/microsoft-365/domains/remove-a-domain"
                   },
                   "title": "Remove a domain from Microsoft 365",
                   "class": "core",
@@ -491,9 +491,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/setup/add-domain"
+                    "path": "/microsoft-365/domains/add-domain"
                   },
-                  "title": "Add a custom domain to Microsoft 365",
+                  "title": "Add a Custom Domain to Microsoft 365",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/provision-brand-microsoft-365-tenant",
@@ -547,7 +547,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider"
+                    "path": "/microsoft-365/domains/create-dns-records-at-any-dns-hosting-provider"
                   },
                   "title": "Connect your domain by adding DNS records",
                   "class": "core",
@@ -561,7 +561,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/get-help-with-domains/information-for-dns-records"
+                    "path": "/microsoft-365/domains/information-for-dns-records"
                   },
                   "title": "Gather the information you need to create DNS records",
                   "class": "core",
@@ -575,7 +575,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/setup/add-or-replace-your-onmicrosoftcom-domain"
+                    "path": "/microsoft-365/domains/add-or-replace-your-onmicrosoftcom-domain"
                   },
                   "title": "Add or replace a onmicrosoft.com fallback domain",
                   "class": "core",
@@ -589,9 +589,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/external-domain-name-system-records"
+                    "path": "/microsoft-365/networking/external-domain-name-system-records"
                   },
-                  "title": "External Domain Name System records for Microsoft 365 - Microsoft 365 Enterprise",
+                  "title": "External Domain Name System records for Microsoft 365",
                   "class": "core",
                   "source": "P4",
                   "evidence": "A reference list of external Domain Name System records to use when planning a Microsoft 365 deployment.",
@@ -668,7 +668,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/dns/update-dns-records-to-retain-current-hosting-provider"
+                    "path": "/microsoft-365/domains/update-dns-records-to-retain-current-hosting-provider"
                   },
                   "title": "Update DNS records to keep your website with your current hosting provider",
                   "class": "supporting",
@@ -700,9 +700,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/get-help-with-domains/buy-a-domain-name"
+                    "path": "/microsoft-365/domains/buy-a-domain-name"
                   },
-                  "title": "Buy a domain name",
+                  "title": "Buy a Domain Name in Microsoft 365",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P4",
@@ -716,7 +716,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/get-help-with-domains/find-and-fix-issues"
+                    "path": "/microsoft-365/domains/find-and-fix-issues"
                   },
                   "title": "Find and fix issues after adding your domain or DNS records",
                   "class": "supporting",
@@ -732,7 +732,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/get-help-with-domains/find-your-domain-registrar"
+                    "path": "/microsoft-365/domains/find-your-domain-registrar"
                   },
                   "title": "Find your domain registrar and DNS hosting provider",
                   "class": "supporting",
@@ -748,7 +748,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/misc/become-the-admin"
+                    "path": "/microsoft-365/identity/become-the-admin"
                   },
                   "title": "Perform an internal admin takeover",
                   "class": "supporting",
@@ -764,7 +764,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/misc/remove-a-domain-from-another-account"
+                    "path": "/microsoft-365/domains/remove-a-domain-from-another-account"
                   },
                   "title": "Remove a domain from another account",
                   "class": "supporting",
@@ -780,7 +780,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/setup/domains-faq"
+                    "path": "/microsoft-365/domains/domains-faq"
                   },
                   "title": "Domains Frequently Asked Questions",
                   "class": "supporting",
@@ -844,7 +844,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/manage/idle-session-timeout-web-apps"
+                    "path": "/microsoft-365/security/idle-session-timeout-web-apps"
                   },
                   "title": "Idle session timeout for Microsoft 365",
                   "class": "core",
@@ -907,7 +907,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/commerce/licenses/buy-licenses"
+                    "path": "/microsoft-365/commerce/buy-licenses"
                   },
                   "title": "Buy or remove licenses for a Microsoft business subscription",
                   "class": "core",
@@ -937,7 +937,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/commerce/licenses/subscriptions-and-licenses"
+                    "path": "/microsoft-365/commerce/subscriptions-and-licenses"
                   },
                   "title": "Understand subscriptions and licenses in Microsoft 365 for business",
                   "class": "supporting",
@@ -1102,9 +1102,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/office-365-network-mac-perf-insights"
+                    "path": "/microsoft-365/networking/office-365-network-mac-perf-insights"
                   },
-                  "title": "Microsoft 365 Network Insights - Microsoft 365 Enterprise",
+                  "title": "Microsoft 365 Network Insights",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/maintain-microsoft-365-tenant-health",
@@ -1130,9 +1130,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/office-365-network-mac-perf-overview"
+                    "path": "/microsoft-365/networking/office-365-network-mac-perf-overview"
                   },
-                  "title": "Network connectivity in the Microsoft 365 Admin Center - Microsoft 365 Enterprise",
+                  "title": "Network connectivity in the Microsoft 365 Admin Center",
                   "class": "core",
                   "source": "P5",
                   "evidence": "Network connectivity in the Microsoft 365 Admin Center - Microsoft 365 Enterprise",
@@ -1144,9 +1144,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/office-365-network-mac-perf-connection-blockers"
+                    "path": "/microsoft-365/networking/office-365-network-mac-perf-connection-blockers"
                   },
-                  "title": "Reviewing network connection failures for your tenant users when they connect to Microsoft 365 services - Microsoft 365 Enterprise",
+                  "title": "Reviewing network connection failures for your tenant users when they connect to Microsoft 365 services",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P4",
@@ -1160,9 +1160,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/assessing-network-connectivity"
+                    "path": "/microsoft-365/networking/assessing-network-connectivity"
                   },
-                  "title": "Assessing Microsoft 365 network connectivity - Microsoft 365 Enterprise",
+                  "title": "Assessing Microsoft 365 network connectivity",
                   "class": "supporting",
                   "relation": "prerequisite",
                   "source": "P5",
@@ -1196,9 +1196,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/manage/message-center"
+                    "path": "/microsoft-365/change-management/message-center"
                   },
-                  "title": "Prepare for Microsoft 365 updates with Message center - Microsoft 365 admin",
+                  "title": "Prepare for Microsoft 365 updates with Message center",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P5",
@@ -1327,7 +1327,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/remove-former-employee-step-4"
+                    "path": "/microsoft-365/identity/remove-former-employee-step-4"
                   },
                   "title": "Step 4 - Forward a former employee's email to another employee or convert to a shared mailbox",
                   "class": "supporting",
@@ -1792,7 +1792,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/add-users"
+                    "path": "/microsoft-365/identity/add-users"
                   },
                   "title": "Add users and assign licenses in Microsoft 365",
                   "class": "core",
@@ -1806,7 +1806,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/change-a-user-name-and-email-address"
+                    "path": "/microsoft-365/identity/change-a-user-name-and-email-address"
                   },
                   "title": "Change a user name and email address",
                   "class": "core",
@@ -1820,7 +1820,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/change-user-profile-photos"
+                    "path": "/microsoft-365/identity/change-user-profile-photos"
                   },
                   "title": "Change user profile photo",
                   "class": "core",
@@ -1834,7 +1834,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/create-and-use-a-template-to-add-users"
+                    "path": "/microsoft-365/identity/create-and-use-a-template-to-add-users"
                   },
                   "title": "Create and use a template to add users",
                   "class": "core",
@@ -1848,7 +1848,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/delete-a-user"
+                    "path": "/microsoft-365/identity/delete-a-user"
                   },
                   "title": "Delete a user from your organization",
                   "class": "core",
@@ -1862,7 +1862,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/remove-former-employee"
+                    "path": "/microsoft-365/identity/remove-former-employee"
                   },
                   "title": "Remove a former employee - Overview",
                   "class": "core",
@@ -1876,7 +1876,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/remove-former-employee-step-1"
+                    "path": "/microsoft-365/identity/remove-former-employee-step-1"
                   },
                   "title": "Step 1 - Prevent user sign-in and block access to Microsoft 365",
                   "class": "core",
@@ -1890,7 +1890,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/remove-former-employee-step-7"
+                    "path": "/microsoft-365/identity/remove-former-employee-step-7"
                   },
                   "title": "Step 7 - Delete a former employee's user account",
                   "class": "core",
@@ -1904,7 +1904,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/reset-passwords"
+                    "path": "/microsoft-365/identity/reset-passwords"
                   },
                   "title": "Reset passwords",
                   "class": "core",
@@ -1918,7 +1918,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/restore-user"
+                    "path": "/microsoft-365/identity/restore-user"
                   },
                   "title": "Restore a user",
                   "class": "core",
@@ -1932,7 +1932,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/add-several-users-at-the-same-time"
+                    "path": "/microsoft-365/identity/add-several-users-at-the-same-time"
                   },
                   "title": "Add several users at the same time to Microsoft 365 - Admin Help",
                   "class": "core",
@@ -1946,7 +1946,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/block-user-accounts-with-microsoft-365-powershell"
+                    "path": "/microsoft-365/identity/block-user-accounts-with-microsoft-365-powershell"
                   },
                   "title": "Block Microsoft 365 user accounts with PowerShell",
                   "class": "core",
@@ -1960,7 +1960,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/cloud-only-identities"
+                    "path": "/microsoft-365/identity/cloud-only-identities"
                   },
                   "title": "Microsoft 365 cloud-only identity",
                   "class": "core",
@@ -1974,7 +1974,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/configure-user-account-properties-with-microsoft-365-powershell"
+                    "path": "/microsoft-365/identity/configure-user-account-properties-with-microsoft-365-powershell"
                   },
                   "title": "Configure Microsoft 365 user account properties with PowerShell",
                   "class": "core",
@@ -1988,7 +1988,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/create-user-accounts-with-microsoft-365-powershell"
+                    "path": "/microsoft-365/identity/create-user-accounts-with-microsoft-365-powershell"
                   },
                   "title": "Create Microsoft 365 user accounts with PowerShell",
                   "class": "core",
@@ -2002,7 +2002,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/delete-and-restore-user-accounts-with-microsoft-365-powershell"
+                    "path": "/microsoft-365/identity/delete-and-restore-user-accounts-with-microsoft-365-powershell"
                   },
                   "title": "Delete Microsoft 365 user accounts with PowerShell",
                   "class": "core",
@@ -2016,7 +2016,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/manage-microsoft-365-accounts"
+                    "path": "/microsoft-365/identity/manage-microsoft-365-accounts"
                   },
                   "title": "Manage Microsoft 365 user accounts",
                   "class": "core",
@@ -2030,7 +2030,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/manage-microsoft-365-passwords"
+                    "path": "/microsoft-365/identity/manage-microsoft-365-passwords"
                   },
                   "title": "Manage Microsoft 365 user account passwords",
                   "class": "core",
@@ -2044,7 +2044,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/manage-user-accounts-and-licenses-with-microsoft-365-powershell"
+                    "path": "/microsoft-365/identity/manage-user-accounts-and-licenses-with-microsoft-365-powershell"
                   },
                   "title": "Manage Microsoft 365 user accounts, licenses, and groups with PowerShell",
                   "class": "core",
@@ -2058,9 +2058,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/view-user-accounts-with-microsoft-365-powershell"
+                    "path": "/microsoft-365/identity/view-user-accounts-with-microsoft-365-powershell"
                   },
-                  "title": "View Microsoft 365 user accounts with PowerShell - Microsoft 365 Enterprise",
+                  "title": "View Microsoft 365 user accounts with PowerShell",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Learn how to view, list, or display your Microsoft 365 user accounts in different ways with PowerShell.",
@@ -2228,7 +2228,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/remove-former-employee-step-2"
+                    "path": "/microsoft-365/identity/remove-former-employee-step-2"
                   },
                   "title": "Step 2 - Save the contents of a former employee's mailbox",
                   "class": "supporting",
@@ -2244,7 +2244,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/remove-former-employee-step-3"
+                    "path": "/microsoft-365/identity/remove-former-employee-step-3"
                   },
                   "title": "Step 3 - Wipe and block a former employee's mobile device",
                   "class": "supporting",
@@ -2260,7 +2260,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/remove-former-employee-step-5"
+                    "path": "/microsoft-365/identity/remove-former-employee-step-5"
                   },
                   "title": "Step 5 - Give another employee access to OneDrive and Outlook data",
                   "class": "supporting",
@@ -2276,7 +2276,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/remove-former-employee-step-6"
+                    "path": "/microsoft-365/identity/remove-former-employee-step-6"
                   },
                   "title": "Step 6 - Remove and delete a Microsoft 365 for business license from a former employee",
                   "class": "supporting",
@@ -2324,7 +2324,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/setup/manage-domain-users"
+                    "path": "/microsoft-365/domains/manage-domain-users"
                   },
                   "title": "Synchronize domain users to Microsoft 365",
                   "class": "supporting",
@@ -2356,7 +2356,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/manage-microsoft-365-with-microsoft-365-powershell"
+                    "path": "/microsoft-365/identity/manage-microsoft-365-with-microsoft-365-powershell"
                   },
                   "title": "Manage Microsoft 365 with PowerShell",
                   "class": "supporting",
@@ -2372,7 +2372,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/prepare-a-non-routable-domain-for-directory-synchronization"
+                    "path": "/microsoft-365/identity/prepare-a-non-routable-domain-for-directory-synchronization"
                   },
                   "title": "Prepare a nonroutable domain for directory synchronization",
                   "class": "supporting",
@@ -2388,7 +2388,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/prepare-for-directory-synchronization"
+                    "path": "/microsoft-365/identity/prepare-for-directory-synchronization"
                   },
                   "title": "Prepare for directory synchronization to Microsoft 365",
                   "class": "supporting",
@@ -2404,7 +2404,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/subscriptions-licenses-accounts-and-tenants-for-microsoft-cloud-offerings"
+                    "path": "/microsoft-365/tenant/subscriptions-licenses-accounts-and-tenants-for-microsoft-cloud-offerings"
                   },
                   "title": "Subscriptions, licenses, accounts, and tenants for Microsoft's cloud offerings",
                   "class": "supporting",
@@ -2666,7 +2666,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/about-guest-users"
+                    "path": "/microsoft-365/identity/about-guest-users"
                   },
                   "title": "Guests in the Microsoft 365 admin center",
                   "class": "core",
@@ -2948,7 +2948,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/create-groups/manage-groups"
+                    "path": "/microsoft-365/identity/manage-groups"
                   },
                   "title": "Manage a group in the admin center",
                   "class": "core",
@@ -2976,7 +2976,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/create-groups/add-or-remove-members-from-groups"
+                    "path": "/microsoft-365/identity/add-or-remove-members-from-groups"
                   },
                   "title": "Add or remove members from Microsoft 365 groups",
                   "class": "core",
@@ -2990,7 +2990,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/create-groups/manage-guest-access-in-groups"
+                    "path": "/microsoft-365/identity/manage-guest-access-in-groups"
                   },
                   "title": "Manage guest access in Microsoft 365 groups",
                   "class": "core",
@@ -3004,7 +3004,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/create-groups/office-365-groups"
+                    "path": "/microsoft-365/identity/office-365-groups"
                   },
                   "title": "Microsoft 365 Groups overview for administrators",
                   "class": "core",
@@ -3018,7 +3018,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/create-groups/ownerless-groups-teams"
+                    "path": "/microsoft-365/identity/ownerless-groups-teams"
                   },
                   "title": "Manage ownerless Microsoft 365 groups and teams",
                   "class": "core",
@@ -3046,7 +3046,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/create-groups/create-groups"
+                    "path": "/microsoft-365/identity/create-groups"
                   },
                   "title": "Create a group in the admin center",
                   "class": "core",
@@ -3060,7 +3060,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/create-groups/restore-deleted-group"
+                    "path": "/microsoft-365/identity/restore-deleted-group"
                   },
                   "title": "Restore a deleted Microsoft 365 group",
                   "class": "core",
@@ -3074,7 +3074,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/email/create-edit-or-delete-a-security-group"
+                    "path": "/microsoft-365/identity/create-edit-or-delete-a-security-group"
                   },
                   "title": "Create, edit, or delete a security group in the Microsoft 365 admin center",
                   "class": "core",
@@ -3088,7 +3088,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/setup/create-distribution-lists"
+                    "path": "/microsoft-365/identity/create-distribution-lists"
                   },
                   "title": "Create Distribution Lists for Group Email",
                   "class": "core",
@@ -3116,7 +3116,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/manage-microsoft-365-groups"
+                    "path": "/microsoft-365/identity/manage-microsoft-365-groups"
                   },
                   "title": "Manage Microsoft 365 groups",
                   "class": "core",
@@ -3144,7 +3144,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/manage-security-groups-with-microsoft-365-powershell"
+                    "path": "/microsoft-365/identity/manage-security-groups-with-microsoft-365-powershell"
                   },
                   "title": "Manage security groups with PowerShell",
                   "class": "core",
@@ -3277,7 +3277,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/create-groups/compare-groups"
+                    "path": "/microsoft-365/identity/compare-groups"
                   },
                   "title": "Compare types of groups in Microsoft 365",
                   "class": "supporting",
@@ -3293,7 +3293,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/create-groups/group-mailbox-size-management"
+                    "path": "/microsoft-365/identity/group-mailbox-size-management"
                   },
                   "title": "Microsoft 365 Group mailbox size management",
                   "class": "supporting",
@@ -3543,9 +3543,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/about-admin-roles"
+                    "path": "/microsoft-365/admin-center/about-admin-roles"
                   },
-                  "title": "About administrator roles in the Microsoft 365 admin center - Microsoft 365 admin",
+                  "title": "About administrator roles in the Microsoft 365 admin center",
                   "class": "core",
                   "source": "P5",
                   "evidence": "About administrator roles in the Microsoft 365 admin center",
@@ -3557,7 +3557,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/assign-admin-roles"
+                    "path": "/microsoft-365/identity/assign-admin-roles"
                   },
                   "title": "Assign admin roles in the Microsoft 365 admin center",
                   "class": "core",
@@ -4044,7 +4044,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
+                    "path": "/microsoft-365/identity/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
                   },
                   "title": "Assign Microsoft 365 licenses to user accounts with PowerShell",
                   "class": "supporting",
@@ -4837,7 +4837,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/let-users-reset-passwords"
+                    "path": "/microsoft-365/identity/let-users-reset-passwords"
                   },
                   "title": "Let users reset their own passwords",
                   "class": "core",
@@ -6614,7 +6614,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins"
+                    "path": "/microsoft-365/commerce/manage-self-service-purchases-admins"
                   },
                   "title": "Manage self-service purchases and trials (for admins)",
                   "class": "core",
@@ -6628,9 +6628,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/manage/release-options-in-office-365"
+                    "path": "/microsoft-365/change-management/release-options-in-office-365"
                   },
-                  "title": "Set up the Standard or Targeted release options for Microsoft 365 services - Microsoft 365 admin",
+                  "title": "Set up the Standard or Targeted release options for Microsoft 365 services",
                   "class": "core",
                   "source": "P5",
                   "evidence": "set up the Targeted release option for new Microsoft 365 product and feature updates in the Microsoft 365 admin center",
@@ -6690,9 +6690,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/m365-dr-service-copilot"
+                    "path": "/microsoft-365/data-residency/m365-dr-service-copilot"
                   },
-                  "title": "Data Residency for Microsoft 365 Copilot and Copilot Chat - Microsoft 365 Enterprise",
+                  "title": "Data Residency for Microsoft 365 Copilot and Copilot Chat",
                   "class": "supporting",
                   "relation": "prerequisite",
                   "source": "P4",
@@ -8248,9 +8248,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/manage/agent-map"
+                    "path": "/microsoft-agent-365/admin/agent-map"
                   },
-                  "title": "Use Agent Map in the Microsoft 365 admin center - Microsoft 365 admin",
+                  "title": "Use Agent Map in the Microsoft 365 admin center",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P4",

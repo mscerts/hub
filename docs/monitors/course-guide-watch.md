@@ -12,7 +12,7 @@ It reads only the repository: the course files and `src/data_files/study-guide-h
 
 ## What counts as a change
 
-Only the **tasks** of the guide: a task that is new, gone, reworded, moved to another skill group or domain, or in another order. That is what makes a course wrong: a task without picks, or picks under a task the exam no longer has.
+Only the **tasks** of the guide: a task that is new, gone, reworded, moved to another skill group or domain, or in another order. That is what makes a course wrong: a task without picks, or picks under a task the exam no longer has. The words are compared, not only the task keys: a key holds the first 60 characters of a task, so a change at the end of a long task does not show in it (missed until 2026-12-22).
 
 A new "skills measured as of" date, new domain weights, a changed audience profile or a changed notice alone open nothing. The course's tasks are still the guide's; the weights and the date are refreshed by the next rebuild. (The 16 guides that changed between 2026-11-04 and 2026-11-14 were all of this kind: practice assessment notices and a product name note.)
 
@@ -53,7 +53,7 @@ The text says:
 
 - when the new skills count: "measured from **January 15, 2027**. They are not in effect yet" for an upcoming change, "in effect since ..." otherwise;
 - which version the course was built for, with links to the course page and to the exam's Study Guide Changes page (the word-for-word comparison);
-- what changes for the course, task by task: new tasks (they need picks), tasks that are gone (with the number of picks that leave), tasks that look reworded (a removed and an added task that share most of their words, with the picks at stake: a person decides whether they carry over), tasks that moved (the picks carry over), changed weights, and how many tasks stay as they are;
+- what changes for the course, task by task: new tasks (they need picks), tasks that are gone (with the number of picks that leave), tasks that look reworded (a removed and an added task that share most of their words, or have the same key, with the picks at stake: a person decides whether they carry over), tasks that moved (the picks carry over), changed weights, and how many tasks stay as they are;
 - what to do (below).
 
 **Every run:**
@@ -97,7 +97,7 @@ Without `CREATE_ISSUES=1` nothing on GitHub is touched. After the workflow is on
 
 1. `node scripts/course-status.mjs <CODE>` prints the same plan with what Learn changed for the picks since the course was built.
 2. Run the chain of [course-playbook.md](../course-playbook.md) for the exam: candidates, judging, gates. The remembered decisions (`src/data_files/course-decisions/<CODE>.json`) apply themselves to every task whose key is unchanged, the hand-placed picks and pointer notes included ([course-gates.md](../course-gates.md), "Pages added by hand, and pages placed by hand").
-3. A decision is remembered per task key, and a reworded or moved task has a new key. For each task the issue lists as reworded or moved, copy the decisions that should carry over to the new key in the decisions file and leave out what no longer fits. Nothing does this by itself.
+3. A decision is remembered per task key, and a reworded or moved task has a new key (a long task whose end was reworded keeps it). For each task the issue lists as reworded or moved whose key changed, copy the decisions that should carry over to the new key in the decisions file and leave out what no longer fits. Nothing does this by itself.
 4. `node scripts/course-build.mjs <CODE>`, move the result to `src/data_files/courses/<CODE>.json`, then `node scripts/course-file.mjs validate <CODE> --live` and `render`. Merge it as soon as it is ready: the page is behind the exam.
 5. The issue closes itself at the first run after the course has the tasks of the newest version.
 

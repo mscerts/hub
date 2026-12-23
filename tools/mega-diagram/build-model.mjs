@@ -42,7 +42,7 @@ const poster = await imp("src/utils/cert-poster.mjs");
 const { certPosterOverlay: overlay } = await imp(
   "src/data_files/cert-poster-overlay.mjs",
 );
-const { examStatuses, examStatusNames } = await imp(
+const { examStatuses, examStatusNames, isPotentialExam } = await imp(
   "src/data_files/exam-status.mjs",
 );
 const { TIER_ORDER, examBadges, lastDayOver, prerequisiteNote } = await imp(
@@ -485,10 +485,10 @@ for (const c of certs) {
   for (const e of c.earlierExams ?? []) buildExam(e.code ?? e, [c.slug], c);
 }
 
-// exam pages no certification lists: their own nodes
+// exam pages no certification lists: their own nodes, except an exam that Microsoft is only considering
 const covered = new Set(Object.keys(examInfo));
 for (const [code, page] of pages) {
-  if (covered.has(code)) continue;
+  if (covered.has(code) || isPotentialExam(code)) continue;
   buildExam(code, [], { area: page.area });
   const e = examInfo[code];
   const retiredPage = page.archived || e.status?.text === "RETIRED";

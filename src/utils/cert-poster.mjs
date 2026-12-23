@@ -243,7 +243,8 @@ export function partnerDesignations(guide) {
  *   partnerDesignations() of the hub's partner guide
  * @returns {{ certifications: MapCertification[], unplaced: UnplacedExam[], problems: string[] }} `unplaced`: the live
  *   exam pages no certification on the poster lists yet (a new exam announced before Learn lists its
- *   certification), shown apart on the page; `problems`: data that contradicts itself, for the tests.
+ *   certification), shown apart on the page. An exam Microsoft is only considering (POTENTIAL) is not one of
+ *   them: nothing says that it will be on a certification one day. `problems`: data that contradicts itself, for the tests.
  */
 export function buildCertPoster({
   tracker,
@@ -522,7 +523,10 @@ export function buildCertPoster({
     certifications.flatMap((cert) => cert.exams.map((exam) => exam.code)),
   );
   const unplaced = [...pages]
-    .filter(([code, page]) => !page.archived && !placed.has(code))
+    .filter(
+      ([code, page]) =>
+        !page.archived && !placed.has(code) && status.get(code) !== "POTENTIAL",
+    )
     .map(([code, page]) => ({
       code,
       name: page.name || examNames.get(code) || "",

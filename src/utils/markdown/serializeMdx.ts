@@ -122,10 +122,14 @@ function childrenOf(node: MdxNode): MdxNode[] {
   return node.children ?? [];
 }
 
-/** The text of a node and its children, leaving out the badges of a course page with two versions. */
+/**
+ * The text of a node and its children, leaving out the marks of a course page: the badges ("Reworded from ...")
+ * and the other version's wording under a reworded task ("Was: ...", "Now: ...").
+ */
 function plainText(node: MdxNode): string {
   if (node.type === "text") return node.value ?? "";
-  if (attributeValue(node, "class")?.split(/\s+/).includes("course-mark"))
+  const classes = attributeValue(node, "class")?.split(/\s+/) ?? [];
+  if (classes.includes("course-mark") || classes.includes("course-was"))
     return "";
   return childrenOf(node).map(plainText).join("");
 }
@@ -181,7 +185,8 @@ export async function serializeMdx(
 
           // A course page with two versions (docs/course-next.md): the copy is the course in force on the day the
           // site is built, the upcoming one from its effective day on, without the notes about the marks. A page with
-          // a previous course has no effective day: its copy is the first tab, the course in force.
+          // a previous course has no effective day: its copy is the first tab, the course in force. A page whose
+          // versions differ only in wording is one course (`single`, no slots): its copy is that course.
           if (name === "CourseVersions") {
             const effective = attributeValue(node, "effective");
             const wanted =
@@ -194,7 +199,7 @@ export async function serializeMdx(
             parent.children?.splice(
               index,
               1,
-              ...(slot ? childrenOf(slot) : []),
+              ...(slot ? childrenOf(slot) : children),
             );
             return index;
           }

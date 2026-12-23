@@ -8,6 +8,7 @@ export const examStatuses = {
     "AZ-801": { text: "RETIRED", variant: "note" },
     "AZ-802": { text: "NEW", variant: "success", since: "2026-09-24" },
     "DP-800": { text: "NEW", variant: "success", since: "2026-09-24" },
+    "DP-1000": { text: "POTENTIAL", variant: "note", since: "2026-12-22" },
   },
   github: {
     "GH-600": { text: "NEW", variant: "success", since: "2026-09-24" },
@@ -37,6 +38,11 @@ export const examStatuses = {
 // RETIRING becomes RETIRED once the retirement date in retiring-exams.json has
 // passed (the same cut-off as the RetirementBanner: the date is before today,
 // UTC); the tracker entry stays as history.
+//
+// POTENTIAL is an exam Microsoft says it is considering and has not confirmed
+// ("Potential Exam Treatment" in AGENTS.md). It carries `since`, the day Microsoft
+// said so: the News page and the feeds publish the exam under that day, and the
+// badge does not expire. UPCOMING is only for an exam that Microsoft has confirmed.
 //
 // NEW replaces BETA for the first NEW_BADGE_DAYS days of a generally available
 // exam. It carries `since`, the day the hub recorded the exam as GA (the day
@@ -91,6 +97,17 @@ export function isExamStatusVisible(status, today = new Date()) {
   if (since === null) return false;
   const age = Math.round((todayDay(today) - since) / DAY_MS);
   return age >= -NEW_BADGE_SKEW_DAYS && age < NEW_BADGE_DAYS;
+}
+
+/**
+ * Whether the hub marks an exam POTENTIAL. Such an exam has no study guide yet,
+ * so its page has neither a Study Guide card nor a Study Guide Changes card, and
+ * no Study Guide Changes page is built for it (docs/study-guide-changes.md).
+ */
+export function isPotentialExam(code) {
+  return Object.values(examStatuses).some(
+    (exams) => exams[code]?.text === "POTENTIAL",
+  );
 }
 
 /**
@@ -163,6 +180,7 @@ export const examStatusNames = {
   RETIRING: "Retiring",
   RETIRED: "Retired",
   UPCOMING: "Upcoming",
+  POTENTIAL: "Potential",
 };
 
 export const examStatusStyles = {
@@ -174,6 +192,8 @@ export const examStatusStyles = {
   RETIRING: "bg-red-100 text-red-800 dark:bg-red-400/15 dark:text-red-300",
   RETIRED: "bg-gray-100 text-gray-700 dark:bg-[#64748b]/15 dark:text-[#cbd5e1]",
   UPCOMING: "bg-blue-100 text-blue-800 dark:bg-blue-400/15 dark:text-blue-300",
+  POTENTIAL:
+    "bg-[#ede9fe] text-[#5b21b6] dark:bg-[#8b5cf6]/15 dark:text-[#c4b5fd]",
 };
 
 export const voucherBadgeStyles = {

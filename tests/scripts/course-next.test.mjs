@@ -27,6 +27,7 @@ import {
   pairTasks,
   planNext,
   rejectPending,
+  rekeyBetween,
   rekeyDecisions,
   previousLabels,
   sideCounts,
@@ -187,6 +188,126 @@ test("pairTasks: what is left over in a skill group that kept its other tasks is
   );
   assert.equal(uneven.filter((p) => p.kind === "added").length, 2);
   assert.equal(uneven.filter((p) => p.kind === "removed").length, 1);
+});
+
+// a task longer than the 60 characters its key holds: what comes after them is not in the key
+const LONG =
+  "Configure email notifications for every workspace of the solution, including incidents, actions,";
+const longTasks =
+  (...tasks) =>
+  (d) =>
+    d[0].groups[0].tasks.push(...tasks);
+const longGuide = (asOf, ...tasks) =>
+  guide({ asOf, domains: domains(longTasks(...tasks)) });
+const pairOfText = (pairs, text) => pairs.find((p) => p.new?.text === text);
+
+test("pairTasks: a change after the characters a key holds is a reworded task, not the same one", () => {
+  const before = `${LONG} and threat analytics`;
+  const after = `${LONG} and threat intelligence`;
+  const course = courseOf(longGuide("2026-06-01", before));
+  const next = parseGuide(longGuide("2026-12-01", after));
+  assert.equal(keyOf(course, before), keyOf(next, after), "the key is cut");
+  const pairs = pairTasks(course, next);
+  const pair = pairOfText(pairs, after);
+  assert.equal(pair.kind, "reworded");
+  assert.equal(pair.old.text, before);
+  assert.ok(pair.similarity >= CARRY_SIMILARITY && pair.similarity < 1);
+  assert.equal(pairs.filter((p) => p.kind === "same").length, 12);
+
+  // the page marks it, and says what it was
+  const { next: built } = buildNext({
+    course,
+    guide: next,
+    version: VERSION,
+    today: "2026-11-16",
+  });
+  assert.equal(built.pending, undefined, "most of the words are the same");
+  const marks = versionMarks({ current: course, next: built });
+  const key = keyOf(next, after);
+  assert.equal(marks.upcoming.task.get(key), "reworded-upcoming");
+  assert.equal(marks.upcoming.was.get(key), before);
+  assert.equal(marks.current.was.get(key), after);
+  assert.equal(sideCounts(marks.upcoming).reworded, 1);
+
+  // the decisions stay where they are: the key did not change
+  const rekey = rekeyBetween(course, built);
+  assert.deepEqual([rekey.tasks, rekey.removed], [[], []]);
+});
+
+test("pairTasks: another comma, capital or plural after the cut is no other wording", () => {
+  const course = courseOf(longGuide("2026-06-01", `${LONG} alerts, and rules`));
+  for (const text of [
+    `${LONG} alerts and rules`,
+    `${LONG} Alerts, and rules`,
+    `${LONG} alert, and rule`,
+  ]) {
+    const pairs = pairTasks(course, parseGuide(longGuide("2026-12-01", text)));
+    assert.equal(pairOfText(pairs, text).kind, "same", text);
+  }
+});
+
+test("pairTasks: the same key keeps its task however few words are left, for a person to confirm", () => {
+  const before = `${LONG} one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen`;
+  const after = `${LONG} red green blue yellow orange purple brown black white grey pink teal gold silver bronze`;
+  const course = courseOf(longGuide("2026-06-01", before));
+  const next = parseGuide(longGuide("2026-12-01", after));
+  const pairs = pairTasks(course, next);
+  const pair = pairOfText(pairs, after);
+  assert.equal(pair.kind, "reworded");
+  assert.ok(pair.similarity < 0.55, String(pair.similarity));
+  assert.equal(pairs.filter((p) => p.kind === "removed").length, 0);
+  const { report } = buildNext({
+    course,
+    guide: next,
+    version: VERSION,
+    today: "2026-11-16",
+  });
+  assert.deepEqual(
+    report.confirm.map((c) => c.was),
+    [before],
+  );
+});
+
+test("pairTasks: tasks that start alike are told apart by their words, not by the number in their keys", () => {
+  const one = `${LONG} by using Power BI`;
+  const two = `${LONG} by using Microsoft Excel`;
+  const course = courseOf(longGuide("2026-06-01", one, two));
+  const [first, second] = [keyOf(course, one), keyOf(course, two)];
+  assert.equal(second, `${first}-2`);
+
+  // the order changed: both kept their words, so nothing is reworded and the decisions follow the words
+  const swapped = parseGuide(longGuide("2026-12-01", two, one));
+  assert.deepEqual(
+    pairTasks(course, swapped)
+      .filter((p) => p.kind !== "same")
+      .map((p) => [p.kind, p.old.text, p.new.text]),
+    [
+      ["moved", two, two],
+      ["moved", one, one],
+    ],
+  );
+
+  // the first one is gone: the second one takes over its key, with its own picks and decisions
+  const left = parseGuide(longGuide("2026-12-01", two));
+  assert.equal(keyOf(left, two), first);
+  const pairs = pairTasks(course, left);
+  assert.equal(pairOfText(pairs, two).old.text, two);
+  assert.deepEqual(
+    pairs.filter((p) => p.kind === "removed").map((p) => p.old.text),
+    [one],
+  );
+  const { next } = buildNext({
+    course,
+    guide: left,
+    version: VERSION,
+    today: "2026-11-16",
+  });
+  const decision = (task, target) => ({ task, target, decision: "accept" });
+  const { store } = rekeyDecisions(
+    { decisions: [decision(first, "/power-bi"), decision(second, "/excel")] },
+    rekeyBetween(course, next),
+  );
+  assert.deepEqual(store.decisions, [decision(first, "/excel")]);
 });
 
 test("planNext: a small change is an update; a rewrite, a gone domain or a new group is not patched", () => {
@@ -1374,6 +1495,29 @@ test("renderCourseSingle: one course when only wording differs, reworded tasks m
   // no markdown heading: the page's table of contents is read from the HTML headings
   assert.doesNotMatch(page, /^#{1,6} /m);
   assert.match(page, /<h2 id="/);
+});
+
+test("the switch that hides unchanged tasks leaves the headings of a course page without a class, or they lose their style", () => {
+  const source = (path) =>
+    readFileSync(
+      join(import.meta.dirname, "../../src/components", path),
+      "utf8",
+    );
+  // the docs shell styles the headings that have no class
+  for (const level of ["h2", "h3", "h4"])
+    assert.ok(
+      source("docs/DocsShell.astro").includes(`:global(${level}:not([class]))`),
+      `DocsShell.astro styles ${level} another way now: is this rule still needed?`,
+    );
+  const component = source("CourseVersions.astro");
+  assert.doesNotMatch(component, /classList|className/);
+  // what the script sets is what "On this page" reads and what the switch hides, over the shell's own display
+  assert.match(component, /setAttribute\("data-course-unchanged", ""\)/);
+  assert.match(component, /hasAttribute\("data-course-unchanged"\)/);
+  assert.match(
+    component,
+    /\.course-versions\[data-only-changes\] \[data-course-unchanged\] \{\s*display: none !important;/,
+  );
 });
 
 test("course-file render: a change of wording only makes one course, a change of content two tabs", async () => {

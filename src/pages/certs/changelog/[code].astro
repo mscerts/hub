@@ -5,6 +5,7 @@ import { getCollection } from "astro:content";
 import MainLayout from "@/layouts/MainLayout.astro";
 import DocsPage from "@components/docs/templates/DocsPage.astro";
 import { Aside, LinkCard, TabItem, Tabs } from "@components/docs";
+import { isPotentialExam } from "@data/exam-status.mjs";
 import retiringExams from "@data/retiring-exams.json";
 import { comparisonInput } from "@utils/guide-changes/compare.mjs";
 import { studyGuideHistory } from "@utils/guide-changes/load.mjs";
@@ -17,13 +18,14 @@ import { OUTLINE_PREFIXES } from "@utils/guide-changes/codes.mjs";
 
 export async function getStaticPaths() {
   // One page per exam page, whether or not its guide has been recorded yet; a retired or renamed exam
-  // (AZ-800, AZ-801, PL-400) keeps its history file but has no exam page, so no change page.
+  // (AZ-800, AZ-801, PL-400) keeps its history file but has no exam page, so no change page. A potential
+  // exam (DP-1000) has a page but no study guide whose changes could be shown.
   const docs = await getCollection("docs");
   const isDev = import.meta.env.DEV;
   return docs.flatMap((entry) => {
     if (!isDev && entry.data.draft === true) return [];
     const code = examCodeOfEntry(entry.id);
-    if (!code) return [];
+    if (!code || isPotentialExam(code)) return [];
     const history = studyGuideHistory(code) ?? { code, versions: [] };
     return [{ params: { code: code.toLowerCase() }, props: { history } }];
   });

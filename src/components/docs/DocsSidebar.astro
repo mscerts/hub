@@ -33,6 +33,10 @@ function badgeClass(badge: DocsSidebarBadge) {
     return "border-[#f0abfc] bg-[#fae8ff] text-[#86198f] dark:border-[#d946ef]/60 dark:bg-[#d946ef]/15 dark:text-[#f0abfc]";
   }
 
+  if (badge.text === "POTENTIAL") {
+    return "border-[#c4b5fd] bg-[#ede9fe] text-[#5b21b6] dark:border-[#8b5cf6]/60 dark:bg-[#8b5cf6]/15 dark:text-[#c4b5fd]";
+  }
+
   if (badge.variant === "tip") {
     return isVoucher && isHighDiscount
       ? "border-[#f0abfc] bg-[#fae8ff] text-[#86198f] dark:border-[#d946ef]/60 dark:bg-[#d946ef]/15 dark:text-[#f0abfc]"

@@ -10,6 +10,7 @@ import {
   examStatusStyles,
   examStatuses,
   isExamStatusVisible,
+  isPotentialExam,
   recentExamStatuses,
   visibleExamStatuses,
 } from "../../src/data_files/exam-status.mjs";
@@ -24,6 +25,7 @@ const NEW = (since, extra = {}) => ({
 const BETA = { text: "BETA", variant: "tip" };
 const RETIRING = { text: "RETIRING", variant: "danger" };
 const RETIRED = { text: "RETIRED", variant: "note" };
+const POTENTIAL = { text: "POTENTIAL", variant: "note", since: "2026-12-22" };
 
 // The examples below read this copy, not the data file: an exam that leaves
 // beta, retires or loses its badge is an ordinary edit of the file and must not
@@ -39,6 +41,7 @@ const SAMPLE = {
     "AZ-801": RETIRED,
     "AZ-802": NEW("2026-09-24"),
     "DP-800": NEW("2026-09-24"),
+    "DP-1000": POTENTIAL,
   },
   github: { "GH-600": NEW("2026-09-24"), "GH-700": BETA },
   microsoft365: { "MS-102": RETIRED },
@@ -99,7 +102,14 @@ test("a since day one day ahead counts as today: a maintainer's calendar day can
 });
 
 test("every other status is always shown, and a bad today is an error, not 'never'", () => {
-  for (const text of ["BETA", "RETIRING", "RETIRED", "AT RISK", "UPCOMING"]) {
+  for (const text of [
+    "BETA",
+    "RETIRING",
+    "RETIRED",
+    "AT RISK",
+    "UPCOMING",
+    "POTENTIAL",
+  ]) {
     assert.equal(
       isExamStatusVisible({ text, variant: "tip" }, "2030-01-01"),
       true,
@@ -161,11 +171,15 @@ test("the NEW entries of the data file are valid: a real past since day, success
     const page = join(root, "src", "content", "docs", area, `${code}.mdx`);
     assert.ok(existsSync(page), `${code}: ${page} does not exist`);
   }
-  // since belongs to NEW alone: another status that carries it is a copy-paste mistake
+  // since belongs to NEW and to POTENTIAL (checked in potential-exam.test.mjs): another
+  // status that carries it is a copy-paste mistake
   for (const [area, exams] of Object.entries(examStatuses)) {
     for (const [code, status] of Object.entries(exams)) {
-      if (status.text !== "NEW") {
-        assert.ok(!("since" in status), `${area}/${code}: only NEW has since`);
+      if (!["NEW", "POTENTIAL"].includes(status.text)) {
+        assert.ok(
+          !("since" in status),
+          `${area}/${code}: only NEW and POTENTIAL have since`,
+        );
       }
     }
   }
@@ -283,6 +297,7 @@ test("the landing list keeps the order its statuses are written in: by area, the
     "AZ-800",
     "AZ-802",
     "DP-800",
+    "DP-1000",
   ]);
   // MS-102 is RETIRED and has no date in this tracker copy, so the landing
   // list leaves it out
@@ -360,6 +375,42 @@ test("every RETIRED badge of the data file has a tracker entry with a retirement
   );
   assert.match(landing, /from "@data\/retiring-exams\.json"/);
   assert.match(landing, /exam\.retirementDate/);
+});
+
+test("a potential exam is one that carries the POTENTIAL badge, and the landing page says that it is not confirmed", () => {
+  const potential = Object.values(examStatuses).flatMap((exams) =>
+    Object.keys(exams).filter((code) => exams[code].text === "POTENTIAL"),
+  );
+  for (const code of potential) assert.equal(isPotentialExam(code), true, code);
+  // another status, no status, no such exam
+  for (const code of ["AZ-401", "AZ-104", "XX-999", "", undefined]) {
+    assert.equal(isPotentialExam(code), false, String(code));
+  }
+  const landing = readFileSync(
+    join(root, "src/components/sections/landing/QuickLinksCenter.astro"),
+    "utf8",
+  );
+  assert.match(
+    landing,
+    /status === "POTENTIAL"[\s\S]{0,80}Not confirmed by Microsoft/,
+  );
+});
+
+test("the sidebar lists a page under a four-digit code, the code of a potential exam", () => {
+  const sidebar = readFileSync(
+    join(root, "src", "data_files", "docs-sidebar.ts"),
+    "utf8",
+  );
+  const pattern =
+    /\.filter\(\(code\) => \/(\^\[A-Z\]\S+)\/\.test\(code\)\)/.exec(
+      sidebar,
+    )?.[1];
+  assert.ok(pattern, "the code filter of buildExamItems was not found");
+  const listed = new RegExp(pattern);
+  for (const code of ["DP-1000", "AZ-104"]) assert.match(code, listed);
+  for (const code of ["AZ-10", "AZ-10400", "index"]) {
+    assert.doesNotMatch(code, listed);
+  }
 });
 
 test("every exam that carries a status has its page, so the landing list and sidebar never link a deleted exam", () => {

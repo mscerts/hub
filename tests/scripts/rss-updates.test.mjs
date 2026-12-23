@@ -208,6 +208,39 @@ test("examEvents: a BETA exam without a tracker entry, an invalid or a future be
   assert.equal(events.length, 0);
 });
 
+test("examEvents: a POTENTIAL exam is published at the day Microsoft said it, as something it is only considering", () => {
+  const publish = (code, since, names) =>
+    examEvents({
+      statuses: { azure: { [code]: { text: "POTENTIAL", since } } },
+      docsIds: ["azure/dp-1000", "azure/dp-999"],
+      names,
+      now: NOW,
+    });
+  const [event, ...more] = publish("DP-1000", "2026-12-20", {
+    "DP-1000": "Developing AI applications with PostgreSQL on Azure",
+  });
+  assert.deepEqual(more, []);
+  assert.deepEqual(event, {
+    guid: "urn:msfthub:event:potential-exam:dp-1000:2026-12-20",
+    title: "Microsoft is considering a new exam: DP-1000",
+    link: "/certs/azure/dp-1000/",
+    pubDate: DAY("2026-12-20"),
+    description:
+      "Microsoft said on December 20, 2026 that it is considering Exam DP-1000: Developing AI applications with PostgreSQL on Azure. It is not confirmed, and DP-1000 is probably not the real exam code.",
+    category: "Exams",
+  });
+  // three digits may be the real code, and a page can have no exam name
+  assert.equal(
+    publish("DP-999", "2026-12-20")[0].description,
+    "Microsoft said on December 20, 2026 that it is considering Exam DP-999. It is not confirmed.",
+  );
+  // without a real past day or a page there is nothing to publish
+  for (const since of [undefined, "2026-02-31", "2026-12-22"]) {
+    assert.deepEqual(publish("DP-1000", since), [], String(since));
+  }
+  assert.deepEqual(publish("DP-1001", "2026-12-20"), []);
+});
+
 test("guideChangeEvents: a recent change is published at its effective day with its summary", () => {
   const events = guideChangeEvents({
     guideChange: (code) =>

@@ -235,6 +235,41 @@ test("a version dated ahead with other tasks is an upcoming change: what is meas
   );
 });
 
+test("a version that only changes the end of a long task is a change, and the issue says which wording", () => {
+  // a task key holds the first 60 characters of a task: both wordings have the same key
+  const long =
+    "Configure email notifications for every workspace of the solution, including incidents and";
+  const withTask = (asOf, task) =>
+    guide({ asOf, domains: domains((d) => d[0].groups[0].tasks.push(task)) });
+  const before = withTask("2026-06-01", `${long} threat analytics`);
+  const after = withTask("2027-01-15", `${long} threat intelligence`);
+  const course = courseOf(before);
+  const hist = history(
+    version(before, "2026-06-01", "2026-06-02"),
+    version(after, "2027-01-15", "2026-11-10"),
+  );
+  const result = checkCourse({ course, history: hist, now: NOW });
+  assert.equal(result.status, "upcoming");
+  assert.equal(result.followsMeasured, true);
+  assert.equal(result.staying, 12);
+  assert.match(describe(result), /: 0 new, 0 gone, 1 reworded, 0 moved;/);
+  assert.match(
+    buildReport({ result, course }),
+    /threat analytics" is now ".* threat intelligence"/,
+  );
+  // the upcoming course has the new wording: nothing is left to do before the day
+  const { next } = buildNext({
+    course,
+    guide: parseGuide(after),
+    version: { n: 2, ...hist.versions[1] },
+    today: TODAY,
+  });
+  assert.equal(
+    checkCourse({ course, history: hist, now: NOW, next }).status,
+    "next-ready",
+  );
+});
+
 test("once the day has come the same change is in effect, and a course that was updated early is current", () => {
   const hist = history(
     version(V1, "2026-06-01", "2026-06-02"),

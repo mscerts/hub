@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import test from "node:test";
 import { readRoadmap } from "../../src/utils/cert-roadmap.mjs";
 import { certPosterOverlay } from "../../src/data_files/cert-poster-overlay.mjs";
+import { isPotentialExam } from "../../src/data_files/exam-status.mjs";
 import {
   AREAS,
   TIERS,
@@ -173,11 +174,18 @@ test("a map is built from the tracker, the pages and the requirements, and repor
     ["AZ-800", { area: "azure", archived: true }],
     ["MO-110", { area: "office", archived: false }],
     ["XX-999", { area: "azure", archived: false }],
+    // Microsoft is only considering this one: it is not waiting for a certification.
+    ["XX-1000", { area: "azure", archived: false }],
   ]);
   const { certifications, unplaced, problems } = buildCertPoster({
     tracker,
     pages,
-    statuses: { azure: { "AZ-104": { text: "NEW", variant: "success" } } },
+    statuses: {
+      azure: {
+        "AZ-104": { text: "NEW", variant: "success" },
+        "XX-1000": { text: "POTENTIAL", variant: "note" },
+      },
+    },
     retiring: [
       {
         code: "AZ-305",
@@ -260,7 +268,8 @@ test("a map is built from the tracker, the pages and the requirements, and repor
 test("the real map places every live exam page and has nothing to report", () => {
   const { certifications, unplaced, problems } = realMap();
   assert.deepEqual(problems, []);
-  // Today every live exam page is on a certification; a new one may wait for Learn to list it.
+  // Today every live exam page is on a certification; a new one may wait for Learn to list it. The page of an
+  // exam Microsoft is only considering is not counted.
   assert.deepEqual(
     unplaced.map((exam) => exam.code),
     [],
@@ -781,6 +790,7 @@ test("every exam page's How to Prepare card matches the poster row of its exam",
     for (const file of readdirSync(dir)) {
       const code = file.match(/^([A-Z]{2,3}-\d{3,4})\.mdx$/)?.[1];
       if (!code) continue;
+      if (isPotentialExam(code)) continue; // on no certification, so in no row
       const source = readFileSync(join(dir, file), "utf8");
       if (/^draft:\s*true\s*$/m.test(source)) continue;
       const card = source.match(

@@ -452,14 +452,14 @@ test("every exam the roadmap recommends has a page on the hub", () => {
   }
 });
 
-test("no exam of the roadmap is retired, retiring or marked at risk", () => {
+test("no exam of the roadmap is retired, retiring, marked at risk or only considered by Microsoft", () => {
   const retired = readRetiredExamCodes(root);
   const retiring = retiringCodes();
   const flagged = new Set(
     Object.values(examStatuses).flatMap((area) =>
       Object.entries(area)
         .filter(([, status]) =>
-          ["RETIRED", "RETIRING", "AT RISK"].includes(status.text),
+          ["RETIRED", "RETIRING", "AT RISK", "POTENTIAL"].includes(status.text),
         )
         .map(([code]) => code),
     ),
@@ -467,7 +467,10 @@ test("no exam of the roadmap is retired, retiring or marked at risk", () => {
   for (const code of examCodesOf(roadmap)) {
     assert.ok(!retired.has(code), `${code} is retired`);
     assert.ok(!retiring.has(code), `${code} is retiring`);
-    assert.ok(!flagged.has(code), `${code} has a retirement or at-risk badge`);
+    assert.ok(
+      !flagged.has(code),
+      `${code} has a retirement, at-risk or potential badge`,
+    );
   }
 });
 
@@ -632,7 +635,9 @@ test("every exam page of the hub that is not retiring is recommended to someone 
     Object.values(examStatuses).flatMap((area) =>
       Object.entries(area)
         .filter(([, status]) =>
-          ["RETIRED", "RETIRING", "AT RISK", "UPCOMING"].includes(status.text),
+          ["RETIRED", "RETIRING", "AT RISK", "UPCOMING", "POTENTIAL"].includes(
+            status.text,
+          ),
         )
         .map(([code]) => code),
     ),
@@ -1240,7 +1245,7 @@ test("every expert exam leads directly to its result page and surfaces its recor
   // a prerequisite someone can still earn: a live page, not retired and not past its retirement date
   const earnable = (code) =>
     livePage(code) &&
-    !["RETIRED", "UPCOMING"].includes(statusTextOf(code)) &&
+    !["RETIRED", "UPCOMING", "POTENTIAL"].includes(statusTextOf(code)) &&
     !(retirementDates.get(code) < today);
   for (const entry of certificationRequirements) {
     if (!experts.includes(entry.expert)) continue;
@@ -1406,7 +1411,7 @@ test("every expert exam leads directly to its result page and surfaces its recor
 test("an Expert whose only prerequisite is being retired still says what it needs", () => {
   // such as AZ-305 once AZ-104 has a retirement date and its successor is not recorded in related-certs.ts yet
   const staying = (code) =>
-    !["RETIRED", "RETIRING", "AT RISK", "UPCOMING"].includes(
+    !["RETIRED", "RETIRING", "AT RISK", "UPCOMING", "POTENTIAL"].includes(
       statusTextOf(code),
     );
   const alone = certificationRequirements.find(

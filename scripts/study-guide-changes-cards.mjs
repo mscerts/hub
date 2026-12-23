@@ -9,12 +9,14 @@
  * node scripts/study-guide-changes-cards.mjs --check   list what is missing or wrong, change nothing
  *
  * tests/scripts/study-guide-changes-cards.test.mjs runs the check, so an exam page without its card
- * fails CI (scripts/new-exam.mjs writes the card into every new page). Runbook:
+ * fails CI (scripts/new-exam.mjs writes the card into every new page). An exam
+ * the hub marks POTENTIAL has no study guide yet and is left out. Runbook:
  * docs/study-guide-changes.md.
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isPotentialExam } from "../src/data_files/exam-status.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const EXAM_AREAS = [
@@ -89,15 +91,17 @@ export function withCard(text, code) {
   return lines.join("\n");
 }
 
-/** `Map<code, file>` of the exam pages of src/content/docs. */
+/** `Map<code, file>` of the exam pages of src/content/docs whose exam has a study guide (not the POTENTIAL ones). */
 export function examPages(base = root) {
   const pages = new Map();
   for (const area of EXAM_AREAS) {
     const dir = join(base, "src/content/docs", area);
     if (!existsSync(dir)) continue;
-    for (const name of readdirSync(dir))
-      if (/^[A-Z]{2,3}-\d{2,4}\.mdx$/.test(name))
-        pages.set(name.replace(/\.mdx$/, ""), join(dir, name));
+    for (const name of readdirSync(dir)) {
+      if (!/^[A-Z]{2,3}-\d{2,4}\.mdx$/.test(name)) continue;
+      const code = name.replace(/\.mdx$/, "");
+      if (!isPotentialExam(code)) pages.set(code, join(dir, name));
+    }
   }
   return pages;
 }

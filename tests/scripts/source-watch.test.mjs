@@ -2023,6 +2023,7 @@ test("Learn URL Check skips the tracker (stored foreign page text) but still rea
     "learn-exams",
     "retirement-schedule",
     "skills-hub-posts",
+    "skills-hub-surveys",
   ]) {
     assert.ok(
       skip.test(`src/data_files/${tracker}.json`),

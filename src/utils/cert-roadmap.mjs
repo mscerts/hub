@@ -640,7 +640,7 @@ export function activePrerequisitesMap(
   const stateOf = (code) => {
     const status = statusOf.get(code);
     const date = retiresOn.get(code);
-    if (status === "RETIRED" || status === "UPCOMING") return "gone";
+    if (["RETIRED", "UPCOMING", "POTENTIAL"].includes(status)) return "gone";
     if (date !== undefined && date < day) return "gone";
     if (!hasPage(code, "docs"))
       return hasPage(code, "archive") ? "gone" : "other";

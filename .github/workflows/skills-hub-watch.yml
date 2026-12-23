@@ -18,6 +18,10 @@ on:
         description: "Record every post of the feed silently (no issue), skip the too-many-new-posts failsafe, for example after the failsafe stopped the check because the feed changed shape"
         type: boolean
         default: false
+      force_baseline_surveys:
+        description: "The same for the blueprint surveys of the Discussions board"
+        type: boolean
+        default: false
 
 # A run is never cancelled half way through (a newer run waits instead): the
 # issue and the tracker commit below belong together.
@@ -117,4 +121,79 @@ jobs:
         if: steps.check.outputs.feed_problem == 'true'
         run: |
           echo "::error title=Skills Hub Watch::The Skills Hub blog feed has not been readable for several runs. See the job summary and the Skills Hub Watch Failed issue."
+          exit 1
+
+  # The second source of the same script: the blueprint surveys Microsoft posts on the
+  # Skills Hub Discussions board. A job of its own, so that a red blog check skips
+  # nothing here and the other way round, with the same steps, conditions and order as
+  # above (the comments there say why). It waits for the blog's job because both push.
+  surveys:
+    needs: check
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    env:
+      SOURCE: discussions
+      REPORT_FILE: /tmp/skills-hub-surveys-report.md
+      ERROR_FILE: /tmp/skills-hub-surveys-error.md
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      - name: Check the Discussions board for blueprint surveys
+        id: check
+        env:
+          FORCE_BASELINE: ${{ inputs.force_baseline_surveys && '1' || '' }}
+        run: node scripts/skills-hub-watch.mjs
+
+      - name: Create issue if there is a new blueprint survey
+        id: issue
+        if: steps.check.outputs.changes_found == 'true'
+        uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6
+        with:
+          title: "${{ steps.check.outputs.issue_title }}"
+          content-filepath: /tmp/skills-hub-surveys-report.md
+          labels: enhancement
+
+      - name: Create issue if the survey check failed
+        if: ${{ !cancelled() && steps.check.outputs.extraction_failed == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/failure-issue.mjs raise --title "Skills Hub Watch: Discussions board check failed" --label bug --file /tmp/skills-hub-surveys-error.md --repeat-hours 24
+
+      - name: Commit updated blueprint survey tracker
+        if: steps.check.outputs.baseline_updated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data_files/skills-hub-surveys.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update blueprint survey tracker"
+          # A push can land on main between the checkout and here: retry on top of it.
+          for attempt in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 5))
+          done
+          exit 1
+
+      - name: Close the survey failure issue once the check runs again
+        if: steps.check.outputs.extraction_failed == 'false' && steps.check.outputs.feed_read == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/failure-issue.mjs clear --title "Skills Hub Watch: Discussions board check failed" --label bug --comment "The survey check of the Skills Hub Watch ran normally again and the feed of the Discussions board is readable. Closing this issue."
+
+      - name: Fail the run while the feed of the Discussions board cannot be read
+        if: steps.check.outputs.feed_problem == 'true'
+        run: |
+          echo "::error title=Skills Hub Watch::The feed of the Skills Hub Discussions board has not been readable for several runs. See the job summary and the open issue about the failed Discussions board check."
           exit 1

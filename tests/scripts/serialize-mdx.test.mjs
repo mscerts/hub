@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import test from "node:test";
-import { renderCourseVersions } from "../../scripts/lib/course-render.mjs";
+import {
+  renderCourseSingle,
+  renderCourseVersions,
+} from "../../scripts/lib/course-render.mjs";
 import { versionLabels, versionMarks } from "../../scripts/lib/course-next.mjs";
+import { daysUntil } from "../../src/utils/guide-change-date.mjs";
 import { serializeMdx } from "../../src/utils/markdown/serializeMdx.ts";
 import { exampleCourse } from "./helpers/example-course.mjs";
 
@@ -58,6 +62,8 @@ test("the Markdown copy of a page with two versions is the course in force until
     copy,
     /CourseVersions|course-legend|<h\d|slot=|course-mark|Leaves|New from/,
   );
+  // nor the other version's wording, which the page shows under a reworded task
+  assert.doesNotMatch(copy, /Now: /);
 });
 
 test("from the effective day the copy is the upcoming course, without badges", async () => {
@@ -76,6 +82,67 @@ test("from the effective day the copy is the upcoming course, without badges", a
     copy,
     /CourseVersions|course-legend|<h\d|slot=|course-mark|Reworded|New from/,
   );
+  assert.doesNotMatch(copy, /Was: /);
+});
+
+test("a page whose versions differ only in wording is copied whole, with the newer wording and without its marks", async () => {
+  const { course } = exampleCourse();
+  const next = structuredClone(course);
+  const [first] = next.domains[0].groups[0].tasks;
+  first.text = `${first.text} and its history`;
+  const { upcoming, counts } = versionMarks({ current: course, next });
+  const page = renderCourseSingle(next, {
+    side: upcoming,
+    labels: versionLabels({ effective: "2999-01-01", counts }),
+  });
+  assert.match(page, /<CourseVersions single>/);
+  assert.match(page, /course-mark[^>]*>Reworded from .*course-was[^>]*>Was: /);
+  const copy = await serializeMdx(page.replace(/^---[\s\S]*?---\n/, ""));
+  const tasks = next.domains.flatMap((d) => d.groups.flatMap((g) => g.tasks));
+  assert.equal(copy.match(/^#### /gm)?.length, tasks.length);
+  assert.match(
+    copy,
+    /^#### Describe the purpose and benefits of version control and its history$/m,
+  );
+  assert.match(copy, /^### \[Introduction to GitHub\]\(https:/m);
+  assert.doesNotMatch(
+    copy,
+    /CourseVersions|course-legend|<h\d|course-mark|Reworded|Was: /,
+  );
+});
+
+test("the Markdown copy of every course page with marks has each task of the course it shows", async () => {
+  const root = resolve(import.meta.dirname, "../..");
+  const pages = join(root, "src/content/docs/courses");
+  const read = (name) => {
+    const file = join(root, "src/data_files/courses", `${name}.json`);
+    return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+  };
+  let seen = 0;
+  for (const name of readdirSync(pages).filter((f) => f.endsWith(".mdx"))) {
+    const page = readFileSync(join(pages, name), "utf8");
+    const tag = /<CourseVersions\b[^>]*>/.exec(page)?.[0];
+    if (!tag) continue;
+    seen += 1;
+    const code = name.slice(0, -4).toUpperCase();
+    const effective = /\beffective="([^"]+)"/.exec(tag)?.[1];
+    const newer =
+      / single\b/.test(tag) || (effective && daysUntil(effective) <= 0);
+    const course = (newer && read(`${code}.next`)) || read(code);
+    const copy = await serializeMdx(page.replace(/^---[\s\S]*?---\n/, ""));
+    // a task is a heading of the fourth level, and so is the fundamentals part of a skill group
+    const headings = [...copy.matchAll(/^#### (.*)$/gm)]
+      .map((m) => m[1].replace(/\\([^a-z\d\s])/gi, "$1"))
+      .filter((text) => text !== "Fundamentals");
+    assert.deepEqual(
+      headings,
+      course.domains.flatMap((d) =>
+        d.groups.flatMap((g) => g.tasks.map((t) => t.text)),
+      ),
+      name,
+    );
+  }
+  assert.ok(seen > 0, "no course page has marks: this test checks nothing");
 });
 
 test("a page without versions is serialized as before: components are unwrapped, tabs become headings", async () => {

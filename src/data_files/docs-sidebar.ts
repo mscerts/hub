@@ -67,7 +67,8 @@ function buildExamItems(area: keyof typeof examStatuses): DocsSidebarItem[] {
     .filter((entry) => entry.toLowerCase().endsWith(".mdx"))
     .filter((entry) => isDev || !isDraftMdx(path.join(docsDir, entry)))
     .map((entry) => entry.replace(/\.mdx$/i, "").toUpperCase())
-    .filter((code) => /^[A-Z]{2,3}-\d{3}$/.test(code))
+    // Four digits: a potential exam carries the code of Microsoft's survey (DP-1000).
+    .filter((code) => /^[A-Z]{2,3}-\d{3,4}$/.test(code))
     .sort((left, right) => {
       const leftRank = prefixOrder.indexOf(left.split("-")[0]);
       const rightRank = prefixOrder.indexOf(right.split("-")[0]);

@@ -43,7 +43,7 @@ test("published exam, lab and course metadata is distinct, concise and free of e
   const pages = [];
   for (const area of areas) {
     for (const filename of readdirSync(join(root, area))) {
-      if (!/^[A-Z]{2,3}-\d{3}\.mdx$/.test(filename)) continue;
+      if (!/^[A-Z]{2,3}-\d{3,4}\.mdx$/.test(filename)) continue;
       const source = readFileSync(join(root, area, filename), "utf8");
       assert.ok(readExamName(source), `${filename} needs examName`);
       pages.push({ source, path: `${area}/${filename}` });

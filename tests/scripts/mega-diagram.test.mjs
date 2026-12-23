@@ -406,9 +406,16 @@ test("tiles never overlap, and stand in the column of their area and the row of 
   }
 });
 
-test("the filters know every status an exam page can have", () => {
+test("the filters know every status an exam of the diagram can have", () => {
   for (const key of Object.keys(examStatusNames)) {
     const status = key.replace("_", " ");
+    // an exam Microsoft is only considering has no certification, so it is never on the diagram (nor explained)
+    if (status === "POTENTIAL") {
+      for (const node of today.nodes)
+        for (const code of node.exams)
+          assert.notEqual(today.exams[code]?.status?.text, status, code);
+      continue;
+    }
     const [shown] = statusesOf(
       { exams: ["AA-1"] },
       { "AA-1": { status: { text: status } } },

@@ -8,18 +8,32 @@
  * else watched it.
  *
  * Usage:
- *   node scripts/skills-hub-watch.mjs
+ *   node scripts/skills-hub-watch.mjs                      the blog
+ *   SOURCE=discussions node scripts/skills-hub-watch.mjs   the blueprint surveys
  *
  * Source: the RSS feed of the blog board, the one the blog page itself links
  * (https://aka.ms/MTC/RSS-Board-Footer?board.id=skills-hub-blog redirects to it):
  *   https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=skills-hub-blog
  * It holds the 20 newest posts, each with its full text, no categories today.
  *
+ * Second source (SOURCE=discussions): the Skills Hub Discussions board, where
+ * Microsoft posts its blueprint surveys ("Microsoft is considering a certification
+ * for ...", "Microsoft is updating the credential for ..."), often the first public
+ * sign of an exam. The board's own page links the feed
+ * (https://aka.ms/MTC/RSS-Board-Footer?board.id=skills-hub-discussions redirects to it):
+ *   https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=skills-hub-discussions
+ * Most of the board is questions of its users. Only a post with both SURVEY_WORDS
+ * is looked at; every other one is neither recorded nor reported. The rest works as
+ * described below for the blog, with a tracker (skills-hub-surveys.json), an issue
+ * and texts of its own (SOURCES). The workflow runs the script once per source, each
+ * in its own job.
+ *
  * What it does, once per run (the workflow runs every 6 hours):
  *  1. Reads the feed (RSS 2.0, RSS 1.0 and Atom are understood) and compares the
  *     posts with the tracker src/data_files/skills-hub-posts.json. A post is
  *     identified by its numeric Tech Community id when the guid/link has one
- *     (`/ba-p/<id>`, `/blog/<board>/<slug>/<id>`), else by the guid or link, so
+ *     (`/ba-p/<id>`, `/blog/<board>/<slug>/<id>`; on the Discussions board
+ *     `/m-p/<id>`, `/discussions/<board>/<slug>/<id>`), else by the guid or link, so
  *     an edited title or slug is never a new post.
  *  2. A NEW post is relevant when RELEVANCE_RE matches its title, its summary
  *     (the first SUMMARY_CHARS characters of the text, which is the teaser: the
@@ -82,14 +96,18 @@
  *    microsoft.com / aka.ms URL.
  *
  * Env overrides (defaults shown):
- *   FEED_URL            the verified feed URL above
+ *   SOURCE              blog   or discussions, see above
+ *   FEED_URL            the verified feed URL of the source
  *   TRACKER_FILE        src/data_files/skills-hub-posts.json
+ *                       (discussions: src/data_files/skills-hub-surveys.json)
  *   DOCS_DIR            src/content/docs   (hub pages, voucher pages)
  *   EXAM_STATUS_FILE    src/data_files/exam-status.mjs
  *   LEARN_TRACKER_FILE  src/data_files/learn-exams.json
  *   BETA_EXAMS_FILE     src/data_files/beta-exams.json   (tracked beta exams, the state of their announcement)
  *   REPORT_FILE         <tmpdir>/skills-hub-report.md
+ *                       (discussions: skills-hub-surveys-report.md)
  *   ERROR_FILE          <tmpdir>/skills-hub-error.md
+ *                       (discussions: skills-hub-surveys-error.md)
  *   GITHUB_OUTPUT       <tmpdir>/github-output
  *   GITHUB_STEP_SUMMARY (unset: no job summary)
  *   FETCH_ATTEMPTS      3
@@ -135,6 +153,38 @@ export const FEED_URL =
   "https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=skills-hub-blog";
 export const BLOG_URL =
   "https://techcommunity.microsoft.com/category/skills-hub/blog/skills-hub-blog";
+export const SURVEY_FEED_URL =
+  "https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=skills-hub-discussions";
+
+/** The two feeds the watch reads (SOURCE), and what differs between them in the texts. */
+export const SOURCES = {
+  blog: {
+    heading: "Skills Hub Watch",
+    feed: "Skills Hub blog feed",
+    place: "blog",
+    feedUrl: FEED_URL,
+    feedConstant: "FEED_URL",
+    rssLink: "https://aka.ms/MTC/RSS-Board-Footer?board.id=skills-hub-blog",
+    tracker: "src/data_files/skills-hub-posts.json",
+    fileName: "skills-hub",
+    forceInput: "force_baseline",
+    issueTitle: ["Skills Hub post", "Skills Hub posts"],
+  },
+  discussions: {
+    heading: "Skills Hub Watch (Discussions board)",
+    feed: "Skills Hub Discussions board feed",
+    place: "board",
+    feedUrl: SURVEY_FEED_URL,
+    feedConstant: "SURVEY_FEED_URL",
+    rssLink:
+      "https://aka.ms/MTC/RSS-Board-Footer?board.id=skills-hub-discussions",
+    tracker: "src/data_files/skills-hub-surveys.json",
+    fileName: "skills-hub-surveys",
+    forceInput: "force_baseline_surveys",
+    issueTitle: ["Blueprint survey", "Blueprint surveys"],
+  },
+};
+const isSurveySource = (source) => source === SOURCES.discussions;
 
 // THE relevance filter, in one place: a post is relevant when this matches its
 // title, its summary or its categories. Plain substrings on purpose ("exam" also
@@ -160,6 +210,18 @@ export const BODY_RELEVANCE = [
 ];
 // An exam code in the article ("AB-650", also with a non-breaking hyphen).
 const BODY_CODE_RE = /\b[A-Z]{2,3}[‐‑‒–−-]\d{3}\b/;
+
+// A blueprint survey has both words, anywhere in the title or the text: the title
+// of one of the five surveys of October to December 2026 has no "survey" ("Cybersecurity
+// Architect blueprint opportunity"), and none of the 15 questions of users that were
+// in the feed with them has "blueprint" (checked 2026-12-23).
+export const SURVEY_WORDS = [/\bblueprint/i, /\bsurvey/i];
+
+/** Whether a post of the Discussions board is one of Microsoft's blueprint surveys. */
+export function isSurvey(post) {
+  const text = [post.title, ...post.bodyBlocks].join("\n");
+  return SURVEY_WORDS.every((word) => word.test(text));
+}
 
 /** The terms of the stricter pass that occur in the article text of a post. */
 export function bodyTerms(post) {
@@ -207,12 +269,18 @@ export function loadConfig(env = process.env) {
   const today = /^\d{4}-\d{2}-\d{2}$/.test(env.TODAY ?? "")
     ? env.TODAY
     : new Date().toISOString().slice(0, 10);
+  const sourceName = env.SOURCE || "blog";
+  if (!Object.hasOwn(SOURCES, sourceName)) {
+    throw new Error(
+      `SOURCE is "${sourceName}", expected one of: ${Object.keys(SOURCES).join(", ")}`,
+    );
+  }
+  const source = SOURCES[sourceName];
 
   return {
-    feedUrl: env.FEED_URL || FEED_URL,
-    trackerFile: resolveFromRoot(
-      env.TRACKER_FILE ?? "src/data_files/skills-hub-posts.json",
-    ),
+    source,
+    feedUrl: env.FEED_URL || source.feedUrl,
+    trackerFile: resolveFromRoot(env.TRACKER_FILE ?? source.tracker),
     docsDir: resolveFromRoot(env.DOCS_DIR ?? "src/content/docs"),
     examStatusFile: resolveFromRoot(
       env.EXAM_STATUS_FILE ?? "src/data_files/exam-status.mjs",
@@ -223,8 +291,9 @@ export function loadConfig(env = process.env) {
     betaExamsFile: resolveFromRoot(
       env.BETA_EXAMS_FILE || "src/data_files/beta-exams.json",
     ),
-    reportFile: env.REPORT_FILE ?? join(tmpdir(), "skills-hub-report.md"),
-    errorFile: env.ERROR_FILE ?? join(tmpdir(), "skills-hub-error.md"),
+    reportFile:
+      env.REPORT_FILE ?? join(tmpdir(), `${source.fileName}-report.md`),
+    errorFile: env.ERROR_FILE ?? join(tmpdir(), `${source.fileName}-error.md`),
     githubOutput: env.GITHUB_OUTPUT ?? join(tmpdir(), "github-output"),
     stepSummary: env.GITHUB_STEP_SUMMARY || "",
     fetchAttempts: num("FETCH_ATTEMPTS", 3),
@@ -572,8 +641,10 @@ export function postKey(...candidates) {
   for (const candidate of candidates) {
     const value = String(candidate ?? "");
     const id =
-      value.match(/\/(?:ba|bc|td)-p\/(\d{4,})(?:[/?#]|$)/i) ??
-      value.match(/\/blog\/[^/?#]+\/[^/?#]+\/(\d{4,})(?:[/?#]|$)/i);
+      value.match(/\/(?:ba|bc|td|m)-p\/(\d{4,})(?:[/?#]|$)/i) ??
+      value.match(
+        /\/(?:blog|discussions)\/[^/?#]+\/[^/?#]+\/(\d{4,})(?:[/?#]|$)/i,
+      );
     if (id) return `tc:${id[1]}`;
   }
   for (const candidate of candidates) {
@@ -706,6 +777,8 @@ const DATE_CONTEXT_RE =
 const STRONG_DATE_RE =
   /\b(?:beta|voucher|discount|retire|retires|retirement|register|registration|schedule|scheduling|deadline|goes live|general availability|generally available)\b/i;
 
+const SENTENCE_BREAK_RE = /(?<=[.!?])\s+(?=[A-Z0-9"“(])/;
+
 /**
  * Sentences of a post that state a date and talk about an exam, a beta, a
  * voucher, a retirement or an availability, verbatim and de-duplicated, the
@@ -720,7 +793,7 @@ export function datedStatements(
   const candidates = [];
   const seen = new Set();
   for (const block of blocks) {
-    for (const sentence of block.split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/)) {
+    for (const sentence of block.split(SENTENCE_BREAK_RE)) {
       const text = sentence.trim();
       if (text.length < 12 || !DATE_RE.test(text)) continue;
       if (!DATE_CONTEXT_RE.test(text)) continue;
@@ -945,9 +1018,9 @@ export function applyFeed(tracker, posts, cfg) {
   if (!baseline && news.length > cfg.maxNewPosts) {
     throw new ExtractionError(
       `${news.length} of the ${posts.length} posts in the feed are new at once (limit ${cfg.maxNewPosts}), ` +
-        "so the feed probably changed shape (another board, another id scheme) instead of the blog publishing " +
+        `so the feed probably changed shape (another board, another id scheme) instead of the ${cfg.source.place} publishing ` +
         "that many posts between two runs. Nothing was written. If the posts are real, run the workflow with " +
-        "force_baseline ticked: every post is then recorded silently, so read the latest posts of the blog yourself.\n\n" +
+        `${cfg.source.forceInput} ticked: every post is then recorded silently, so read the latest posts of the ${cfg.source.place} yourself.\n\n` +
         "The new posts:\n\n```text\n" +
         news
           .slice(0, 12)
@@ -1164,8 +1237,20 @@ export function readBetaWaiting(file) {
   return waiting;
 }
 
+/** The official exam name in the frontmatter of a page, "" when it has none or cannot be read. */
+function examNameOf(file) {
+  try {
+    return (
+      readFileSync(file, "utf8").match(/^examName:\s*"?(.+?)"?\s*$/m)?.[1] ?? ""
+    );
+  } catch {
+    return "";
+  }
+}
+
 /**
- * { pages: Map(code -> area), statuses: Map(code -> "BETA" | ...) | null,
+ * { pages: Map(code -> area), examNames: Map(code -> official name),
+ *   statuses: Map(code -> "BETA" | ...) | null,
  *   learn: Set(code) | null, vouchers: Map(code -> [slug]),
  *   betaWaiting: Map(code -> { code, state, betaStart }) | null, notes: [string] }.
  * `betaWaiting` holds the tracked beta exams (beta-exams.json, not flaggedGA) whose
@@ -1176,6 +1261,7 @@ export function readBetaWaiting(file) {
 export async function loadHubContext(cfg) {
   const notes = [];
   const pages = new Map();
+  const examNames = new Map();
   for (const area of new Set(Object.values(AREA_BY_PREFIX))) {
     let names = [];
     try {
@@ -1184,8 +1270,13 @@ export async function loadHubContext(cfg) {
       continue; // an area folder that does not exist has no exam pages
     }
     for (const name of names) {
-      const match = /^([A-Za-z]{2,3}-\d{3})\.mdx$/.exec(name);
-      if (match) pages.set(match[1].toUpperCase(), area);
+      // Four digits: the page of an exam Microsoft is only considering (DP-1000).
+      const match = /^([A-Za-z]{2,3}-\d{3,4})\.mdx$/.exec(name);
+      if (!match) continue;
+      const code = match[1].toUpperCase();
+      pages.set(code, area);
+      const examName = examNameOf(join(cfg.docsDir, area, name));
+      if (examName) examNames.set(code, examName);
     }
   }
   if (pages.size === 0) {
@@ -1263,7 +1354,7 @@ export async function loadHubContext(cfg) {
   } catch {
     // no voucher folder: no voucher page is mentioned
   }
-  return { pages, statuses, learn, vouchers, betaWaiting, notes };
+  return { pages, examNames, statuses, learn, vouchers, betaWaiting, notes };
 }
 
 /** The exam codes of a post split by what the hub knows about them. */
@@ -1401,6 +1492,12 @@ function codeLines(post, ctx, maxCodes) {
   return lines;
 }
 
+/** Sentences of a post as a list in a code fence, which they cannot close. */
+const quoteLines = (lines) =>
+  "```text\n" +
+  lines.map((line) => `- ${line.replace(/`{3,}/g, "'''")}`).join("\n") +
+  "\n```";
+
 /** The "Matched the relevance filter on" line of a post (where the match was found when it was only in the article). */
 function matchLine(post) {
   const details = matchedDetails(post);
@@ -1512,9 +1609,7 @@ function buildPostSection(post, index, ctx, level) {
     parts.push(
       "Dates the post states (verbatim sentences from the post, not verified; " +
         "a date here is not a beta start date until you have read the post):\n\n" +
-        "```text\n" +
-        dates.map((d) => `- ${d.replace(/`{3,}/g, "'''")}`).join("\n") +
-        "\n```",
+        quoteLines(dates),
     );
   }
   return parts.join("\n\n");
@@ -1571,6 +1666,10 @@ function checklist(posts, ctx) {
   items.push(
     "A post that is not about an exam, certification or voucher the hub covers needs no edit. Nothing needs to be dismissed: every post is recorded in `src/data_files/skills-hub-posts.json` and is not reported again.",
   );
+  return whatToDo(items, ctx);
+}
+
+function whatToDo(items, ctx) {
   return (
     "### What to do\n\n" +
     items.map((item) => `- [ ] ${item}`).join("\n") +
@@ -1583,16 +1682,152 @@ function checklist(posts, ctx) {
   );
 }
 
-/** "Skills Hub post: <title>" / "Skills Hub posts (3): a; b +1 more" (at most 200 characters). */
-export function buildIssueTitle(posts) {
+// ---------------------------------------------------------------------------
+// Blueprint surveys (the Discussions board)
+// ---------------------------------------------------------------------------
+/** The exam a survey is about: its title without "Blueprint Survey Opportunity". */
+export function surveyName(post) {
+  const tail = /[\s:–—-]*\bblueprint(?: survey)?(?: opportunity)?$/i;
+  return post.title.replace(tail, "") || post.title;
+}
+
+/**
+ * Whether a survey is about an exam Microsoft is "considering" (new, nothing is
+ * confirmed) or "updating" (it exists); "" when the text says neither.
+ */
+export function surveyKind(post) {
+  const text = post.bodyBlocks.join(" ");
+  if (
+    /\bconsidering (?:an? |the )?(?:new )?(?:certification|credential|exam)\b/i.test(
+      text,
+    )
+  ) {
+    return "considering";
+  }
+  return /\bMicrosoft is\b[^.]*\bupdat/i.test(text) ? "updating" : "";
+}
+
+/**
+ * The two sentences of a survey post that matter, verbatim: what Microsoft is
+ * doing, and until when the survey is open. Nothing else of the post is quoted: it
+ * names the people at Microsoft to write to, and an issue of a public repository is
+ * no place for their addresses.
+ */
+export function surveyStatements(post) {
+  const sentences = post.bodyBlocks.flatMap((block) =>
+    block.split(SENTENCE_BREAK_RE).map((sentence) => sentence.trim()),
+  );
+  const found = [
+    sentences.find((sentence) => /\bMicrosoft is\b/i.test(sentence)),
+    sentences.find(
+      (sentence) => /\bsurvey/i.test(sentence) && DATE_RE.test(sentence),
+    ),
+  ];
+  return [...new Set(found.filter(Boolean))].map((sentence) =>
+    clip(sentence, DATED_STATEMENT_MAX_CHARS),
+  );
+}
+
+/** The hub's exam pages with the name of a survey ("Microsoft", case and punctuation do not count). */
+export function hubExamsNamed(name, ctx) {
+  const key = (text) =>
+    text
+      .toLowerCase()
+      .replace(/\bmicrosoft\b/g, " ")
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim();
+  return [...ctx.examNames]
+    .filter(([, examName]) => key(examName) === key(name))
+    .map(([code]) => ({
+      code,
+      area: ctx.pages.get(code),
+      status: ctx.statuses?.get(code) ?? "",
+    }));
+}
+
+const SURVEY_VERDICTS = {
+  considering:
+    "**An exam Microsoft is considering.** Nothing about it is confirmed.",
+  updating: "**An exam that exists.** Microsoft says that it is updating it.",
+  "": "The text does not say whether the exam is new or exists: read the post.",
+};
+
+function buildSurveySection(post, index, ctx) {
+  const name = surveyName(post);
+  const exams = hubExamsNamed(name, ctx);
+  const hasCodes =
+    extractExamCodes([post.title, ...post.bodyBlocks].join("\n")).length > 0;
+  const facts = [
+    `- ${SURVEY_VERDICTS[surveyKind(post)]}`,
+    `- Published: ${dateOf(post)}`,
+    `- Name in the post: ${safeText(name)}`,
+    exams.length
+      ? `- Hub page with this name: ${exams.map((exam) => `${codeLink(exam)}${exam.status ? ` (${exam.status})` : ""}`).join(", ")}`
+      : "- Hub page with this name: none (the name in a survey can differ from the official one)",
+    ...(hasCodes ? codeLines(post, ctx, REPORT_LEVELS[0].codes) : []),
+  ];
+  const statements = surveyStatements(post);
+  return [
+    postHeading(post, index),
+    facts.join("\n"),
+    ...(statements.length
+      ? [
+          `What the post says (verbatim, not verified):\n\n${quoteLines(statements)}`,
+        ]
+      : []),
+  ].join("\n\n");
+}
+
+function surveyChecklist(posts, ctx) {
+  const kinds = new Set(posts.map(surveyKind));
+  const items = [
+    "Open each post and read it in full. Never submit a survey that you only opened to read it: made-up ratings would distort its results.",
+  ];
+  if (kinds.has("considering") || kinds.has("")) {
+    items.push(
+      'An exam Microsoft is considering: decide whether the hub gets a page for it now. If it does, follow "Potential Exam Treatment" in `AGENTS.md` (the `POTENTIAL` badge and never `UPCOMING`, the boxes at the top of the page, no study guide cards, none of the skills of the survey). ' +
+        'If it could replace an exam the hub covers, see "At Risk Exam Treatment" for the page of that exam.',
+    );
+  }
+  if (kinds.has("updating") || kinds.has("")) {
+    items.push(
+      'An exam Microsoft is updating: it exists, so it gets no potential exam page. "At Risk Exam Treatment" in `AGENTS.md` says when its own page needs a notice. The New Exam Monitor reports its new skills once Microsoft puts them into the study guide.',
+    );
+  }
+  items.push(
+    `Nothing needs to be dismissed: every survey is recorded in \`${SOURCES.discussions.tracker}\` and is not reported again.`,
+  );
+  return whatToDo(items, ctx);
+}
+
+function surveyReportBody(posts, ctx) {
+  return [
+    `## Skills Hub Discussions: ${posts.length} new blueprint ${posts.length === 1 ? "survey" : "surveys"}`,
+    "Microsoft posts a blueprint survey on the Skills Hub Discussions board when it is considering a new exam or updating one it has: the answers decide how many questions each skill gets. " +
+      "That is often the first public sign of an exam, and it confirms nothing. " +
+      "Text quoted below comes from the post; open the post for the original. " +
+      `Feed: ${markdownUrl(SURVEY_FEED_URL)}`,
+    ...posts.map((post, index) => buildSurveySection(post, index + 1, ctx)),
+    surveyChecklist(posts, ctx),
+  ].join("\n\n");
+}
+
+/**
+ * "Skills Hub post: <title>" / "Skills Hub posts (3): a; b +1 more" (at most 200
+ * characters); for the surveys "Blueprint survey: <exam name>".
+ */
+export function buildIssueTitle(posts, source = SOURCES.blog) {
+  const nameOf = isSurveySource(source) ? surveyName : (post) => post.title;
   // A title is shown as text, but a link of a post never goes into it.
   const names = posts.map(
-    (post) => plain(post.title.replace(/https?:\/\/\S+/gi, "(link)")) || "post",
+    (post) =>
+      plain(nameOf(post).replace(/https?:\/\/\S+/gi, "(link)")) || "post",
   );
+  const [one, several] = source.issueTitle;
   if (names.length === 1) {
-    return clip(`Skills Hub post: ${names[0]}`, ISSUE_TITLE_MAX_CHARS);
+    return clip(`${one}: ${names[0]}`, ISSUE_TITLE_MAX_CHARS);
   }
-  const head = `Skills Hub posts (${names.length}): `;
+  const head = `${several} (${names.length}): `;
   for (let shown = names.length; shown >= 1; shown--) {
     const rest = names.length - shown;
     const title =
@@ -1623,29 +1858,33 @@ function buildReportBody(posts, ctx, level, shortened) {
 /**
  * The issue body for the new relevant posts. Text of a post is only ever
  * escaped inline text or inside a code fence. The details shrink in steps until
- * the body fits into one issue.
+ * the body fits into one issue (a survey post has nothing to shorten).
  */
-export function buildReport(posts, ctx) {
-  for (let step = 0; step < REPORT_LEVELS.length; step++) {
-    const report =
-      buildReportBody(posts, ctx, REPORT_LEVELS[step], step > 0) + "\n";
+export function buildReport(posts, ctx, source = SOURCES.blog) {
+  const bodies = isSurveySource(source)
+    ? [() => surveyReportBody(posts, ctx)]
+    : REPORT_LEVELS.map(
+        (level, step) => () => buildReportBody(posts, ctx, level, step > 0),
+      );
+  let report = "";
+  for (const body of bodies) {
+    report = body() + "\n";
     if (report.length <= REPORT_MAX_CHARS) return report;
   }
-  const last = buildReportBody(posts, ctx, REPORT_LEVELS.at(-1), true);
   return (
-    last.slice(0, REPORT_MAX_CHARS - 200) +
+    report.slice(0, REPORT_MAX_CHARS - 200) +
     "\n\n(The report was cut to fit into one issue.)\n"
   );
 }
 
-const PROBLEM_ADVICE =
+const problemAdvice = (source) =>
   "### What to do\n\n" +
-  "1. Open the feed in a browser and check it still shows the newest posts of the blog: " +
-  `${markdownUrl(FEED_URL)}\n` +
-  "2. Compare it with the RSS link of the blog page itself (https://aka.ms/MTC/RSS-Board-Footer?board.id=skills-hub-blog, which redirects to the feed). " +
-  'If Microsoft moved the feed, update `FEED_URL` in `scripts/skills-hub-watch.mjs` (and the "Skills Hub Watch" runbook, `docs/monitors/skills-hub-watch.md`); never guess a feed URL.\n' +
+  `1. Open the feed in a browser and check it still shows the newest posts of the ${source.place}: ` +
+  `${markdownUrl(source.feedUrl)}\n` +
+  `2. Compare it with the RSS link of the ${source.place} page itself (${source.rssLink}, which redirects to the feed). ` +
+  `If Microsoft moved the feed, update \`${source.feedConstant}\` in \`scripts/skills-hub-watch.mjs\` (and the "Skills Hub Watch" runbook, \`docs/monitors/skills-hub-watch.md\`); never guess a feed URL.\n` +
   "3. Until it is fixed no post is reported. Nothing is lost for good: the next good read reports every relevant post published meanwhile, as long as the feed still holds it (the feed holds the 20 newest posts).\n" +
-  "4. This issue is raised again every week while the problem lasts. Nothing needs to be dismissed once it is fixed: the next good run clears the counter in `src/data_files/skills-hub-posts.json`.\n\n" +
+  `4. This issue is raised again every week while the problem lasts. Nothing needs to be dismissed once it is fixed: the next good run clears the counter in \`${source.tracker}\`.\n\n` +
   'See the "Skills Hub Watch" runbook (`docs/monitors/skills-hub-watch.md`) for the full process.';
 
 const PROBLEM_TITLES = {
@@ -1657,11 +1896,11 @@ const PROBLEM_TITLES = {
 /** The text of the `bug` issue for an established feed problem. */
 export function buildProblemReport(problem, reason, cfg) {
   return (
-    "## The Skills Hub blog feed cannot be read\n\n" +
+    `## The ${cfg.source.feed} cannot be read\n\n` +
     `The monitor has had no usable feed for ${problem.runs} consecutive run${problem.runs === 1 ? "" : "s"} (since ${problem.since}): ${PROBLEM_TITLES[problem.kind]}.\n\n` +
     `Last answer: ${safeText(reason) || "unknown"}\n\n` +
     `Feed: ${markdownUrl(cfg.feedUrl)}\n\n` +
-    PROBLEM_ADVICE +
+    problemAdvice(cfg.source) +
     "\n"
   );
 }
@@ -1708,7 +1947,10 @@ function handleFailure(cfg, error) {
       : `Unexpected error: ${error?.stack ?? error}`;
   console.error(`ERROR: ${message}`);
   try {
-    writeFileSync(cfg.errorFile, `## Skills Hub Watch failed\n\n${message}\n`);
+    writeFileSync(
+      cfg.errorFile,
+      `## ${cfg.source.heading} failed\n\n${message}\n`,
+    );
   } catch {
     /* the error is already on stderr */
   }
@@ -1746,7 +1988,7 @@ function handleProblem(cfg, tracker, problem) {
   }
   appendStepSummary(
     cfg.stepSummary,
-    "### Skills Hub Watch\n\n" +
+    `### ${cfg.source.heading}\n\n` +
       summaryTable([
         ["Feed", codeSpan(cfg.feedUrl)],
         ["Result", "NO USABLE FEED, previous posts kept"],
@@ -1778,7 +2020,7 @@ function handleProblem(cfg, tracker, problem) {
 }
 
 export async function main(cfg) {
-  console.log("=== Skills Hub Watch ===");
+  console.log(`=== ${cfg.source.heading} ===`);
   console.log(`Started: ${new Date().toISOString()}`);
 
   const tracker = loadTracker(cfg);
@@ -1802,14 +2044,19 @@ export async function main(cfg) {
       reason: parsed.reason,
     });
   }
-  const { posts, skipped } = feedPosts(parsed);
-  if (posts.length < cfg.minFeedItems) {
+  const { posts: usable, skipped } = feedPosts(parsed);
+  if (usable.length < cfg.minFeedItems) {
     return handleProblem(cfg, tracker, {
       kind: "feed",
       definite: true,
-      reason: `only ${posts.length} usable item${posts.length === 1 ? "" : "s"} in the feed (expected at least ${cfg.minFeedItems}; ${parsed.items.length} read, ${skipped} without a title or id)`,
+      reason: `only ${usable.length} usable item${usable.length === 1 ? "" : "s"} in the feed (expected at least ${cfg.minFeedItems}; ${parsed.items.length} read, ${skipped} without a title or id)`,
     });
   }
+  // Of the Discussions board only the surveys count from here on: a question of a
+  // user is never recorded, so the tracker is not committed for it either.
+  const posts = isSurveySource(cfg.source)
+    ? usable.filter(isSurvey).map((post) => ({ ...post, matched: true }))
+    : usable;
 
   const result = applyFeed(tracker, posts, cfg);
   const next = result.tracker;
@@ -1830,8 +2077,8 @@ export async function main(cfg) {
     const ctx = await loadHubContext(cfg);
     // Newest first, like the blog.
     const ordered = sortPosts(result.relevant);
-    writeFileSync(cfg.reportFile, buildReport(ordered, ctx));
-    issueTitle = buildIssueTitle(ordered);
+    writeFileSync(cfg.reportFile, buildReport(ordered, ctx, cfg.source));
+    issueTitle = buildIssueTitle(ordered, cfg.source);
     console.log(`${result.relevant.length} new relevant post(s):`);
     for (const post of ordered) console.log(`  - ${post.title}`);
   } else if (result.baseline) {
@@ -1854,10 +2101,13 @@ export async function main(cfg) {
   const newest = sortPosts(posts)[0];
   appendStepSummary(
     cfg.stepSummary,
-    "### Skills Hub Watch\n\n" +
+    `### ${cfg.source.heading}\n\n` +
       summaryTable([
         ["Feed", codeSpan(cfg.feedUrl)],
-        ["Items read", `${parsed.items.length} (${posts.length} usable)`],
+        ["Items read", `${parsed.items.length} (${usable.length} usable)`],
+        ...(isSurveySource(cfg.source)
+          ? [["Blueprint surveys among them", posts.length]]
+          : []),
         ["New posts", result.news.length],
         ...(result.older.length
           ? [["Old posts ignored (stale feed snapshot)", result.older.length]]

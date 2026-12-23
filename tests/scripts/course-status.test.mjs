@@ -138,6 +138,41 @@ test("similar wording is a rename hint: the maintainer decides whether the picks
   assert.deepEqual(unrelated.guide.renameHints, []);
 });
 
+test("a long task reworded after the characters its key holds is reworded, although its key is the same", () => {
+  const reword = (from, to) =>
+    plan({
+      change: (guide, course) => {
+        guide.domains[0].groups[0].tasks[0].text = to;
+        course.domains[0].groups[0].tasks[0].text = from;
+      },
+    });
+  const start =
+    "Describe the purpose and benefits of version control for teams that work on one product, including";
+  const p = reword(`${start} branches and tags`, `${start} branches and forks`);
+  assert.equal(p.status, "stale");
+  assert.equal(p.guide.treeChanged, true);
+  assert.equal(p.guide.reordered, false);
+  assert.deepEqual(
+    p.guide.renameHints.map((h) => [h.from.key === h.to.key, h.to.text]),
+    [[true, `${start} branches and forks`]],
+  );
+  assert.ok(p.guide.renameHints[0].similarity > 0.8);
+  // the same key stays one task when little of the wording is left
+  const far = reword(
+    `${start} a b c d e f g h i j k l m n o p q r s t`,
+    `${start} 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20`,
+  );
+  assert.equal(far.guide.renameHints.length, 1);
+  assert.ok(far.guide.renameHints[0].similarity < 0.6);
+  // punctuation and capitals are not wording
+  const comma = reword(
+    `${start} branches, and tags`,
+    `${start} Branches and tags`,
+  );
+  assert.equal(comma.status, "current");
+  assert.equal(comma.guide.treeChanged, false);
+});
+
 test("a reordered guide, and a changed domain weight", () => {
   const p = plan({
     change: (guide) => guide.domains[0].groups[0].tasks.reverse(),

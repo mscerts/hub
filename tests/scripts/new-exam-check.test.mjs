@@ -59,6 +59,7 @@ import {
   certificationKind,
   parseSitemapIndex,
   parseStudyGuide,
+  potentialExams,
   guideProbeTargets,
   probeTargets,
   renderDiff,
@@ -1243,6 +1244,86 @@ test("a new certification lists exams without a hub area as such", () => {
   assert.match(
     report,
     /CP-100 \(no hub area\), MO-100, AZ-904 \(hub page exists\)/,
+  );
+});
+
+test("the report of a new exam names the hub's potential exam pages before the scaffold commands, and says nothing when there are none", () => {
+  const exam = {
+    code: "DP-810",
+    name: "Developing AI Applications with PostgreSQL",
+    beta: true,
+    betaKnown: true,
+    certifications: [{ slug: "c", title: "C" }],
+    products: [],
+    url: "",
+    announcements: [],
+    firstSeen: "2027-04-01",
+  };
+  const facts = {
+    exams: [exam],
+    certs: [],
+    scan: { exams: new Map(), certs: new Map() },
+    today: "2027-04-01",
+  };
+  const hub = makeHub({
+    pages: [
+      hubPage("DP-1000", { name: "Developing with | PostgreSQL" }),
+      hubPage("AB-1000", { description: "No name on this page." }),
+      hubPage("GH-700", { name: "Announced" }),
+      hubPage("AZ-104", { name: "Administrator" }),
+    ],
+    statuses: {
+      "DP-1000": "POTENTIAL",
+      "AB-1000": "POTENTIAL",
+      "GH-700": "UPCOMING",
+      // a badge without a page has nothing to move
+      "SC-1000": "POTENTIAL",
+    },
+  });
+  const potential = potentialExams(hub);
+  assert.deepEqual(potential, [
+    {
+      code: "AB-1000",
+      name: "",
+      path: "src/content/docs/aibusiness/AB-1000.mdx",
+    },
+    {
+      code: "DP-1000",
+      name: "Developing with | PostgreSQL",
+      path: "src/content/docs/azure/DP-1000.mdx",
+    },
+  ]);
+  const report = buildReport({ ...facts, potential });
+  assert.match(report, /### Potential exam pages on the hub \(2\)/);
+  assert.match(
+    report,
+    /- `AB-1000`: `src\/content\/docs\/aibusiness\/AB-1000\.mdx`\n/,
+  );
+  assert.match(
+    report,
+    /- `DP-1000` \(Developing with \\\| PostgreSQL\): `src\/content\/docs\/azure\/DP-1000\.mdx`/,
+  );
+  assert.match(report, /move its page to the real code instead of creating/);
+  assert.doesNotMatch(report, /GH-700|AZ-104|SC-1000/);
+  assert.ok(
+    report.indexOf("### Potential exam pages") <
+      report.indexOf("### Checklist"),
+    "read before the commands that create a page",
+  );
+  assertChecklist(report);
+
+  // No potential page, or a run without the hub's files (DRIFT_CHECK=0): not a word about it.
+  assert.deepEqual(potentialExams(makeHub({ pages: [] })), []);
+  assert.deepEqual(potentialExams(null), []);
+  assert.doesNotMatch(buildReport(facts), /[Pp]otential/);
+  // An updated study guide alone creates no page, so there is nothing to compare.
+  assert.doesNotMatch(
+    buildReport({
+      ...facts,
+      exams: [{ ...exam, code: "CP-100" }],
+      potential,
+    }),
+    /[Pp]otential/,
   );
 });
 
@@ -6740,6 +6821,17 @@ test("drift: the beta state, from the evidence the pages gave, against the hub b
     ),
     ["fix:upcoming:AB-9"],
   );
+  // Nor for an exam Microsoft was only considering.
+  assert.deepEqual(
+    kinds(
+      learn(
+        "AB-9",
+        ["card:beta"],
+        makeHub({ pages: [page], statuses: { "AB-9": "POTENTIAL" } }),
+      ),
+    ),
+    ["fix:upcoming:AB-9"],
+  );
 });
 
 test("drift: a retirement date in the notices against the badge, retiring-exams.json and the banner", () => {
@@ -7205,6 +7297,30 @@ test("drift: a transition, a certification rename and a cancellation in the noti
   );
 });
 
+test("drift: a POTENTIAL exam is quiet until Learn lists its code, then its page has to become a normal one", () => {
+  const page = hubPage("DP-1000", { name: "Developing with PostgreSQL" });
+  const hub = makeHub({ pages: [page], statuses: { "DP-1000": "POTENTIAL" } });
+  assert.deepEqual(drift(hub, makeTracker()), []);
+  const listed = drift(
+    hub,
+    makeTracker({
+      guides: [trackedGuide("DP-1000", { name: "Developing with PostgreSQL" })],
+    }),
+  );
+  assert.deepEqual(kinds(listed), ["fix:upcoming:DP-1000"]);
+  assert.match(
+    listed[0].summary,
+    /^The hub shows DP-1000 as POTENTIAL, but it is now on Microsoft Learn: study guide in the sitemap/,
+  );
+  assert.match(listed[0].edit, /replace the POTENTIAL badge/);
+  assert.match(
+    listed[0].edit,
+    /remove its two boxes about an unconfirmed exam/,
+  );
+  assert.match(listed[0].edit, /"Potential Exam Treatment" in AGENTS\.md/);
+  assertBetaEntryEdit(listed[0].edit, "DP-1000");
+});
+
 test("drift: an UPCOMING exam that appears on Learn, and an AT RISK banner about an exam Learn lists now", () => {
   const upcoming = hubPage("GH-9", {
     description: "GH-9 is an upcoming exam.",
@@ -7224,6 +7340,7 @@ test("drift: an UPCOMING exam that appears on Learn, and an AT RISK banner about
   );
   assert.equal(byGuide[0].id, "upcoming:GH-9:now-on-learn");
   assert.match(byGuide[0].edit, /replace the UPCOMING badge/);
+  assert.doesNotMatch(byGuide[0].edit, /unconfirmed|Potential Exam Treatment/);
   assertBetaEntryEdit(byGuide[0].edit, "GH-9");
   // A certification page lists it, beta.
   const byCert = drift(
@@ -7676,6 +7793,8 @@ test("the exam pages worth a look are those of the BETA and UPCOMING exams the h
       "AB-2": "BETA",
       "AB-1": "RETIRING",
       "AB-7": "BETA",
+      // the code of a potential exam is probably not the real one: no request
+      "AZ-4": "POTENTIAL",
     },
   });
   assert.deepEqual(probeTargets(hub), ["AB-2", "GH-3"]);
@@ -8843,6 +8962,43 @@ test("drift end to end: an UPCOMING exam is noticed the day Learn shows it, and 
     const record = tracker.exams.find((exam) => exam.code === "GH-799");
     assert.deepEqual(record.betaEvidence, ["exam-page:beta"]);
     assert.match(record.url, /exams\/gh-799/);
+  } finally {
+    await learn.close();
+  }
+});
+
+test("drift end to end: a POTENTIAL exam costs no request, is named in the issue of a new exam, and is a row once Learn lists its code", async () => {
+  const placeholder = { name: "Developing AI applications with PostgreSQL" };
+  const { world, learn, box } = await driftWorld({
+    pages: agreeing({ "DP-1000": placeholder }),
+    statuses: { "DP-1000": "POTENTIAL" },
+  });
+  try {
+    const first = await runDrift(box, learn);
+    assert.equal(first.code, 0, first.stderr);
+    assert.equal(first.outputs.drift_items, "0");
+    assert.deepEqual(
+      world.requests.filter((path) => /dp-1000/i.test(path)),
+      [],
+    );
+
+    // Microsoft publishes the exam under its real code.
+    world.certs.push(cert("azure-new", [exam("DP-810", "AI with PostgreSQL")]));
+    const real = await runDrift(box, learn, { TODAY: "2026-10-10" });
+    assert.equal(real.code, 0, real.stderr);
+    assert.equal(real.outputs.changes_found, "true");
+    assert.match(
+      await readFile(box.report, "utf8"),
+      /### Potential exam pages on the hub \(1\)[\s\S]*- `DP-1000` \(Developing AI applications with PostgreSQL\): `src\/content\/docs\/azure\/DP-1000\.mdx`/,
+    );
+
+    // Or under the code of the survey after all.
+    world.guides["DP-1000"] = guideSpec({ name: placeholder.name });
+    const same = await runDrift(box, learn, { TODAY: "2026-10-11" });
+    assert.equal(same.code, 0, same.stderr);
+    const [issue] = await openDrift(box);
+    assert.match(issue.body, /\| DP-1000 \| Upcoming exam \|/);
+    assert.match(issue.body, /as POTENTIAL, but it is now on Microsoft Learn/);
   } finally {
     await learn.close();
   }

@@ -184,7 +184,9 @@
  *   - UPCOMING / AT RISK: an UPCOMING exam that shows up on Learn (exam page,
  *     certification page, study guide in the sitemap or as a page of its own,
  *     listing), an AT RISK banner that calls an
- *     exam "potential" that Learn lists now.
+ *     exam "potential" that Learn lists now. A POTENTIAL exam is treated like an
+ *     UPCOMING one, without requests of its own; the issue of a new exam names
+ *     the hub's POTENTIAL pages, because their code is probably not the real one.
  * There is deliberately no "takes effect" reminder: a dated skills update
  * ("Skills measured as of <date>") is not drift between the hub and Learn, and
  * the study guide check already reports the text of a guide when it changes.
@@ -3110,6 +3112,22 @@ function examRow(exam, scan) {
   );
 }
 
+/**
+ * The hub pages of exams that Microsoft was only considering when the page was
+ * written (the POTENTIAL badge): [{ code, name, path }]. `hub` is the hub
+ * context of the drift check, or null when that is switched off.
+ */
+export function potentialExams(hub) {
+  return [...(hub?.pages.values() ?? [])]
+    .filter(({ code }) => hub.statuses.get(code)?.text === "POTENTIAL")
+    .map(({ code, descriptionName, path }) => ({
+      code,
+      name: descriptionName ?? "",
+      path,
+    }))
+    .sort((a, b) => byCodePoint(a.code, b.code));
+}
+
 export function buildReport({
   exams,
   certs,
@@ -3118,6 +3136,7 @@ export function buildReport({
   today,
   hubPage = () => false,
   trackedExams = new Map(),
+  potential = [],
 }) {
   const hasNew = exams.length > 0 || certs.length > 0;
   const sections = hasNew
@@ -3215,6 +3234,21 @@ export function buildReport({
           `node scripts/new-exam.mjs --code ${exam.code} --name ${shellQuote(exam.name || "<official exam name>")}${exam.beta ? " --beta --beta-start <YYYY-MM-DD>" : ""}`,
       )
       .join("\n");
+    if (potential.length > 0) {
+      sections.push(
+        `### Potential exam pages on the hub (${potential.length})\n\n` +
+          "The hub has a page for an exam that Microsoft was only considering when the page was written. It carries the code " +
+          "of Microsoft's blueprint survey, which is probably not the real one:\n\n" +
+          potential
+            .map(
+              ({ code, name, path }) =>
+                `- \`${code}\`${name ? ` (${learnCell(name)})` : ""}: \`${path}\``,
+            )
+            .join("\n") +
+          "\n\nCompare the names first. If one of the new exams is that exam, move its page to the real code instead of " +
+          'creating a new one ("Potential Exam Treatment" in `AGENTS.md`).',
+      );
+    }
     sections.push(
       "### Checklist\n\n" +
         '1. Verify the official exam name on Microsoft Learn (see "Exam Pages" in `AGENTS.md`), then create each page. ' +
@@ -3457,6 +3491,10 @@ const mentions = (text, phrase) =>
   normalizeName(text)
     .toLowerCase()
     .includes(normalizeName(phrase).toLowerCase());
+
+// The badges of an exam that is not on Learn yet: one Microsoft announced, and
+// one it is only considering ("Potential Exam Treatment" in AGENTS.md).
+const UNRELEASED_STATUSES = new Set(["UPCOMING", "POTENTIAL"]);
 
 const CERT_PREFIX_RE =
   /^(?:Microsoft(?: 365| Dynamics 365)?|GitHub)\s+Certified:\s*/i;
@@ -3995,7 +4033,7 @@ function nameItems({ code, page, guide, exam }) {
 }
 
 function betaItems({ code, page, status, exam, betaEntry }) {
-  if (status === "UPCOMING") return []; // the upcoming check owns it
+  if (UNRELEASED_STATUSES.has(status)) return []; // the upcoming check owns it
   const evidence = exam?.betaEvidence ?? [];
   const strongBeta = evidence.some((tag) =>
     /^(?:card|listing|certification-title|exam-page):beta$/.test(tag),
@@ -4328,7 +4366,9 @@ function statusItems({ code, page, status, guide, retiringEntry, today }) {
 }
 
 function upcomingItems({ code, page, status, exam, guide, probe }) {
-  if (status !== "UPCOMING" || (!exam && !guide && !probe?.guide)) return [];
+  if (!UNRELEASED_STATUSES.has(status) || (!exam && !guide && !probe?.guide)) {
+    return [];
+  }
   const evidence = [];
   if (exam?.certifications?.length) {
     evidence.push(
@@ -4354,7 +4394,7 @@ function upcomingItems({ code, page, status, exam, guide, probe }) {
       severity: "fix",
       code,
       detail: "now-on-learn",
-      summary: `The hub shows ${code} as UPCOMING, but it is now on Microsoft Learn: ${evidence.join(", ")}.${betaWords}`,
+      summary: `The hub shows ${code} as ${status}, but it is now on Microsoft Learn: ${evidence.join(", ")}.${betaWords}`,
       hubFiles: [
         page.path,
         "src/data_files/exam-status.mjs",
@@ -4368,7 +4408,11 @@ function upcomingItems({ code, page, status, exam, guide, probe }) {
       ],
       edit:
         `Fill the placeholder page ${page.path} with verified official resources per "Exam Page Anatomy" in AGENTS.md, ` +
-        'replace the UPCOMING badge in src/data_files/exam-status.mjs with BETA (or remove it for a generally available exam), and for a beta exam add the beta-exams.json entry (betaStart and announcement: pending, unannounced or the announcement URL), the :::tip and :::note boxes ("Beta Exam Pages") and a voucher page if the announcement has one. ' +
+        (status === "POTENTIAL"
+          ? 'remove its two boxes about an unconfirmed exam and add the study guide cards it goes without ("Potential Exam Treatment" in AGENTS.md), '
+          : "") +
+        `replace the ${status} badge in src/data_files/exam-status.mjs with BETA (or remove it for a generally available exam), ` +
+        'and for a beta exam add the beta-exams.json entry (betaStart and announcement: pending, unannounced or the announcement URL), the :::tip and :::note boxes ("Beta Exam Pages") and a voucher page if the announcement has one. ' +
         `Print the note with node scripts/beta-note.mjs --code ${code} instead of computing its dates; the beta start date comes from the official announcement or the maintainers, never from this issue.`,
     }),
   ];
@@ -5804,6 +5848,7 @@ async function main(cfg) {
         today: cfg.today,
         hubPage,
         trackedExams: nextExams,
+        potential: potentialExams(hub),
       }),
       "utf8",
     );

@@ -229,7 +229,7 @@ What `validate` checks (`validateCourse`):
 
 The plan names what changed, so a rebuild touches only that:
 
-- **Tasks:** `added` (they need picks), `removed` (their picks go), `moved` (same wording under a new group or domain: the picks carry over under the new key) and **rename hints** (a removed and an added task that share most of their words: the maintainer decides whether the picks carry over).
+- **Tasks:** `added` (they need picks), `removed` (their picks go), `moved` (same wording under a new group or domain: the picks carry over under the new key) and **rename hints** (a removed and an added task that share most of their words, or have the same key: the maintainer decides whether the picks carry over). A task is unchanged when its key **and** its words are the same: a key holds only the first 60 characters of a task, so Microsoft can reword the end of a long one without changing it.
 - **Picks:** _hard_ (replace) and _soft_ (look), each with its reason, from the snapshot in `inputs`: a P1 pick's module, a P2 pick's listing (`via`), a P3/P4 pick's module (`picked`).
 - **Work:** how many tasks to build, to check, to carry over, and how many are untouched.
 

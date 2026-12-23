@@ -102,10 +102,11 @@ function examLink(code, area, docs, archive) {
 /**
  * The exam status events of `statuses` ({ area: { CODE: status } }, the shape
  * of `examStatuses`): NEW exams (at their `since` day, while the badge is
- * live), BETA exams (at the `betaStart` of their beta-exams.json entry) and
- * RETIRED exams (at their retirement-exams.json retirement date, once it has
- * passed; archived pages included). RETIRING has no event until the date has
- * actually passed. Exams without a published or archived page are skipped.
+ * live), POTENTIAL exams (at their `since` day, the day Microsoft said it is
+ * considering them), BETA exams (at the `betaStart` of their beta-exams.json
+ * entry) and RETIRED exams (at their retirement-exams.json retirement date, once
+ * it has passed; archived pages included). RETIRING has no event until the date
+ * has actually passed. Exams without a published or archived page are skipped.
  * @param {{ statuses: Record<string, Record<string, { text?: string, since?: string }>>, betaExams?: BetaExamEntry[], retiringExams?: RetiringExamEntry[], docsIds?: Iterable<string>, archiveIds?: Iterable<string>, names?: Record<string, string | undefined>, now?: Date }} options
  * @returns {Array<{ guid: string, title: string, link: string, pubDate: Date, description: string, category: string }>}
  */
@@ -161,6 +162,23 @@ export function examEvents({
           description: name
             ? `Exam ${upper}: ${name} is generally available as of ${status.since}.`
             : `Microsoft launched Exam ${upper} as generally available; the hub recorded it as such on ${prettyDate(status.since)}.`,
+          category: "Exams",
+        });
+      } else if (text === "POTENTIAL") {
+        const since = isoDay(status.since);
+        if (since === null || since > today) continue;
+        const name = names?.[upper];
+        // Certification exams have three digits: four are the code of the
+        // blueprint survey ("Potential Exam Treatment" in AGENTS.md).
+        const doubt = /-\d{4}$/.test(upper)
+          ? `, and ${upper} is probably not the real exam code`
+          : "";
+        add({
+          guid: eventGuid("potential-exam", upper, status.since),
+          title: `Microsoft is considering a new exam: ${upper}`,
+          link,
+          pubDate: new Date(since),
+          description: `Microsoft said on ${prettyDate(status.since)} that it is considering Exam ${upper}${name ? `: ${name}` : ""}. It is not confirmed${doubt}.`,
           category: "Exams",
         });
       } else if (text === "BETA") {
