@@ -19,9 +19,19 @@
  * the judge was not sure of, or flagged as another role or product area, in orange and numbered in page order,
  * each with the judge's reason in its card. It exists so that the maintainer can look at those picks in the place
  * where they would be read, and answer with the numbers to drop.
+ *
+ * A course that follows a blueprint survey (`inputs.survey`: an exam Microsoft is only considering, which has no
+ * study guide) opens with a caution that says so, and its texts name the survey instead of the study guide.
  */
 
-import { githubHref } from "./course-format.mjs";
+import { prettyDate } from "../../src/utils/guide-changes/state.mjs";
+import {
+  DOC_KINDS,
+  OTHER_SITES,
+  eachPick,
+  isLearnKind,
+  kindOfPath,
+} from "./course-format.mjs";
 import { foundationKey, groupKeyOf } from "./course-foundations.mjs";
 import { squish } from "./course-guide.mjs";
 import { sideCounts } from "./course-next.mjs";
@@ -33,11 +43,11 @@ export function learnHref(path) {
   return `https://learn.microsoft.com${path}${TRACKING}`;
 }
 
-/** The address of a pick's target: a Learn page with the tracking parameter, a GitHub page as it is. */
+/** The address of a pick's target: a Learn page with the tracking parameter, a page of another site as it is. */
 export function hrefOf(target) {
-  return target.kind === "github"
-    ? githubHref(target.path)
-    : learnHref(target.path);
+  return isLearnKind(target.kind)
+    ? learnHref(target.path)
+    : OTHER_SITES[target.kind].href(target.path);
 }
 
 /** Text for a double-quoted JSX attribute: no line breaks, no double quotes. */
@@ -92,12 +102,8 @@ function tab(label, picks, markOf, changeOf = () => null) {
 
 /** Picks split into the two tabs of the page: the Learning tab (modules and units), then the Documentation tab. */
 const byTab = (picks) => ({
-  learning: picks.filter(
-    (p) => p.target.kind !== "docs" && p.target.kind !== "github",
-  ),
-  docs: picks.filter(
-    (p) => p.target.kind === "docs" || p.target.kind === "github",
-  ),
+  learning: picks.filter((p) => !DOC_KINDS.includes(p.target.kind)),
+  docs: picks.filter((p) => DOC_KINDS.includes(p.target.kind)),
 });
 
 /** The picks of a task as the page shows them: the Learning tab, then the Documentation tab; core before supporting. */
@@ -192,6 +198,10 @@ function headingIds(course, only) {
   return tasks;
 }
 
+/** What the note of an overlap calls a documentation page: a page of Learn, or of one of the other sites. */
+const docNoun = (path) =>
+  OTHER_SITES[kindOfPath(path)]?.page ?? "Microsoft Learn documentation page";
+
 /** The note of a task that has no module or documentation of its own: the resources that also cover it are listed once, under another task. */
 function overlapNote(task, shown) {
   const where = (o) => {
@@ -226,14 +236,15 @@ function overlapNote(task, shown) {
   if (docsList.length === 1) {
     out.push(
       ":::note",
-      `The Microsoft Learn documentation page "${plain(docsList[0].title)}" also covers this task. It is listed once, ${where(docsList[0])}.`,
+      `The ${docNoun(docsList[0].path)} "${plain(docsList[0].title)}" also covers this task. It is listed once, ${where(docsList[0])}.`,
       ":::",
       "",
     );
   } else if (docsList.length > 1) {
+    const nouns = [...new Set(docsList.map((o) => docNoun(o.path)))];
     out.push(
       ":::note",
-      "These Microsoft Learn documentation pages also cover this task. Each is listed once, under the task named:",
+      `These ${nouns.length === 1 ? nouns[0] : "documentation page"}s also cover this task. Each is listed once, under the task named:`,
       "",
       ...docsList.map((o) => `- "${plain(o.title)}": ${where(o)}`),
       ":::",
@@ -281,9 +292,15 @@ function audienceSection(audience, { review, headings = markdownHeadings }) {
   return out;
 }
 
+/** The blueprint survey the course follows ({ source, posted }), or null: the exam of such a course has no study guide. */
+const surveyOf = (course) => course.inputs?.survey ?? null;
+
 /** The page description; the exam's name is left out when it would push the description past what the site allows (170 characters). */
 function fullDescription(course) {
-  const base = `Follow a structured ${course.code} course organized by study guide task, with Microsoft Learn training and documentation`;
+  const by = surveyOf(course)
+    ? "the skills of Microsoft's blueprint survey"
+    : "study guide task";
+  const base = `Follow a structured ${course.code} course organized by ${by}, with Microsoft Learn training and documentation`;
   const named = `${base} for ${course.name}.`;
   return named.length <= 165 ? named : `${base}.`;
 }
@@ -309,15 +326,16 @@ function weightText(weight) {
  * The second paragraph of the intro, as lines (empty when neither address is known): the How to Prepare page the
  * course follows, and the exam page with everything that is not Microsoft Learn reading.
  */
-function introGuidance(code, { examPage, prepare }) {
+function introGuidance(course, { examPage, prepare }) {
+  const survey = surveyOf(course);
   const sentences = [];
   if (prepare?.href && prepare?.title)
     sentences.push(
-      `The course follows the approach of [${plain(prepare.title)}](${prepare.href}): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work.`,
+      `The course follows the approach of [${plain(prepare.title)}](${prepare.href}): ${survey ? "" : "the study guide is the source of truth for what the exam covers, so "}work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work.`,
     );
   if (examPage)
     sentences.push(
-      `Videos, practice tests and the other resources for the exam are on the [${code} Study Materials](${examPage}) page.`,
+      `Videos${survey ? "" : ", practice tests"} and the other resources for the exam are on the [${course.code} Study Materials](${examPage}) page.`,
     );
   return sentences.length ? ["", sentences.join(" ")] : [];
 }
@@ -472,16 +490,40 @@ function courseBody(
   return out;
 }
 
+/**
+ * The opening of a course that follows a blueprint survey: a caution that Microsoft has not confirmed the exam and
+ * where the skills come from, then what the course is.
+ */
+function surveyIntro(course, { examPage, prepare, hasFoundations }) {
+  const { source, posted } = surveyOf(course);
+  const manual = [...eachPick(course)].some(
+    ({ pick }) => pick.target.kind === "postgresql",
+  );
+  return [
+    ":::caution",
+    `Microsoft has not confirmed this exam, so there is no study guide for it yet. This course follows the skills in the [blueprint survey](${source}${TRACKING}) that Microsoft published on ${prettyDate(posted)}, when it said that it is considering the exam. The skills can still change, and the exam may never be released.`,
+    ":::",
+    "",
+    ":::note",
+    `This course is a collection of Microsoft Learn modules and documentation pages${manual ? ", and of pages of the PostgreSQL manual" : ""}, arranged by the skills in the survey. Each task of the survey links to the training and the documentation that cover it.${hasFoundations ? " Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks." : ""} Tutorials and quickstarts are left out, and the exercises are inside the modules.`,
+    ...introGuidance(course, { examPage, prepare }),
+    ":::",
+    "",
+  ];
+}
+
 /** The opening note of a course page: what the course is, and how it fits the hub's preparation guidance. */
 function introNote(
   course,
   { labPage, examPage, prepare, version, hasFoundations },
 ) {
+  if (surveyOf(course))
+    return surveyIntro(course, { examPage, prepare, hasFoundations });
   const guideUrl = `https://learn.microsoft.com/credentials/certifications/resources/study-guides/${course.code.toLowerCase()}${TRACKING}`;
   return [
     ":::note",
     `This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official ${course.code} study guide](${guideUrl})${version}. Each task of the guide links to the Microsoft Learn training and the documentation that cover it.${hasFoundations ? " Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks." : ""} Exercises, guided projects, tutorials and quickstarts are on ${labPage ? `the [${course.code} labs page](${labPage})` : "the lab page"}, not here.`,
-    ...introGuidance(course.code, { examPage, prepare }),
+    ...introGuidance(course, { examPage, prepare }),
     ":::",
     "",
   ];

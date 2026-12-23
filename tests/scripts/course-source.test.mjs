@@ -16,7 +16,9 @@ import {
   fetchCourses,
   loadLearnsync,
   main,
+  parsedGuide,
   readGuides,
+  readSurveys,
 } from "../../scripts/course-source.mjs";
 
 const fixtures = resolve(import.meta.dirname, "../fixtures/course-source");
@@ -155,6 +157,76 @@ test("readGuides keeps the guides that have text and rejects an unreadable track
   assert.throws(() => readGuides(join(root, "nope.json")), /Cannot read/);
   writeFileSync(file, JSON.stringify({ exams: [] }));
   assert.throws(() => readGuides(file), /no studyGuides list/);
+});
+
+/** The outline of a blueprint survey, with the skills of a real study guide. */
+const outline = (over = {}) => ({
+  schemaVersion: 1,
+  code: "DP-9999",
+  name: "An exam Microsoft is considering",
+  source:
+    "https://techcommunity.microsoft.com/discussions/skills-hub-discussions/an-exam/1",
+  posted: "2026-12-22",
+  closes: "2027-01-12",
+  readAt: "2026-12-23",
+  lines: fixture("GH-900").lines,
+  ...over,
+});
+function withSurvey(root, survey, name = `${survey.code}.json`) {
+  const dir = join(root, "src", "data_files", "blueprint-surveys");
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(
+    join(dir, name),
+    typeof survey === "string" ? survey : JSON.stringify(survey),
+  );
+  return dir;
+}
+
+test("the outline of a blueprint survey stands in for the study guide of an exam that has none", () => {
+  const { root } = world();
+  const file = join(root, "src", "data_files", "learn-exams.json");
+  assert.deepEqual(readSurveys(join(root, "nope")), [], "no surveys, no error");
+  withSurvey(root, outline());
+  const guides = readGuides(file);
+  assert.deepEqual([...guides.keys()], ["AZ-104", "DP-9999"]);
+  assert.equal(guides.get("AZ-104").survey, undefined);
+  const stored = guides.get("DP-9999");
+  assert.deepEqual(stored.survey, {
+    source: outline().source,
+    posted: "2026-12-22",
+  });
+  assert.match(stored.hash, /^[0-9a-f]{64}$/);
+
+  const guide = parsedGuide(stored);
+  assert.equal(guide.ok, true);
+  assert.equal(guide.hash, stored.hash);
+  assert.deepEqual(guide.survey, stored.survey);
+  assert.equal("survey" in parsedGuide(guides.get("AZ-104")), false);
+
+  // a changed outline is a changed guide: the hash is computed from the lines
+  withSurvey(root, outline({ lines: [...outline().lines, "- One more"] }));
+  assert.notEqual(readGuides(file).get("DP-9999").hash, stored.hash);
+
+  // once the exam has a study guide, the guide is what counts
+  withSurvey(root, outline({ code: "AZ-104" }));
+  assert.equal(readGuides(file).get("AZ-104").survey, undefined);
+});
+
+test("a survey outline that cannot be used stops the run and names the file", () => {
+  for (const [survey, name, problem] of [
+    ["{ not json", "DP-1.json", /Cannot read .*DP-1\.json/],
+    [outline(), "DP-1.json", /DP-1\.json is not the outline of a/],
+    [outline({ lines: undefined }), "DP-9999.json", /is not the outline of a/],
+    [outline({ source: undefined }), "DP-9999.json", /is not the outline of a/],
+    [outline({ posted: undefined }), "DP-9999.json", /is not the outline of a/],
+  ]) {
+    const { root } = world();
+    withSurvey(root, survey, name);
+    assert.throws(
+      () => readGuides(join(root, "src", "data_files", "learn-exams.json")),
+      problem,
+    );
+  }
 });
 
 test("an exam code builds the guide tree and the scope map into the output folder", async () => {

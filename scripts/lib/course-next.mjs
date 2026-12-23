@@ -34,7 +34,7 @@ import {
   isFoundationKey,
 } from "./course-foundations.mjs";
 import { buildAudience, eachConcept } from "./course-audience.mjs";
-import { moduleOfPick } from "./course-format.mjs";
+import { DOC_KINDS, moduleOfPick } from "./course-format.mjs";
 import { squish } from "./course-guide.mjs";
 import { prettyDate, dayBefore } from "../../src/utils/guide-changes/state.mjs";
 import { diffAudience } from "./course-status.mjs";
@@ -522,7 +522,7 @@ function dedupeMerged(course, mergedTasks, mergedGroups) {
           else if (entries.length) t[field] = [...(t[field] ?? []), ...entries];
         };
         point(["module"], "overlaps");
-        point(["docs", "github"], "docOverlaps");
+        point(DOC_KINDS, "docOverlaps");
       }
     }
   repairOverlaps(course);
@@ -548,7 +548,7 @@ function repairOverlaps(course) {
       for (const t of g.tasks) {
         for (const [field, kinds] of [
           ["overlaps", ["module"]],
-          ["docOverlaps", ["docs", "github"]],
+          ["docOverlaps", DOC_KINDS],
         ]) {
           if (!t[field]) continue;
           const seen = new Set();

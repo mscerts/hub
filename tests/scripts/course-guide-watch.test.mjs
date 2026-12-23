@@ -576,6 +576,32 @@ test("without CREATE_ISSUES the run only prints: the report, and the text each i
   assert.match(output, /changed=1/);
 });
 
+test("a course that follows a blueprint survey is left out: its exam has no study guide to compare it with", () => {
+  const survey = {
+    source: "https://techcommunity.microsoft.com/x",
+    posted: "x",
+  };
+  const env = world("survey", [
+    behindEntry("DP-700"),
+    {
+      code: "DP-9999",
+      course: { ...courseOf(V1), inputs: { guideHash: "h", survey } },
+    },
+    // four digits alone are no reason to skip a course: without a survey it is checked like any other
+    { code: "DP-8888", course: courseOf(V1) },
+  ]);
+  const { rows, problems } = readCourses({
+    coursesDir: env.COURSES_DIR,
+    historyDir: env.HISTORY_DIR,
+    examsFile: env.LEARN_EXAMS_FILE,
+  });
+  assert.deepEqual(problems, []);
+  assert.deepEqual(
+    rows.map((row) => row.course.code),
+    ["DP-700", "DP-8888"],
+  );
+});
+
 test("a course file or a history that cannot be read stops the run before any issue is touched", () => {
   const env = world("broken", [
     behindEntry("DP-700"),

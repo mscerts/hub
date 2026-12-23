@@ -63,6 +63,96 @@ test("a github pick is shown in the Documentation tab with its own address and n
   assert.ok(!/docs\.github\.com[^"]*WT\.mc_id/.test(page));
 });
 
+const manualPick = (extra = {}) => ({
+  target: { kind: "postgresql", path: "/docs/current/ddl-partitioning.html" },
+  title: "Table Partitioning - PostgreSQL documentation",
+  class: "core",
+  source: "P6",
+  evidence: "Shows how partition bounds and pruning work.",
+  decision: { by: "maintainer", at: "2026-12-23" },
+  ...extra,
+});
+
+test("a page of the PostgreSQL manual is shown in the Documentation tab with its own address and no tracking parameter", () => {
+  assert.equal(
+    hrefOf(manualPick().target),
+    "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+  );
+  const { course } = exampleCourse();
+  course.domains[0].groups[0].tasks[0].picks = [manualPick()];
+  const page = renderCourse(course);
+  assert.match(
+    page,
+    /<TabItem label="Documentation">\s*<CardGrid>\s*<LinkCard title="Table Partitioning - PostgreSQL documentation" href="https:\/\/www\.postgresql\.org\/docs\/current\/ddl-partitioning\.html" target="_blank"\/>/,
+  );
+  assert.ok(!/postgresql\.org[^"]*WT\.mc_id/.test(page));
+});
+
+/** The example course as the course of an exam that has only a blueprint survey. */
+function surveyCourse() {
+  const { course } = exampleCourse();
+  course.code = "DP-9999";
+  course.name = "Developing AI applications with PostgreSQL on Azure";
+  course.inputs.survey = {
+    source:
+      "https://techcommunity.microsoft.com/discussions/skills-hub-discussions/an-exam/1",
+    posted: "2026-12-22",
+  };
+  return course;
+}
+
+test("a course that follows a blueprint survey opens with a caution, and its texts name the survey, not a study guide", () => {
+  const course = surveyCourse();
+  const page = renderCourse(course, {
+    examPage: "/certs/azure/dp-9999/",
+    prepare: {
+      title: "How to Prepare for Role-Based Exams",
+      href: "/certs/prepare/role-based/",
+    },
+  });
+  const [, caution, note] = page.match(
+    /^:::caution\n([^\n]*)\n:::\n\n:::note\n([\s\S]*?)\n:::$/m,
+  );
+  assert.match(
+    caution,
+    /^Microsoft has not confirmed this exam, so there is no study guide for it yet\./,
+  );
+  assert.ok(
+    caution.includes(
+      "[blueprint survey](https://techcommunity.microsoft.com/discussions/skills-hub-discussions/an-exam/1?WT.mc_id=studentamb_165290) that Microsoft published on December 22, 2026",
+    ),
+    caution,
+  );
+  assert.match(note, /arranged by the skills in the survey\./);
+  assert.match(
+    note,
+    /The course follows the approach of \[How to Prepare for Role-Based Exams\]\(\/certs\/prepare\/role-based\/\): work through it task by task/,
+  );
+  assert.match(
+    note,
+    /Videos and the other resources for the exam are on the \[DP-9999 Study Materials\]\(\/certs\/azure\/dp-9999\/\) page\./,
+  );
+  assert.match(
+    page,
+    /^description: "Follow a structured DP-9999 course organized by the skills of Microsoft's blueprint survey, with Microsoft Learn training and documentation\."$/m,
+  );
+  // nothing sends the reader to a study guide that does not exist
+  assert.doesNotMatch(page, /study-guides\//);
+  assert.doesNotMatch(page, /practice tests/);
+  // a course that follows a study guide has no such caution
+  assert.doesNotMatch(renderCourse(exampleCourse().course), /:::caution/);
+});
+
+test("the opening note names the PostgreSQL manual only when the course links pages of it", () => {
+  const course = surveyCourse();
+  assert.doesNotMatch(renderCourse(course), /PostgreSQL manual/);
+  course.domains[0].groups[0].tasks[0].picks.push(manualPick());
+  assert.match(
+    renderCourse(course),
+    /a collection of Microsoft Learn modules and documentation pages, and of pages of the PostgreSQL manual, arranged by/,
+  );
+});
+
 test("a rendered page is an ordinary page: there are no draft pages", () => {
   const { course } = exampleCourse();
   assert.ok(!/draft:/.test(renderCourse(course)));
@@ -555,5 +645,42 @@ test("a task whose documentation was deduplicated onto a sibling task renders a 
   assert.match(
     page,
     /The Microsoft Learn documentation page "About version control" also covers this task\. It is listed once, under \[Describe the purpose and benefits of version control\]\(#describe-the-purpose-and-benefits-of-version-control\)\./,
+  );
+});
+
+test("the note of a task whose documentation is listed elsewhere says whose pages they are", () => {
+  const noteWith = (...pages) => {
+    const { course } = exampleCourse();
+    const target = taskOf(
+      course,
+      "Describe the purpose and benefits of version control",
+    );
+    const task = taskOf(
+      course,
+      "Explain the difference between Git and GitHub",
+    );
+    task.picks = [];
+    task.docOverlaps = pages.map(([path, title]) => ({
+      path,
+      title,
+      shownUnder: target.key,
+    }));
+    return renderCourse(course);
+  };
+  const learn = ["/azure/github/version-control", "About version control"];
+  const manual = ["/docs/current/ddl-partitioning.html", "Table Partitioning"];
+  const github = ["/en/get-started/git", "About Git"];
+  assert.match(
+    noteWith(manual),
+    /The PostgreSQL manual page "Table Partitioning" also covers this task\. It is listed once,/,
+  );
+  assert.match(noteWith(github), /The GitHub page "About Git" also covers/);
+  assert.match(
+    noteWith(learn, [learn[0] + "-2", "More about it"]),
+    /These Microsoft Learn documentation pages also cover this task\./,
+  );
+  assert.match(
+    noteWith(learn, manual),
+    /These documentation pages also cover this task\./,
   );
 });

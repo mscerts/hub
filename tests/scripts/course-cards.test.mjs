@@ -1,15 +1,24 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { after } from "node:test";
 import {
   DESCRIPTION,
+  SURVEY_DESCRIPTION,
   cardStatus,
   courseCard,
   courseCodes,
   coursePath,
+  examPages,
   findProblems,
+  followsSurvey,
   hasCard,
   withCard,
 } from "../../scripts/course-cards.mjs";
@@ -190,6 +199,41 @@ test("a course page is one named after an exam and not a draft; review copies an
   assert.deepEqual(courseCodes(base), ["AZ-104", "SC-200"]);
 });
 
+test("the course of an exam that has only a blueprint survey: a four-digit code, and a card that names the survey", () => {
+  const card = courseCard("DP-9999", { survey: true });
+  assert.equal(
+    card,
+    `<LinkCard title="DP-9999 Study Guide Course" href="/certs/courses/dp-9999/" description="${SURVEY_DESCRIPTION}"/>`,
+  );
+  assert.match(
+    SURVEY_DESCRIPTION,
+    /based on the skills in Microsoft's blueprint survey/,
+  );
+  assert.deepEqual(textTabOf(withCard(page(), "DP-9999", { survey: true })), [
+    `    ${card}`,
+  ]);
+
+  const base = site("survey", {
+    exams: [["azure", "DP-9999", page()]],
+    courses: [["dp-9999.mdx", COURSE]],
+  });
+  assert.deepEqual(courseCodes(base), ["DP-9999"]);
+  assert.deepEqual([...examPages(base).keys()], ["DP-9999"]);
+  assert.deepEqual(
+    findProblems(base).map((p) => `${p.code}: ${p.problem}`),
+    ["DP-9999: missing"],
+  );
+  const files = join(base, "src/data_files/courses");
+  mkdirSync(files, { recursive: true });
+  const write = (code, inputs) =>
+    writeFileSync(join(files, `${code}.json`), JSON.stringify({ inputs }));
+  write("DP-9999", { survey: { source: "x", posted: "2026-12-22" } });
+  write("AZ-104", { guideHash: "h" });
+  assert.equal(followsSurvey("DP-9999", base), true);
+  assert.equal(followsSurvey("AZ-104", base), false);
+  assert.equal(followsSurvey("AZ-305", base), false, "no course file");
+});
+
 test("the check: an exam with a course needs its card, an exam without one must not have it, a course needs an exam page", () => {
   const withIt = withCard(page(`    ${LEARN}`), "AZ-104");
   const base = site("check", {
@@ -214,6 +258,16 @@ test("the check: an exam with a course needs its card, an exam without one must 
       .sort(),
     ["AZ-104: missing", "AZ-305: no-course-page", "GH-900: no-exam-page"],
   );
+});
+
+test("the card on every exam page says what its course is based on: the study guide, or the blueprint survey", () => {
+  const pages = examPages();
+  for (const code of courseCodes()) {
+    const card = readFileSync(pages.get(code), "utf8")
+      .split("\n")
+      .find((line) => line.includes(`href="${coursePath(code)}"`));
+    assert.equal(card.includes("blueprint survey"), followsSurvey(code), code);
+  }
 });
 
 test("every exam page of the site links its course, in its place, and no card points to a course the site lacks", () => {

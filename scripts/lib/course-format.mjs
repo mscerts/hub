@@ -62,27 +62,70 @@ export const RELATIONS = Object.freeze({
  * Where a pick came from: P1 a module or unit of the exam's own official course, P2 a documentation page
  * that such a module lists in its last unit, P3 material of another exam's official course, P4 anything
  * else found by searching the catalogs, P5 a page a model named from its own knowledge for the task and a
- * script confirmed exists (docs/course-proposals.md).
+ * script confirmed exists (docs/course-proposals.md), P6 a page of another site than Microsoft Learn (OTHER_SITES).
  */
 export const SOURCES = Object.freeze(["P1", "P2", "P3", "P4", "P5", "P6"]);
 
-export const PICK_KINDS = Object.freeze(["module", "unit", "docs", "github"]);
-
 /**
- * A `github` pick is a page of GitHub's own sites, not of Microsoft Learn, and only the courses of the GitHub exams
- * (GH-*) have them: a docs.github.com page (`/en/...`) or a learn.github.com page (`/well-architected/...`), that
- * GitHub Learn lists for the exam's topic. Its source is `P6`; Microsoft Learn's validator knows nothing of it.
+ * The other sites a course may list pages of, by the kind of their picks. Only the exams they are the first-hand
+ * documentation for have them, their source is `P6`, and Microsoft Learn's validator knows nothing of them:
+ *   github      GitHub's own sites, for the GitHub exams (GH-*): a docs.github.com page (`/en/...`) or a
+ *               learn.github.com page (`/well-architected/...`) that GitHub Learn lists for the exam's topic
+ *   postgresql  the PostgreSQL manual, for an exam about PostgreSQL: SQL, PL/pgSQL and the server's own features,
+ *               which Learn does not document. Always the `current` manual, so that a page moves along with the version
+ * `root` recognises a path of the site, `path` is what a target must look like (`shape` says it in words) and `site`,
+ * `page` and `only` are the words of the validator and of the course page.
  */
-export const GITHUB_PATH =
-  /^\/(en|well-architected)\/[a-z0-9][a-z0-9._~()%@/-]*[a-z0-9]$/;
-export const GITHUB_COURSE = /^GH-\d{3}$/;
+export const OTHER_SITES = Object.freeze({
+  github: Object.freeze({
+    site: "GitHub's own sites",
+    page: "GitHub page",
+    root: /^\/(en|well-architected)\//,
+    path: /^\/(en|well-architected)\/[a-z0-9][a-z0-9._~()%@/-]*[a-z0-9]$/,
+    shape:
+      "a docs.github.com path (/en/...) or a learn.github.com path (/well-architected/...), lower case, no host, query, fragment or trailing slash",
+    href: (path) =>
+      path.startsWith("/en/")
+        ? `https://docs.github.com${path}`
+        : `https://learn.github.com${path}`,
+    allows: (course) => /^GH-\d{3}$/.test(course.code),
+    only: "only the courses of the GitHub exams (GH-*) have them",
+  }),
+  postgresql: Object.freeze({
+    site: "the PostgreSQL manual",
+    page: "PostgreSQL manual page",
+    root: /^\/docs\/current\//,
+    path: /^\/docs\/current\/[a-z0-9][a-z0-9-]*\.html$/,
+    shape:
+      "a page of the current PostgreSQL manual (/docs/current/<page>.html), lower case, no host, version, query or fragment",
+    href: (path) => `https://www.postgresql.org${path}`,
+    allows: (course) => /\bPostgreSQL\b/.test(course.name),
+    only: "only the course of an exam about PostgreSQL (its name says so) has them",
+  }),
+});
 
-/** The address of a `github` target: docs.github.com for `/en/...`, learn.github.com for the rest. */
-export function githubHref(path) {
-  return path.startsWith("/en/")
-    ? `https://docs.github.com${path}`
-    : `https://learn.github.com${path}`;
-}
+export const PICK_KINDS = Object.freeze([
+  "module",
+  "unit",
+  "docs",
+  ...Object.keys(OTHER_SITES),
+]);
+
+/** The kinds of the Documentation tab: Learn's documentation pages and the pages of the other sites. */
+export const DOC_KINDS = Object.freeze(["docs", ...Object.keys(OTHER_SITES)]);
+
+/** Whether a kind is a page of Microsoft Learn: its validator and its catalogs know the page. */
+export const isLearnKind = (kind) => !Object.hasOwn(OTHER_SITES, kind);
+
+/** The kind of a path: a page of one of the other sites, a training module, one of its units, or a documentation page. */
+export const kindOfPath = (path) =>
+  Object.keys(OTHER_SITES).find((kind) => OTHER_SITES[kind].root.test(path)) ??
+  (/^\/training\/modules\/[^/]+$/.test(path)
+    ? "module"
+    : /^\/training\/modules\/[^/]+\/[^/]+$/.test(path)
+      ? "unit"
+      : "docs");
+
 /**
  * Who decided a pick: `auto` (the gates took it: the judge was sure of it, whatever the source;
  * docs/course-gates.md) or `maintainer` (an answer of the review queue). The format does not limit which sources
@@ -105,6 +148,29 @@ export const NEXT_SUFFIX = ".next";
 
 /** The suffix of the file of the course an exam had before the one in force: src/data_files/courses/<CODE>.previous.json (docs/course-next.md). */
 export const PREVIOUS_SUFFIX = ".previous";
+
+const EXAM_CODE = /^[A-Z]{2,3}-\d{3}$/;
+const SURVEY_CODE = /^[A-Z]{2,3}-\d{3,4}$/;
+
+/**
+ * What is wrong with the `inputs.survey` of a course, or null: the blueprint survey the course follows when the exam
+ * is only one Microsoft is considering and has no study guide, `{ source, posted }`, the address of Microsoft's post
+ * and the day of it. Its outline is src/data_files/blueprint-surveys/<CODE>.json (docs/course-source.md).
+ */
+export function surveyProblem(survey) {
+  if (survey === undefined) return null;
+  if (!survey || typeof survey !== "object" || Array.isArray(survey))
+    return "inputs.survey must be { source, posted }";
+  if (
+    !/^https:\/\/techcommunity\.microsoft\.com\/[^\s?#]+$/.test(
+      String(survey.source ?? ""),
+    )
+  )
+    return "inputs.survey.source must be the techcommunity.microsoft.com address of Microsoft's post, without a query";
+  if (!isDay(survey.posted))
+    return "inputs.survey.posted must be YYYY-MM-DD, the day of Microsoft's post";
+  return null;
+}
 
 /**
  * What is wrong with the `inputs.guideVersion` of a course, or null: the version of the study guide the course
@@ -175,10 +241,11 @@ export function pickProblems(pick, { foundation = false } = {}) {
       "a course places a module, not its units: the pick must be the module (/training/modules/<slug>); a hands-on unit belongs on the lab page",
     );
   const path = pick.target?.path;
-  if (pick.target?.kind === "github") {
-    if (!present(path) || !GITHUB_PATH.test(path))
+  const other = OTHER_SITES[pick.target?.kind];
+  if (other) {
+    if (!present(path) || !other.path.test(path))
       problems.push(
-        `a github target must be a docs.github.com path (/en/...) or a learn.github.com path (/well-architected/...), lower case, no host, query, fragment or trailing slash, got ${path}`,
+        `a ${pick.target.kind} target must be ${other.shape}, got ${path}`,
       );
   } else if (!present(path) || !CANONICAL_PATH.test(path) || path.endsWith("/"))
     problems.push(
@@ -249,10 +316,14 @@ export function pickProblems(pick, { foundation = false } = {}) {
     problems.push("was must be a non-empty path when present");
   // `via`: the module whose last unit lists a documentation page. It lets the rebuild check trace a change of
   // that module's resource list to the picks it affects.
-  if (pick.target?.kind === "github" && pick.source !== "P6")
-    problems.push("a github page is a P6 pick");
-  if (pick.source === "P6" && pick.target?.kind !== "github")
-    problems.push("a P6 pick is a page of GitHub's own sites: kind github");
+  if (other && pick.source !== "P6")
+    problems.push(`a ${pick.target.kind} page is a P6 pick`);
+  if (pick.source === "P6" && !other)
+    problems.push(
+      `a P6 pick is a page of ${Object.entries(OTHER_SITES)
+        .map(([kind, { site }]) => `${site} (kind ${kind})`)
+        .join(" or of ")}`,
+    );
   if (pick.source === "P2") {
     if (pick.target?.kind !== "docs")
       problems.push(
@@ -343,8 +414,8 @@ export function courseStats(course) {
     core: 0,
     supporting: 0,
     foundation: 0,
-    bySource: { P1: 0, P2: 0, P3: 0, P4: 0, P5: 0 },
-    byKind: { module: 0, unit: 0, docs: 0 },
+    bySource: Object.fromEntries(SOURCES.map((source) => [source, 0])),
+    byKind: Object.fromEntries(PICK_KINDS.map((kind) => [kind, 0])),
     byDecider: { auto: 0, maintainer: 0 },
   };
   const count = (pick) => {
@@ -396,10 +467,21 @@ export function validateCourse(
     errors.push(
       `schemaVersion must be ${COURSE_SCHEMA_VERSION}, got ${JSON.stringify(course.schemaVersion)}`,
     );
-  if (!/^[A-Z]{2,3}-\d{3}$/.test(String(course.code ?? "")))
+  const inputs = course.inputs ?? {};
+  // four digits are only the code of a blueprint survey: an exam Microsoft released has three
+  if (
+    !(inputs.survey === undefined ? EXAM_CODE : SURVEY_CODE).test(
+      String(course.code ?? ""),
+    )
+  )
     errors.push(`code "${course.code}" is not an exam code`);
   if (!present(course.name)) errors.push("name (the exam name) is missing");
-  const inputs = course.inputs ?? {};
+  const surveyInput = surveyProblem(inputs.survey);
+  if (surveyInput) errors.push(surveyInput);
+  if (inputs.survey !== undefined && inputs.guideVersion !== undefined)
+    errors.push(
+      "a course that follows a blueprint survey has no version of a study guide (inputs.guideVersion)",
+    );
   // the guide the course follows is named by its hash, or (an upcoming course) by its version in the history
   if (!present(inputs.guideHash) && inputs.guideVersion === undefined)
     errors.push("inputs.guideHash is missing");
@@ -441,6 +523,14 @@ export function validateCourse(
     if (!guide.ok)
       errors.push(
         "the study guide does not parse completely, so the course cannot be checked against it",
+      );
+    if (inputs.survey !== undefined && !guide.survey)
+      errors.push(
+        "inputs.survey says the course follows a blueprint survey, but the exam has a study guide: build the course from it",
+      );
+    if (guide.survey && inputs.survey === undefined)
+      errors.push(
+        "the exam has only a blueprint survey, no study guide: inputs.survey must name it",
       );
     const { differences } = diffTrees(guide, course);
     for (const d of differences)
@@ -535,10 +625,9 @@ export function validateCourse(
         `${task.key}: ${path} is already shown under ${first}: a page appears once in a course`,
       );
     else shownAt.set(path, task.key);
-    if (pick.target?.kind === "github" && !GITHUB_COURSE.test(course.code))
-      errors.push(
-        `${task.key}: ${path} is a GitHub page; only the courses of the GitHub exams (GH-*) have them`,
-      );
+    const other = OTHER_SITES[pick.target?.kind];
+    if (other && !other.allows(course))
+      errors.push(`${task.key}: ${path} is a ${other.page}; ${other.only}`);
     if (isClassic({ title: pick.title, path }))
       errors.push(
         `${task.key}: ${path} is classic material; a course leaves it out`,
@@ -556,14 +645,14 @@ export function validateCourse(
       errors.push(
         `${task.key}: ${path} was rejected by the maintainer and must not come back`,
       );
-    if (isCurrent && pick.target.kind !== "github") {
+    if (isCurrent && !other) {
       const verdict = isCurrent(path, pick.target.kind);
       if (verdict && verdict.ok === false)
         errors.push(
           `${task.key}: ${path} is not a current Learn page${verdict.reason ? ` (${verdict.reason})` : ""}`,
         );
     }
-    if (titleOf && pick.target.kind !== "github") {
+    if (titleOf && !other) {
       const official = titleOf(path);
       if (official && squish(official) !== squish(pick.title))
         warnings.push(
@@ -627,9 +716,8 @@ export function validateCourse(
             errors.push(`${task.key}: docOverlaps must be a non-empty list`);
           } else {
             if (
-              (task.picks ?? []).some(
-                (p) =>
-                  p?.target?.kind === "docs" || p?.target?.kind === "github",
+              (task.picks ?? []).some((p) =>
+                DOC_KINDS.includes(p?.target?.kind),
               )
             )
               errors.push(

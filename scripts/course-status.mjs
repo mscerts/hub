@@ -26,10 +26,10 @@ import {
   fetchCourses,
   learnsyncDir,
   loadLearnsync,
+  parsedGuide,
   readGuides,
 } from "./course-source.mjs";
 import { eachPick } from "./lib/course-format.mjs";
-import { parseGuide } from "./lib/course-guide.mjs";
 import { buildScopeMap } from "./lib/course-scope.mjs";
 import { rebuildPlan } from "./lib/course-status.mjs";
 
@@ -166,7 +166,7 @@ export async function main(argv, deps = {}) {
   const files = options.all
     ? existsSync(dataDir)
       ? readdirSync(dataDir)
-          .filter((f) => /^[A-Z]{2,3}-\d{3}\.json$/.test(f))
+          .filter((f) => /^[A-Z]{2,3}-\d{3,4}\.json$/.test(f))
           .sort()
           .map((f) => join(dataDir, f))
       : []
@@ -226,7 +226,7 @@ export async function main(argv, deps = {}) {
       error(`No stored study guide text for ${course.code}.`);
       return 2;
     }
-    const guide = { ...parseGuide(stored.lines), hash: stored.hash };
+    const guide = parsedGuide(stored);
     if (!guide.ok) {
       error(
         `${course.code}: the study guide does not parse completely, so the course cannot be compared with it.`,

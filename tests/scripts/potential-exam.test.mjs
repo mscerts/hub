@@ -1,9 +1,16 @@
 // The page of an exam Microsoft is only considering: the POTENTIAL badge ("Potential Exam Treatment" in
 // AGENTS.md). Offline; reads the repository, and passes when no exam carries the badge.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import test from "node:test";
+import { followsSurvey } from "../../scripts/course-cards.mjs";
+import {
+  SURVEYS_DIR,
+  parsedGuide,
+  readSurveys,
+} from "../../scripts/course-source.mjs";
+import { validateCourse } from "../../scripts/lib/course-format.mjs";
 import {
   changePath,
   examPages,
@@ -54,7 +61,8 @@ function problemsOf(code, source) {
   }
   for (const [what, link] of [
     ["an exam card", `title="Exam ${code}`],
-    ["a study guide card", `title="${code} Study Guide`],
+    // the hub's own course ("<CODE> Study Guide Course") may exist: it follows the survey, see below
+    ["a study guide card", `title="${code} Study Guide"`],
     ["a Study Guide Changes link", changePath(code)],
     ["a labs link", `/${code.toLowerCase()}/" description="Collection of lab`],
     ["the beta text", "This is a beta exam"],
@@ -79,6 +87,10 @@ test("the rules catch what they are for", () => {
   assert.deepEqual(problemsOf("DP-9999", caution + note + card), []);
   // three digits may be the real code, so there is nothing to explain
   assert.deepEqual(problemsOf("DP-999", caution + card), []);
+  // the hub's own course is not a study guide
+  const course =
+    '<LinkCard title="DP-999 Study Guide Course" href="/certs/courses/dp-999/"/>\n';
+  assert.deepEqual(problemsOf("DP-999", caution + card + course), []);
   const count = (code, source) => problemsOf(code, source).length;
   assert.equal(count("DP-9999", note + caution + card), 2, "wrong order");
   assert.equal(count("DP-9999", caution + card + note), 1, "note too low");
@@ -95,6 +107,59 @@ test("the rules catch what they are for", () => {
     "This is a beta exam.",
   ]) {
     assert.equal(count("DP-999", caution + card + extra), 1, extra);
+  }
+});
+
+/** The start of a course page, before its first heading. */
+const openingOf = (code) =>
+  readFileSync(
+    join(root, `src/content/docs/courses/${code.toLowerCase()}.mdx`),
+    "utf8",
+  ).split(/^## /m)[0];
+
+test("the course of a potential exam follows a blueprint survey and says on top that nothing is confirmed", () => {
+  for (const { code } of potential) {
+    if (!existsSync(join(root, "src/data_files/courses", `${code}.json`)))
+      continue;
+    assert.equal(followsSurvey(code, root), true, code);
+    assert.match(
+      openingOf(code),
+      /^:::caution\nMicrosoft has not confirmed this exam/m,
+      code,
+    );
+  }
+});
+
+test("every blueprint survey belongs to a potential exam, names the post its page links, and is what the course is built on", () => {
+  for (const outline of readSurveys(
+    join(root, "src/data_files", SURVEYS_DIR),
+  )) {
+    const { code } = outline;
+    const exam = potential.find((e) => e.code === code);
+    assert.ok(
+      exam,
+      `${code} is not a potential exam (any more): build its course from the study guide and delete the outline`,
+    );
+    const page = readFileSync(
+      join(root, "src/content/docs", exam.area, `${code}.mdx`),
+      "utf8",
+    );
+    assert.ok(page.includes(`${outline.survey.source}?`), `${code}: the post`);
+    const since = examStatuses[exam.area][code].since;
+    assert.equal(outline.survey.posted, since, `${code}: the day of the post`);
+    assert.ok(
+      page.includes(`examName: "${outline.name}"`),
+      `${code}: the name`,
+    );
+
+    const guide = parsedGuide(outline);
+    assert.equal(guide.ok, true, `${code}: the outline does not parse`);
+    const file = join(root, "src/data_files/courses", `${code}.json`);
+    if (!existsSync(file)) continue;
+    const course = JSON.parse(readFileSync(file, "utf8"));
+    assert.equal(course.inputs.guideHash, guide.hash, `${code}: rebuild it`);
+    assert.deepEqual(course.inputs.survey, outline.survey, code);
+    assert.deepEqual(validateCourse(course, { guide }).errors, [], code);
   }
 });
 

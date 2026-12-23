@@ -16,7 +16,7 @@
  *   stale    a task was added, removed, moved or reordered, or a pick's target is gone or no longer listed
  */
 
-import { eachPick, moduleOfPick } from "./course-format.mjs";
+import { eachPick, isLearnKind, moduleOfPick } from "./course-format.mjs";
 import { overlap, squish } from "./course-guide.mjs";
 import { fingerprintOfSnapshot } from "./course-scope.mjs";
 
@@ -254,7 +254,7 @@ export function affectedPicks({
     }
     if (
       isCurrent &&
-      pick.target.kind !== "github" &&
+      isLearnKind(pick.target.kind) &&
       !found.some((f) => f.level === "hard")
     ) {
       const verdict = isCurrent(pick.target.path, pick.target.kind);

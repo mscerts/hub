@@ -55,6 +55,10 @@ include = [
   '^https?://(www\.)?edx\.org/',
   '^https?://certweeks\.fastlane\.net/',
   '^https?://(www\.)?cloudguides\.com/',
+
+  # --- documentation of other projects ---------------------------------------
+  # the PostgreSQL manual, linked by the DP-1000 course (95 links when it was added)
+  '^https?://(www\.)?postgresql\.org/',
 ]
 
 # Left out on purpose (not on the list above):

@@ -28,7 +28,12 @@
 
 import { docFamily } from "./course-candidates.mjs";
 import { isClassic } from "./course-classic.mjs";
-import { CLASSES, RELATIONS } from "./course-format.mjs";
+import {
+  CLASSES,
+  RELATIONS,
+  isLearnKind,
+  kindOfPath,
+} from "./course-format.mjs";
 import { FOUNDATION_CLASS, isFoundationKey } from "./course-foundations.mjs";
 import { handsOnReason } from "./course-handson.mjs";
 
@@ -412,16 +417,6 @@ export function indexDecisions(store) {
   };
 }
 
-/** The kind of a Learn path: a training module, one of its units, or a documentation page. */
-export const kindOfPath = (path) =>
-  /^\/(en|well-architected)\//.test(path)
-    ? "github"
-    : /^\/training\/modules\/[^/]+$/.test(path)
-      ? "module"
-      : /^\/training\/modules\/[^/]+\/[^/]+$/.test(path)
-        ? "unit"
-        : "docs";
-
 /**
  * The maintainer's accepts that no judged candidate answers: a page added by hand, or one the generator stopped
  * proposing for that task. They stand (a decision is remembered), so they are listed for the builder, which turns
@@ -436,7 +431,7 @@ export function manualAccepts(store, candidates, { isCurrent } = {}) {
     if (d.decision !== "accept" || candidates.has(pairKey(d.task, d.target)))
       continue;
     const kind = kindOfPath(d.target);
-    const current = kind === "github" ? undefined : isCurrent?.(d.target, kind);
+    const current = isLearnKind(kind) ? isCurrent?.(d.target, kind) : undefined;
     if (current && current.ok === false) {
       notCurrent++;
       continue;

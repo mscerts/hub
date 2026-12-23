@@ -24,6 +24,7 @@ Exit codes: 0 done, 1 the guide did not parse completely (or the course differs 
 | What | Where | Notes |
 |------|-------|-------|
 | The guide text | `src/data_files/learn-exams.json` (`LEARN_EXAMS_FILE`) | The text the New Exam Monitor stores of the guides of the exams the hub covers, so nothing is fetched and the tree is exactly what the monitor hashed. An exam without stored text (a beta exam with no guide yet) cannot be parsed. |
+| The outline of a blueprint survey | `src/data_files/blueprint-surveys/<CODE>.json`, next to the tracker | Only for an exam Microsoft is just considering, which has no study guide: the skills of Microsoft's survey, written by hand as the lines of a guide ([courses.md](courses.md#a-course-that-follows-a-blueprint-survey)). `readGuides` adds it to the stored guides, with `survey` (`{ source, posted }`) to tell it from one and a hash of its lines. A study guide of the same code wins. A file that is not such an outline stops the run. |
 | learnsync data | a checkout in `LEARNSYNC_DIR` (default `../learnsync` next to this repo), else `mscerts/learnsync` `main` on raw.githubusercontent.com | `learn-catalog.json` and `learn-content.json` are required; `module-links.json` is optional (modules then have no resources, with a warning). |
 | The course list | `https://learn.microsoft.com/api/catalog/?type=courses` | One request. The cached `learn-content.json` has no course > learning path edges. |
 

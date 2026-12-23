@@ -28,6 +28,8 @@ A history file holds every version of a guide with the day it says its skills ar
 | no recorded version at all | the guide text the tracker stores (`learn-exams.json`) | `changed` or `current` |
 | nothing that parses as a guide | nothing | `unknown`: no issue is opened and none is closed |
 
+A course that follows a blueprint survey (`inputs.survey`, [courses.md](../courses.md#a-course-that-follows-a-blueprint-survey)) is left out: its exam is one Microsoft is only considering, so there is no study guide to compare it with. The [New Exam Monitor](new-exam-monitor.md) reports the exam when Learn lists it.
+
 The day a change counts from is the date the version states. For a version without a date, or dated before the version it replaced, it is the day the hub first saw it, and the issue says so (the same rule as the Study Guide Changes pages).
 
 ## The upcoming course

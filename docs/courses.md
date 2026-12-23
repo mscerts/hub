@@ -12,6 +12,7 @@ A course is an exam's study guide, task by task, with the Microsoft Learn module
 
 Every course page opens with one note (`renderCourse`), in two paragraphs:
 
+0. Only in the course of an exam that has no study guide because Microsoft is just considering it: a caution above the note, see [A course that follows a blueprint survey](#a-course-that-follows-a-blueprint-survey).
 1. **What the course is:** a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the exam's study guide (linked, with the version the course was built for); each task links the training and the documentation that cover it; the skill groups open with their fundamentals; exercises and other hands-on pages are on the exam's lab page (linked when the hub has one).
 2. **How it fits the hub's preparation guidance:** "The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work." Then a link to the exam page for everything that is not Microsoft Learn reading (videos, practice tests, books).
 
@@ -32,6 +33,7 @@ An exam that has a course page links it from the **Text** tab of its exam page (
 - **Where:** directly under the card of the exam's own Microsoft Learn course (the card titled exactly `Microsoft Learn`), with that card's indentation, whether it sits inside a `CardGrid` or above it. An exam page that has no such card yet (a beta exam; a predecessor's `AZ-400: Microsoft Learn` and a `Microsoft Learn <CODE> Course` card are not the exam's own course) gets it as the **first** card of the tab, after any note.
 - **What counts as a course page:** `src/content/docs/courses/<code>.mdx` that is not a draft. A review copy (`<name>-review.mdx`) or any other page of that folder is not.
 - `node scripts/course-cards.mjs` adds the missing cards and `--check` lists the problems: `missing`, `misplaced`, `no-anchor` (the exam page has no Text tab), `no-course-page` (a card for a course the hub does not have) and `no-exam-page` (a course whose exam has no page). `tests/scripts/course-cards.test.mjs` runs the check, so a new course page fails `pnpm test:scripts` until its exam page links it: run the script when a course is added, and remove the card with the page when a course is taken down.
+- The course of an exam that has only a blueprint survey has the same card with another description, "A collection of Microsoft Learn modules and documentation pages, based on the skills in Microsoft's blueprint survey.", because the exam has no study guide (`followsSurvey` reads it from the course file).
 - The title is not one the Missing Resources Audit reads (`Microsoft Learn` exactly is the exam's own course), so the card changes none of its lists.
 
 ## The fundamentals of a skill group
@@ -91,7 +93,7 @@ A module is not split into its units across the page (maintainer, 2026-10-21; th
 | `P3`   | Material of another exam's official course (for example an AZ-700 module for an AZ-104 networking task).                             |
 | `P4`   | Anything else, found by searching the catalogs.                                                                                      |
 | `P5`   | A page a model named from its own knowledge for the task and a script confirmed exists ([course-proposals.md](course-proposals.md)). |
-| `P6`   | A page of GitHub's own sites that GitHub Learn lists for the exam's topic (GH-* courses only, see "GitHub pages").                   |
+| `P6`   | A page of another site that is the first-hand documentation of the exam's topic: GitHub's own sites (GH-* courses only, see "GitHub pages") or the PostgreSQL manual (see "PostgreSQL manual pages"). |
 
 **Who approves a pick** (maintainer, 2026-10-20). The automatic gates accept a pick of **any source, class and confidence** when the judge picked it and the quote is in the evidence; its `decision.by` is `auto`. That a page was found by search only (`P4`) or named by a model only (`P5`), is core material of another exam's course (`P3`) or is a deeper dive no longer sends it to the maintainer: marked samples of AZ-104 support it ([course-gates.md](course-gates.md)). Hands-on pages and classic pages are decided by the gates alone. A pick the judge was not sure of, or flagged `other-role`, `other-sub-product` or `licensing-tier`, is accepted too and marked on the review copy for the maintainer to look at. What the gates do not accept (a quote that is not in the evidence, an unsure reject) is the maintainer's decision (`decision.by: maintainer`). The validator checks that a decider is named, not who it was.
 
@@ -104,6 +106,27 @@ The Learn catalog has little for the GitHub exams, so the courses of GH-100, GH-
 - Only a GH-* course may have one (`validateCourse`). Learn's validator knows nothing of these pages: `isCurrent` and the catalog title are not asked, so **a dead link is found by the Link Checker, not here**; check a changed page by hand when you rebuild a GH course.
 - Placed by hand from the pathway of the product (Actions for GH-200, Copilot for GH-300 and GH-600, Advanced Security for GH-500, the platform and enterprise pathways for GH-100). Each pick has a pinned `accept` in `src/data_files/course-decisions/<CODE>.json` (`kindOfPath` knows `/en/` and `/well-architected/`), so a rebuild keeps it. The learning pathways' Microsoft Learn courses and GitHub Skills are not picks: the first are in the catalog already, the second belong on the lab pages (AGENTS.md > Lab Pages).
 - **Left out on purpose:** the product guides (`learn.github.com/product-guides`, rollout playbooks for administrators, no exam topic), the Code Quality pages (not in GH-500's study guide), the YouTube series and third-party providers on GitHub Learn.
+
+### PostgreSQL manual pages (the course of an exam about PostgreSQL only)
+
+An exam about PostgreSQL measures SQL, PL/pgSQL, data types, indexes and query plans. Azure Database for PostgreSQL runs the community's engine, so Microsoft Learn documents the Azure side of these and links the PostgreSQL manual for the rest. The course of an exam whose **name** says PostgreSQL (DP-1000, 2026-12-23) may therefore also hold pages of the manual. They are picks of `target.kind` `postgresql` and the source `P6`:
+
+- `target.path` is `/docs/current/<page>.html`, lower case, with no host, query or fragment. Always the `current` manual and never the manual of one version, so a link moves along with PostgreSQL. The address on the page is the page's own: no `WT.mc_id` parameter. The card shows in the task's Documentation tab, by its class like the Learn pages.
+- The title is the page's heading plus ` - PostgreSQL documentation`; `evidence` is a sentence of the page itself. A page is shown once in a course, as for any pick.
+- Placed by hand: each pick has an `accept` in `src/data_files/course-decisions/<CODE>.json` (`kindOfPath` knows `/docs/current/`), so a rebuild keeps it.
+- Learn's validator knows nothing of these pages, as for GitHub's. The Link Checker opens them every week (`www.postgresql.org` is on its list).
+
+The sites a course may link besides Microsoft Learn, the shape of their addresses and the exams that may use them are `OTHER_SITES` in `scripts/lib/course-format.mjs`. Another site is an entry there, a line in the include list of `lychee-external.toml` and a section here.
+
+## A course that follows a blueprint survey
+
+An exam that Microsoft is only considering (the `POTENTIAL` badge, `AGENTS.md > Potential Exam Treatment`) has no study guide, but Microsoft's blueprint survey lists the skills it would measure. When the maintainers want a course for such an exam (DP-1000 is the first, 2026-12-23), it follows those skills, in the survey's own words:
+
+- **The outline** is `src/data_files/blueprint-surveys/<CODE>.json`: `code`, `name`, `source` (the address of Microsoft's post, without a query), `posted` (its day), `closes` (the last day of the survey), `readAt` and `lines`, the survey's audience, areas, tasks and skills written as the lines of a study guide. Every tool of the chain reads it like a stored study guide ([course-source.md](course-source.md)). It has no weights, because the answers to the survey decide them.
+- **The course file** says so in `inputs.survey`, `{ source, posted }`; its `guideHash` is the hash of the outline. Only such a course may have a code of four digits, it names no `guideVersion`, and it stops being valid as soon as the exam has a study guide.
+- **The page** opens with a caution (Microsoft has not confirmed the exam, there is no study guide, the course follows the skills in the survey, linked with its day, and both can change), and nothing on it is called a study guide except the course's own title.
+- **Left out:** the [Course Guide Watch](monitors/course-guide-watch.md) and the rollout plan (`course-rollout.mjs`) skip it, because there is no guide to compare it with or to build it from. The exam has no Study Guide Changes page.
+- **When Microsoft confirms the exam**, build the course from the study guide, under the real code. Delete the outline, the course file, its decisions and its page, and redirect the page's old address. `tests/scripts/potential-exam.test.mjs` fails while an outline belongs to an exam that is not `POTENTIAL` any more, and keeps the outline, the exam page and the course in step until then.
 
 ## The course file
 
@@ -198,11 +221,12 @@ The Learn catalog has little for the GitHub exams, so the courses of GH-100, GH-
 }
 ```
 
-(The example is illustrative; it is not an existing course. The two documentation pages and the rejected one exist on Learn.) A pick's `target.kind` is `module` or `docs` (a unit is not a pick, see "A module is placed once"); `path` is the canonical Learn path (lower case, no host, locale, query or trailing slash); `title` is the catalog title; `was` records the path a link had before it moved. The page adds the hub's tracking parameter to every address.
+(The example is illustrative; it is not an existing course. The two documentation pages and the rejected one exist on Learn.) A pick's `target.kind` is `module` or `docs` (a unit is not a pick, see "A module is placed once"), or the kind of another site (`github`, `postgresql`, see above); `path` is the canonical Learn path (lower case, no host, locale, query or trailing slash); `title` is the catalog title; `was` records the path a link had before it moved. The page adds the hub's tracking parameter to every address.
 
 `inputs` records what the course was built from, so the rebuild check can say exactly what changed:
 
 - `guideHash` and `guideAsOf`: the study guide at build time.
+- `survey`: only for an exam that has no study guide, `{ source, posted }`, the blueprint survey the course follows instead (see above).
 - `scope`: the snapshot of the exam scope map ([course-source.md](course-source.md)): `[number, lastModified]` per official course and `[path, unitSig, linksHash]` per module of the official course. `scopeFingerprint` is the hash of that snapshot, and the validator checks that it is.
 - `picked`: `[path, unitSig]` for every module **outside** the official course that a pick relies on (a sibling exam's module, or the module whose last unit lists a search-found page). A pick's module must be in `scope` (for `P1`/`P2`) or in `picked` (for `P3`/`P4`); otherwise a change to it could never be found.
 - A `P2` pick carries `via`: the module whose last unit lists the page, so a change to that module's resource list can be traced to the picks it affects.
@@ -213,7 +237,7 @@ What `validate` checks (`validateCourse`):
 2. **The tree is the study guide's tree**, domain by domain, group by group, task by task, with the same task `key`s in the same order. A changed guide shows up here (and as a warning when `inputs.guideHash` is no longer the guide's hash).
 3. Every pick: a canonical path of the right shape for its kind, a title, a class and a source from the lists above, `relation`/`why`/`evidence` where required, a `decision` of `{ by, at }`, and the approval policy.
 4. **No target twice in the course** (a page is shown once, under one task), **no classic page**, **no hands-on page** (it belongs on the lab page, see above; the check reads the pick's title and address), and nothing from `rejected` back under the task it was rejected for.
-5. **Every target is a current Learn page** (the CLI asks learnsync's validator; `--live` also asks learn.microsoft.com about what the caches cannot settle). A moved page is an error, with where it went. A title that is not the catalog title is a warning.
+5. **Every target is a current Learn page** (the CLI asks learnsync's validator; `--live` also asks learn.microsoft.com about what the caches cannot settle, and a page of a documentation set learnsync does not cache, such as .NET, EF Core or Semantic Kernel, is only accepted with it). A moved page is an error, with where it went. A title that is not the catalog title is a warning.
 
 `render` refuses a file that fails the checks that need no network, so a page is never generated from a broken file. The rendered page has exactly the guide's tree (`course-source.mjs --check <page>` confirms it).
 
