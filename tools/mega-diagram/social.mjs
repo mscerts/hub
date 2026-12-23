@@ -153,7 +153,7 @@ export function socialSvg(model) {
       40,
       96,
       19,
-      "Every Microsoft certification: what it covers and how it connects to the others",
+      "Every Microsoft certification on the hub: what it covers and how it connects to the others",
       PAGE.muted,
     ),
     text(40, foot, 16, "msfthub.com/certs/mega-diagram/", PAGE.text, bold),
