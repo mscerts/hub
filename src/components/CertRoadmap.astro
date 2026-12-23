@@ -545,9 +545,15 @@ const notesOf = (
     .roadmap-panel[data-start] {
     display: block;
   }
-  /* With the script: the section the wizard is on */
+  /* With the script: the section the wizard is on, with the trail in it, scrolled to with the edge of the box */
   .roadmap[data-enhanced] .roadmap-panel[data-active] {
     display: block;
+    scroll-margin-top: calc(1rem + 1px);
+  }
+  @media (min-width: 40rem) {
+    .roadmap[data-enhanced] .roadmap-panel[data-active] {
+      scroll-margin-top: calc(1.5rem + 1px);
+    }
   }
   .roadmap .roadmap-bar,
   .roadmap:not([data-enhanced]) .roadmap-kicker:not(.roadmap-kicker--result),
@@ -1732,7 +1738,12 @@ const notesOf = (
             ? `Question ${stepCount} · ${queued} follow-up${queued === 1 ? "" : "s"} queued`
             : `Question ${stepCount}`;
       }
-      if (barWrap) barWrap.hidden = frames.length < 2;
+      if (barWrap) {
+        barWrap.hidden = frames.length < 2;
+        // The trail is the top of the section it leads to: a browser scrolls to the section an address names,
+        // whatever the script does, and the trail is in view with it.
+        if (barWrap.parentElement !== panel) panel.prepend(barWrap);
+      }
       if (back) back.disabled = frames.length < 2;
       if (bar) {
         const answered: { index: number; label: string }[] = [];
@@ -2090,9 +2101,9 @@ const notesOf = (
     // A browser scrolls to the section an address names, but not to a combined result, whose address names
     // several, and Firefox and Safari look for the section before it is shown.
     const showAddressed = () => {
-      const panel = panels.get(frames[frames.length - 1].current);
-      panel?.scrollIntoView({ block: "start", behavior: "instant" });
-      panel
+      root.scrollIntoView({ block: "start", behavior: "instant" });
+      panels
+        .get(frames[frames.length - 1].current)
         ?.querySelector<HTMLElement>(".roadmap-heading")
         ?.focus({ preventScroll: true });
     };

@@ -32,4 +32,10 @@ test("the preview image draws every live certification of the poster", () => {
   for (const code of ["AZ-104", "DP-420", "AB-650", "GH-700", "MO-110"])
     assert.ok(svg.includes(`>${code}<`) || svg.includes(`>${code} +`), code);
   assert.ok(!/[<>]\s*undefined/.test(svg));
+  // A label stays inside its tile (the white rectangle before it).
+  const tiles = svg.matchAll(
+    /<rect [^>]*width="([\d.]+)" height="13" rx="2.5" fill="#ffffff"[^>]*><rect [^>]*><text [^>]*font-size="([\d.]+)"[^>]*>([^<]*)/g,
+  );
+  for (const [, width, size, label] of tiles)
+    assert.ok(7 + label.length * size * 0.56 <= width, `${label} is too long`);
 });

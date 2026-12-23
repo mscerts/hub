@@ -1627,6 +1627,14 @@ const fillersOf = (rowId: string, rowIndex: number) =>
                             )}
                             <p class="mt-3 text-sm">
                               <a
+                                class="text-primary font-medium hover:underline"
+                                href={`/certs/mega-diagram/#open=${cert.slug}`}
+                              >
+                                Read about it on the Mega Diagram
+                              </a>
+                            </p>
+                            <p class="mt-1.5 text-sm">
+                              <a
                                 class="text-primary inline-flex items-center gap-1 font-medium hover:underline"
                                 href={cert.learnUrl}
                                 target="_blank"

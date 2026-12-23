@@ -697,3 +697,48 @@ export function placeTiles(index, ids, heightOf, room) {
   }
   return best;
 }
+
+/**
+ * The path of every line between its two tiles, for the lines and the tiles of a view. Where several lines meet a tile
+ * they are spread along its side, so that they fan out.
+ */
+export function routeLines(lines, tiles) {
+  const ports = new Map();
+  const routes = lines.map((line) => {
+    const [way] = line.ways;
+    const a = tiles.get(way.from);
+    const b = tiles.get(way.to);
+    const sides =
+      a.row < b.row ? ["b", "t"] : a.row > b.row ? ["t", "b"] : ["b", "b"];
+    const route = { line, way, ends: [] };
+    [
+      [way.from, a, b],
+      [way.to, b, a],
+    ].forEach(([id, tile, other], end) => {
+      const side = sides[end];
+      const key = `${id}|${side}`;
+      if (!ports.has(key)) ports.set(key, { tile, side, list: [] });
+      const toward = other.x + other.w / 2;
+      ports.get(key).list.push({ route, end, toward });
+    });
+    return route;
+  });
+  for (const { tile, side, list } of ports.values()) {
+    list.sort((u, v) => u.toward - v.toward || u.route.line.i - v.route.line.i);
+    list.forEach(({ route, end }, i) => {
+      route.ends[end] = {
+        x: tile.x + 34 + ((i + 0.5) * (tile.w - 68)) / list.length,
+        y: side === "t" ? tile.y : tile.y + tile.h,
+        side,
+      };
+    });
+  }
+  return routes.map(({ line, way, ends: [a, b] }) => {
+    const across = a.side === b.side; // both at the bottom: the line hangs below the row
+    const bend = across
+      ? 70 + Math.min(280, Math.abs(a.x - b.x) * 0.12)
+      : Math.max(120, Math.abs(b.y - a.y) * 0.46) * (a.side === "b" ? 1 : -1);
+    const d = `M${a.x},${a.y} C${a.x},${a.y + bend} ${b.x},${b.y + (across ? bend : -bend)} ${b.x},${b.y}`;
+    return { line, way, d };
+  });
+}

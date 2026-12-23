@@ -306,7 +306,7 @@ const READ = /*__READ__*/null;
 (() => {
 const M = MODEL;
 const { readable } = READ;
-const { LINE_KINDS, PAGES, TILE_WIDTH, activeFilters, byHand, countsOf, find, fromAddress, indexModel, placeTiles, shortName, shownBy, startView, toAddress, without } = VIEW;
+const { LINE_KINDS, PAGES, TILE_WIDTH, activeFilters, byHand, countsOf, find, fromAddress, indexModel, placeTiles, routeLines, shortName, shownBy, startView, toAddress, without } = VIEW;
 const HUB = /*__HUB__*/ ""; // where the hub's pages are: nothing on the hub's own page (page.mjs)
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -535,30 +535,11 @@ function lookOf(edge, way) {
     "marker-end": look.arrow ? `url(#ar-${type})` : null,
   };
 }
-/** Draws the lines shown now. Where several lines meet a tile they are spread along its side, so that they fan out. */
+/** Draws the lines shown now. */
 function drawLines() {
   for (const { g } of lineEls) g.style.display = "none";
-  const ports = new Map();
-  const drawn = shown.lines.map((line) => {
-    const [way] = line.ways, a = placed.tiles.get(way.from), b = placed.tiles.get(way.to);
-    const sides = a.row < b.row ? ["b", "t"] : a.row > b.row ? ["t", "b"] : ["b", "b"];
-    const item = { line, way, ends: [] };
-    [[way.from, a, b], [way.to, b, a]].forEach(([id, tile, other], end) => {
-      const key = `${id}|${sides[end]}`;
-      if (!ports.has(key)) ports.set(key, { tile, side: sides[end], list: [] });
-      ports.get(key).list.push({ item, end, toward: other.x + other.w / 2 });
-    });
-    return item;
-  });
-  for (const { tile, side, list } of ports.values()) {
-    list.sort((u, v) => u.toward - v.toward || u.item.line.i - v.item.line.i);
-    list.forEach(({ item, end }, i) => { item.ends[end] = { x: tile.x + 34 + ((i + 0.5) * (tile.w - 68)) / list.length, y: side === "t" ? tile.y : tile.y + tile.h, side }; });
-  }
-  for (const { line, way, ends: [a, b] } of drawn) {
+  for (const { line, way, d } of routeLines(shown.lines, placed.tiles)) {
     const { g, path, hit } = lineEls[line.i], { type, ...look } = lookOf(M.edges[line.i], way);
-    let d;
-    if (a.side === b.side) { const dip = 70 + Math.min(280, Math.abs(a.x - b.x) * 0.12); d = `M${a.x},${a.y} C${a.x},${a.y + dip} ${b.x},${b.y + dip} ${b.x},${b.y}`; }
-    else { const bend = Math.max(120, Math.abs(b.y - a.y) * 0.46), sg = a.side === "b" ? 1 : -1; d = `M${a.x},${a.y} C${a.x},${a.y + sg * bend} ${b.x},${b.y - sg * bend} ${b.x},${b.y}`; }
     g.style.display = ""; g.dataset.type = type;
     path.setAttribute("d", d); hit.setAttribute("d", d);
     for (const [key, value] of Object.entries(look)) if (value === null) path.removeAttribute(key); else path.setAttribute(key, value);

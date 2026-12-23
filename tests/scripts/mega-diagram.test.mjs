@@ -9,9 +9,11 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { Script } from "node:vm";
 import { examStatusNames } from "../../src/data_files/exam-status.mjs";
+import { loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
 import { model as today } from "../../tools/mega-diagram/build-model.mjs";
 import { assemblePage, sitePage } from "../../tools/mega-diagram/page.mjs";
 import { readable } from "../../tools/mega-diagram/read.mjs";
+import { socialSvg } from "../../tools/mega-diagram/social.mjs";
 import {
   activeFilters,
   byHand,
@@ -22,6 +24,7 @@ import {
   LINE_KINDS,
   PAGES,
   placeTiles,
+  routeLines,
   shownBy,
   startView,
   STATUSES,
@@ -406,6 +409,63 @@ test("tiles never overlap, and stand in the column of their area and the row of 
   }
 });
 
+test("every line runs from the edge of one tile to the edge of the other", () => {
+  for (const view of [startView(), startView(true), ...views]) {
+    const { ids, lines } = shownBy(index, view);
+    const { tiles } = placeTiles(index, ids, () => 200, { w: 1400, h: 800 });
+    const routes = routeLines(lines, tiles);
+    assert.deepEqual(
+      routes.map(({ line }) => line.i),
+      lines.map(({ i }) => i),
+    );
+    const starts = new Set();
+    for (const { way, d } of routes) {
+      const points = [...d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(
+        ([, x, y]) => ({ x: +x, y: +y }),
+      );
+      assert.equal(points.length, 4, d);
+      [
+        [way.from, points[0]],
+        [way.to, points[3]],
+      ].forEach(([id, { x, y }], end) => {
+        const tile = tiles.get(id);
+        assert.ok(x > tile.x && x < tile.x + tile.w, `${id} ${d}`);
+        assert.ok(y === tile.y || y === tile.y + tile.h, `${id} ${d}`);
+        const place = `${id} ${x} ${y}`;
+        assert.ok(!starts.has(place), `two lines meet ${place}, end ${end}`);
+        starts.add(place);
+      });
+    }
+  }
+});
+
+test("the picture of a shared link is the diagram as it opens", () => {
+  const svg = socialSvg(today);
+  const { ids, lines } = shownBy(indexModel(today), startView());
+  assert.match(svg, /^<svg [^>]*width="1200" height="630"/);
+  assert.equal(svg.match(/<rect [^>]*rx="4"/g).length, ids.size);
+  assert.equal(svg.match(/<path /g).length, lines.length);
+  assert.ok(svg.includes(`${ids.size} certifications · ${lines.length} lines`));
+  assert.doesNotMatch(svg, /undefined|NaN|null/);
+  for (const colour of new Set(svg.match(/#[0-9a-f]{6}/g)))
+    assert.ok(template.includes(colour), `the page has no ${colour}`);
+  // Nothing is cut off, and every exam code fits its tile.
+  const number = (tag, name) => +tag.match(` ${name}="([^"]+)"`)[1];
+  for (const [tile, text, words] of svg.matchAll(
+    /<rect [^>]*rx="4"[^>]*><text ([^>]*)>([^<]*)/g,
+  )) {
+    const at = number(tile, "x");
+    const width = number(tile, "width");
+    assert.ok(at >= 0 && at + width <= 1200 && number(tile, "y") >= 0, words);
+    assert.ok(number(tile, "y") + number(tile, "height") <= 600, words);
+    assert.ok(number(` ${text}`, "font-size") >= 8, `${words} is too small`);
+    assert.ok(
+      words.length * number(` ${text}`, "font-size") * 0.56 <= width,
+      `${words} is wider than its tile`,
+    );
+  }
+});
+
 test("the filters know every status an exam of the diagram can have", () => {
   for (const key of Object.keys(examStatusNames)) {
     const status = key.replace("_", " ");
@@ -555,6 +615,20 @@ test("the page of the site is the diagram, with links that stay on the site", ()
   }
   // and the copy that also works from the disk has the whole address
   assert.match(page, /href="https:\/\/msfthub\.com\/certs\/guide\/roadmap\/"/);
+});
+
+test("the details of every certification of the poster lead to it on the diagram", async () => {
+  assert.match(
+    read("src/components/CertificationPoster.astro"),
+    /href=\{`\/certs\/mega-diagram\/#open=\$\{cert\.slug\}`\}/,
+  );
+  const index = indexModel(today);
+  const { certifications } = await loadCertPoster();
+  assert.ok(certifications.length > 60);
+  for (const { slug } of certifications) {
+    const { open, unknown } = fromAddress(index, `#open=${slug}`);
+    assert.deepEqual([open, unknown], [slug, []]);
+  }
 });
 
 // ── the two windows: the help and the message at the start ───────────────────────────

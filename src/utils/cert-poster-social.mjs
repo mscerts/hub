@@ -16,10 +16,10 @@ const BAR = {
 const GROUP = { cloud: "#0f6cbd", "business-solutions": "#b4009e" };
 const FONT = 'font-family="Segoe UI, Helvetica, Arial, sans-serif"';
 
-/** A tile's label: its exam, or the first of several ("MO-110 +2"). */
-const codeOf = (cert) =>
+/** A tile's label: its exam, or how many there are ("3 exams"; their codes have no room). */
+const labelOf = (cert) =>
   cert.exams.length > 1
-    ? `${cert.exams[0].code} +${cert.exams.length - 1}`
+    ? `${cert.exams.length} exams`
     : (cert.exams[0]?.code ?? "");
 
 const kindOf = (cert) =>
@@ -124,7 +124,7 @@ export function socialSvg(poster, { day } = {}) {
     );
     if (width > 40)
       parts.push(
-        `<text x="${tx + 7}" y="${ty + 10}" ${FONT} font-size="8.5" font-weight="600" fill="#0f172a">${escape(codeOf(cert))}</text>`,
+        `<text x="${tx + 7}" y="${ty + 10}" ${FONT} font-size="8.5" font-weight="600" fill="#0f172a">${escape(labelOf(cert))}</text>`,
       );
   };
   const columnIndex = new Map(
