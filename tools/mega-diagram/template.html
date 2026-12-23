@@ -129,7 +129,7 @@
   #filters { left: 0; width: 330px; max-width: 100vw; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
   #filters:not(.open) { transform: translateX(-100%); } #panel:not(.open) { transform: translateX(100%); }
   .f-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 6px 16px; border-bottom: 1px solid var(--line); }
-  .f-head h2 { margin: 0; font-size: 15px; } .f-head .plain { margin-left: auto; }
+  .f-head h2 { margin: 0; font-size: 15px; }
   .f-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 24px; }
   .f-foot { display: none; }
   .f-body h3 { margin: 16px 0 6px; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
@@ -209,46 +209,24 @@
   #toast { position: fixed; z-index: 10; left: 50%; bottom: 18px; transform: translateX(-50%); max-width: calc(100vw - 24px); padding: 9px 14px; border-radius: 10px; background: #fff; color: #0a0f1d; font-weight: 600; box-shadow: 0 10px 40px #000a; }
   #toast:empty { display: none; }
 
-  /* ── the windows: the help and the message at the start ── */
-  dialog { color: var(--text); background: var(--panel); border: 1px solid var(--line); padding: 0; }
+  /* ── the two windows over the diagram: the controls (help.html) and the message at the start (welcome.html) ── */
+  dialog { width: min(520px, calc(100vw - 32px)); max-height: none; padding: 0; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 80px #000c; }
   dialog::backdrop { background: rgba(4,7,16,.72); }
-  #welcome { width: min(520px, calc(100vw - 32px)); max-height: none; border-radius: 16px; box-shadow: 0 24px 80px #000c; }
-  .w-in { display: flex; flex-direction: column; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); } .w-text { overflow-y: auto; padding: 22px 24px 0; } /* a long message scrolls, its buttons stay */
-  #welcome h2 { margin: 0 34px 10px 0; font-size: 20px; line-height: 1.25; } #welcome p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.55; } #welcome a { color: var(--link); }
-  #welcome .x { position: absolute; top: 12px; right: 12px; background: var(--panel); }
+  .w-in { display: flex; flex-direction: column; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); } .w-text { overflow-y: auto; padding: 22px 24px 0; } /* a long text scrolls, the buttons stay */
+  dialog h2 { margin: 0 34px 10px 0; font-size: 20px; line-height: 1.25; } dialog p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.55; } dialog a { color: var(--link); }
+  dialog .x { position: absolute; top: 12px; right: 12px; background: var(--panel); }
   .w-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 24px 18px; }
   .w-foot label { display: flex; align-items: center; gap: 8px; color: var(--muted); cursor: pointer; } .w-foot input { width: 16px; height: 16px; margin: 0; accent-color: #3b82f6; }
-  /* the help (help.html): a page of its own over the diagram */
-  body:has(#help[open]) .side { visibility: hidden; } /* WebKit draws their scrollbars over it */
-  #help { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; border: 0; background: var(--bg); overflow-y: auto; scroll-padding-top: 74px; font-size: 15px; line-height: 1.6; }
-  .h-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; padding: 0 max(16px, calc(50% - 530px)); background: var(--panel); border-bottom: 1px solid var(--line); }
-  .h-bar h2 { margin: 0; font-size: 18px; } #helpTop { display: none; margin-left: auto; }
-  .h-page { display: grid; grid-template-columns: 210px minmax(0, 780px); justify-content: center; gap: 0 60px; padding: 10px 16px 30vh; }
-  .h-nav { position: sticky; top: 74px; align-self: start; display: flex; flex-direction: column; margin-top: 22px; }
-  .h-nav a { padding: 5px 12px; border-left: 2px solid var(--line); color: var(--muted); font-size: 14px; text-decoration: none; }
-  .h-nav a:hover { color: var(--text); } .h-nav a[aria-current] { border-color: var(--next); color: #fff; font-weight: 650; }
-  .h-text section { padding: 22px 0 14px; border-bottom: 1px solid var(--line); } .h-text section:last-child { border: 0; }
-  .h-text h3 { margin: 0 0 8px; font-size: 21px; line-height: 1.3; outline: none; } .h-text h4 { margin: 22px 0 6px; font-size: 15px; }
-  .h-text p { margin: 0 0 12px; } .h-text ul { margin: 0 0 12px; padding-left: 20px; } .h-text li { margin: 5px 0; }
-  .h-text a { color: var(--link); } .h-text .plain { padding: 0; font-weight: 600; line-height: inherit; }
-  .h-text dl { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 9px 20px; margin: 0 0 14px; } .h-text dt { font-weight: 650; } .h-text dd { margin: 0; color: #cdd6f4; }
-  .h-text code { white-space: nowrap; padding: 1px 6px; border-radius: 5px; background: var(--panel2); font: 13px ui-monospace, Consolas, monospace; }
-  .h-text kbd { display: inline-block; min-width: 24px; padding: 0 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: var(--panel2); font: 600 13px/22px system-ui, "Segoe UI", sans-serif; text-align: center; }
-  .h-rows { margin: 0 0 14px; } .h-rows > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 18px; align-items: start; padding: 6px 0; } .h-rows p { margin: 0; color: #cdd6f4; } .h-rows b { color: var(--text); }
-  .h-rows svg { display: block; width: 64px; height: 14px; margin-top: 5px; } .h-rows .h-name { grid-column: 1 / -1; font-weight: 700; }
-  .h-rows.wide > div { grid-template-columns: 210px minmax(0, 1fr); } .h-rows .c-pill { justify-self: start; margin-top: 2px; }
-  .h-sample { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 0 26px; align-items: start; margin: 0 0 14px; } .h-sample ul { margin: 6px 0 0; }
-  .h-tile { position: relative; overflow: hidden; border: 2px solid var(--tier); border-radius: 18px; background: #151e3a; } .h-tile::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 8px; border-radius: 4px; background: var(--tier); }
-  .h-status { display: grid; grid-template-columns: 80px minmax(0, 1fr); margin: 4px 0; } .h-status .st { font-size: 11.5px; padding: 1px 7px; }
-  .h-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; } .h-three h4 { margin-top: 6px; } .h-three dl { grid-template-columns: max-content minmax(0, 1fr); gap: 7px 12px; }
+  #help .w-text { padding-bottom: 12px; } #help dl { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 7px 18px; margin: 14px 0; font-size: 14.5px; line-height: 1.55; } #help dt { grid-column: 1; font-weight: 650; } #help dd { grid-column: 2; margin: 0; color: #cdd6f4; } #help .key { grid-column: 3; text-align: right; }
+  #help kbd { display: inline-block; min-width: 22px; padding: 0 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel2); font: 600 12.5px/20px system-ui, "Segoe UI", sans-serif; text-align: center; }
 
-  @media (hover: none) { .f-only { opacity: 1; } }
+  @media (hover: none) { .f-only { opacity: 1; } #help dl { grid-template-columns: max-content minmax(0, 1fr); } #help .key, #help .keyed { display: none; } } /* no keyboard, no keys */
   @media (max-width: 760px) {
     #bar { padding: 8px 10px; gap: 6px 8px; } #bar h1, #built, .home .logo { display: none; } .home .mark { display: block; height: 30px; }
     #search { flex: 1 1 0; min-width: 0; gap: 6px; } #q { font-size: 16px; height: 40px; } #bar > .btn { min-height: 40px; }
     #strip { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -10px; padding: 0 10px; } #strip::-webkit-scrollbar { display: none; } #strip > * { flex: none; }
     .chip { min-height: 32px; max-width: 250px; flex: none; } #strip .plain { min-height: 32px; }
-    #foot { padding: 0 10px 10px; } #legend { padding: 0; } #legend > :not(.plain) { display: none; } #legend .plain { min-height: 42px; padding: 0 12px; } #zoom button { min-width: 46px; height: 42px; }
+    #foot { padding: 0 10px 10px; } #legend { display: none; } #zoom button { min-width: 46px; height: 42px; }
     /* the filters take the whole window, with the way back to the diagram at the bottom */
     #filters { top: 0; width: 100vw; border-right: 0; font-size: 15px; }
     .f-body { padding-bottom: 32px; } .f-row { min-height: 40px; } .f-row label { padding: 8px 0; } .f-row input[type="checkbox"] { width: 20px; height: 20px; }
@@ -259,11 +237,6 @@
     .x { width: 44px; height: 44px; } #panel { top: 0; width: 100vw; border-left: 0; } .d-bar { padding: 4px 6px 4px 18px; } #detail { padding: 18px 18px 40px; font-size: 16px; } #detailTools .btn { min-height: 40px; } #dPart { height: 44px; font-size: 16px; }
   }
   @media (max-width: 1240px) { .also { display: none; } }
-  @media (max-width: 900px) {
-    #helpTop { display: block; } .h-page { display: block; padding: 4px 16px 30vh; } .h-nav { position: static; flex-flow: row wrap; gap: 8px; margin: 14px 0 6px; } .h-nav a, .h-nav a[aria-current] { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel2); color: var(--text); font-weight: 400; }
-    .h-sample, .h-rows.wide > div, .h-text dl { grid-template-columns: minmax(0, 1fr); } .h-text dl { gap: 0; } .h-text dd { margin-bottom: 12px; } .h-rows.wide > div { gap: 4px; padding: 8px 0; } .h-tile { max-width: 340px; margin-bottom: 8px; }
-  }
-  @media (max-width: 640px) { .h-three { grid-template-columns: minmax(0, 1fr); } .h-three dl { grid-template-columns: 116px minmax(0, 1fr); gap: 7px 14px; } .h-three dd { margin: 0; } .h-text .plain { display: block; padding: 8px 0; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -289,7 +262,7 @@
   </div>
 </header>
 <aside id="filters" class="side" aria-label="Filters">
-  <div class="f-head"><h2>Filters</h2><button type="button" class="plain" id="filtersHelp">How they work</button><button type="button" class="x" id="filtersX" aria-label="Close the filters">×</button></div>
+  <div class="f-head"><h2>Filters</h2><button type="button" class="x" id="filtersX" aria-label="Close the filters">×</button></div>
   <div class="f-body">
     <h3>Which certifications</h3>
     <div id="tileGroups"></div>
@@ -317,7 +290,7 @@
 <footer id="foot"><div id="legend"></div><div id="zoom" role="group" aria-label="Zoom"><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="fit" title="Bring everything into view">Fit</button></div></footer>
 <div id="tip"></div>
 <div id="toast" role="status"></div>
-<dialog id="help" aria-labelledby="helpTitle"><!--__HELP__--></dialog>
+<dialog id="help" aria-labelledby="helpTitle"><div class="w-in"><div class="w-text"><!--__HELP__--></div><button type="button" class="x" aria-label="Close" autofocus>×</button></div></dialog>
 <dialog id="welcome" aria-labelledby="welcomeTitle"><div class="w-in"><div class="w-text"><!--__WELCOME__--></div><button type="button" class="x" aria-label="Close">×</button><div class="w-foot"><label><input type="checkbox" id="welcomeSkip" /> Don't show this again</label><button type="button" class="btn main" autofocus>Close</button></div></div></dialog>
 
 <script>
@@ -1055,8 +1028,7 @@ for (const [type, { name }] of Object.entries(EDGE).sort(([a], [b]) => orderIn("
   button.onclick = () => { const on = button.getAttribute("aria-pressed") !== "true"; ticks("kind", kindsOf(type).reduce((off, kind) => flip(off, kind, !on), filters.off.kind)); };
   legend.append(button);
 }
-legend.append(make(`<span>${sampleLine("1", DOTTED.first)}Take another exam first</span>`), make(`<button type="button" class="plain">What the lines mean</button>`));
-legend.lastElementChild.onclick = () => openHelp("lines");
+legend.append(make(`<span>${sampleLine("1", DOTTED.first)}Take another exam first</span>`));
 function drawLegend() {
   for (const button of legend.querySelectorAll("[data-type]")) { const off = kindsOf(button.dataset.type).map((kind) => filters.off.kind.has(kind)); button.setAttribute("aria-pressed", off.every(Boolean) ? "false" : off.some(Boolean) ? "mixed" : "true"); }
   $("span", legend).hidden = !shown.lines.some(({ i, ways: [way] }) => { const { [`stroke-dasharray`]: dash, stroke } = lookOf(M.edges[i], way); return dash === "1 9" && stroke !== "#f87171"; });
@@ -1117,13 +1089,11 @@ function visit(view, id, { start = false, scroll = 0 } = {}) {
   if (id) reveal(id); else if (had) focusTile(was);
 }
 function readAddress({ start = false } = {}) {
-  const { view, open, unknown } = fromAddress(index, location.hash), asked = location.hash.match(/[#&]help(?:[=-]([\w-]+))?(?=&|$)/), scroll = read.get(placeIn(open)) ?? 0;
+  const { view, open, unknown } = fromAddress(index, location.hash), scroll = read.get(placeIn(open)) ?? 0;
   clearTimeout(wait); pending = null;
   if (start || toAddress(index, view) !== toAddress(index, filters)) visit(view, open, { start, scroll });
   else if (open !== (isOpen(panel) ? state.sel : null)) select(open, { quiet: true, scroll });
   if (unknown.length) say(`Not on this diagram: ${unknown.join(", ")}`);
-  if (asked) openHelp(asked[1]); else if (help.open) help.close();
-  return !!asked;
 }
 $("#copy").onclick = async () => {
   remember(); flush(); const link = location.href;
@@ -1316,71 +1286,23 @@ function renderExamFull(code) {
   if (e.resources?.length) h += `<details><summary>All resource cards on the hub page · ${e.resources.reduce((s, t) => s + t.cards.length, 0)}</summary><div>${e.resources.map((t) => `<b>${esc(t.label)}</b><ul class="tight">${t.cards.map((c) => `<li>${link(c.href, c.title)}</li>`).join("")}</ul>`).join("")}</div></details>`;
   return h + "</div></details>";
 }
-// ── the help and the message at the start ─────────────────────────────────────────────────────
+// ── the two windows over the diagram: the controls, and the message at the start ──────────────
 const help = $("#help"), welcome = $("#welcome");
-$("#helpBtn").onclick = () => openHelp();
-$("#filtersHelp").onclick = () => openHelp("filters");
-$("#helpX").onclick = () => help.close();
-$("#helpTop").onclick = () => { openHelp(); $(".h-nav a", help).focus({ preventScroll: true }); };
-// The help has an address of its own (#help, or #help=lines for one part of it), so that Back closes it.
-const helpAsked = () => /[#&]help([=&-]|$)/.test(location.hash);
-const helpAddress = (part) => { const now = addressNow(); return `${now}${now.includes("#") ? "&" : "#"}help${part ? `=${part}` : ""}`; };
-const helpParts = [...help.querySelectorAll("section")], helpLinks = new Map([...help.querySelectorAll(".h-nav a")].map((a) => [a.hash.slice("#help-".length), a]));
-function openHelp(part = "") {
-  const target = helpParts.find(({ id }) => id === `help-${part}`);
-  flush(); write(helpAddress(target ? part : ""), helpAsked() ? history.state : { help: true }, !helpAsked());
-  if (!help.open) { fillHelp(); help.showModal(); }
-  if (target) { target.scrollIntoView(); $("h3", target).focus({ preventScroll: true }); } else help.scrollTop = 0;
-  markPart();
+for (const win of [help, welcome]) {
+  for (const button of win.querySelectorAll(".x, .btn")) button.onclick = () => win.close();
+  let beside = false; // a click next to the window closes it, but not one that began inside, such as while marking text
+  win.addEventListener("pointerdown", (ev) => { beside = ev.target === win; });
+  win.addEventListener("click", (ev) => { if (beside && ev.target === win) win.close(); });
 }
-help.addEventListener("close", () => { if (!helpAsked()) return; if (history.state?.help) history.back(); else write(addressNow()); });
-help.addEventListener("click", (ev) => {
-  const link = ev.target.closest('a[href^="#help-"]'), example = ev.target.closest("[data-try]");
-  if (link && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey) { ev.preventDefault(); openHelp(link.hash.slice("#help-".length)); }
-  if (!example) return;
-  // An example takes the place of the help in the browser's history: Back brings back what was there before both.
-  const { view, open } = fromAddress(index, example.dataset.try);
-  visit(view, open); write(addressNow(), null); help.close();
-});
-/** Marks the part of the help that is being read. */
-function markPart() {
-  const at = help.scrollTop + help.clientHeight >= help.scrollHeight - 2 ? helpParts.at(-1) : (helpParts.findLast((part) => part.getBoundingClientRect().top < help.clientHeight / 3) ?? helpParts[0]);
-  for (const [part, a] of helpLinks) if (at.id === `help-${part}`) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+function openWindow(win) {
+  win.showModal();
+  const text = $(".w-text", win); text.scrollTop = 0;
+  if (text.scrollHeight > text.clientHeight) text.tabIndex = 0; else text.removeAttribute("tabindex"); // the keyboard can scroll it
 }
-help.addEventListener("scroll", markPart, { passive: true });
-/** The samples, names and numbers of the help come from the diagram itself, so that they stay true when it changes. */
-function fillHelp() {
-  if (help.filled) return; help.filled = true;
-  const line = (kind, extra) => { const type = typeOf(kind), e = { ...EDGE[type], ...extra }; return `<svg viewBox="0 0 64 14" aria-hidden="true"><line x1="3" y1="7" x2="${e.arrow ? 51 : 61}" y2="7" stroke="${e.color}" stroke-width="${e.thick ?? 2.6}" stroke-dasharray="${e.dash}" stroke-linecap="round"/>${e.arrow ? `<path d="M50,1.5 L62,7 L50,12.5 z" fill="${EDGE[type].color}"/>` : ""}</svg>`; };
-  const live = index.order.map((id) => byId.get(id)).filter((n) => !n.retired), codes = (list) => esc(andList(list.map((n) => n.exams.join(" and "))));
-  const sample = live.find((n) => n.prereqList?.length && n.badges?.length) ?? live.find((n) => n.badges?.length) ?? live[0];
-  const waiting = M.edges.filter((e) => e.unreviewed || e.levelSeed), where = [...new Set(waiting.map((e) => M.columns.find((c) => c.id === byId.get(e.from).col).name))];
-  const fills = {
-    certifications: esc(number(index.nodes.length, "certification")),
-    areas: esc(andList(index.values.area.map(({ name }) => name))),
-    types: M.rows.map((r) => `<div style="grid-template-columns: 120px minmax(0, 1fr)"><b style="color:${TIER_COLOR[r.id]}">${esc(r.name)}</b><p>${esc(r.tagline)}</p></div>`).join(""),
-    tile: `<div class="h-tile" style="--tier:${TIER_COLOR[sample.row]}" inert>${cardHTML(sample, false)}</div>`,
-    core: codes(live.filter((n) => n.core)),
-    cross: codes(live.filter((n) => n.cross)),
-    expert: esc(EXPERT_RULE),
-    gateways: esc(andList(live.filter((n) => n.core).map((n) => `${n.exams.join(" and ")} for ${M.columns.find((c) => c.id === n.col).name}`))),
-    least: PAGES.least,
-    unreviewed: waiting.length ? esc(`${number(waiting.length, "recommendation")} in ${andList(where)} ${waiting.length === 1 ? "has" : "have"} not been checked by somebody who knows these products yet. Their texts say so.`) : "",
-    date: longDate(M.generatedAt.slice(0, 10)),
-  };
-  for (const el of help.querySelectorAll("[data-fill]")) el.innerHTML = fills[el.dataset.fill];
-  for (const el of help.querySelectorAll("[data-line]")) el.innerHTML = { next: line("1"), later: line("3"), topic: line("topic", { thick: 6 }), first: line("1", DOTTED.first), soft: line("1", DOTTED.soft), ending: line("1", DOTTED.ending) }[el.dataset.line] ?? line(el.dataset.line);
-  for (const el of help.querySelectorAll("[data-level]")) { const { level } = el.dataset; el.prepend(make(line(level))); $("p", el).prepend(make(`<b>Level ${level}, ${esc(M.levels[level].name)}.</b>`), " "); }
-  for (const el of help.querySelectorAll("[data-status]")) el.innerHTML = el.dataset.status === "AVAILABLE" ? `<span class="st" style="background:#e6ebff">Available</span>` : statusTag(el.dataset.status);
-  for (const heading of help.querySelectorAll("h3")) heading.tabIndex = -1;
-}
-// The message at the start (welcome.html) opens every time, until the visitor has had enough of it. A new text opens again.
+$("#helpBtn").onclick = () => openWindow(help);
+// The message (welcome.html) opens every time, until the visitor has had enough of it. A new text opens again.
 const message = [...welcome.textContent.replace(/\s+/g, " ")].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) | 0, 7).toString(36);
-for (const button of welcome.querySelectorAll(".x, .btn")) button.onclick = () => welcome.close();
 welcome.addEventListener("close", () => { if ($("#welcomeSkip").checked) keep("welcome", message); });
-let besideIt = false; // a click next to the window closes it, but not one that began inside, such as while marking text
-welcome.addEventListener("pointerdown", (ev) => { besideIt = ev.target === welcome; });
-welcome.addEventListener("click", (ev) => { if (besideIt && ev.target === welcome) welcome.close(); });
 
 // ── the keyboard ──────────────────────────────────────────────────────────────────────────────
 addEventListener("keydown", (ev) => {
@@ -1394,7 +1316,7 @@ addEventListener("keydown", (ev) => {
     return;
   }
   if (typing) return;
-  const on = { "/": () => q.focus(), f: () => openFilters(!isOpen(filterSide), { byKey: true }), "?": () => openHelp(), 0: fit, "+": () => zoomMiddle(1.3), "=": () => zoomMiddle(1.3), "-": () => zoomMiddle(1 / 1.3), ArrowLeft: () => pan(80, 0), ArrowRight: () => pan(-80, 0), ArrowUp: () => pan(0, 80), ArrowDown: () => pan(0, -80) }[ev.key.length > 1 ? ev.key : ev.key.toLowerCase()];
+  const on = { "/": () => q.focus(), f: () => openFilters(!isOpen(filterSide), { byKey: true }), "?": () => openWindow(help), 0: fit, "+": () => zoomMiddle(1.3), "=": () => zoomMiddle(1.3), "-": () => zoomMiddle(1 / 1.3), ArrowLeft: () => pan(80, 0), ArrowRight: () => pan(-80, 0), ArrowUp: () => pan(0, 80), ArrowDown: () => pan(0, -80) }[ev.key.length > 1 ? ev.key : ev.key.toLowerCase()];
   if (!on || (ev.key.startsWith("Arrow") && (at?.closest(".side") || at?.type === "radio"))) return;
   ev.preventDefault(); on();
 });
@@ -1406,7 +1328,7 @@ stage.addEventListener("focusout", (ev) => { if (ev.target.closest(".node")) { s
 // ── the start ─────────────────────────────────────────────────────────────────────────────────
 $("#built").textContent = `Data of ${longDate(M.generatedAt.slice(0, 10))}`;
 if (kept("filters") === "open" && innerWidth >= ROOMY) setSide(filterSide, true);
-const overHelp = readAddress({ start: true });
+readAddress({ start: true });
 if (isOpen(filterSide)) drawFilters();
 onSize();
 const sizes = new ResizeObserver(onSize); sizes.observe(bar); sizes.observe(foot);
@@ -1414,13 +1336,10 @@ addEventListener("resize", onSize);
 addEventListener("popstate", () => {
   keepPlace();
   here = history.state?.step;
-  welcome.close(); // the message may link to a part of the help or to a view
+  help.close(); welcome.close(); // the message may link to a view
   readAddress();
 });
-if (!overHelp && kept("welcome") !== message) {
-  welcome.showModal();
-  const text = $(".w-text", welcome); if (text.scrollHeight > text.clientHeight) text.tabIndex = 0; // the keyboard can scroll it
-}
+if (kept("welcome") !== message) openWindow(welcome);
 })();
 </script>
 </body>

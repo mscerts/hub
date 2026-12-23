@@ -540,7 +540,13 @@ test("the page of the site is the diagram, with links that stay on the site", ()
     JSON.parse(read("src/data_files/public-routes.json")).paths,
   );
   const links = [...written.matchAll(/<a [^>]*href="([^"]*)"[^>]*>/g)];
-  assert.ok(links.length > 5);
+  const hrefs = links.map(([, href]) => href);
+  for (const route of [
+    "",
+    "certs/guide/roadmap/",
+    "certs/guide/certification-poster/",
+  ])
+    assert.ok(hrefs.includes(`/${route}`), `no link to /${route}`);
   for (const [tag, href] of links) {
     assert.doesNotMatch(href, /msfthub\.com/, tag);
     if (!href.startsWith("/")) continue;
@@ -551,76 +557,39 @@ test("the page of the site is the diagram, with links that stay on the site", ()
   assert.match(page, /href="https:\/\/msfthub\.com\/certs\/guide\/roadmap\/"/);
 });
 
-// ── the help and the message at the start ─────────────────────────────────────────────
+// ── the two windows: the controls and the message at the start ────────────────────────
 const all = (text, pattern) => [...text.matchAll(pattern)].map(([, x]) => x);
 
-test("the help explains every filter, line, level, status and badge", () => {
-  const part = help.match(/<section id="help-filters">[\s\S]*?<\/section>/)[0];
-  const explained = all(part, /<dt>(.*?)<\/dt>/g).flatMap((t) => t.split(", "));
-  const filters = [
-    ...all(template, /<span class="f-title">([^<$]+)<\/span>/g),
-    ...all(template, /\btitle: "([^"]+)"/g),
-    ...all(template, /\btoggle\([^{]*\{ name: "([^"]+)"/g),
-  ];
-  assert.ok(filters.length > 8, "the filters are written in another way now");
-  assert.deepEqual(explained.sort(), filters.sort());
+test("the help is one short window that names the controls and keys as they are", () => {
+  assert.match(help, /<h2 id="helpTitle">[^<]+<\/h2>/);
+  const words = help.replace(/<[^>]+>/g, " ").match(/[\w'’-]+/g).length;
+  assert.ok(words <= 120, `${words} words: the help is meant to be brief`);
 
-  const levels = all(help, /data-level="(\d)"/g);
-  const kinds = all(help, /data-line="(\w+)"/g);
-  assert.deepEqual(levels, Object.keys(today.levels));
-  for (const kind of LINE_KINDS)
-    assert.ok([...levels, ...kinds].includes(kind), `line ${kind}`);
-  assert.deepEqual(all(help, /data-status="([\w ]+)"/g), STATUSES);
-
-  const badges = new Set([
-    ...today.nodes.flatMap((n) => (n.badges ?? []).map(({ kind }) => kind)),
-    ...today.nodes.filter((n) => n.core).map(() => "core"),
-    ...today.nodes.filter((n) => n.cross).map(() => "cross"),
-  ]);
-  const shown = all(help, /class="c-pill (\w+)"/g);
-  for (const badge of badges) assert.ok(shown.includes(badge), badge);
-});
-
-test("the help names every part of the details", () => {
-  const parts = [
-    ...all(template, /\bpart\("([^"]+)"/g),
-    ...all(template, /`<h3>([\w ]+)<\/h3>\$/g),
-  ];
-  assert.ok(parts.length > 9, "the details are written in another way now");
-  for (const name of parts)
-    assert.ok(help.includes(`<b>${name}</b>`), `${name} is not explained`);
-});
-
-test("the help's list of contents, examples and samples all lead somewhere", () => {
-  const parts = [
-    ...help.matchAll(/<section id="help-(\w+)">\s*<h3>(.*?)<\/h3>/g),
-  ].map(([, id, title]) => [id, title]);
-  const links = (text) =>
-    [...text.matchAll(/<a href="#help-(\w+)">(.*?)<\/a>/g)].map(
-      ([, id, title]) => [id, title],
-    );
-  assert.deepEqual(links(help.match(/<nav[\s\S]*?<\/nav>/)[0]), parts);
-  for (const [id] of links(help))
-    assert.ok(
-      parts.some(([part]) => part === id),
-      `#help-${id}`,
-    );
-
-  const examples = [
-    ...all(help, /data-try="([^"]+)"/g),
-    ...all(help, /<code>#([^<]+)<\/code>/g),
-  ].map((text) => text.replace(/&amp;/g, "&"));
-  assert.ok(examples.length > 2);
-  for (const address of examples) {
-    const { view, open, unknown } = fromAddress(index, address);
-    assert.deepEqual(unknown, [], address);
-    assert.equal(toAddress(index, view, open), address);
-    assert.ok(shownBy(index, view).ids.size > 1, `${address} shows nothing`);
+  const rows = all(help, /<dt[^>]*>([^<]+)<\/dt>/g);
+  const buttons = all(template, /<button[^>]*>([\w ]+?) ?</g);
+  for (const name of ["Fit", "Filters", "Copy link"]) {
+    assert.ok(rows.includes(name), `the help does not name ${name}`);
+    assert.ok(buttons.includes(name), `there is no button ${name}`);
   }
 
-  const script = template.slice(template.indexOf("function fillHelp"));
-  for (const name of new Set(all(help, /data-fill="(\w+)"/g)))
-    assert.match(script, new RegExp(`^ {4}${name}: `, "m"), `fill ${name}`);
+  // Every key it names does something, and it leaves none out. (= is the + key without Shift, ? opens the help.)
+  const named = all(help, /<kbd>([^<]+)<\/kbd>/g).flatMap((k) => k.split(" "));
+  const arrows = { "←": "Left", "↑": "Up", "→": "Right", "↓": "Down" };
+  const keys = named.map((key) =>
+    key in arrows ? `Arrow${arrows[key]}` : key.replace("−", "-"),
+  );
+  const [, handled] = template.match(/const on = \{(.*?) \}\[/);
+  const known = all(handled, /(?:^|, | )("[^"]+"|\w+): \(\) =>|/g)
+    .concat(all(handled, /\b(0): fit/g))
+    .filter(Boolean)
+    .map((key) => key.replaceAll('"', ""));
+  assert.match(template, /ev\.key === "Escape"/);
+  assert.deepEqual(
+    keys.map((key) => key.toLowerCase()).sort(),
+    [...known.filter((key) => key !== "=" && key !== "?"), "Esc"]
+      .map((key) => key.toLowerCase())
+      .sort(),
+  );
 });
 
 test("the message at the start has a title and a text", () => {
