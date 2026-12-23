@@ -15,13 +15,13 @@
     "dev": "pnpm bundle && wrangler dev"
   },
   "dependencies": {
-    "hono": "^5.0.0"
+    "hono": "^5.0.3"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "5.20261207.1",
+    "@cloudflare/workers-types": "5.20261214.1",
     "gray-matter": "^4.0.3",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "wrangler": "^4.172.1"
+    "wrangler": "^4.174.0"
   }
 }
