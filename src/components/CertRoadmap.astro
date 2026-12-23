@@ -568,7 +568,7 @@ const notesOf = (
   }
   .roadmap[data-enhanced] .roadmap-bar:not([hidden]) {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.75rem;
     margin-bottom: 1.25rem;
     min-height: 2rem;
@@ -707,9 +707,11 @@ const notesOf = (
   }
   .roadmap .roadmap-trail {
     display: flex;
+    flex: 1;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem 0.5rem;
+    min-width: 0;
     font-size: 0.8125rem;
     color: var(--color-muted-foreground);
   }
@@ -717,9 +719,48 @@ const notesOf = (
     display: inline-flex;
     align-items: center;
   }
-  .roadmap .roadmap-trail .roadmap-trail-item + .roadmap-trail-item::before {
+  .roadmap .roadmap-trail .roadmap-trail-item:not(:last-child)::after {
     content: "\203A" / "";
-    margin-right: 0.5rem;
+    margin-left: 0.5rem;
+  }
+  /* Its first line is beside the Back button (below this width both are as high as a thumb needs). */
+  @media (min-width: 48rem) {
+    .roadmap .roadmap-trail {
+      padding: 0.25rem 0;
+    }
+  }
+  /* On a phone the trail is one line to swipe through, so that the question stays near the top. */
+  @media (max-width: 39.99rem) and (pointer: coarse) {
+    .roadmap .roadmap-trail {
+      flex-wrap: nowrap;
+      margin: -0.25rem -0.75rem;
+      padding: 0.25rem 0.75rem;
+      scroll-padding: 0 0.75rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 0.75rem calc(100% - 0.75rem),
+        transparent
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 0.75rem calc(100% - 0.75rem),
+        transparent
+      );
+    }
+    .roadmap .roadmap-trail::-webkit-scrollbar {
+      display: none;
+    }
+    .roadmap .roadmap-trail .roadmap-trail-item {
+      flex: none;
+    }
+    .roadmap .roadmap-trail .roadmap-trail-step {
+      white-space: nowrap;
+    }
   }
   .roadmap .roadmap-trail .roadmap-trail-step {
     padding: 0.125rem 0.375rem;
@@ -1769,6 +1810,10 @@ const notesOf = (
             return wrapper;
           }),
         );
+        // On a phone the trail is one line, longer than the screen: it opens at the last answer.
+        const first = bar.firstElementChild as HTMLElement | null;
+        const last = bar.lastElementChild as HTMLElement | null;
+        if (first && last) bar.scrollLeft = last.offsetLeft - first.offsetLeft;
       }
       const heading = panel.querySelector<HTMLElement>(".roadmap-heading");
       if (live)
