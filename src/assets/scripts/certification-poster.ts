@@ -2819,8 +2819,11 @@ function setUpPoster(root: HTMLElement) {
     const copy = scroller!.cloneNode(true) as HTMLElement;
     if (listed) root.classList.remove("show-poster");
     fit();
+    // The details of the tiles (each in a template) stay behind too: nothing opens them in a file.
     copy
-      .querySelectorAll("[hidden], .is-removed, [data-poster-links-paths]")
+      .querySelectorAll(
+        "[hidden], .is-removed, [data-poster-links-paths], template",
+      )
       .forEach((element) => element.remove());
     copy
       .querySelectorAll(".cert-draft-controls")
