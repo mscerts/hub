@@ -139,7 +139,9 @@ export function cardsFor({ docs, archive, blog }, now = new Date()) {
         ]);
       if (ids.has(`courses/${slug}`))
         pages.push(["Course", `/certs/courses/${slug}/`, "Study Guide Course"]);
-      pages.push(["Guide changes", changePath(code), "Study Guide Changes"]);
+      // a potential exam has no study guide, so no page of its changes
+      if (status !== "POTENTIAL")
+        pages.push(["Guide changes", changePath(code), "Study Guide Changes"]);
       for (const page of pages) {
         const [, url, section] = page;
         const name = data.examName;

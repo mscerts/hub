@@ -243,7 +243,7 @@ function loadRepo() {
     const dir = join(docsDir, area);
     if (!existsSync(dir)) continue;
     for (const file of readdirSync(dir)) {
-      if (!/^[A-Z]{2}-\d{3}\.mdx$/.test(file)) continue;
+      if (!/^[A-Z]{2}-\d{3,4}\.mdx$/.test(file)) continue;
       pages.set(
         `${area}/${file.slice(0, -".mdx".length)}`,
         readFileSync(join(dir, file), "utf8"),

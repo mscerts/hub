@@ -246,7 +246,7 @@ test("all content files use normalized URLs, canonical internal routes and ::: c
       }
 
       const isExamPage =
-        /^src\/content\/docs\/(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)\/[A-Z]{2,3}-\d{3}\.mdx$/.test(
+        /^src\/content\/docs\/(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)\/[A-Z]{2,3}-\d{3,4}\.mdx$/.test(
           rel,
         );
       const isActiveDocs = collection === "docs";
