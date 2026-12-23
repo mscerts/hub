@@ -1,0 +1,1425 @@
+---
+title: DP-1000 Study Guide Course
+description: "Follow a structured DP-1000 course organized by the skills of Microsoft's blueprint survey, with Microsoft Learn training and documentation."
+---
+import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+
+:::caution
+Microsoft has not confirmed this exam, so there is no study guide for it yet. This course follows the skills in the [blueprint survey](https://techcommunity.microsoft.com/discussions/skills-hub-discussions/developing-ai-applications-with-postgresql-on-azure-blueprint-survey-opportunity/4584612?WT.mc_id=studentamb_165290) that Microsoft published on December 22, 2026, when it said that it is considering the exam. The skills can still change, and the exam may never be released.
+:::
+
+:::note
+This course is a collection of Microsoft Learn modules and documentation pages, and of pages of the PostgreSQL manual, arranged by the skills in the survey. Each task of the survey links to the training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Tutorials and quickstarts are left out, and the exercises are inside the modules.
+
+The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos and the other resources for the exam are on the [DP-1000 Study Materials](/certs/azure/dp-1000/) page.
+:::
+
+## Audience profile
+
+As a PostgreSQL AI Developer, you design, develop, and implement AI-enabled PostgreSQL solutions on Azure for enterprise and AI-enabled applications.
+
+In this role, you work closely with stakeholders, including architects, developers, administrators, and engineers, to deliver secure, resilient, high-performance PostgreSQL solutions that support enterprise applications and AI-driven experiences.
+
+You should have experience developing PostgreSQL databases, including writing SQL and PL/pgSQL code, and optimizing queries. You should also be familiar with cloud database architecture, the VS Code PostgreSQL extension, AI-assisted development tools such as GitHub Copilot, and AI concepts and patterns such as embeddings, vectors, large language models (LLMs), and retrieval-augmented generation (RAG).
+
+### Your responsibilities include
+
+- Develop resilient, secure, scalable applications that use Azure HorizonDB and Azure Database for PostgreSQL Flexible Server
+- Develop and optimize database code and data access for structured and semi-structured data
+- Implement authorization, authentication, and data protection
+- Implement PostgreSQL AI application capabilities, including AI functions, AI pipelines, vector search, semantic search, hybrid search, knowledge graphs, retrieval-augmented generation (RAG), agents, and LLM capabilities into applications
+- Generate, refactor, and troubleshoot database code by using AI-assisted features
+
+## Develop PostgreSQL applications
+
+### Configure PostgreSQL environment
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Explore PostgreSQL architecture" href="https://learn.microsoft.com/training/modules/explore-postgresql-architecture?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Get started with Azure HorizonDB" href="https://learn.microsoft.com/training/modules/get-started-azure-horizondb?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="What Is Azure HorizonDB? - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/overview/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What Is Azure Database for PostgreSQL flexible server? - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Azure HorizonDB version policy - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/overview/version-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Server Concepts for Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/configure-maintain/concepts-servers?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Supported versions of PostgreSQL in Azure Database for PostgreSQL flexible server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/configure-maintain/concepts-supported-versions?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Specify configurations for PostgreSQL parameters and parameter groups
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Configure and manage Azure Database for PostgreSQL" href="https://learn.microsoft.com/training/modules/configure-manage-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Parameters in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/parameters/concepts-parameters?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Parameters in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/parameters/concepts-parameters?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set the Value of One or More Parameters in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/parameters/how-to-parameters-set-value?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Parameter groups in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/parameters/concepts-parameter-groups?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create and manage parameter groups in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/parameters/configure-parameter-groups-portal?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="List all parameters in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/parameters/how-to-parameters-list-all?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="List parameters with modified defaults in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/parameters/how-to-parameters-list-modified?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="List Read-Only Dynamic Parameters in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/parameters/how-to-parameters-list-read-only?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="List Read-Write Dynamic Parameters in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/parameters/how-to-parameters-list-read-write-dynamic?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="List Read-Write Static Parameters in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/parameters/how-to-parameters-list-read-write-static?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Revert All Parameters to their Default Values in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/parameters/how-to-parameters-revert-all-default?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Revert One Parameter to its Default in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/parameters/how-to-parameters-revert-one-default?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Restart PostgreSQL engine in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/configure-maintain/how-to-restart-server?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Intelligent Tuning in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/monitor/concepts-intelligent-tuning?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure Intelligent Tuning in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/monitor/how-to-configure-intelligent-tuning?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="List and filter parameters in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/parameters/how-to-parameters-list-and-filter?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Setting Parameters - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/config-setting.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Configure PostgreSQL extensions, including AI extensions
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="azure_ai Extension in Azure Database for PostgreSQL flexible server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extensions and modules in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/extensions/concepts-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Allow Extensions in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/extensions/how-to-allow-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create Extensions in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/extensions/how-to-create-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Load Libraries in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/extensions/how-to-load-libraries?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extensions and Modules in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/extensions/concepts-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Allow extensions in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/extensions/how-to-allow-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create Extensions in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/extensions/how-to-create-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Load libraries in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/extensions/how-to-load-libraries?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Considerations when Using Extensions and Modules in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/extensions/concepts-extensions-considerations?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="List of Extensions and Modules by Name in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/extensions/concepts-extensions-versions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Possible errors when managing extensions in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/extensions/errors-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Drop Extensions in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/extensions/how-to-drop-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Update Extensions in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/extensions/how-to-update-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="View installed extensions in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/extensions/how-to-view-installed-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Considerations with the Use of Extensions and Modules in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/extensions/concepts-extensions-considerations?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="List of Extensions and Modules by Name in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/extensions/concepts-extensions-versions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Possible Errors When Managing Extensions in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/extensions/errors-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Update Extensions in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/extensions/how-to-update-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="View Installed Extensions in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/extensions/how-to-view-installed-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Configure the VS Code PostgreSQL extension
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Develop PostgreSQL solutions in Visual Studio Code with the PostgreSQL extension and GitHub Copilot" href="https://learn.microsoft.com/training/modules/enhance-postgresql-development-github-copilot-visual-studio-code?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="What Is the PostgreSQL Extension for Visual Studio Code with Azure HorizonDB? - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/development/vs-code-extension/vs-code-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Connections and Identity - PostgreSQL extension for Visual Studio Code" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/connections?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="PostgreSQL Extension for Visual Studio Code - PostgreSQL extension for Visual Studio Code" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/postgresql-extension-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Settings Reference for the PostgreSQL Extension for Visual Studio Code - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/reference/settings?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Advanced Connection Options - PostgreSQL extension for Visual Studio Code" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/advanced-connection-options?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Azure Server Management - PostgreSQL extension for Visual Studio Code" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/azure-server-management?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Common Workflows - PostgreSQL extension for Visual Studio Code" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/common-workflows?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Copilot Integration - PostgreSQL extension for Visual Studio Code" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/copilot-integration?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create a PostgreSQL Server - PostgreSQL extension for Visual Studio Code" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/create-server?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Edit table data - PostgreSQL extension for Visual Studio Code" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/edit-table-data?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Object Explorer - PostgreSQL extension for Visual Studio Code" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/object-explorer?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use Psql in the Terminal - PostgreSQL extension for Visual Studio Code" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/postgresql-terminal?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Query editor and IntelliSense - PostgreSQL extension for Visual Studio Code" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/query-editor-intellisense?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Configure AI model integrations
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Use Azure Machine Learning for inferencing from Azure Database for PostgreSQL" href="https://learn.microsoft.com/training/modules/use-azure-machine-learning-inferencing-azure-database-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Integrate AI services to enrich your applications with intelligent features in Azure Database for PostgreSQL" href="https://learn.microsoft.com/training/modules/integrate-ai-services-enrich-azure-database-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Use Azure API Management with the azure_ai Extension in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/ai-api-management?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="AI Model Management in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/ai-model-management?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use Azure API Management with the azure_ai Extension in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-api-management?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Invoke Azure Machine Learning Models from Azure Database for PostgreSQL flexible server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-machine-learning?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Integrate Azure AI Capabilities - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/integration/how-to-integrate-azure-ai?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Enable Managed Identity for Foundry Tools with the Azure AI Extension for PostgreSQL - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-enable-managed-identity-azure-ai?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Migrate AI Functions to the ai Schema in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/migrate-ai-schema?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Implement PostgreSQL application data handling and schema changes
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Serialize and deserialize JSON using C# - .NET" href="https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Migrations Overview - EF Core" href="https://learn.microsoft.com/ef/core/managing-schemas/migrations?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Configure client mappings for JSONB application payloads, including client-side serialization and deserialization, application type mappings, and round-trip fidelity
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="How to handle overflow JSON or use JsonElement or JsonNode in System.Text.Json - .NET" href="https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/handle-overflow?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="How to serialize JSON in C# - .NET" href="https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/how-to?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Complex Types - EF Core" href="https://learn.microsoft.com/ef/core/modeling/complex-types?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Value Conversions - EF Core" href="https://learn.microsoft.com/ef/core/modeling/value-conversions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="How to write custom converters for JSON serialization - .NET" href="https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/converters-how-to?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Owned Entity Types - EF Core" href="https://learn.microsoft.com/ef/core/modeling/owned-entities?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Connection Libraries in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/connectivity/concepts-connection-libraries?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Connection Libraries in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/connectivity/concepts-connection-libraries?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use Vector Search with SQLAlchemy in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/vector-search-with-python?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Validate PostgreSQL application payloads against versioned schemas, including JSONB payloads and structured LLM outputs
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="JSON schema exporter - .NET" href="https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/extract-schema?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Handle unmapped members during deserialization - .NET" href="https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/missing-members?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Require properties for deserialization - .NET" href="https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/required-properties?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="How to use structured outputs with Azure OpenAI in Microsoft Foundry Models" href="https://learn.microsoft.com/azure/foundry/openai/how-to/structured-outputs?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="AI Functions in the azure_ai Extension (Preview) - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-ai-functions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="AI Functions in the azure_ai Extension in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/ai-functions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Producing Structured Outputs with agents - Microsoft Agent Framework" href="https://learn.microsoft.com/agent-framework/agents/structured-outputs?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="How to use JSON mode with Azure OpenAI in Microsoft Foundry Models" href="https://learn.microsoft.com/azure/foundry/openai/how-to/json-mode?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Validate PostgreSQL schema deployments for application compatibility and consistency
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Applying Migrations - EF Core" href="https://learn.microsoft.com/ef/core/managing-schemas/migrations/applying?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Azure Pipelines task - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/configure-maintain/azure-pipelines-deploy-database-task?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="ALTER TABLE - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-altertable.html" target="_blank"/>
+      <LinkCard title="Schema visualizer - PostgreSQL extension for Visual Studio Code" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/schema-visualizer?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Architecture strategies for safe deployment practices - Microsoft Azure Well-Architected Framework" href="https://learn.microsoft.com/azure/well-architected/operational-excellence/safe-deployments?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement rollback procedures for schema deployment
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Managing Migrations - EF Core" href="https://learn.microsoft.com/ef/core/managing-schemas/migrations/managing?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Migrations in Team Environments - EF Core" href="https://learn.microsoft.com/ef/core/managing-schemas/migrations/teams?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Perform On-Demand Backups in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/backup-restore/how-to-perform-backups?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Restore to Custom Restore Point in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/backup-restore/how-to-restore-custom-restore-point?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Pg restore - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/pg-restore?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Best Practices for pg_dump and pg_restore - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/how-to-pgdump-restore?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="ROLLBACK - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-rollback.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Implement database transaction controls
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Concurrency Control: Introduction - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/mvcc-intro.html" target="_blank"/>
+      <LinkCard title="Tutorial: Transactions - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/tutorial-transactions.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement concurrency controls, including version checks, affected-row checks, and handling conflicting updates
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Handling Concurrency Conflicts - EF Core" href="https://learn.microsoft.com/ef/core/saving/concurrency?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="ExecuteUpdate and ExecuteDelete - EF Core" href="https://learn.microsoft.com/ef/core/saving/execute-insert-update-delete?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Data Consistency Checks at the Application Level - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/applevel-consistency.html" target="_blank"/>
+      <LinkCard title="INSERT - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-insert.html" target="_blank"/>
+      <LinkCard title="MERGE - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-merge.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement transaction boundaries and isolation levels across PostgreSQL application operations
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Understand concurrency in PostgreSQL" href="https://learn.microsoft.com/training/modules/understand-concurrency-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Transactions - EF Core" href="https://learn.microsoft.com/ef/core/saving/transactions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="SET TRANSACTION - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-set-transaction.html" target="_blank"/>
+      <LinkCard title="Transaction Isolation - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/transaction-iso.html" target="_blank"/>
+      <LinkCard title="PL/pgSQL: Transaction Management - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/plpgsql-transactions.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement error handling for transactions
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Serialization Failure Handling - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/mvcc-serialization-failure-handling.html" target="_blank"/>
+      <LinkCard title="PL/pgSQL: Control Structures - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/plpgsql-control-structures.html" target="_blank"/>
+      <LinkCard title="PL/pgSQL: Errors and Messages - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html" target="_blank"/>
+      <LinkCard title="SAVEPOINT - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-savepoint.html" target="_blank"/>
+      <LinkCard title="PostgreSQL Error Codes - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/errcodes-appendix.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Design and implement PostgreSQL database objects
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Table Basics - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/ddl-basics.html" target="_blank"/>
+      <LinkCard title="Indexes: Introduction - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/indexes-intro.html" target="_blank"/>
+      <LinkCard title="PL/pgSQL: Overview - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/plpgsql-overview.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Design JSONB data models
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="JSON Types - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/datatype-json.html" target="_blank"/>
+      <LinkCard title="Generated Columns - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/ddl-generated-columns.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement schemas, including tables, relationships, constraints, keys, and data types
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Build and query with Azure Database for PostgreSQL" href="https://learn.microsoft.com/training/modules/build-query-azure-database-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Data Types - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/datatype.html" target="_blank"/>
+      <LinkCard title="Constraints - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/ddl-constraints.html" target="_blank"/>
+      <LinkCard title="Schemas - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/ddl-schemas.html" target="_blank"/>
+      <LinkCard title="CREATE TABLE - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-createtable.html" target="_blank"/>
+      <LinkCard title="Modifying Tables - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/ddl-alter.html" target="_blank"/>
+      <LinkCard title="Identity Columns - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/ddl-identity-columns.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement indexes
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Indexes on Expressions - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/indexes-expressional.html" target="_blank"/>
+      <LinkCard title="Multicolumn Indexes - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/indexes-multicolumn.html" target="_blank"/>
+      <LinkCard title="Partial Indexes - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/indexes-partial.html" target="_blank"/>
+      <LinkCard title="Index Types - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/indexes-types.html" target="_blank"/>
+      <LinkCard title="CREATE INDEX - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-createindex.html" target="_blank"/>
+      <LinkCard title="Index-Only Scans and Covering Indexes - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/indexes-index-only-scans.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement partition keys, boundaries and partition pruning in PostgreSQL application logic
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Enable and use pg_partman in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/configure-maintain/how-to-use-pg-partman?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Enable and Use pg_partman in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/configure-maintain/how-to-use-pg-partman?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Table Partitioning - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/ddl-partitioning.html" target="_blank"/>
+      <LinkCard title="Sharding Models - Elastic Clusters in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/elastic-clusters/concepts-elastic-clusters-sharding-models?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Table Types - Elastic Clusters in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/elastic-clusters/concepts-elastic-clusters-table-types?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Develop PostgreSQL functions, procedures, and triggers
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Procedures and functions in PostgreSQL" href="https://learn.microsoft.com/training/modules/procedures-functions-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="PL/pgSQL: Trigger Functions - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/plpgsql-trigger.html" target="_blank"/>
+      <LinkCard title="CREATE FUNCTION - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-createfunction.html" target="_blank"/>
+      <LinkCard title="CREATE PROCEDURE - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-createprocedure.html" target="_blank"/>
+      <LinkCard title="CREATE TRIGGER - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-createtrigger.html" target="_blank"/>
+      <LinkCard title="Overview of Trigger Behavior - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/trigger-definition.html" target="_blank"/>
+      <LinkCard title="Function Volatility Categories - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/xfunc-volatility.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement views and materialized views
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Materialized Views - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/rules-materializedviews.html" target="_blank"/>
+      <LinkCard title="CREATE MATERIALIZED VIEW - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-creatematerializedview.html" target="_blank"/>
+      <LinkCard title="CREATE VIEW - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-createview.html" target="_blank"/>
+      <LinkCard title="REFRESH MATERIALIZED VIEW - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Write advanced PostgreSQL code
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Queries: Overview - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/queries-overview.html" target="_blank"/>
+      <LinkCard title="Tutorial: Joins Between Tables - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/tutorial-join.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Write common table expressions, correlate queries, and joins
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Subquery Expressions - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/functions-subquery.html" target="_blank"/>
+      <LinkCard title="Table Expressions - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/queries-table-expressions.html" target="_blank"/>
+      <LinkCard title="WITH Queries (Common Table Expressions) - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/queries-with.html" target="_blank"/>
+      <LinkCard title="Controlling the Planner with Explicit JOIN Clauses - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/explicit-joins.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Write queries that include window functions
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Window Functions - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/functions-window.html" target="_blank"/>
+      <LinkCard title="Value Expressions - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-expressions.html" target="_blank"/>
+      <LinkCard title="Tutorial: Window Functions - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/tutorial-window.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Write queries that include JSONB operations
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="JSON Functions and Operators - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/functions-json.html" target="_blank"/>
+      <LinkCard title="Aggregate Functions - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/functions-aggregate.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Write queries that include regular expressions
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Pattern Matching - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/functions-matching.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Write queries that include fuzzy string matching
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="fuzzystrmatch - determine string similarities and distance - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/fuzzystrmatch.html" target="_blank"/>
+      <LinkCard title="pg_trgm - support for similarity of text using trigram matching - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/pgtrgm.html" target="_blank"/>
+      <LinkCard title="unaccent - a text search dictionary which removes diacritics - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/unaccent.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+## Secure PostgreSQL applications and data
+
+### Implement authentication for PostgreSQL applications
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Passwordless connections for Azure services" href="https://learn.microsoft.com/azure/developer/intro/passwordless-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Managed identities for Azure resources" href="https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Apps & service principals in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Configure authentication by using managed identities
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Connect with Managed Identity in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-connect-with-managed-identity?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="System Assigned Managed Identity in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-configure-managed-identities-system-assigned?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="User Assigned Managed Identity in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-configure-managed-identities-user-assigned?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="User-Assigned Managed Identities - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/security/security-user-assigned-managed-identities?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Managed Identities in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-managed-identity-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Integrate Azure Database for PostgreSQL with Service Connector" href="https://learn.microsoft.com/azure/service-connector/how-to-integrate-postgres?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Passwordless Connections for Azure Database for PostgreSQL - Java on Azure" href="https://learn.microsoft.com/azure/developer/java/spring-framework/migrate-postgresql-to-passwordless-connection?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Configure Microsoft Entra password authentication
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Acquire a token to call a web API using username and password (desktop app)" href="https://learn.microsoft.com/entra/identity-platform/scenario-desktop-acquire-token-username-password?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Entra Authentication in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-entra-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Configure Microsoft Entra integrated authentication
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Acquire a token to call a web API using integrated Windows authentication (desktop app)" href="https://learn.microsoft.com/entra/identity-platform/scenario-desktop-acquire-token-integrated-windows-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Entra authentication - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/security/security-microsoft-entra-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Configure Microsoft Entra Universal with MFA authentication
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configure Microsoft Entra authentication - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/security/security-microsoft-entra-how-to-configure?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use Microsoft Entra ID Authentication in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-entra-configure?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Acquire a token to call a web API interactively (desktop app)" href="https://learn.microsoft.com/entra/identity-platform/scenario-desktop-acquire-token-interactive?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Entra multifactor authentication overview" href="https://learn.microsoft.com/entra/identity/authentication/concept-mfa-howitworks?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Configure authentication by using Microsoft Entra service principals
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Manage Microsoft Entra Roles in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-manage-entra-users?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Register a Microsoft Entra app and create a service principal" href="https://learn.microsoft.com/entra/identity-platform/howto-create-service-principal-portal?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Rotate PostgreSQL application database credentials
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Reset Administrator Password in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-reset-admin-password?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create, update, or rotate Azure Key Vault secrets with JavaScript" href="https://learn.microsoft.com/azure/key-vault/secrets/javascript-developer-guide-set-update-rotate-secret?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Reset Administrator Password in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/security/security-reset-admin-password?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Understanding autorotation in Azure Key Vault" href="https://learn.microsoft.com/azure/key-vault/general/autorotation?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Safe Secrets Standard with Microsoft Entra ID and Azure Key Vault" href="https://learn.microsoft.com/security/zero-trust/sfi/safe-secrets-standard?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="SCRAM Auhtentication in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-connect-scram?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Password authentication failed for user - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/troubleshoot-password-authentication-failed-for-user?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Implement authorization for PostgreSQL applications
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Secure autonomous agentic AI systems" href="https://learn.microsoft.com/security/zero-trust/sfi/secure-agentic-systems?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Secure your Azure Database for PostgreSQL flexible server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Authentication vs. authorization" href="https://learn.microsoft.com/entra/identity-platform/authentication-vs-authorization?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement authorization filters in PostgreSQL vector retrieval queries
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Guidance for Using Azure Database for PostgreSQL in a Multitenant Solution - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/guide/multitenant/service/postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Design a Secure Multitenant RAG Inferencing Solution - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/secure-multitenant-rag?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Validate agent-generated SQL code against application access policies
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="SQL MCP Server overview - SQL MCP Server" href="https://learn.microsoft.com/azure/data-api-builder/mcp/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="System Information Functions and Operators - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/functions-info.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Restrict AI agent access to PostgreSQL tools and operations
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Introduction to Microsoft Foundry Agent Service security controls" href="https://learn.microsoft.com/training/modules/intro-ai-agent-service-security-controls?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Controlling tool availability - Microsoft Agent Framework" href="https://learn.microsoft.com/agent-framework/agents/tools/controlling-tool-availability?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Using function tools with human in the loop approvals - Microsoft Agent Framework" href="https://learn.microsoft.com/agent-framework/agents/tools/tool-approval?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Least privilege for AI agents with Microsoft Entra Agent ID" href="https://learn.microsoft.com/security/zero-trust/sfi/least-privilege-for-ai-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Govern agent access to data in Azure Database for PostgreSQL flexible server" href="https://learn.microsoft.com/entra/agent-id/govern-agent-access-azure-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Govern MCP Tools by Using a Gateway - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/how-to/tools/governance?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Tool best practices for Microsoft Foundry Agent Service - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/concepts/tool-best-practice?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Agent identity concepts in Microsoft Foundry - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement read-only PostgreSQL sessions for autonomous agents
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Agent Mode - PostgreSQL extension for Visual Studio Code" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/copilot/agent-mode?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Client Connection Defaults - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/runtime-config-client.html" target="_blank"/>
+      <LinkCard title="ALTER ROLE - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-alterrole.html" target="_blank"/>
+      <LinkCard title="ALTER DATABASE - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-alterdatabase.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Identify and resolve security vulnerabilities in PostgreSQL code
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="SQL Queries - EF Core" href="https://learn.microsoft.com/ef/core/querying/sql-queries?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Audit Logging in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-audit?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Audit Logging for Microsoft Entra ID Principals in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-audit-entra?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Defender for Cloud in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-defender-for-cloud?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Function Security - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/perm-functions.html" target="_blank"/>
+      <LinkCard title="PL/pgSQL: Basic Statements - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/plpgsql-statements.html" target="_blank"/>
+      <LinkCard title="Azure security baseline for Azure Database for PostgreSQL - Flexible Server" href="https://learn.microsoft.com/security/benchmark/azure/baselines/azure-database-for-postgresql-flexible-server-security-baseline?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Run parameterized queries - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/parameterized-queries?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Implement data protection in PostgreSQL applications
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Fundamentals of AI security" href="https://learn.microsoft.com/training/modules/fundamentals-ai-security?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Data Encryption at Rest in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-data-encryption?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Database Roles - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/database-roles.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement row-level security (RLS)
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Row Security Policies - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" target="_blank"/>
+      <LinkCard title="CREATE POLICY - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-createpolicy.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement protection for columns, including pgcrypto and column-level security
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Privileges - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/ddl-priv.html" target="_blank"/>
+      <LinkCard title="Encryption Options - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/encryption-options.html" target="_blank"/>
+      <LinkCard title="pgcrypto - cryptographic functions - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/pgcrypto.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Create and manage roles for PostgreSQL applications, including role privileges and memberships
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Secure Azure Database for PostgreSQL" href="https://learn.microsoft.com/training/modules/secure-azure-database-for-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Access Management in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-access-control?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage Users in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-manage-database-users?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Access Management in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/security/security-access-control?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage User in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/security/security-manage-database-users?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Role Attributes - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/role-attributes.html" target="_blank"/>
+      <LinkCard title="Role Membership - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/role-membership.html" target="_blank"/>
+      <LinkCard title="GRANT - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-grant.html" target="_blank"/>
+      <LinkCard title="Predefined Roles - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/predefined-roles.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement prompt-injection defenses for PostgreSQL retrieval content
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Design advanced prompting strategies for production AI agents" href="https://learn.microsoft.com/training/modules/aaai-design-advanced-prompt-production-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Defend against indirect prompt injection attacks" href="https://learn.microsoft.com/security/zero-trust/sfi/defend-indirect-prompt-injection?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Prompt Shields in Azure AI Content Safety - Azure AI services" href="https://learn.microsoft.com/azure/ai-services/content-safety/concepts/jailbreak-detection?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Prompt Shields in Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/openai/concepts/content-filter-prompt-shields?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Guardrails and controls overview in Microsoft Foundry - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/guardrails/guardrails-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="MCSB v2 AI Security controls" href="https://learn.microsoft.com/security/benchmark/azure/mcsb-v2-artificial-intelligence-security?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement data masking in PostgreSQL
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Secure your Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/security/security-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Rules and Privileges - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/rules-privileges.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+## Implement PostgreSQL AI application capabilities
+
+### Implement embedding and AI pipelines
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Get started with generative AI in Azure Database for PostgreSQL" href="https://learn.microsoft.com/training/modules/get-started-generative-ai-azure-database-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="How Embeddings Extend Your AI Model's Reach - .NET" href="https://learn.microsoft.com/dotnet/ai/conceptual/embeddings?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Develop a RAG Solution on Azure - Generate Embeddings Phase - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-generate-embeddings?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Generative AI - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Overview of AI Capabilities in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/ai-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Design PostgreSQL schemas for embeddings and associated application metadata
+
+:::note
+The Microsoft Learn module "Implement vector search with Azure Database for PostgreSQL" also covers this task. It is listed once, under [Manage PostgreSQL application embeddings, including generation, persistence, and automated refreshes](#manage-postgresql-application-embeddings-including-generation-persistence-and-automated-refreshes).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Vector Stores in Azure Database for PostgreSQL flexible server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-vector-databases?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Develop a RAG Solution on Azure - Chunk Enrichment Phase - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-enrichment-phase?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Vector Search in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/extensions/how-to-use-pgvector?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement document chunking in PostgreSQL ingestion pipelines
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Develop a RAG Solution on Azure - Chunking Phase - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-chunking-phase?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Data Preparation for AI App and Agent Development in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/ai-data-preparation?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Develop a RAG Solution on Azure - Preparation Phase - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-preparation-phase?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Configure embedding request batching in PostgreSQL ingestion pipelines
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Generate Vector Embeddings Using ai.embed() in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/generate-vector-embeddings?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Generate embeddings with Azure OpenAI" href="https://learn.microsoft.com/azure/foundry/openai/how-to/embeddings?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement embedding generation failure handling in PostgreSQL ingestion pipelines
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Generate Vector Embeddings with Azure OpenAI - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-openai?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage Azure OpenAI in Microsoft Foundry Models quota - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/openai/how-to/quota?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Orchestrate durable PostgreSQL embedding pipeline execution
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Durable Functions in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/development/durable-functions?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Manage PostgreSQL application embeddings, including generation, persistence, and automated refreshes
+
+:::note
+These Microsoft Learn documentation pages also cover this task. Each is listed once, under the task named:
+
+- "Generate Vector Embeddings Using ai.embed() in Azure HorizonDB - Azure HorizonDB": under [Configure embedding request batching in PostgreSQL ingestion pipelines](#configure-embedding-request-batching-in-postgresql-ingestion-pipelines)
+- "Implement AI Pipelines in Azure HorizonDB - Azure HorizonDB": under [Implement AI pipelines, including extraction, summarization, and knowledge graph creation](#implement-ai-pipelines-including-extraction-summarization-and-knowledge-graph-creation)
+:::
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Enable semantic search in Azure Database for PostgreSQL" href="https://learn.microsoft.com/training/modules/enable-semantic-search-azure-database-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Implement vector search with Azure Database for PostgreSQL" href="https://learn.microsoft.com/training/modules/implement-vector-search-azure-database-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement AI pipelines, including extraction, summarization, and knowledge graph creation
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Summarize data with Foundry Tools and Azure database for PostgreSQL" href="https://learn.microsoft.com/training/modules/summarize-data-azure-ai-services-azure-database-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Extract insights using Azure Language and Azure Database for PostgreSQL" href="https://learn.microsoft.com/training/modules/extract-insights-using-azure-ai-language-azure-database-postgresq?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Perform sentiment analysis and opinion mining with Azure Database for PostgreSQL" href="https://learn.microsoft.com/training/modules/perform-sentiment-analysis-opinion-mining-azure-database-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Translate Text with Azure Translator and Azure Database for PostgreSQL" href="https://learn.microsoft.com/training/modules/translate-text-azure-ai-translator-azure-database-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Integrate Azure Language in Foundry Tools Services with Azure Database for PostgreSQL flexible server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-cognitive?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Build a knowledge graph with AI Pipelines - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/graph/build-knowledge-graph-ai-pipelines?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Knowledge graph construction with AI Pipelines - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/graph/knowledge-graph-ai-pipelines?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Implement AI Pipelines in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Implement PostgreSQL full-text, vector, and hybrid search
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Vector databases for .NET AI apps - .NET" href="https://learn.microsoft.com/dotnet/ai/vector-stores/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Full Text Search: Introduction - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/textsearch-intro.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Select vector, full-text, or hybrid search based on query needs
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Retrieval Foundations - Vector, Full-Text, and Hybrid Search in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/ai-search-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Develop a RAG Solution on Azure - Information-Retrieval Phase - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-information-retrieval?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Select and apply distance operators for PostgreSQL vector similarity queries
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Implement Vector Search in Azure HorizonDB Using the Pgvector Extension - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/vector-search-pgvector?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Evaluate and optimize PostgreSQL vector search retrieval
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Optimize vector search in Azure Database for PostgreSQL" href="https://learn.microsoft.com/training/modules/optimize-vector-search-azure-database-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Optimize Performance when Using pgvector in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/extensions/how-to-optimize-performance-pgvector?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Enable and Use DiskANN in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/extensions/how-to-use-pgdiskann?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Optimize Performance When Using Pgvector in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/optimize-pgvector-performance?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Scalable Vector Indexing with DiskANN in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Retrieval-Augmented Generation (RAG) Evaluators for Generative AI" href="https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/rag-evaluators?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Choose the Right Vector Index for Your Workload in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/vector-index-selection-guide?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Develop a RAG Solution on Azure - Large Language Model End-to-End Evaluation Phase - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Configure full-text search, including text search configurations
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Full-text search with pg_textsearch in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/full-text-search?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Full Text Search: Configuration Example - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/textsearch-configuration.html" target="_blank"/>
+      <LinkCard title="Full Text Search: Controlling Text Search - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/textsearch-controls.html" target="_blank"/>
+      <LinkCard title="Full Text Search: Dictionaries - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/textsearch-dictionaries.html" target="_blank"/>
+      <LinkCard title="Full Text Search: Preferred Index Types for Text Search - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/textsearch-indexes.html" target="_blank"/>
+      <LinkCard title="Full Text Search: Tables and Indexes - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/textsearch-tables.html" target="_blank"/>
+      <LinkCard title="Full Text Search: Parsers - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/textsearch-parsers.html" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement hybrid search over PostgreSQL text and vector data
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="AI Search with ai.search in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/ai-search?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Hybrid Search in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/hybrid-search?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Integrate reranking into PostgreSQL application retrieval pipelines
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Semantic Reranking with the Rank() Function in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/semantic-rank-function?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Implement PostgreSQL-backed RAG workflows
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Introduction to retrieval-augmented generation concepts" href="https://learn.microsoft.com/training/modules/rag-fundamentals?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Design and Develop a RAG Solution on Azure - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Build RAG context from authorized PostgreSQL search results, including deduplication, token accounting, prioritization, truncation, and token reservations
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Build RAG applications with Azure Database for PostgreSQL" href="https://learn.microsoft.com/training/modules/build-rag-applications-azure-database-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Understanding tokens - .NET" href="https://learn.microsoft.com/dotnet/ai/conceptual/understanding-tokens?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use Microsoft.ML.Tokenizers for text tokenization - .NET" href="https://learn.microsoft.com/dotnet/ai/how-to/use-tokenizers?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Develop a RAG Solution on Azure - Prompt Engineering - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-prompt-engineering?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Compaction - Microsoft Agent Framework" href="https://learn.microsoft.com/agent-framework/concepts/agents/conversations/compaction?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement citations for PostgreSQL-backed RAG application responses
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="RAG - Microsoft Agent Framework" href="https://learn.microsoft.com/agent-framework/agents/rag?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Retrieval augmented generation (RAG) and indexes in Microsoft Foundry - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/concepts/retrieval-augmented-generation?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Deploy versioned RAG retrieval configurations
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Snapshots in Azure App Configuration" href="https://learn.microsoft.com/azure/azure-app-configuration/concept-snapshots?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Azure App Configuration support for AI Configuration" href="https://learn.microsoft.com/azure/azure-app-configuration/concept-ai-configuration?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="How to manage and use snapshots in Azure App Configuration" href="https://learn.microsoft.com/azure/azure-app-configuration/howto-create-snapshots?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Snapshot references in Azure App Configuration" href="https://learn.microsoft.com/azure/azure-app-configuration/concept-snapshot-references?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement graph-based retrieval in PostgreSQL, including graph construction and traversal
+
+:::note
+The Microsoft Learn module "Build RAG applications with Azure Database for PostgreSQL" also covers this task. It is listed once, under [Build RAG context from authorized PostgreSQL search results, including deduplication, token accounting, prioritization, truncation, and token reservations](#build-rag-context-from-authorized-postgresql-search-results-including-deduplication-token-accounting-prioritization-truncation-and-token-reservations).
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Graph Database Capabilities with Apache AGE Extension - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/graph/age-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Apache AGE performance best practices in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/graph/age-performance?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Apache AGE Extension - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-age-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Apache AGE Performance Best Practices - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-age-performance?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Integrate PostgreSQL-backed agents and LLM workflows
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="From LLMs to Agents - Microsoft Agent Framework" href="https://learn.microsoft.com/agent-framework/journey/from-llms-to-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Agent Framework documentation" href="https://learn.microsoft.com/agent-framework/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What is Microsoft Foundry Agent Service? - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Integrate PostgreSQL vector retrieval into agent tools
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Build and extend AI agents with Microsoft Foundry" href="https://learn.microsoft.com/training/modules/build-extend-ai-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Using function tools with an agent - Microsoft Agent Framework" href="https://learn.microsoft.com/agent-framework/agents/tools/function-tools?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Vector store integrations - Microsoft Agent Framework" href="https://learn.microsoft.com/agent-framework/integrations/by-component/vector-stores?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="AI Agents in Azure Database for PostgreSQL flexible server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Build AI Agents with Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/ai-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Integrate PostgreSQL with LLM orchestration frameworks, including Microsoft Agent Framework
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Build enterprise AI agents with Java and Spring" href="https://learn.microsoft.com/training/modules/build-enterprise-ai-agents-with-java-spring?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Develop an AI agent with Microsoft Agent Framework" href="https://learn.microsoft.com/training/modules/develop-ai-agent-with-semantic-kernel?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Using the Semantic Kernel Postgres Vector Store connector (Preview)" href="https://learn.microsoft.com/semantic-kernel/concepts/vector-store-connectors/out-of-the-box-connectors/postgres-connector?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Generative AI Frameworks and Azure Database for PostgreSQL flexible server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-frameworks?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="AI Frameworks for Building Apps and Agents with Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/ai-frameworks?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use LangChain with Azure Database for PostgreSQL flexible server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-develop-with-langchain?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Develop AI Apps with LangChain in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/develop-with-langchain?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Storage - Microsoft Agent Framework" href="https://learn.microsoft.com/agent-framework/concepts/agents/conversations/storage?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Integrate PostgreSQL with Microsoft GraphRAG
+
+:::note
+The Microsoft Learn module "Build RAG applications with Azure Database for PostgreSQL" also covers this task. It is listed once, under [Build RAG context from authorized PostgreSQL search results, including deduplication, token accounting, prioritization, truncation, and token reservations](#build-rag-context-from-authorized-postgresql-search-results-including-deduplication-token-accounting-prioritization-truncation-and-token-reservations) in the skill group Implement PostgreSQL-backed RAG workflows.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Graph-Augmented RAG Patterns in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/ai/graph-rag?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Integrate PostgreSQL with Microsoft Foundry Agent Service
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Implement generative AI agents with Azure Database for PostgreSQL" href="https://learn.microsoft.com/training/modules/implement-generative-ai-agents-azure-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Connect Azure Database for PostgreSQL flexible server to Microsoft Foundry Using MCP - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-foundry-integration?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use function calling with Microsoft Foundry agents - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/how-to/tools/function-calling?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Build with runtime components in Foundry Agent Service - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/concepts/runtime-components?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Integrate AI agents with PostgreSQL through Model Context Protocol (MCP)
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Integrate MCP Tools with Azure AI Agents" href="https://learn.microsoft.com/training/modules/connect-agent-to-mcp-tools?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Using MCP Tools - Microsoft Agent Framework" href="https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Connect agents to MCP server endpoints - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Azure MCP Server Tools for Azure Database for PostgreSQL - Azure MCP Server" href="https://learn.microsoft.com/azure/developer/azure-mcp-server/tools/azure-database-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="MCP Server - PostgreSQL extension for Visual Studio Code" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/mcp-server?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Hosted MCP Tools - Microsoft Agent Framework" href="https://learn.microsoft.com/agent-framework/agents/tools/hosted-mcp-tools?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set up MCP server authentication - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/how-to/mcp-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+## Configure, integrate, and optimize PostgreSQL environments on Azure
+
+### Configure database connections
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Understand client-server communication in PostgreSQL" href="https://learn.microsoft.com/training/modules/understand-client-server-communication-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Configure and validate PostgreSQL application connection pooling
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Connection Pooling Strategy Using PgBouncer in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/connectivity/concepts-connection-pooling-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="PgBouncer in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/connectivity/concepts-pgbouncer?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Limits in Azure Database for PostgreSQL flexible server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/configure-maintain/concepts-limits?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Troubleshoot connections - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/how-to-troubleshoot-common-connection-issues?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Route read-only application workloads to supported PostgreSQL endpoints
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Virtual Endpoints in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/read-replica/concepts-read-replicas-virtual-endpoints?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create Virtual Endpoints in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/read-replica/how-to-create-virtual-endpoints?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Read replicas in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/read-replica/concepts-read-replicas?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Compute Nodes in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/configure-maintain/concepts-compute-replicas?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Connection Endpoints - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/connectivity/concepts-connection-endpoints?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Database Connection Control Functions - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/libpq-connect.html" target="_blank"/>
+      <LinkCard title="Show Virtual Endpoints in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/read-replica/how-to-show-virtual-endpoints?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Update virtual endpoints in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/read-replica/how-to-update-virtual-endpoints?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create a Read Replica in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/read-replica/how-to-create-read-replica?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Canceling statement due to conflict with recovery - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/troubleshoot-canceling-statement-due-to-conflict-with-recovery?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Add or remove a reader node in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/configure-maintain/how-to-add-remove-replica?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement retry policies for transient connection failures
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Connection Resiliency - EF Core" href="https://learn.microsoft.com/ef/core/miscellaneous/connection-resiliency?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Retry Pattern - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/patterns/retry?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Transient Fault Handling - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/best-practices/transient-faults?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Handle Transient Connectivity Errors - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/concepts-connectivity?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Circuit Breaker Pattern - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/patterns/circuit-breaker?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="High Availability in Azure Database for PostgreSQL flexible server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/high-availability/concepts-high-availability?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Configure TLS certificate validation in PostgreSQL application connections
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configure TLS Connection in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-tls-how-to-connect?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Transport Layer Security (TLS) in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-tls?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure TLS Connection in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/security/security-tls-how-to-connect?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Transport Layer Security (TLS) in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/security/security-tls?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="SSL Support - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/libpq-ssl.html" target="_blank"/>
+      <LinkCard title="Troubleshoot TLS Connection Failures in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-tls-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Update Application Client Certificates in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/security/security-update-trusted-root-java?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Validate the Client Configuration and Troubleshoot Connection Failures in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/security/security-tls-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Implement PostgreSQL APIs and event-driven integrations
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Understand write-ahead logging" href="https://learn.microsoft.com/training/modules/understand-write-ahead-logging?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Logical Decoding Concepts - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/logicaldecoding-explanation.html" target="_blank"/>
+      <LinkCard title="What is Data API builder? - Azure Databases" href="https://learn.microsoft.com/azure/data-api-builder/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Implement PostgreSQL APIs by using Data API builder REST and GraphQL endpoints
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="How to call GraphQL endpoints - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/graphql/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="How to call REST endpoints - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/rest/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Database views in the REST API - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/rest/views?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Entity relationships - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/graphql/relationships?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Database views in the GraphQL API - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/graphql/views?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configuration schema - Data source section - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/configuration/data-source?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configuration schema - Entities section - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/configuration/entities?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configuration schema - Runtime section - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/configuration/runtime?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Feature availability - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/feature-availability?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="PostgreSQL troubleshooting - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/troubleshooting/postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use Health Checks and the Health Endpoint - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/monitor/health-checks?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Data API builder CLI reference - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configuration best practices - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/config/best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use @env function in configuration - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/config/env-function?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Authentication overview - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/security/authenticate-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Authorization overview - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/security/authorization-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure database policies for row-level filtering - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/security/database-policies?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Database-specific features reference - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/reference-database-specific-features?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Track and consume PostgreSQL data changes for event-driven integrations
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Add PostgreSQL Database CDC source to an eventstream - Microsoft Fabric" href="https://learn.microsoft.com/fabric/real-time-intelligence/event-streams/add-source-postgresql-database-change-data-capture?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Change Data Capture for Elastic Clusters (Preview) - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/elastic-clusters/how-to-change-data-capture?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Integrate Apache Kafka Connect on Azure Event Hubs with Debezium for Change Data Capture" href="https://learn.microsoft.com/azure/event-hubs/event-hubs-kafka-connect-debezium?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Logical replication and logical decoding - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/configure-maintain/concepts-logical?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Logical Replication - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/logical-replication.html" target="_blank"/>
+      <LinkCard title="NOTIFY - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/sql-notify.html" target="_blank"/>
+      <LinkCard title="PostgreSQL Database CDC Source in Fabric Real-Time Hub" href="https://learn.microsoft.com/fabric/real-time-hub/add-source-postgresql-database-cdc?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Azure Database for PostgreSQL flexible server mirroring in Microsoft Fabric - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/integration/concepts-fabric-mirroring?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="DeltaFlow output transformation (preview) - Microsoft Fabric" href="https://learn.microsoft.com/fabric/real-time-intelligence/event-streams/delta-flow-output-transformation?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+### Analyze and optimize database performance
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Plan Azure Database for PostgreSQL flexible server Deployments for Operational Performance - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/compute-storage/concepts-optimal-performance?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Monitor Using Metrics and Logs in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/monitor/concepts-monitoring?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Architecture Best Practices for Azure Database for PostgreSQL - Microsoft Azure Well-Architected Framework" href="https://learn.microsoft.com/azure/well-architected/service-guides/postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Analyze database errors and workload failures
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Logs in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/monitor/concepts-logging?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure and Access Logs in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/monitor/how-to-configure-and-access-logs?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Troubleshooting Guides - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/concepts-troubleshooting-guides?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Troubleshooting Guides - Azure Portal - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/how-to-troubleshooting-guides?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Logs in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/monitor/concepts-logging?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="How to configure and access logs in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/monitor/how-to-configure-and-access-logs?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use Azure Monitor Workbooks in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/monitor/concepts-workbooks?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure Alerts on Metrics in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/monitor/how-to-alert-on-metrics?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Download PostgreSQL and Upgrade Logs in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/monitor/how-to-configure-server-logs?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Visualize PostgreSQL Metrics and Logs with Dashboards with Grafana in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/monitor/how-to-use-dashboards-with-grafana?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Monitor metrics in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/monitor/concepts-monitoring?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Server Dashboard - PostgreSQL extension for Visual Studio Code" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/server-dashboard?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Evaluate query performance by using query execution plans, PostgreSQL system catalogs, statistics views, Query Store, and Query Performance Insight
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Tune queries in Azure Database for PostgreSQL" href="https://learn.microsoft.com/training/modules/tune-queries-azure-database-for-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use system catalogs and system views in PostgreSQL" href="https://learn.microsoft.com/training/modules/use-system-catalogs-system-views-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Understand PostgreSQL query processing" href="https://learn.microsoft.com/training/modules/understand-postgresql-query-process?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Query Performance Insight in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/monitor/concepts-query-performance-insight?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Query Plan Visualizer - PostgreSQL extension for Visual Studio Code" href="https://learn.microsoft.com/azure/postgresql/development/vs-code-extension/query-plan-visualizer?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Query Store in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/monitor/concepts-query-store?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Identify Slow Running Query - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/how-to-identify-slow-queries?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Query Store in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/monitor/concepts-query-store?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="The Cumulative Statistics System - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/monitoring-stats.html" target="_blank"/>
+      <LinkCard title="pg_stat_statements - track statistics of SQL planning and execution - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/pgstatstatements.html" target="_blank"/>
+      <LinkCard title="Using EXPLAIN - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/using-explain.html" target="_blank"/>
+      <LinkCard title="Best Practices for Query Store in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/monitor/concepts-query-store-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Usage Scenarios for Query Store in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/monitor/concepts-query-store-scenarios?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Optimize query stats collection - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/how-to-optimize-query-stats-collection?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Best Practices for Query Store in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/monitor/concepts-query-store-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Usage Scenarios for Query Store in Azure HorizonDB - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/monitor/concepts-query-store-scenarios?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Identify and resolve query performance issues, including blocking and deadlocks
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Optimize vacuum in Azure Database for PostgreSQL" href="https://learn.microsoft.com/training/modules/optimize-vacuum-azure-database-for-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="High CPU utilization - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/how-to-high-cpu-utilization?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="High IOPS utilization - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/how-to-high-io-utilization?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="High memory utilization - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/how-to-high-memory-utilization?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Troubleshooting Guides - High CPU Utilization - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/troubleshoot-high-cpu?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Troubleshooting Guides - High IOPS Utilization - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/troubleshoot-high-iops?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Troubleshooting Guides - High Memory Utilization - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/troubleshoot-high-memory?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Troubleshooting Guides - High Temporary File Utilization - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/troubleshoot-high-temporary-files?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Explicit Locking - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/explicit-locking.html" target="_blank"/>
+      <LinkCard title="pg_locks - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/view-pg-locks.html" target="_blank"/>
+      <LinkCard title="Monitor and Tune Autovacuum - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/troubleshoot/how-to-autovacuum-monitor-tune?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Prevent and Resolve Transaction ID Wraparound - Azure HorizonDB" href="https://learn.microsoft.com/azure/horizondb/troubleshoot/how-to-prevent-resolve-wraparound?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Autovacuum Tuning - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/how-to-autovacuum-tuning?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Troubleshooting Guides - Autovacuum and Wraparound - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/troubleshoot-autovacuum-blockers?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Troubleshooting Guides - Monitor Autovacuum - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/troubleshoot-autovacuum-monitoring?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Identify and resolve index performance issues
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Autonomous Tuning in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/monitor/concepts-autonomous-tuning?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure Autonomous Tuning in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/monitor/how-to-configure-autonomous-tuning?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use Autonomous Tuning Recommendations in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/monitor/how-to-get-apply-recommendations-from-autonomous-tuning?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Examining Index Usage - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/indexes-examine.html" target="_blank"/>
+      <LinkCard title="Routine Reindexing - PostgreSQL documentation" href="https://www.postgresql.org/docs/current/routine-reindex.html" target="_blank"/>
+      <LinkCard title="Optimize by using pg_repack - Azure Database for PostgreSQL" href="https://learn.microsoft.com/azure/postgresql/troubleshoot/how-to-perform-fullvacuum-pg-repack?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
