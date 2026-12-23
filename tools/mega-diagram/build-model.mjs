@@ -11,8 +11,8 @@ const ROOT = path.resolve(import.meta.dirname, "..", "..");
 process.chdir(ROOT); // some of the hub's modules read their data relative to the working directory
 const HERE = import.meta.dirname;
 
-// descriptions.json: the thorough, hand-written description of a certification (from its study guide: the audience
-// profile and the tasks, not the task group names). It replaces the short "is about" sentence on the card.
+// descriptions.json: the thorough, hand-written description of a certification (from the skills in its study
+// guide, not from its title or its audience profile). It replaces the short "is about" sentence on the card.
 const DESCRIPTIONS_PATH = path.join(HERE, "descriptions.json");
 const DESCRIPTIONS = fs.existsSync(DESCRIPTIONS_PATH)
   ? (JSON.parse(fs.readFileSync(DESCRIPTIONS_PATH, "utf8")).descriptions ?? {})
