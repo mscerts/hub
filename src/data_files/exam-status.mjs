@@ -8,7 +8,7 @@ export const examStatuses = {
     "AZ-801": { text: "RETIRED", variant: "note" },
     "AZ-802": { text: "NEW", variant: "success", since: "2026-09-24" },
     "DP-800": { text: "NEW", variant: "success", since: "2026-09-24" },
-    "DP-1000": { text: "POTENTIAL", variant: "note" },
+    "DP-1000": { text: "POTENTIAL", variant: "note", since: "2026-12-22" },
   },
   github: {
     "GH-600": { text: "NEW", variant: "success", since: "2026-09-24" },
@@ -40,8 +40,9 @@ export const examStatuses = {
 // UTC); the tracker entry stays as history.
 //
 // POTENTIAL is an exam Microsoft says it is considering and has not confirmed
-// ("Potential Exam Treatment" in AGENTS.md). UPCOMING is only for an exam that
-// Microsoft has confirmed.
+// ("Potential Exam Treatment" in AGENTS.md). It carries `since`, the day Microsoft
+// said so: the News page and the feeds publish the exam under that day, and the
+// badge does not expire. UPCOMING is only for an exam that Microsoft has confirmed.
 //
 // NEW replaces BETA for the first NEW_BADGE_DAYS days of a generally available
 // exam. It carries `since`, the day the hub recorded the exam as GA (the day

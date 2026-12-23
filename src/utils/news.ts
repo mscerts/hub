@@ -66,7 +66,8 @@ async function collectNews(
         ({ id, data }) =>
           data.draft !== true &&
           data.examName &&
-          /^[a-z]{2,3}-\d{3}$/.test(id.split("/").pop() ?? ""),
+          // four digits: a potential exam (DP-1000)
+          /^[a-z]{2,3}-\d{3,4}$/.test(id.split("/").pop() ?? ""),
       )
       .map(({ id, data }) => [
         id.split("/").pop()!.toUpperCase(),

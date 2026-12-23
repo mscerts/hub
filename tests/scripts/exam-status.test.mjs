@@ -150,11 +150,15 @@ test("the NEW entries of the data file are valid: a real past since day, success
     const page = join(root, "src", "content", "docs", area, `${code}.mdx`);
     assert.ok(existsSync(page), `${code}: ${page} does not exist`);
   }
-  // since belongs to NEW alone: another status that carries it is a copy-paste mistake
+  // since belongs to NEW and to POTENTIAL (checked in potential-exam.test.mjs): another
+  // status that carries it is a copy-paste mistake
   for (const [area, exams] of Object.entries(examStatuses)) {
     for (const [code, status] of Object.entries(exams)) {
-      if (status.text !== "NEW") {
-        assert.ok(!("since" in status), `${area}/${code}: only NEW has since`);
+      if (!["NEW", "POTENTIAL"].includes(status.text)) {
+        assert.ok(
+          !("since" in status),
+          `${area}/${code}: only NEW and POTENTIAL have since`,
+        );
       }
     }
   }

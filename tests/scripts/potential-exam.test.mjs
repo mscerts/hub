@@ -8,7 +8,11 @@ import {
   changePath,
   examPages,
 } from "../../scripts/study-guide-changes-cards.mjs";
-import { examStatuses } from "../../src/data_files/exam-status.mjs";
+import {
+  NEW_BADGE_SKEW_DAYS,
+  examStatuses,
+} from "../../src/data_files/exam-status.mjs";
+import { examEvents } from "../../src/utils/rss-updates.mjs";
 import { cardsFor } from "../../src/utils/social/cards.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
@@ -91,6 +95,31 @@ test("the rules catch what they are for", () => {
     "This is a beta exam.",
   ]) {
     assert.equal(count("DP-999", caution + card + extra), 1, extra);
+  }
+});
+
+test("every potential exam is on the News page, under the day its own page gives", () => {
+  // `since` is the maintainer's calendar day, which can be ahead of the UTC day
+  const now = new Date(Date.now() + NEW_BADGE_SKEW_DAYS * 86_400_000);
+  for (const { area, code } of potential) {
+    const id = `${area}/${code.toLowerCase()}`;
+    const events = examEvents({
+      statuses: { [area]: { [code]: examStatuses[area][code] } },
+      docsIds: [id],
+      now,
+    });
+    assert.equal(events.length, 1, `${code}: since is not a real past day`);
+    assert.equal(events[0].link, `/certs/${id}/`);
+    const day = events[0].pubDate.toLocaleDateString("en-US", {
+      dateStyle: "long",
+      timeZone: "UTC",
+    });
+    const file = join(root, "src/content/docs", area, `${code}.mdx`);
+    const caution = readFileSync(file, "utf8").match(/^:::caution\n(.*)$/m)[1];
+    assert.ok(
+      caution.includes(`On ${day}, Microsoft said`),
+      `${code}: its since is ${day}, but its page gives another day`,
+    );
   }
 });
 
