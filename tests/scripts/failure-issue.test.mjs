@@ -701,7 +701,7 @@ const readWorkflow = (name) =>
     "\n",
   );
 
-/** The steps of the first job with the comments removed: { name, condition, text }. */
+/** The steps of all jobs with the comments removed: { name, condition, text }. */
 function stepsOf(source) {
   const text = source
     .split("\n")
@@ -748,6 +748,15 @@ const WORKFLOWS = [
         clearWhen:
           "steps.check.outputs.extraction_failed == 'false' && steps.check.outputs.feed_read == 'true'",
         errorFile: "/tmp/skills-hub-error.md",
+        repeat: "--repeat-hours 24",
+      },
+      {
+        title: "Skills Hub Watch: Discussions board check failed",
+        raiseWhen:
+          "${{ !cancelled() && steps.check.outputs.extraction_failed == 'true' }}",
+        clearWhen:
+          "steps.check.outputs.extraction_failed == 'false' && steps.check.outputs.feed_read == 'true'",
+        errorFile: "/tmp/skills-hub-surveys-error.md",
         repeat: "--repeat-hours 24",
       },
     ],
