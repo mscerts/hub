@@ -1,25 +1,27 @@
-// Tests of the mega diagram (tools/mega-diagram): the committed page is built by hand
-// (node tools/mega-diagram/build.mjs), so it must not fall behind its parts or the
-// relationships it draws. Statuses and dates in it are as old as the last build. The rules
-// of its filters, its address and its layout (view.mjs) are tried on a small made-up
-// diagram and, with random filters, on the real one.
+// Tests of the mega diagram (tools/mega-diagram). The site builds its page from the data of
+// the day (src/pages/certs/mega-diagram.astro). The committed copy, one file, is built by
+// hand (node tools/mega-diagram/build.mjs), so it must not fall behind its parts or the
+// relationships it draws; statuses and dates in it are as old as the last build. The rules
+// of the filters, the search, the address and the layout (view.mjs) are tried on a small
+// made-up diagram and, with random filters, on the real one.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { Script } from "node:vm";
 import { examStatusNames } from "../../src/data_files/exam-status.mjs";
-import { assemblePage } from "../../tools/mega-diagram/page.mjs";
+import { model as today } from "../../tools/mega-diagram/build-model.mjs";
+import { assemblePage, sitePage } from "../../tools/mega-diagram/page.mjs";
+import { readable } from "../../tools/mega-diagram/read.mjs";
 import {
   activeFilters,
   byHand,
   countsOf,
+  find,
   fromAddress,
   indexModel,
   LINE_KINDS,
   PAGES,
   placeTiles,
-  quickViews,
-  searchRank,
   shownBy,
   startView,
   STATUSES,
@@ -86,9 +88,9 @@ test("the committed diagram shows every relationship as the file has it", () => 
 });
 
 // ── the rules, on a small diagram ─────────────────────────────────────────────────────
-// Two areas, three types. AA-1 leads to AA-10 (level 1) and to AA-2 (level 3, for one
-// interest), AA-10 and BB-1 lead to each other (level 2 one way, 4 the other), AA-10 is
-// required for AA-30, BB-9 is retired and BB-1 replaces it, and two courses share pages.
+// Two areas, three types. AA-1 leads to AA-10 (level 1) and to AA-2 (level 3), AA-10 and
+// BB-1 lead to each other (level 2 one way, 4 the other), AA-10 is required for AA-30, BB-9
+// is retired and BB-1 replaces it, and two courses share pages.
 const node = (id, col, row, more = {}) => ({
   id,
   name: `${id} name`,
@@ -119,29 +121,22 @@ const small = indexModel({
     node("aa-10", "cloud", "job", {
       roles: ["Administrator"],
       products: ["Storage"],
-      badges: [{ kind: "change", text: "changes" }],
+      about: "running machines",
     }),
     node("aa-2", "cloud", "job", {
       roles: ["Developer"],
       earlierExams: ["OLD-5"],
+      description: "It is about storage as well.",
     }),
     node("aa-1", "cloud", "basics"),
     node("bb-1", "data", "job", {
       roles: ["Developer", "Administrator"],
-      partner: [{ designation: "Data and AI", required: true }],
     }),
     node("bb-9", "data", "job", { retired: true }),
   ],
   edges: [
     { from: "aa-1", to: "aa-10", type: "next", level: 1 },
-    {
-      from: "aa-1",
-      to: "aa-2",
-      type: "later",
-      level: 3,
-      interestFwd: "coding",
-      unreviewed: true,
-    },
+    { from: "aa-1", to: "aa-2", type: "later", level: 3 },
     {
       from: "aa-10",
       to: "bb-1",
@@ -149,8 +144,6 @@ const small = indexModel({
       level: 2,
       reverseLevel: 4,
       mutual: true,
-      interestFwd: "data",
-      interestBack: "networks",
     },
     { from: "aa-10", to: "aa-30", type: "prereq" },
     { from: "bb-9", to: "bb-1", type: "replace" },
@@ -188,10 +181,9 @@ test("a certification has to fit every group, with one value of each", () => {
     "aa-2 aa-10",
   );
   assert.equal(certs("about=Storage"), "aa-10");
-  assert.equal(certs("partner=Data and AI"), "bb-1");
-  assert.equal(certs("changes"), "aa-10");
-  assert.equal(certs("words=cloud aa1"), "aa-1 aa-10");
+  assert.equal(certs("words=cloud expert"), "aa-30");
   assert.equal(certs("words=old5"), "aa-2");
+  assert.equal(certs("words=storage&role=Developer"), "aa-2");
   assert.equal(certs("area=none"), "");
 });
 
@@ -207,23 +199,20 @@ test("a line needs both of its ends, and one way of it that is asked for", () =>
   );
   assert.equal(lines("lines=topic"), "aa-2 bb-1");
   assert.equal(lines("lines=topic&pages=41"), "");
-  assert.equal(lines("interest=coding"), "aa-1 aa-2");
-  assert.equal(lines("interest=networks"), "aa-10 bb-1");
-  assert.equal(lines("unreviewed"), "aa-1 aa-2");
-  assert.equal(certs("interest=coding&linked"), "aa-1 aa-2");
-  assert.equal(certs("lines=prereq&linked"), "aa-10 aa-30");
+  assert.equal(lines("lines=none"), "");
+  assert.equal(certs("lines=none"), certs(""));
 });
 
-test("a focus follows the lines that are asked for, one way or both", () => {
+test("a focus follows the lines that are asked for, before it and after it", () => {
   assert.equal(certs("focus=AA-10"), "aa-1 aa-10 bb-1");
-  assert.equal(certs("focus=AA-10&way=after"), "aa-10 bb-1");
-  assert.equal(certs("focus=AA-10&way=before"), "aa-1 aa-10 bb-1");
-  assert.equal(certs("focus=AA-1&way=after"), "aa-1 aa-2 aa-10");
-  assert.equal(certs("focus=AA-1&way=after&steps=2"), "aa-1 aa-2 aa-10 bb-1");
+  assert.equal(certs("focus=AA-1"), "aa-1 aa-2 aa-10");
+  assert.equal(certs("focus=AA-1&steps=2"), "aa-1 aa-2 aa-10 bb-1");
+  // not from AA-2 back to AA-1 and on to its other steps
+  assert.equal(certs("focus=AA-2&steps=all"), "aa-1 aa-2");
   assert.equal(certs("focus=AA-30"), "aa-30");
   assert.equal(certs("focus=AA-30&lines=prereq"), "aa-10 aa-30");
   assert.equal(certs("focus=AA-10&area=data"), "aa-10 bb-1");
-  assert.equal(certs("focus=BB-9&steps=all&way=after&lines=1"), "bb-9");
+  assert.equal(certs("focus=BB-9&steps=all&lines=1"), "bb-9");
 });
 
 test("a tick by hand wins over the other filters, and leaves nothing behind", () => {
@@ -257,19 +246,31 @@ test("an address with names the diagram does not know changes nothing else", () 
   assert.equal(open, "aa-2");
 });
 
-test("the search puts the exam code first, then the name, and retired ones last", () => {
-  const rank = (id, text) =>
-    searchRank(
-      small.nodes.find((item) => item.id === id),
-      text,
-    );
-  assert.ok(rank("aa-1", "aa1") < rank("aa-10", "aa1"));
-  assert.ok(rank("aa-10", "aa-10 name") < rank("aa-10", "storage"));
-  assert.ok(rank("bb-1", "name") < rank("bb-9", "name"));
+test("the search takes an exam code at its word and puts names before texts", () => {
+  const found = (text) => find(small, text).map(({ id }) => id);
+  assert.deepEqual(found("AA-1"), ["aa-1"]); // and not AA-10
+  assert.deepEqual(found("aa10"), ["aa-10"]);
+  assert.deepEqual(found("old 5"), ["aa-2"]); // an earlier exam
+  assert.deepEqual(found("bb name"), ["bb-1", "bb-9"]); // retired ones last
+  assert.deepEqual(found("storage"), ["aa-10", "aa-2"]); // a product, then a text
+  assert.deepEqual(found("machin"), ["aa-10"]);
+  assert.deepEqual(found("machin developer"), []);
+  assert.deepEqual(found(" - "), []);
+});
+
+test("the certifications are read area by area, from the first type on", () => {
+  assert.deepEqual(small.order, [
+    "aa-1",
+    "aa-2",
+    "aa-10",
+    "aa-30",
+    "bb-1",
+    "bb-9",
+  ]);
 });
 
 // ── the real diagram, with random filters ─────────────────────────────────────────────
-const index = indexModel(model);
+const index = indexModel(today);
 /** Numbers that look random and are the same in every run. */
 function random(seed) {
   let x = seed;
@@ -291,10 +292,8 @@ function anyView(next) {
   let view = startView(next() < 0.3);
   for (const group of ["area", "type", "status", "kind"])
     if (next() < 0.35) view.off[group] = some(ids(group), ids(group).length);
-  for (const group of ["role", "topic", "partner", "interest"])
-    if (next() < 0.15) view.any[group] = some(ids(group), 4);
-  for (const key of ["changes", "linked", "unreviewed"])
-    view[key] = next() < 0.12;
+  for (const group of ["role", "topic"])
+    if (next() < 0.2) view.any[group] = some(ids(group), 4);
   if (next() < 0.1)
     view.words = pick(["azure", "az104", "copilot data", "100% & more", "x=y"]);
   if (next() < 0.2)
@@ -302,7 +301,6 @@ function anyView(next) {
   if (next() < 0.25)
     view.focus = {
       id: pick(index.nodes).id,
-      way: pick(["both", "after", "before"]),
       steps: pick([1, 2, 3, Infinity]),
     };
   if (next() < 0.3)
@@ -408,18 +406,6 @@ test("tiles never overlap, and stand in the column of their area and the row of 
   }
 });
 
-test("every quick view shows something, and the first one is the whole diagram", () => {
-  for (const full of [false, true]) {
-    const all = quickViews(index, full);
-    assert.equal(toAddress(index, all[0].view), full ? "full" : "");
-    assert.equal(new Set(all.map(({ name }) => name)).size, all.length);
-    for (const { name, view } of all) {
-      const { ids, lines: drawn } = shownBy(index, view);
-      assert.ok(ids.size && drawn.length, `${name} shows nothing`);
-    }
-  }
-});
-
 test("the filters know every status an exam page can have", () => {
   for (const key of Object.keys(examStatusNames)) {
     const status = key.replace("_", " ");
@@ -430,6 +416,132 @@ test("the filters know every status an exam page can have", () => {
     assert.equal(shown, status === "GA" ? "AVAILABLE" : status);
     assert.ok(STATUSES.includes(shown), `${status} is missing in view.mjs`);
   }
+});
+
+// ── what there is to read ─────────────────────────────────────────────────────────────
+const wordsOf = (text) =>
+  text
+    .replace(/[^\p{L}\p{N}%]+/gu, " ")
+    .trim()
+    .split(" ");
+
+test("a long description is laid out as its parts say", () => {
+  const { about, audience, intro, parts, more } = readable(
+    "AA-1 is about machines (and what e.g. runs on them. All of it). It is new. " +
+      "The audience is people. They work. It has two parts, 9 skills in all. " +
+      "Running them (30-35%, 5 skills): starting (keys, plugs (EU and US)), " +
+      "stopping (buttons) and moving (wheels). " +
+      "Looking after them (65-70%): oil, dust and rust. Then nothing. " +
+      "It is dated May 1, 2026.",
+  );
+  assert.deepEqual(about, [
+    "AA-1 is about machines (and what e.g. runs on them. All of it). It is new.",
+  ]);
+  assert.deepEqual(audience, ["The audience is people. They work."]);
+  assert.equal(intro, "It has two parts, 9 skills in all.");
+  assert.deepEqual(
+    parts.map(({ name, weight, note }) => [name, weight, note]),
+    [
+      ["Running them", "30-35%", "5 skills"],
+      ["Looking after them", "65-70%", ""],
+    ],
+  );
+  assert.deepEqual(parts[0].groups, [
+    { name: "starting", detail: "keys, plugs (EU and US)" },
+    { name: "stopping", detail: "buttons" },
+    { name: "moving", detail: "wheels" },
+  ]);
+  assert.equal(parts[1].groups, null);
+  assert.equal(parts[1].text, "oil, dust and rust.");
+  assert.deepEqual(more, ["Then nothing. It is dated May 1, 2026."]);
+});
+
+test("a list never makes one name of several topics", () => {
+  const [{ groups }] = readable(
+    "Doing it (10-15%): a, b and c (d), e (f), g (h) for i (j) and k (l).",
+  ).parts;
+  assert.deepEqual(groups, [
+    { name: "", detail: "a, b and c (d)" },
+    { name: "e", detail: "f" },
+    { name: "", detail: "g (h) for i (j)" },
+    { name: "k", detail: "l" },
+  ]);
+});
+
+test("the audience has its own part wherever the text names it", () => {
+  const { audience, more } = readable(
+    "AA-1 is new. It has one part. Doing it (100%): all of it. " +
+      "The audience profile is people. It is dated May 1, 2026.",
+  );
+  assert.deepEqual(audience, ["The audience profile is people."]);
+  assert.deepEqual(more, ["It is dated May 1, 2026."]);
+});
+
+test("no long description loses a word on the page", () => {
+  const texts = today.nodes.filter(({ description }) => description);
+  assert.ok(texts.length > 50);
+  for (const { id, description } of texts) {
+    const read = readable(description);
+    const part = ({ name, weight, note, text, groups }) => [
+      name,
+      weight,
+      note,
+      ...(groups
+        ? groups.flatMap((group) => [group.name, group.detail])
+        : [text]),
+    ];
+    const shown = wordsOf(
+      [
+        ...read.about,
+        ...read.audience,
+        read.intro,
+        ...read.parts.flatMap(part),
+        ...read.more,
+      ].join(" "),
+    );
+    // the "and" between two items of a list is what the list takes the place of
+    const left = new Map();
+    for (const word of wordsOf(description))
+      left.set(word, (left.get(word) ?? 0) + 1);
+    for (const word of shown) left.set(word, (left.get(word) ?? 0) - 1);
+    const lost = [...left].filter(([word, n]) => n && !/^and$/.test(word));
+    assert.deepEqual(lost, [], id);
+    assert.ok((left.get("and") ?? 0) >= 0, id);
+  }
+});
+
+test("every line joins two tiles, and every step says why it is there", () => {
+  const known = new Set(today.nodes.map(({ id }) => id));
+  for (const edge of today.edges) {
+    assert.ok(known.has(edge.from) && known.has(edge.to), edge.from);
+    if (edge.level) assert.ok(edge.context?.trim(), `${edge.from} ${edge.to}`);
+  }
+});
+
+// ── the page of the site ──────────────────────────────────────────────────────────────
+test("the page of the site is the diagram, with links that stay on the site", () => {
+  const { head, body } = sitePage(today);
+  for (const [, code] of (head + body).matchAll(
+    /<script>([\s\S]*?)<\/script>/g,
+  ))
+    new Script(code);
+  assert.match(head, /<style>/);
+  assert.doesNotMatch(head + body, /<\/?(?:html|head|body)[ >]/);
+  // what is written by hand, without the data and the scripts
+  const written = body.replace(/<script>[\s\S]*?<\/script>/g, "");
+  const routes = new Set(
+    JSON.parse(read("src/data_files/public-routes.json")).paths,
+  );
+  const links = [...written.matchAll(/<a [^>]*href="([^"]*)"[^>]*>/g)];
+  assert.ok(links.length > 5);
+  for (const [tag, href] of links) {
+    assert.doesNotMatch(href, /msfthub\.com/, tag);
+    if (!href.startsWith("/")) continue;
+    assert.doesNotMatch(tag, /target=/, tag);
+    assert.ok(routes.has(href), `${href} is no page of the site`);
+  }
+  // and the copy that also works from the disk has the whole address
+  assert.match(page, /href="https:\/\/msfthub\.com\/certs\/guide\/roadmap\/"/);
 });
 
 // ── the help and the message at the start ─────────────────────────────────────────────
@@ -443,23 +555,33 @@ test("the help explains every filter, line, level, status and badge", () => {
     ...all(template, /\btitle: "([^"]+)"/g),
     ...all(template, /\btoggle\([^{]*\{ name: "([^"]+)"/g),
   ];
-  assert.ok(filters.length > 10, "the filters are written in another way now");
+  assert.ok(filters.length > 8, "the filters are written in another way now");
   assert.deepEqual(explained.sort(), filters.sort());
 
   const levels = all(help, /data-level="(\d)"/g);
   const kinds = all(help, /data-line="(\w+)"/g);
-  assert.deepEqual(levels, Object.keys(model.levels));
+  assert.deepEqual(levels, Object.keys(today.levels));
   for (const kind of LINE_KINDS)
     assert.ok([...levels, ...kinds].includes(kind), `line ${kind}`);
   assert.deepEqual(all(help, /data-status="([\w ]+)"/g), STATUSES);
 
   const badges = new Set([
-    ...model.nodes.flatMap((n) => (n.badges ?? []).map(({ kind }) => kind)),
-    ...model.nodes.filter((n) => n.core).map(() => "core"),
-    ...model.nodes.filter((n) => n.cross).map(() => "cross"),
+    ...today.nodes.flatMap((n) => (n.badges ?? []).map(({ kind }) => kind)),
+    ...today.nodes.filter((n) => n.core).map(() => "core"),
+    ...today.nodes.filter((n) => n.cross).map(() => "cross"),
   ]);
   const shown = all(help, /class="c-pill (\w+)"/g);
   for (const badge of badges) assert.ok(shown.includes(badge), badge);
+});
+
+test("the help names every part of the details", () => {
+  const parts = [
+    ...all(template, /\bpart\("([^"]+)"/g),
+    ...all(template, /`<h3>([\w ]+)<\/h3>\$/g),
+  ];
+  assert.ok(parts.length > 9, "the details are written in another way now");
+  for (const name of parts)
+    assert.ok(help.includes(`<b>${name}</b>`), `${name} is not explained`);
 });
 
 test("the help's list of contents, examples and samples all lead somewhere", () => {
@@ -467,14 +589,14 @@ test("the help's list of contents, examples and samples all lead somewhere", () 
     ...help.matchAll(/<section id="help-(\w+)">\s*<h3>(.*?)<\/h3>/g),
   ].map(([, id, title]) => [id, title]);
   const links = (text) =>
-    [...text.matchAll(/<a href="#help=(\w+)">(.*?)<\/a>/g)].map(
+    [...text.matchAll(/<a href="#help-(\w+)">(.*?)<\/a>/g)].map(
       ([, id, title]) => [id, title],
     );
   assert.deepEqual(links(help.match(/<nav[\s\S]*?<\/nav>/)[0]), parts);
   for (const [id] of links(help))
     assert.ok(
       parts.some(([part]) => part === id),
-      `#help=${id}`,
+      `#help-${id}`,
     );
 
   const examples = [
@@ -488,9 +610,6 @@ test("the help's list of contents, examples and samples all lead somewhere", () 
     assert.equal(toAddress(index, view, open), address);
     assert.ok(shownBy(index, view).ids.size > 1, `${address} shows nothing`);
   }
-  const quick = quickViews(index).map(({ id }) => id);
-  for (const id of all(help, /data-view="(\w+)"/g))
-    assert.ok(quick.includes(id), `there is no quick view ${id}`);
 
   const script = template.slice(template.indexOf("function fillHelp"));
   for (const name of new Set(all(help, /data-fill="(\w+)"/g)))

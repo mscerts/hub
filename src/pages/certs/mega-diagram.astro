@@ -1,0 +1,35 @@
+---
+// The Mega Diagram: every certification, everything there is to read about it, and how they connect. It fills the
+// window, so it is a page of its own, without the site's navigation and outside the guide. All of it is made in
+// tools/mega-diagram (AGENTS.md > Mega Diagram), whose build.mjs writes the same page as one file.
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import Meta from "@components/Meta.astro";
+import { SITE } from "@data/constants";
+
+// The tool reads the files next to it, so it runs from where it is instead of from the site's bundle.
+const load = (name: string) =>
+  import(
+    /* @vite-ignore */ pathToFileURL(resolve("tools/mega-diagram", name)).href
+  );
+const [{ model }, { sitePage }] = await Promise.all([
+  load("build-model.mjs"),
+  load("page.mjs"),
+]);
+const { head, body } = sitePage(model);
+
+const title = `Mega Diagram | ${SITE.title}`;
+const description =
+  "Every Microsoft certification on one diagram. Read what each exam is about, who it is for, what it covers and how it connects to the others.";
+---
+
+<html lang="en">
+  <head>
+    <Meta title={title} meta={description} />
+    <title>{title}</title>
+    <Fragment set:html={head} />
+  </head>
+  <body>
+    <Fragment set:html={body} />
+  </body>
+</html>

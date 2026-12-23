@@ -681,18 +681,26 @@ test("an arrow runs out of a side, along the gutter and into the target's side",
 test("an exam's badges say its status and what changes", () => {
   assert.deepEqual(examBadges(undefined), []);
   assert.deepEqual(examBadges({ status: "NEW" }), []);
-  assert.deepEqual(
-    examBadges({
-      status: "RETIRING",
-      retires: "2027-02-01",
-      replacement: "AZ-401",
-    }),
-    [
+  const retiring = {
+    status: "RETIRING",
+    retires: "2027-02-01",
+    replacement: "AZ-401",
+  };
+  // On its last day an exam can still be taken; from the next day on it is a thing of the past.
+  for (const [today, word] of [
+    ["2026-12-23", "Retires"],
+    ["2027-02-01", "Retires"],
+    ["2027-02-02", "Retired"],
+  ])
+    assert.deepEqual(examBadges(retiring, today), [
       {
         kind: "retiring",
-        text: "Retires February 1, 2027, replaced by AZ-401",
+        text: `${word} February 1, 2027, replaced by AZ-401`,
       },
-    ],
+    ]);
+  assert.equal(
+    examBadges({ status: "RETIRING" }, "2027-02-02")[0].text,
+    "Retires soon",
   );
   // Microsoft's usual 10-12 weeks from the start of the beta, as the beta notes count it.
   assert.deepEqual(examBadges({ status: "BETA", betaStart: "2026-10-14" })[0], {

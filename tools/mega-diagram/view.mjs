@@ -1,6 +1,6 @@
 // What the mega diagram shows: the certifications and lines a set of filters leaves, the filters in words and in
-// the address, and where the tiles go. The diagram is one file, so build.mjs copies this module's own text into the
-// page (page.mjs): it imports nothing, and it touches neither the page nor the browser.
+// the address, and where the tiles go. The page takes this module's own text (page.mjs), so it imports nothing and
+// touches neither the page nor the browser.
 
 /** The kinds of line: the five levels of a recommended step, then the lines that are no recommendation. */
 export const LINE_KINDS = [
@@ -27,11 +27,11 @@ export const STATUSES = [
 export const PAGES = { least: 6, most: 150 };
 const START_PAGES = 30;
 
-// Two sorts of filter. In a ticked group every value is ticked at the start and taking a tick away hides it. In a
+// The filters only choose what is on the diagram; what there is to know about a certification is in its details.
+// There are two sorts. In a ticked group every value is ticked at the start and taking a tick away hides it. In a
 // chosen group nothing is chosen at the start, which means that any value will do.
 const TICKED = ["area", "type", "status", "kind"];
-const CHOSEN = ["role", "topic", "partner", "interest"];
-const TILE_GROUPS = ["area", "type", "status", "role", "topic", "partner"];
+const CHOSEN = ["role", "topic"];
 
 const natural = (a, b) =>
   String(a).localeCompare(String(b), "en", { numeric: true });
@@ -49,7 +49,16 @@ export function statusesOf(node, exams) {
   return list.length ? unique(list) : ["AVAILABLE"];
 }
 
-/** The model as the filters read it: tiles in reading order, lines with each way they can be read, and every value. */
+const plainText = (text) =>
+  ` ${String(text ?? "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()}`;
+
+/**
+ * The model as the filters read it: the tiles by exam code, the lines with each way they can be read, every value of
+ * the filters, and the order in which the certifications are read: area by area, from Fundamentals on.
+ */
 export function indexModel(model) {
   const nameIn = (list, id) => list.find((item) => item.id === id)?.name ?? id;
   const nodes = model.nodes
@@ -73,51 +82,36 @@ export function indexModel(model) {
         status: statusesOf(node, model.exams),
         role: node.roles ?? [],
         topic: topics,
-        partner: unique((node.partner ?? []).map((item) => item.designation)),
-        changes: (node.badges ?? []).some((badge) => badge.kind === "change"),
-        words: [
-          node.title,
-          node.name,
-          ...codes,
-          ...codes.map((code) => code.replace("-", "")),
-          ...(node.roles ?? []),
-          ...topics,
-          area,
-          type,
-          node.focus ?? "",
-        ]
-          .join(" ")
-          .toLowerCase(),
+        words: plainText(
+          [
+            node.title,
+            node.name,
+            ...codes,
+            ...codes.map((code) => code.replace("-", "")),
+            ...(node.roles ?? []),
+            ...topics,
+            area,
+            type,
+          ].join(" "),
+        ),
+        text: plainText([node.about, node.description].join(" ")),
       };
     })
     .sort((a, b) => natural(a.exams[0] ?? a.name, b.exams[0] ?? b.name));
   const lines = model.edges.map((edge, i) => {
     const { from, to } = edge;
     const ways = [
-      {
-        from,
-        to,
-        kind: edge.level ? String(edge.level) : edge.type,
-        interest: edge.interestFwd ?? "",
-      },
+      { from, to, kind: edge.level ? String(edge.level) : edge.type },
     ];
     if (edge.mutual)
       ways.push({
         from: to,
         to: from,
         kind: String(edge.reverseLevel ?? edge.level),
-        interest: edge.interestBack ?? "",
       });
     // two courses that share pages: neither comes first
     if (edge.type === "topic") ways.push({ ...ways[0], from: to, to: from });
-    return {
-      i,
-      from,
-      to,
-      ways,
-      pages: edge.weight ?? 0,
-      unreviewed: !!(edge.unreviewed || edge.levelSeed),
-    };
+    return { i, from, to, ways, pages: edge.weight ?? 0 };
   });
   const counted = (lists) => {
     const total = new Map();
@@ -153,12 +147,17 @@ export function indexModel(model) {
     })),
     role: counted(nodes.map((node) => node.role)),
     topic: counted(nodes.map((node) => node.topic)),
-    partner: counted(nodes.map((node) => node.partner)),
-    interest: counted(
-      lines.map((line) => line.ways.map((way) => way.interest)),
-    ),
   };
-  return { nodes, lines, values };
+  const place = (group, node) =>
+    values[group].findIndex(({ id }) => id === node[group]);
+  const order = [...nodes]
+    .sort(
+      (a, b) =>
+        place("area", a) - place("area", b) ||
+        place("type", a) - place("type", b),
+    )
+    .map(({ id }) => id);
+  return { nodes, lines, values, order };
 }
 
 const startKindsOff = (full) => new Set(full ? ["topic"] : ["prereq", "topic"]);
@@ -172,57 +171,51 @@ export function startView(full = false) {
       status: new Set(),
       kind: startKindsOff(full),
     },
-    any: {
-      role: new Set(),
-      topic: new Set(),
-      partner: new Set(),
-      interest: new Set(),
-    },
-    changes: false, // only exams whose study guide changes or has just changed
+    any: { role: new Set(), topic: new Set() },
     words: "",
     add: new Set(), // certifications put on the diagram by hand, whatever the filters say
     hide: new Set(), // and the ones taken off it by hand
-    focus: null, // { id, way: "both" | "after" | "before", steps: 1, 2, 3 or Infinity }
+    focus: null, // { id, steps: 1, 2, 3 or Infinity }
     pages: START_PAGES,
-    unreviewed: false, // only the lines nobody has checked yet
-    linked: false, // only certifications that still have a line
     full,
   };
 }
 
-const wordsIn = (text) =>
-  String(text ?? "")
-    .trim()
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean);
+const wordsIn = (text) => plainText(text).split(" ").filter(Boolean);
+const compact = (code) => code.replace(/[-\s]/g, "").toLowerCase();
 
-/** Whether a certification has every word of a search: its name, exams, area, roles, products and technologies. */
-export const hasWords = (node, text) =>
-  wordsIn(text).every((word) => node.words.includes(word));
-
-/** The order of the search's matches: the exam code typed, then a name with these words, then the rest; retired last. */
-export function searchRank(node, text) {
-  const query = String(text).trim().toLowerCase();
-  const code = query.replace(/[-\s]/g, "");
-  const rank = node.codes.some(
-    (item) => item.replace("-", "").toLowerCase() === code,
-  )
-    ? 0
-    : node.name.toLowerCase().includes(query)
-      ? 1
-      : 2;
-  return rank + (node.retired ? 0.5 : 0);
+/**
+ * The certifications a search finds, the best match first. An exam code finds what it stands for and nothing else.
+ * Other words, or the beginnings of them, are looked for in the names, then in the exams, areas, job roles, products
+ * and technologies, and last in the texts. Retired certifications come after the others.
+ */
+export function find(index, text) {
+  const words = wordsIn(text);
+  if (!words.length) return [];
+  const code = compact(text);
+  const named = index.nodes.filter((node) =>
+    node.codes.some((item) => compact(item) === code),
+  );
+  if (named.length)
+    return named.sort((a, b) => Number(a.retired) - Number(b.retired));
+  const has = (where) => words.every((word) => where.includes(` ${word}`));
+  const rank = (node) =>
+    (has(plainText(node.name)) ? 0 : has(node.words) ? 1 : 2) +
+    (node.retired ? 0.5 : 0);
+  return index.nodes
+    .filter((node) => has(node.words + node.text))
+    .map((node) => ({ node, rank: rank(node) }))
+    .sort((a, b) => a.rank - b.rank)
+    .map(({ node }) => node);
 }
 
 const valuesOf = (node, group) =>
   Array.isArray(node[group]) ? node[group] : [node[group]];
 
-/** The certifications that come after one, lead to it, or both, within so many steps along the lines shown. */
-function reach(lines, { id, way, steps }) {
+/** A certification with the ones that come after it and the ones that lead to it, within so many steps along the lines. */
+function reach(lines, { id, steps }) {
   const found = new Set([id]);
   for (const after of [true, false]) {
-    if (way === (after ? "before" : "after")) continue;
     const seen = new Set([id]);
     let last = new Set([id]);
     for (let step = 0; step < steps && last.size; step++) {
@@ -248,16 +241,18 @@ function reach(lines, { id, way, steps }) {
  */
 export function shownBy(index, view) {
   const { off, any } = view;
+  const found = wordsIn(view.words).length
+    ? new Set(find(index, view.words))
+    : null;
   const fits = (node) =>
     ["area", "type", "status"].every((group) =>
       valuesOf(node, group).some((value) => !off[group].has(value)),
     ) &&
-    ["role", "topic", "partner"].every(
+    CHOSEN.every(
       (group) =>
         !any[group].size || node[group].some((value) => any[group].has(value)),
     ) &&
-    (!view.changes || node.changes) &&
-    hasWords(node, view.words);
+    (!found || found.has(node));
   const kept = (id) => view.add.has(id) || view.focus?.id === id;
   const ids = new Set(
     index.nodes
@@ -269,22 +264,19 @@ export function shownBy(index, view) {
   const inside = (line) => ids.has(line.from) && ids.has(line.to);
   let lines = [];
   for (const line of index.lines) {
-    if (!inside(line) || (view.unreviewed && !line.unreviewed)) continue;
+    if (!inside(line)) continue;
     const ways = line.ways.filter(
       (way) =>
         !off.kind.has(way.kind) &&
-        (!any.interest.size || any.interest.has(way.interest)) &&
         (way.kind !== "topic" || line.pages >= view.pages),
     );
     if (ways.length) lines.push({ ...line, ways });
   }
-  const keepOnly = (some) => {
-    for (const id of [...ids]) if (!some.has(id) && !kept(id)) ids.delete(id);
+  if (view.focus) {
+    const near = reach(lines, view.focus);
+    for (const id of [...ids]) if (!near.has(id) && !kept(id)) ids.delete(id);
     lines = lines.filter(inside);
-  };
-  if (view.focus) keepOnly(reach(lines, view.focus));
-  if (view.linked)
-    keepOnly(new Set(lines.flatMap((line) => [line.from, line.to])));
+  }
   return { ids, lines };
 }
 
@@ -331,10 +323,11 @@ export function countsOf(index, view) {
       for (const value of unique(values))
         total.set(value, (total.get(value) ?? 0) + 1);
     };
-    if (TILE_GROUPS.includes(group)) {
+    if (group === "kind")
+      for (const line of result.lines) add(line.ways.map(({ kind }) => kind));
+    else
       for (const node of index.nodes)
         if (result.ids.has(node.id)) add(valuesOf(node, group));
-    } else for (const line of result.lines) add(line.ways.map((w) => w[group]));
     return total;
   };
   const counts = {};
@@ -354,10 +347,6 @@ export function countsOf(index, view) {
       ]),
     );
   }
-  const size = (change) => shownBy(index, { ...view, ...change });
-  counts.changes = size({ changes: true }).ids.size;
-  counts.linked = size({ linked: true }).ids.size;
-  counts.unreviewed = size({ unreviewed: true }).lines.length;
   return counts;
 }
 
@@ -397,25 +386,21 @@ export function activeFilters(index, view) {
   const chosen = (group) => shortened([...view.any[group]], "or");
   if (view.focus) {
     const node = index.nodes.find(({ id }) => id === view.focus.id);
-    const { way, steps } = view.focus;
+    const { steps } = view.focus;
     const far =
       steps === Infinity
         ? "everything"
         : steps === 1
           ? "1 step"
           : `${steps} steps`;
-    const where = { after: "after it", before: "before it", both: "around it" };
-    say("focus", `Focus: ${shortName(node)}, ${far} ${where[way]}`);
+    say("focus", `Around ${shortName(node)}: ${far}`);
   }
   if (view.off.area.size) say("area", `Area: ${ticked("area")}`);
   if (view.off.type.size) say("type", `Type: ${ticked("type")}`);
   if (view.off.status.size) say("status", `Status: ${ticked("status")}`);
   if (view.any.role.size) say("role", `Job role: ${chosen("role")}`);
   if (view.any.topic.size) say("topic", `About: ${chosen("topic")}`);
-  if (view.any.partner.size)
-    say("partner", `Partner designation: ${chosen("partner")}`);
   if (view.words.trim()) say("words", `Words: “${view.words.trim()}”`);
-  if (view.changes) say("changes", "Study guide change");
   if (view.add.size || view.hide.size)
     say(
       "hand",
@@ -426,7 +411,6 @@ export function activeFilters(index, view) {
         .filter(Boolean)
         .join(", ")}`,
     );
-  if (view.linked) say("linked", "Only certifications with a line");
   if (!sameSet(view.off.kind, startKindsOff(view.full))) {
     const on = LINE_KINDS.filter((kind) => !view.off.kind.has(kind));
     const levels = on.filter((kind) => /^\d$/.test(kind));
@@ -443,75 +427,7 @@ export function activeFilters(index, view) {
   }
   if (view.pages !== START_PAGES && !view.off.kind.has("topic"))
     say("pages", `Shared content: at least ${view.pages} pages`);
-  if (view.any.interest.size)
-    say("interest", `Interest: ${chosen("interest")}`);
-  if (view.unreviewed) say("unreviewed", "Only lines not checked yet");
   return out;
-}
-
-/** Views that answer one question each, so that nobody has to put the filters together first. */
-export function quickViews(index, full = false) {
-  const { status, kind } = index.values;
-  const allBut = (list, keep) =>
-    new Set(list.map(({ id }) => id).filter((id) => !keep.includes(id)));
-  const ended = new Set(["RETIRING", "RETIRED"]);
-  const statusOff = new Set(
-    status.map(({ id }) => id).filter((id) => ended.has(id)),
-  );
-  const make = (id, name, title, change = {}) => {
-    const view = startView(full);
-    return {
-      id,
-      name,
-      title,
-      view: { ...view, ...change, off: { ...view.off, ...change.off } },
-    };
-  };
-  return [
-    make("all", "Everything", "The whole diagram, without any filter"),
-    make(
-      "current",
-      "Without retired exams",
-      "Leaves out what Microsoft has retired and what is about to retire",
-      { off: { status: statusOff } },
-    ),
-    make(
-      "strongest",
-      "Strongest next steps",
-      "Only recommendations of level 1 and 2, without retired and retiring exams",
-      { off: { status: statusOff, kind: allBut(kind, ["1", "2"]) } },
-    ),
-    make(
-      "experts",
-      "Ways to an Expert",
-      "Which certifications each Expert certification requires",
-      {
-        off: { status: new Set(["RETIRED"]), kind: allBut(kind, ["prereq"]) },
-        linked: true,
-      },
-    ),
-    make(
-      "replaced",
-      "What replaces what",
-      "Retired and retiring certifications, and what takes their place",
-      { off: { kind: allBut(kind, ["replace"]) }, linked: true },
-    ),
-    make(
-      "shared",
-      "Shared study material",
-      "Exams whose Study Guide Courses pick many of the same Microsoft Learn pages",
-      {
-        off: { status: statusOff, kind: allBut(kind, ["topic"]) },
-        linked: true,
-      },
-    ),
-    make(
-      "moving",
-      "New, beta and retiring",
-      "Only certifications whose exams are new, in beta or about to retire",
-      { off: { status: new Set(["AVAILABLE", "RETIRED"]) } },
-    ),
-  ];
 }
 
 // ── the address ───────────────────────────────────────────────────────────────────────────────
@@ -560,12 +476,7 @@ const TICKED_KEYS = {
   status: "status",
   kind: "lines",
 };
-const CHOSEN_KEYS = {
-  role: "role",
-  topic: "about",
-  partner: "partner",
-  interest: "interest",
-};
+const CHOSEN_KEYS = { role: "role", topic: "about" };
 
 /** The view as the part of the address after the #, and the certification whose details are open. Empty: no filter. */
 export function toAddress(index, view, open = null) {
@@ -580,9 +491,8 @@ export function toAddress(index, view, open = null) {
       .join(",");
   if (view.full) out.push("full");
   if (view.focus) {
-    const { id, way, steps } = view.focus;
+    const { id, steps } = view.focus;
     put("focus", codes(new Set([id])));
-    if (way !== "both") put("way", way);
     if (steps !== 1) put("steps", steps === Infinity ? "all" : steps);
   }
   for (const [group, key] of Object.entries(TICKED_KEYS))
@@ -594,8 +504,6 @@ export function toAddress(index, view, open = null) {
       out.push(`${key}=${encodeURIComponent(value)}`);
   if (view.words.trim())
     out.push(`words=${encodeURIComponent(view.words.trim())}`);
-  for (const key of ["changes", "linked", "unreviewed"])
-    if (view[key]) out.push(key);
   if (view.add.size) put("add", codes(view.add));
   if (view.hide.size) {
     const rest = index.nodes.filter(({ id }) => !view.hide.has(id));
@@ -655,7 +563,6 @@ export function fromAddress(index, hash) {
       else unknown.push(text);
     }
   view.words = get("words") ?? "";
-  for (const key of ["changes", "linked", "unreviewed"]) view[key] = has(key);
   const pages = Number(get("pages"));
   if (get("pages") && Number.isFinite(pages))
     view.pages = Math.min(PAGES.most, Math.max(PAGES.least, Math.round(pages)));
@@ -670,7 +577,6 @@ export function fromAddress(index, hash) {
     const steps = get("steps");
     view.focus = {
       id: focus,
-      way: ["after", "before"].includes(get("way")) ? get("way") : "both",
       steps:
         steps === "all" ? Infinity : ["2", "3"].includes(steps) ? +steps : 1,
     };
@@ -691,8 +597,8 @@ const LEAST_HEIGHT = 120;
 
 /**
  * Where everything goes: a column for each area and a row for each type of certification that has something to show,
- * the others leave no gap. With everything shown an area is one or two tiles wide. A filtered diagram may put more
- * side by side when that makes it clearly larger on the screen (room: the free part of the window).
+ * the others leave no gap. An area is one or two tiles wide, or as many as make the diagram clearly larger on the
+ * screen (room: the free part of the window): more on a wide window, one on a phone.
  * @param {(id: string) => number} heightOf the height of a certification's tile
  */
 export function placeTiles(index, ids, heightOf, room) {
@@ -779,7 +685,6 @@ export function placeTiles(index, ids, heightOf, room) {
     };
   };
   const usual = place((count) => (count <= 3 ? 1 : 2));
-  if (ids.size === index.nodes.length) return usual;
   const scale = (placed) =>
     Math.min(room.w / placed.width, room.h / placed.height);
   let best = usual;

@@ -1159,19 +1159,32 @@ const prettyDate = (iso) =>
   });
 
 /**
+ * Whether an exam's last day is over, in UTC: the cut-off of RetirementBanner.astro and of the Retiring Exam
+ * Monitor. The RETIRED badge is set by hand some time after that day, and until then a text must not say that
+ * the exam is still to retire.
+ * @param {string | null | undefined} day YYYY-MM-DD
+ * @param {string} [today] YYYY-MM-DD
+ */
+export const lastDayOver = (
+  day,
+  today = new Date().toISOString().slice(0, 10),
+) => Boolean(day) && String(day) < today;
+
+/**
  * The badges of an exam in the plan, most important first: its status (beta, retiring, at risk,
  * upcoming) and a study guide change. Each is { kind, text, href? }.
  * The beta window is Microsoft's usual 10-12 weeks from the start of the beta
  * (https://learn.microsoft.com/credentials/support/about-beta-exams), the same rule as the beta notes.
  * @param {ExamInfo | undefined} info
+ * @param {string} [today] YYYY-MM-DD
  */
-export function examBadges(info) {
+export function examBadges(info, today) {
   if (!info) return [];
   const badges = [];
   if (info.status === "RETIRING")
     badges.push({
       kind: "retiring",
-      text: `Retires ${info.retires ? prettyDate(info.retires) : "soon"}${info.replacement ? `, replaced by ${info.replacement}` : ""}`,
+      text: `${lastDayOver(info.retires, today) ? "Retired" : "Retires"} ${info.retires ? prettyDate(info.retires) : "soon"}${info.replacement ? `, replaced by ${info.replacement}` : ""}`,
     });
   else if (info.status === "BETA") {
     const start = cleanDate(info.betaStart);

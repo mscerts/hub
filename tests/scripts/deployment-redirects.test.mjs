@@ -83,13 +83,14 @@ test("the retired wiki-next prefix sends all paths to the certification index", 
   );
 });
 
-test("Study Guide Changes pages get no legacy aliases and no Markdown rule", () => {
+test("Study Guide Changes pages and the Mega Diagram get no legacy aliases and no Markdown rule", () => {
   const rules = redirectRules({}, [
     "certs/azure/az-104/",
     "certs/changelog/az-104/",
+    "certs/mega-diagram/",
   ]);
   assert.ok(rules.includes("/azure/az-104/ /certs/azure/az-104/ 301\n"));
-  assert.doesNotMatch(rules, /changelog/);
+  assert.doesNotMatch(rules, /changelog|mega-diagram/);
 });
 
 test("GA4 loader pushes native Arguments objects rather than arrays", () => {

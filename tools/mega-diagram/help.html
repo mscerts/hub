@@ -1,54 +1,73 @@
 <header class="h-bar"><h2 id="helpTitle">Help</h2><button type="button" class="plain" id="helpTop">Contents</button><button type="button" class="btn main" id="helpX">Back to the diagram</button></header>
 <div class="h-page">
 <nav class="h-nav" aria-label="Parts of the help">
-  <a href="#help=start">Start here</a>
-  <a href="#help=map">Columns and rows</a>
-  <a href="#help=tile">A tile</a>
-  <a href="#help=lines">The lines</a>
-  <a href="#help=levels">The five levels</a>
-  <a href="#help=first">Take another exam first</a>
-  <a href="#help=details">The details</a>
-  <a href="#help=filters">The filters</a>
-  <a href="#help=search">The search</a>
-  <a href="#help=share">Keep or share a view</a>
-  <a href="#help=move">Moving around</a>
-  <a href="#help=full">Full mode</a>
-  <a href="#help=data">Where this comes from</a>
+  <a href="#help-start">Start here</a>
+  <a href="#help-details">The details</a>
+  <a href="#help-map">Columns and rows</a>
+  <a href="#help-tile">A tile</a>
+  <a href="#help-lines">The lines</a>
+  <a href="#help-levels">The five levels</a>
+  <a href="#help-first">Take another exam first</a>
+  <a href="#help-search">The search</a>
+  <a href="#help-filters">The filters</a>
+  <a href="#help-share">Keep or share a view</a>
+  <a href="#help-move">Moving around</a>
+  <a href="#help-full">Full mode</a>
+  <a href="#help-data">Where this comes from</a>
 </nav>
 <div class="h-text">
 
 <section id="help-start">
   <h3>Start here</h3>
-  <p>This diagram puts <span data-fill="certifications"></span> from Microsoft and GitHub on one page, with lines between them: what to take next, what replaces what, and what an Expert certification requires. That is a lot at once, and you never need all of it. Start with your question:</p>
+  <p>This page is for reading. It has <span data-fill="certifications"></span> from Microsoft and GitHub, and for each of them what it is about, who it is for, what its exam covers and how it connects to the others.</p>
   <dl>
-    <dt>What comes after an exam?</dt>
-    <dd>Type its code into the search, for example AZ-104, and press Enter. The details that open list the next steps, the strongest first. <b>Focus on this</b> then leaves only that certification and the ones its lines connect it with. <button type="button" class="plain" data-try="focus=AZ-104&amp;open=AZ-104">Show me</button></dd>
-    <dt>What is there in one area?</dt>
-    <dd>Open the filters and press <b>only</b> next to the area. <button type="button" class="plain" data-try="area=security">Show me</button></dd>
-    <dt>How do I get to an Expert certification?</dt>
-    <dd>The quick view <b>Ways to an Expert</b> shows what each of them requires. <button type="button" class="plain" data-view="experts">Show me</button></dd>
-    <dt>Which exams come and go?</dt>
-    <dd>The quick view <b>New, beta and retiring</b> leaves only those. <button type="button" class="plain" data-view="moving">Show me</button></dd>
-    <dt>What does this line mean?</dt>
+    <dt>Read about a certification</dt>
+    <dd>Click its tile, or type its exam code into the search and press Enter. Its details open at the side. <button type="button" class="plain" data-try="open=AZ-104">Show me</button></dd>
+    <dt>Read on from there</dt>
+    <dd>Every exam that the text names is a link to its own details. The Back button of your browser brings you back to where you were reading.</dd>
+    <dt>Look around in one area</dt>
+    <dd>Click the name of the area. To leave out the other areas, open the filters and press <b>only</b> next to it. <button type="button" class="plain" data-try="area=security">Show me</button></dd>
+    <dt>See what one certification connects with</dt>
+    <dd><b>Focus on this</b>, in its details, leaves only that certification and the ones its lines connect it with. <button type="button" class="plain" data-try="focus=AZ-104&amp;open=AZ-104">Show me</button></dd>
+    <dt>Find out what a line means</dt>
     <dd>Point at it, or tap it. A click keeps its text open.</dd>
   </dl>
 </section>
 
+<section id="help-details">
+  <h3>The details</h3>
+  <p>Click a tile, and everything there is to read about the certification opens at the side:</p>
+  <ul>
+    <li>Its exams with their status, and the links to their study materials on msfthub.com and to Microsoft Learn. When something changes, such as a study guide or a date of retirement, it says so here.</li>
+    <li>What the certification is about, and <b>Who it is for</b>.</li>
+    <li><b>What it covers</b>: the parts of the exam, how much of the exam each of them is, and what is in them.</li>
+    <li><b>Good to know</b>: what else helps you decide.</li>
+    <li><b>Prerequisites</b>: what you must hold to earn it, and what it counts toward.</li>
+    <li><b>Next steps</b>: what to take after it and why, the strongest first. <b>Comes after</b>: what it follows.</li>
+    <li><b>Shared study material</b>, <b>Products and technologies</b> and <b>Partner designations</b>, where there are any. The number behind a product says how often the study guide names it.</li>
+  </ul>
+  <p>The list at the top says which part you are reading, and takes you to any other. <b>‹</b> and <b>›</b> go to the certification before and after it: area by area, from Fundamentals on, and only through what is on the diagram.</p>
+  <p>Every exam that the text names is a link to its own details. The Back button of your browser brings you back to the place where you were reading.</p>
+  <p><b>Focus on this</b> shows only this certification and the ones its lines connect it with; press it again to see the rest. <b>Hide from the diagram</b> takes the tile away.</p>
+  <p>The × puts the details away and leaves the tile selected. A click on an empty place, or Esc, ends the selection.</p>
+</section>
+
 <section id="help-map">
   <h3>Columns and rows</h3>
-  <p>Every column is an area: <span data-fill="areas"></span>.</p>
+  <p>Every column is an area: <span data-fill="areas"></span>. Click the name of an area to go there.</p>
   <p>Every row is a type of certification:</p>
   <div class="h-rows" data-fill="types"></div>
   <p>Where an area has several certifications of one type, they stand in the order of their exam codes. Their place says nothing else: the lines say what belongs together.</p>
+  <p>The closer you are, the more a tile says. From far away it is only an exam code, nearer by the name of the certification, and close up a card with what it is about. With a mouse you can point at a tile to read that from any distance.</p>
 </section>
 
 <section id="help-tile">
   <h3>A tile</h3>
-  <p>A tile is a certification. Click it for its details. The links on it work once you are close enough to read them.</p>
+  <p>A tile is a certification. Click it for its details. Close up it looks like this, and the links on it work:</p>
   <div class="h-sample">
     <div data-fill="tile"></div>
     <ul>
-      <li>The colour of its edge is its type, the same as the name of the row.</li>
+      <li>The color of its edge is its type, the same as the name of the row.</li>
       <li>Next to its name is the exam that earns it.</li>
       <li>Below that is what it is about.</li>
       <li><b>Certification prerequisites</b> opens in place. It lists what you must hold to earn it, and says whether one of them is enough.</li>
@@ -79,7 +98,7 @@
   <p>Dots mean that a step comes with a warning:</p>
   <div class="h-rows">
     <div><span data-line="first"></span><p><b>Take another exam first.</b> Do not go straight there. The text of the line says what to take before.</p></div>
-    <div><span data-line="soft"></span><p>Dots in the colour of the step: you can go straight there, but another exam first is better.</p></div>
+    <div><span data-line="soft"></span><p>Dots in the color of the step: you can go straight there, but another exam first is better.</p></div>
     <div><span data-line="ending"></span><p>The certification at the arrow is about to retire. Better take the one that replaces it.</p></div>
   </div>
   <p>Point at a tile, and its lines light up while the rest fades. Point at a line to read why it is there; a click keeps its text open, with a way to both ends. Some lines say <b>two-way</b>: they have one arrow, but the step makes sense in both directions, and the text gives the level of each.</p>
@@ -96,7 +115,7 @@
     <div data-level="4"><p>Shares skills or products and broadens what you know, but does not take you further on your path. Take it after the steps you really want.</p></div>
     <div data-level="5"><p>Only loosely related, or right but too early: an Expert certification before its prerequisite, or an exam that builds on one you do not have.</p></div>
   </div>
-  <p>Many steps also name an <b>interest</b>, such as networking or security. They are for people who want to go in that direction. The filters can show the steps of one interest.</p>
+  <p>Many steps also name an <b>interest</b>, such as networking or security. They are for people who want to go in that direction.</p>
 </section>
 
 <section id="help-first">
@@ -104,40 +123,31 @@
   <p>Some steps are right, but too early. There are two kinds of advice:</p>
   <ul>
     <li><b>Take … first</b> (amber dots). The step leads to an exam that builds on another one, or to an Expert certification whose prerequisite you do not have yet. <span data-fill="expert"></span></li>
-    <li><b>Possible directly, but recommended to take … first</b> (dots in the colour of the step). Usually the area has one certification that prepares you for the others: <span data-fill="gateways"></span>. If you come from a Fundamentals certification or from another area, start there.</li>
+    <li><b>Possible directly, but recommended to take … first</b> (dots in the color of the step). Usually the area has one certification that prepares you for the others: <span data-fill="gateways"></span>. If you come from a Fundamentals certification or from another area, start there.</li>
   </ul>
 </section>
 
-<section id="help-details">
-  <h3>The details</h3>
-  <p>Click a tile, and its details open at the side:</p>
+<section id="help-search">
+  <h3>The search</h3>
+  <p>An exam code finds its certification (az104 works too). Other words are looked for in the names, areas, job roles, products and technologies, and in the texts. What it finds gets a white edge, and the rest fades.</p>
   <ul>
-    <li>What the exam is about, and the products and technologies its study guide names. A number says how often.</li>
-    <li>Its exams with their status, and a link to their pages on msfthub.com, where the study material is.</li>
-    <li>The next steps, one list for each level, and what the certification comes after.</li>
-    <li>What replaces it, or what it replaces.</li>
-    <li>Under <b>Topic overlap</b>, the certifications that share study material with it.</li>
+    <li>Enter goes to the next match and opens its details, Shift and Enter to the one before. The best match comes first.</li>
+    <li><b>Show only these</b> makes a filter of your words, so that you can add others to it.</li>
+    <li>Matches that your filters leave out are counted as <b>hidden</b>. If all of them are, Enter still opens the best one, and <b>Show it</b> brings it onto the diagram.</li>
   </ul>
-  <p>The links under the name jump to these parts. Every certification named there opens its own details. <b>Focus on this</b> shows only this certification and the ones its lines connect it with; press it again to see the rest. <b>Hide from the diagram</b> takes the tile away.</p>
-  <p>The × puts the details away and leaves the tile selected. A click on an empty place, or Esc, ends the selection.</p>
 </section>
 
 <section id="help-filters">
   <h3>The filters</h3>
-  <p>The filters decide what is on the diagram. Nothing is lost: take a filter off, and everything is back.</p>
+  <p>The filters choose what is on the diagram, and nothing else: what there is to know about a certification is in its details. Nothing is lost. Take a filter off, and everything is back.</p>
   <ul>
     <li>A certification is shown when it fits <b>every</b> group. In one group a single match is enough: with Security and GitHub ticked, both are shown.</li>
     <li>A line is shown when both of its certifications are, and when its kind is ticked.</li>
     <li>The number behind a name says how many of them are shown. Without a tick it says how many your other filters would let through.</li>
     <li>Above the diagram stands every filter in use. Press one to take it off, or <b>Reset</b> to take off all of them.</li>
   </ul>
-  <h4>Quick views</h4>
-  <p>Each one sets several filters at once. Change them from there as you like.</p>
-  <dl data-fill="quick"></dl>
   <h4>Which certifications</h4>
   <dl>
-    <dt>Around one certification</dt>
-    <dd>One certification and what its lines connect it with: what comes after it, before it, or both, one step away or more. Only the kinds of line that are ticked count.</dd>
     <dt>Area, Type</dt>
     <dd>The columns and the rows. Everything is ticked at the start: take a tick away to hide something, or press <b>only</b> to keep one of them alone.</dd>
     <dt>Status</dt>
@@ -150,47 +160,31 @@
       <span class="h-status"><span data-status="RETIRING"></span> the last day is announced</span>
       <span class="h-status"><span data-status="RETIRED"></span> can no longer be taken</span>
     </dd>
-    <dt>Product or technology, Job role, Partner designation</dt>
-    <dd>Nothing is ticked at the start. Tick one or more to keep the certifications that have at least one of them. The products come from Microsoft Learn and from the study guides. A partner designation is what a company earns in the Microsoft AI Cloud Partner Program with the certifications of its people.</dd>
+    <dt>Product or technology, Job role</dt>
+    <dd>Nothing is ticked at the start. Tick one or more to keep the certifications that have at least one of them. The products come from Microsoft Learn and from the study guides.</dd>
     <dt>One by one</dt>
     <dd>A tick for every certification. What you tick here wins over all other filters, so you can add one from another area or take one away.</dd>
-    <dt>Only with a study guide change</dt>
-    <dd>Exams that Microsoft changes soon or has changed in the last 30 days.</dd>
+    <dt>Around one certification</dt>
+    <dd>One certification with what comes before and after it, one step away or more. Only the kinds of line that are ticked count.</dd>
   </dl>
   <h4>Which lines</h4>
   <dl>
     <dt>Kinds of line</dt>
-    <dd>Each level and each other <a href="#help=lines">kind of line</a>. For shared Learn content you also choose how many pages two exams must share, <span data-fill="least"></span> or more.</dd>
-    <dt>Interest</dt>
-    <dd>Keeps only the steps for the interests you tick. The certifications stay; hide those without a line as well, and you see just that path.</dd>
-    <dt>Hide certifications without a line</dt>
-    <dd>Leaves out what stands alone after your other filters.</dd>
+    <dd>Each level and each other <a href="#help-lines">kind of line</a>. For shared Learn content you also choose how many pages two exams must share, <span data-fill="least"></span> or more.</dd>
     <dt>Only the selected certification's lines</dt>
     <dd>While a tile is selected, all other lines are hidden. Your browser remembers this switch; a copied link does not carry it.</dd>
-    <dt>Only lines not checked yet</dt>
-    <dd>Recommendations that still wait for a review.</dd>
   </dl>
   <h4>How much detail</h4>
   <dl>
     <dt>Full mode</dt>
-    <dd>Everything on the tiles and in the details, see <a href="#help=full">Full mode</a>.</dd>
+    <dd>Everything on the tiles and in the details, see <a href="#help-full">Full mode</a>.</dd>
   </dl>
-</section>
-
-<section id="help-search">
-  <h3>The search</h3>
-  <p>It looks for names, exam codes (az104 works too), areas, job roles, products and technologies. What it finds gets a white edge, and the rest fades.</p>
-  <ul>
-    <li>Enter goes to the next match, Shift and Enter to the one before.</li>
-    <li><b>Show only these</b> makes a filter of your words, so that you can add others to it.</li>
-    <li>Matches that your filters leave out are counted as <b>hidden</b>. If all of them are, Enter still opens the best one, and <b>Show it</b> brings it onto the diagram.</li>
-  </ul>
 </section>
 
 <section id="help-share">
   <h3>Keep or share a view</h3>
-  <p>The address of the page changes with your filters. A bookmark, or a link from <b>Copy link</b>, opens the diagram with the same filters and the same details. Without such a link it opens with everything on it.</p>
-  <p>The Back button of your browser takes back the last big step: a quick view, a focus, <b>Show only these</b> or a reset.</p>
+  <p>The address of the page changes with your filters and with what you read. A bookmark, or a link from <b>Copy link</b>, opens the diagram with the same filters and the same details. Without such a link it opens with everything on it.</p>
+  <p>The Back button of your browser goes back to what you read before. It also takes back a focus, <b>Show only these</b> and a reset.</p>
   <p>You can write such a link yourself. Add <code>#focus=AZ-104</code> to the address to look around one exam, <code>#open=AZ-104</code> to open its details, or <code>#area=security</code> to show one area.</p>
 </section>
 
@@ -201,6 +195,7 @@
       <dt>Drag</dt><dd>moves the diagram</dd>
       <dt>Wheel, pinch</dt><dd>zooms where the pointer is</dd>
       <dt>Click a tile</dt><dd>opens its details</dd>
+      <dt>Click an area</dt><dd>goes to its column</dd>
       <dt>Click a line</dt><dd>keeps its text open</dd>
       <dt>Fit</dt><dd>brings everything into view</dd>
     </dl></div>
@@ -208,6 +203,7 @@
       <dt>One finger</dt><dd>moves the diagram</dd>
       <dt>Two fingers</dt><dd>zoom</dd>
       <dt>Tap a tile</dt><dd>opens its details</dd>
+      <dt>Tap an area</dt><dd>goes to its column</dd>
       <dt>Tap a line</dt><dd>shows its text</dd>
       <dt>Fit</dt><dd>brings everything into view</dd>
     </dl></div>
@@ -222,7 +218,7 @@
       <dt><kbd>Esc</kbd></dt><dd>closes one thing at a time</dd>
     </dl></div>
   </div>
-  <p>The names of the columns and rows stay at the edge while you move. On a phone the filters cover the whole screen; the button at the bottom brings you back to the diagram.</p>
+  <p>The names of the columns and rows stay at the edge while you move. On a phone the filters and the details cover the whole screen; the × brings you back to the diagram.</p>
 </section>
 
 <section id="help-full">
@@ -230,7 +226,7 @@
   <p>Full mode shows everything msfthub.com knows about the exams. It is the last switch of the filters.</p>
   <ul>
     <li>The tiles also show the status, the names of the exams, job roles, products, and what comes before and after.</li>
-    <li>The details add the study guide, the courses, labs, practice tests and videos of each exam.</li>
+    <li>The details end with <b>Everything on the hub</b>: the study guide, the courses, labs, practice tests and videos of each exam.</li>
     <li>The prerequisite lines are switched on.</li>
   </ul>
   <p>It is meant for people who want to compare exams in depth. The tiles become much higher, so filter first or zoom in. A reset leaves Full mode on.</p>
@@ -240,7 +236,7 @@
   <h3>Where this comes from</h3>
   <p>Names, exams, job roles and dates come from Microsoft Learn and from the exam pages of msfthub.com. The recommendations do not come from Microsoft: the people behind msfthub.com chose the steps, their levels and their texts themselves, with the study guides of the exams at hand.</p>
   <p data-fill="unreviewed"></p>
-  <p>This page holds the data of <span data-fill="date"></span>. It does not update by itself, so an exam may have changed since. Check the date and the status of an exam on Microsoft Learn before you book it.</p>
+  <p>This page holds the data of <span data-fill="date"></span>. It is renewed whenever msfthub.com is updated, so an exam may have changed since. Check the date and the status of an exam on Microsoft Learn before you book it.</p>
   <p>The same recommendations are behind the <a href="https://msfthub.com/certs/guide/roadmap/" target="_blank" rel="noreferrer">Certification Roadmap</a>, which asks you a few questions, and the <a href="https://msfthub.com/certs/guide/certification-poster/" target="_blank" rel="noreferrer">Certification Poster</a>, where you can plan your own path.</p>
   <p>msfthub.com is an independent, community-driven website and is not affiliated with Microsoft. If something here is wrong or missing, <a href="https://msfthub.com/contact/" target="_blank" rel="noreferrer">tell us</a>.</p>
 </section>

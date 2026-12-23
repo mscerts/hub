@@ -1,10 +1,8 @@
-// Collects everything the hub knows about the exams and certifications into one model, for the mega
-// diagram, which is not part of the site or the build. The hand-edited data is
-// src/data_files/cert-relations.json (one relationship per pair of tiles) and products.json (the product-pill vocabulary).
-// Run from anywhere:
-//   node tools/mega-diagram/build-model.mjs
-// It writes model.json and products-unmatched.txt into MEGA_DIAGRAM_OUT (an absolute path, default:
-// this folder; both are gitignored). build.mjs puts the model into mega-diagram.html.
+// Collects everything the hub knows about the exams and certifications into one model, for the mega diagram: importing
+// this module builds it from the files as they are now. The hand-edited data is src/data_files/cert-relations.json (one
+// relationship per pair of tiles), descriptions.json (the long descriptions) and products.json (the names of products
+// and technologies). The site's page (src/pages/certs/mega-diagram.astro) and build.mjs put the model into the page
+// (page.mjs).
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -12,10 +10,6 @@ import { pathToFileURL } from "node:url";
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 process.chdir(ROOT); // some of the hub's modules read their data relative to the working directory
 const HERE = import.meta.dirname;
-const OUT = process.env.MEGA_DIAGRAM_OUT
-  ? path.resolve(process.env.MEGA_DIAGRAM_OUT)
-  : HERE;
-fs.mkdirSync(OUT, { recursive: true });
 
 // descriptions.json: the thorough, hand-written description of a certification (from its study guide: the audience
 // profile and the tasks, not the task group names). It replaces the short "is about" sentence on the card.
@@ -51,7 +45,7 @@ const { certPosterOverlay: overlay } = await imp(
 const { examStatuses, examStatusNames } = await imp(
   "src/data_files/exam-status.mjs",
 );
-const { TIER_ORDER, examBadges, prerequisiteNote } = await imp(
+const { TIER_ORDER, examBadges, lastDayOver, prerequisiteNote } = await imp(
   "src/utils/cert-poster-plan.mjs",
 );
 const { relationSteps, interestFor } = await imp(
@@ -482,6 +476,8 @@ for (const c of certs) {
       ? {
           date: slugRetire.get(c.slug).date,
           status: slugRetire.get(c.slug).status,
+          // The badge follows by hand after that day, so the text must not wait for it.
+          over: lastDayOver(slugRetire.get(c.slug).date),
         }
       : null,
   });
@@ -944,7 +940,9 @@ for (const r of relations) {
 const edges = [...edgeMap.values()];
 // ── Product pills: the names from products.json that an exam's latest local study guide mentions.
 // Exact, case-sensitive, whole words, longest name first (each match is cut out so a shorter name
-// does not match inside it). Capitalised names the vocabulary does not know go to products-unmatched.txt.
+// does not match inside it). Capitalised names the vocabulary does not know are listed, for build.mjs to write down.
+/** @type {{ likely: string[], broad: string[] }} */
+export const unknownNames = { likely: [], broad: [] };
 {
   const vocab = JSON.parse(
     fs.readFileSync(path.join(HERE, "products.json"), "utf8"),
@@ -1138,7 +1136,6 @@ const edges = [...edgeMap.values()];
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .map(([name, n]) => ({ name, n }));
   };
-  let withPills = 0;
   for (const n of nodes) {
     const codes = (n.exams ?? []).filter((c) => perExam.get(c));
     n.productPills = codes.length
@@ -1148,33 +1145,15 @@ const edges = [...edgeMap.values()];
           guides: codes,
         }
       : null;
-    if (n.productPills) withPills++;
   }
-  const lines = [...unmatched]
-    .sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]))
-    .map(([p, s]) => p + "\t" + [...s].sort().join(","));
-  fs.writeFileSync(
-    path.join(OUT, "products-unmatched-broad.txt"),
-    [...broad]
+  const listed = (names) =>
+    [...names]
       .sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]))
-      .map(([p, s]) => p + "\t" + [...s].sort().join(","))
-      .join("\n") + "\n",
-  );
-  fs.writeFileSync(
-    path.join(OUT, "products-unmatched.txt"),
-    lines.join("\n") + "\n",
-  );
-  console.log(
-    "product pills: " +
-      withPills +
-      " of " +
-      nodes.length +
-      " tiles have a local guide; " +
-      lines.length +
-      " unmatched names in products-unmatched.txt",
-  );
+      .map(([name, codes]) => name + "\t" + [...codes].sort().join(","));
+  unknownNames.likely = listed(unmatched);
+  unknownNames.broad = listed(broad);
 }
-const model = {
+export const model = {
   generatedAt: new Date().toISOString(),
   tiers: TIER_ORDER ?? poster.TIERS.map((t) => t.id),
   rows: poster.POSTER_ROWS.map((r) => ({
@@ -1191,17 +1170,3 @@ const model = {
   rules: fileRules,
   levels: fileLevels,
 };
-fs.writeFileSync(path.join(OUT, "model.json"), JSON.stringify(model));
-const byType = {};
-for (const e of edges) byType[e.type] = (byType[e.type] ?? 0) + 1;
-console.log(
-  `nodes ${nodes.length} (${nodes.filter((n) => n.kind === "exam").length} exam-only), exams ${Object.keys(examInfo).length}, edges ${edges.length}`,
-  byType,
-);
-console.log("size", Math.round(JSON.stringify(model).length / 1024), "KB");
-console.log(
-  "rows",
-  model.rows.map((r) => r.id).join(","),
-  "| columns",
-  COLS.map((c) => c.id).join(","),
-);
