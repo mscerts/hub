@@ -209,7 +209,7 @@
   #toast { position: fixed; z-index: 10; left: 50%; bottom: 18px; transform: translateX(-50%); max-width: calc(100vw - 24px); padding: 9px 14px; border-radius: 10px; background: #fff; color: #0a0f1d; font-weight: 600; box-shadow: 0 10px 40px #000a; }
   #toast:empty { display: none; }
 
-  /* ── the two windows over the diagram: the controls (help.html) and the message at the start (welcome.html) ── */
+  /* ── the two windows over the diagram: the help (help.html) and the message at the start (welcome.html) ── */
   dialog { width: min(520px, calc(100vw - 32px)); max-height: none; padding: 0; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 80px #000c; }
   dialog::backdrop { background: rgba(4,7,16,.72); }
   .w-in { display: flex; flex-direction: column; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); } .w-text { overflow-y: auto; padding: 22px 24px 0; } /* a long text scrolls, the buttons stay */
@@ -217,10 +217,9 @@
   dialog .x { position: absolute; top: 12px; right: 12px; background: var(--panel); }
   .w-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 24px 18px; }
   .w-foot label { display: flex; align-items: center; gap: 8px; color: var(--muted); cursor: pointer; } .w-foot input { width: 16px; height: 16px; margin: 0; accent-color: #3b82f6; }
-  #help .w-text { padding-bottom: 12px; } #help dl { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 7px 18px; margin: 14px 0; font-size: 14.5px; line-height: 1.55; } #help dt { grid-column: 1; font-weight: 650; } #help dd { grid-column: 2; margin: 0; color: #cdd6f4; } #help .key { grid-column: 3; text-align: right; }
-  #help kbd { display: inline-block; min-width: 22px; padding: 0 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel2); font: 600 12.5px/20px system-ui, "Segoe UI", sans-serif; text-align: center; }
+  #help .w-text { padding-bottom: 12px; } #help dl { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 8px 18px; margin: 14px 0; font-size: 14.5px; line-height: 1.5; } #help dt { font-weight: 650; } #help dd { margin: 0; color: #cdd6f4; }
 
-  @media (hover: none) { .f-only { opacity: 1; } #help dl { grid-template-columns: max-content minmax(0, 1fr); } #help .key, #help .keyed { display: none; } } /* no keyboard, no keys */
+  @media (hover: none) { .f-only { opacity: 1; } }
   @media (max-width: 760px) {
     #bar { padding: 8px 10px; gap: 6px 8px; } #bar h1, #built, .home .logo { display: none; } .home .mark { display: block; height: 30px; }
     #search { flex: 1 1 0; min-width: 0; gap: 6px; } #q { font-size: 16px; height: 40px; } #bar > .btn { min-height: 40px; }
@@ -237,6 +236,7 @@
     .x { width: 44px; height: 44px; } #panel { top: 0; width: 100vw; border-left: 0; } .d-bar { padding: 4px 6px 4px 18px; } #detail { padding: 18px 18px 40px; font-size: 16px; } #detailTools .btn { min-height: 40px; } #dPart { height: 44px; font-size: 16px; }
   }
   @media (max-width: 1240px) { .also { display: none; } }
+  @media (max-width: 480px) { #help dl { display: block; } #help dd { margin: 0 0 6px; } } /* each name above its text */
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -1286,7 +1286,7 @@ function renderExamFull(code) {
   if (e.resources?.length) h += `<details><summary>All resource cards on the hub page · ${e.resources.reduce((s, t) => s + t.cards.length, 0)}</summary><div>${e.resources.map((t) => `<b>${esc(t.label)}</b><ul class="tight">${t.cards.map((c) => `<li>${link(c.href, c.title)}</li>`).join("")}</ul>`).join("")}</div></details>`;
   return h + "</div></details>";
 }
-// ── the two windows over the diagram: the controls, and the message at the start ──────────────
+// ── the two windows over the diagram: the help, and the message at the start ──────────────────
 const help = $("#help"), welcome = $("#welcome");
 for (const win of [help, welcome]) {
   for (const button of win.querySelectorAll(".x, .btn")) button.onclick = () => win.close();
@@ -1302,7 +1302,7 @@ function openWindow(win) {
 $("#helpBtn").onclick = () => openWindow(help);
 // The message (welcome.html) opens every time, until the visitor has had enough of it. A new text opens again.
 const message = [...welcome.textContent.replace(/\s+/g, " ")].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) | 0, 7).toString(36);
-welcome.addEventListener("close", () => { if ($("#welcomeSkip").checked) keep("welcome", message); });
+$("#welcomeSkip").onchange = (ev) => keep("welcome", ev.target.checked ? message : "");
 
 // ── the keyboard ──────────────────────────────────────────────────────────────────────────────
 addEventListener("keydown", (ev) => {

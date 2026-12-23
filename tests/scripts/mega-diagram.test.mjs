@@ -557,39 +557,26 @@ test("the page of the site is the diagram, with links that stay on the site", ()
   assert.match(page, /href="https:\/\/msfthub\.com\/certs\/guide\/roadmap\/"/);
 });
 
-// ── the two windows: the controls and the message at the start ────────────────────────
+// ── the two windows: the help and the message at the start ───────────────────────────
 const all = (text, pattern) => [...text.matchAll(pattern)].map(([, x]) => x);
 
-test("the help is one short window that names the controls and keys as they are", () => {
+test("the help is one short window that names every filter as the page does", () => {
   assert.match(help, /<h2 id="helpTitle">[^<]+<\/h2>/);
   const words = help.replace(/<[^>]+>/g, " ").match(/[\w'’-]+/g).length;
-  assert.ok(words <= 120, `${words} words: the help is meant to be brief`);
+  assert.ok(words <= 140, `${words} words: the help is meant to be brief`);
 
-  const rows = all(help, /<dt[^>]*>([^<]+)<\/dt>/g);
+  const explained = all(help, /<dt>(.*?)<\/dt>/g).flatMap((t) => t.split(", "));
+  const filters = [
+    ...all(template, /<span class="f-title">([^<$]+)<\/span>/g),
+    ...all(template, /\btitle: "([^"]+)"/g),
+    ...all(template, /\btoggle\([^{]*\{ name: "([^"]+)"/g),
+  ];
+  assert.ok(filters.length > 8, "the filters are written in another way now");
+  assert.deepEqual(explained.sort(), filters.sort());
+
   const buttons = all(template, /<button[^>]*>([\w ]+?) ?</g);
-  for (const name of ["Fit", "Filters", "Copy link"]) {
-    assert.ok(rows.includes(name), `the help does not name ${name}`);
+  for (const name of all(help, /<b>(.*?)<\/b>/g))
     assert.ok(buttons.includes(name), `there is no button ${name}`);
-  }
-
-  // Every key it names does something, and it leaves none out. (= is the + key without Shift, ? opens the help.)
-  const named = all(help, /<kbd>([^<]+)<\/kbd>/g).flatMap((k) => k.split(" "));
-  const arrows = { "←": "Left", "↑": "Up", "→": "Right", "↓": "Down" };
-  const keys = named.map((key) =>
-    key in arrows ? `Arrow${arrows[key]}` : key.replace("−", "-"),
-  );
-  const [, handled] = template.match(/const on = \{(.*?) \}\[/);
-  const known = all(handled, /(?:^|, | )("[^"]+"|\w+): \(\) =>|/g)
-    .concat(all(handled, /\b(0): fit/g))
-    .filter(Boolean)
-    .map((key) => key.replaceAll('"', ""));
-  assert.match(template, /ev\.key === "Escape"/);
-  assert.deepEqual(
-    keys.map((key) => key.toLowerCase()).sort(),
-    [...known.filter((key) => key !== "=" && key !== "?"), "Esc"]
-      .map((key) => key.toLowerCase())
-      .sort(),
-  );
 });
 
 test("the message at the start has a title and a text", () => {
