@@ -1,5 +1,5 @@
 // Collects everything the hub knows about the exams and certifications into one model, for the mega
-// diagram: a personal working view, not part of the site or the build. The hand-edited data is
+// diagram, which is not part of the site or the build. The hand-edited data is
 // src/data_files/cert-relations.json (one relationship per pair of tiles) and products.json (the product-pill vocabulary).
 // Run from anywhere:
 //   node tools/mega-diagram/build-model.mjs

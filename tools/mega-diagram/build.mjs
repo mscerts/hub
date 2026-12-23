@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { assemblePage } from "./page.mjs";
 
 const HERE = import.meta.dirname;
 const OUT = process.env.MEGA_DIAGRAM_OUT
@@ -12,11 +13,7 @@ const OUT = process.env.MEGA_DIAGRAM_OUT
 execFileSync(process.execPath, [path.join(HERE, "build-model.mjs")], {
   stdio: "inherit",
 });
-const model = fs
-  .readFileSync(path.join(OUT, "model.json"), "utf8")
-  .replace(/</g, "\\u003c");
-const html = fs
-  .readFileSync(path.join(HERE, "template.html"), "utf8")
-  .replace("/*__MODEL__*/null", () => model);
+const model = JSON.parse(fs.readFileSync(path.join(OUT, "model.json"), "utf8"));
+const html = assemblePage(model);
 fs.writeFileSync(path.join(OUT, "mega-diagram.html"), html);
 console.log(`wrote mega-diagram.html (${Math.round(html.length / 1024)} KB)`);
