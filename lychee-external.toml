@@ -59,6 +59,8 @@ include = [
   # --- documentation of other projects ---------------------------------------
   # the PostgreSQL manual, linked by the DP-1000 course (95 links when it was added)
   '^https?://(www\.)?postgresql\.org/',
+  # GitHub Docs, linked by the courses of the GitHub exams (49 links when it was added)
+  '^https?://docs\.github\.com/',
 ]
 
 # Left out on purpose (not on the list above):
