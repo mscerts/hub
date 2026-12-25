@@ -26,8 +26,9 @@ export function redirectRules(redirects, pathnames) {
         path !== "/certs/mega-diagram/" &&
         // The generated course pages (courses/<exam code>/, docs/courses.md) are new: they never had a bare or
         // /wiki/ address, and their aliases would use up Cloudflare's limit of 2000 static redirects.
-        // (A code of four digits is that of a blueprint survey.)
-        !/^\/certs\/courses\/[a-z]{2,3}-\d{3,4}\/$/.test(path),
+        // (A code of four digits is that of a blueprint survey.) The hub's own study guides
+        // (studyguides/<exam code>/) are new too.
+        !/^\/certs\/(courses|studyguides)\/[a-z]{2,3}-\d{3,4}\/$/.test(path),
     );
   for (const target of docs) {
     const id = target.slice("/certs/".length, -1);

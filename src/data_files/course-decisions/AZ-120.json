@@ -3842,6 +3842,61 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "migrate-sap-workloads-to-azure/identify-requirements-for-target-infrastructure/identify-cost-implications-for-target-workloads",
+      "target": "/azure/sap/workloads/planning-guide",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can incur substantial cost if the SAP application layer and the DBMS layer are segregated between two peered Azure virtual networks.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Plan and implement an SAP deployment on Azure"
+    },
+    {
+      "task": "migrate-sap-workloads-to-azure/design-and-implement-integration-with-sap-rise/design-and-implement-integration-of-data-management-services",
+      "target": "/azure/sap/workloads/dbms-guide-sapiq",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about the SAP BW near-line storage (NLS) solution with SAP IQ on Azure, including architecture, sizing, storage, and high availability.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Implement SAP BW NLS with SAP IQ on Azure"
+    },
+    {
+      "task": "migrate-sap-workloads-to-azure/design-and-implement-integration-with-sap-rise/design-and-implement-integration-of-data-management-services",
+      "target": "/azure/sap/workloads/sap-information-lifecycle-management",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about SAP Information Lifecycle Management (ILM) with Microsoft Azure Blob Storage.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "SAP Information Lifecycle Management with Microsoft Azure Blob Storage"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/optimize-performance-and-costs/optimize-performance-and-costs-for-an-sap-workload-by-using",
+      "target": "/azure/sap/center-sap-solutions/view-advisor-recommendation",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to view Advisor recommendations in Azure Workload Center to spot risks and optimize workload configurations fast.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "View Advisor recommendations - Azure Workload Center for SAP"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/optimize-performance-and-costs/optimize-costs-by-using-azure-savings-plans-or-reserved-inst",
+      "target": "/azure/cost-management-billing/savings-plan/decide-between-savings-plan-reservation",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to decide between a savings plan and a reservation.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Decide between a savings plan and a reservation - Microsoft Cost Management"
     }
   ],
   "excludedFamilies": []

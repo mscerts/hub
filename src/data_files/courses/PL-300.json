@@ -533,7 +533,22 @@
             {
               "key": "prepare-the-data/transform-and-load-the-data/group-and-aggregate-rows",
               "text": "Group and aggregate rows",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-query/group-by"
+                  },
+                  "title": "How to GROUP BY or Summarize Rows - Power Query",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "In Power Query, you can group or summarize the values in various rows into a single value by grouping the rows according to the values in one or more columns. Power Query has two types of Group By operations: aggregate a column with an aggregate function, or perform an operation.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "prepare-the-data/transform-and-load-the-data/pivot-unpivot-and-transpose-data",
@@ -582,12 +597,56 @@
             {
               "key": "prepare-the-data/transform-and-load-the-data/identify-when-to-use-reference-or-duplicate-queries-and-the",
               "text": "Identify when to use reference or duplicate queries and the resulting impact",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/guidance/power-query-referenced-queries"
+                  },
+                  "title": "Referencing Power Query queries - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Guidance for defining Power Query queries that reference other queries and for optimizing data refresh performance.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "prepare-the-data/transform-and-load-the-data/merge-and-append-queries",
               "text": "Merge and append queries",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-query/append-queries"
+                  },
+                  "title": "Append Queries - Power Query",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article demonstrates how to append table queries in Power Query.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-query/merge-queries-overview"
+                  },
+                  "title": "Merge Queries Overview - Power Query",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "An overview of merge queries operations in Power Query, along with the basic principles and common uses.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "prepare-the-data/transform-and-load-the-data/identify-and-create-appropriate-keys-for-relationships",
@@ -913,17 +972,76 @@
             {
               "key": "model-the-data/optimize-model-performance/improve-performance-by-identifying-and-removing-unnecessary",
               "text": "Improve performance by identifying and removing unnecessary rows and columns",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/guidance/import-modeling-data-reduction"
+                  },
+                  "title": "Data reduction techniques for Import modeling - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Understand different techniques to help reduce the data loaded into Import data models.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "model-the-data/optimize-model-performance/identify-poorly-performing-measures-relationships-and-visual",
               "text": "Identify poorly performing measures, relationships, and visuals by using Performance Analyzer and DAX query view",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/create-reports/performance-analyzer"
+                  },
+                  "title": "Use Performance Analyzer to Examine Report Performance - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can see the DAX query of each visual by selecting Copy query in performance analyzer.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/transform-model/dax-query-view"
+                  },
+                  "title": "DAX Query View - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use DAX query view to evaluate your DAX queries.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "model-the-data/optimize-model-performance/improve-performance-by-reducing-granularity",
               "text": "Improve performance by reducing granularity",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/transform-model/aggregations-advanced"
+                  },
+                  "title": "User-defined aggregations - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Aggregations in Power BI can improve query performance over large DirectQuery semantic models.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -1058,7 +1176,22 @@
             {
               "key": "visualize-and-analyze-the-data/create-reports/create-a-narrative-visual-with-copilot",
               "text": "Create a narrative visual with Copilot",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/create-reports/copilot-create-narrative"
+                  },
+                  "title": "Create a Narrative Visual With Copilot for Power BI - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use Copilot for Power BI to quickly create a narrative visual that summarizes your report, pages, or selected visuals. Try it today.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "visualize-and-analyze-the-data/create-reports/apply-and-customize-a-theme",
@@ -1197,7 +1330,22 @@
             {
               "key": "visualize-and-analyze-the-data/create-reports/choose-when-to-use-a-paginated-report",
               "text": "Choose when to use a paginated report",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/guidance/report-paginated-or-power-bi"
+                  },
+                  "title": "When to use paginated reports in Power BI - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Guidance for when to use Power BI paginated reports.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "visualize-and-analyze-the-data/create-reports/create-visual-calculations-by-using-dax",
@@ -1248,7 +1396,22 @@
             {
               "key": "visualize-and-analyze-the-data/enhance-reports-for-usability-and-storytelling/create-custom-tooltips",
               "text": "Create custom tooltips",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/create-reports/desktop-tooltips"
+                  },
+                  "title": "Create Report Tooltips in Power BI - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Report tooltips in Power BI let you create rich hover-based tooltips for visuals in your reports, enhancing the interactivity and user experience of your reports.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "visualize-and-analyze-the-data/enhance-reports-for-usability-and-storytelling/edit-and-configure-interactions-between-visuals",
@@ -1282,7 +1445,36 @@
             {
               "key": "visualize-and-analyze-the-data/enhance-reports-for-usability-and-storytelling/apply-sorting-to-visuals",
               "text": "Apply sorting to visuals",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/create-reports/desktop-sort-by-column"
+                  },
+                  "title": "Sort One Column by Another Column in Power BI - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to change the look of a Power BI visual by sorting it by data fields. Use one column to define the sort order of another column. Troubleshoot common sort by column errors.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/explore-reports/end-user-change-sort"
+                  },
+                  "title": "Change How a Chart Is Sorted in a Report - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Sort report visuals alphabetically, numerically, or by multiple columns in Power BI service, and learn how to save your changes.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "visualize-and-analyze-the-data/enhance-reports-for-usability-and-storytelling/configure-sync-slicers",
@@ -1299,17 +1491,76 @@
             {
               "key": "visualize-and-analyze-the-data/enhance-reports-for-usability-and-storytelling/group-and-layer-visuals-by-using-the-selection-pane",
               "text": "Group and layer visuals by using the Selection pane",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/create-reports/desktop-grouping-visuals"
+                  },
+                  "title": "Group Visuals in Power BI Desktop Reports - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to group visuals in Power BI Desktop to organize your reports more efficiently. Discover how to create, nest, hide, and style visual groups.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "visualize-and-analyze-the-data/enhance-reports-for-usability-and-storytelling/configure-drillthrough-navigation-including-pages-filters-an",
               "text": "Configure drillthrough navigation, including pages, filters, and buttons",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/create-reports/desktop-drillthrough"
+                  },
+                  "title": "Drillthrough in Power BI Reports: Navigate to Detailed Insights - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use drillthrough filters, buttons, and cross-report drillthrough in Power BI Desktop to provide detailed, context-specific insights.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "visualize-and-analyze-the-data/enhance-reports-for-usability-and-storytelling/configure-export-settings",
               "text": "Configure export settings",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/create-reports/power-bi-report-settings"
+                  },
+                  "title": "Change settings for Power BI reports - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to change settings for reports and control how report readers interact with your reports in Power BI Desktop and the Power BI service.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/visuals/power-bi-visualization-export-data"
+                  },
+                  "title": "Export Data From a Power BI Visualization - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to export data from Power BI report visualizations and dashboard tiles to Excel. Discover options for summarized and underlying data exports.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "visualize-and-analyze-the-data/enhance-reports-for-usability-and-storytelling/design-reports-for-mobile-devices",
@@ -1336,17 +1587,62 @@
             {
               "key": "visualize-and-analyze-the-data/enhance-reports-for-usability-and-storytelling/enable-personalization-in-a-report-including-personalized-vi",
               "text": "Enable personalization in a report, including personalized visuals",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/create-reports/power-bi-personalize-visuals"
+                  },
+                  "title": "Let Users Personalize Visuals in a Report - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to enable report readers to personalize visuals, change visualization types, and swap measures in Power BI reading view without edit permissions.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "visualize-and-analyze-the-data/enhance-reports-for-usability-and-storytelling/design-and-configure-power-bi-reports-for-accessibility",
               "text": "Design and configure Power BI reports for accessibility",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/create-reports/desktop-accessibility-creating-reports"
+                  },
+                  "title": "Design Power BI Reports for Accessibility - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to design and create accessible reports in Power BI Desktop and the Power BI service, including keyboard navigation, screen reader compatibility, alt text, and high contrast themes.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "visualize-and-analyze-the-data/enhance-reports-for-usability-and-storytelling/configure-automatic-page-refresh",
               "text": "Configure automatic page refresh",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/create-reports/desktop-automatic-page-refresh"
+                  },
+                  "title": "Automatic Page Refresh in Power BI Desktop - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "When you configure automatic page refresh for reports in the Power BI service, the steps are similar to those for Power BI Desktop.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1392,7 +1688,22 @@
             {
               "key": "visualize-and-analyze-the-data/identify-patterns-and-trends/use-reference-lines-error-bars-and-forecasting",
               "text": "Use reference lines, error bars, and forecasting",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/transform-model/desktop-analytics-pane"
+                  },
+                  "title": "Use the Analytics pane in Power BI - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "The Analytics pane lets you add constant and dynamic reference lines, error bars, forecasts, and anomaly detection to your visuals.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "visualize-and-analyze-the-data/identify-patterns-and-trends/detect-outliers-and-anomalies",

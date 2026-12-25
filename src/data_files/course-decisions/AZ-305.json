@@ -2106,6 +2106,61 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "design-identity-governance-and-monitoring-solutions/design-authentication-and-authorization-solutions/recommend-a-solution-for-authorizing-access-to-on-premises-r",
+      "target": "/entra/global-secure-access/concept-private-access",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about how Microsoft Entra Private Access secures access to your private corporate resources through the creation of Quick Access and Global Secure Access apps.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Learn about Microsoft Entra Private Access"
+    },
+    {
+      "task": "design-identity-governance-and-monitoring-solutions/design-authentication-and-authorization-solutions/recommend-a-solution-for-authorizing-access-to-on-premises-r",
+      "target": "/entra/identity/app-proxy/overview-what-is-app-proxy",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about the architecture, connectors, authentication methods, and security benefits of Microsoft Entra application proxy.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Publish on-premises apps with Microsoft Entra application proxy"
+    },
+    {
+      "task": "design-data-storage-solutions/design-data-storage-solutions-for-semi-structured-and-unstru/recommend-a-solution-for-storing-semi-structured-data",
+      "target": "/azure/architecture/data-guide/technology-choices/understand-data-store-models",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to evaluate Azure data store models based on workload patterns, scale, consistency, and governance to guide service selection.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Understand Data Models - Azure Architecture Center"
+    },
+    {
+      "task": "design-data-storage-solutions/design-data-storage-solutions-for-semi-structured-and-unstru/recommend-a-solution-for-storing-semi-structured-data",
+      "target": "/azure/architecture/guide/technology-choices/data-stores-getting-started",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Data format: Structured (tables), semi-structured (JSON, XML, and key-value), or unstructured (images and documents)",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Choose a Data Store for Your Azure Workload - Azure Architecture Center"
+    },
+    {
+      "task": "design-infrastructure-solutions/design-migrations/recommend-a-solution-for-migrating-workloads-to-infrastructu",
+      "target": "/azure/migration/migrate-to-azure",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about migration resources that might help you transition workloads from AWS, Google Cloud Platform, and on-premises to Azure.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Migrate Workloads to Azure"
     }
   ],
   "excludedFamilies": []

@@ -2338,7 +2338,36 @@
             {
               "key": "design-identity-governance-and-monitoring-solutions/design-authentication-and-authorization-solutions/recommend-a-solution-for-authorizing-access-to-on-premises-r",
               "text": "Recommend a solution for authorizing access to on-premises resources",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/entra/global-secure-access/concept-private-access"
+                  },
+                  "title": "Learn about Microsoft Entra Private Access",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about how Microsoft Entra Private Access secures access to your private corporate resources through the creation of Quick Access and Global Secure Access apps.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/entra/identity/app-proxy/overview-what-is-app-proxy"
+                  },
+                  "title": "Publish on-premises apps with Microsoft Entra application proxy",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the architecture, connectors, authentication methods, and security benefits of Microsoft Entra application proxy.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-identity-governance-and-monitoring-solutions/design-authentication-and-authorization-solutions/recommend-a-solution-to-manage-secrets-certificates-and-keys",
@@ -4550,7 +4579,36 @@
             {
               "key": "design-data-storage-solutions/design-data-storage-solutions-for-semi-structured-and-unstru/recommend-a-solution-for-storing-semi-structured-data",
               "text": "Recommend a solution for storing semi-structured data",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/architecture/data-guide/technology-choices/understand-data-store-models"
+                  },
+                  "title": "Understand Data Models - Azure Architecture Center",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to evaluate Azure data store models based on workload patterns, scale, consistency, and governance to guide service selection.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/architecture/guide/technology-choices/data-stores-getting-started"
+                  },
+                  "title": "Choose a Data Store for Your Azure Workload - Azure Architecture Center",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Data format: Structured (tables), semi-structured (JSON, XML, and key-value), or unstructured (images and documents)",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-data-storage-solutions/design-data-storage-solutions-for-semi-structured-and-unstru/recommend-a-solution-for-storing-unstructured-data",
@@ -7356,7 +7414,22 @@
             {
               "key": "design-infrastructure-solutions/design-migrations/recommend-a-solution-for-migrating-workloads-to-infrastructu",
               "text": "Recommend a solution for migrating workloads to infrastructure as a service (IaaS) and platform as a service (PaaS)",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/migration/migrate-to-azure"
+                  },
+                  "title": "Migrate Workloads to Azure",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about migration resources that might help you transition workloads from AWS, Google Cloud Platform, and on-premises to Azure.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-infrastructure-solutions/design-migrations/recommend-a-solution-for-migrating-databases",

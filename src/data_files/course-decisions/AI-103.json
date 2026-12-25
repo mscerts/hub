@@ -620,6 +620,149 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "plan-and-manage-an-azure-ai-solution/manage-monitor-and-secure-ai-systems/monitor-model-performance-drift-safety-events-and-grounding",
+      "target": "/azure/foundry/concepts/observability",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how Microsoft Foundry enables safe, high-quality generative AI through systematic evaluation and observability tools.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Observability in Generative AI - Microsoft Foundry"
+    },
+    {
+      "task": "plan-and-manage-an-azure-ai-solution/implement-responsible-ai-across-generative-ai-and-agentic-sy/implement-auditing-through-trace-logging-provenance-metadata",
+      "target": "/azure/foundry/how-to/diagnostic-logging",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This guide provides step-by-step instructions to enable diagnostic logging for a Microsoft Foundry resource. These logs provide rich, frequent data about the operation of a resource that are used for issue identification and debugging.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Enable diagnostic logging for Microsoft Foundry - Microsoft Foundry"
+    },
+    {
+      "task": "plan-and-manage-an-azure-ai-solution/implement-responsible-ai-across-generative-ai-and-agentic-sy/implement-auditing-through-trace-logging-provenance-metadata",
+      "target": "/azure/foundry/observability/concepts/trace-data",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Tracing in Microsoft Foundry captures execution data to improve AI agent performance. Find out how to enable, disable, and govern trace data.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Microsoft Foundry Tracing and Data Handling"
+    },
+    {
+      "task": "plan-and-manage-an-azure-ai-solution/implement-responsible-ai-across-generative-ai-and-agentic-sy/govern-agent-behavior-with-oversight-modes-constraints-and-t",
+      "target": "/azure/foundry/control-plane/overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Explore built-in governance in Microsoft Foundry and extend it with AI Gateway, Microsoft Agent 365, Microsoft Purview, and Microsoft Defender.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Microsoft Foundry governance - Microsoft Foundry"
+    },
+    {
+      "task": "implement-generative-ai-and-agentic-solutions/optimize-and-operationalize-generative-ai-systems/implement-model-reflection-chain-of-thought-evaluations-and",
+      "target": "/azure/architecture/ai-ml/guide/ai-agent-design-patterns",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Maker-checker loops are also known as evaluator-optimizer, generator-verifier, critic loops, or reflection loops.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "AI Agent Orchestration Patterns - Azure Architecture Center"
+    },
+    {
+      "task": "implement-generative-ai-and-agentic-solutions/optimize-and-operationalize-generative-ai-systems/set-up-observability-by-implementing-tracing-token-analytics",
+      "target": "/azure/foundry/observability/concepts/trace-agent-concept",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how agent tracing in Microsoft Foundry captures inputs, outputs, and tool usage with OpenTelemetry. Debug agent runs, identify latency issues, and improve reliability.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Agent tracing overview"
+    },
+    {
+      "task": "implement-generative-ai-and-agentic-solutions/optimize-and-operationalize-generative-ai-systems/set-up-observability-by-implementing-tracing-token-analytics",
+      "target": "/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to monitor operational metrics, token usage, latency, and evaluation results for AI agents in Microsoft Foundry by using the Agent Monitoring Dashboard and Application Insights.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Monitor agents with the Agent Monitoring Dashboard - Microsoft Foundry"
+    },
+    {
+      "task": "implement-generative-ai-and-agentic-solutions/optimize-and-operationalize-generative-ai-systems/set-up-observability-by-implementing-tracing-token-analytics",
+      "target": "/azure/foundry/observability/how-to/trace-agent-setup",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to set up tracing in Microsoft Foundry to debug AI agent runs and monitor behavior by sending telemetry to Azure Monitor Application Insights with OpenTelemetry.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Set Up Tracing for AI Agents in Microsoft Foundry - Microsoft Foundry"
+    },
+    {
+      "task": "implement-generative-ai-and-agentic-solutions/optimize-and-operationalize-generative-ai-systems/orchestrate-multiple-models-flows-or-hybrid-llm-and-rules-en",
+      "target": "/azure/foundry/openai/how-to/model-router-agents",
+      "decision": "accept",
+      "class": "core",
+      "reason": "In Microsoft Foundry, model router picks a model for each call behind one model name.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Use model router with agents, agent frameworks, and coding tools - Microsoft Foundry"
+    },
+    {
+      "task": "implement-computer-vision-solutions/design-and-implement-multimodal-understanding-workflows/implement-video-analysis-workflows-to-process-and-interpret",
+      "target": "/azure/ai-services/content-understanding/video/elements",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about Azure Content Understanding in Foundry Tools audiovisual analysis and content extraction capabilities for audio and video inputs.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "AudioVisual analysis: extracting structured content with Azure Content Understanding in Foundry Tools"
+    },
+    {
+      "task": "implement-computer-vision-solutions/implement-responsible-ai-for-multimodal-content/detect-and-mitigate-indirect-prompt-injection-by-using-embed",
+      "target": "/azure/foundry/openai/concepts/content-filter-prompt-shields",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how Prompt Shields in Microsoft Foundry detect and block user prompt attacks and document attacks on your model deployments and agents.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Prompt Shields in Microsoft Foundry"
+    },
+    {
+      "task": "implement-text-analysis-solutions/apply-language-model-text-analysis/customize-language-model-outputs-for-domain-tasks-such-as-co",
+      "target": "/azure/ai-services/language-service/custom-named-entity-recognition/overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Customize an AI model to label and extract information from documents using Azure Language.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "What is the custom named entity recognition (CNER) feature in Azure Language?"
+    },
+    {
+      "task": "implement-text-analysis-solutions/apply-language-model-text-analysis/customize-language-model-outputs-for-domain-tasks-such-as-co",
+      "target": "/azure/architecture/data-guide/ai-services/targeted-language-processing",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about targeted language processing capabilities in Foundry Tools, including natural language processing, text analytics, translation, and document data extraction.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Choose an Azure AI Targeted Language Processing Technology - Azure Architecture Center"
     }
   ],
   "excludedFamilies": []

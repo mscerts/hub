@@ -3470,6 +3470,39 @@
       "reason": "Dropped in review: outdated release note or roadmap item, superseded task version, legacy or other-product page, or a landing page.",
       "by": "maintainer",
       "at": "2026-11-04"
+    },
+    {
+      "task": "design-and-implement-processes-and-communications/design-traceability-and-flow-of-work/design-a-structure-for-the-flow-of-work-including-plan-build",
+      "target": "/devops/what-is-devops",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how DevOps unites people, process, and technology in the planning, development, delivery, and operations phases of the application lifecycle.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "What is DevOps? - Azure DevOps"
+    },
+    {
+      "task": "design-and-implement-build-and-release-pipelines/design-and-implement-azure-devops-pipelines-and-github-actio/design-and-implement-a-strategy-for-job-execution-order-incl",
+      "target": "/azure/devops/pipelines/process/phases",
+      "decision": "accept",
+      "class": "core",
+      "reason": "When you define multiple jobs in a single stage, you can specify dependencies between them.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Jobs in Azure Pipelines - Azure Pipelines"
+    },
+    {
+      "task": "design-and-implement-build-and-release-pipelines/design-and-implement-azure-devops-pipelines-and-github-actio/design-and-implement-a-strategy-for-job-execution-order-incl",
+      "target": "/azure/devops/pipelines/process/runs",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Understand how Azure Pipelines handles jobs, stages, and agents during pipeline runs. Learn to resolve issues and improve your pipelines.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Pipeline runs - Azure Pipelines"
     }
   ],
   "excludedFamilies": []

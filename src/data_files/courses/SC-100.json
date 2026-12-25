@@ -12,7 +12,12 @@
     },
     "scopeFingerprint": "f0ed4be68d07e7e6c1ff4ddbf4003310f9d772d1",
     "scope": {
-      "courses": [["SC-100T00", "2026-07-06T20:03:00+00:00"]],
+      "courses": [
+        [
+          "SC-100T00",
+          "2026-07-06T20:03:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/case-study-access-control-threat-resilience",
@@ -1674,7 +1679,36 @@
             {
               "key": "design-solutions-that-align-with-security-best-practices-and/design-solutions-that-align-with-the-microsoft-cloud-adoptio/design-a-devsecops-process-that-aligns-with-best-practices-i",
               "text": "Design a DevSecOps process that aligns with best practices in the Microsoft Cloud Adoption Framework for Azure (CAF)",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/cloud-adoption-framework/ready/considerations/devops-principles-and-practices"
+                  },
+                  "title": "DevOps considerations - Cloud Adoption Framework",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Design area guidance for DevOps considerations in Azure Landing Zones.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/cloud-adoption-framework/ready/landing-zone/design-area/platform-automation-devops"
+                  },
+                  "title": "Platform automation and DevOps design area - Cloud Adoption Framework",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Scope: The goal of platform automation and DevOps is to align your desired DevOps principles and practices to Azure Landing Zone lifecycle management.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -1777,7 +1811,36 @@
             {
               "key": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/design-a-solution-for-centralized-logging-and-auditing-inclu",
               "text": "Design a solution for centralized logging and auditing, including Microsoft Purview Audit",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/audit-solutions-overview"
+                  },
+                  "title": "Learn about auditing solutions in Microsoft Purview",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Explore Microsoft Purview's unified audit log to monitor thousands of user and admin operations across your organization’s services.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/security/zero-trust/sfi/centralize-access-to-security-logs"
+                  },
+                  "title": "Centralize access to security logs - Microsoft Secure Future Initiative",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Centralize access to security logs is part of the Monitor and detect threats pillar of the Secure Future Initiative (SFI). This pillar supports Microsoft environments providing high-fidelity signals, comprehensive visibility, and advanced detection capabilities to identify and respond to evolving threats",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/design-monitoring-to-support-hybrid-and-multicloud-environme",
@@ -1958,7 +2021,22 @@
             {
               "key": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/design-and-evaluate-threat-detection-coverage-by-using-mitre",
               "text": "Design and evaluate threat detection coverage by using MITRE ATT&CK matrices, including Enterprise, Mobile, and industrial control systems (ICS)",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/sentinel/mitre-coverage"
+                  },
+                  "title": "View MITRE ATT&CK Coverage in Microsoft Sentinel",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/design-resiliency-strategy-common-cyberthreats-like-ransomware",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -8922,7 +9000,14 @@
             {
               "key": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/specify-priorities-for-mitigating-threats-to-data",
               "text": "Specify priorities for mitigating threats to data",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/azure/defender-for-cloud/concept-data-security-posture",
+                  "title": "Overview - Data security posture management",
+                  "shownUnder": "design-security-solutions-for-infrastructure/design-solutions-for-security-posture-management-in-hybrid-a/design-integrated-security-posture-management-solutions-that"
+                }
+              ]
             },
             {
               "key": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/evaluate-solutions-for-encryption-of-data-at-rest-and-in-tra",

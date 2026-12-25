@@ -56,9 +56,14 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 
 #### Choose appropriate scope, permissions, and events for workflow automation
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Triggering a workflow - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow" target="_blank"/>
+      <LinkCard title="Events that trigger workflows - GitHub Docs" href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Define and validate workflow_dispatch inputs (types, required, defaults) and pass inputs to reusable workflows via workflow_call with inputs and secrets mapping
 
@@ -86,15 +91,24 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 
 #### Use jobs, steps, and conditional logic
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Using jobs in a workflow - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs" target="_blank"/>
+      <LinkCard title="Using conditions to control job execution - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Implement dependencies between jobs
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Passing information between jobs - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Use workflow commands and environment variables
 
@@ -114,33 +128,54 @@ We have not picked a page for this task yet.
 
 #### Use service containers (services:) for dependent services (databases, queues); configure ports, health checks, and container options
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Communicating with Docker service containers - GitHub Docs" href="https://docs.github.com/en/actions/tutorials/use-containerized-services/use-docker-service-containers" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Use strategy and matrix to generate job variations (OS, language/runtime versions); apply include/exclude; control fail-fast and max-parallel; optimize matrix size for cost and performance; account for runner image changes (Ubuntu 20.04 deprecation, Windows Server 2025 migration for windows-latest)
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Running variations of jobs in a workflow - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Implement YAML anchors and aliases (&, * and merge \<\<) to reuse repeated mappings/steps within a single workflow file
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Reusing workflow configurations - GitHub Docs" href="https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Use predefined contexts (github, runner, env, vars, secrets, inputs, matrix, needs, strategy, job, steps, github.event, github.ref) to access workflow, repository, and runtime metadata; understand immutable actions behavior and version pinning requirements
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Contexts reference - GitHub Docs" href="https://docs.github.com/en/actions/reference/workflows-and-actions/contexts" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Evaluate expressions with $\{\{ \}\} referencing contexts; distinguish static (workflow parse) vs runtime evaluation; prevent secret leakage in logs and expressions
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Script injections - GitHub Docs" href="https://docs.github.com/en/actions/concepts/security/script-injections" target="_blank"/>
+      <LinkCard title="Evaluate expressions in workflows and actions - GitHub Docs" href="https://docs.github.com/en/actions/reference/workflows-and-actions/expressions" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Leverage editor tooling (GitHub Actions VS Code extension / YAML schema completion, metadata IntelliSense, validation) to author and maintain workflows efficiently
 
@@ -152,9 +187,15 @@ We have not picked a page for this task yet.
 
 #### Configure caching and artifact management; apply retention policies via REST APIs (logs, artifacts, workflow runs) at org/repo level
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Workflow artifacts - GitHub Docs" href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts" target="_blank"/>
+      <LinkCard title="Managing caches - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manage-caches" target="_blank"/>
+      <LinkCard title="Dependency caching reference - GitHub Docs" href="https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Pass data between jobs and steps (artifacts, outputs, environment files via GITHUB_ENV and GITHUB_OUTPUT, reusable workflow outputs)
 
@@ -169,7 +210,7 @@ We have not picked a page for this task yet.
 #### Generate job summaries using GITHUB_STEP_SUMMARY for rich Markdown reports (test results, coverage, links)
 
 :::note
-We have not picked a page for this task yet.
+The GitHub page "Workflow commands for GitHub Actions - GitHub Docs" also covers this task. It is listed once, under [Implement workflow commands within actions](#implement-workflow-commands-within-actions) in the skill group Define action structure and metadata.
 :::
 
 #### Add workflow status badges and environment protections
@@ -187,9 +228,14 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Identify workflow triggers and effects from configuration and logs
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Using workflow run logs - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs" target="_blank"/>
+      <LinkCard title="Viewing workflow run history - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/monitor-workflows/view-workflow-run-history" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Diagnose failed workflow runs using logs and run history
 
@@ -208,15 +254,23 @@ The Microsoft Learn module "Automate development tasks by using GitHub Actions" 
 
 #### Expand and interpret YAML anchors, aliases, and merged mappings when analyzing workflow configuration
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Reusing workflow configurations - GitHub Docs" href="https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Interpret matrix expansions, correlate job names to matrix axes, analyze failures across variants, and selectively rerun individual matrix jobs
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Re-running workflows and jobs - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Access workflow artifacts and logs
 
@@ -305,9 +359,13 @@ The Microsoft Learn module "Create and publish custom GitHub actions" also cover
 
 #### Specify required files, directory structure, and metadata
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Metadata syntax reference - GitHub Docs" href="https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Implement workflow commands within actions
 
@@ -331,9 +389,15 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Select distribution models (public, private, marketplace)
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Publishing actions in GitHub Marketplace - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace" target="_blank"/>
+      <LinkCard title="Sharing actions and workflows from your private repository - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/reuse-automations/share-across-private-repositories" target="_blank"/>
+      <LinkCard title="Sharing actions and workflows with your organization - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/reuse-automations/share-with-your-organization" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Publish actions to the GitHub Marketplace
 
@@ -385,9 +449,14 @@ The Microsoft Learn module "Manage GitHub Actions in the enterprise" also covers
 
 #### Configure organizational use policies
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="About Actions policies - GitHub Docs" href="https://docs.github.com/en/actions/concepts/about-actions-policies" target="_blank"/>
+      <LinkCard title="Governing execution of GitHub Actions workflows - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Manage runners at scale
 
@@ -407,9 +476,14 @@ The Microsoft Learn module "Manage GitHub Actions in the enterprise" also covers
 
 #### Apply IP allow lists and networking settings
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Private networking with GitHub-hosted runners - GitHub Docs" href="https://docs.github.com/en/actions/concepts/runners/private-networking" target="_blank"/>
+      <LinkCard title="Restricting network traffic to your enterprise with an IP allow list - GitHub Docs" href="https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/hardening-security-for-your-enterprise/restricting-network-traffic-to-your-enterprise-with-an-ip-allow-list" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Manage runner groups and troubleshoot runner issues
 
@@ -419,9 +493,14 @@ The Microsoft Learn module "Manage GitHub Actions in the enterprise" also covers
 
 #### Identify preinstalled software/tool versions on GitHub-hosted runners (image release notes, toolcache) and install additional software at runtime (setup-* actions, package managers, caching, container images, custom self-hosted images)
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Customizing GitHub-hosted runners - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/manage-runners/github-hosted-runners/customize-runners" target="_blank"/>
+      <LinkCard title="GitHub-hosted runners reference - GitHub Docs" href="https://docs.github.com/en/actions/reference/runners/github-hosted-runners" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Manage encrypted secrets and variables
 
@@ -484,21 +563,35 @@ The Microsoft Learn module "Automate development tasks by using GitHub Actions" 
 
 #### Understand GITHUB_TOKEN lifecycle (ephemeral, scoped), configure granular permissions, contrast with PAT; restrict write scopes
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="GITHUB_TOKEN - GitHub Docs" href="https://docs.github.com/en/actions/concepts/security/github_token" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Use OIDC token (id-token permission) for cloud provider federation to eliminate long-lived cloud secrets
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="OpenID Connect - GitHub Docs" href="https://docs.github.com/en/actions/concepts/security/openid-connect" target="_blank"/>
+      <LinkCard title="OpenID Connect reference - GitHub Docs" href="https://docs.github.com/en/actions/reference/security/oidc" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Pin third-party actions to full commit SHAs; align with immutable actions enforcement on hosted runners; avoid floating @main/@v\* without justification
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Workflow dependency lockfiles - GitHub Docs" href="https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles" target="_blank"/>
+      <LinkCard title="Using immutable releases and tags to manage your action's releases - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Enforce action usage policies (organization/repository allow/deny lists, required reviewers for unverified actions)
 
@@ -512,17 +605,27 @@ We have not picked a page for this task yet.
 
 #### Generate and verify artifact attestations / provenance (e.g., SLSA, build metadata) and integrate into deployment verification
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Artifact attestations - GitHub Docs" href="https://docs.github.com/en/actions/concepts/security/artifact-attestations" target="_blank"/>
+      <LinkCard title="Using artifact attestations to establish provenance for builds - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Optimize workflow performance and cost
 
 #### Configure caching and artifact retention for efficiency; apply retention policies programmatically via REST APIs
 
-:::note
-We have not picked a page for this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configuring the retention period for checks, workflow runs, commit statuses, artifacts, and logs in your organization - GitHub Docs" href="https://docs.github.com/en/organizations/managing-organization-settings/configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-organization" target="_blank"/>
+      <LinkCard title="REST API endpoints for GitHub Actions cache - GitHub Docs" href="https://docs.github.com/en/rest/actions/cache" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Recommend strategies for scaling and optimizing workflows
 

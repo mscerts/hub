@@ -386,7 +386,36 @@
             {
               "key": "manage-cases-in-customer-service/define-and-configure-foundational-customer-service-component/implement-and-monitor-record-creation-and-update-rules",
               "text": "Implement and monitor record creation and update rules",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/customer-service/administer/automatically-create-update-records"
+                  },
+                  "title": "Automatically create or update records in Dynamics 365 Customer Service",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to set up rules in Dynamics 365 Customer Service to automatically create or update records from emails and activities, improving efficiency and data quality.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/customer-service/administer/set-up-rules-to-automatically-create-or-update-records"
+                  },
+                  "title": "Set up rules to automatically create or update records",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Automatically create or update records from incoming activities, such as emails, social activities, or custom activities, without the need for coding.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "manage-cases-in-customer-service/define-and-configure-foundational-customer-service-component/configure-and-modify-the-case-resolution-experience",
@@ -465,7 +494,22 @@
             {
               "key": "manage-cases-in-customer-service/define-and-configure-foundational-customer-service-component/configure-the-timeline-control-including-records-card-forms",
               "text": "Configure the timeline control, including records, card forms, and highlights",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/maker/model-driven-apps/set-up-timeline-control"
+                  },
+                  "title": "Add and configure the timeline control in Power Apps - Power Apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to add and configure the timeline control in model-driven apps to display activities, notes, posts, and other records on a form.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -950,7 +994,22 @@
             {
               "key": "manage-cases-in-customer-service/manage-collaboration/configure-teams-collaboration-experience",
               "text": "Configure Teams collaboration experience",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/customer-service/administer/configure-teams-collaboration"
+                  },
+                  "title": "Configure Microsoft Teams collaboration",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to configure collaboration with Microsoft Teams in Customer Service.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1428,7 +1487,14 @@
             {
               "key": "manage-cases-in-customer-service/create-and-manage-slas-for-cases/implement-actions-by-using-power-automate",
               "text": "Implement actions by using Power Automate",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/dynamics365/customer-service/administer/define-service-level-agreements",
+                  "title": "Configure service-level agreements in Dynamics 365 Customer Service",
+                  "shownUnder": "manage-cases-in-customer-service/create-and-manage-slas-for-cases/configure-sla-settings"
+                }
+              ]
             },
             {
               "key": "manage-cases-in-customer-service/create-and-manage-slas-for-cases/apply-slas",
@@ -3070,12 +3136,70 @@
             {
               "key": "extend-customer-service/configure-the-data-model-and-ui-components/configure-alerts-and-in-app-notifications",
               "text": "Configure alerts and in-app notifications",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/customer-service/administer/notification-templates"
+                  },
+                  "title": "Manage notification settings and templates",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Based on your configuration, representatives can receive notification alerts on their desktop always or when the Copilot Service workspace app isn't in focus.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/developer/model-driven-apps/clientapi/send-in-app-notifications"
+                  },
+                  "title": "Send In-App Notifications Within Model-Driven Apps - Power Apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to send and configure in-app notifications in model-driven apps using the client API, Web API, and SDK for .NET. Explore examples to get started.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "extend-customer-service/configure-the-data-model-and-ui-components/create-or-modify-a-table",
               "text": "Create or modify a table",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/maker/data-platform/create-custom-entity"
+                  },
+                  "title": "Create a custom table that has components with Power Apps - Power Apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Topic with step-by-step instructions for creating and configuring a table to use with a Power Apps app.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/maker/data-platform/create-edit-entities-portal"
+                  },
+                  "title": "Create and edit tables using Power Apps - Power Apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use the data workspace experience where you create tables, configure table relationships, and can view a diagram of your data.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "extend-customer-service/configure-the-data-model-and-ui-components/configure-relationships",
@@ -3312,7 +3436,22 @@
             {
               "key": "extend-customer-service/capture-customer-feedback-by-using-customer-voice/personalize-a-survey",
               "text": "Personalize a survey",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/customer-voice/personalize-survey"
+                  },
+                  "title": "Personalize a survey",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can personalize a survey by automatically inserting custom information in it. This topic explains how to personalize a survey by using variables.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "extend-customer-service/capture-customer-feedback-by-using-customer-voice/populate-survey-results-against-cases-and-conversations",

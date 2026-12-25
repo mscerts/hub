@@ -11,7 +11,12 @@
     },
     "scopeFingerprint": "7c535736488a157fd6d20cde54102463c3af6980",
     "scope": {
-      "courses": [["AI-500T00", "2026-09-29T15:19:00+00:00"]],
+      "courses": [
+        [
+          "AI-500T00",
+          "2026-09-29T15:19:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/aaai-apply-task-decomposition-multi-agent-azure",
@@ -676,7 +681,36 @@
             {
               "key": "architect-multi-agent-solutions/specify-technology-components-to-include-in-a-multi-agent-so/specify-compute-components-for-multi-agent-solutions-that-me",
               "text": "Specify compute components for multi-agent solutions that meet scalability, reliability, operational efficiency, security, and cost requirements",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/architecture/guide/technology-choices/compute-decision-tree"
+                  },
+                  "title": "Choose an Azure Compute Service - Azure Architecture Center",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use this chart and other information to decide which compute service, or hosting model for computing resources, best suits your application.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/agents/concepts/hosted-agents"
+                  },
+                  "title": "Hosted agents in Foundry Agent Service - Microsoft Foundry",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "By using this managed platform, you can deploy and operate AI agents securely and at scale.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "architect-multi-agent-solutions/specify-technology-components-to-include-in-a-multi-agent-so/specify-observability-components-including-cross-service-tra",
@@ -719,7 +753,50 @@
             {
               "key": "architect-multi-agent-solutions/specify-technology-components-to-include-in-a-multi-agent-so/specify-developer-tools-and-environment-to-support-the-softw",
               "text": "Specify developer tools and environment to support the Software Development Lifecycle (SDLC), including dev containers, Visual Studio Code extensions, command-line interface (CLI), dependency management, and AI instructions",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/developer/azure-developer-cli/extensions/azure-ai-foundry-extension"
+                  },
+                  "title": "Microsoft Foundry agent extension overview",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the Microsoft Foundry agent extension, which lets you scaffold, provision, and deploy agents to Microsoft Foundry from your terminal.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/how-to/develop/install-cli-sdk"
+                  },
+                  "title": "Prepare your development environment - Microsoft Foundry",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Set up your development environment with Foundry DevPack, language runtimes, and Git.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/how-to/develop/install-foundry-toolkit-visual-studio-code"
+                  },
+                  "title": "Install Microsoft Foundry Toolkit for Visual Studio Code",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Install and verify Microsoft Foundry Toolkit for Visual Studio Code from the Visual Studio Marketplace or the Extensions view.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -987,7 +1064,22 @@
             {
               "key": "develop-multi-agent-solutions-in-azure/build-and-integrate-tool-ecosystems/implement-tool-result-validation-and-quality-checks",
               "text": "Implement tool result validation and quality checks",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/agents/concepts/tool-best-practice"
+                  },
+                  "title": "Tool best practices for Microsoft Foundry Agent Service - Microsoft Foundry",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn tool best practices for Foundry Agent Service: configure tool_choice, secure tool usage, and troubleshoot tool-calling issues.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1094,7 +1186,22 @@
             {
               "key": "develop-multi-agent-solutions-in-azure/implement-multi-agent-orchestration/implement-advanced-multi-agent-capabilities-by-using-hugging",
               "text": "Implement advanced multi-agent capabilities by using Hugging Face Transformers",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/foundry-models/how-to/hugging-face-models"
+                  },
+                  "title": "Hugging Face models in Microsoft Foundry (preview)",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to discover and deploy Hugging Face models in Microsoft Foundry with Foundry Managed Compute, including project availability filtering and classic fallback for unavailable models.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "develop-multi-agent-solutions-in-azure/implement-multi-agent-orchestration/design-middleware-for-reusable-capabilities-across-the-solut",
@@ -1605,7 +1712,36 @@
             {
               "key": "secure-govern-and-deploy-multi-agent-solutions/design-and-implement-security-for-multi-agent-solutions/implement-shift-left-security-principles-including-the-ai-re",
               "text": "Implement shift-left security principles, including the AI Red Teaming Agent in Foundry",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/concepts/ai-red-teaming-agent"
+                  },
+                  "title": "AI Red Teaming Agent",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article provides conceptual overview of the AI Red Teaming Agent.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/security/zero-trust/sfi/secure-agentic-systems"
+                  },
+                  "title": "Secure autonomous agentic AI systems",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This pattern shifts from risk identification to risk reduction, focusing on the controls and design decisions that mitigate those risks in practice.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },

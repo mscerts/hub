@@ -146,6 +146,12 @@ export function cardsFor({ docs, archive, blog }, now = new Date()) {
         ]);
       if (ids.has(`courses/${slug}`))
         pages.push(["Course", `/certs/courses/${slug}/`, "Study Guide Course"]);
+      if (ids.has(`studyguides/${slug}`))
+        pages.push([
+          "Study guide",
+          `/certs/studyguides/${slug}/`,
+          "Study Guide (Unofficial)",
+        ]);
       // a potential exam has no study guide, so no page of its changes
       if (status !== "POTENTIAL")
         pages.push(["Guide changes", changePath(code), "Study Guide Changes"]);
@@ -190,7 +196,7 @@ export function cardsFor({ docs, archive, blog }, now = new Date()) {
       );
     } else if (
       id === "labs/labcollection" ||
-      (!id.startsWith("courses/") && !id.startsWith("labs/"))
+      !/^(courses|labs|studyguides)\//.test(id)
     ) {
       add(
         path,

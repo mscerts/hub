@@ -11,7 +11,12 @@
     },
     "scopeFingerprint": "fa95bd3d752fad114f00f9ea78be306531ca6d8c",
     "scope": {
-      "courses": [["AI-200T00", "2026-07-06T20:03:00+00:00"]],
+      "courses": [
+        [
+          "AI-200T00",
+          "2026-07-06T20:03:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/analyze-telemetry-logs-metrics",
@@ -2215,7 +2220,14 @@
             {
               "key": "develop-ai-solutions-by-using-azure-data-management-services/develop-ai-solutions-by-using-azure-database-for-postgresql/model-schemas-and-implement-indexing-strategies-including-de",
               "text": "Model schemas and implement indexing strategies, including designing tables and choosing appropriate data types",
-              "picks": []
+              "picks": [],
+              "overlaps": [
+                {
+                  "path": "/training/modules/build-query-azure-database-postgresql",
+                  "title": "Build and query with Azure Database for PostgreSQL",
+                  "shownUnder": "develop-ai-solutions-by-using-azure-data-management-services/develop-ai-solutions-by-using-azure-database-for-postgresql/connect-and-query-azure-database-for-postgresql-by-using-sdk"
+                }
+              ]
             },
             {
               "key": "develop-ai-solutions-by-using-azure-data-management-services/develop-ai-solutions-by-using-azure-database-for-postgresql/implement-indexing-strategies-including-optimizing-query-lat",
@@ -2253,7 +2265,50 @@
             {
               "key": "develop-ai-solutions-by-using-azure-data-management-services/develop-ai-solutions-by-using-azure-database-for-postgresql/configure-compute-memory-and-storage-resources-to-support-ve",
               "text": "Configure compute, memory, and storage resources to support vector workloads",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/postgresql/compute-storage/concepts-compute"
+                  },
+                  "title": "Compute Options - Azure Database for PostgreSQL",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article describes the compute options in an Azure Database for PostgreSQL flexible server.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/postgresql/compute-storage/concepts-storage"
+                  },
+                  "title": "Storage options - Azure Database for PostgreSQL",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article describes the storage options for an Azure Database for PostgreSQL flexible server.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/postgresql/scale/concepts-scaling-resources"
+                  },
+                  "title": "Scaling Resources in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article describes the resource scaling in an Azure Database for PostgreSQL flexible server.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "develop-ai-solutions-by-using-azure-data-management-services/develop-ai-solutions-by-using-azure-database-for-postgresql/run-vector-similarity-search-including-storing-embeddings-se",

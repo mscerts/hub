@@ -1784,6 +1784,72 @@
       "at": "2026-11-14",
       "pinned": true,
       "title": "Wave templates - Supply Chain Management | Dynamics 365"
+    },
+    {
+      "task": "implement-the-inventory-to-deliver-process/manage-warehouse-operations/configure-work-policies-and-work-breaks",
+      "target": "/dynamics365/supply-chain/warehousing/warehouse-work-policies",
+      "decision": "accept",
+      "class": "core",
+      "reason": "A work policy controls whether warehouse work is created when a manufactured item is reported as finished, or when goods are received by using the Warehouse Management mobile app.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Work policies - Supply Chain Management | Dynamics 365"
+    },
+    {
+      "task": "implement-the-plan-to-produce-process/plan-production-operations/execute-explosion-and-validate-results",
+      "target": "/dynamics365/supply-chain/master-planning/trace-explosion",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how you can use tracing to explore the causes behind the outcome of an order explosion, including outlines on various examples.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Use tracing for explosion"
+    },
+    {
+      "task": "implement-the-plan-to-produce-process/run-production-operations/configure-bom-and-formula-lines-resources-routes-and-warehou",
+      "target": "/dynamics365/supply-chain/production-control/manage-subcontract-work-production",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how subcontracted operations are managed in Dynamics 365 Supply Chain Management, including an outline on allocated production operations.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Manage subcontracting work in production"
+    },
+    {
+      "task": "implement-the-plan-to-produce-process/run-production-operations/create-and-process-picking-list-journals",
+      "target": "/dynamics365/finance/general-ledger/production-posting",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Register materials as consumed during production when you post the production picking list journal.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Production order posting"
+    },
+    {
+      "task": "implement-the-plan-to-produce-process/develop-production-strategies/configure-scrap-and-production-error-quantity-posting-parame",
+      "target": "/dynamics365/finance/general-ledger/production-posting",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Explains production order posting of error quantities, a neighbouring posting step the task's parameters control.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Production order posting"
+    },
+    {
+      "task": "implement-the-plan-to-produce-process/run-production-operations/create-and-process-job-card-and-route-card-journals",
+      "target": "/dynamics365/supply-chain/production-control/production-feedback",
+      "decision": "accept",
+      "class": "core",
+      "reason": "The Production job card and Production route card journals are used to report time and quantities per job or operation.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Production feedback"
     }
   ],
   "excludedFamilies": []

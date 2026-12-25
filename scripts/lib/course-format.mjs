@@ -69,8 +69,9 @@ export const SOURCES = Object.freeze(["P1", "P2", "P3", "P4", "P5", "P6"]);
 /**
  * The other sites a course may list pages of, by the kind of their picks. Only the exams they are the first-hand
  * documentation for have them, their source is `P6`, and Microsoft Learn's validator knows nothing of them:
- *   github      GitHub's own sites, for the GitHub exams (GH-*): a docs.github.com page (`/en/...`) or a
- *               learn.github.com page (`/well-architected/...`) that GitHub Learn lists for the exam's topic
+ *   github      GitHub's own sites, for the GitHub exams (GH-*): a docs.github.com page (`/en/...`) that GitHub Learn
+ *               lists for the exam's topic or that covers a task Learn has no page for, or a learn.github.com page
+ *               (`/well-architected/...`)
  *   postgresql  the PostgreSQL manual, for an exam about PostgreSQL: SQL, PL/pgSQL and the server's own features,
  *               which Learn does not document. Always the `current` manual, so that a page moves along with the version
  * `root` recognises a path of the site, `path` is what a target must look like (`shape` says it in words) and `site`,

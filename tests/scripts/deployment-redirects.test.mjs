@@ -133,11 +133,12 @@ test("GA4 loader pushes native Arguments objects rather than arrays", () => {
   assert.deepEqual(Array.from(entry), ["config", "G-TEST"]);
 });
 
-test("generated course pages get no legacy aliases, the older course pages keep theirs", () => {
+test("generated course pages and the hub's own study guides get no legacy aliases, the older course pages keep theirs", () => {
   const rules = redirectRules({}, [
     "certs/courses/ab-100/",
     // the course of an exam that has only a blueprint survey
     "certs/courses/dp-1000/",
+    "certs/studyguides/dp-1000/",
     "certs/courses/az-104course-v3/",
   ]);
   const sources = rules

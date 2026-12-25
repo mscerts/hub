@@ -23,6 +23,7 @@ const legacyDocsPrefixes = [
   "power",
   "prepare",
   "security",
+  "studyguides",
   "supportus",
   "vouchers",
   "welcome",

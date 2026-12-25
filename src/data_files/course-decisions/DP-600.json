@@ -885,6 +885,72 @@
       "by": "maintainer",
       "at": "2026-11-17",
       "title": "Get started with Real-Time Intelligence in Microsoft Fabric"
+    },
+    {
+      "task": "maintain-a-data-analytics-solution/maintain-the-analytics-development-lifecycle/perform-impact-analysis-of-downstream-dependencies-from-lake",
+      "target": "/fabric/governance/impact-analysis",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to visualize and analyze the downstream impact of making changes to Fabric items.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Impact analysis"
+    },
+    {
+      "task": "maintain-a-data-analytics-solution/maintain-the-analytics-development-lifecycle/perform-impact-analysis-of-downstream-dependencies-from-lake",
+      "target": "/fabric/governance/lineage",
+      "decision": "accept",
+      "class": "core",
+      "reason": "To explore an item's downstream connections outside the workspace, open the item's impact analysis.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Lineage in Fabric"
+    },
+    {
+      "task": "prepare-data/transform-data/convert-column-data-types",
+      "target": "/power-query/data-types",
+      "decision": "accept",
+      "class": "core",
+      "reason": "A comprehensive article on the concepts of data types in Power Query, how to define data types for values and the importance of the data types.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Data Types in Power Query - Power Query"
+    },
+    {
+      "task": "prepare-data/transform-data/convert-column-data-types",
+      "target": "/sql/t-sql/data-types/data-type-conversion-database-engine",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about SQL Server data type compatibility and implicit and explicit conversion.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Data Type Conversion (Database Engine) - SQL Server"
+    },
+    {
+      "task": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-relationships-such-as-bridge-tables-and-many-to-ma",
+      "target": "/power-bi/guidance/relationships-many-to-many",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Guidance for developing many-to-many model relationships.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Many-to-many relationship guidance - Power BI"
+    },
+    {
+      "task": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-relationships-such-as-bridge-tables-and-many-to-ma",
+      "target": "/power-bi/transform-model/desktop-many-to-many-relationships",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to use relationships with a many-to-many cardinality to more easily create data models that contain two or more data sources in Power BI Desktop.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Many-to-many relationships in Power BI Desktop - Power BI"
     }
   ],
   "excludedFamilies": []

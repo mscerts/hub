@@ -80,7 +80,7 @@ test("the counts are said in plain words, for the upcoming course and for the co
   );
   assert.equal(
     contentChangeSentence({ other: { added: 2, removed: 1 } }),
-    "Compared with the previous course, the course adds 2 GitHub repositories and drops 1 GitHub repository.",
+    "Compared with the previous course, the course adds 2 GitHub pages and drops 1 GitHub page.",
   );
   const none = { modules: { added: 0, removed: 0 } };
   assert.equal(

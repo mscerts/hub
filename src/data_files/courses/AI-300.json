@@ -11,7 +11,12 @@
     },
     "scopeFingerprint": "61ff67333dee3da929713db00c0436d18049d450",
     "scope": {
-      "courses": [["AI-300T00", "2026-06-22T22:28:00+00:00"]],
+      "courses": [
+        [
+          "AI-300T00",
+          "2026-06-22T22:28:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/automated-evaluation-genaiops",
@@ -2188,7 +2193,36 @@
             {
               "key": "implement-machine-learning-model-lifecycle-and-operations/orchestrate-model-training/manage-distributed-training-for-large-and-deep-learning-mode",
               "text": "Manage distributed training for large and deep learning models",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/machine-learning/how-to-train-distributed-gpu"
+                  },
+                  "title": "Distributed GPU training guide (SDK v2)",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn best practices for distributed training with supported frameworks, such as PyTorch, DeepSpeed, TensorFlow, and InfiniBand.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/machine-learning/reference-checkpoint-performance-for-large-models"
+                  },
+                  "title": "Optimize Checkpoint Performance for Large Models",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how Nebula can save time, resources, and money for large model training applications",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-machine-learning-model-lifecycle-and-operations/orchestrate-model-training/implement-training-pipelines",
@@ -2781,7 +2815,19 @@
             {
               "key": "implement-machine-learning-model-lifecycle-and-operations/monitor-and-maintain-machine-learning-models-in-production/detect-and-analyze-data-drift",
               "text": "Detect and analyze data drift",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/azure/machine-learning/concept-model-monitoring",
+                  "title": "Model monitoring in production",
+                  "shownUnder": "implement-machine-learning-model-lifecycle-and-operations/monitor-and-maintain-machine-learning-models-in-production/monitor-performance-metrics-of-models-deployed-to-production"
+                },
+                {
+                  "path": "/azure/machine-learning/how-to-monitor-model-performance",
+                  "title": "Monitor model performance in production",
+                  "shownUnder": "implement-machine-learning-model-lifecycle-and-operations/monitor-and-maintain-machine-learning-models-in-production/monitor-performance-metrics-of-models-deployed-to-production"
+                }
+              ]
             },
             {
               "key": "implement-machine-learning-model-lifecycle-and-operations/monitor-and-maintain-machine-learning-models-in-production/monitor-performance-metrics-of-models-deployed-to-production",
@@ -2908,7 +2954,36 @@
             {
               "key": "design-and-implement-a-genaiops-infrastructure/implement-foundry-environments-and-platform-configuration/create-and-configure-foundry-resources-and-project-environme",
               "text": "Create and configure Foundry resources and project environments",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/concepts/architecture"
+                  },
+                  "title": "Microsoft Foundry architecture",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the architecture of Microsoft Foundry.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/how-to/create-projects"
+                  },
+                  "title": "Create a project - Microsoft Foundry",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article describes how to create a Microsoft Foundry project so you can work with generative AI in the cloud.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-a-genaiops-infrastructure/implement-foundry-environments-and-platform-configuration/configure-identity-and-access-management-with-managed-identi",
@@ -3239,7 +3314,22 @@
             {
               "key": "design-and-implement-a-genaiops-infrastructure/implement-foundry-environments-and-platform-configuration/deploy-infrastructure-using-bicep-templates-and-azure-cli",
               "text": "Deploy infrastructure using Bicep templates and Azure CLI",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-resource-manager/bicep/deploy-cli"
+                  },
+                  "title": "Deploy Bicep files with the Azure CLI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use Azure Resource Manager and the Azure CLI to deploy resources to Azure. The resources are defined in a Bicep file.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -3946,7 +4036,22 @@
             {
               "key": "optimize-generative-ai-systems-and-model-performance/optimize-retrieval-augmented-generation-rag-performance-and/select-and-fine-tune-embedding-models-for-domain-specific-us",
               "text": "Select and fine-tune embedding models for domain-specific use cases and accuracy improvements",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/architecture/ai-ml/guide/rag/rag-generate-embeddings"
+                  },
+                  "title": "Develop a RAG Solution on Azure - Generate Embeddings Phase - Azure Architecture Center",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "If you don't have a domain-specific model, or if the domain-specific model doesn't perform well, you can fine-tune a general embedding model with your domain-specific vocabulary.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "optimize-generative-ai-systems-and-model-performance/optimize-retrieval-augmented-generation-rag-performance-and/implement-and-optimize-hybrid-search-approaches-combining-se",
@@ -3971,7 +4076,36 @@
             {
               "key": "optimize-generative-ai-systems-and-model-performance/optimize-retrieval-augmented-generation-rag-performance-and/evaluate-and-improve-rag-system-performance-by-using-relevan",
               "text": "Evaluate and improve RAG system performance by using relevance metrics and A/B testing frameworks",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase"
+                  },
+                  "title": "Develop a RAG Solution on Azure - Large Language Model End-to-End Evaluation Phase - Azure Architecture Center",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about how to evaluate your RAG solution from end to end by calculating and evaluating key large language model and similarity metrics.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/concepts/evaluation-evaluators/rag-evaluators"
+                  },
+                  "title": "Retrieval-Augmented Generation (RAG) Evaluators for Generative AI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about Retrieval-Augmented Generation evaluators for assessing relevance, groundedness, and response completeness in generative AI systems.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },

@@ -5013,6 +5013,83 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "manage-windows-server-instances-and-workloads-in-a-hybrid-en/configure-remote-management-for-windows-server-instances-in/configure-and-manage-remote-secure-shell-ssh",
+      "target": "/windows-server/administration/openssh/openssh-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Overview of the OpenSSH tools used by Windows administrators for cross-platform management of remote systems.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "OpenSSH for Windows overview"
+    },
+    {
+      "task": "manage-windows-server-instances-and-workloads-in-a-hybrid-en/configure-remote-management-for-windows-server-instances-in/configure-and-manage-remote-secure-shell-ssh",
+      "target": "/windows-server/administration/openssh/openssh-server-configuration",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about the Windows-specific configuration options for OpenSSH Server on Windows Server and Windows.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "OpenSSH Server Configuration for Windows"
+    },
+    {
+      "task": "manage-storage-and-file-services/configure-and-manage-windows-server-file-shares/configure-smb-settings-and-management",
+      "target": "/windows-server/storage/file-server/manage-smb-dialects",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to manage SMB2 and SMB3 dialects using Group Policy and Windows PowerShell in Windows Server and Windows client.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Manage SMB dialects in Windows and Windows Server 2025"
+    },
+    {
+      "task": "manage-storage-and-file-services/configure-and-manage-windows-server-file-shares/configure-smb-settings-and-management",
+      "target": "/windows-server/storage/file-server/smb-security-hardening",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about SMB security enhancements that help harden your Windows Server 2025 environment and Windows 11 client devices.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "SMB security hardening in Windows Server and Windows Client"
+    },
+    {
+      "task": "manage-storage-and-file-services/configure-windows-server-storage/manage-and-recover-encrypted-volumes",
+      "target": "/windows/security/operating-system-security/data-protection/bitlocker/operations-guide",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to use different tools to manage and operate BitLocker.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "BitLocker operations guide"
+    },
+    {
+      "task": "manage-storage-and-file-services/configure-windows-server-storage/manage-and-recover-encrypted-volumes",
+      "target": "/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about BitLocker recovery scenarios, recovery options, and how to determine root cause of failed automatic unlocks.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "BitLocker recovery overview"
+    },
+    {
+      "task": "secure-windows-server-infrastructure/secure-windows-server-operating-system/configure-microsoft-defender-smartscreen",
+      "target": "/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings",
+      "decision": "accept",
+      "class": "core",
+      "reason": "A list of all available settings for Microsoft Defender SmartScreen using Group Policy and mobile device management (MDM) settings.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Available Microsoft Defender SmartScreen settings"
     }
   ],
   "excludedFamilies": []

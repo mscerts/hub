@@ -309,7 +309,36 @@
             {
               "key": "describe-github-security-suites-features-and-ecosystem/apply-secure-sdlc-and-security-strategies/describe-end-to-end-secure-sdlc-using-github-security-suites",
               "text": "Describe end-to-end secure SDLC using GitHub Security suites",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/tutorials/implement-supply-chain-best-practices/end-to-end-supply-chain-overview"
+                  },
+                  "title": "Securing your end-to-end supply chain - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Introducing best practice guides on complete end-to-end supply chain security including personal accounts, code, and build processes.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/tutorials/implement-supply-chain-best-practices/securing-code"
+                  },
+                  "title": "Best practices for securing code in your supply chain - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "This guide describes the highest impact changes you can make to improve the security of your code.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "describe-github-security-suites-features-and-ecosystem/apply-secure-sdlc-and-security-strategies/compare-prevention-first-approaches-vs-gate-based-security-s",
@@ -594,7 +623,14 @@
             {
               "key": "configure-and-use-secret-protection-formerly-secret-scanning/enable-and-configure-secret-protection/contrast-secret-protection-behavior-for-public-vs-private-en",
               "text": "Contrast Secret Protection behavior for public vs. private/enterprise repositories",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/code-security/concepts/secret-security/secret-scanning",
+                  "title": "Secret scanning - GitHub Docs",
+                  "shownUnder": "describe-github-security-suites-features-and-ecosystem/detect-manage-and-respond-to-security-alerts/identify-vulnerability-and-secret-detection-mechanisms"
+                }
+              ]
             }
           ]
         },
@@ -641,7 +677,36 @@
             {
               "key": "configure-and-use-secret-protection-formerly-secret-scanning/manage-and-respond-to-secret-protection-alerts/describe-the-secret-protection-alert-lifecycle-creation-stat",
               "text": "Describe the Secret Protection alert lifecycle (creation, status, dismissal)",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/concepts/secret-security/about-alerts"
+                  },
+                  "title": "About secret scanning alerts - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Learn about the different types of secret scanning alerts.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/how-tos/manage-security-alerts/manage-secret-scanning-alerts/resolving-alerts"
+                  },
+                  "title": "Resolving alerts from secret scanning - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "After reviewing the details of a secret scanning alert, you should fix and then close the alert.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-use-secret-protection-formerly-secret-scanning/manage-and-respond-to-secret-protection-alerts/respond-to-secret-alerts-and-apply-appropriate-remediation-a",
@@ -658,7 +723,14 @@
             {
               "key": "configure-and-use-secret-protection-formerly-secret-scanning/manage-and-respond-to-secret-protection-alerts/explain-implications-and-best-practices-for-dismissing-or-ig",
               "text": "Explain implications and best practices for dismissing or ignoring alerts",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/code-security/how-tos/manage-security-alerts/manage-secret-scanning-alerts/resolving-alerts",
+                  "title": "Resolving alerts from secret scanning - GitHub Docs",
+                  "shownUnder": "configure-and-use-secret-protection-formerly-secret-scanning/manage-and-respond-to-secret-protection-alerts/describe-the-secret-protection-alert-lifecycle-creation-stat"
+                }
+              ]
             }
           ]
         },
@@ -688,7 +760,36 @@
             {
               "key": "configure-and-use-secret-protection-formerly-secret-scanning/control-access-policies-and-customization/configure-alert-recipients-and-exclusions",
               "text": "Configure alert recipients and exclusions",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/how-tos/manage-security-alerts/manage-secret-scanning-alerts/monitoring-alerts"
+                  },
+                  "title": "Monitoring alerts from secret scanning - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can configure how secret scanning notifies you about secret scanning alerts, and audit how your team responds to these alerts.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/how-tos/secure-your-secrets/customize-leak-detection/exclude-folders-and-files"
+                  },
+                  "title": "Excluding folders and files from secret scanning - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can customize secret scanning to automatically close alerts for secrets found in specific directories or files by configuring a secret_scanning.yml file in your repository.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-use-secret-protection-formerly-secret-scanning/control-access-policies-and-customization/create-and-manage-custom-secret-patterns",
@@ -751,7 +852,36 @@
             {
               "key": "configure-and-use-supply-chain-security-formerly-dependabot/understand-and-manage-dependency-and-supply-chain-risks/sbom-usage-export-options-formats-and-supply-chain-context",
               "text": "SBOM usage: export options, formats, and supply chain context",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/export-dependencies-as-sbom"
+                  },
+                  "title": "Exporting a software bill of materials for your repository - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can export a software bill of materials or SBOM for your repository from the dependency graph. SBOMs allow transparency into your open source usage and help expose supply chain vulnerabilities, reducing supply chain risks.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/rest/dependency-graph/sboms"
+                  },
+                  "title": "REST API endpoints for software bill of materials (SBOM) - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Use the REST API to export the software bill of materials (SBOM) for a repository.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -825,7 +955,50 @@
             {
               "key": "configure-and-use-supply-chain-security-formerly-dependabot/secure-dependencies-during-development/dependency-review-pre-merge-checks-license-and-compliance-va",
               "text": "Dependency Review (pre-merge checks, license and compliance validation, configuration)",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/concepts/supply-chain-security/dependency-review"
+                  },
+                  "title": "Dependency review - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Dependency review lets you catch insecure dependencies before you introduce them to your environment, and provides information on license, dependents, and age of dependencies.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/concepts/supply-chain-security/open-source-license-compliance"
+                  },
+                  "title": "About open source license compliance - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Define and enforce license policy for dependencies in your repositories with open source license compliance.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action"
+                  },
+                  "title": "Configuring the dependency review action - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can use the dependency review action to catch vulnerabilities before they are added to your project.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-use-supply-chain-security-formerly-dependabot/secure-dependencies-during-development/advanced-dependency-update-rules-grouping-auto-dismiss-updat",
@@ -847,7 +1020,36 @@
             {
               "key": "configure-and-use-supply-chain-security-formerly-dependabot/configure-policies-permissions-and-integrations/permissions-and-role-based-alert-assignment",
               "text": "Permissions and role-based alert assignment",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/how-tos/manage-security-alerts/manage-dependabot-alerts/view-dependabot-alerts"
+                  },
+                  "title": "Viewing and updating Dependabot alerts - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Use the Assignees feature to clarify who is responsible for addressing each alert, so your team can track and remediate vulnerabilities more effectively.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization"
+                  },
+                  "title": "Managing security managers in your organization - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can give your security experts the least access they need to configure and monitor the use of security features for codebases in your organization.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-use-supply-chain-security-formerly-dependabot/configure-policies-permissions-and-integrations/workflow-management-for-dependency-and-supply-chain-security",
@@ -1035,7 +1237,36 @@
             {
               "key": "configure-and-use-code-security-formerly-code-scanning-with/analyze-triage-and-remediate-code-scanning-results/review-scan-results-including-dataflow-analysis-insights",
               "text": "Review scan results, including dataflow analysis insights",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/concepts/code-scanning/code-scanning-alerts"
+                  },
+                  "title": "Code scanning alerts - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Learn about the different types of code scanning alerts and the information that helps you understand the problem each alert highlights.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/assess-alerts"
+                  },
+                  "title": "Assessing code scanning alerts for your repository - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "From the security view, you can explore and evaluate alerts for potential vulnerabilities or errors in your project's code.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-use-code-security-formerly-code-scanning-with/analyze-triage-and-remediate-code-scanning-results/alert-lifecycles-autofix-capabilities-and-remediation-workfl",
@@ -1077,12 +1308,70 @@
             {
               "key": "configure-and-use-code-security-formerly-code-scanning-with/optimize-and-automate-code-security-operations/advanced-configuration-and-customization",
               "text": "Advanced configuration and customization",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configuring-advanced-setup-for-code-scanning"
+                  },
+                  "title": "Configuring advanced setup for code scanning - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can configure advanced setup for a repository to find security vulnerabilities in your code using a highly customizable code scanning configuration.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/reference/code-scanning/workflow-configuration-options"
+                  },
+                  "title": "Workflow configuration options for code scanning - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Edit your workflow file to configure how advanced setup scans the code in your project for vulnerabilities and errors.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-use-code-security-formerly-code-scanning-with/optimize-and-automate-code-security-operations/troubleshooting-scan-failures-and-performance-issues",
               "text": "Troubleshooting scan failures and performance issues",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/reference/code-scanning/troubleshoot-analysis-errors/analysis-takes-too-long"
+                  },
+                  "title": "Code scanning analysis takes too long - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can fine tune your code scanning configuration to minimize analysis time.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/reference/code-scanning/troubleshoot-analysis-errors/logs-not-detailed-enough"
+                  },
+                  "title": "Logs are not detailed enough - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Increase log verbosity and generate debugging artifacts when logs lack diagnostic detail.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -1172,7 +1461,36 @@
             {
               "key": "security-operations-best-practices-prioritization-and-remedi/prioritize-and-manage-security-work-at-scale/automated-alert-dismissal-and-documentation-practices",
               "text": "Automated alert dismissal and documentation practices",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/how-tos/manage-security-alerts/manage-dependabot-alerts/enable-delegated-alert-dismissal"
+                  },
+                  "title": "Enabling delegated alert dismissal for Dependabot - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Increase your governance over your Dependabot alerts with delegated alert dismissal.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/auto-triage-dependabot-alerts"
+                  },
+                  "title": "Customizing auto-triage rules to prioritize Dependabot alerts - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can create your own auto-triage rules to control which alerts are dismissed or snoozed, and which alerts you want Dependabot to open pull requests for.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1202,7 +1520,22 @@
             {
               "key": "security-operations-best-practices-prioritization-and-remedi/customize-and-optimize-security-detection/tailoring-security-detection-to-organizational-risk-profiles",
               "text": "Tailoring security detection to organizational risk profiles",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/how-tos/secure-at-scale/configure-organization-security/establish-complete-coverage/create-custom-configuration"
+                  },
+                  "title": "Creating a custom security configuration - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Build a custom security configuration to meet the specific security needs of repositories in your organization.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1263,7 +1596,22 @@
             {
               "key": "security-operations-best-practices-prioritization-and-remedi/shift-left-and-strengthen-preventive-security/early-vulnerability-prevention-through-push-protection-depen",
               "text": "Early vulnerability prevention through push protection, dependency scanning, and pre-merge analysis",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/concepts/secret-security/push-protection"
+                  },
+                  "title": "Push protection - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Preventative security: Push protection acts as a frontline defense mechanism by scanning code for hardcoded secrets at the time of the push.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -1309,7 +1657,36 @@
             {
               "key": "github-security-suites-administration/roll-out-and-manage-security-features-at-scale/understand-feature-availability-and-differences-across-githu",
               "text": "Understand feature availability and differences across GitHub Enterprise Cloud and GitHub Enterprise Server",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/enterprise-cloud@latest/admin/overview/about-github-for-enterprises"
+                  },
+                  "title": "About GitHub for enterprises - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Learn about GitHub's enterprise products and deployment options for GitHub Enterprise.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/get-started/learning-about-github/githubs-plans"
+                  },
+                  "title": "GitHub's plans - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "GitHub Enterprise includes two deployment options: GitHub Enterprise Cloud, which is hosted by GitHub in the cloud, and GitHub Enterprise Server, which is self-hosted.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1360,7 +1737,36 @@
             {
               "key": "github-security-suites-administration/define-governance-access-and-code-security-workflows/configure-enforcement-boundaries-bypass-permissions-and-exce",
               "text": "Configure enforcement boundaries, bypass permissions, and exceptions",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/how-tos/secure-your-secrets/manage-bypass-requests/enable-delegated-bypass"
+                  },
+                  "title": "Enabling delegated bypass for push protection - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Control who can push code containing secrets by requiring bypass approval from designated reviewers.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/reference/security-at-scale/configuration-enforcement"
+                  },
+                  "title": "Security configuration enforcement - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Understand the complexities of enforcing security configurations.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "github-security-suites-administration/define-governance-access-and-code-security-workflows/define-administrator-security-manager-and-developer-roles",
@@ -1406,7 +1812,22 @@
             {
               "key": "github-security-suites-administration/define-governance-access-and-code-security-workflows/understand-apis-and-automation-methods-for-large-scale-secur",
               "text": "Understand APIs and automation methods for large-scale security configuration and governance",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/rest/code-security/configurations"
+                  },
+                  "title": "Configurations - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Use the REST API to create and manage security configurations for your organization.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1428,7 +1849,22 @@
             {
               "key": "github-security-suites-administration/manage-codeql-and-security-automation/understand-available-apis-and-automation-methods-for-large-s",
               "text": "Understand available APIs and automation methods for large-scale security configuration and governance",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/how-tos/secure-at-scale/configure-organization-security/configure-specific-tools/configuring-advanced-setup-for-code-scanning-with-codeql-at-scale"
+                  },
+                  "title": "Configuring advanced setup for code scanning with CodeQL at scale - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Establish a highly customizable code scanning setup at scale with a script.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }

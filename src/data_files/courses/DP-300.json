@@ -12,7 +12,12 @@
     },
     "scopeFingerprint": "b48f83d74840a62c77b93f36974b8a35e68877b3",
     "scope": {
-      "courses": [["DP-300T00", "2026-07-06T20:03:00+00:00"]],
+      "courses": [
+        [
+          "DP-300T00",
+          "2026-07-06T20:03:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/backup-restore-databases",
@@ -704,7 +709,22 @@
             {
               "key": "plan-and-implement-data-platform-resources/plan-and-deploy-azure-sql-solutions/recommend-a-database-sharding-solution",
               "text": "Recommend a database sharding solution",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/database/elastic-scale-introduction"
+                  },
+                  "title": "Scaling out - Azure SQL Database",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Elastic Database client library: The client library is a feature that allows you to create and maintain sharded databases.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "plan-and-implement-data-platform-resources/plan-and-deploy-azure-sql-solutions/deploy-database-offerings-on-selected-platforms",
@@ -859,7 +879,36 @@
             {
               "key": "plan-and-implement-data-platform-resources/plan-and-deploy-azure-sql-solutions/apply-patches-and-updates-for-hybrid-and-infrastructure-as-a",
               "text": "Apply patches and updates for hybrid and infrastructure as a service (IaaS) deployment",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/virtual-machines/windows/servicing-updates-guidelines"
+                  },
+                  "title": "Updating SQL Server - SQL Server on Azure VMs",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn the supported methods to keep SQL Server up to date for SQL Server on Azure VMs, including Azure Update Manager, Automated Patching, custom images, winget for client tools, and post-deployment automation. SQL Server Marketplace images deploy at RTM and require post-deployment servicing.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/sql/sql-server/azure-arc/update"
+                  },
+                  "title": "Configure Automatic Updates",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article explains how to configure automatic updates for SQL Server enabled by Azure Arc.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -5910,7 +5959,22 @@
             {
               "key": "monitor-configure-and-optimize-database-resources/monitor-resource-activity-and-performance/prepare-an-operational-performance-baseline",
               "text": "Prepare an operational performance baseline",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/sql/relational-databases/performance/establish-a-performance-baseline"
+                  },
+                  "title": "Establish a Performance Baseline",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Take performance measurements at regular intervals over time, even when no problems occur, to establish a server performance baseline in SQL Server.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "monitor-configure-and-optimize-database-resources/monitor-resource-activity-and-performance/determine-sources-for-performance-metrics",
@@ -5935,7 +5999,22 @@
             {
               "key": "monitor-configure-and-optimize-database-resources/monitor-resource-activity-and-performance/interpret-performance-metrics",
               "text": "Interpret performance metrics",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/database/monitoring-metrics-alerts"
+                  },
+                  "title": "Monitoring Azure SQL Database with metrics and alerts - Azure SQL Database",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "An overview of Azure SQL Database monitoring using Azure Monitor metrics and alerts.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "monitor-configure-and-optimize-database-resources/monitor-resource-activity-and-performance/configure-and-monitor-activity-and-performance",
@@ -9918,22 +9997,110 @@
             {
               "key": "plan-and-configure-a-high-availability-and-disaster-recovery/plan-an-ha-dr-strategy-for-database-solutions/recommend-ha-dr-strategy-based-on-recovery-point-objective-r",
               "text": "Recommend HA/DR strategy based on Recovery Point Objective/Recovery Time Objective (RPO/RTO) requirements",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/database/high-availability-disaster-recovery-checklist"
+                  },
+                  "title": "High Availability and Disaster Recovery Checklist - Azure SQL Database",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the recommended user configurations that you can implement to maximize availability and ensure recovery for Azure SQL Database.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "plan-and-configure-a-high-availability-and-disaster-recovery/plan-an-ha-dr-strategy-for-database-solutions/evaluate-ha-dr-for-hybrid-deployments",
               "text": "Evaluate HA/DR for hybrid deployments",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/managed-instance/managed-instance-link-disaster-recovery"
+                  },
+                  "title": "Disaster recovery with Managed Instance link - Azure SQL Managed Instance",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article teaches you to configure a hybrid disaster recovery solution between SQL Server hosted anywhere and Azure SQL Managed Instance by using the Managed Instance link, and how to save on licensing costs by activating the Hybrid failover benefit on a license-free DR replica.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/managed-instance/managed-instance-link-feature-overview"
+                  },
+                  "title": "Managed Instance link overview - Azure SQL Managed Instance",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article describes the Managed Instance link, which you can use to replicate data continuously between SQL Server and Azure SQL Managed Instance for scenarios such as migrating to the cloud with minimal downtime, or disaster recovery.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "plan-and-configure-a-high-availability-and-disaster-recovery/plan-an-ha-dr-strategy-for-database-solutions/evaluate-azure-specific-ha-dr-solutions",
               "text": "Evaluate Azure-specific HA/DR solutions",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/database/high-availability-sla-local-zone-redundancy"
+                  },
+                  "title": "Availability Through Local and Zone Redundancy - Azure SQL Database",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the architecture of Azure SQL Database that achieves availability through local redundancy, and high availability through zone redundancy.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/managed-instance/business-continuity-high-availability-disaster-recover-hadr-overview"
+                  },
+                  "title": "Cloud Business Continuity - Disaster Recovery - Azure SQL Managed Instance",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how Azure SQL Managed Instance supports cloud business continuity and disaster recovery to help keep mission-critical cloud applications running.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "plan-and-configure-a-high-availability-and-disaster-recovery/plan-an-ha-dr-strategy-for-database-solutions/plan-a-testing-procedure-for-an-ha-dr-solution",
               "text": "Plan a testing procedure for an HA/DR solution",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/database/disaster-recovery-drills"
+                  },
+                  "title": "Disaster recovery drills - Azure SQL Database",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn guidance and best practices for using Azure SQL Database to perform disaster recovery drills.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -12953,12 +13120,70 @@
             {
               "key": "plan-and-configure-a-high-availability-and-disaster-recovery/configure-ha-dr-for-database-solutions/monitor-an-ha-dr-solution",
               "text": "Monitor an HA/DR solution",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/sql/database-engine/availability-groups/windows/monitoring-of-availability-groups-sql-server"
+                  },
+                  "title": "Tools to monitor availability groups",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "A reference for the various tools available to monitor the performance and health of Always On availability groups.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/sql/database-engine/availability-groups/windows/use-the-always-on-dashboard-sql-server-management-studio"
+                  },
+                  "title": "Using the availability group dashboard in SSMS",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Describes how to use the Always On availability group dashboard to monitor the health of your availability group in SQL Server Management Studio (SSMS).",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "plan-and-configure-a-high-availability-and-disaster-recovery/configure-ha-dr-for-database-solutions/troubleshoot-an-ha-dr-solution",
               "text": "Troubleshoot an HA/DR solution",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/sql/database-engine/availability-groups/windows/troubleshoot-always-on-availability-groups-configuration-sql-server"
+                  },
+                  "title": "Troubleshoot Always On Availability Groups Configuration (SQL Server)",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Troubleshoot typical problems with configuring server instances for Always On availability groups in SQL Server.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/troubleshoot/sql/database-engine/availability-groups/troubleshooting-automatic-failover-problems"
+                  },
+                  "title": "Troubleshooting automatic failover problems",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article provides troubleshooting steps for problems that occur during automatic failover in SQL Server.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }

@@ -1228,6 +1228,39 @@
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "by": "maintainer",
       "at": "2026-11-09"
+    },
+    {
+      "task": "implement-financial-management/implement-and-manage-journals/configure-journal-controls-and-posting-restriction-rules",
+      "target": "/dynamics365/finance/general-ledger/general-journal-processing",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Journal control – Set up restrictions on the company and account type, and also the segment values.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "General journal processing"
+    },
+    {
+      "task": "implement-accounts-receivable-credit-collections-and-subscri/implement-and-manage-accounts-receivable/configure-customers-and-customer-groups-including-configurin",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/sysadmin/cross-company-data-sharing",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Customer and vendor master data sharing enables you to share customer and vendor data across multiple companies.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Cross-company data sharing"
+    },
+    {
+      "task": "implement-accounts-receivable-credit-collections-and-subscri/implement-and-manage-accounts-receivable/configure-customers-and-customer-groups-including-configurin",
+      "target": "/dynamics365/finance/accounts-receivable/copy-customer",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to use shared number sequences to copy a customer to another legal entity but keep the same customer ID.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Copy customers by using shared number sequences"
     }
   ],
   "excludedFamilies": []

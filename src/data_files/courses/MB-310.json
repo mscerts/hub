@@ -1509,7 +1509,22 @@
             {
               "key": "implement-financial-management/implement-and-manage-journals/configure-journal-controls-and-posting-restriction-rules",
               "text": "Configure journal controls and posting restriction rules",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/finance/general-ledger/general-journal-processing"
+                  },
+                  "title": "General journal processing",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Journal control – Set up restrictions on the company and account type, and also the segment values.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-financial-management/implement-and-manage-journals/configure-and-process-periodic-journals",
@@ -3122,7 +3137,36 @@
             {
               "key": "implement-accounts-receivable-credit-collections-and-subscri/implement-and-manage-accounts-receivable/configure-customers-and-customer-groups-including-configurin",
               "text": "Configure customers and customer groups, including configuring shared customers",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/fin-ops-core/dev-itpro/sysadmin/cross-company-data-sharing"
+                  },
+                  "title": "Cross-company data sharing",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Customer and vendor master data sharing enables you to share customer and vendor data across multiple companies.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/finance/accounts-receivable/copy-customer"
+                  },
+                  "title": "Copy customers by using shared number sequences",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use shared number sequences to copy a customer to another legal entity but keep the same customer ID.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-accounts-receivable-credit-collections-and-subscri/implement-and-manage-accounts-receivable/configure-and-process-free-text-invoices-including-recurring",

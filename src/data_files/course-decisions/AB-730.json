@@ -274,6 +274,125 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "understand-generative-ai-fundamentals/understand-generative-ai-capabilities-across-microsoft-365-e/understand-how-the-context-like-work-iq-web-data-or-the-app",
+      "target": "/copilot/plan/manage-public-web-access",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to manage Microsoft Copilot and Microsoft 365 access to web content for your organization.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Data, privacy, and security for web search in Microsoft Copilot and Microsoft Copilot Chat"
+    },
+    {
+      "task": "understand-generative-ai-fundamentals/identify-responsible-ai-and-data-protection-practices/identify-common-risks-including-inaccuracies-prompt-injectio",
+      "target": "/copilot/plan/copilot-prompt-defense-in-depth",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how Microsoft Copilot uses defense-in-depth protections throughout the prompt lifecycle to help secure prompts, grounded data, web content, and AI-generated responses.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Microsoft Copilot prompt defense in depth"
+    },
+    {
+      "task": "understand-generative-ai-fundamentals/identify-responsible-ai-and-data-protection-practices/identify-common-risks-including-inaccuracies-prompt-injectio",
+      "target": "/copilot/plan/microsoft-365-copilot-application-card",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Provides transparency about Microsoft Copilot, including information about responsible AI, key features, available models, intended uses, limitations, evaluations, safety components and mitigations, and best practices.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Application card: Microsoft Copilot (for organizations)"
+    },
+    {
+      "task": "understand-generative-ai-fundamentals/identify-responsible-ai-and-data-protection-practices/select-verification-steps-appropriate-to-the-task-including",
+      "target": "/training/modules/run-end-to-end-work-copilot",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Bring the right context into a task, and verify key claims against their sources.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true
+    },
+    {
+      "task": "understand-generative-ai-fundamentals/identify-responsible-ai-and-data-protection-practices/recognize-and-mitigate-risks-to-sensitive-data",
+      "target": "/copilot/plan/microsoft-365-copilot-privacy",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how Microsoft Copilot uses data and how it stores and protects that data.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Data, Privacy, and Security for Microsoft Copilot"
+    },
+    {
+      "task": "understand-generative-ai-fundamentals/identify-responsible-ai-and-data-protection-practices/recognize-and-mitigate-risks-to-sensitive-data",
+      "target": "/copilot/plan/security-microsoft-copilot",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how Microsoft secures Microsoft Copilot and how Copilot inherits Microsoft 365 security, compliance, and privacy protections.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Security for Microsoft Copilot"
+    },
+    {
+      "task": "understand-generative-ai-fundamentals/identify-responsible-ai-and-data-protection-practices/understand-how-data-protection-restricts-prompt-results",
+      "target": "/copilot/plan/architecture-data-protection-auditing",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Understand how Microsoft Purview data protection, SharePoint oversharing controls, and auditing work with Microsoft Copilot. Also learn about Microsoft Purview sensitivity labels, SharePoint oversharing controls, and Purview tools like eDiscovery and retention policies affect Copilot.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Data protection and auditing for Microsoft Copilot"
+    },
+    {
+      "task": "understand-generative-ai-fundamentals/identify-responsible-ai-and-data-protection-practices/understand-how-data-protection-restricts-prompt-results",
+      "target": "/copilot/plan/enterprise-data-protection",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn what enterprise data protection means for Microsoft Copilot and Microsoft Copilot Chat.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Enterprise data protection in Microsoft Copilot and Microsoft Copilot Chat"
+    },
+    {
+      "task": "manage-prompts-and-chats-by-using-microsoft-365-copilot/create-and-manage-prompts-in-microsoft-365-copilot/schedule-a-prompt",
+      "target": "/copilot/manage/scheduled-prompts",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to manage scheduled prompts in Microsoft Copilot.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Manage Scheduled Prompts for Microsoft Copilot"
+    },
+    {
+      "task": "manage-business-content-and-collaboration-by-using-microsoft/manage-meetings-and-collaboration-by-using-microsoft-365-cop/use-the-facilitator-agent",
+      "target": "/microsoftteams/facilitator-teams",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about how Facilitator in Microsoft Teams enables group collaboration powered by Copilot.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Set up Facilitator in Microsoft Teams - Microsoft Teams"
+    },
+    {
+      "task": "drive-business-outcomes-by-using-agents/perform-business-tasks-by-using-microsoft-copilot-cowork/choose-between-prebuilt-skills-and-custom-skills",
+      "target": "/copilot/cowork/use-cowork",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can create custom skills in three ways: through the guided New skill page, by asking Cowork to build a skill for you in chat, or by adding a SKILL.md file in your OneDrive folder.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Use Copilot Cowork"
     }
   ],
   "excludedFamilies": []

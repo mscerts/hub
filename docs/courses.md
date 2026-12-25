@@ -64,7 +64,7 @@ A supporting pick must carry, in the file:
 
 The page has two tabs under every task, **"Learning"** (modules) and **"Documentation"** (documentation pages). The core picks come first in each; a supporting pick follows them. No button carries a description (maintainer, 2026-10-21): the relation and the reason stay in the course file, where the judging and the validator use them, but the page does not show them. There is no tab of its own for supporting picks.
 
-A task without a page says "We have not picked a page for this task yet", because an empty task is no statement about what Microsoft documents: Learn has a page for most of them. A course links specific pages that cover a task and nothing else, so there is no search link in its place either (maintainer, 2026-12-25).
+A task without a page says "We have not picked a page for this task yet", because an empty task is no statement about what Microsoft documents: Learn has a page for most of them. A course links specific pages that cover a task and nothing else, so there is no search link in its place either (maintainer, 2026-12-25). When you know the page that covers such a task, `node scripts/course-add.mjs` puts it in ([course-gates.md](course-gates.md) > "Pages added by hand"). It did so on 2026-12-25 for 265 of the 268 tasks that had none.
 
 **Three rules of the page** (maintainer, 2026-10-20), applied by the builder and checked by the validator:
 
@@ -101,12 +101,17 @@ A module is not split into its units across the page (maintainer, 2026-10-21; th
 
 ### GitHub pages (the GH-* courses only)
 
-The Learn catalog has little for the GitHub exams, so the courses of GH-100, GH-200, GH-300, GH-500, GH-600 and GH-700 also hold pages that [GitHub Learn](https://learn.github.com) lists for the exam's topic (2026-11-17, maintainer): the pages its learning pathways (`learn.github.com/learning-pathways/<name>`, one per product, three skill levels each) and its GitHub Well-Architected articles point to. They are picks of `target.kind` `github` and the source `P6`:
+The Learn catalog has little for the GitHub exams, so the courses of GH-100, GH-200, GH-300, GH-500, GH-600 and GH-700 also hold pages of GitHub's own sites, of two kinds:
+
+- pages that [GitHub Learn](https://learn.github.com) lists for the exam's topic (maintainer, 2026-11-17): the pages its learning pathways (`learn.github.com/learning-pathways/<name>`, one per product, three skill levels each) and its GitHub Well-Architected articles point to;
+- the GitHub Docs page that covers a task which no Learn page covers, whether a pathway lists it or not (maintainer, 2026-12-25). The page has to be about the task itself, not only about its product.
+
+They are picks of `target.kind` `github` and the source `P6`:
 
 - `target.path` is `/en/...` for a docs.github.com page or `/well-architected/...` for a learn.github.com page, lower case, with no host, query, fragment or trailing slash (the `github` entry of `OTHER_SITES` in `scripts/lib/course-format.mjs`). The address on the page is the page's own: no `WT.mc_id` parameter. The card shows in the task's Documentation tab, after the Learn pages.
 - The title is the page's heading plus ` - GitHub Docs` (` - GitHub Well-Architected`); `evidence` is a sentence of the page itself (its description). A page is shown once in a course, as for any pick.
 - Only a GH-* course may have one (`validateCourse`). Learn's validator knows nothing of these pages: `isCurrent` and the catalog title are not asked, so **a dead docs.github.com link is found by the [Link Checker](monitors/link-checker.md), not here**. The learn.github.com pages (3 on 2026-12-24) are too few for a host of their own there: open them by hand when you rebuild a GH course, as you do for a changed page.
-- Placed by hand from the pathway of the product (Actions for GH-200, Copilot for GH-300 and GH-600, Advanced Security for GH-500, the platform and enterprise pathways for GH-100). Each pick has a pinned `accept` in `src/data_files/course-decisions/<CODE>.json` (`kindOfPath` knows `/en/` and `/well-architected/`), so a rebuild keeps it. The learning pathways' Microsoft Learn courses and GitHub Skills are not picks: the first are in the catalog already, the second belong on the lab pages (AGENTS.md > Lab Pages).
+- Placed by hand (`scripts/course-add.mjs`): from the pathway of the product (Actions for GH-200, Copilot for GH-300 and GH-600, Advanced Security for GH-500, the platform and enterprise pathways for GH-100), and from GitHub Docs for a task without a page. Each pick has a pinned `accept` in `src/data_files/course-decisions/<CODE>.json` (`kindOfPath` knows `/en/` and `/well-architected/`), so a rebuild keeps it. The learning pathways' Microsoft Learn courses and GitHub Skills are not picks: the first are in the catalog already, the second belong on the lab pages (AGENTS.md > Lab Pages).
 - **Left out on purpose:** the product guides (`learn.github.com/product-guides`, rollout playbooks for administrators, no exam topic), the Code Quality pages (not in GH-500's study guide), the YouTube series and third-party providers on GitHub Learn.
 
 ### PostgreSQL manual pages (the course of an exam about PostgreSQL only)
@@ -126,9 +131,9 @@ An exam that Microsoft is only considering (the `POTENTIAL` badge, `AGENTS.md > 
 
 - **The outline** is `src/data_files/blueprint-surveys/<CODE>.json`: `code`, `name`, `source` (the address of Microsoft's post, without a query), `posted` (its day), `closes` (the last day of the survey), `readAt` and `lines`, the survey's audience, areas, tasks and skills written as the lines of a study guide. Every tool of the chain reads it like a stored study guide ([course-source.md](course-source.md)). It has no weights, because the answers to the survey decide them.
 - **The course file** says so in `inputs.survey`, `{ source, posted }`; its `guideHash` is the hash of the outline. Only such a course may have a code of four digits, it names no `guideVersion`, and it stops being valid as soon as the exam has a study guide.
-- **The page** opens with a caution (Microsoft has not confirmed the exam, there is no study guide, the course follows the skills in the survey, linked with its day, and both can change), and nothing on it is called a study guide except the course's own title.
+- **The page** opens with a caution (Microsoft has not confirmed the exam and has not published a study guide, the course follows the skills in the survey, linked with its day, and both can change). When the hub has its own study guide of the exam, `src/content/docs/studyguides/<code>.mdx` (`AGENTS.md > Potential Exam Treatment`), the opening note links it as "our unofficial study guide". Nothing else on the page is called a study guide, except the course's own title.
 - **Left out:** the [Course Guide Watch](monitors/course-guide-watch.md) and the rollout plan (`course-rollout.mjs`) skip it, because there is no guide to compare it with or to build it from. The exam has no Study Guide Changes page.
-- **When Microsoft confirms the exam**, build the course from the study guide, under the real code. Delete the outline, the course file, its decisions and its page, and redirect the page's old address. `tests/scripts/potential-exam.test.mjs` fails while an outline belongs to an exam that is not `POTENTIAL` any more, and keeps the outline, the exam page and the course in step until then.
+- **When Microsoft confirms the exam**, build the course from the study guide, under the real code. Delete the outline, the course file, its decisions, its page and the hub's own study guide, and redirect the old addresses of the two pages. `tests/scripts/potential-exam.test.mjs` fails while an outline belongs to an exam that is not `POTENTIAL` any more, and keeps the outline, the exam page and the course in step until then.
 
 ## The course file
 

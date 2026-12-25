@@ -16,7 +16,7 @@ Automated link validation of the built site, separate from the build. Two indepe
   - `github.com`: 111 links, 2 lanes, 56 x 15 s, about 14 minutes
   - `www.youtube.com`: 87 links, 2 lanes, 44 x 15 s, about 11 minutes
   - `www.postgresql.org`: 95 links, 4 lanes, 24 x 15 s, about 6 minutes (counted on 2026-12-23)
-  - `docs.github.com`: 49 links, 4 lanes, 13 x 15 s, about 3 minutes (counted on 2026-12-24)
+  - `docs.github.com`: 179 links, 4 lanes, 45 x 15 s, about 11 minutes (counted on 2026-12-25)
 
   Count again before a host that already has many links grows or a new one is added to `include`: the biggest host has to stay inside the 25 minutes even if every link of it is silent.
 
