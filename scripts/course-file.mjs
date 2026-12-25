@@ -160,6 +160,16 @@ function preparePageOf(examPage) {
   return card ? { title: card[1], href: card[2] } : null;
 }
 
+/** The address of the hub's own study guide of an exam (docs/courses.md, blueprint surveys), or null when it has none. */
+function studyGuideOf(code, root) {
+  const slug = code.toLowerCase();
+  return existsSync(
+    join(root, "src", "content", "docs", "studyguides", `${slug}.mdx`),
+  )
+    ? `/certs/studyguides/${slug}/`
+    : null;
+}
+
 /**
  * The upcoming course of an exam, read for the page: { course, effective } when it is valid against the version of
  * the guide it names and complete, { reason } when it is not ready to be shown (it still has things to build or
@@ -383,6 +393,7 @@ export async function main(argv, deps = {}) {
     labPage: labPageOf(course.code, root),
     examPage: examPage?.path ?? null,
     prepare: preparePageOf(examPage),
+    studyGuide: studyGuideOf(course.code, root),
   };
   // While the study guide announces other tasks, the page has a tab for the course in force and one for the
   // upcoming course (docs/course-next.md): when the upcoming course exists, is valid and is complete.

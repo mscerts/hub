@@ -115,7 +115,7 @@ test("a course that follows a blueprint survey opens with a caution, and its tex
   );
   assert.match(
     caution,
-    /^Microsoft has not confirmed this exam, so there is no study guide for it yet\./,
+    /^Microsoft has not confirmed this exam and has not published a study guide for it\./,
   );
   assert.ok(
     caution.includes(
@@ -141,6 +141,19 @@ test("a course that follows a blueprint survey opens with a caution, and its tex
   assert.doesNotMatch(page, /practice tests/);
   // a course that follows a study guide has no such caution
   assert.doesNotMatch(renderCourse(exampleCourse().course), /:::caution/);
+});
+
+test("the course of a blueprint survey links the hub's own study guide when there is one; no other course does", () => {
+  const studyGuide = "/certs/studyguides/dp-9999/";
+  assert.match(
+    renderCourse(surveyCourse(), { studyGuide }),
+    /arranged by the skills in the survey \(see our \[unofficial DP-9999 study guide\]\(\/certs\/studyguides\/dp-9999\/\)\)\./,
+  );
+  assert.doesNotMatch(renderCourse(surveyCourse()), /studyguides/);
+  assert.doesNotMatch(
+    renderCourse(exampleCourse().course, { studyGuide }),
+    /studyguides/,
+  );
 });
 
 test("the opening note names the PostgreSQL manual only when the course links pages of it", () => {

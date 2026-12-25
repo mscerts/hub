@@ -1,0 +1,194 @@
+---
+title: DP-1000 Study Guide (Unofficial)
+description: "Unofficial DP-1000 study guide with the audience profile and the skills in Microsoft's survey on AI applications with PostgreSQL on Azure."
+---
+:::caution
+This is not Microsoft's study guide. Microsoft has not confirmed this exam and has not published a study guide for it. This page uses the layout of Microsoft's study guides. Its audience profile and skills come from the [blueprint survey](https://techcommunity.microsoft.com/discussions/skills-hub-discussions/developing-ai-applications-with-postgresql-on-azure-blueprint-survey-opportunity/4584612?WT.mc_id=studentamb_165290) that Microsoft published on December 22, 2026, when it said that it is considering the exam. The skills can still change, and the exam may never be released.
+:::
+
+## Purpose of this document
+
+This study guide helps you understand what to expect on the exam. It lists the topics that the exam might cover and links to more resources, so that you can focus your studies.
+
+| Useful links | Description |
+| --- | --- |
+| [Certification renewal](https://learn.microsoft.com/credentials/certifications/renew-your-microsoft-certification?WT.mc_id=studentamb_165290) | Microsoft associate, expert, and specialty certifications expire every year. You can renew them with a **free** online assessment on Microsoft Learn. |
+| [Your Microsoft Learn profile](https://learn.microsoft.com/users/?WT.mc_id=studentamb_165290) | Connect your certification profile to Microsoft Learn to schedule and renew exams, and to share and print certificates. |
+| [Exam scoring and score reports](https://learn.microsoft.com/credentials/certifications/exam-scoring-reports?WT.mc_id=studentamb_165290) | You need a score of 700 or greater to pass a technical exam. |
+| [Exam sandbox](https://aka.ms/examdemo) | You can explore the exam environment before you take an exam. |
+| [Request accommodations](https://learn.microsoft.com/credentials/certifications/request-accommodations?WT.mc_id=studentamb_165290) | You can request an accommodation if you use assistive devices, need extra time, or need a change to any part of the exam experience. |
+
+## About the exam
+
+On December 22, 2026, Microsoft [said that it is considering a certification](https://techcommunity.microsoft.com/discussions/skills-hub-discussions/developing-ai-applications-with-postgresql-on-azure-blueprint-survey-opportunity/4584612?WT.mc_id=studentamb_165290) for developing AI applications with PostgreSQL on Azure, and asked experts to rate the skills below in a survey. The last day of the survey is January 12, 2027.
+
+DP-1000 is the code in the survey and probably not the real exam code. The name of the exam can change too. Microsoft has not announced a certification name, a beta date, a price, languages, or how much of the exam each skill area makes up.
+
+:::note
+The bullets under each skill show how Microsoft may assess it. The exam can also cover related topics.
+:::
+
+:::note
+Most questions on Microsoft exams cover features that are generally available (GA). An exam can also have questions on preview features if those features are commonly used.
+:::
+
+## Skills measured
+
+### Audience profile
+
+As a PostgreSQL AI Developer, you design, develop, and implement AI-enabled PostgreSQL solutions on Azure for enterprise and AI-enabled applications.
+
+Your responsibilities include:
+
+- Develop resilient, secure, scalable applications that use Azure HorizonDB and Azure Database for PostgreSQL Flexible Server
+- Develop and optimize database code and data access for structured and semi-structured data
+- Implement authorization, authentication, and data protection
+- Implement PostgreSQL AI application capabilities, including AI functions, AI pipelines, vector search, semantic search, hybrid search, knowledge graphs, retrieval-augmented generation (RAG), agents, and LLM capabilities into applications
+- Generate, refactor, and troubleshoot database code by using AI-assisted features
+
+In this role, you work closely with stakeholders, including architects, developers, administrators, and engineers, to deliver secure, resilient, high-performance PostgreSQL solutions that support enterprise applications and AI-driven experiences.
+
+You should have experience developing PostgreSQL databases, including writing SQL and PL/pgSQL code, and optimizing queries. You should also be familiar with cloud database architecture, the VS Code PostgreSQL extension, AI-assisted development tools such as GitHub Copilot, and AI concepts and patterns such as embeddings, vectors, large language models (LLMs), and retrieval-augmented generation (RAG).
+
+### Skills at a glance
+
+- Develop PostgreSQL applications
+- Secure PostgreSQL applications and data
+- Implement PostgreSQL AI application capabilities
+- Configure, integrate, and optimize PostgreSQL environments on Azure
+
+### Develop PostgreSQL applications
+
+#### Configure PostgreSQL environment
+
+- Specify configurations for PostgreSQL parameters and parameter groups
+- Configure PostgreSQL extensions, including AI extensions
+- Configure the VS Code PostgreSQL extension
+- Configure AI model integrations
+
+#### Implement PostgreSQL application data handling and schema changes
+
+- Configure client mappings for JSONB application payloads, including client-side serialization and deserialization, application type mappings, and round-trip fidelity
+- Validate PostgreSQL application payloads against versioned schemas, including JSONB payloads and structured LLM outputs
+- Validate PostgreSQL schema deployments for application compatibility and consistency
+- Implement rollback procedures for schema deployment
+
+#### Implement database transaction controls
+
+- Implement concurrency controls, including version checks, affected-row checks, and handling conflicting updates
+- Implement transaction boundaries and isolation levels across PostgreSQL application operations
+- Implement error handling for transactions
+
+#### Design and implement PostgreSQL database objects
+
+- Design JSONB data models
+- Implement schemas, including tables, relationships, constraints, keys, and data types
+- Implement indexes
+- Implement partition keys, boundaries and partition pruning in PostgreSQL application logic
+- Develop PostgreSQL functions, procedures, and triggers
+- Implement views and materialized views
+
+#### Write advanced PostgreSQL code
+
+- Write common table expressions, correlate queries, and joins
+- Write queries that include window functions
+- Write queries that include JSONB operations
+- Write queries that include regular expressions
+- Write queries that include fuzzy string matching
+
+### Secure PostgreSQL applications and data
+
+#### Implement authentication for PostgreSQL applications
+
+- Configure authentication by using managed identities
+- Configure Microsoft Entra password authentication
+- Configure Microsoft Entra integrated authentication
+- Configure Microsoft Entra Universal with MFA authentication
+- Configure authentication by using Microsoft Entra service principals
+- Rotate PostgreSQL application database credentials
+
+#### Implement authorization for PostgreSQL applications
+
+- Implement authorization filters in PostgreSQL vector retrieval queries
+- Validate agent-generated SQL code against application access policies
+- Restrict AI agent access to PostgreSQL tools and operations
+- Implement read-only PostgreSQL sessions for autonomous agents
+- Identify and resolve security vulnerabilities in PostgreSQL code
+
+#### Implement data protection in PostgreSQL applications
+
+- Implement row-level security (RLS)
+- Implement protection for columns, including pgcrypto and column-level security
+- Create and manage roles for PostgreSQL applications, including role privileges and memberships
+- Implement prompt-injection defenses for PostgreSQL retrieval content
+- Implement data masking in PostgreSQL
+
+### Implement PostgreSQL AI application capabilities
+
+#### Implement embedding and AI pipelines
+
+- Design PostgreSQL schemas for embeddings and associated application metadata
+- Implement document chunking in PostgreSQL ingestion pipelines
+- Configure embedding request batching in PostgreSQL ingestion pipelines
+- Implement embedding generation failure handling in PostgreSQL ingestion pipelines
+- Orchestrate durable PostgreSQL embedding pipeline execution
+- Manage PostgreSQL application embeddings, including generation, persistence, and automated refreshes
+- Implement AI pipelines, including extraction, summarization, and knowledge graph creation
+
+#### Implement PostgreSQL full-text, vector, and hybrid search
+
+- Select vector, full-text, or hybrid search based on query needs
+- Select and apply distance operators for PostgreSQL vector similarity queries
+- Evaluate and optimize PostgreSQL vector search retrieval
+- Configure full-text search, including text search configurations
+- Implement hybrid search over PostgreSQL text and vector data
+- Integrate reranking into PostgreSQL application retrieval pipelines
+
+#### Implement PostgreSQL-backed RAG workflows
+
+- Build RAG context from authorized PostgreSQL search results, including deduplication, token accounting, prioritization, truncation, and token reservations
+- Implement citations for PostgreSQL-backed RAG application responses
+- Deploy versioned RAG retrieval configurations
+- Implement graph-based retrieval in PostgreSQL, including graph construction and traversal
+
+#### Integrate PostgreSQL-backed agents and LLM workflows
+
+- Integrate PostgreSQL vector retrieval into agent tools
+- Integrate PostgreSQL with LLM orchestration frameworks, including Microsoft Agent Framework
+- Integrate PostgreSQL with Microsoft GraphRAG
+- Integrate PostgreSQL with Microsoft Foundry Agent Service
+- Integrate AI agents with PostgreSQL through Model Context Protocol (MCP)
+
+### Configure, integrate, and optimize PostgreSQL environments on Azure
+
+#### Configure database connections
+
+- Configure and validate PostgreSQL application connection pooling
+- Route read-only application workloads to supported PostgreSQL endpoints
+- Implement retry policies for transient connection failures
+- Configure TLS certificate validation in PostgreSQL application connections
+
+#### Implement PostgreSQL APIs and event-driven integrations
+
+- Implement PostgreSQL APIs by using Data API builder REST and GraphQL endpoints
+- Track and consume PostgreSQL data changes for event-driven integrations
+
+#### Analyze and optimize database performance
+
+- Analyze database errors and workload failures
+- Evaluate query performance by using query execution plans, PostgreSQL system catalogs, statistics views, Query Store, and Query Performance Insight
+- Identify and resolve query performance issues, including blocking and deadlocks
+- Identify and resolve index performance issues
+
+## Study resources
+
+Train and get hands-on experience before you take the exam.
+
+| Study resources | Links to learning and documentation |
+| --- | --- |
+| Get trained | [DP-1000 Study Guide Course](/certs/courses/dp-1000/), with training and documentation for each skill<br/>[DP-1000 Study Materials](/certs/azure/dp-1000/), with everything else we have for this exam |
+| Find documentation | [Azure Database for PostgreSQL](https://learn.microsoft.com/azure/postgresql/?WT.mc_id=studentamb_165290)<br/>[Azure HorizonDB](https://learn.microsoft.com/azure/horizondb/?WT.mc_id=studentamb_165290)<br/>[PostgreSQL manual](https://www.postgresql.org/docs/current/)<br/>[Data API builder](https://learn.microsoft.com/azure/data-api-builder/?WT.mc_id=studentamb_165290)<br/>[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/?WT.mc_id=studentamb_165290)<br/>[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/?WT.mc_id=studentamb_165290)<br/>[GraphRAG](https://microsoft.github.io/graphrag/) |
+| Ask a question | [Azure Database for PostgreSQL on Microsoft Q&A](https://learn.microsoft.com/answers/tags/214/azure-database-postgresql?WT.mc_id=studentamb_165290) |
+| Get community support | [Microsoft Blog for PostgreSQL](https://techcommunity.microsoft.com/category/azuredatabases/blog/adforpostgresql?WT.mc_id=studentamb_165290) |
+| Follow Microsoft Learn | [Skills Hub on Microsoft Tech Community](https://techcommunity.microsoft.com/category/skills-hub?WT.mc_id=studentamb_165290) |
+| Find a video | [POSETTE: An Event for Postgres 2026](https://aka.ms/posette-playlist)<br/>[Microsoft Learn shows](https://learn.microsoft.com/shows/browse?WT.mc_id=studentamb_165290) |

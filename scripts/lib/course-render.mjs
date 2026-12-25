@@ -322,6 +322,8 @@ function weightText(weight) {
  * `examPage` (the address of the exam's page on the hub) and `prepare` ({ title, href }: the How to Prepare page
  * that exam page links) add the second paragraph of the intro: which preparation guide the course follows and
  * where the exam's other resources are. Both are optional; the command line reads them from the exam page.
+ * `studyGuide` (the address of the hub's own study guide of an exam that has only a blueprint survey) is linked in
+ * the opening of such a course.
  */
 /**
  * The second paragraph of the intro, as lines (empty when neither address is known): the How to Prepare page the
@@ -493,20 +495,24 @@ function courseBody(
 
 /**
  * The opening of a course that follows a blueprint survey: a caution that Microsoft has not confirmed the exam and
- * where the skills come from, then what the course is.
+ * where the skills come from, then what the course is. `studyGuide` is the address of the hub's own page with these
+ * skills, which stands in for the study guide Microsoft has not published.
  */
-function surveyIntro(course, { examPage, prepare, hasFoundations }) {
+function surveyIntro(
+  course,
+  { examPage, prepare, studyGuide, hasFoundations },
+) {
   const { source, posted } = surveyOf(course);
   const manual = [...eachPick(course)].some(
     ({ pick }) => pick.target.kind === "postgresql",
   );
   return [
     ":::caution",
-    `Microsoft has not confirmed this exam, so there is no study guide for it yet. This course follows the skills in the [blueprint survey](${source}${TRACKING}) that Microsoft published on ${prettyDate(posted)}, when it said that it is considering the exam. The skills can still change, and the exam may never be released.`,
+    `Microsoft has not confirmed this exam and has not published a study guide for it. This course follows the skills in the [blueprint survey](${source}${TRACKING}) that Microsoft published on ${prettyDate(posted)}, when it said that it is considering the exam. The skills can still change, and the exam may never be released.`,
     ":::",
     "",
     ":::note",
-    `This course is a collection of Microsoft Learn modules and documentation pages${manual ? ", and of pages of the PostgreSQL manual" : ""}, arranged by the skills in the survey. Each task of the survey links to the training and the documentation that cover it.${hasFoundations ? " Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks." : ""} Tutorials and quickstarts are left out, and the exercises are inside the modules.`,
+    `This course is a collection of Microsoft Learn modules and documentation pages${manual ? ", and of pages of the PostgreSQL manual" : ""}, arranged by the skills in the survey${studyGuide ? ` (see our [unofficial ${course.code} study guide](${studyGuide}))` : ""}. Each task of the survey links to the training and the documentation that cover it.${hasFoundations ? " Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks." : ""} Tutorials and quickstarts are left out, and the exercises are inside the modules.`,
     ...introGuidance(course, { examPage, prepare }),
     ":::",
     "",
@@ -516,10 +522,15 @@ function surveyIntro(course, { examPage, prepare, hasFoundations }) {
 /** The opening note of a course page: what the course is, and how it fits the hub's preparation guidance. */
 function introNote(
   course,
-  { labPage, examPage, prepare, version, hasFoundations },
+  { labPage, examPage, prepare, studyGuide, version, hasFoundations },
 ) {
   if (surveyOf(course))
-    return surveyIntro(course, { examPage, prepare, hasFoundations });
+    return surveyIntro(course, {
+      examPage,
+      prepare,
+      studyGuide,
+      hasFoundations,
+    });
   const guideUrl = `https://learn.microsoft.com/credentials/certifications/resources/study-guides/${course.code.toLowerCase()}${TRACKING}`;
   return [
     ":::note",
@@ -538,6 +549,7 @@ export function renderCourse(
     only = null,
     examPage = null,
     prepare = null,
+    studyGuide = null,
   } = {},
 ) {
   const version = course.inputs?.guideAsOf
@@ -569,6 +581,7 @@ export function renderCourse(
       labPage,
       examPage,
       prepare,
+      studyGuide,
       version,
       hasFoundations,
     }),

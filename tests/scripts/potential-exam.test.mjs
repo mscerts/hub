@@ -1,7 +1,8 @@
-// The page of an exam Microsoft is only considering: the POTENTIAL badge ("Potential Exam Treatment" in
-// AGENTS.md). Offline; reads the repository, and passes when no exam carries the badge.
+// The pages of an exam Microsoft is only considering: the POTENTIAL badge ("Potential Exam Treatment" in
+// AGENTS.md), the exam page, the hub's own study guide and the course. Offline; reads the repository, and passes when
+// no exam carries the badge.
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import test from "node:test";
 import { followsSurvey } from "../../scripts/course-cards.mjs";
@@ -61,7 +62,8 @@ function problemsOf(code, source) {
   }
   for (const [what, link] of [
     ["an exam card", `title="Exam ${code}`],
-    // the hub's own course ("<CODE> Study Guide Course") may exist: it follows the survey, see below
+    // the hub's own course ("<CODE> Study Guide Course") and study guide ("<CODE> Study Guide (Unofficial)") may
+    // exist: they follow the survey, see below
     ["a study guide card", `title="${code} Study Guide"`],
     ["a Study Guide Changes link", changePath(code)],
     ["a labs link", `/${code.toLowerCase()}/" description="Collection of lab`],
@@ -87,10 +89,11 @@ test("the rules catch what they are for", () => {
   assert.deepEqual(problemsOf("DP-9999", caution + note + card), []);
   // three digits may be the real code, so there is nothing to explain
   assert.deepEqual(problemsOf("DP-999", caution + card), []);
-  // the hub's own course is not a study guide
-  const course =
+  // the hub's own course and study guide do not pass for Microsoft's study guide
+  const own =
+    '<LinkCard title="DP-999 Study Guide (Unofficial)" href="/certs/studyguides/dp-999/"/>\n' +
     '<LinkCard title="DP-999 Study Guide Course" href="/certs/courses/dp-999/"/>\n';
-  assert.deepEqual(problemsOf("DP-999", caution + card + course), []);
+  assert.deepEqual(problemsOf("DP-999", caution + card + own), []);
   const count = (code, source) => problemsOf(code, source).length;
   assert.equal(count("DP-9999", note + caution + card), 2, "wrong order");
   assert.equal(count("DP-9999", caution + card + note), 1, "note too low");
@@ -130,10 +133,124 @@ test("the course of a potential exam follows a blueprint survey and says on top 
   }
 });
 
+const TRACKING = "?WT.mc_id=studentamb_165290";
+const studyGuides = join(root, "src/content/docs/studyguides");
+const surveys = readSurveys(join(root, "src/data_files", SURVEYS_DIR));
+
+/**
+ * What is wrong with the hub's own study guide of a potential exam; an empty list when it is right. `outline` is the
+ * outline of the blueprint survey it shows, `links` the pages it has to name.
+ */
+function studyGuideProblems(source, { code, survey, lines }, links = []) {
+  const [, frontmatter, body] = source.match(
+    /^---\n([\s\S]*?)\n---\n([\s\S]*)$/,
+  );
+  const problems = [];
+  if (
+    !frontmatter.split("\n").includes(`title: ${code} Study Guide (Unofficial)`)
+  )
+    problems.push("the title does not say that it is unofficial");
+  const caution = body.match(/^:::caution\n([^\n]*)\n:::\n/)?.[1] ?? "";
+  if (
+    !/^This is not Microsoft's study guide\. Microsoft has not confirmed this exam/.test(
+      caution,
+    )
+  )
+    problems.push("no :::caution on top that it is not Microsoft's");
+  else if (!caution.includes(`](${survey.source}${TRACKING})`))
+    problems.push("the :::caution does not link Microsoft's post");
+  const skills = body
+    .slice(
+      body.indexOf("## Skills measured"),
+      body.indexOf("## Study resources"),
+    )
+    .split("\n")
+    .filter(Boolean);
+  if (skills.join("\n") !== lines.join("\n")) {
+    const at = lines.findIndex((line, i) => line !== skills[i]);
+    problems.push(
+      `not the survey's words: "${skills[at] ?? skills.at(-1)}" instead of "${lines[at] ?? "the end"}"`,
+    );
+  }
+  for (const link of links)
+    if (!body.includes(`](${link})`)) problems.push(`no link to ${link}`);
+  return problems;
+}
+
+test("the hub's own study guide of a potential exam says that it is unofficial and lists the survey's skills word for word", () => {
+  const codes = existsSync(studyGuides)
+    ? readdirSync(studyGuides).map((name) => name.replace(".mdx", ""))
+    : [];
+  for (const slug of codes) {
+    const outline = surveys.find((s) => s.code.toLowerCase() === slug);
+    assert.ok(
+      outline,
+      `${slug} has no blueprint survey (any more): delete the page and redirect it to the exam page`,
+    );
+    const { area } = potential.find((e) => e.code === outline.code);
+    const source = readFileSync(join(studyGuides, `${slug}.mdx`), "utf8");
+    const links = [`/certs/${area}/${slug}/`];
+    if (existsSync(join(root, "src/content/docs/courses", `${slug}.mdx`)))
+      links.push(`/certs/courses/${slug}/`);
+    assert.deepEqual(studyGuideProblems(source, outline, links), [], slug);
+    const page = readFileSync(
+      join(root, "src/content/docs", area, `${outline.code}.mdx`),
+      "utf8",
+    );
+    assert.ok(
+      page
+        .split("<Tabs>")[0]
+        .includes(
+          `<LinkCard title="${outline.code} Study Guide (Unofficial)" href="/certs/studyguides/${slug}/"`,
+        ),
+      `${slug}: the Get Started card of the exam page does not link it`,
+    );
+  }
+});
+
+test("the rules of the hub's own study guide catch what they are for", () => {
+  const outline = {
+    code: "DP-9999",
+    survey: { source: "https://techcommunity.microsoft.com/discussions/a/b/1" },
+    lines: ["## Skills measured", "### Area", "#### Group", "- One", "- Two"],
+  };
+  const good = `---
+title: DP-9999 Study Guide (Unofficial)
+---
+:::caution
+This is not Microsoft's study guide. Microsoft has not confirmed this exam. See its [survey](${outline.survey.source}${TRACKING}).
+:::
+
+## Skills measured
+
+### Area
+
+#### Group
+
+- One
+- Two
+
+## Study resources
+
+[Exam](/certs/azure/dp-9999/)
+`;
+  const problems = (source) =>
+    studyGuideProblems(source, outline, ["/certs/azure/dp-9999/"]);
+  assert.deepEqual(problems(good), []);
+  for (const [what, source] of [
+    ["passes for official", good.replace(" (Unofficial)", "")],
+    ["no caution", good.replace(":::caution", ":::note")],
+    ["no post", good.replace(TRACKING, "")],
+    ["a skill reworded", good.replace("- One", "- 1")],
+    ["a skill missing", good.replace("- Two\n", "")],
+    ["a skill added", good.replace("- Two\n", "- Two\n- Three\n")],
+    ["no exam page", good.replace("/certs/azure/", "/")],
+  ])
+    assert.equal(problems(source).length, 1, what);
+});
+
 test("every blueprint survey belongs to a potential exam, names the post its page links, and is what the course is built on", () => {
-  for (const outline of readSurveys(
-    join(root, "src/data_files", SURVEYS_DIR),
-  )) {
+  for (const outline of surveys) {
     const { code } = outline;
     const exam = potential.find((e) => e.code === code);
     assert.ok(

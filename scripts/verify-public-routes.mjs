@@ -50,6 +50,27 @@ function collectLocalJsonLdImages(value, out = []) {
   return out;
 }
 
+/** Astro's generated `<meta http-equiv="refresh">` page, which only sends the visitor on. */
+const isRedirectStub = (html) =>
+  /http-equiv=["']refresh["']/i.test(html) && !/<main\b/i.test(html);
+
+/**
+ * The addresses in the sitemap that only send the visitor on. Every page has such a stub at its old address without
+ * /certs/ (src/pages/[...slug].astro), and the sitemap leaves them out by folder (`legacyDocsPrefixes` in
+ * astro.config.mjs), where a new folder of pages is easily forgotten.
+ */
+export async function redirectsInSitemap(distDir) {
+  const sitemap = await readFile(join(distDir, "sitemap-0.xml"), "utf8");
+  const found = [];
+  for (const [, address] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const { pathname } = new URL(address);
+    if (!pathname.endsWith("/")) continue;
+    const file = join(distDir, pathname, "index.html");
+    if (isRedirectStub(await readFile(file, "utf8"))) found.push(pathname);
+  }
+  return found;
+}
+
 /**
  * Verify across a built `dist/` tree that:
  * 1. Every internal `#fragment` link resolves to an actual `id="..."` on the target HTML page.
@@ -65,10 +86,7 @@ export async function verifyBuiltHtmlAnchorsAndAssets(
 
   for (const file of htmlFiles) {
     const html = await readFile(file, "utf8");
-    // Skip Astro's generated `<meta http-equiv="refresh">` redirect stub files.
-    if (/http-equiv=["']refresh["']/i.test(html) && !/<main\b/i.test(html)) {
-      continue;
-    }
+    if (isRedirectStub(html)) continue;
     const rel =
       "/" +
       relative(distDir, file)
@@ -216,6 +234,11 @@ export async function verifyPublicRoutes(
   }
   assert.doesNotMatch(sitemap, /<loc>[^<]*\/(?:wiki|wiki-next)\//);
   assert.doesNotMatch(sitemap, /<loc>[^<]*\/certs\/guide\/markdown\//);
+  assert.deepEqual(
+    await redirectsInSitemap(distDir),
+    [],
+    "the sitemap lists addresses that only redirect: is a new folder missing in legacyDocsPrefixes of astro.config.mjs?",
+  );
   const rules = new Map(
     redirects
       .trim()

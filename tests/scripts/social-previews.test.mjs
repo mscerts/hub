@@ -76,6 +76,18 @@ test("product icons distinguish platforms and related pages", () => {
   }
 });
 
+test("the hub's own study guide of a potential exam has the exam's card and says that it is unofficial", () => {
+  const cards = catalog([
+    { id: "azure/dp-1000", data: { examName: "PostgreSQL on Azure" } },
+    { id: "studyguides/dp-1000", data: { title: "DP-1000 Study Guide" } },
+    { id: "courses/dp-1000" },
+  ]);
+  const card = cards.get("/certs/studyguides/dp-1000/");
+  assert.match(card.title, /PostgreSQL on Azure Study Guide \(Unofficial\)$/);
+  assert.equal(card.headline, "DP-1000");
+  for (const [, url] of card.links) assert.ok(cards.has(url), url);
+});
+
 test("unlisted and expired offers never advertise discounts", () => {
   const offer = (data) =>
     catalog([{ id: "vouchers/test", data: { title: "Offer", ...data } }]).get(

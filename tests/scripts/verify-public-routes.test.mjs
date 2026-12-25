@@ -3,7 +3,10 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { verifyBuiltHtmlAnchorsAndAssets } from "../../scripts/verify-public-routes.mjs";
+import {
+  redirectsInSitemap,
+  verifyBuiltHtmlAnchorsAndAssets,
+} from "../../scripts/verify-public-routes.mjs";
 
 function makeScratchDist(files) {
   const dir = mkdtempSync(join(tmpdir(), "verify-public-routes-"));
@@ -46,6 +49,21 @@ test("verifyBuiltHtmlAnchorsAndAssets catches missing #fragment ids and missing 
     assert.equal(errors.length, 2);
     assert.match(errors.join("\n"), /missing id="#wrong-anchor"/);
     assert.match(errors.join("\n"), /social\.png.*does not exist in dist/);
+  } finally {
+    rmSync(dist, { recursive: true, force: true });
+  }
+});
+
+test("redirectsInSitemap names the addresses of the sitemap that only send the visitor on", async () => {
+  const loc = (path) => `<url><loc>https://msfthub.com${path}</loc></url>`;
+  const dist = makeScratchDist({
+    "sitemap-0.xml": `<urlset>${loc("/")}${loc("/certs/guide/")}${loc("/guide/")}</urlset>`,
+    "index.html": "<html><body><main>Home</main></body></html>",
+    "certs/guide/index.html": "<html><body><main>Guide</main></body></html>",
+    "guide/index.html": `<!doctype html><title>Redirecting</title><meta http-equiv="refresh" content="0;url=/certs/guide/">`,
+  });
+  try {
+    assert.deepEqual(await redirectsInSitemap(dist), ["/guide/"]);
   } finally {
     rmSync(dist, { recursive: true, force: true });
   }
