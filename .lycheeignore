@@ -11,3 +11,9 @@ chatgpt\.com
 claude\.ai
 # The scheduled external check (lychee-external.toml) only checks hosts that are
 # allowlisted there, so these lines are a second safety net for the share buttons.
+# Links that are meant to open a sign-in page: the free trials on /certs/prepare/labs/. The redirect
+# check of the external check would call them "probably gone" (docs/monitors/link-checker.md); lychee
+# still checks that they answer.
+aka\.ms/EntraSuiteTrial
+go\.microsoft\.com/fwlink/\?linkid=2260943
+go\.microsoft\.com/fwlink/p/\?linkid=2222651

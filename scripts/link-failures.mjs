@@ -30,11 +30,14 @@
 //     same site (the site root included), after at least one permanent hop (301, 308), is
 //     "probably gone": same tracker (the `redirects` map), same two-runs rule, a second table in
 //     the same running issue. Temporary hops only (302, 303, 307) are a warning in the job
-//     summary. Other redirects (http to https, www, a trailing slash, a locale, a query; another
-//     site; another page of the same site) are only counted. A run without usable redirect
-//     data (no verbose, REDIRECT_CHECK=0, more than MAX_REDIRECT_FINDINGS candidates at once)
-//     leaves what the check knew as it was. A link that still is the right page goes into
-//     .lycheeignore (a regular expression per line): the redirect check skips what it matches.
+//     summary. A link that ends on a Microsoft sign-in page, or an aka.ms short link that no
+//     longer exists, is "probably gone" too, whatever the codes of its chain. Another page of
+//     the same site is listed in the job summary; the other redirects (http to https, www, a
+//     trailing slash, a locale, a query; another site) are only counted. A run without usable
+//     redirect data (no verbose, REDIRECT_CHECK=0, more than MAX_REDIRECT_FINDINGS candidates at
+//     once) leaves what the check knew as it was. A link that still is the right page (or that is
+//     meant to open a sign-in, like a free trial) goes into .lycheeignore (a regular expression
+//     per line): the redirect check skips what it matches.
 //
 // The first run is a silent baseline: nothing has failed twice yet. The issue is
 // created BEFORE the tracker is written (the workflow only commits the tracker when
@@ -70,8 +73,8 @@
 //   REPORT_AFTER_RUNS    2        (consecutive failing runs before a link is reported)
 //   STREAK_MAX_GAP_DAYS  15       (a first failure older than this does not count as "the run before")
 //   REDIRECT_CHECK       1        (0 = skip the redirect check: what it knew stays as it was)
-//   MAX_REDIRECT_FINDINGS 25      (more permanent redirects to a parent page than this in one run = a change of
-//                                  the site, not retired pages: none is reported, the state stays as it was)
+//   MAX_REDIRECT_FINDINGS 25      (more links than this that are "probably gone" by a redirect in one run = a change
+//                                  of a site, not retired pages: none is reported, the state stays as it was)
 //   TODAY                (unset)  tests only: the date of the run, YYYY-MM-DD
 //   CREATE_ISSUES        0        (1 = create, edit, comment on and close issues with the gh CLI)
 //   DRY_RUN              0        (1 = do not touch issues or the tracker)
@@ -125,11 +128,11 @@ export const DEFAULT_MAX_FAILED_PCT = 25;
 export const DEFAULT_MAX_REDIRECT_FINDINGS = 25;
 /** The marker line in the issue body that carries the listed links (read back to see what changed). */
 export const URLS_MARKER = "link-failures-urls";
-/** The same for the links of the second table, the ones that now redirect to a parent page. */
+/** The same for the links of the second table, the ones that now redirect to a parent page or a sign-in page. */
 export const REDIRECTS_MARKER = "link-failures-redirects";
 /** The heading of that second table in the running issue. */
 export const REDIRECTS_HEADING =
-  "Links that now redirect to a parent page (the page is probably gone)";
+  "Links that now redirect to a parent page or a sign-in page (the page is probably gone)";
 
 /** Answers that say "no" to a visitor without a browser or an account, not "this page is gone". */
 const WARNING_CODES = new Set([401, 403, 405, 406, 407, 408, 429]);
@@ -156,6 +159,8 @@ const MAX_TABLE_ROWS = 80;
 const MAX_BODY_CHARS = 60_000;
 const MAX_MARKER_CHARS = 15_000;
 const MAX_LOCATIONS_PER_LINK = 5;
+/** Rows of the job summary's list of moved links: all of them on a normal day (35 on 2026-12-25). */
+const MAX_MOVED_LISTED = 200;
 
 // ---------------------------------------------------------------------------
 // Config
@@ -510,11 +515,17 @@ export function untrustworthyReason(
 }
 
 // ---------------------------------------------------------------------------
-// Redirects: links that still answer, but now land on a parent page
+// Redirects: links that still answer, but now land on a parent page or a sign-in page
 // ---------------------------------------------------------------------------
 
 /** A permanent redirect says "this address is gone for good"; 302, 303 and 307 do not. */
 const PERMANENT_REDIRECT_CODES = new Set([301, 308]);
+/**
+ * Hosts that show nothing but Microsoft's sign-in form. A link that ends on one gives a visitor
+ * nothing of what it names: a blog post that Microsoft took back, or published again under another
+ * address, answers like this (with 302 hops, and lychee calls the form 200 OK).
+ */
+const SIGN_IN_HOSTS = new Set(["login.microsoftonline.com", "login.live.com"]);
 /** The locale segment that starts many Microsoft paths: en-us, cs-cz (the hyphenated form only). */
 const LOCALE_SEGMENT = /^[a-z]{2}-[a-z]{2}$/i;
 /** A last path segment that only names the default document of a directory: /x/index.html is /x/. */
@@ -561,6 +572,7 @@ export function normalizeUrl(url) {
  *                   the site root included (a link to the root itself can never be demoted)
  *   dead-shortlink  an `aka.ms` short link that Microsoft resolved to `bing.com/?ref=aka` because the
  *                   alias does not exist or was retired
+ *   sign-in         Microsoft's sign-in form (SIGN_IN_HOSTS) for a link that is no sign-in address itself
  *   moved           another page of the same site
  *   other-site      another host (a short link, a domain move): not judged
  *   unknown         an address that is not http(s)
@@ -570,6 +582,9 @@ export function redirectRelation(origin, final) {
   const to = normalizeUrl(final);
   if (!from || !to) return "unknown";
   if (from.host !== to.host) {
+    if (SIGN_IN_HOSTS.has(to.host) && !SIGN_IN_HOSTS.has(from.host)) {
+      return "sign-in";
+    }
     if (from.host === "aka.ms" && to.host === "bing.com") {
       try {
         if (new URL(final).searchParams.get("ref") === "aka") {
@@ -653,8 +668,9 @@ const unusableRedirects = (reason) => ({
  *
  * `usable` is false when there is nothing to judge from: no `redirect_map`, or lychee counted
  * redirects but lists none (it only lists them when run verbose). An empty map next to a count
- * of 0 is usable and means that nothing redirects. A candidate (`redirect-hub`) is `permanent`
- * when at least one hop is a 301 or a 308. `tooMany` is set when more than `maxFindings`
+ * of 0 is usable and means that nothing redirects. A candidate carries its `relation`. A
+ * `redirect-hub` is `permanent` when at least one hop is a 301 or a 308; a `dead-shortlink` and a
+ * `sign-in` always are, whatever the codes say. `tooMany` is set when more than `maxFindings`
  * permanent candidates stand in one run.
  */
 export function analyzeRedirects(
@@ -737,8 +753,12 @@ export function analyzeRedirects(
     else {
       analysis.candidates.push({
         ...seen,
+        // the query of a sign-in address belongs to one single request (nonce, state): only the
+        // page itself is kept, so the tracker and the issue say the same on every run
+        final: relation === "sign-in" ? final.split(/[?#]/)[0] : final,
+        relation,
         permanent:
-          relation === "dead-shortlink" ||
+          relation !== "redirect-hub" ||
           seen.codes.some((c) => PERMANENT_REDIRECT_CODES.has(c)),
       });
     }
@@ -905,14 +925,14 @@ export function advanceTracker(previous, results, today, options = {}) {
 }
 
 /**
- * The `redirects` of the tracker after this run: the links that now redirect to a parent page,
- * by the same streak rules as the dead links (advanceEntry). `previous` is the tracker's
+ * The `redirects` of the tracker after this run: the links that now redirect to a parent page or a
+ * sign-in page, by the same streak rules as the dead links (advanceEntry). `previous` is the tracker's
  * `redirects`, `analysis` analyzeRedirects(), `results` the failed links of the run.
  *   permanent candidate                          -> advanceEntry, with what this run saw
  *                                                   (where it lands, the codes, the pages)
  *   candidate with temporary hops only           -> the record, if any, is kept as it was
  *   a link with an inconclusive answer this run  -> the record is kept as it was
- *   anything else (it does not redirect to a parent page any more, it is ignored, it failed
+ *   anything else (it does not redirect to such a page any more, it is ignored, it failed
  *   for good, it left the site)                  -> dropped
  * With nothing to judge from (analysis not usable: no verbose, switched off) or a flood of
  * candidates (analysis.tooMany) nothing is learned and nothing is lost: `previous` as it was.
@@ -1133,7 +1153,7 @@ export function extractListedUrls(body) {
   return readMarker(body, URLS_MARKER);
 }
 
-/** The links of the second table (redirecting to a parent page) an issue body lists: none for an issue that has no such table. */
+/** The links of the second table (redirecting to a parent page or a sign-in page) an issue body lists: none for an issue that has no such table. */
 export function extractListedRedirects(body) {
   return readMarker(body, REDIRECTS_MARKER);
 }
@@ -1146,20 +1166,20 @@ const DEAD_INTRO =
 const REDIRECTS_ONLY_INTRO =
   "The daily external link check of the built site found no dead link. The list is the current state: the next daily run edits it, comments here when links are added or fixed, and closes this issue when none is left.";
 const REDIRECTS_INTRO =
-  "These links still answer, but a permanent redirect now sends them to a parent page of their own site (often the site root or a hub page) on two runs in a row. That usually means the page behind the link was retired. They are less urgent than a dead link: nothing fails for a visitor, but the card no longer leads where it says.";
+  "These links still answer, but on two runs in a row they led somewhere else: with a permanent redirect to a parent page of their own site (often the site root or a hub page), to Microsoft's sign-in page or, for a Microsoft short link that does not exist any more, to Bing. That usually means the page behind the link was retired, or published again under another address. They are less urgent than a dead link: a visitor gets a page, but not the one the card names.";
 const REDIRECTS_STEP =
-  "For a link that redirects to a parent page: open it. If the page is gone, remove the card (and anything on the page that depends on it) or use the verified replacement; never guess an address. If it is still the right page, add its URL to `.lycheeignore` (one regular expression per line, dots escaped): that excludes it from the redirect check, and the next run drops it from this list.";
+  "For a link that redirects to a parent page or a sign-in page: open it in a private window. If the page is gone, remove the card (and anything on the page that depends on it) or use the verified replacement; never guess an address. A blog post that now asks for a sign-in was often published again: look for its headline on the same blog. If the link is still right (a parent page that has the content, a free trial that starts with a sign-in), add its URL to `.lycheeignore` (one regular expression per line, dots escaped): that excludes it from the redirect check, and the next run drops it from this list.";
 const BUILD_STEP =
   "Run `pnpm build`. The check runs again tomorrow; you can also start the Link Checker workflow by hand.";
 const UNLISTED_DEAD =
   "Links that fail only once, and answers like 403, 429, 5xx or a timeout, are not listed: they say little about the page.";
 const UNLISTED_REDIRECTS =
-  "Redirects that only change the form of the address (http to https, `www`, a trailing slash, a locale, a query), that lead to another site or to another page of the same site, or that are only temporary, are not listed either.";
+  "Redirects that only change the form of the address (http to https, `www`, a trailing slash, a locale, a query), that lead to another page of the same site or to another site, or that lead to a parent page only temporarily, are not listed either.";
 
 /**
  * The text of the running issue: the table of the dead links and, when there are any, a second,
- * lower-urgency one with the links that now redirect to a parent page (`redirects`: the
- * confirmed entries of the tracker's `redirects`). It depends only on the confirmed links (no
+ * lower-urgency one with the links that now redirect to a parent page or a sign-in page (`redirects`:
+ * the confirmed entries of the tracker's `redirects`). It depends only on the confirmed links (no
  * dates or run links), so an unchanged situation yields an identical text and no edit; with no
  * `redirects` it is exactly the text of the dead links alone.
  * `locations` maps a link to `{ places, total }`, `pages` maps it to site paths (shown sorted;
@@ -1292,14 +1312,17 @@ export function buildChangeComment({
   };
   section("Newly confirmed dead", added);
   section("Fixed or gone", removed);
-  section("Newly redirecting to a parent page", addedRedirects);
-  section("No longer redirecting to a parent page, or gone", removedRedirects);
+  section(
+    "Newly redirecting to a parent page or a sign-in page",
+    addedRedirects,
+  );
+  section("No longer redirecting to such a page, or gone", removedRedirects);
   lines.push("", "The list in the issue text is up to date.");
   return lines.join("\n");
 }
 
 export function buildCloseComment({ today, runUrl }) {
-  return `No link has failed on two consecutive runs and none redirects to a parent page in the link check of ${today}${runUrl ? ` ([run](${runUrl}))` : ""}, so there is nothing left to fix. Closing this issue; a link that fails twice in a row, or that redirects to a parent page twice in a row, opens a new one.`;
+  return `No link has failed on two consecutive runs and none redirects to a parent page or a sign-in page in the link check of ${today}${runUrl ? ` ([run](${runUrl}))` : ""}, so there is nothing left to fix. Closing this issue; a link that fails twice in a row, or that redirects to such a page twice in a row, opens a new one.`;
 }
 
 export function buildCheckFailedBody({
@@ -1476,8 +1499,8 @@ const redirectBullet = (r, state = "") =>
 /**
  * The "Redirects" section of the job summary, as lines: what the redirect check saw, or why it did
  * not look. `redirects` is `{ status, reason, analysis, maxFindings }` where status is "off",
- * "unusable" (no data to judge from), "too-many" (a flood of permanent redirects to a parent
- * page: none is reported) or "ok"; `tracker` is the tracker after the run and `confirmed` the set
+ * "unusable" (no data to judge from), "too-many" (a flood of links that are probably gone: none is
+ * reported) or "ok"; `tracker` is the tracker after the run and `confirmed` the set
  * of redirecting links that are reported.
  */
 export function buildRedirectSummary({ redirects, tracker, confirmed }) {
@@ -1500,12 +1523,20 @@ export function buildRedirectSummary({ redirects, tracker, confirmed }) {
     lines.push("No link answered through a redirect.");
     return lines;
   }
+  const count = (relation) =>
+    a.candidates.filter((c) => c.relation === relation).length;
   const parts = [
     `${a.same} only changed the form of the address (http to https, \`www\`, a trailing slash, a locale, a query)`,
     `${a.otherSite} lead to another site (not judged)`,
     `${a.moved.length} to another page of the same site`,
-    `${a.candidates.length} to a parent page of their own site`,
+    `${count("redirect-hub")} to a parent page of their own site`,
   ];
+  const signIn = count("sign-in");
+  const shortLinks = count("dead-shortlink");
+  if (signIn) parts.push(`${signIn} to a sign-in page`);
+  if (shortLinks) {
+    parts.push(`${shortLinks} to Bing (an \`aka.ms\` short link that is gone)`);
+  }
   if (a.unknown) parts.push(`${a.unknown} to an address that is not http(s)`);
   if (a.ignored) parts.push(`${a.ignored} skipped (.lycheeignore)`);
   lines.push(
@@ -1514,7 +1545,7 @@ export function buildRedirectSummary({ redirects, tracker, confirmed }) {
   if (status === "too-many") {
     lines.push(
       "",
-      `**Too many at once:** ${a.permanent} links now redirect permanently to a parent page of their own site, more than the limit of ${maxFindings} (\`MAX_REDIRECT_FINDINGS\`). That looks like a change of the site, not ${a.permanent} retired pages, so none of them was reported and what the redirect check knew was left as it was. By host:`,
+      `**Too many at once:** ${a.permanent} links now redirect permanently to a parent page of their own site or to a sign-in page, more than the limit of ${maxFindings} (\`MAX_REDIRECT_FINDINGS\`). That looks like a change of the site, not ${a.permanent} retired pages, so none of them was reported and what the redirect check knew was left as it was. By host:`,
       "",
       ...a.hosts.slice(0, 15).map((h) => `- ${code(h.host)}: ${h.count}`),
     );
@@ -1524,7 +1555,7 @@ export function buildRedirectSummary({ redirects, tracker, confirmed }) {
   if (permanent.length && status === "ok") {
     lines.push(
       "",
-      `**Probably gone: a permanent redirect to a parent page (${permanent.length})**`,
+      `**Probably gone: a permanent redirect to a parent page, or a redirect to a sign-in page (${permanent.length})**`,
       "",
     );
     for (const r of permanent.slice(0, 100)) {
@@ -1551,10 +1582,13 @@ export function buildRedirectSummary({ redirects, tracker, confirmed }) {
   if (a.moved.length) {
     lines.push(
       "",
-      `**Moved to another page of the same site (${a.moved.length}): not reported${a.moved.length > 20 ? ", first 20" : ""}**`,
+      `**Moved to another page of the same site (${a.moved.length}): not reported**`,
       "",
-      ...a.moved.slice(0, 20).map((r) => redirectBullet(r)),
+      ...a.moved.slice(0, MAX_MOVED_LISTED).map((r) => redirectBullet(r)),
     );
+    if (a.moved.length > MAX_MOVED_LISTED) {
+      lines.push(`- and ${a.moved.length - MAX_MOVED_LISTED} more`);
+    }
   }
   return lines;
 }
@@ -1719,7 +1753,7 @@ function annotateRedirects(cfg, run) {
     annotateRun(
       cfg,
       "warning",
-      `${analysis.permanent} links now redirect permanently to a parent page of their own site, more than the limit of ${maxFindings} (MAX_REDIRECT_FINDINGS): none was reported and what the redirect check knew was left as it was. Hosts: ${hosts}.`,
+      `${analysis.permanent} links now redirect permanently to a parent page of their own site or to a sign-in page, more than the limit of ${maxFindings} (MAX_REDIRECT_FINDINGS): none was reported and what the redirect check knew was left as it was. Hosts: ${hosts}.`,
     );
   } else if (run.status === "ok") {
     const temporary = run.analysis.candidates.filter(

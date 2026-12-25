@@ -19,6 +19,7 @@ import {
   buildCheckFailedBody,
   buildCloseComment,
   buildDeadLinksBody,
+  buildRedirectSummary,
   buildSourceIndex,
   classifyStatus,
   collectDistLinks,
@@ -46,6 +47,7 @@ import {
   untrustworthyReason,
   urlVariants,
 } from "../../scripts/link-failures.mjs";
+import { editPageUrl } from "../../src/utils/edit-page.mjs";
 
 const repoRoot = resolve(import.meta.dirname, "../..");
 const script = join(repoRoot, "scripts/link-failures.mjs");
@@ -1173,6 +1175,27 @@ test("the real allowlist selects resource links and skips share buttons, Learn a
       patterns.some((p) => new RegExp(p).test(page)),
       page,
     );
+  // GitHub: every link into a repository, but not a bare github.com/<name>/ page and not the "edit
+  // this page" link of the docs pages, which opens GitHub's sign-in whether the file exists or not
+  const checked = (url) => patterns.some((p) => new RegExp(p).test(url));
+  for (const url of [
+    "https://github.com/mscerts/hub",
+    "https://github.com/mscerts/hub/",
+    "https://www.github.com/skills/secure-code-game?tab=readme-ov-file#readme",
+    "https://github.com/owner/repo#labs",
+    "https://github.com/owner/repo/blob/master/Instructions/Labs/LAB_01.md",
+    "https://github.com/owner/repo/tree/main/edit/notes",
+    "https://github.com/owner/repo/editor/guide",
+    "https://github.com/owner/repo/environments",
+    "https://github.com/owner/repo/releases/latest",
+  ])
+    assert.ok(checked(url), url);
+  for (const url of [
+    "https://github.com/copilot/?prompt=Explain+AZ-104",
+    editPageUrl("src/content/docs/azure/AZ-104.mdx", repoRoot),
+    editPageUrl("src/content/docs/labs/github/gh-700.mdx", repoRoot),
+  ])
+    assert.ok(!checked(url), url);
   // the fixture site is not called dist/ (the repo's .gitignore would drop it); the pages are
   // named relative to it
   const site = join(fixtures, "built-site");
@@ -1256,11 +1279,12 @@ test("lychee-external.toml allows a silent link one timeout and no retry, so eve
   assert.equal(stepLimit, 25);
   // A host whose links all stay silent takes ceil(links / lanes) x the cost of one link; the
   // hosts run side by side. The biggest hosts of the built site, counted with
-  // `node scripts/link-failures.mjs list` on 2026-10-14:
+  // `node scripts/link-failures.mjs list` on 2026-12-25:
   for (const [host, links, minutes] of [
-    ["microsoftlearning.github.io", 338, 21],
-    ["github.com", 111, 14],
-    ["www.youtube.com", 87, 11],
+    ["microsoftlearning.github.io", 335, 21],
+    ["github.com", 159, 20],
+    ["www.youtube.com", 148, 19],
+    ["docs.github.com", 178, 11],
   ]) {
     const worst = Math.ceil(links / (lanes[host] ?? lanes.default)) * perLink;
     assert.equal(Math.round(worst / 60), minutes, `${host}: ${worst} s`);
@@ -2102,6 +2126,23 @@ function redirectReport(chains, { failures = [], redirects } = {}) {
   };
 }
 
+/**
+ * A blog post that Microsoft took back and published again under another number: the old address
+ * answers with two temporary hops that end on the sign-in form (seen in the run of 2026-12-25; the
+ * keys of the request are shortened).
+ */
+const UNPUBLISHED =
+  "https://techcommunity.microsoft.com/blog/skills-hub-blog/new-github-certified-agentic-ai-business-professional/4564532?WT.mc_id=studentamb_165290";
+const SIGN_IN_FORM =
+  "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=09213cdc&nonce=1a2b&state=c3d4";
+const SIGN_IN_HOPS = [
+  [
+    302,
+    "https://techcommunity.microsoft.com/t5/s/gxcuf89792/auth/oidcss/sso_login_redirect/provider/default?referer=https%3A%2F%2Ftechcommunity.microsoft.com%2Fblog%2Fskills-hub-blog",
+  ],
+  [302, SIGN_IN_FORM],
+];
+
 /** The links of the capture that are not demoted: a short link, http to https, a trailing slash. */
 const HARMLESS = [
   chain("https://aka.ms/MVTD_FAQ_EN", [
@@ -2317,7 +2358,110 @@ test("a link is demoted only when its answer lands on a proper parent of its own
     redirectRelation("https://aka.ms/BingHome", "https://www.bing.com/"),
     "other-site",
   );
+  // Microsoft's sign-in form, from whatever site; a link to the form itself is nothing special,
+  // and another host that only sounds like it is another site
+  for (const [from, to] of [
+    [link, "https://login.live.com/oauth20_authorize.srf?client_id=x"],
+    [UNPUBLISHED, SIGN_IN_FORM],
+    ["https://aka.ms/EntraSuiteTrial", SIGN_IN_FORM],
+  ])
+    assert.equal(redirectRelation(from, to), "sign-in", from);
+  assert.equal(
+    redirectRelation("https://login.live.com/x", SIGN_IN_FORM),
+    "other-site",
+  );
+  assert.equal(
+    redirectRelation(link, "https://login.microsoftonline.com.example/x"),
+    "other-site",
+  );
   assert.equal(redirectRelation(link, "ftp://www.microsoft.com/"), "unknown");
+});
+
+test("a link that ends on Microsoft's sign-in page is flagged although every hop is a 302, and keeps no part of the request", () => {
+  const site = "https://www.microsoft.com";
+  const analysis = analyse(
+    redirectReport([
+      chain(UNPUBLISHED, SIGN_IN_HOPS),
+      chain(`${site}/a/b`, [[302, `${site}/a`]]),
+      chain(`${site}/a/c`, [[301, `${site}/x`]]),
+    ]),
+  );
+  assert.deepEqual(
+    analysis.candidates.map(({ url, final, codes, relation, permanent }) => ({
+      url,
+      final,
+      codes,
+      relation,
+      permanent,
+    })),
+    [
+      {
+        url: UNPUBLISHED,
+        // no nonce, no state: they change with every request and are nobody's business
+        final: "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+        codes: [302, 302],
+        relation: "sign-in",
+        permanent: true,
+      },
+      {
+        url: `${site}/a/b`,
+        final: `${site}/a`,
+        codes: [302],
+        relation: "redirect-hub",
+        permanent: false,
+      },
+    ],
+  );
+  assert.equal(analysis.permanent, 1);
+  assert.equal(analysis.otherSite, 0);
+  assert.equal(analysis.moved.length, 1);
+  assert.deepEqual(analysis.hosts, [
+    { host: "techcommunity.microsoft.com", count: 1 },
+  ]);
+  // the counts of the job summary tell the three kinds apart
+  const summary = buildRedirectSummary({
+    redirects: { status: "ok", reason: null, analysis, maxFindings: 25 },
+    tracker: {},
+    confirmed: new Set(),
+  }).join("\n");
+  assert.match(
+    summary,
+    /3 links answered through a redirect: 0 only changed the form [^\n]*, 0 lead to another site \(not judged\), 1 to another page of the same site, 1 to a parent page of their own site, 1 to a sign-in page\.\n/,
+  );
+  assert.match(
+    summary,
+    /\*\*Probably gone: a permanent redirect to a parent page, or a redirect to a sign-in page \(1\)\*\*\n\n- first sighting: `https:\/\/techcommunity[^`]*4564532[^`]*` -> `https:\/\/login\.microsoftonline\.com\/common\/oauth2\/v2\.0\/authorize` \(302 -> 302\)/,
+  );
+  assert.doesNotMatch(summary, /nonce|state=/);
+});
+
+test("the links that are meant to open a sign-in page are in .lycheeignore", () => {
+  const { patterns } = readIgnorePatterns(
+    readFileSync(join(repoRoot, ".lycheeignore"), "utf8"),
+  );
+  // the free trials of the lab setup page: found there, so that a trial that leaves the page or
+  // gets another address is noticed here
+  const page = readFileSync(
+    join(repoRoot, "src/content/docs/prepare/labs.mdx"),
+    "utf8",
+  );
+  const trials = [
+    ...page.matchAll(/https:\/\/(?:aka\.ms|go\.microsoft\.com)\/[^\s"')]+/g),
+  ].map(([url]) => url);
+  const skipped = trials.filter((url) => patterns.some((p) => p.test(url)));
+  assert.equal(skipped.length, 3, trials.join("\n"));
+  const analysis = analyse(
+    redirectReport([
+      ...skipped.map((url) => chain(url, SIGN_IN_HOPS)),
+      chain(UNPUBLISHED, SIGN_IN_HOPS),
+    ]),
+    { ignore: patterns },
+  );
+  assert.equal(analysis.ignored, 3);
+  assert.deepEqual(
+    analysis.candidates.map((c) => c.url),
+    [UNPUBLISHED],
+  );
 });
 
 test("a dead aka.ms alias redirecting to Bing with ref=aka is flagged even on a 302 hop", () => {
@@ -2336,6 +2480,14 @@ test("a dead aka.ms alias redirecting to Bing with ref=aka is flagged even on a 
   assert.equal(analysis.candidates.length, 1);
   assert.equal(analysis.candidates[0].url, deadAlias);
   assert.equal(analysis.candidates[0].permanent, true);
+  assert.match(
+    buildRedirectSummary({
+      redirects: { status: "ok", reason: null, analysis, maxFindings: 25 },
+      tracker: {},
+      confirmed: new Set(),
+    }).join("\n"),
+    /0 to a parent page of their own site, 1 to Bing \(an `aka\.ms` short link that is gone\)\./,
+  );
 });
 
 test("only a permanent hop (301, 308) makes a redirect to a parent page a finding; temporary ones are warnings", () => {
@@ -2708,7 +2860,7 @@ test("the issue gets a second, lower-urgency table for the links that redirect t
   });
   assert.match(
     only,
-    /\n### Links that now redirect to a parent page \(the page is probably gone\)\n/,
+    /\n### Links that now redirect to a parent page or a sign-in page \(the page is probably gone\)\n/,
   );
   assert.match(
     only,
@@ -2726,7 +2878,11 @@ test("the issue gets a second, lower-urgency table for the links that redirect t
     only,
     /Links that fail only once[^\n]* Redirects that only change the form of the address[^\n]* are not listed either\. The job summary of each run shows them\./,
   );
-  assert.match(only, /open it\. If the page is gone, remove the card/);
+  assert.match(
+    only,
+    /open it in a private window\. If the page is gone, remove the card/,
+  );
+  assert.match(only, /look for its headline on the same blog/);
   assert.match(only, /never guess an address/);
   assert.match(only, /add its URL to `\.lycheeignore`/);
   assert.match(only, /\n2\. Run `pnpm build`\./);
@@ -2744,7 +2900,10 @@ test("the issue gets a second, lower-urgency table for the links that redirect t
       both.indexOf("### Links that now redirect"),
   );
   assert.match(both, /two runs in a row/);
-  assert.match(both, /\n3\. For a link that redirects to a parent page/);
+  assert.match(
+    both,
+    /\n3\. For a link that redirects to a parent page or a sign-in page/,
+  );
   assert.match(both, /\n4\. Run `pnpm build`\./);
   assert.deepEqual(extractListedUrls(both), [DEAD, DEAD2]);
   assert.deepEqual(extractListedRedirects(both), [VTD]);
@@ -2754,7 +2913,7 @@ test("the issue gets a second, lower-urgency table for the links that redirect t
     locations,
     pages: new Map(),
   });
-  assert.doesNotMatch(dead, /parent page|link-failures-redirects/);
+  assert.doesNotMatch(dead, /parent page|sign-in page|link-failures-redirects/);
   assert.deepEqual(extractListedRedirects(dead), []);
   assert.deepEqual(extractListedRedirects("a body without a marker"), []);
   assert.deepEqual(
@@ -2829,11 +2988,11 @@ test("the change comment names what was added or fixed in either table, and the 
   );
   assert.match(
     comment,
-    /Newly redirecting to a parent page \(1\):\n- `https:\/\/www\.microsoft\.com\/events\/category\/microsoft-virtual-training-days`/,
+    /Newly redirecting to a parent page or a sign-in page \(1\):\n- `https:\/\/www\.microsoft\.com\/events\/category\/microsoft-virtual-training-days`/,
   );
   assert.match(
     comment,
-    /No longer redirecting to a parent page, or gone \(1\):\n- `[^`]*scenario=mvtd/,
+    /No longer redirecting to such a page, or gone \(1\):\n- `[^`]*scenario=mvtd/,
   );
   assert.doesNotMatch(
     buildChangeComment({ added: [DEAD], removed: [], today: "2026-10-19" }),
@@ -2844,7 +3003,7 @@ test("the change comment names what was added or fixed in either table, and the 
     runUrl: "https://example.invalid/run/1",
   });
   assert.match(closing, /nothing left to fix/);
-  assert.match(closing, /none redirects to a parent page/);
+  assert.match(closing, /none redirects to a parent page or a sign-in page/);
 });
 
 // --- the redirect check, end to end ----------------------------------------------------------------
@@ -2938,7 +3097,7 @@ test("the captured redirects: unreported on the first run, reported on the secon
   assert.equal(r.outputs.tracker_updated, "true");
   assert.match(
     issue.body,
-    /### Links that now redirect to a parent page \(the page is probably gone\)/,
+    /### Links that now redirect to a parent page or a sign-in page \(the page is probably gone\)/,
   );
   assert.ok(
     issue.body.includes(
@@ -3104,7 +3263,7 @@ test("one issue holds both tables: created when either has a link, a comment per
   const added = r.issues[0].comments.at(-1);
   assert.match(
     added,
-    /Newly redirecting to a parent page \(1\):\n- `[^`]*scenario=mvtd[^`]*`\n/,
+    /Newly redirecting to a parent page or a sign-in page \(1\):\n- `[^`]*scenario=mvtd[^`]*`\n/,
   );
   assert.doesNotMatch(added, /Newly confirmed dead|Fixed or gone/);
 
@@ -3127,7 +3286,7 @@ test("one issue holds both tables: created when either has a link, a comment per
   );
   assert.match(
     both,
-    /No longer redirecting to a parent page, or gone \(2\):\n- `https:\/\/www\.microsoft\.com\/events\/category\/microsoft-virtual-training-days`\n- `[^`]*scenario=mvtd/,
+    /No longer redirecting to such a page, or gone \(2\):\n- `https:\/\/www\.microsoft\.com\/events\/category\/microsoft-virtual-training-days`\n- `[^`]*scenario=mvtd/,
   );
 
   // week 8: everything is fixed: now it closes
@@ -3221,7 +3380,7 @@ test("more than MAX_REDIRECT_FINDINGS demotions in one run are a change of the s
   assert.equal(existsSync(world.error), false, "not a failed check");
   assert.match(
     r.stdout,
-    /::warning title=External link check::26 links now redirect permanently to a parent page of their own site, more than the limit of 25 \(MAX_REDIRECT_FINDINGS\): none was reported/,
+    /::warning title=External link check::26 links now redirect permanently to a parent page of their own site or to a sign-in page, more than the limit of 25 \(MAX_REDIRECT_FINDINGS\): none was reported/,
   );
   assert.match(
     r.stdout,
@@ -3332,7 +3491,7 @@ test("a link added to .lycheeignore leaves the redirect check and its list; a li
   );
 });
 
-test("the job summary has a Redirects section: how many links redirect, the moved ones (first 20), the candidates and the temporary ones", async () => {
+test("the job summary has a Redirects section: how many links redirect, every moved one, the candidates and the temporary ones", async () => {
   const world = await redirectWorld();
   const name = (i) => String(i).padStart(2, "0");
   const moved = Array.from({ length: 25 }, (_, i) =>
@@ -3357,21 +3516,43 @@ test("the job summary has a Redirects section: how many links redirect, the move
   );
   assert.match(
     section,
-    /\*\*Probably gone: a permanent redirect to a parent page \(1\)\*\*\n\n- first sighting: `https:\/\/www\.microsoft\.com\/events\/category\/microsoft-virtual-training-days` -> `https:\/\/www\.microsoft\.com\/en-us\/events` \(301\)/,
+    /\*\*Probably gone: a permanent redirect to a parent page, or a redirect to a sign-in page \(1\)\*\*\n\n- first sighting: `https:\/\/www\.microsoft\.com\/events\/category\/microsoft-virtual-training-days` -> `https:\/\/www\.microsoft\.com\/en-us\/events` \(301\)/,
   );
   assert.match(section, /Only temporary redirects to a parent page \(1\)/);
   assert.match(
     section,
-    /\*\*Moved to another page of the same site \(25\): not reported, first 20\*\*/,
+    /\*\*Moved to another page of the same site \(25\): not reported\*\*/,
   );
   const listed = section
     .split("\n")
     .filter((line) => line.startsWith("- `https://learn-ish.example/a/b/"));
-  assert.equal(listed.length, 20);
-  assert.ok(listed[0].includes("/p00`") && listed[19].includes("/p19`"));
+  assert.equal(listed.length, 25);
+  assert.ok(listed[0].includes("/p00`") && listed[24].includes("/p24`"));
+  assert.doesNotMatch(section, /^- and \d+ more$/m);
   assert.deepEqual(r.tracker.redirects && Object.keys(r.tracker.redirects), [
     VTD,
   ]);
+});
+
+test("a flood of moved links is cut, with their number, so the job summary keeps below GitHub's size limit", () => {
+  const long = "x".repeat(400);
+  const analysis = analyse(
+    redirectReport(
+      Array.from({ length: 230 }, (_, i) =>
+        chain(`https://learn-ish.example/a/${1000 + i}/${long}`, [
+          [301, `https://learn-ish.example/b/${1000 + i}/${long}`],
+        ]),
+      ),
+    ),
+  );
+  const text = buildRedirectSummary({
+    redirects: { status: "ok", reason: null, analysis, maxFindings: 25 },
+    tracker: {},
+    confirmed: new Set(),
+  }).join("\n");
+  assert.equal(text.match(/^- `https:/gm).length, 200);
+  assert.match(text, /\n- and 30 more$/);
+  assert.ok(text.length < 200_000, `${text.length} characters`);
 });
 
 test("REDIRECT_CHECK and MAX_REDIRECT_FINDINGS are read from the environment", () => {
@@ -3802,6 +3983,11 @@ test("the workflow keeps the internal PR gate and adds a visible, ordered extern
   assert.match(external, /format: json/);
   assert.match(external, /fail: false/);
   assert.match(external, /output: lychee\/external\.json/);
+  // lychee is downloaded on every run: it does not get the token of this job, which may push
+  assert.match(
+    external.slice(external.indexOf("- name: Check external links"), judge),
+    /with:\n\s+token: ""\n/,
+  );
   assert.match(
     external,
     /LYCHEE_EXIT_CODE: \$\{\{ steps\.lychee\.outputs\.exit_code \}\}/,
