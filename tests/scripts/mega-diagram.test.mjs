@@ -13,6 +13,7 @@ import { loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
 import { model as today } from "../../tools/mega-diagram/build-model.mjs";
 import { assemblePage, sitePage } from "../../tools/mega-diagram/page.mjs";
 import { readable } from "../../tools/mega-diagram/read.mjs";
+import * as rules from "../../tools/mega-diagram/view.mjs";
 import { socialSvg } from "../../tools/mega-diagram/social.mjs";
 import {
   activeFilters,
@@ -32,6 +33,7 @@ import {
   TILE_WIDTH,
   toAddress,
   without,
+  withoutPrerequisites,
 } from "../../tools/mega-diagram/view.mjs";
 
 const read = (path) =>
@@ -583,6 +585,34 @@ test("every line joins two tiles, and every step says why it is there", () => {
     assert.ok(known.has(edge.from) && known.has(edge.to), edge.from);
     if (edge.level) assert.ok(edge.context?.trim(), `${edge.from} ${edge.to}`);
   }
+});
+
+test("the page takes every rule that it uses", () => {
+  const taken = template
+    .match(/const \{([^}]*)\} = VIEW;/)[1]
+    .split(",")
+    .map((name) => name.trim());
+  for (const name of Object.keys(rules))
+    if (new RegExp(`(?<![.\\w])${name}\\(`).test(template))
+      assert.ok(taken.includes(name), `${name} is used, but not taken`);
+  for (const name of taken) assert.ok(name in rules, `${name} is no rule`);
+});
+
+test("no Expert certification is said to need nothing", () => {
+  assert.match(withoutPrerequisites({ row: "associate" }), /^None\. You can/);
+  assert.equal(
+    withoutPrerequisites({ row: "associate", retired: true }),
+    "None.",
+  );
+  assert.equal(withoutPrerequisites({ row: "expert", retired: true }), "");
+  // One that can still be earned has its prerequisites recorded.
+  const silent = today.nodes.filter(
+    (node) => node.row === "expert" && !node.retired && !node.prereqList.length,
+  );
+  assert.deepEqual(
+    silent.map(({ name }) => name),
+    [],
+  );
 });
 
 // ── the page of the site ──────────────────────────────────────────────────────────────

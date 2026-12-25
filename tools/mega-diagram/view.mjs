@@ -49,6 +49,17 @@ export function statusesOf(node, exams) {
   return list.length ? unique(list) : ["AVAILABLE"];
 }
 
+/**
+ * What the details say about the prerequisites of a certification that has none recorded. Nothing for an Expert: every
+ * one needs another certification, and the record of what it needed goes once it is retired.
+ */
+export function withoutPrerequisites(node) {
+  if (node.row === "expert") return "";
+  return node.retired
+    ? "None."
+    : "None. You can take it without holding another certification.";
+}
+
 const plainText = (text) =>
   ` ${String(text ?? "")
     .toLowerCase()

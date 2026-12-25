@@ -306,7 +306,7 @@ const READ = /*__READ__*/null;
 (() => {
 const M = MODEL;
 const { readable } = READ;
-const { LINE_KINDS, PAGES, TILE_WIDTH, activeFilters, byHand, countsOf, find, fromAddress, indexModel, placeTiles, routeLines, shortName, shownBy, startView, toAddress, without } = VIEW;
+const { LINE_KINDS, PAGES, TILE_WIDTH, activeFilters, byHand, countsOf, find, fromAddress, indexModel, placeTiles, routeLines, shortName, shownBy, startView, toAddress, without, withoutPrerequisites } = VIEW;
 const HUB = /*__HUB__*/ ""; // where the hub's pages are: nothing on the hub's own page (page.mjs)
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -409,7 +409,7 @@ const cardHTML = (n, full) => {
       .join("");
     top = chips ? `<div class="c-chips">${chips}</div>` : "";
     exams = `<div class="c-exams">${n.exams.map((code) => `<div class="c-exam"><b>${exLink(code)}</b> ${esc(exName(code))}</div>`).join("")}</div>`;
-    const deps = M.edges.filter((e) => e.type === "prereq" && e.from === n.id).map((e) => byId.get(e.to)).filter((t) => t && (n.retired || !t.retired)).map((t) => t.exams.join("/") || t.name);
+    const deps = n.qualifiesToward.map((slug) => byId.get(slug)).filter(Boolean).map((t) => t.exams.join("/") || t.name);
     dep = deps.length ? `<div class="c-dep">A prerequisite for ${esc(andList([...new Set(deps)]))}.</div>` : "";
     const stepEdges = (e) => e.type === "next" || e.type === "later";
     const follows = [...new Set(M.edges.filter((e) => stepEdges(e) && e.to === n.id && e.context).sort((a, b) => (a.level ?? 9) - (b.level ?? 9)).map((e) => e.context))];
@@ -1217,8 +1217,9 @@ function renderNode(n) {
   if (before.length || earlier.length) h += `<p class="muted">${[before.length && `Replaces ${andList(before)}.`, earlier.length && `Earlier ${earlier.length > 1 ? "exams" : "exam"}: ${andList(earlier)}.`].filter(Boolean).join(" ")}</p>`;
   h += `<div id="detailTools"></div>` + textOf(n);
 
-  const needs = n.prereqList ?? [], toward = of("prereq").filter((e) => e.from === n.id).map((e) => certLink(e.to));
-  h += part("Prerequisites", (needs.length ? `<p>${esc(n.prereqRule)}</p><ul class="d-short">${needs.map((p) => `<li>${byId.has(p.slug) ? certLink(p.slug) : `${esc(p.name)} (${p.codes.map(examChip).join(", ")})`}</li>`).join("")}</ul>${n.row === "expert" ? `<p class="muted">${esc(EXPERT_RULE)}</p>` : ""}` : n.retired ? "<p>None.</p>" : "<p>None. You can take it without holding another certification.</p>") + (toward.length ? `<p>It counts toward ${andList(toward)}.</p>` : ""));
+  const needs = n.prereqList ?? [], toward = n.qualifiesToward.filter((slug) => byId.has(slug)).map((slug) => certLink(slug));
+  const none = withoutPrerequisites(n), needed = needs.length ? `<p>${esc(n.prereqRule)}</p><ul class="d-short">${needs.map((p) => `<li>${byId.has(p.slug) ? certLink(p.slug) : `${esc(p.name)} (${p.codes.map(examChip).join(", ")})`}</li>`).join("")}</ul>${n.row === "expert" ? `<p class="muted">${esc(EXPERT_RULE)}</p>` : ""}` : none && `<p>${none}</p>`;
+  if (needed || toward.length) h += part("Prerequisites", needed + (toward.length ? `<p>It counts toward ${andList(toward)}.</p>` : ""));
 
   const steps = of("next", "later").filter((e) => e.from === n.id || e.mutual).map((e) => { const fwd = e.from === n.id; return { id: other(e), edge: e, fwd, level: fwd ? e.level : (e.reverseLevel ?? e.level) }; }).sort(byLevel);
   h += part("Next steps", [1, 2, 3, 4, 5].map((level) => { const some = steps.filter((step) => step.level === level); return some.length ? `<h4 class="d-level">${esc(M.levels[level].name)} <small>${esc(M.levels[level].short)}</small></h4>${some.map((step) => relation(step)).join("")}` : ""; }).join("") || `<p>${n.retired ? "None: it is retired." : "None: nothing usually comes after it."}</p>`);

@@ -49,7 +49,7 @@
  * @property {string | null} retirementDate the day Microsoft retired the certification itself (Learn's table)
  * @property {MapPrerequisite[]} prerequisites
  * @property {{ kind: string, source: string | null } | null} requirement
- * @property {string[]} qualifiesToward slugs
+ * @property {string[]} qualifiesToward slugs of the live certifications this one is a prerequisite of
  * @property {string[]} replacedBy slugs of the live certifications whose exams replaced this one's
  * @property {string[]} replaces slugs of the certifications this one's exams replaced
  * @property {string[]} prerequisiteCertifications slugs of the certifications it is earned by
@@ -446,6 +446,9 @@ export function buildCertPoster({
             archived: page?.archived ?? false,
             certifications: sources.map((source) => source.slug),
           });
+        // Nobody can earn a retired Expert certification any more, so nothing counts toward it. The
+        // dropdown on the exam pages has the same rule (related-certs.mjs).
+        if (expert.retired) continue;
         for (const source of sources)
           if (!source.qualifiesToward.includes(expert.slug))
             source.qualifiesToward.push(expert.slug);

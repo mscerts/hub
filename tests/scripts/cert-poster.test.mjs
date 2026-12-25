@@ -26,6 +26,7 @@ import {
 } from "../../src/utils/cert-poster.mjs";
 import { EXAM_AREAS } from "../../scripts/lib/areas.mjs";
 import { hubPages, loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
+import { relatedCertifications } from "../../src/utils/related-certs.mjs";
 import { sampleNextSteps } from "./helpers/cert-sample.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
@@ -263,6 +264,60 @@ test("a map is built from the tracker, the pages and the requirements, and repor
   );
 });
 
+test("nothing counts toward a retired Expert certification, here as in the dropdown of the exam pages", () => {
+  const requirements = ["XX-500", "XX-600"].map((expert) => ({
+    expert,
+    prerequisites: ["XX-100"],
+    kind: "certification",
+  }));
+  const certification = (slug, level, exam) => ({
+    slug,
+    title: `Microsoft Certified: ${slug}`,
+    levels: [level],
+    exams: [exam],
+  });
+  const codes = ["XX-100", "XX-500", "XX-600"];
+  const { certifications, problems } = buildCertPoster({
+    tracker: {
+      certifications: [
+        certification("start", "intermediate", "XX-100"),
+        certification("live-expert", "advanced", "XX-500"),
+        certification("old-expert", "advanced", "XX-600"),
+      ],
+    },
+    pages: new Map(
+      codes.map((code) => [
+        code,
+        { area: "azure", archived: code === "XX-600" },
+      ]),
+    ),
+    requirements,
+  });
+  assert.deepEqual(problems, []);
+  const bySlug = new Map(certifications.map((cert) => [cert.slug, cert]));
+  assert.deepEqual(bySlug.get("start").qualifiesToward, ["live-expert"]);
+  // the retired one still says what it needed, for the people who hold it
+  assert.deepEqual(
+    bySlug.get("old-expert").prerequisites.map((item) => item.code),
+    ["XX-100"],
+  );
+
+  const dropdown = relatedCertifications("XX-100", {
+    requirements,
+    external: {},
+    entries: codes.map((code) => ({
+      id: `azure/${code.toLowerCase()}`,
+      collection: code === "XX-600" ? "archive" : "docs",
+      data: { title: code },
+    })),
+    statuses: {},
+  });
+  assert.deepEqual(
+    dropdown.items.map((item) => item.code),
+    ["XX-500"],
+  );
+});
+
 // --- The real data ------------------------------------------------------------------------------------------------
 
 test("the real map places every live exam page and has nothing to report", () => {
@@ -312,17 +367,16 @@ test("the real map files the certifications where the hub expects them", () => {
   );
   // A retired prerequisite links its archived page and its retired certification (Azure Developer), as long
   // as Learn's table of recently retired certifications lists that one, which is about a year.
-  const devops = of("AZ-400")[0];
-  if (devops)
-    assert.deepEqual(
-      devops.prerequisites.find((item) => item.code === "AZ-204"),
-      {
-        code: "AZ-204",
-        href: "/certs/archive/azure/az-204/",
-        archived: true,
-        certifications: of("AZ-204").map((cert) => cert.slug),
-      },
-    );
+  const developer = of("AZ-400")[0]?.prerequisites.find(
+    (item) => item.code === "AZ-204",
+  );
+  if (developer)
+    assert.deepEqual(developer, {
+      code: "AZ-204",
+      href: "/certs/archive/azure/az-204/",
+      archived: true,
+      certifications: of("AZ-204").map((cert) => cert.slug),
+    });
   assert.ok(one("AZ-104").qualifiesToward.includes(one("AZ-305").slug));
   assert.equal(one("AB-730").tier, "business");
   // every GitHub role-based certification is Specialty (the overlay), GH-700 included
@@ -725,9 +779,10 @@ test("every certification Learn retired in the last year is on the poster when t
       .filter((r) => r.source === "exams" && r.slug === row.slug && r.code)
       .map((r) => r.code);
     if (!codes.some((code) => pages.has(code))) continue;
-    assert.equal(
-      bySlug.get(row.slug)?.retired,
-      true,
+    const cert = bySlug.get(row.slug);
+    // The RETIRED badge is set by hand once Learn's table says so: until then the exam is still RETIRING.
+    assert.ok(
+      cert?.retired || cert?.exams.some((exam) => exam.status === "RETIRING"),
       `${row.name} is not on the poster as retired`,
     );
   }
