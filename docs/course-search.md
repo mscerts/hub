@@ -53,7 +53,7 @@ Exit code 0 done; 1 a site did not answer everything (the file is written with w
 
 At most three questions run at the same time. A busy answer is asked again after a pause, and a site that stays busy is left alone for the rest of the run.
 
-**Reading a page.** A judge has to quote something. A page the cache has no title for is therefore read on its site: one at a time, with a pause between two pages, and not at all once the site keeps saying that it is busy. What the judge may quote is stored with the candidate as `excerpts` (the opening, and the headings and sentences closest to the skill). The same is done with a GitHub Docs page, because the catalog's address does not say which edition has it.
+**Reading a page.** A judge has to quote something. A page the cache has no title for is therefore read on its site: one at a time, with a pause between two pages, and not at all once the site keeps saying that it is busy. What the judge may quote is stored with the candidate as `excerpts` (the opening, and the headings and sentences closest to the skill). The same is done with a GitHub Docs page as long as the catalog does not say which edition has it.
 
 **Nothing is asked twice.** All answers and pages are kept in the run (`search/<CODE>.answers.json`) for 14 days. A question that failed is not kept, so the next run asks it again.
 
@@ -61,7 +61,7 @@ At most three questions run at the same time. A busy answer is asked again after
 
 - A page the skill already had is marked `alsoFound: true`.
 - A new page is added after the skill's other candidates: `P4` for Microsoft Learn, `P6` for GitHub Docs. It carries `search` (its place), `excerpts` when the site's text is known, and the coverage of the skill's words as a hint.
-- The hard filters of the generator still apply (retired, classic, moved, FAQ, reference stubs, localization, not English). The area of a page is no reason to drop it here.
+- The hard filters of the generator still apply (retired, classic, moved, FAQ, reference stubs, localization, not English). What the address or the title in the sidebar already rules out is dropped without reading the page. The area of a page is no reason to drop it here.
 - A module or page a judge has decided for that skill is not offered again.
 
 ## The rule for publishing
@@ -108,10 +108,10 @@ A live gap round on the AB-250 course as it was before (10 empty skills): 30 que
 
 | Exam | Skills | Candidates before | New candidates | Pages to read |
 | --- | --- | --- | --- | --- |
-| AZ-104 | 82 | 4,777 | 309 | 10 |
-| AB-250 | 120 | 1,999 | 773 | 85 |
+| AZ-104 | 82 | 4,777 | 308 | 10 |
+| AB-250 | 120 | 1,999 | 773 | 84 |
 | MS-721 | 173 | 1,723 | 1,290 | 406 |
-| GH-200 | 53 | 493 | 1,236 | 534 |
+| GH-200 | 53 | 493 | 1,236 | 533 |
 
 MS-721 is about Teams, an area learnsync has addresses of but no titles. Reading takes about a second per page.
 

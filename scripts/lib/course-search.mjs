@@ -327,6 +327,17 @@ const isUnread = (hit, site, pools) =>
       !hit.texts?.length &&
       !catalogPage(hit.path, pools);
 
+/**
+ * The reason a page is not worth reading: its address, or the title it has in a sidebar, already says that it is a
+ * generated reference page, a list of questions, an article for one country and so on. Null when it has to be read. A
+ * page that has moved or is missing in the address list is read, because the site leads to the page it is now.
+ */
+const ruledOut = (hit, pools) =>
+  hardFilter(
+    { kind: "docs", path: hit.path, title: hit.title },
+    { ...pools, docPaths: null, movedFrom: new Set() },
+  );
+
 /** A page of Microsoft Learn as a candidate, or { dropped: reason }. */
 function learnCandidate(hit, { pools, families }) {
   const parts = hit.path.split("/").filter(Boolean);
@@ -454,6 +465,9 @@ export function mergeFound({
       }
     const hits = found.get(task.key) ?? { learn: [], github: [] };
     const added = [];
+    const drop = (reason) => {
+      report.dropped[reason] = (report.dropped[reason] ?? 0) + 1;
+    };
     for (const site of ["learn", "github"]) {
       const seen = new Set();
       for (const each of hits[site]) {
@@ -464,6 +478,11 @@ export function mergeFound({
         }
         let hit = each;
         if (isUnread(hit, site, pools)) {
+          const reason = site === "learn" ? ruledOut(hit, pools) : null;
+          if (reason) {
+            drop(reason);
+            continue;
+          }
           if (!pages.has(hit.path)) {
             unread.add(hit.path);
             if (holdUnread) {
@@ -479,8 +498,7 @@ export function mergeFound({
             ? learnCandidate(hit, { pools, families })
             : githubCandidate(hit);
         if (candidate.dropped) {
-          report.dropped[candidate.dropped] =
-            (report.dropped[candidate.dropped] ?? 0) + 1;
+          drop(candidate.dropped);
           continue;
         }
         const { path, kind } = candidate.target;

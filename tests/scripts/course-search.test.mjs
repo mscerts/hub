@@ -517,6 +517,38 @@ test("a page that is going to be read keeps its place, so no page is read that t
   );
 });
 
+test("a page that its address or its title in the sidebar rules out is not read, and leaves its place to the next", () => {
+  const reference =
+    "/dynamics365/business-central/application/system/enum/system.ai.copilot-capability";
+  const moved = "/azure/a/moved";
+  const learn = [
+    hit(reference, { title: "" }),
+    hit("/purview/dlp/faq", { title: "" }),
+    hit("/purview/old-labels", { title: "Labels (deprecated)" }),
+    hit(moved, { title: "" }),
+    hit("/purview/labels", { title: "Labels" }),
+    hit("/purview/label-policies", { title: "Label policies" }),
+  ];
+  const { pools } = candidatesFile();
+  const { report } = merge(
+    { learn },
+    {
+      args: {
+        pools: { ...pools, movedFrom: new Set([moved]) },
+        limits: { learn: 2, github: 0 },
+        holdUnread: true,
+      },
+    },
+  );
+  // the page that has moved is read: its site leads to the new address
+  assert.deepEqual(report.unread, [moved, "/purview/labels"]);
+  assert.deepEqual(report.dropped, {
+    "reference-stub": 1,
+    faq: 1,
+    retired: 1,
+  });
+});
+
 test("a GitHub Docs page keeps the edition it exists in, and is looked at when only the cache names it", () => {
   const known = hit("/en/enterprise-cloud@latest/admin/scim", {
     title: "SCIM - GitHub Docs",
