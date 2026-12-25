@@ -252,6 +252,10 @@ function setUpPoster(root: HTMLElement) {
     ...root.querySelectorAll<HTMLElement>(".cert-poster-colhead"),
   ];
   const knownAreas = new Set(colheads.map((head) => head.dataset.column ?? ""));
+  /** The name of a column of the poster, as its heading has it. */
+  const columnName = (id: string) =>
+    colheads.find((head) => head.dataset.column === id)?.textContent?.trim() ??
+    id;
   // An area (a poster column) is a set of certifications: taking it off hides them, the same as
   // the eye button on each tile does, so any one of them can be brought back. A tile across the
   // line between two areas goes with the second of them to be taken off.
@@ -557,10 +561,6 @@ function setUpPoster(root: HTMLElement) {
         codes: certs.get(p)?.exams ?? [],
       }))
       .sort((a, b) => a.name.localeCompare(b.name));
-  const areaName = (id: string) =>
-    root
-      .querySelector<HTMLElement>(`[role="columnheader"][data-column="${id}"]`)
-      ?.textContent?.trim() ?? id;
   // "<CODE> is <what it is about>." A certification earned by collecting several exams is named by its
   // title, not by a list of codes.
   const aboutText = (slug: string) => {
@@ -591,7 +591,7 @@ function setUpPoster(root: HTMLElement) {
                 from,
                 to: step.slug,
                 certs,
-                columnName: areaName,
+                columnName,
               }),
         ]
           .filter(Boolean)
@@ -1000,10 +1000,6 @@ function setUpPoster(root: HTMLElement) {
       plan: draft.plan,
       held: draft.held,
     });
-    const columnName = (id: string) =>
-      colheads
-        .find((head) => head.dataset.column === id)
-        ?.textContent?.trim() ?? id;
     draftPanel.querySelector<HTMLElement>("[data-draft-order-reset]")!.hidden =
       draft.order.length === 0;
     showCalendar();
@@ -3112,10 +3108,6 @@ ${wrap.outerHTML}
     );
   const checklistHtml = () => {
     const columnIds = colheads.map((head) => head.dataset.column ?? "");
-    const columnName = (id: string) =>
-      colheads
-        .find((head) => head.dataset.column === id)
-        ?.textContent?.trim() ?? id;
     const paths = planExams({
       certs,
       plan: draft.plan,
