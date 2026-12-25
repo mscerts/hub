@@ -698,6 +698,8 @@ export function activePrerequisitesMap(
  * @param {(code: string) => string} [describe] the text after an exam code ("Microsoft Azure Administrator")
  * @param {string} [start] the step to start from (default: the start of the roadmap)
  * @param {string} [root]
+ * @param {string} [after] for a copy that has to stay short: the sentence to write in place of what comes after
+ *   an exam, which is two thirds of the list. It stands where someone says which certifications they hold.
  * @returns {OutlineItem[]}
  */
 export function roadmapOutline(
@@ -705,6 +707,7 @@ export function roadmapOutline(
   describe = () => "",
   start = roadmap.start,
   root = process.cwd(),
+  after = "",
 ) {
   const prereqMap = activePrerequisitesMap(root);
   const tiers = examTiers(examCodesOf(roadmap), root);
@@ -770,7 +773,7 @@ export function roadmapOutline(
           ...(prereqChildren.length > 0 ? { children: prereqChildren } : {}),
         });
       }
-      const tab = role === "start" ? nextByCode.get(code) : undefined;
+      const tab = role === "start" && !after ? nextByCode.get(code) : undefined;
       if (tab) {
         if (writtenNext.has(code)) {
           children.push({
@@ -843,7 +846,7 @@ export function roadmapOutline(
   // The short route asks the plan's questions again, so it is described rather than written out: what it does
   // and the exam each "I am not sure" leads to.
   const shortRoute = () => ({
-    text: "One certification to take next: the questions of the learning plan with one answer each. For someone who holds a certification it is one of the exams listed after it in the plan, by default the first. Someone without one who is not sure gets:",
+    text: "One certification to take next: the questions of the learning plan with one answer each. For someone who holds a certification it is one of the exams that come after it, by default the first. Someone without one who is not sure gets:",
     children: Object.entries(roadmap.steps).flatMap(([id, item]) => {
       if (id.startsWith("one-after-")) return [];
       const unsure =
@@ -854,9 +857,18 @@ export function roadmapOutline(
       return [{ text: item.question, children: [examLine(exam.code)] }];
     }),
   });
+  // Whether a question is about the certifications someone holds: every answer ends in what comes after one.
+  const asksWhatIsHeld = (id) =>
+    roadmap.steps[id].answers.every(({ next }) =>
+      next in roadmap.results
+        ? Boolean(roadmap.results[next].heldExam)
+        : asksWhatIsHeld(next),
+    );
   const step = (id, depth) => {
     const item = roadmap.steps[id];
     if (item.one) return shortRoute();
+    if (after && asksWhatIsHeld(id))
+      return { text: item.question, children: [{ text: after }] };
     if (written.has(id))
       return { text: `${item.question} (the answers are listed above)` };
     if (depth > (minDepth.get(id) ?? depth))

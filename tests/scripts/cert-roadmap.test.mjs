@@ -573,6 +573,43 @@ test("the Markdown copy lists the roadmap as nested lists with links to the exam
   assert.equal(roadmapOutline(roadmap).length, 1);
 });
 
+test("the short copy of the roadmap leaves out what comes after an exam, and nothing else", () => {
+  const texts = (items) =>
+    items.flatMap((item) => [item.text, ...texts(item.children ?? [])]);
+  const full = texts(roadmapOutline(fullRoadmap));
+  const instead = "Ask the tool about it.";
+  const short = texts(
+    roadmapOutline(fullRoadmap, undefined, undefined, undefined, instead),
+  );
+  assert.ok(short.length < full.length / 2);
+  const relations = new Set(
+    Object.values(fullRoadmap.nextSteps).flatMap((entry) =>
+      [entry, ...(entry.after ?? [])].flatMap(({ steps }) =>
+        steps.map((step) => step.text),
+      ),
+    ),
+  );
+  assert.ok(full.some((text) => relations.has(text)));
+  assert.ok(!short.some((text) => relations.has(text)));
+  // every result with its exams, except the ones for a certification someone holds
+  for (const [id, result] of Object.entries(roadmap.results)) {
+    const heading = `${result.title}: ${result.summary}`;
+    assert.equal(short.includes(heading), !result.heldExam, id);
+    assert.ok(full.includes(heading), id);
+    if (!result.heldExam)
+      for (const { code } of result.exams)
+        assert.ok(
+          short.some((text) => text.replace("Optional: ", "") === code),
+          `${id}: ${code}`,
+        );
+  }
+  // someone who holds a certification is told where the answer is, in place of the questions about it
+  const at = short.indexOf(instead);
+  assert.equal(short[at - 1], roadmap.steps["certified-next"].question);
+  assert.ok(!short.includes(roadmap.steps["certified-az"].question));
+  assert.ok(!full.includes(instead));
+});
+
 test("a roadmap that starts at a later step reaches only its own branch", () => {
   const azure = reachableIds(roadmap, "azure-focus");
   assert.ok(azure.has("azure-focus") && azure.has("r-azure-admin"));

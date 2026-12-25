@@ -331,6 +331,13 @@ function examCodeOfSlug(slug: string): string | undefined {
     ?.toUpperCase();
 }
 
+/**
+ * What the roadmap's list says in place of what comes after each exam. Written out for every exam it would be two
+ * thirds of an answer of 75,000 tokens, and a tool of this server answers it for one certification at a time.
+ */
+export const WHAT_COMES_AFTER =
+  "msfthub_get_certification_path answers this for one certification at a time: pass its exam code, and it lists what comes next, the most recommended first, with the reasons and what to take first.";
+
 /** The certification roadmap component is a decision tree in a data file: the body gets it as a nested list. */
 export function expandCertRoadmap(src: string): string {
   if (!/<CertRoadmap\b[^>]*\/>/.test(src)) return src;
@@ -348,6 +355,7 @@ export function expandCertRoadmap(src: string): string {
         (code: string) => describeExam(code, REPO_ROOT),
         /(?:^|\s)start="([^"]*)"/.exec(attrs)?.[1] ?? roadmap.start,
         REPO_ROOT,
+        WHAT_COMES_AFTER,
       ),
       0,
     ).join("\n"),

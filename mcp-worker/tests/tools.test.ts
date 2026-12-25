@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import {
   attrVal,
+  WHAT_COMES_AFTER,
   buildCertifications,
   buildDocs,
   cleanDocBody,
@@ -64,6 +65,19 @@ describe("bundle extraction helpers", () => {
     );
     assert.match(branch, /^- What do you do in security\?/);
     assert.doesNotMatch(branch, /What do you do on Azure/);
+  });
+
+  test("leaves what comes after an exam to the tool for it, so that the roadmap fits into one answer", () => {
+    const body = expandCertRoadmap("<CertRoadmap />");
+    // apps cut or refuse an answer of more than about 25,000 tokens
+    assert.ok(body.length < 100_000, `${body.length} characters`);
+    assert.ok(body.includes(WHAT_COMES_AFTER));
+    const tools = certificationTools({ docs: [], blogs: [] });
+    assert.ok(
+      tools.some(({ definition }) =>
+        WHAT_COMES_AFTER.startsWith(`${definition.name} `),
+      ),
+    );
   });
 
   test("writes the products of a bare MeasureUp card into the page, like a page that spells them out", () => {
