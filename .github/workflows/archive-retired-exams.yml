@@ -25,7 +25,13 @@ jobs:
       contents: write
       issues: write
     steps:
+      # The job may push, and it installs and runs every package of the site. The default checkout leaves the job token
+      # in .git/config, where any of those packages could use it to push to main (which Cloudflare Pages deploys). So
+      # the checkout keeps no credential, and only the commit step below, which runs nothing but git, and the two issue
+      # steps at the end get the token.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
@@ -68,7 +74,11 @@ jobs:
 
       - name: Commit the archived exams
         if: steps.pending.outputs.pending == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # The checkout kept no credential (persist-credentials: false): push with the job token.
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/content src/data_files astro.config.mjs scripts/lib/audit-exemptions.mjs

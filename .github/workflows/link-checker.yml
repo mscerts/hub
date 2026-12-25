@@ -137,11 +137,15 @@ jobs:
       # lychee writes its report only when it has finished, so the step must end inside its
       # 25 minutes: the toml gives a silent link one timeout (15 s) and zero retries, which keeps
       # even the biggest host (about 340 links on 4 lanes, all silent) at about 21 minutes.
+      # token: by default the action hands the job token to lychee, a program it downloads on every
+      # run, and this job may push to main. lychee only uses it against GitHub's rate limit for
+      # anonymous requests, and a 429 is a warning here, never a dead link: so it gets none.
       - name: Check external links
         id: lychee
         timeout-minutes: 25
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
+          token: ""
           lycheeVersion: v0.24.2
           fail: false
           failIfEmpty: false

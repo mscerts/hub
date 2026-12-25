@@ -438,6 +438,66 @@ function permissionProblems(workflow) {
   return problems;
 }
 
+// Everything on main is live a few minutes later, so the job token of a job that may push is worth
+// more than anything else in a workflow. A job that also runs code from outside the repository (the
+// npm packages of the site, a program that an action downloads) must not hand it to that code:
+//   1. every checkout has persist-credentials: false (by default the token stays in .git/config,
+//      where every later step can read it),
+//   2. neither the job's env nor the step that runs the outside code names the token, and
+//   3. an action that passes the job token on by default gets token: "".
+// The steps that need it (the commit step, a step that opens an issue) name it in their own env and
+// run git or a script of this repository.
+const JOB_TOKEN = /github\.token|secrets\.GITHUB_TOKEN/;
+/** A command of a package manager: at the start of a line, or after `&&`, `||`, `;`, `|` or `$(`. */
+const PACKAGE_COMMAND =
+  /(?:^|&&|[;|]|\$\()[ \t]*(?:(?:corepack|sudo)[ \t]+)?(?:pnpm|npm|npx|yarn|bunx?|pip3?|pipx|uvx?)[ \t]/m;
+/** Actions that download a program and give it the job token unless the step sets `token`. */
+const DOWNLOADING_ACTION = /^lycheeverse\/lychee-action@/;
+
+const runsOutsideCode = (step) =>
+  (step.run !== null && PACKAGE_COMMAND.test(codeOf(step.run))) ||
+  DOWNLOADING_ACTION.test(step.uses?.ref ?? "");
+
+function tokenProblems(workflow) {
+  const problems = [];
+  for (const job of jobsOf(workflow.source)) {
+    if (job.permissions.contents !== "write") continue;
+    const outside = job.steps.filter(runsOutsideCode);
+    if (outside.length === 0) continue;
+    const where = `${workflow.name}: job "${job.id}" may push to main and runs code from outside the repository`;
+    for (const step of job.steps) {
+      if (
+        step.uses?.ref.startsWith("actions/checkout@") &&
+        step.with["persist-credentials"] !== "false"
+      ) {
+        problems.push(
+          `${where}, so its checkout needs persist-credentials: false (the default leaves the job token in .git/config)`,
+        );
+      }
+    }
+    if (Object.values(job.env).some((value) => JOB_TOKEN.test(value))) {
+      problems.push(
+        `${where}, so the env of the job must not hold the job token: name it in the env of the step that needs it`,
+      );
+    }
+    for (const step of outside) {
+      const name = step.name || step.uses?.ref || step.run;
+      if (JOB_TOKEN.test(step.text)) {
+        problems.push(`${where}: "${name}" must not get the job token`);
+      }
+      if (
+        DOWNLOADING_ACTION.test(step.uses?.ref ?? "") &&
+        step.with.token !== ""
+      ) {
+        problems.push(
+          `${where}: "${name}" needs token: "" (the action passes the job token to the program by default)`,
+        );
+      }
+    }
+  }
+  return problems;
+}
+
 function cancelProblems(workflow) {
   return workflow.pushes &&
     /^\s*cancel-in-progress:\s*true\b/m.test(workflow.code)
@@ -557,6 +617,24 @@ test("every action is pinned to a full commit SHA with a # vN comment", () => {
 
 test("contents: write is only for the jobs that push", () => {
   assert.deepEqual(workflows.flatMap(permissionProblems), []);
+});
+
+test("a job that may push keeps its token away from the packages and programs it runs", () => {
+  assert.deepEqual(workflows.flatMap(tokenProblems), []);
+  // The rule looked at something: these jobs may push and run outside code.
+  const watched = workflows.flatMap((workflow) =>
+    jobsOf(workflow.source)
+      .filter(
+        (job) =>
+          job.permissions.contents === "write" &&
+          job.steps.some(runsOutsideCode),
+      )
+      .map((job) => `${workflow.name} ${job.id}`),
+  );
+  assert.deepEqual(watched, [
+    "archive-retired-exams.yml archive",
+    "link-checker.yml external",
+  ]);
 });
 
 test("a workflow that pushes to main is never cancelled half way", () => {
@@ -796,6 +874,95 @@ test("the rules find the mistakes they exist for", () => {
     problemsOf(permissionProblems, sample([...CHECK, ...commit()])),
     /runs git push without contents: write/,
   );
+
+  // The token of a job that may push, and code from outside the repository.
+  const checkout = (...lines) => [
+    `      - uses: actions/checkout@${"a".repeat(40)} # v7`,
+    ...lines,
+  ];
+  const clean = checkout(
+    "        with:",
+    "          persist-credentials: false",
+  );
+  const install = (...lines) => [
+    "      - name: Install",
+    ...lines,
+    "        run: pnpm install --frozen-lockfile",
+  ];
+  const lychee = (...lines) => [
+    "      - name: Links",
+    `        uses: lycheeverse/lychee-action@${"b".repeat(40)} # v2`,
+    "        with:",
+    "          fail: false",
+    ...lines,
+  ];
+  const push = [
+    "      - name: Commit",
+    "        env:",
+    "          GH_TOKEN: ${{ github.token }}",
+    "        run: |",
+    "          git push",
+  ];
+  const tokens = (steps, header = writer) =>
+    problemsOf(tokenProblems, sample([...steps, ...push], header));
+  assert.equal(tokens([...clean, ...install()]), "");
+  assert.equal(tokens([...clean, ...lychee('          token: ""')]), "");
+  // a job that runs only code of this repository may keep the default checkout, and so may a job
+  // that cannot push
+  assert.equal(tokens([...checkout(), ...CHECK]), "");
+  assert.equal(
+    tokens(
+      [...checkout(), ...install(), ...lychee()],
+      ["    timeout-minutes: 10", "    permissions:", "      contents: read"],
+    ),
+    "",
+  );
+  // a package manager that is only mentioned is not run
+  assert.equal(
+    tokens([
+      ...checkout(),
+      "      - name: Explain",
+      "        run: |",
+      "          # pnpm install would do it",
+      '          echo "Locally, \\`pnpm build\\` shows what is wrong"',
+    ]),
+    "",
+  );
+  assert.match(
+    tokens([...checkout(), ...install()]),
+    /its checkout needs persist-credentials: false/,
+  );
+  assert.match(
+    tokens([
+      ...checkout("        with:", "          persist-credentials: true"),
+      "      - run: node scripts/x.mjs && npx tool",
+    ]),
+    /its checkout needs persist-credentials: false/,
+  );
+  assert.match(
+    tokens([
+      ...clean,
+      ...install("        env:", "          GH_TOKEN: ${{ github.token }}"),
+    ]),
+    /"Install" must not get the job token/,
+  );
+  assert.match(
+    tokens(
+      [...clean, ...install()],
+      [
+        ...writer,
+        "    env:",
+        "      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}",
+      ],
+    ),
+    /the env of the job must not hold the job token/,
+  );
+  for (const token of [[], ["          token: ${{ github.token }}"]]) {
+    assert.match(
+      tokens([...clean, ...lychee(...token)]),
+      /"Links" needs token: ""/,
+    );
+  }
 
   // A workflow that pushes and cancels the run in progress.
   const concurrency = (value) => ({
