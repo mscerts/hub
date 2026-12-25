@@ -51,9 +51,10 @@ export interface MapCertification {
     code: string;
     name: string;
     url: string;
+    /** These three as in DocPage. */
     status?: string;
     retirementDate?: string;
-    replacementCode?: string;
+    replacedBy?: string;
   }[];
   /** Certifications that meet its prerequisite: one of them, or all when prerequisitesAll. */
   prerequisites: string[];

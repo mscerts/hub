@@ -169,6 +169,28 @@ Text after it.
     }
   });
 
+  test("the exam tools and the certification tools say the same about an exam", () => {
+    const pages = new Map(
+      buildDocs()
+        .filter((doc) => !/^(?:courses|labs)\//.test(doc.slug))
+        .map((doc) => [doc.slug.split("/")[1]?.toUpperCase(), doc]),
+    );
+    let compared = 0;
+    for (const cert of buildCertifications())
+      for (const exam of cert.exams) {
+        const page = pages.get(exam.code);
+        if (!page) continue; // archived: the exam tools do not have it
+        compared++;
+        for (const field of [
+          "status",
+          "retirementDate",
+          "replacedBy",
+        ] as const)
+          assert.equal(exam[field], page[field], `${exam.code}: ${field}`);
+      }
+    assert.ok(compared > 50, String(compared));
+  });
+
   test("ignores commented-out tabs/cards and groups post-Tabs MeasureUp links separately", () => {
     const mdx = `
 import { Tabs, TabItem, LinkCard } from '@components/docs';

@@ -264,6 +264,11 @@ export function expandRetirementBanner(
   );
 }
 
+/** The name of a badge of the site: "AT RISK" -> "At risk". */
+function statusName(badge: string): string | undefined {
+  return (examStatusNames as Record<string, string>)[badge.replace(" ", "_")];
+}
+
 /**
  * Where an exam stands: its badge on the site by name (none for an exam that is simply available) and, from the
  * retirement tracker, the day it retires or retired and the exam that replaces it.
@@ -290,9 +295,7 @@ export function examLifecycle(
   const badge = Object.values(statuses).find((exams) => exams[examCode])?.[
     examCode
   ];
-  const status =
-    badge &&
-    (examStatusNames as Record<string, string>)[badge.text.replace(" ", "_")];
+  const status = badge && statusName(badge.text);
   const retirement = retiringExams.find((exam) => exam.code === examCode);
   return {
     ...(status ? { status } : {}),
@@ -546,11 +549,10 @@ export function buildCertifications(root = REPO_ROOT): MapCertification[] {
       code: exam.code,
       name: exam.name,
       url: site(exam.href),
-      ...(exam.status ? { status: exam.status } : {}),
+      // the names of examLifecycle, so that every tool says the same about an exam
+      ...(exam.status ? { status: statusName(exam.status) } : {}),
       ...(exam.retirementDate ? { retirementDate: exam.retirementDate } : {}),
-      ...(exam.replacementCode
-        ? { replacementCode: exam.replacementCode }
-        : {}),
+      ...(exam.replacementCode ? { replacedBy: exam.replacementCode } : {}),
     })),
     prerequisites: [
       ...new Set(

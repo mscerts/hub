@@ -1,5 +1,6 @@
 import type { RegisteredTool, ToolResult } from "../protocol.ts";
 import type { ContentBundle, MapCertification } from "../types.ts";
+import { LIFECYCLE_HELP } from "./exams.ts";
 
 // The hub's Certification Poster (https://msfthub.com/certs/guide/certification-poster/) as tools: every
 // certification the hub covers, what it needs, what it counts toward and what usually comes next.
@@ -136,7 +137,8 @@ export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
           "Get a Microsoft certification's place on msfthub's Certification Poster: its exams and their " +
           "status, the certifications it needs first, the Expert certifications it counts toward, its " +
           "replacement if it is retiring, and what usually comes next (from the Certification Roadmap). " +
-          "Pass an exam code ('AZ-104'), a certification name or its slug.",
+          "Pass an exam code ('AZ-104'), a certification name or its slug. " +
+          LIFECYCLE_HELP,
         inputSchema: {
           type: "object",
           properties: {

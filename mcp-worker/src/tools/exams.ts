@@ -12,7 +12,7 @@ const EXAM_CATEGORIES = [
   "dynamics",
 ] as const;
 
-const LIFECYCLE_HELP =
+export const LIFECYCLE_HELP =
   "'status' says where an exam stands: New, Beta, Upcoming, Potential (Microsoft has not confirmed it), " +
   "At risk, Retiring or Retired; an exam without it is generally available. " +
   "'retirementDate' and 'replacedBy' come with an exam that retires or has retired.";
