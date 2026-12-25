@@ -89,7 +89,7 @@ async function collectNews(
     ...guideChangeEvents({ guideChange: guideChangeFor, docsIds, now }),
     ...voucherEvents(vouchers, now),
     ...publicationDigestEvents(rssPublications.digests, now),
-    ...credentialEvents(rssPublications.notices, now),
+    ...credentialEvents(rssPublications.notices, now, retiringExams.exams),
     ...publicationArticleEvents(rssPublications.articles, now),
   ]);
 

@@ -3,7 +3,9 @@ import { describe, test } from "node:test";
 import {
   attrVal,
   buildCertifications,
+  buildDocs,
   cleanDocBody,
+  examLifecycle,
   expandCertRoadmap,
   expandMeasureUpCard,
   extractLinks,
@@ -78,6 +80,93 @@ describe("bundle extraction helpers", () => {
       assert.match(link.href, /^https:\/\/www\.measureup\.com\/.+#u44$/);
     assert.equal(extractLinks(bare, "2026-11-26").length, 0);
     assert.equal(expandMeasureUpCard(bare), bare);
+  });
+
+  test("writes the retirement banner out: date, certification, replacement and the announcement", () => {
+    const mdx = `
+import RetirementBanner from '@components/RetirementBanner.astro';
+
+<RetirementBanner
+  retireDate="February 1, 2027"
+  certRetires={true}
+  certificationName="Microsoft Certified: Old Expert"
+  replacementCode="ZZ-999"
+  replacementName="Agents -> Production"
+  replacementArea="azure"
+  replacementCertification="Microsoft Certified: New Expert"
+>
+
+[Read the announcement](https://techcommunity.microsoft.com/blog/x).
+
+</RetirementBanner>
+
+Text after it.
+`;
+    const body = cleanDocBody(mdx, "2027-02-01");
+    assert.match(body, /^> \*\*CAUTION:\*\*$/m);
+    assert.match(
+      body,
+      /Microsoft Certified: Old Expert, are being retired on February 1, 2027\./,
+    );
+    assert.ok(
+      body.includes(
+        "> It will be replaced by [ZZ-999: Agents -> Production](/certs/azure/zz-999/).",
+      ),
+      body,
+    );
+    assert.match(body, /leads to the new Microsoft Certified: New Expert/);
+    assert.match(body, /do so before February 1, 2027/);
+    assert.match(body, /> \[Read the announcement\]\(https:/);
+    assert.match(body, /^Text after it\.$/m);
+    assert.doesNotMatch(body, /RetirementBanner|:::/);
+    assert.match(
+      cleanDocBody(mdx, "2027-02-02"),
+      /were retired on February 1, 2027\./,
+    );
+    // self-closing, and an exam whose certification stays
+    assert.match(
+      cleanDocBody(
+        '<RetirementBanner retireDate="March 1, 2027" certRetires={false} />',
+        "2027-01-01",
+      ),
+      /The exam is being retired on March 1, 2027\. The certification will remain/,
+    );
+  });
+
+  test("names the badge, the retirement date and the replacement of an exam", () => {
+    const statuses = {
+      azure: {
+        "AZ-1": { text: "RETIRING" },
+        "AZ-2": { text: "AT RISK" },
+        "AZ-3": { text: "BETA" },
+      },
+    };
+    const retiring = [
+      { code: "AZ-1", retirementDate: "2027-02-01", replacementCode: "AZ-3" },
+    ];
+    const of = (code?: string) =>
+      examLifecycle(code, "2026-12-25", statuses, retiring);
+    assert.deepEqual(of("AZ-1"), {
+      status: "Retiring",
+      retirementDate: "2027-02-01",
+      replacedBy: "AZ-3",
+    });
+    assert.deepEqual(of("AZ-2"), { status: "At risk" });
+    assert.deepEqual(of("AZ-3"), { status: "Beta" });
+    assert.deepEqual(of("AZ-104"), {});
+    assert.deepEqual(of(undefined), {});
+  });
+
+  test("every exam page of the hub with a badge has its status in the bundle, and only exam pages have one", () => {
+    const docs = buildDocs("2026-12-25");
+    const withStatus = docs.filter((doc) => doc.status);
+    assert.ok(withStatus.length > 0);
+    for (const doc of withStatus)
+      assert.match(doc.slug, /^[a-z0-9]+\/[a-z]{2,3}-\d{3,4}$/);
+    for (const doc of docs.filter((d) => d.status === "Retiring")) {
+      assert.match(doc.retirementDate ?? "", /^\d{4}-\d{2}-\d{2}$/, doc.slug);
+      assert.match(doc.body, /being retired on|were retired on|was retired on/, doc.slug);
+    }
   });
 
   test("ignores commented-out tabs/cards and groups post-Tabs MeasureUp links separately", () => {

@@ -112,8 +112,8 @@ export function isPotentialExam(code) {
 
 /**
  * examStatuses as the site shows them: expired and invalid NEW entries left
- * out, and `since` dropped, so a badge is just { text, variant }. `statuses`
- * is only given by the tests, whose examples must not change with the file.
+ * out, and `since` dropped, so a badge is just { text, variant }. The tests pass
+ * a list of their own, so that no exam's real status is written into a test.
  */
 export function visibleExamStatuses(
   today = new Date(),
@@ -146,7 +146,6 @@ export const RETIRED_LISTED_DAYS = 90;
  * (YYYY-MM-DD) of its retiring-exams.json entry; a RETIRED exam without a real
  * date there, or whose date is still ahead, is left out of the list (the
  * Retiring Exam Monitor reports a RETIRED badge without a tracker entry).
- * `statuses` as in visibleExamStatuses.
  */
 export function recentExamStatuses(
   retirementDates,

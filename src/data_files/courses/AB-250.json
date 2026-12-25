@@ -118,8 +118,28 @@
         "25414cb322d0fbd51521227957ff25ac8ee8a041"
       ],
       [
+        "/training/modules/describe-business-value-microsoft-power-platform",
+        "11eba72759d84c7e4a64ca37ae5f23b841a9dc8b"
+      ],
+      [
+        "/training/modules/describe-business-value-microsoft-power-platform-services",
+        "3a5362a65f601b05e658b150b34850d73e8ac54d"
+      ],
+      [
+        "/training/modules/describe-dynamics-365-contact-center-representative-experience",
+        "a74ad800914b4893b826769e04dd4ba8b6752245"
+      ],
+      [
+        "/training/modules/describe-dynamics-365-contact-center-supervisor-experience",
+        "39597fa385ec7c0ca18d7585039df9b3c14eb1f8"
+      ],
+      [
         "/training/modules/describe-foundations-customer-engagement-apps",
         "9228e80acb77a2c661f71c10171908238d001aa0"
+      ],
+      [
+        "/training/modules/describe-work-allocation-capabilities",
+        "abfabcf133ffbf8baf20f9deac64a91c0666c1de"
       ],
       [
         "/training/modules/describe-workforce-management",
@@ -128,6 +148,10 @@
       [
         "/training/modules/explore-case-management",
         "d62276009dbd3e330b36c69000bac4645ccf7eda"
+      ],
+      [
+        "/training/modules/explore-copilot-studio-agent-harnesses",
+        "d34aa873e5b23178b8818450e486d595d0fb192d"
       ],
       [
         "/training/modules/explore-dynamics-365-contact-center",
@@ -1160,6 +1184,66 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/describe-dynamics-365-contact-center-representative-experience"
+              },
+              "title": "Describe Dynamics 365 Contact Center representative experience",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Describes the representative experience of the contact center product, a concept the group's tasks build on.",
+              "evidence": "Describe Dynamics 365 Contact Center representative experience",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-dynamics-365-contact-center-supervisor-experience"
+              },
+              "title": "Describe Dynamics 365 Contact Center supervisor experience",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Describes the supervisor experience of the contact center product, a concept the group's tasks build on.",
+              "evidence": "Describe Dynamics 365 Contact Center supervisor experience",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-work-allocation-capabilities"
+              },
+              "title": "Describe work allocation capabilities",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Explains queues, workstreams and routing capabilities, the concepts the group's configuration tasks rely on.",
+              "evidence": "Describe work allocation capabilities",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/explore-copilot-studio-agent-harnesses"
+              },
+              "title": "Explore Microsoft Copilot Studio and agent harnesses",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Explains agent harnesses and the Copilot Studio agent concepts that the agent-rollout task builds on.",
+              "evidence": "Explore Microsoft Copilot Studio and agent harnesses",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/intro-implement-dynamics-365-contact-center"
               },
               "title": "Introduction to implementing Dynamics 365 Contact Center",
@@ -1189,6 +1273,21 @@
             },
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/configure-voice-agents-contact-center"
+              },
+              "title": "Design and deploy intelligent voice agents in Dynamics 365 Contact Center",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Teaches voice agent architecture and orchestration, the concept behind rolling out agents in this group.",
+              "evidence": "Understand voice agent architecture and orchestration",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/dynamics365/contact-center/administer/overview-agent-hub"
               },
@@ -1200,6 +1299,51 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-19"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-business-value-microsoft-power-platform"
+              },
+              "title": "Describe the business value of Microsoft Power Platform",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Describes the Power Platform concepts (Power Apps, Power Automate) behind the solutions and ALM the group builds on.",
+              "evidence": "Describe the value of Microsoft Power Apps to build applications",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-business-value-microsoft-power-platform-services"
+              },
+              "title": "Describe the business value of Microsoft Power Platform services",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Describes the business value of Power Platform services, the platform concept behind solutions and ALM.",
+              "evidence": "Describe the business value of Microsoft Power Platform services",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/configure-chat-digital-channels-contact-center"
+              },
+              "title": "Configure chat and digital channels in Dynamics 365 Contact Center",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Its overview of channels explains the channel concepts the group's omnichannel tasks rely on.",
+              "evidence": "Overview of channels",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-09"
               }
             },
             {
@@ -8590,42 +8734,6 @@
       "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "path": "/dynamics365/customer-service/develop/omnichannel-api-reference",
       "reason": "A developer API reference, another role.",
-      "at": "2026-11-19"
-    },
-    {
-      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
-      "path": "/training/modules/describe-business-value-microsoft-power-platform",
-      "reason": "Power Platform business value in general, not about Contact Center.",
-      "at": "2026-11-19"
-    },
-    {
-      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
-      "path": "/training/modules/describe-business-value-microsoft-power-platform-services",
-      "reason": "Power Platform business value, not Contact Center.",
-      "at": "2026-11-19"
-    },
-    {
-      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
-      "path": "/training/modules/describe-dynamics-365-contact-center-representative-experience",
-      "reason": "About the representative experience, not the administration tasks of the group.",
-      "at": "2026-11-19"
-    },
-    {
-      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
-      "path": "/training/modules/describe-dynamics-365-contact-center-supervisor-experience",
-      "reason": "About supervisor analytics, not the administration tasks of the group.",
-      "at": "2026-11-19"
-    },
-    {
-      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
-      "path": "/training/modules/describe-work-allocation-capabilities",
-      "reason": "Concepts of queues, workstreams and routing, which belong to the routing group rather than this one.",
-      "at": "2026-11-19"
-    },
-    {
-      "taskKey": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
-      "path": "/training/modules/explore-copilot-studio-agent-harnesses",
-      "reason": "Copilot Studio agent harnesses, another product area.",
       "at": "2026-11-19"
     },
     {

@@ -31,6 +31,7 @@ import {
   parseFrontmatter,
   readSidebarSlugs,
   readTracker,
+  readVoucherPage,
   selectReports,
   syncFailureIssue,
   syncIssue,
@@ -39,6 +40,7 @@ import {
   trackerContent,
 } from "../../scripts/voucher-review-check.mjs";
 import { PENDING_ANNOUNCEMENT_DAYS } from "../../scripts/lib/beta-note.mjs";
+import { isUpcomingVoucher } from "../../src/utils/voucher-upcoming.mjs";
 import {
   examCode,
   voucherDate,
@@ -410,6 +412,7 @@ const page = (fields = {}) => ({
   category: "Special",
   voucherEnds: undefined,
   reviewBy: undefined,
+  voucherStarts: undefined,
   linkedExam: undefined,
   unreadable: "",
   ...fields,
@@ -455,6 +458,68 @@ test("reviewBy and voucherEnds are separate problems with their own signatures",
     pageFindings(page({ reviewBy: "2026-10-15" }), null, TODAY),
     [],
   );
+});
+
+test("an offer that has started is reported from its start day on, until voucherStarts is gone", () => {
+  assert.deepEqual(
+    pageFindings(page({ voucherStarts: "2026-10-15" }), null, TODAY),
+    [],
+  );
+  const [first] = pageFindings(page({ voucherStarts: TODAY }), null, TODAY);
+  assert.equal(first.kind, "started");
+  assert.equal(first.signature, "started:2026-10-14");
+  assert.match(
+    first.message,
+    /`voucherStarts: 2026-10-14` is today: the offer has started/,
+  );
+  const [later] = pageFindings(
+    page({ voucherStarts: "2026-10-12", reviewBy: "2026-12-01" }),
+    null,
+    TODAY,
+  );
+  assert.equal(later.days, 2);
+  assert.match(later.message, /was 2 days ago: the offer has started/);
+  const [invalid] = pageFindings(page({ voucherStarts: "soon" }), null, TODAY);
+  assert.equal(invalid.kind, "invalid-date");
+  assert.match(invalid.message, /`voucherStarts` is `soon`/);
+  // The monitor and the site's UPCOMING tag change over on the same day.
+  for (const day of ["2026-10-13", "2026-10-14", "2026-10-15"]) {
+    assert.equal(
+      pageFindings(page({ voucherStarts: day }), null, TODAY).length === 0,
+      isUpcomingVoucher(day, new Date(`${TODAY}T07:30:00Z`)),
+      day,
+    );
+  }
+});
+
+test("voucherStarts is read from the page and the report says what to do when the offer has started", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "voucher-started-"));
+  tempDirs.push(dir);
+  const file = join(dir, "training-week.mdx");
+  await writeFile(
+    file,
+    '---\ntitle: Training Week\nvoucherCategory: "100%"\nvoucherStarts: 2026-10-14\n---\nbody\n',
+  );
+  const read = readVoucherPage(file);
+  assert.equal(read.voucherStarts, "2026-10-14");
+  const body = buildReport({
+    cfg: { siteUrl: "https://msfthub.com", reminderDays: 7 },
+    today: TODAY,
+    reviewed: 1,
+    reports: [
+      {
+        page: read,
+        findings: pageFindings(read, null, TODAY),
+        status: "new",
+        firstReported: TODAY,
+      },
+    ],
+    sidebar: new Set(["training-week"]),
+  });
+  assert.match(body, /For an offer that has started: the site has dropped/);
+  assert.match(body, /take `voucherStarts` out of the frontmatter/);
+  // The advice for an offer that is over does not belong there.
+  assert.doesNotMatch(body, /The offer has ended and the page stays/);
 });
 
 test("a malformed date or exam code is a finding, not a crash and not silence", () => {
