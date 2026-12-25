@@ -421,7 +421,7 @@ export async function serializeMdx(
             return index;
           }
 
-          if (name === "Card" || name === "LinkCard") {
+          if (name === "Card" || name === "LinkCard" || name === "Dropdown") {
             const title = attributeValue(node, "title") ?? "Card";
             const href = attributeValue(node, "href");
             const description = attributeValue(node, "description");

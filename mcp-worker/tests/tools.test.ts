@@ -246,6 +246,31 @@ import { Tabs, TabItem, LinkCard } from '@components/docs';
     assert.match(body, /> \*\*NOTE:\*\*\n> Important detail\./);
   });
 
+  test("keeps the title and the text of a dropdown", () => {
+    const body = cleanDocBody(`
+<Dropdown
+  title="Online exam rules"
+  description="One screen -> no second one."
+  icon="ph:webcam"
+>
+
+- **No VPN.** See [the rules](https://example.com/rules).
+
+</Dropdown>
+
+Text after it.
+`);
+    assert.equal(
+      body,
+      [
+        "### Online exam rules",
+        "One screen -> no second one.",
+        "- **No VPN.** See [the rules](https://example.com/rules).",
+        "Text after it.",
+      ].join("\n\n"),
+    );
+  });
+
   test("selects only the active CourseVersions slot and converts HTML headings", () => {
     const mdx = `
 <CourseVersions effective="2027-01-11" currentLabel="Current" upcomingLabel="Upcoming">

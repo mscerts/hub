@@ -214,6 +214,30 @@ test("RetirementBanner and MeasureUpCard retain their dates, replacement links a
   assert.doesNotMatch(copy, /<|import/);
 });
 
+test("the text behind a dropdown is in the Markdown copy, under its title", async () => {
+  const copy = await serializeMdx(
+    [
+      "import { Dropdown, Tabs, TabItem } from '@components/docs';",
+      "",
+      "<Tabs>",
+      '  <TabItem label="Onsite">',
+      '<Dropdown title="Test center rules" description="What to bring." icon="ph:building">',
+      "",
+      "- **Arrive early.** Or [lose the fee](https://example.com/fee).",
+      "",
+      "</Dropdown>",
+      "  </TabItem>",
+      "</Tabs>",
+      "",
+    ].join("\n"),
+  );
+  assert.match(
+    copy,
+    /^### Test center rules\n\nWhat to bring\.\n\n[-*] \*\*Arrive early\.\*\* Or \[lose the fee\]\(https:\/\/example\.com\/fee\)\.$/m,
+  );
+  assert.doesNotMatch(copy, /<|import|ph:building/);
+});
+
 test("real docs pages serialize cleanly without leaking JSX components or raw ::: callout fences", async () => {
   const root = resolve(import.meta.dirname, "../..");
   // The pages of retiring exams, which show a RetirementBanner. They are looked
@@ -228,6 +252,7 @@ test("real docs pages serialize cleanly without leaking JSX components or raw ::
     );
   for (const rel of [
     "src/content/docs/prepare/studymaterials.mdx",
+    "src/content/docs/guide/schedulingexam.mdx",
     "src/content/docs/azure/AZ-104.mdx",
     "src/content/docs/azure/AZ-401.mdx",
     "src/content/docs/courses/ab-731.mdx",
@@ -241,7 +266,7 @@ test("real docs pages serialize cleanly without leaking JSX components or raw ::
     const withoutFences = md.replace(/^```[\s\S]*?^```/gm, "");
     assert.doesNotMatch(
       withoutFences,
-      /<(?:Aside|BetaBanner|RetirementBanner|MeasureUpCard|RelatedCerts|LinkCard|LinkButton|CardGrid|Card|Tabs|TabItem|Steps)\b/,
+      /<(?:Aside|BetaBanner|RetirementBanner|MeasureUpCard|RelatedCerts|Dropdown|LinkCard|LinkButton|CardGrid|Card|Tabs|TabItem|Steps)\b/,
       rel,
     );
     assert.doesNotMatch(

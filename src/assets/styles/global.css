@@ -53,6 +53,11 @@
       margin-block: 1rem !important;
       font-weight: 600 !important;
     }
+    /* Paper can't be opened: print the text behind a closed dropdown too, like the hidden tabs above. */
+    .docs-content details::details-content {
+      content-visibility: visible !important;
+      block-size: auto !important;
+    }
     .docs-content h2,
     .docs-content h3,
     .docs-content h4 {

@@ -270,6 +270,22 @@ function statusName(badge: string): string | undefined {
 }
 
 /**
+ * The title and the description of a <Dropdown> are attributes, which the clean-up below removes with the tag:
+ * keep them as a heading and a paragraph above the text of the dropdown.
+ */
+export function expandDropdown(src: string): string {
+  return src.replace(
+    /<Dropdown\b((?:"[^"]*"|'[^']*'|\{[^}]*\}|[^>"'{])*)>/g,
+    (_full, attrs: string) => {
+      const title = attrVal(attrs, "title");
+      return [title && `### ${title}`, attrVal(attrs, "description")]
+        .filter(Boolean)
+        .join("\n\n");
+    },
+  );
+}
+
+/**
  * Where an exam stands: its badge on the site by name (none for an exam that is simply available) and, from the
  * retirement tracker, the day it retires or retired and the exam that replaces it.
  */
@@ -375,12 +391,14 @@ export function cleanDocBody(
 ): string {
   return (
     expandCertRoadmap(
-      expandRetirementBanner(
-        expandMeasureUpCard(
-          unwrapActiveCourseVersion(stripComments(rawSrc), todayIso),
-          examCode,
+      expandDropdown(
+        expandRetirementBanner(
+          expandMeasureUpCard(
+            unwrapActiveCourseVersion(stripComments(rawSrc), todayIso),
+            examCode,
+          ),
+          todayIso,
         ),
-        todayIso,
       ),
     )
       // Imports are MDX implementation detail, not useful content.
