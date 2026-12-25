@@ -14,7 +14,8 @@
  *   added       a task with no counterpart: it has no picks yet (`pending.added`) and goes through the pipeline
  *   removed     a task of the old guide with no counterpart: its picks leave with it
  *
- * A group of the new guide that has a counterpart keeps its fundamentals; one without gets them from the pipeline
+ * A group of the new guide that continues a group of the course (the same title, or a renamed group that at least
+ * half of its tasks come from) keeps its fundamentals; one that is new gets them from the pipeline
  * (`pending.foundations`). When too much changed (MAJOR_SHARE of the tasks, or a domain or a group appeared or
  * went) the course is not patched: `planNext` says so and the whole pipeline is the way.
  *
@@ -194,13 +195,51 @@ function groupsOf(tree) {
   );
 }
 
-/** The group of the course that is the counterpart of a group of the guide: same title, same domain first. */
-function counterpartOf(wanted, oldGroups) {
-  const same = oldGroups.filter((g) => slug(g.group) === slug(wanted.group));
+/** The group with the same title as `wanted`, in the same domain first. */
+function sameTitle(wanted, groups) {
+  const same = groups.filter((g) => slug(g.group) === slug(wanted.group));
   return (
     same.find((g) => slug(g.domain) === slug(wanted.domain)) ??
     (same.length === 1 ? same[0] : null)
   );
+}
+
+/**
+ * Which group of the course every group of the guide continues, as a Map of the two (a group that is new has no
+ * entry). The title decides. A group that Microsoft renamed is found by its tasks (`pairs` of pairTasks): it
+ * continues the group that at least half of its tasks come from, when no other group of the guide continues that
+ * one. Without this the fundamentals of a renamed group, and the decisions about them, would be left behind.
+ */
+function continuedGroups(oldGroups, newGroups, pairs) {
+  const found = new Map();
+  for (const group of newGroups) {
+    const same = sameTitle(group, oldGroups);
+    if (same) found.set(group, same);
+  }
+  const taken = new Set(found.values());
+  const candidates = [];
+  for (const group of newGroups) {
+    if (found.has(group)) continue;
+    const from = new Map(); // key of an old group -> how many tasks of the new group come from it
+    for (const pair of pairs) {
+      if (!pair.old || !pair.new || groupKeyOf(pair.new.key) !== group.key)
+        continue;
+      const key = groupKeyOf(pair.old.key);
+      from.set(key, (from.get(key) ?? 0) + 1);
+    }
+    for (const old of oldGroups) {
+      const shared = from.get(old.key) ?? 0;
+      if (shared * 2 >= group.node.tasks.length && shared > 0)
+        candidates.push({ group, old, shared });
+    }
+  }
+  candidates.sort((a, b) => b.shared - a.shared);
+  for (const { group, old } of candidates) {
+    if (found.has(group) || taken.has(old)) continue;
+    found.set(group, old);
+    taken.add(old);
+  }
+  return found;
 }
 
 /**
@@ -233,8 +272,12 @@ export function planNext({ course, guide }) {
     if (!after.has(t)) reasons.push("a domain is gone from the upcoming guide");
   const oldGroups = groupsOf(course);
   const newGroups = groupsOf(guide);
-  const unmatchedNew = newGroups.filter((g) => !counterpartOf(g, oldGroups));
-  const unmatchedOld = oldGroups.filter((g) => !counterpartOf(g, newGroups));
+  const continued = continuedGroups(oldGroups, newGroups, pairs);
+  const kept = new Set(continued.values());
+  const unmatchedNew = newGroups.filter((g) => !continued.has(g));
+  const unmatchedOld = oldGroups.filter(
+    (g) => !kept.has(g) && !sameTitle(g, newGroups),
+  );
   if (unmatchedNew.length)
     reasons.push(
       `${unmatchedNew.length} skill group${unmatchedNew.length === 1 ? " is" : "s are"} new: ${unmatchedNew.map((g) => g.group).join("; ")}`,
@@ -304,7 +347,8 @@ export function buildNext({ course, guide, version, today, force = false }) {
   const pairOf = new Map(
     plan.pairs.filter((p) => p.new).map((p) => [p.new.key, p]),
   );
-  const oldGroups = groupsOf(course);
+  const newGroups = groupsOf(guide);
+  const continued = continuedGroups(groupsOf(course), newGroups, plan.pairs);
   const groupMap = new Map(); // old group key -> new group key
   const foundationsPending = [];
 
@@ -312,11 +356,9 @@ export function buildNext({ course, guide, version, today, force = false }) {
     title: domain.title,
     ...(domain.weight ? { weight: domain.weight } : {}),
     groups: domain.groups.map((group) => {
-      const where = {
-        domain: squish(domain.title),
-        group: squish(group.title),
-      };
-      const counterpart = counterpartOf(where, oldGroups);
+      const counterpart = continued.get(
+        newGroups.find((g) => g.node === group),
+      );
       const groupKey = group.tasks[0] ? groupKeyOf(group.tasks[0].key) : null;
       if (counterpart?.key && groupKey) groupMap.set(counterpart.key, groupKey);
       if (!counterpart && groupKey) foundationsPending.push(groupKey);
@@ -698,8 +740,10 @@ export function rekeyBetween(current, next) {
   const oldGroups = groupsOf(current);
   const groups = [];
   const counterparts = new Set();
-  for (const group of groupsOf(next)) {
-    const counterpart = counterpartOf(group, oldGroups);
+  const newGroups = groupsOf(next);
+  const continued = continuedGroups(oldGroups, newGroups, pairs);
+  for (const group of newGroups) {
+    const counterpart = continued.get(group);
     if (!counterpart) continue;
     counterparts.add(counterpart.key);
     if (counterpart.key && group.key && counterpart.key !== group.key)

@@ -61,8 +61,8 @@ export const voucherReviewFields = {
 export const voucherDisplayFields = {
   /**
    * First day of an offer that has not started yet. Until that day (UTC) the
-   * site tags the offer UPCOMING (sidebar, landing list, voucher index); the
-   * review monitor does not read it.
+   * site tags the offer UPCOMING (sidebar, landing list, voucher index); from
+   * that day on the review monitor reports the page until the field is gone.
    */
   voucherStarts: voucherDate.optional(),
 };

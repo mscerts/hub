@@ -36,6 +36,7 @@ import {
   versionsDiffer,
 } from "../../scripts/lib/course-next.mjs";
 import { buildAudience } from "../../scripts/lib/course-audience.mjs";
+import { groupKeyOf } from "../../scripts/lib/course-foundations.mjs";
 import { validateCourse } from "../../scripts/lib/course-format.mjs";
 import { parseGuide } from "../../scripts/lib/course-guide.mjs";
 import { asOfOfHeading } from "../../scripts/lib/guide-history.mjs";
@@ -500,6 +501,101 @@ test("buildNext: a group without a counterpart needs its fundamentals, and the o
   });
   assert.equal(forced.next.pending.foundations.length, 1);
   assert.match(forced.next.pending.foundations[0], /secure-the-workspace$/);
+});
+
+// Microsoft only renames a skill group: "Implement lifecycle management in Fabric" of the fixture guide
+const lifecycleOf = (tree) => tree.domains[0].groups[1];
+const renameLifecycle = (d) => {
+  d[0].groups[1].title = "Run the application lifecycle";
+};
+
+test("a renamed skill group is found by its tasks: it is no rewrite and keeps its fundamentals", () => {
+  const course = courseOf(V1);
+  const old = lifecycleOf(course);
+  course.rejected = [
+    {
+      taskKey: `${groupKeyOf(old.tasks[0].key)}/@foundations`,
+      path: "/training/modules/no",
+      reason: "no",
+    },
+  ];
+  const target = upcoming(renameLifecycle);
+  const plan = planNext({ course, guide: target });
+  assert.equal(plan.major, null);
+  assert.equal(plan.counts.added + plan.counts.removed, 0);
+
+  const { next } = buildNext({
+    course,
+    guide: target,
+    version: VERSION,
+    today: "2026-11-16",
+  });
+  const renamed = lifecycleOf(next);
+  assert.equal(renamed.title, "Run the application lifecycle");
+  assert.deepEqual(renamed.foundations, old.foundations);
+  assert.equal(next.pending, undefined, "nothing is left to build");
+  const key = groupKeyOf(renamed.tasks[0].key);
+  assert.match(key, /run-the-application-lifecycle$/);
+  assert.equal(next.rejected[0].taskKey, `${key}/@foundations`);
+});
+
+test("the decisions about the fundamentals of a renamed skill group follow it", () => {
+  const course = courseOf(V1);
+  const { next } = buildNext({
+    course,
+    guide: upcoming(renameLifecycle),
+    version: VERSION,
+    today: "2026-11-16",
+  });
+  const from = groupKeyOf(lifecycleOf(course).tasks[0].key);
+  const to = groupKeyOf(lifecycleOf(next).tasks[0].key);
+  const rekey = rekeyBetween(course, next);
+  assert.deepEqual(rekey.groups, [[from, to]]);
+  assert.deepEqual(rekey.groupsGone, []);
+  const accept = (task) => ({ task, target: "/m", decision: "accept" });
+  const { store, dropped } = rekeyDecisions(
+    { decisions: [accept(`${from}/@foundations`)] },
+    rekey,
+  );
+  assert.equal(dropped, 0);
+  assert.deepEqual(store.decisions, [accept(`${to}/@foundations`)]);
+});
+
+test("a skill group with another title continues an old one only when half of its tasks come from there, and only once", () => {
+  const course = courseOf(V1);
+  const from = groupKeyOf(lifecycleOf(course).tasks[0].key);
+  const kept = lifecycleOf(course).tasks.length;
+  const groupsAfter = (edit) => {
+    const { next } = buildNext({
+      course,
+      guide: upcoming(edit),
+      version: VERSION,
+      today: "2026-11-16",
+      force: true,
+    });
+    return { next, rekey: rekeyBetween(course, next) };
+  };
+
+  // as many new tasks as old ones: still the same group; one more, and it is a new one
+  const grow = (n) => (d) => {
+    renameLifecycle(d);
+    for (let i = 0; i < n; i++)
+      d[0].groups[1].tasks.push(`Zzz${i} qqq${i} xxx${i} www${i}`);
+  };
+  assert.equal(groupsAfter(grow(kept)).rekey.groups.length, 1);
+  const outgrown = groupsAfter(grow(kept + 1));
+  assert.deepEqual(outgrown.rekey.groups, []);
+  assert.deepEqual(outgrown.rekey.groupsGone, [from]);
+  assert.equal(outgrown.next.pending.foundations.length, 1);
+
+  // a new group that takes a task from a group that keeps its title is new
+  const split = groupsAfter((d) => {
+    const tasks = d[0].groups[1].tasks;
+    d[0].groups.push({ title: "Something of its own", tasks: [tasks.pop()] });
+  });
+  assert.deepEqual(split.rekey.groups, []);
+  assert.deepEqual(split.rekey.groupsGone, []);
+  assert.match(split.next.pending.foundations.join(), /something-of-its-own$/);
 });
 
 test("confirm, reject and merge clear the pending list, and an empty list leaves no pending at all", () => {

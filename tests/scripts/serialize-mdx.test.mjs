@@ -216,11 +216,22 @@ test("RetirementBanner and MeasureUpCard retain their dates, replacement links a
 
 test("real docs pages serialize cleanly without leaking JSX components or raw ::: callout fences", async () => {
   const root = resolve(import.meta.dirname, "../..");
+  // The pages of retiring exams, which show a RetirementBanner. They are looked
+  // up, not named: the archive moves such a page away once its exam has retired.
+  const docs = "src/content/docs";
+  const retiring = readdirSync(join(root, docs), { recursive: true })
+    .map((name) => `${docs}/${String(name).replaceAll("\\", "/")}`)
+    .filter(
+      (rel) =>
+        rel.endsWith(".mdx") &&
+        readFileSync(join(root, rel), "utf8").includes("<RetirementBanner"),
+    );
   for (const rel of [
     "src/content/docs/prepare/studymaterials.mdx",
-    "src/content/docs/azure/AZ-400.mdx",
+    "src/content/docs/azure/AZ-104.mdx",
     "src/content/docs/azure/AZ-401.mdx",
     "src/content/docs/courses/ab-731.mdx",
+    ...retiring,
   ]) {
     const raw = readFileSync(join(root, rel), "utf8").replace(
       /^---[\s\S]*?---\r?\n/,

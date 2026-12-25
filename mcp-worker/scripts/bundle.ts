@@ -10,9 +10,14 @@ import matter from "gray-matter";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { assertSafeBundledContent } from "./content-safety.ts";
 import {
+  examStatusNames,
+  visibleExamStatuses,
+} from "../../src/data_files/exam-status.mjs";
+import {
   productsForExam,
   readProducts,
 } from "../../src/utils/measureup-bundles.mjs";
+import { retirementNotice } from "../../src/utils/retirement-notice.mjs";
 import type {
   BlogPost,
   ContentBundle,
@@ -202,9 +207,97 @@ export function expandMeasureUpCard(src: string, examCode?: string): string {
   });
 }
 
-/** "azure/az-104" -> "AZ-104" (an exam page of one of the seven areas), else undefined. */
+/**
+ * The date, the replacement and the certification of a retirement are attributes of <RetirementBanner>, which
+ * the clean-up below removes with the tag: write the banner out as the callout the page shows, with the text
+ * of the page (src/utils/retirement-notice.mjs).
+ */
+export function expandRetirementBanner(
+  src: string,
+  todayIso = new Date().toISOString().slice(0, 10),
+): string {
+  return src.replace(
+    /<RetirementBanner\b((?:"[^"]*"|'[^']*'|\{[^}]*\}|[^>"'{])*?)(?:\/>|>([\s\S]*?)<\/RetirementBanner>)/g,
+    (_full, attrs: string, children: string | undefined) => {
+      const notice = retirementNotice(
+        {
+          retireDate: attrVal(attrs, "retireDate"),
+          certRetires: /\bcertRetires(?:=(?:\{true\}|"true")|(?=\s|$))/.test(
+            attrs,
+          ),
+          certificationName: attrVal(attrs, "certificationName"),
+          replacementCode: attrVal(attrs, "replacementCode"),
+          replacementName: attrVal(attrs, "replacementName"),
+          replacementArea: attrVal(attrs, "replacementArea"),
+          replacementHref: attrVal(attrs, "replacementHref"),
+          replacementCertification: attrVal(attrs, "replacementCertification"),
+          note: attrVal(attrs, "note"),
+        },
+        { now: new Date(`${todayIso}T00:00:00Z`) },
+      );
+      const { before, label, href } = notice.replacement ?? {};
+      return [
+        ":::caution",
+        [
+          notice.lead,
+          label && `${before}[${label}](${href}).`,
+          notice.status,
+          notice.renewal,
+          children?.trim(),
+          notice.closing,
+        ]
+          .filter(Boolean)
+          .join("\n\n"),
+        ":::",
+      ].join("\n");
+    },
+  );
+}
+
+/**
+ * Where an exam stands: its badge on the site by name (none for an exam that is simply available) and, from the
+ * retirement tracker, the day it retires or retired and the exam that replaces it.
+ */
+export function examLifecycle(
+  examCode: string | undefined,
+  todayIso = new Date().toISOString().slice(0, 10),
+  statuses: Record<
+    string,
+    Record<string, { text: string }>
+  > = visibleExamStatuses(todayIso),
+  retiringExams: {
+    code: string;
+    retirementDate?: string;
+    replacementCode?: string;
+  }[] = JSON.parse(
+    fs.readFileSync(
+      path.join(REPO_ROOT, "src", "data_files", "retiring-exams.json"),
+      "utf8",
+    ),
+  ).exams,
+): Pick<DocPage, "status" | "retirementDate" | "replacedBy"> {
+  if (!examCode) return {};
+  const badge = Object.values(statuses).find((exams) => exams[examCode])?.[
+    examCode
+  ];
+  const status =
+    badge &&
+    (examStatusNames as Record<string, string>)[badge.text.replace(" ", "_")];
+  const retirement = retiringExams.find((exam) => exam.code === examCode);
+  return {
+    ...(status ? { status } : {}),
+    ...(retirement?.retirementDate
+      ? { retirementDate: retirement.retirementDate }
+      : {}),
+    ...(retirement?.replacementCode
+      ? { replacedBy: retirement.replacementCode }
+      : {}),
+  };
+}
+
+/** "azure/az-104" -> "AZ-104" (an exam page of one of the eight areas; four digits: a blueprint survey's code), else undefined. */
 function examCodeOfSlug(slug: string): string | undefined {
-  return /^(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)\/([a-z]{2,3}-\d{3})$/i
+  return /^(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)\/([a-z]{2,3}-\d{3,4})$/i
     .exec(slug)?.[1]
     ?.toUpperCase();
 }
@@ -245,9 +338,12 @@ export function cleanDocBody(
   examCode?: string,
 ): string {
   return (
-    expandMeasureUpCard(
-      unwrapActiveCourseVersion(stripComments(rawSrc), todayIso),
-      examCode,
+    expandRetirementBanner(
+      expandMeasureUpCard(
+        unwrapActiveCourseVersion(stripComments(rawSrc), todayIso),
+        examCode,
+      ),
+      todayIso,
     )
       // Imports are MDX implementation detail, not useful content.
       .replace(/^import\s+.*?;\s*$/gm, "")
@@ -338,6 +434,7 @@ export function buildDocs(
           ? { description: String(data["description"]) }
           : {}),
         category: categoryFrom(file, docsDir),
+        ...examLifecycle(examCodeOfSlug(slug), todayIso),
         ...(voucherCategory ? { voucherCategory } : {}),
         ...(voucherStarts ? { voucherStarts } : {}),
         ...(voucherEnds ? { voucherEnds } : {}),

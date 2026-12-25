@@ -11,6 +11,7 @@ import {
   productsForExam,
 } from "../measureup-bundles.mjs";
 import remarkCallouts from "./remark-callouts.mjs";
+import { retirementNotice } from "../retirement-notice.mjs";
 
 type MdxAttribute = {
   type: string;
@@ -61,30 +62,6 @@ function attributeBoolean(node: MdxNode, name: string): boolean {
     );
   }
   return false;
-}
-
-const MONTHS = [
-  "january",
-  "february",
-  "march",
-  "april",
-  "may",
-  "june",
-  "july",
-  "august",
-  "september",
-  "october",
-  "november",
-  "december",
-];
-
-function parseRetireDateUtc(value: string | undefined): number | null {
-  if (!value) return null;
-  const match = value.match(/([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/);
-  if (!match) return null;
-  const month = MONTHS.indexOf((match[1] ?? "").toLowerCase());
-  if (month === -1) return null;
-  return Date.UTC(Number(match[3]), month, Number(match[2]));
 }
 
 function paragraphNode(...children: MdxNode[]): MdxNode {
@@ -265,71 +242,45 @@ export async function serializeMdx(
           }
 
           if (name === "RetirementBanner") {
-            const retireDate =
-              attributeValue(node, "retireDate") ?? "an upcoming date";
-            const certRetires = attributeBoolean(node, "certRetires");
-            const certificationName = attributeValue(node, "certificationName");
-            const replacementCode = attributeValue(node, "replacementCode");
-            const replacementName = attributeValue(node, "replacementName");
-            const replacementArea = attributeValue(node, "replacementArea");
-            const replacementHref =
-              attributeValue(node, "replacementHref") ??
-              (replacementArea && replacementCode
-                ? `/certs/${replacementArea}/${replacementCode.toLowerCase()}/`
-                : undefined);
-            const betaNote = attributeValue(node, "betaNote");
-            const customNote = attributeValue(node, "note");
-
-            const retireTime = parseRetireDateUtc(retireDate);
-            const now = new Date();
-            const todayUtc = Date.UTC(
-              now.getUTCFullYear(),
-              now.getUTCMonth(),
-              now.getUTCDate(),
-            );
-            const retired = retireTime !== null && retireTime < todayUtc;
-            const leadText = retired
-              ? certRetires
-                ? `Exam and its certification${certificationName ? `, ${certificationName},` : ""} were retired on ${retireDate}.`
-                : `The exam was retired on ${retireDate}. The certification remains, meaning you can renew it if you already have it.`
-              : certRetires
-                ? `Exam and its certification${certificationName ? `, ${certificationName},` : ""} are being retired on ${retireDate}.`
-                : `The exam is being retired on ${retireDate}. The certification will remain, meaning you can renew it if you already have it.`;
-
-            const bannerChildren: MdxNode[] = [
-              paragraphNode(textNode(leadText)),
-            ];
-            if (replacementHref && replacementCode) {
-              const label = `${replacementCode}${replacementName ? `: ${replacementName}` : ""}`;
-              bannerChildren.push(
-                paragraphNode(
-                  textNode(
-                    retired ? "It was replaced by " : "It will be replaced by ",
-                  ),
-                  {
-                    type: "link",
-                    url: replacementHref,
-                    children: [textNode(label)],
-                  },
-                  textNode("."),
-                ),
-              );
-            }
-            if (betaNote)
-              bannerChildren.push(paragraphNode(textNode(betaNote)));
-            bannerChildren.push(...children);
-            const closingNote =
-              customNote ??
-              (retired
-                ? undefined
-                : "Microsoft Learn always takes a while to update with certification retirements so don't panic if you can't see it there yet.");
-            if (closingNote) {
-              bannerChildren.push(paragraphNode(textNode(closingNote)));
-            }
+            const notice = retirementNotice({
+              retireDate: attributeValue(node, "retireDate"),
+              certRetires: attributeBoolean(node, "certRetires"),
+              certificationName: attributeValue(node, "certificationName"),
+              replacementCode: attributeValue(node, "replacementCode"),
+              replacementName: attributeValue(node, "replacementName"),
+              replacementArea: attributeValue(node, "replacementArea"),
+              replacementHref: attributeValue(node, "replacementHref"),
+              replacementCertification: attributeValue(
+                node,
+                "replacementCertification",
+              ),
+              note: attributeValue(node, "note"),
+            });
+            const sentence = (text: string | null) =>
+              text ? [paragraphNode(textNode(text))] : [];
             parent.children?.splice(
               index,
               1,
-              asideBlockquoteNode("CAUTION", bannerChildren),
+              asideBlockquoteNode("CAUTION", [
+                ...sentence(notice.lead),
+                ...(notice.replacement
+                  ? [
+                      paragraphNode(
+                        textNode(notice.replacement.before),
+                        {
+                          type: "link",
+                          url: notice.replacement.href,
+                          children: [textNode(notice.replacement.label)],
+                        },
+                        textNode("."),
+                      ),
+                    ]
+                  : []),
+                ...sentence(notice.status),
+                ...sentence(notice.renewal),
+                ...children,
+                ...sentence(notice.closing),
+              ]),
             );
             return index;
           }

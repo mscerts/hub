@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   buildRssXml,
+  credentialEvents,
   escapeXml,
   eventGuid,
   eventItemXml,
@@ -25,6 +26,12 @@ const DOCS = new Set([
   "azure/az-401",
   "github/gh-700",
   "dynamics/mb-330",
+  // Pages that end in an exam code without being the exam page; in the
+  // alphabet they come before dynamics/, github/, office/, power/ and security/.
+  "courses/ab-400",
+  "courses/mb-330",
+  "labs/dynamics/mb-330",
+  "labs/github/gh-700",
   "vouchers/betaexams",
   "vouchers/datadays",
 ]);
@@ -269,6 +276,27 @@ test("guideChangeEvents: a recent change is published at its effective day with 
     events[0].description,
     "Microsoft added 3 tasks to the study guide.",
   );
+});
+
+test("guideChangeEvents: the entry of a change links the exam page, not the course or lab page of the exam", () => {
+  const events = guideChangeEvents({
+    guideChange: () => ({
+      state: {
+        kind: "recent",
+        effective: "2026-12-16",
+        summary: "Microsoft removed 1 task from the study guide.",
+      },
+    }),
+    docsIds: [...DOCS],
+    now: NOW,
+  });
+  assert.deepEqual(events.map((event) => event.link).sort(), [
+    "/certs/aibusiness/ab-400/",
+    "/certs/azure/az-401/",
+    "/certs/azure/az-800/",
+    "/certs/dynamics/mb-330/",
+    "/certs/github/gh-700/",
+  ]);
 });
 
 test("guideChangeEvents: an upcoming change, a summary-less state and non-exam ids are skipped", () => {
@@ -527,7 +555,7 @@ test("an exam event and a blog post never share a GUID shape", () => {
   }
 });
 
-test("publicationDigestEvents: one event per dated digest, listing the addition titles", () => {
+test("publicationDigestEvents: one event per dated digest, naming the exams the additions are for", () => {
   const events = publicationDigestEvents(
     [
       {
@@ -536,7 +564,22 @@ test("publicationDigestEvents: one event per dated digest, listing the addition 
           {
             url: "https://learn.microsoft.com/training/modules/a/",
             title: "Azure module",
-            pages: ["azure/az-104"],
+            pages: ["/certs/azure/az-104/", "/certs/labs/azure/az-104/"],
+          },
+          {
+            url: "https://learn.microsoft.com/training/modules/c/",
+            title: "A module of two exams",
+            pages: ["/certs/power/pl-300/", "/certs/azure/az-104/"],
+          },
+          {
+            url: "https://learn.microsoft.com/training/modules/d/",
+            title: "Postgres module",
+            pages: ["/certs/azure/dp-1000/"],
+          },
+          {
+            url: "https://learn.microsoft.com/training/modules/e/",
+            title: "Second Azure module",
+            pages: ["/certs/azure/az-104/"],
           },
           {
             url: "https://learn.microsoft.com/training/modules/b/",
@@ -555,9 +598,92 @@ test("publicationDigestEvents: one event per dated digest, listing the addition 
   );
   assert.equal(events[0].link, "/news/#resources-2026-12-16");
   assert.equal(events[0].pubDate.valueOf(), DAY("2026-12-16").valueOf());
-  assert.match(events[0].description, /Azure module; Another module/);
+  assert.equal(
+    events[0].description,
+    "New resources on the hub. AZ-104: Azure module; Second Azure module | " +
+      "AZ-104, PL-300: A module of two exams | DP-1000: Postgres module | " +
+      "Other pages: Another module",
+  );
   assert.equal(events[0].category, "Resources");
-  assert.equal(events[0].additions.length, 2);
+  assert.equal(events[0].additions.length, 5);
+});
+
+test("publicationDigestEvents: a long digest gives the number of resources per exam instead of every title", () => {
+  const additions = Array.from({ length: 21 }, (_, i) => ({
+    url: `https://learn.microsoft.com/training/modules/m${i}/`,
+    title: `Module ${i}`,
+    pages: i < 14 ? ["/certs/azure/az-104/"] : ["/certs/security/sc-200/"],
+  }));
+  additions[0].pages.push("/certs/labs/security/sc-200/");
+  const [event] = publicationDigestEvents(
+    [{ date: "2026-12-16", additions }],
+    NOW,
+  );
+  assert.equal(
+    event.description,
+    "21 new resources on the hub, by exam: AZ-104 (14), SC-200 (8). The news page lists them all.",
+  );
+  assert.equal(event.additions.length, 21, "the news page still gets them all");
+
+  const [short] = publicationDigestEvents(
+    [{ date: "2026-12-16", additions: additions.slice(0, 20) }],
+    NOW,
+  );
+  assert.match(short.description, /AZ-104: Module 1; Module 2;/);
+
+  const exams = ["az-104", "az-305", "az-400", "az-700", "sc-200", "sc-300"];
+  const [wide] = publicationDigestEvents(
+    [
+      {
+        date: "2026-12-16",
+        additions: [
+          {
+            url: "https://learn.microsoft.com/a/",
+            title: "On many pages",
+            pages: exams.map((code) => `/certs/azure/${code}/`),
+          },
+        ],
+      },
+    ],
+    NOW,
+  );
+  assert.equal(
+    wide.description,
+    "New resources on the hub. 6 exams: On many pages",
+  );
+});
+
+test("credentialEvents: the notice of a retirement names the exam and its replacement", () => {
+  const notice = {
+    id: "retirement:AZ-400:2027-02-01",
+    date: "2026-12-20",
+    title: "Exam AZ-400 retires on February 1, 2027",
+    url: "/certs/azure/az-400/",
+    category: "Exams",
+  };
+  const exam = {
+    code: "AZ-400",
+    name: "Designing and Implementing Microsoft DevOps Solutions",
+    retirementDate: "2027-02-01",
+    replacementCode: "AZ-401",
+  };
+  const [event] = credentialEvents([notice], NOW, [exam]);
+  assert.equal(
+    event.description,
+    "Exam AZ-400: Designing and Implementing Microsoft DevOps Solutions retires on February 1, 2027. Its replacement is Exam AZ-401.",
+  );
+  assert.equal(event.link, "/certs/azure/az-400/");
+  assert.equal(event.category, "Exams");
+  // Another date in the tracker by now, or no entry: only what stays true.
+  for (const exams of [
+    [{ ...exam, retirementDate: "2027-03-01" }],
+    [],
+    undefined,
+  ])
+    assert.equal(
+      credentialEvents([notice], NOW, exams)[0].description,
+      "Check the exam page for retirement details and replacement options.",
+    );
 });
 
 test("publicationDigestEvents: future, invalid and addition-less digests are skipped; unsafe additions filtered", () => {

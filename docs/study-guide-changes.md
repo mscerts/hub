@@ -153,7 +153,7 @@ Because the build decides what a page shows on the day it runs, a banner starts 
 
 - **Every exam page** has the card `<CODE> Study Guide Changes` directly under its Study Guide card inside Get Started. `node scripts/study-guide-changes-cards.mjs` adds missing cards, `--check` lists problems (missing, misplaced, no Study Guide card to anchor to); `findProblems` is a test, so an exam page without its card fails CI.
 - **A new exam page** gets the card from `scripts/new-exam.mjs`, and the change page exists as soon as the page does. Until the monitor records the guide the change page says "We have not recorded this study guide yet."
-- **Retired and renamed exams** (AZ-800, AZ-801, PL-400) keep their history files but have no exam page, so they have no change page.
+- **Retired and renamed exams** (AZ-800, AZ-801, PL-400) keep their history files but have no exam page, so they have no change page. When a retired exam is archived, the address of its change page redirects to the archived exam page (`src/utils/deployment-redirects.mjs`, from the redirect of the exam page in `astro.config.mjs`).
 - **Potential exams** (the `POTENTIAL` badge, DP-1000; `AGENTS.md > Potential Exam Treatment`) have an exam page but no study guide, so they have no card, no change page and no "Guide changes" button on their social card. All three appear when the badge changes.
 - The pages are **not indexed**: `noindex` in the layout and no sitemap entry (`astro.config.mjs`, `/certs/changelog/`). The site search still finds them. They have no Markdown endpoint, and the "View as Markdown" action is hidden on them.
 

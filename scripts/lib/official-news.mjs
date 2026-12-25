@@ -11,6 +11,13 @@ const validDay = (value) =>
   Number.isFinite(Date.parse(value)) &&
   new Date(value).toISOString().slice(0, 10) === value;
 
+/** "2027-02-01" -> "February 1, 2027", the way the site writes dates. */
+const longDay = (value) =>
+  new Date(value).toLocaleDateString("en-US", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  });
+
 export function officialVideos(feeds, day, exams) {
   const videos = [];
   for (const { channelId, videos: entries } of feeds) {
@@ -93,7 +100,7 @@ export function discoveries(before, after, day, exams) {
     if (validDay(end) && end >= day && old?.retirementDate !== end)
       add(
         `skill-end:${skill.url}:${end}`,
-        `Applied Skills: ${skill.name} retires on ${end}`,
+        `Applied Skills: ${skill.name} retires on ${longDay(end)}`,
         skill.url,
         "Certification news",
       );
@@ -179,7 +186,7 @@ export function discoveries(before, after, day, exams) {
     items.push({
       id: `retirement:${code}:${end}`,
       date: day,
-      title: `Exam ${code} retires on ${end}`,
+      title: `Exam ${code} retires on ${longDay(end)}`,
       url: `/certs/${area}/${code.toLowerCase()}/`,
       category: "Exams",
     });

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Tests Review Reminder: a ONE-TIME issue that asks the maintainer to decide
- * whether the unit tests of the monitors (the top-level tests/ directory) can go.
+ * whether the unit tests of the monitors in MONITORS (named there) can go.
  *
  * The tests only matter until every monitor has shown in production that it
  * works, i.e. has raised a real alert at least once. This script derives that
@@ -42,7 +42,7 @@
  * `::error` line: it never passes silently as "not due".
  */
 
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { annotate, appendStepSummary } from "./lib/actions.mjs";
 import { makeGh } from "./lib/gh.mjs";
 
@@ -62,60 +62,97 @@ const FORCE_ALL_FIRED = env.FORCE_ALL_FIRED === "1";
  * "the check failed", "sources need attention", "learnsync data is stale", ...)
  * are not alerts and are not matched. Read from the monitor scripts and from the
  * issue history; when a monitor's title changes, change its pattern here.
+ * Last, its test files in tests/scripts: the only ones the issue offers to
+ * remove. Every other test there (site code, content, courses, workflows, other
+ * monitors) stays, so a test file that is added later is never offered by accident.
  */
 const MONITORS = [
   [
     "Beta Exam Monitor",
     "beta-exam-monitor.yml",
     /^Beta Exam Status Change Detected\b/,
+    ["beta-exam-check"],
   ],
   [
     "Retiring Exam Monitor",
     "retiring-exam-monitor.yml",
     /^(Exam retirement (schedule|notification): |Exam retires today: |Microsoft Learn announced a retirement: )/i,
+    ["retiring-exam-check"],
   ],
   [
     "Applied Skills Monitor",
     "applied-skills-monitor.yml",
     /^Applied Skills Changes Detected\b/,
+    ["applied-skills-sync"],
   ],
-  ["MeasureUp Monitor", "measureup-monitor.yml", /^MeasureUp: /],
+  [
+    "MeasureUp Monitor",
+    "measureup-monitor.yml",
+    /^MeasureUp: /,
+    ["measureup-check"],
+  ],
   [
     "Partner Designations Monitor",
     "partner-designations-monitor.yml",
     /^Partner Center pages? changed: /,
+    ["partner-designations-check"],
   ],
   [
     "Voucher Challenge Monitor",
     "voucher-challenge-monitor.yml",
     /^New Voucher Challenge Detected\b/,
+    ["voucher-challenge-sync"],
   ],
   [
     "Voucher Review",
     "voucher-review.yml",
     // The running issue has a stable title; "Voucher review <date>: ..." is only the report's headline.
     /^Voucher review: pages need attention$/,
+    ["voucher-review-check"],
   ],
   [
     "New Exam Monitor",
     "new-exam-monitor.yml",
     // New exam or certification, study guide updated, hub-vs-Learn drift.
     /^(New Microsoft Learn (exams?|certifications?): |Microsoft Learn study guide updated: |Learn drift: hub pages need updating$)/,
+    ["new-exam-check"],
   ],
-  ["Learn URL Check", "learn-url-check.yml", /^Broken Microsoft Learn links: /],
-  ["Link Checker", "link-checker.yml", /^Link Checker: dead external links$/],
+  [
+    "Learn URL Check",
+    "learn-url-check.yml",
+    /^Broken Microsoft Learn links: /,
+    ["learn-url-check"],
+  ],
+  [
+    "Link Checker",
+    "link-checker.yml",
+    /^Link Checker: dead external links$/,
+    ["link-failures", "levelup-availability", "youtube-availability"],
+  ],
   [
     "Skills Hub Watch",
     "skills-hub-watch.yml",
     /^Skills Hub (post|posts \(\d+\)): /,
+    ["skills-hub-watch", "skills-hub-surveys"],
   ],
-  ["Source Watch", "source-watch.yml", /^Watched sources? changed: /],
+  [
+    "Source Watch",
+    "source-watch.yml",
+    /^Watched sources? changed: /,
+    ["source-watch"],
+  ],
   [
     "Lab Repo Check",
     "lab-repos-check.yml",
     /^Lab repos: linked repositories need attention$/,
+    ["lab-repos-check"],
   ],
-  ["Learn Content Watch", "learn-content-watch.yml", /^Learn content watch: /],
+  [
+    "Learn Content Watch",
+    "learn-content-watch.yml",
+    /^Learn content watch: /,
+    ["learn-content-watch"],
+  ],
 ];
 
 const gh = makeGh({ ghCliScript: env.GH_CLI_SCRIPT });
@@ -169,29 +206,35 @@ function evidenceTable(rows) {
   ].join("\n");
 }
 
-/** The files of tests/scripts that do not test a monitor: they test the site code, the workflows and the beta exam pages. */
-const KEPT_TESTS = [
-  "automation.test.mjs",
-  "beta-pages.test.mjs",
-  "lib-beta-note.test.mjs",
-  "workflow-commit-steps.test.mjs",
-  "workflows.test.mjs",
-];
-const keptTestsList = () => KEPT_TESTS.map((name) => `\`${name}\``).join(", ");
+/** The test files of the monitors in MONITORS that exist, as repository paths. */
+const monitorTestFiles = () =>
+  MONITORS.flatMap(([, , , tests]) => tests)
+    .map((name) => `tests/scripts/${name}.test.mjs`)
+    .filter((path) => existsSync(path))
+    .sort();
 
-/** The monitor test files as repository paths: every tests/scripts/*.test.mjs except KEPT_TESTS (empty when unreadable). */
-function monitorTestFiles() {
+/** The folders of tests/fixtures (saved samples of real pages) that no other test reads, so that can go with them. */
+function monitorFixtures() {
+  const gone = new Set(monitorTestFiles());
   try {
-    return readdirSync("tests/scripts")
+    const kept = readdirSync("tests/scripts", { recursive: true })
+      .map((name) => `tests/scripts/${String(name).replaceAll("\\", "/")}`)
+      .filter((path) => path.endsWith(".mjs") && !gone.has(path))
+      .map((path) => readFileSync(path, "utf8"))
+      .join("\n");
+    return readdirSync("tests/fixtures")
       .filter(
-        (name) => name.endsWith(".test.mjs") && !KEPT_TESTS.includes(name),
+        (name) =>
+          !new RegExp(`fixtures(?:/|["'],\\s*["'])${name}\\b`).test(kept),
       )
       .sort()
-      .map((name) => `tests/scripts/${name}`);
+      .map((name) => `tests/fixtures/${name}`);
   } catch {
     return [];
   }
 }
+
+const codeList = (paths) => paths.map((path) => `\`${path}\``).join(", ");
 
 const TEST_MENTION =
   /tests\/|\.test\.mjs|test:scripts|GH_CLI_SCRIPT|\bfixtures?\b|\b(?:a|unit|offline) tests?\b|\btests?,? (?:only|fully|in)\b/i;
@@ -264,15 +307,9 @@ function testMentionSections() {
     .join(" ");
 }
 
-/** ": `git rm -r tests/fixtures <the monitor test files that exist today>`", or "" when none can be listed. */
-function monitorTestsCommand() {
-  const files = monitorTestFiles();
-  return files.length === 0
-    ? ""
-    : `: \`git rm -r tests/fixtures ${files.join(" ")}\``;
-}
-
 function buildBody(rows, reason) {
+  const tests = monitorTestFiles();
+  const fixtures = monitorFixtures();
   return [
     `This is a one-time reminder. It was raised because ${reason}.`,
     "",
@@ -284,8 +321,8 @@ function buildBody(rows, reason) {
     "",
     "## What the tests are",
     "",
-    "- The monitor tests are the `tests/scripts/*.test.mjs` files of the monitor scripts, and `tests/fixtures/`, saved samples of real pages that only those tests read (the monitors never use them).",
-    `- Some files in \`tests/scripts/\` are not monitor tests and are not part of this decision: \`automation.test.mjs\` (tests of site code, \`src/utils/link-rel.ts\` and the icon resolver, and of \`scripts/sitemap-check.sh\`), \`workflows.test.mjs\` and \`workflow-commit-steps.test.mjs\` (check ALL workflow files: valid YAML, no two workflows that push to \`main\` start in the same minute, every push is retried and every commit step works against a scratch remote), and \`beta-pages.test.mjs\` with \`lib-beta-note.test.mjs\` (the beta exam pages and their timeline notes against \`beta-exams.json\`). They protect the site, the workflows and the content, so they stay unless you decide otherwise.`,
+    `- The monitor tests are the test files of the monitors in the table: ${codeList(tests)}.${fixtures.length > 0 ? ` The saved samples of real pages that only those tests read: ${codeList(fixtures)}.` : ""}`,
+    "- Everything else in `tests/scripts/` and `tests/fixtures/` stays, whatever you decide here: it tests the site's code, the pages, the courses, all workflow files and the other monitors, and the Archive Retired Exams workflow runs some of it before it commits.",
     "- The monitor tests never run in production. They run in the `pnpm test:scripts` step of CI on pull requests and when someone runs `pnpm test` locally.",
     "- They only matter when someone edits a monitor script (they catch a regression without waiting for Learn to change) or before a monitor's first deploy. Once a monitor has raised a real alert, production has shown what they show.",
     "- `mcp-worker/tests` is a separate suite for the MCP worker and is not part of this.",
@@ -299,9 +336,9 @@ function buildBody(rows, reason) {
     "Run from the repository root.",
     "",
     "- [ ] 1. Optional: keep a copy outside the repository (`tar -czf ../monitor-tests.tgz tests`). The files stay in git history either way.",
-    `- [ ] 2. Delete the monitor tests and their fixtures, that is \`tests/fixtures/\` and every \`*.test.mjs\` in \`tests/scripts/\` except ${keptTestsList()}${monitorTestsCommand()}. Do not touch \`mcp-worker/tests\`.`,
-    "- [ ] 3. Leave `package.json` (the `test:scripts` script, the `'tests/**/*.mjs'` patterns of `format` and `format:check`) and the `- run: pnpm test:scripts` step of the `quality` job in `.github/workflows/ci.yml` as they are: the files you kept still run through them. Only if you also deleted those files (nothing is left in `tests/`): delete the `test:scripts` script, change `test` to `\"pnpm test:mcp\"`, remove the `'tests/**/*.mjs'` patterns, and remove that CI step.",
-    `- [ ] 4. In \`AGENTS.md\` and the runbooks in \`docs/\`: remove the mentions of the deleted tests (their file paths, "tests:" notes, test-only hooks such as \`GH_CLI_SCRIPT\`); mentions of the kept files stay. Sections that mention tests (grep run on ${TODAY}): ${testMentionSections()}`,
+    `- [ ] 2. Delete the monitor tests and the samples only they read: \`git rm -r ${[...tests, ...fixtures].join(" ")}\`.`,
+    "- [ ] 3. Leave `package.json` and the `pnpm test:scripts` step of `.github/workflows/ci.yml` as they are: the tests that stay run through them.",
+    `- [ ] 4. In \`AGENTS.md\` and the runbooks in \`docs/\`: remove the mentions of the deleted tests (their file paths, "tests:" notes, test-only hooks such as \`GH_CLI_SCRIPT\`); mentions of the other tests stay. Sections that mention tests (grep run on ${TODAY}): ${testMentionSections()}`,
     "- [ ] 5. Delete this reminder: `.github/workflows/tests-review-reminder.yml`, `scripts/tests-review-reminder.mjs`, its runbook `docs/monitors/tests-review-reminder.md` and its rows in `docs/monitors/README.md` and in the Monitors table of `AGENTS.md`.",
     '- [ ] 6. Run `pnpm build`, `pnpm format:check` and `pnpm test:scripts`. `git grep -n -E "tests/|test:scripts" -- . ":(exclude)mcp-worker" ":(exclude)pnpm-lock.yaml"` lists what is left: comments in script headers that name the tests are harmless, but text a monitor writes into its own issues (for example the retiring-exam monitor\'s "page changed shape" steps) should be edited.',
   ].join("\n");

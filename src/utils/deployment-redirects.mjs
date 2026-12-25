@@ -50,6 +50,14 @@ export function redirectRules(redirects, pathnames) {
         add(`${prefix}${old}/`, target);
         add(`${prefix}${old}.md`, target.replace(/\/$/, ".md"));
       }
+      // The Study Guide Changes page of an archived exam is no longer built
+      // (src/pages/certs/changelog/[code].astro): its address leads to the
+      // archived exam page, whose change card had linked it.
+      const code =
+        /^(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)\/([a-z]{2,3}-\d{3})$/.exec(
+          old,
+        )?.[1];
+      if (code) add(`/certs/changelog/${code}/`, target);
     }
     // Renamed Markdown documents follow the same destination when it has a Markdown endpoint.
     if (target.startsWith("/certs/") && docs.includes(target)) {

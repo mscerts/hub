@@ -12,6 +12,11 @@ const EXAM_CATEGORIES = [
   "dynamics",
 ] as const;
 
+const LIFECYCLE_HELP =
+  "'status' says where an exam stands: New, Beta, Upcoming, Potential (Microsoft has not confirmed it), " +
+  "At risk, Retiring or Retired; an exam without it is generally available. " +
+  "'retirementDate' and 'replacedBy' come with an exam that retires or has retired.";
+
 function isExamCategory(cat: string): boolean {
   return (EXAM_CATEGORIES as readonly string[]).includes(cat);
 }
@@ -34,6 +39,28 @@ function findDoc(docs: DocPage[], slug: string): DocPage | undefined {
   });
 }
 
+/** What the exam list and the search say about one exam. */
+function summary(d: DocPage) {
+  return {
+    slug: d.slug,
+    title: d.title,
+    ...(d.examName ? { examName: d.examName } : {}),
+    description: d.description,
+    category: d.category,
+    ...lifecycle(d),
+    url: canonicalDocUrl(d.slug),
+  };
+}
+
+/** The exam's badge, retirement date and replacement, as far as it has them. */
+function lifecycle(d: DocPage) {
+  return {
+    ...(d.status ? { status: d.status } : {}),
+    ...(d.retirementDate ? { retirementDate: d.retirementDate } : {}),
+    ...(d.replacedBy ? { replacedBy: d.replacedBy } : {}),
+  };
+}
+
 function json(data: unknown): ToolResult {
   return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
 }
@@ -50,7 +77,8 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
         name: "msfthub_list_exams",
         description:
           "List Microsoft certification exam study pages on msfthub. " +
-          "Filter by category to narrow results.",
+          "Filter by category to narrow results. " +
+          LIFECYCLE_HELP,
         inputSchema: {
           type: "object",
           properties: {
@@ -67,14 +95,7 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
         const exams = bundle.docs
           .filter((d: DocPage) => isExamCategory(d.category))
           .filter((d: DocPage) => !category || d.category === category)
-          .map((d: DocPage) => ({
-            slug: d.slug,
-            title: d.title,
-            ...(d.examName ? { examName: d.examName } : {}),
-            description: d.description,
-            category: d.category,
-            url: canonicalDocUrl(d.slug),
-          }));
+          .map(summary);
         return json(exams);
       },
     },
@@ -86,7 +107,8 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
         description:
           "Get all study resources for a specific Microsoft certification exam, " +
           "grouped by resource type (free courses, videos, practice tests, paid, misc). " +
-          "Pass the exam code, e.g. 'AZ-900', 'SC-300', 'DP-900'.",
+          "Pass the exam code, e.g. 'AZ-900', 'SC-300', 'DP-900'. " +
+          LIFECYCLE_HELP,
         inputSchema: {
           type: "object",
           properties: {
@@ -128,6 +150,7 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
           ...(doc.examName ? { examName: doc.examName } : {}),
           description: doc.description,
           category: doc.category,
+          ...lifecycle(doc),
           url: canonicalDocUrl(doc.slug),
           content: doc.body,
           resources: grouped,
@@ -141,7 +164,8 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
         name: "msfthub_search_exams",
         description:
           "Search Microsoft certification exam pages by keyword. " +
-          "Searches exam codes, official exam names, titles, and descriptions.",
+          "Searches exam codes, official exam names, titles, and descriptions. " +
+          LIFECYCLE_HELP,
         inputSchema: {
           type: "object",
           properties: {
@@ -165,14 +189,7 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
               (d.description ?? "").toLowerCase().includes(lower) ||
               d.slug.toLowerCase().includes(lower),
           )
-          .map((d: DocPage) => ({
-            slug: d.slug,
-            title: d.title,
-            ...(d.examName ? { examName: d.examName } : {}),
-            description: d.description,
-            category: d.category,
-            url: canonicalDocUrl(d.slug),
-          }));
+          .map(summary);
         return json(matches);
       },
     },

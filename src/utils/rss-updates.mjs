@@ -67,14 +67,14 @@ export function eventGuid(type, key, dateIso) {
 
 const toSet = (ids) => new Set(ids ?? []);
 
-/** The exam code (uppercased) of a collection id such as "azure/az-800", else null. */
-const examCodeOfId = (id) => {
-  const code =
-    String(id ?? "")
-      .split("/")
-      .pop() ?? "";
-  return /^[a-z]{2,3}-\d{3}$/.test(code) ? code.toUpperCase() : null;
-};
+// The eight exam areas (AGENTS.md, Exam Pages). courses/mb-500 and
+// labs/power/pl-900 end in an exam code too, but they are not the exam page.
+const EXAM_PAGE_ID =
+  /^(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)\/([a-z]{2,3}-\d{3})$/;
+
+/** The exam code (uppercased) of the collection id of an exam page such as "azure/az-800", else null. */
+const examCodeOfId = (id) =>
+  EXAM_PAGE_ID.exec(String(id ?? ""))?.[1].toUpperCase() ?? null;
 
 /**
  * Where an exam's event points: its published exam page, else its archived
@@ -453,11 +453,55 @@ const safeAddition = (addition) =>
     Array.isArray(addition.pages),
   );
 
+/** How many resources a digest names one by one; a longer digest gives the number per exam. */
+const DIGEST_TITLES = 20;
+
+/** The exam code of a page a resource was added to ("/certs/labs/azure/az-104/"), else null. */
+const examCodeOfPage = (page) =>
+  /(?:^|\/)([a-z]{2,3}-\d{3,4})\/?$/i
+    .exec(String(page ?? ""))?.[1]
+    .toUpperCase() ?? null;
+
+/**
+ * The text of a resource digest in a feed, where nothing else says which exam a
+ * resource is for (the news page shows the codes next to each one): the titles
+ * grouped by exam, or for a long digest the number of resources per exam.
+ */
+function digestSummary(additions) {
+  const codesOf = (addition) =>
+    [...new Set(addition.pages.map(examCodeOfPage).filter(Boolean))].sort();
+  const OTHER = "Other pages";
+  const sorted = (groups) =>
+    [...groups].sort(([a], [b]) =>
+      a === OTHER ? 1 : b === OTHER ? -1 : a < b ? -1 : a > b ? 1 : 0,
+    );
+  if (additions.length > DIGEST_TITLES) {
+    const counts = new Map();
+    for (const addition of additions) {
+      const codes = codesOf(addition);
+      for (const code of codes.length ? codes : [OTHER])
+        counts.set(code, (counts.get(code) ?? 0) + 1);
+    }
+    const list = sorted(counts).map(([code, n]) => `${code} (${n})`);
+    return `${additions.length} new resources on the hub, by exam: ${list.join(", ")}. The news page lists them all.`;
+  }
+  const groups = new Map();
+  for (const addition of additions) {
+    const codes = codesOf(addition);
+    const label =
+      codes.length > 5 ? `${codes.length} exams` : codes.join(", ") || OTHER;
+    groups.set(label, [...(groups.get(label) ?? []), addition.title.trim()]);
+  }
+  return `New resources on the hub. ${sorted(groups)
+    .map(([label, titles]) => `${label}: ${titles.join("; ")}`)
+    .join(" | ")}`;
+}
+
 /**
  * The resource digest events of the publications tracker
  * (src/data_files/rss-publications.json): one per UTC date whose additions
- * are publishable, linking to the digest section of the news page and
- * listing the additions' external titles. A digest from the future, an
+ * are publishable, linking to the digest section of the news page and saying
+ * which exams the additions are for. A digest from the future, an
  * invalid date or one without a safe addition is not published.
  */
 export function publicationDigestEvents(digests, now = new Date()) {
@@ -474,9 +518,7 @@ export function publicationDigestEvents(digests, now = new Date()) {
       title: `New resources: ${prettyDate(digest.date)}`,
       link: `/news/#resources-${digest.date}`,
       pubDate: new Date(day),
-      description: `New resources added to the hub: ${additions
-        .map((addition) => addition.title)
-        .join("; ")}.`,
+      description: digestSummary(additions),
       category: "Resources",
       additions,
     });
@@ -535,8 +577,31 @@ export function publicationArticleEvents(articles, now = new Date()) {
   return [...events.values()];
 }
 
-export function credentialEvents(notices, now = new Date()) {
+/**
+ * The credential notices of the publications tracker (`discoveries` of
+ * scripts/lib/official-news.mjs). `retiringExams` (retiring-exams.json) adds
+ * the exam's name and its replacement to the notice of an announced retirement.
+ */
+export function credentialEvents(
+  notices,
+  now = new Date(),
+  retiringExams = [],
+) {
   const today = utcMidnight(now);
+  const retirement = (id) => {
+    const [, code, end] =
+      /^retirement:([A-Z]{2,3}-\d{3}):(\d{4}-\d{2}-\d{2})$/.exec(id) ?? [];
+    const entry = (retiringExams ?? []).find(
+      (exam) => exam?.code === code && exam?.retirementDate === end,
+    );
+    if (!code || !entry || isoDay(end) === null) return null;
+    return (
+      `Exam ${code}${entry.name ? `: ${entry.name}` : ""} retires on ${prettyDate(end)}.` +
+      (entry.replacementCode
+        ? ` Its replacement is Exam ${entry.replacementCode}.`
+        : "")
+    );
+  };
   return notices.flatMap(({ id, date, title, url, category }) => {
     const day = isoDay(date);
     const internal = /^\/certs\/[a-z0-9]+\/[a-z]{2}-\d{3}\/$/.test(url);
@@ -561,7 +626,8 @@ export function credentialEvents(notices, now = new Date()) {
         pubDate: new Date(day),
         category,
         description: internal
-          ? "Check the exam page for retirement details and replacement options."
+          ? (retirement(id) ??
+            "Check the exam page for retirement details and replacement options.")
           : `Reported by MSFTHub on ${prettyDate(date)}. See Microsoft Learn for details.`,
         publisher: internal ? undefined : "Microsoft Learn",
       },

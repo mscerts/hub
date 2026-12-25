@@ -66,6 +66,27 @@ test("archived canonical pages preserve old HTML and Markdown URLs", () => {
   }
 });
 
+test("the Study Guide Changes address of an archived exam leads to its archived page", () => {
+  const rules = redirectRules(
+    {
+      "/certs/microsoft365/ms-102/": "/certs/archive/microsoft365/ms-102/",
+      "/certs/microsoft365/ms-102.md": "/certs/archive/microsoft365/ms-102/",
+      "/certs/labs/microsoft365/ms-102/":
+        "/certs/archive/labs/microsoft365/ms-102/",
+      // renamed, not archived: no change page of the old code to look after
+      "/certs/power/pl-400/": "/certs/aibusiness/ab-400/",
+    },
+    ["certs/aibusiness/ab-400/", "certs/changelog/ab-400/"],
+  );
+  assert.deepEqual(
+    rules.split("\n").filter((line) => line.includes("changelog")),
+    [
+      "/certs/changelog/ms-102/ /certs/archive/microsoft365/ms-102/ 301",
+      "/certs/changelog/ms-102 /certs/archive/microsoft365/ms-102/ 301",
+    ],
+  );
+});
+
 test("the retired wiki-next prefix sends all paths to the certification index", () => {
   const rules = redirectRules({ "/wiki-next/privacy": "/privacy/" }, [
     "certs/azure/az-104/",

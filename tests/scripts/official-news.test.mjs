@@ -85,6 +85,7 @@ test("only changes with evidence generate notices, dated when reported", () => {
   assert.deepEqual(discoveries(after, after, day, exams), []);
   const notices = discoveries(baseline, after, day, exams);
   assert.equal(notices.length, 4);
+  assert.equal(notices[3].title, "Exam AZ-104 retires on January 1, 2027");
   assert.deepEqual(
     credentialEvents(notices, new Date(day)).map((e) => e.category),
     ["Certification news", "Resources", "Resources", "Exams"],
@@ -95,7 +96,10 @@ test("only changes with evidence generate notices, dated when reported", () => {
   after.skills.new[0].retirementDate = "2027-01-01";
   const changes = discoveries(baseline, after, day, exams);
   assert.equal(changes.length, 2);
-  assert.match(changes[0].title, /retires/);
+  assert.equal(
+    changes[0].title,
+    "Applied Skills: Test skill retires on January 1, 2027",
+  );
 });
 
 test("upcoming guide uses the actual discovery day", () => {
