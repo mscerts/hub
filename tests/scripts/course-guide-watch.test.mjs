@@ -931,6 +931,151 @@ test("an upcoming course that is out of date: the issue says what the guide has 
   assert.match(report, /build DP-700 --write --force/);
 });
 
+test("Microsoft moves the day of a change: the upcoming course must follow, or its page switches on the old day", () => {
+  const course = courseOf(V1);
+  const ready = completed(upcomingCourse());
+  const moved = history(
+    version(V1, "2026-06-01", "2026-06-02"),
+    version(v2("2027-01-15"), "2027-01-15", "2026-11-10"),
+    version(v2("2027-02-15"), "2027-02-15", "2026-11-14"),
+  );
+  const { gh, issues } = memoryGh();
+  const { result, outcome } = sync(gh, course, moved, NOW, TODAY, ready);
+  assert.equal(result.status, "upcoming");
+  assert.equal(result.next.state, "moved");
+  assert.equal(outcome.action, "created");
+  const text = issues[0].body;
+  assert.match(
+    text,
+    /The new skills are measured from \*\*February 15, 2027\*\*/,
+  );
+  assert.match(
+    text,
+    /it was made for version 2 of the guide, which was to count from January 15, 2027\. Microsoft moved the day/,
+  );
+  assert.match(text, /1\. `node scripts\/course-next\.mjs follow DP-700`/);
+  assert.match(text, /the page then switches on February 15, 2027/);
+  assert.doesNotMatch(text, /course-next\.mjs build/);
+
+  // on the old day the course in force is still right, and the issue still asks for the same
+  const oldDay = new Date("2027-01-20T12:00:00Z");
+  const between = checkCourse({
+    course,
+    history: moved,
+    now: oldDay,
+    next: ready,
+  });
+  assert.equal(between.status, "upcoming");
+  assert.equal(between.followsMeasured, true);
+
+  // pointed at the newest version it is ready, and the issue closes
+  const pointed = structuredClone(ready);
+  pointed.inputs.guideVersion = {
+    n: 3,
+    asOf: "2027-02-15",
+    firstSeen: "2026-11-14",
+  };
+  const after = sync(gh, course, moved, NOW, TODAY, pointed);
+  assert.equal(after.result.status, "next-ready");
+  assert.equal(after.outcome.action, "closed");
+
+  // nobody followed and the new day came: the take-over starts with that step
+  const late = checkCourse({
+    course,
+    history: moved,
+    now: new Date("2027-02-16T12:00:00Z"),
+    next: ready,
+  });
+  assert.equal(late.status, "promote");
+  assert.match(
+    buildReport({ result: late, course }),
+    /1\. `node scripts\/course-next\.mjs follow DP-700`.*\n2\. .*course-promote\.mjs DP-700/,
+  );
+});
+
+test("Microsoft takes a change back: the upcoming course that is left over gets an issue until the file is gone", () => {
+  const course = courseOf(V1);
+  const ready = completed(upcomingCourse());
+  const { gh, issues } = memoryGh();
+  // the issue of the announced change is open when Microsoft takes it back
+  assert.equal(sync(gh, course, futureHistory()).outcome.action, "created");
+  const back = history(
+    version(V1, "2026-06-01", "2026-06-02"),
+    version(v2("2027-01-15"), "2027-01-15", "2026-11-10"),
+    version(V1, "2026-06-01", "2026-11-14"),
+  );
+  const { result, outcome } = sync(gh, course, back, NOW, TODAY, ready);
+  assert.equal(result.status, "leftover");
+  assert.equal(result.next.why, "replaced");
+  assert.equal(outcome.action, "updated");
+  assert.match(
+    issues[0].comments.at(-1),
+    /The course in force has the skills of the newest version, so the upcoming course is left over\./,
+  );
+  assert.match(
+    describe(result),
+    /^DP-700: the upcoming course is left over; upcoming course: leftover$/,
+  );
+  const text = issues[0].body;
+  assert.match(
+    text,
+    /made for version 2 of the guide, dated \*\*January 15, 2027\*\*\. Microsoft replaced that version before its day came, so it never counted\./,
+  );
+  assert.match(text, /Delete `src\/data_files\/courses\/DP-700\.next\.json`/);
+  assert.match(text, /course-file\.mjs render DP-700/);
+  assert.equal(fingerprintIn(text), fingerprintOf(result));
+  assert.equal(
+    sync(gh, course, back, NOW, TODAY, ready).outcome.action,
+    "keep",
+  );
+  // the file is deleted: the course has the tasks of what is measured, the issue closes
+  const after = sync(gh, course, back);
+  assert.equal(after.result.status, "current");
+  assert.equal(after.outcome.action, "closed");
+});
+
+test("an upcoming course is also left over when the old skills come back after its day, or stay in a version announced later", () => {
+  const course = courseOf(V1);
+  const ready = completed(upcomingCourse());
+  const why = (hist, now = NOW) => {
+    const result = checkCourse({ course, history: hist, now, next: ready });
+    return [result.status, result.next?.why];
+  };
+  const first = version(V1, "2026-06-01", "2026-06-02");
+  const second = version(v2("2027-01-15"), "2027-01-15", "2026-11-10");
+  // the new skills counted for ten days, then the page went back (DP-750 in October 2026)
+  assert.deepEqual(
+    why(
+      history(first, second, version(V1, "2026-06-01", "2027-01-25")),
+      new Date("2027-01-26T12:00:00Z"),
+    ),
+    ["leftover", "superseded"],
+  );
+  // replaced by an announced version that keeps the tasks of the course in force
+  assert.deepEqual(
+    why(history(first, second, version(V1, "2027-02-01", "2026-11-14"))),
+    ["leftover", "replaced"],
+  );
+  // the course in force was brought up to date by hand
+  const done = checkCourse({
+    course: ready,
+    history: history(first, second),
+    now: new Date("2027-01-16T12:00:00Z"),
+    next: ready,
+  });
+  assert.equal(done.status, "leftover");
+  assert.equal(done.next.why, "done");
+  assert.match(
+    buildReport({ result: done, course: ready }),
+    /The course in force already has the tasks of that version\./,
+  );
+  // an announced version that cannot be read may be what the upcoming course is for: nothing is said
+  assert.deepEqual(
+    why(history(first, second, version(["no guide"], "2027-02-01", TODAY))),
+    ["current", undefined],
+  );
+});
+
 test("the upcoming course is read beside the course, and one that cannot be read stops the run like the others", () => {
   const dir = mkdtempSync(join(tmpdir(), "course-guide-next-"));
   after(() => rmSync(dir, { recursive: true, force: true }));

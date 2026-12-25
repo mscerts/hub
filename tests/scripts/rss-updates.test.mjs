@@ -299,6 +299,59 @@ test("guideChangeEvents: the entry of a change links the exam page, not the cour
   ]);
 });
 
+test("guideChangeEvents: a change whose day Microsoft moved says so, and one it took back gets a notice of its own", () => {
+  const now = new Date("2027-01-06T12:00:00Z");
+  const states = {
+    "AB-730": {
+      state: {
+        kind: "upcoming",
+        effective: "2027-02-15",
+        dateNote:
+          "Microsoft first announced this change for January 11, 2027 and then moved it to February 15, 2027.",
+        summary: "Microsoft reworded a few tasks.",
+      },
+      firstSeen: "2027-01-05",
+    },
+    "DP-750": {
+      state: null,
+      withdrawn: { asOf: "2027-01-14", seen: "2027-01-04" },
+    },
+    // seen only tomorrow (a history ahead of the clock): nothing to say yet
+    "DP-800": {
+      state: null,
+      withdrawn: { asOf: "2027-01-14", seen: "2027-01-07" },
+    },
+  };
+  const events = guideChangeEvents({
+    guideChange: (code) => states[code],
+    docsIds: ["aibusiness/ab-730", "azure/dp-750", "azure/dp-800"],
+    now,
+  });
+  assert.deepEqual(
+    events.map((e) => [
+      e.guid,
+      e.title,
+      e.pubDate.toISOString().slice(0, 10),
+      e.description,
+    ]),
+    [
+      [
+        "urn:msfthub:event:guide-preview:ab-730:2027-02-15",
+        "Exam AB-730 study guide changes on February 15, 2027",
+        "2027-01-05",
+        "Microsoft first announced this change for January 11, 2027 and then moved it to February 15, 2027. Microsoft reworded a few tasks.",
+      ],
+      [
+        "urn:msfthub:event:guide-withdrawn:dp-750:2027-01-14",
+        "Exam DP-750 study guide does not change on January 14, 2027",
+        "2027-01-04",
+        "Microsoft took the announced version back before it took effect. The skills measured are the same as before the announcement.",
+      ],
+    ],
+  );
+  assert.equal(events[1].link, "/certs/changelog/dp-750/");
+});
+
 test("guideChangeEvents: an upcoming change, a summary-less state and non-exam ids are skipped", () => {
   const events = guideChangeEvents({
     guideChange: (code) => {

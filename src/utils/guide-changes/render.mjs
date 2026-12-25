@@ -11,7 +11,14 @@ import {
   VERSION_TITLE_THRESHOLD,
   entryKind,
 } from "./diff.mjs";
-import { dayBefore, prettyDate, summarise, versionState } from "./state.mjs";
+import {
+  announcedSentence,
+  dayBefore,
+  neverCounted,
+  prettyDate,
+  summarise,
+  versionState,
+} from "./state.mjs";
 import { applyTaskReview } from "./task-review.mjs";
 import { guideChangeNoteFor } from "./notes.mjs";
 
@@ -565,7 +572,7 @@ function historyEntries(history) {
       const d = describe(versions[index - 1].lines, v.lines);
       const when = v.asOf
         ? v.asOf > v.firstSeen
-          ? `new version published, effective ${prettyDate(v.asOf)}`
+          ? `new version published, effective ${prettyDate(v.asOf)}${neverCounted(versions, index) ? " (replaced before that day, so it never took effect)" : ""}`
           : `new version published, dated ${prettyDate(v.asOf)}`
         : "new version published, no date stated";
       const earlier =
@@ -638,9 +645,12 @@ function changesTab(history, st) {
   }
   const { pair, change } = st;
   const { effective } = change;
+  // an announced version that Microsoft replaced before its day came: nobody was ever tested on it
+  const announced = announcedSentence(st.announced, pair.to);
+  const also = announced ? ` ${announced}` : "";
   let note;
   if (pair.to === st.upcoming) {
-    note = `<p><strong>A new version takes effect on ${prettyDate(effective.date)}.</strong> Until then the version ${versionLabel(st.current ?? pair.from)} is the one you are tested on. The changes below are from that version to the new one.</p>`;
+    note = `<p><strong>A new version takes effect on ${prettyDate(effective.date)}.</strong>${also} Until then the version ${versionLabel(st.current ?? pair.from)} is the one you are tested on. The changes below are from that version to the new one.</p>`;
   } else if (pair.fromSource === "onPage") {
     note = effective
       ? `<p><strong>Microsoft's page itself lists the version before this one.</strong> The change took effect on ${prettyDate(effective.date)}, which is before we started recording. The differences are below for reference.</p>`
@@ -653,11 +663,13 @@ function changesTab(history, st) {
       ? `<p><strong>A copy of Microsoft's page that the Internet Archive saved on ${prettyDate(pair.to.firstSeen)} shows the new version.</strong> Microsoft states no effective date for it, and the copy before it was saved on ${prettyDate(pair.from.firstSeen)}.</p>`
       : `<p><strong>The study guide changed between ${prettyDate(pair.from.firstSeen)} and ${prettyDate(pair.to.firstSeen)}.</strong> The older version comes from a copy of Microsoft's page that the Internet Archive saved on ${prettyDate(pair.from.firstSeen)}, and we first saw the new one on ${prettyDate(pair.to.firstSeen)}.${pair.to.asOf ? "" : " Microsoft states no effective date for the new version."}</p>`;
   } else if (effective.basis === "seen") {
-    note = `<p><strong>We saw the study guide change on ${prettyDate(effective.date)}.</strong>${pair.to.asOf ? "" : " Microsoft states no effective date for the new version, and it is already on Microsoft's page."}${change.regressed ? ` Microsoft's page now shows a version dated ${prettyDate(pair.to.asOf)}, earlier than the ${prettyDate(pair.from.asOf)} version it replaced. We treat the page as the source of truth, so the new version is the current one.` : ""}</p>`;
+    note = `<p><strong>We saw the study guide change on ${prettyDate(effective.date)}.</strong>${also}${pair.to.asOf ? "" : " Microsoft states no effective date for the new version, and it is already on Microsoft's page."}${change.regressed ? ` Microsoft's page now shows a version dated ${prettyDate(pair.to.asOf)}, earlier than the ${prettyDate(pair.from.asOf)} version it replaced. We treat the page as the source of truth, so the new version is the current one.` : ""}</p>`;
   } else {
-    note = `<p><strong>The new version took effect on ${prettyDate(effective.date)}.</strong></p>`;
+    note = `<p><strong>The new version took effect on ${prettyDate(effective.date)}.</strong>${also}</p>`;
   }
-  if (change.kind === "none" && pair.to !== st.upcoming)
+  if (change.kind === "none" && st.announced?.change === "withdrawn")
+    note = `<p><strong>${announced}</strong> We saw it on ${prettyDate(pair.to.firstSeen)}. The skills measured are the same as before the announcement.</p>`;
+  else if (change.kind === "none" && pair.to !== st.upcoming)
     note = `<p><strong>The guide's date changed${pair.from.asOf ? ` from ${prettyDate(pair.from.asOf)}` : ""}${pair.to.asOf ? ` to ${prettyDate(pair.to.asOf)}` : ""}, but its skills did not.</strong> We saw it on ${prettyDate(pair.to.firstSeen)}.</p>`;
   const body = changeBody(change.diff, change.kind, {
     upcomingOn: pair.to === st.upcoming ? pair.to.asOf : null,

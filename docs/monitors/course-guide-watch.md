@@ -25,6 +25,7 @@ A history file holds every version of a guide with the day it says its skills ar
 | a newest version dated **in the future** whose tasks differ from the course | that version | `upcoming`: the skills change on that day |
 | a newest version dated in the future whose tasks the course already has | that version | `current` (the report of the run notes that the course is ahead of what is measured today) |
 | no version dated in the future | the newest version | `changed` when its tasks differ, else `current` |
+| a version that Microsoft replaced before its day came | never that one: its skills did not count | as if it were not there |
 | no recorded version at all | the guide text the tracker stores (`learn-exams.json`) | `changed` or `current` |
 | nothing that parses as a guide | nothing | `unknown`: no issue is opened and none is closed |
 
@@ -41,9 +42,11 @@ An exam may have an upcoming course beside its course in force: `src/data_files/
 | does not exist | the course carries forward to the upcoming version when the change is an update, `major` lists the reasons when it is a rewrite | update: `node scripts/course-next.mjs build <CODE>`, then the pipeline for the tasks to build and `merge`; rewrite: the whole pipeline, its result moved to `<CODE>.next.json` |
 | has the tasks of the version, with `pending` | `pending` | what is left: tasks to build, reworded tasks to confirm, groups without fundamentals |
 | has other tasks than the version | `stale` | what the guide has that the file lacks (and the other way round); `course-next.mjs build <CODE> --write --force` carries the course forward again |
+| has the tasks of the version, nothing pending, but was made for an earlier version with another day | `moved` | `node scripts/course-next.mjs follow <CODE>` and `render`: the page would switch on the old day |
+| is still there although the course in force has the tasks of the newest version | `leftover` (also the status) | delete the file and render the page: Microsoft took the change back, or went back to the old skills. Nothing is said while an announced version cannot be read |
 | has the tasks of the version, nothing pending | `ready` | nothing: the status is `next-ready` and an open issue **closes** with a comment that the upcoming course is complete (the page shows both versions until the day) |
 
-When the day has come and the course in force is behind, an upcoming course that is `ready` makes the status `promote`: the issue asks only for the upcoming course to take over the course file (it points at `node scripts/course-promote.mjs <CODE>`, [course-next.md](../course-next.md)). With an upcoming course that is not ready, `changed` is the same as without one, with a line that says so.
+When the day has come and the course in force is behind, an upcoming course that is `ready` (or `moved`, with that step first) makes the status `promote`: the issue asks only for the upcoming course to take over the course file (it points at `node scripts/course-promote.mjs <CODE>`, [course-next.md](../course-next.md)). With an upcoming course that is not ready, `changed` is the same as without one, with a line that says so.
 
 The state of the upcoming course is part of the issue's fingerprint, so the text is rewritten when it changes (the file was built, a task was merged, the guide changed again).
 

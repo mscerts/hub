@@ -426,6 +426,128 @@ test("once the date has come the new version is current, the old one previous", 
   );
 });
 
+// Microsoft announced TOPICS for January 11, 2027 and changed the page again before that day came
+const announcedThen = (...last) =>
+  historyOf(
+    ["2026-10-14", domains(), "2026-10-15"],
+    ["2027-01-11", TOPICS(), "2026-11-20"],
+    last,
+  );
+
+test("an announced change whose day Microsoft moves never counts from the old day", () => {
+  const history = announcedThen("2027-02-15", TOPICS(), "2027-01-05");
+  // the old day has passed: the exam still measures the first version
+  const between = versionState(history, at("2027-01-20"));
+  assert.equal(between.current.n, 1);
+  assert.equal(between.upcoming.n, 3);
+  assert.equal(between.pair.from.n, 1);
+  assert.equal(between.banner.kind, "upcoming");
+  assert.equal(between.banner.effective, "2027-02-15");
+  assert.equal(
+    between.banner.dateNote,
+    "Microsoft first announced this change for January 11, 2027 and then moved it to February 15, 2027.",
+  );
+  const page = buildChangePage(history, { now: at("2027-01-20") });
+  assert.match(
+    plain(tab(page, "Changes").note),
+    /takes effect on February 15, 2027\. Microsoft first announced this change for January 11, 2027 and then moved it to February 15, 2027\. Until then the version of October 14, 2026 is the one you are tested on/,
+  );
+  assert.match(
+    plain(tab(page, "Current").html),
+    /exams taken until February 14, 2027/,
+  );
+  assert.match(
+    plain(tab(page, "History").html),
+    /effective January 11, 2027 \(replaced before that day, so it never took effect\)/,
+  );
+
+  // the new day has come: the change is from the first version, not from the one that never counted
+  const after = versionState(history, at("2027-02-20"));
+  assert.equal(after.current.n, 3);
+  assert.equal(after.previous.n, 1);
+  assert.equal(after.previousSource, "recorded");
+  assert.equal(after.kind, "topics");
+  assert.equal(after.banner.kind, "recent");
+  assert.equal(after.banner.dateNote, undefined);
+});
+
+test("an announced version that Microsoft replaces with other skills is named, and never counts", () => {
+  const history = announcedThen("2027-02-15", REWEIGHED(), "2027-01-05");
+  const state = versionState(history, at("2027-01-20"));
+  assert.equal(state.current.n, 1);
+  assert.equal(state.kind, "weights");
+  assert.equal(
+    state.banner.dateNote,
+    "Microsoft had announced other skills for January 11, 2027 and replaced them before they took effect.",
+  );
+});
+
+test("an announced version that Microsoft takes back changes nothing: no banner, and the page says so", () => {
+  const history = announcedThen("2026-10-14", domains(), "2026-12-28");
+  for (const day of ["2026-12-30", "2027-01-20"]) {
+    const state = versionState(history, at(day));
+    assert.equal(state.upcoming, null);
+    assert.equal(state.current.n, 3);
+    assert.equal(state.previous.n, 1);
+    assert.equal(state.kind, "none");
+    assert.equal(state.banner, null);
+  }
+  const page = buildChangePage(history, { now: at("2026-12-30") });
+  assert.deepEqual(labels(page), ["Changes", "Current", "Previous", "History"]);
+  assert.equal(
+    plain(tab(page, "Changes").note).trim(),
+    "Microsoft had announced a new version for January 11, 2027 and took it back before it took effect. We saw it on December 28, 2026. The skills measured are the same as before the announcement.",
+  );
+
+  // taken back, and something else changed at once: that is a change of its own, from the version that counted
+  const other = versionState(
+    announcedThen("2026-10-14", REWEIGHED(), "2026-12-28"),
+    at("2026-12-30"),
+  );
+  assert.equal(other.previous.n, 1);
+  assert.equal(other.kind, "weights");
+  assert.equal(other.banner.basis, "seen");
+});
+
+test("a version whose day had come counts, also when Microsoft goes back to an earlier one afterwards", () => {
+  // DP-750 in October 2026: the version of October 19 was replaced on October 29 by one dated in March
+  const state = versionState(
+    historyOf(
+      ["2026-03-11", domains(), "2026-10-02"],
+      ["2026-10-19", TOPICS(), "2026-10-10"],
+      ["2026-03-11", domains(), "2026-10-29"],
+    ),
+    at("2026-11-05"),
+  );
+  assert.equal(state.current.n, 3);
+  assert.equal(state.previous.n, 2);
+  assert.equal(state.change.regressed, true);
+  assert.equal(state.announced, null);
+});
+
+test("a version that cannot be read has a banner without a size, and its page is built", () => {
+  // the monitor's reader takes more than the comparison does: such a version must not stop the build of the site
+  const history = historyOf(["2026-10-14", domains(), "2026-10-15"]);
+  history.versions.push({
+    n: 2,
+    asOf: "2027-01-11",
+    firstSeen: "2026-12-11",
+    lines: ["## Skills measured as of January 11, 2027", "Some prose"],
+  });
+  for (const [day, kind] of [
+    ["2026-12-25", "upcoming"],
+    ["2027-01-20", "recent"],
+  ]) {
+    const { banner, kind: change } = versionState(history, at(day));
+    assert.equal(change, "unreadable");
+    assert.equal(banner.kind, kind);
+    assert.equal(banner.size, null);
+    assert.match(banner.summary, /could not be compared task by task/);
+    const page = buildChangePage(history, { now: at(day) });
+    assert.match(plain(tab(page, "Changes").html), /Some prose/);
+  }
+});
+
 test("the banner lasts 30 days from the day the change took effect, then stops; the change page stays", () => {
   const history = historyOf(
     ["2026-10-14", domains(), "2026-10-15"],

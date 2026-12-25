@@ -59,6 +59,7 @@ The upcoming course is **complete** when there is no `pending` (`isComplete`). O
 - `node scripts/course-next.mjs status <CODE>` lists what is left and validates the file against its version.
 - `confirm <CODE> (--all | TASKKEY...)`: the carried picks of a reworded task still fit.
 - `reject <CODE> TASKKEY`: they do not; they go and the task is built like an added one.
+- `follow <CODE>`: Microsoft put out another version of the guide with the same tasks, usually with another day. The upcoming course names that version from now on; its picks, and what is left to do, stay as they are. It refuses a version with other tasks (build the course again with `build <CODE> --write --force`, or delete the file when the change is off).
 - `merge <CODE> --from FILE`: the picks of the tasks in `pending.added` and the fundamentals of the groups in `pending.foundations` are taken from a course file the pipeline built from the same version (a built course with only those tasks judged is enough), and cleared from `pending`. A build that judged only some groups does not see the picks the upcoming course carried over, so a page it picked may already be shown elsewhere: the merge keeps the carried one, drops the merged pick, and a task left without a module (or documentation page) of its own gets the same pointer to the task that shows it as the builder writes (`overlaps`, `docOverlaps`, never pointing to a group's fundamentals; the pointers the build wrote are followed to where the page is shown now). The modules the merged picks use are added to `inputs.picked` (unused ones are pruned), and `rejected` entries for the merged tasks and group fundamentals are carried too.
 
 Every command that writes validates first and writes nothing when the file would not be valid.
@@ -88,13 +89,23 @@ The decisions file (`src/data_files/course-decisions/<CODE>.json`) is keyed by t
 
 ### Taking over: `course-promote.mjs`
 
-`node scripts/course-promote.mjs <CODE>` says what it would do; `--write` does it, once the day the upcoming skills count from has come (`--force` skips the day, for a version that states none). It refuses an upcoming course that is not valid against the version it names, one that is not complete, or one whose day has not come. It then:
+`node scripts/course-promote.mjs <CODE>` says what it would do; `--write` does it, once the day the upcoming skills count from has come (`--force` skips the day, for a version that states none). It refuses an upcoming course that is not valid against the version it names, one that is not complete, or one whose day has not come; and, with `--force` as well, one whose version Microsoft replaced before its day, or whose tasks are not what the exam measures any more. It then:
 
 1. keeps the course in force as `<CODE>.previous.json` (see "The previous course"), writes `<CODE>.next.json` as `<CODE>.json` and deletes the upcoming file;
 2. moves the decision list to the new task keys with `rekeyDecisions` and drops the decisions of tasks and groups that are gone (the keys come from `rekeyBetween`, computed from the two courses on the day);
 3. renders `src/content/docs/courses/<code>.mdx` again, now with the new course in the first tab and the course it replaced in the second.
 
 The page needs no promotion to be right on the day (it flips by itself); the script keeps the files in step. The Course Guide Watch's "take over" issue points at it. The decisions are the part that cannot be undone by the page: run it before the next rebuild of the course.
+
+### When Microsoft moves the day, or takes the change back
+
+The day is written into the page (`<CourseVersions effective="...">`), so a page that nobody renders again would switch on the old day. The Course Guide Watch opens its issue for these cases the next morning:
+
+- **The day moved, the tasks are the same** (`moved`): `node scripts/course-next.mjs follow <CODE>`, then `render`. Until then the exam page does not link the Upcoming tab.
+- **Other tasks were announced instead** (`stale`): build the upcoming course again (`build <CODE> --write --force`) and finish it as usual.
+- **The change is off** (`leftover`): the course in force has the skills of the newest version, and an upcoming course is still beside it. Delete `<CODE>.next.json` and render the page. The same status finds an upcoming course that is left when Microsoft goes back to the old skills after the new ones had counted for some days.
+
+`render` leaves out an upcoming course whose version was replaced before its day, and says why. Which version counted is decided in one place, `neverCounted` of `src/utils/guide-changes/state.mjs` ([study-guide-changes.md](study-guide-changes.md#tabs)); `replacedBeforeItsDay` of `scripts/lib/course-version.mjs` asks it for the version a course names.
 
 ### The link from the exam page
 
@@ -119,7 +130,7 @@ The banner also says what the change did to the content of the course, in words:
 
 ### The Course Guide Watch
 
-The watch ([monitors/course-guide-watch.md](monitors/course-guide-watch.md)) reads `<CODE>.next.json` beside the course and compares it with the upcoming version: with no file it asks for `course-next build` (or, for a rewrite, the whole pipeline); with a file that is not complete it lists what is left; with one that is out of date it lists the differences; with a complete one it **closes** the issue (the page shows both versions until the day). On the day, with the course in force behind and the upcoming course complete, it raises a "take over" issue that points at `course-promote.mjs`.
+The watch ([monitors/course-guide-watch.md](monitors/course-guide-watch.md)) reads `<CODE>.next.json` beside the course and compares it with the upcoming version: with no file it asks for `course-next build` (or, for a rewrite, the whole pipeline); with a file that is not complete it lists what is left; with one that is out of date it lists the differences; with a complete one it **closes** the issue (the page shows both versions until the day). On the day, with the course in force behind and the upcoming course complete, it raises a "take over" issue that points at `course-promote.mjs`. When Microsoft moves the day or takes the change back, it asks for the steps above.
 
 ## Decisions of the maintainers (2026-11-16)
 
@@ -144,4 +155,4 @@ Things to watch the first time a real change comes:
 
 ## Tests
 
-`tests/scripts/course-next.test.mjs` (the pairing, the update and rewrite rules, the carried picks, the pending list and its commands, the decision keys, the marks and labels of the page with two versions, its rendering, and the command lines on the example course) `course-version.test.mjs` (the version of a course, the validator's new checks and the backfill), `course-promote.test.mjs` (the take-over, its refusals and the decision keys), `course-link.test.mjs` (the banner's link) and `serialize-mdx.test.mjs` (the Markdown copy of a page with two versions, before and from the effective day, and of an ordinary page). Offline; no network and no learnsync.
+`tests/scripts/course-next.test.mjs` (the pairing, the update and rewrite rules, the carried picks, the pending list and its commands, the decision keys, the marks and labels of the page with two versions, its rendering, and the command lines on the example course) `course-version.test.mjs` (the version of a course, the validator's new checks and the backfill), `course-promote.test.mjs` (the take-over, its refusals, the decision keys and `follow`), `course-link.test.mjs` (the banner's link) and `serialize-mdx.test.mjs` (the Markdown copy of a page with two versions, before and from the effective day, and of an ordinary page). Offline; no network and no learnsync.

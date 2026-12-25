@@ -1,4 +1,5 @@
-// Official certification requirements, verified October 28, 2026 (AI-500: December 10, 2026).
+// Official certification requirements, verified December 25, 2026. An Expert certification whose exam has retired is left
+// out of the dropdown by itself (src/utils/related-certs.mjs), so its entry can be removed whenever it is convenient.
 // Every Expert's prerequisite is a certification that has to be held and active ("certification"):
 // passing its exam is not enough once the certification has expired, and certifications change
 // less often than their exams. AZ-401's announcement says "pass" one of the exams, and Learn's page
@@ -26,13 +27,6 @@ export const certificationRequirements: readonly CertificationRequirement[] = [
     prerequisites: ["SC-200", "SC-300", "SC-500"],
     source:
       "https://learn.microsoft.com/credentials/certifications/cybersecurity-architect-expert/",
-    kind: "certification",
-  },
-  {
-    expert: "MS-102",
-    prerequisites: ["MD-102", "MS-700", "SC-300", "SC-401"],
-    source:
-      "https://learn.microsoft.com/credentials/certifications/m365-administrator-expert/",
     kind: "certification",
   },
   {
@@ -78,3 +72,22 @@ export const certificationRequirements: readonly CertificationRequirement[] = [
     kind: "certification",
   },
 ];
+
+// Where the card of a prerequisite leads while the hub has no page for its exam. All three have one today.
+export const externalPrerequisites: Record<
+  string,
+  { name: string; href: string }
+> = {
+  "MB-500": {
+    name: "Dynamics 365: Finance and Operations Apps Developer Associate",
+    href: "https://learn.microsoft.com/credentials/certifications/d365-finance-and-operations-apps-developer-associate/",
+  },
+  "MB-800": {
+    name: "Dynamics 365 Business Central Functional Consultant Associate",
+    href: "https://learn.microsoft.com/credentials/certifications/d365-business-central-functional-consultant-associate/",
+  },
+  "MB-820": {
+    name: "Dynamics 365 Business Central Developer Associate",
+    href: "https://learn.microsoft.com/credentials/certifications/d365-business-central-developer-associate/",
+  },
+};

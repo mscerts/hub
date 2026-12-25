@@ -35,7 +35,13 @@ import {
   rekeyDecisions,
 } from "./lib/course-next.mjs";
 import { courseContentChanges } from "../src/utils/guide-changes/course-content.mjs";
-import { findVersion, guideOfVersion } from "./lib/course-version.mjs";
+import { versionState } from "../src/utils/guide-changes/state.mjs";
+import {
+  findVersion,
+  followsGuide,
+  guideOfVersion,
+  replacedBeforeItsDay,
+} from "./lib/course-version.mjs";
 import { readHistory } from "./lib/guide-history.mjs";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -123,7 +129,23 @@ export async function main(argv, deps = {}) {
         code +
         ")",
     );
+  // also with --force: those skills never counted
+  if (replacedBeforeItsDay(history, next.inputs?.guideVersion))
+    problems.push(
+      `Microsoft replaced version ${version.n} of the guide before its day came (node scripts/course-next.mjs follow ${code} points the upcoming course at the newest version when it has the same tasks)`,
+    );
   const effective = version?.asOf ?? null;
+  const measured = versionState(history, now).current;
+  // the day has come, but Microsoft may have changed the guide again since
+  if (
+    version &&
+    measured &&
+    measured.n > version.n &&
+    !followsGuide(next, guideOfVersion(measured))
+  )
+    problems.push(
+      `the exam measures version ${measured.n} of the guide by now, which has other tasks than the upcoming course (made for version ${version.n})`,
+    );
   if (!force && !effective)
     problems.push(
       "the upcoming version states no day its skills count from (--force takes over anyway)",
