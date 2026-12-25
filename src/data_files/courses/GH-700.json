@@ -391,20 +391,12 @@
             {
               "key": "use-github-platform-features/apply-github-management-best-practices-and-policies/identify-how-different-models-affect-model-output-and-explai",
               "text": "Identify how different models affect model output and explainability",
-              "picks": [
+              "picks": [],
+              "docOverlaps": [
                 {
-                  "target": {
-                    "kind": "github",
-                    "path": "/en/copilot/reference/ai-models/model-comparison"
-                  },
-                  "title": "AI model comparison (reference) - GitHub Docs",
-                  "class": "core",
-                  "source": "P6",
-                  "evidence": "Compare available AI models in Copilot Chat and choose the best model for your task.",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-17"
-                  }
+                  "path": "/en/copilot/reference/ai-models/model-comparison",
+                  "title": "AI model comparison - GitHub Docs",
+                  "shownUnder": "use-github-platform-features/apply-github-management-best-practices-and-policies/recognize-considerations-for-choosing-between-models-includi"
                 }
               ]
             },
@@ -431,9 +423,9 @@
                 {
                   "target": {
                     "kind": "github",
-                    "path": "/en/copilot/tutorials/compare-ai-models"
+                    "path": "/en/copilot/reference/ai-models/model-comparison"
                   },
-                  "title": "AI model comparison (tutorial) - GitHub Docs",
+                  "title": "AI model comparison - GitHub Docs",
                   "class": "core",
                   "source": "P6",
                   "evidence": "Compare available AI models in Copilot Chat and choose the best model for your task.",
@@ -487,7 +479,7 @@
                 {
                   "target": {
                     "kind": "github",
-                    "path": "/en/copilot/concepts/context/mcp"
+                    "path": "/en/copilot/concepts/customizations/mcp"
                   },
                   "title": "Model Context Protocol (MCP) - GitHub Docs",
                   "class": "core",
@@ -621,7 +613,7 @@
                 {
                   "target": {
                     "kind": "github",
-                    "path": "/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+                    "path": "/en/pull-requests/reference/pull-requests"
                   },
                   "title": "Pull requests - GitHub Docs",
                   "class": "core",
@@ -876,7 +868,7 @@
                 {
                   "target": {
                     "kind": "github",
-                    "path": "/en/copilot/concepts/prompting/prompt-engineering"
+                    "path": "/en/copilot/concepts/prompting-and-context/prompt-engineering"
                   },
                   "title": "Prompt engineering for GitHub Copilot - GitHub Docs",
                   "class": "core",

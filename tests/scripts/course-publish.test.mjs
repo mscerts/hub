@@ -12,6 +12,7 @@ import { dirname, join } from "node:path";
 import test, { after } from "node:test";
 import { courseCard } from "../../scripts/course-cards.mjs";
 import { main as publishMain } from "../../scripts/course-publish.mjs";
+import { auditBuiltCourse } from "../../scripts/lib/course-build.mjs";
 import {
   REQUIRED_CACHE_FILES,
   checkLearnsyncCaches,
@@ -119,6 +120,9 @@ test("learnsync-sync: checks all 6 cache files and clones or fast-forwards clean
   assert.deepEqual(gitCalls[1].slice(2), ["pull", "--ff-only"]);
 });
 
+/** The example course has skills without a page, which a new build may only have once a gap round has looked for them. */
+const EMPTY = "--allow-empty";
+
 test("course-publish: refuses unreviewed orange picks, publishes valid --run-dir build, removes -review.mdx, and adds exam card", async () => {
   const root = makeWorld();
   const runDir = join(root, ".course-runs", "GH-900-test");
@@ -139,7 +143,7 @@ test("course-publish: refuses unreviewed orange picks, publishes valid --run-dir
   );
   const capBlocked = capture();
   const blockedCode = await publishMain(
-    ["GH-900", "--run-dir", runDir, "--offline"],
+    ["GH-900", "--run-dir", runDir, "--offline", EMPTY],
     { root, env: {}, verdictsFor: verdicts(), ...capBlocked },
   );
   assert.equal(blockedCode, 1);
@@ -165,7 +169,7 @@ test("course-publish: refuses unreviewed orange picks, publishes valid --run-dir
 
   const capOk = capture();
   const okCode = await publishMain(
-    ["GH-900", "--run-dir", runDir, "--offline"],
+    ["GH-900", "--run-dir", runDir, "--offline", EMPTY],
     { root, env: {}, verdictsFor: verdicts(), ...capOk },
   );
   assert.equal(okCode, 0, capOk.err.join("\n"));
@@ -184,6 +188,115 @@ test("course-publish: refuses unreviewed orange picks, publishes valid --run-dir
     "utf8",
   );
   assert.match(examMdx, /title="GH-900 Study Guide Course"/);
+});
+
+test("course-publish: refuses a new build with skills that have no page until a gap round has looked for one and a judge has seen what it found", async () => {
+  const root = makeWorld();
+  const runDir = join(root, ".course-runs", "GH-900-empty");
+  const put = (file, data) => {
+    mkdirSync(dirname(join(runDir, file)), { recursive: true });
+    writeFileSync(join(runDir, file), JSON.stringify(data));
+  };
+  const { course } = exampleCourse();
+  put("build/GH-900.json", course);
+  const { bareTasks } = auditBuiltCourse(course);
+  assert.ok(bareTasks.length > 1);
+  const publish = async () => {
+    const io = capture();
+    const code = await publishMain(
+      ["GH-900", "--run-dir", runDir, "--offline"],
+      { root, env: {}, verdictsFor: verdicts(), ...io },
+    );
+    return { code, err: io.err.join("\n") };
+  };
+  const published = join(root, "src", "data_files", "courses", "GH-900.json");
+
+  const first = await publish();
+  assert.equal(first.code, 1);
+  assert.match(
+    first.err,
+    new RegExp(
+      `${bareTasks.length} skill\\(s\\) have no page.*course-search\\.mjs GH-900 --gaps`,
+    ),
+  );
+  for (const task of bareTasks) assert.ok(first.err.includes(task.text));
+  assert.ok(!existsSync(published));
+
+  // the gap round found nothing for all but one skill, and nobody has judged that page yet
+  const [found, ...rest] = bareTasks;
+  const path = "/en/get-started/learning-about-github";
+  put("candidates/GH-900.gaps.json", {
+    tasks: [
+      { key: found.key, candidates: [{ target: { kind: "github", path } }] },
+      ...rest.map((t) => ({ key: t.key, candidates: [] })),
+    ],
+  });
+  const second = await publish();
+  assert.equal(second.code, 1);
+  assert.match(second.err, /1 skill\(s\) have no page/);
+  assert.ok(second.err.includes(found.text));
+
+  // a judge that rejects it settles the skill: it has no page on purpose
+  put("judge/GH-900.gaps-01-group.judged.json", {
+    kind: "judged",
+    exam: { code: "GH-900" },
+    tasks: [
+      {
+        key: found.key,
+        items: [{ target: { kind: "github", path }, verdict: "reject" }],
+      },
+    ],
+  });
+  const third = await publish();
+  assert.equal(third.code, 0, third.err);
+  assert.ok(existsSync(published));
+
+  // publishing the course of the repository again (after a hand edit) asks for no gap round
+  const io = capture();
+  assert.equal(
+    await publishMain(["GH-900", "--offline"], {
+      root,
+      env: {},
+      verdictsFor: verdicts(),
+      ...io,
+    }),
+    0,
+    io.err.join("\n"),
+  );
+});
+
+test("course-publish: a build without a run folder is checked against the files in the temp folder", async () => {
+  const root = makeWorld();
+  const tmp = join(root, "tmp");
+  const put = (file, data) => {
+    mkdirSync(dirname(join(tmp, file)), { recursive: true });
+    writeFileSync(join(tmp, file), JSON.stringify(data));
+    return join(tmp, file);
+  };
+  const { course } = exampleCourse();
+  const built = put("course-build/GH-900.json", course);
+  const publish = async () => {
+    const io = capture();
+    const code = await publishMain(["GH-900", "--from", built, "--offline"], {
+      root,
+      env: {},
+      verdictsFor: verdicts(),
+      ...io,
+    });
+    return { code, err: io.err.join("\n") };
+  };
+  assert.match((await publish()).err, /skill\(s\) have no page/);
+  put("course-candidates/GH-900.gaps.json", {
+    tasks: auditBuiltCourse(course).bareTasks.map(({ key }) => ({
+      key,
+      candidates: [],
+    })),
+  });
+  const queue = put("course-gates/GH-900.queue.json", { items: [{ id: "q" }] });
+  assert.match((await publish()).err, /1 unresolved queue item\(s\)/);
+  rmSync(queue);
+  const last = await publish();
+  assert.equal(last.code, 0, last.err);
 });
 
 test("course-publish: refuses unresolved queue items by default and allows publishing with --allow-queue", async () => {
@@ -210,7 +323,7 @@ test("course-publish: refuses unresolved queue items by default and allows publi
 
   const capBlocked = capture();
   assert.equal(
-    await publishMain(["GH-900", "--run-dir", runDir, "--offline"], {
+    await publishMain(["GH-900", "--run-dir", runDir, "--offline", EMPTY], {
       root,
       env: {},
       verdictsFor: verdicts(),
@@ -223,7 +336,7 @@ test("course-publish: refuses unresolved queue items by default and allows publi
   const capAllowed = capture();
   assert.equal(
     await publishMain(
-      ["GH-900", "--run-dir", runDir, "--offline", "--allow-queue"],
+      ["GH-900", "--run-dir", runDir, "--offline", EMPTY, "--allow-queue"],
       {
         root,
         env: {},
@@ -257,7 +370,7 @@ test("course-publish: checks public-routes.json paths array without false-positi
   writeFileSync(routesFile, JSON.stringify({ paths: ["/certs/"] }));
   const capMissing = capture();
   assert.equal(
-    await publishMain(["GH-900", "--run-dir", runDir, "--offline"], {
+    await publishMain(["GH-900", "--run-dir", runDir, "--offline", EMPTY], {
       root,
       env: {},
       verdictsFor: verdicts(),
@@ -276,7 +389,7 @@ test("course-publish: checks public-routes.json paths array without false-positi
   );
   const capPresent = capture();
   assert.equal(
-    await publishMain(["GH-900", "--run-dir", runDir, "--offline"], {
+    await publishMain(["GH-900", "--run-dir", runDir, "--offline", EMPTY], {
       root,
       env: {},
       verdictsFor: verdicts(),
@@ -324,12 +437,15 @@ test("course-publish: the course of an exam with a four-digit survey code gets a
     }),
   );
   const io = capture();
-  const code = await publishMain(["DP-9999", "--from", built, "--offline"], {
-    root,
-    env: {},
-    verdictsFor: verdicts(),
-    ...io,
-  });
+  const code = await publishMain(
+    ["DP-9999", "--from", built, "--offline", EMPTY],
+    {
+      root,
+      env: {},
+      verdictsFor: verdicts(),
+      ...io,
+    },
+  );
   assert.equal(code, 0, io.err.join("\n"));
   assert.ok(
     readFileSync(exam, "utf8").includes(

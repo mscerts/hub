@@ -217,6 +217,57 @@ test("--urls refuses a course with a pick that is not a current Learn page, and 
   assert.ok(existsSync(w.out));
 });
 
+test("--urls asks Learn's validator about Learn's pages only", async () => {
+  const w = world();
+  const path = "/docs/current/ddl-partitioning.html";
+  const gated = readJson(w.file);
+  gated.manual = [
+    {
+      task: "networking/configure/t1",
+      target: { kind: "postgresql", path },
+      class: "core",
+      reason: "Shows how partition bounds work.",
+      at: "2026-10-16",
+      title: "Table Partitioning - PostgreSQL documentation",
+    },
+  ];
+  writeFileSync(w.file, JSON.stringify(gated));
+  const asked = [];
+  const { code, io } = await run(
+    ["NET-100", "--out", w.out, "--urls"],
+    w,
+    capture(),
+    {
+      loadGuide: () => ({ guide: guide(), name: "Networks with PostgreSQL" }),
+      verdictsFor: async (paths) => {
+        asked.push(...paths);
+        return new Map(paths.map((p) => [p, { path: p, verdict: "valid" }]));
+      },
+    },
+  );
+  assert.equal(code, 0, io.err.join("\n"));
+  assert.ok(asked.length > 0 && !asked.includes(path));
+  assert.match(readFileSync(w.out, "utf8"), /ddl-partitioning/);
+});
+
+test("the summary names every skill that has no page, and the step that looks for one", async () => {
+  const w = world();
+  const more = Array.from({ length: 12 }, (_, n) => `Do something else ${n}`);
+  const { code, io } = await run(["NET-100", "--out", w.out], w, capture(), {
+    loadGuide: () => ({
+      guide: { ...guideOf([...TASKS, ...more]), ok: true },
+      name: "Network Administrator",
+    }),
+  });
+  assert.equal(code, 0, io.err.join("\n"));
+  const text = io.out.join("\n");
+  assert.match(
+    text,
+    /12 bare task\(s\): they have no page .* course-search\.mjs NET-100 --gaps/,
+  );
+  for (const task of more) assert.ok(text.includes(`> ${task} (`), task);
+});
+
 test("--urls without a learnsync checkout stops with a message", async () => {
   const w = world();
   const { code, io } = await run(["NET-100", "--out", w.out, "--urls"], w);

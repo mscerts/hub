@@ -1,9 +1,9 @@
 /**
  * One page, read from the site itself: its title, its description and its text. For a page that a person adds to a
  * course (scripts/course-add.mjs: is it there, and does it say what the quote says?) and for the pages that learnsync's
- * catalog has no text for: whole areas of Microsoft Learn (Power BI, Microsoft Teams, Microsoft Purview, Power Apps,
- * Microsoft 365 Copilot, ...) are in its address list without a title. Both sites offer the text to programs: Learn as
- * Markdown, GitHub Docs as an API. `fetchImpl` and `wait` are injected, so nothing here needs the network in a test.
+ * catalog has no text for (course-search.mjs, course-propose.mjs): whole areas of Microsoft Learn are in its address
+ * list without a title. Both sites offer the text to programs: Learn as Markdown, GitHub Docs as an API. `fetchImpl`
+ * and `wait` are injected, so nothing here needs the network in a test.
  */
 
 import { learnPath } from "./course-scope.mjs";
@@ -32,11 +32,13 @@ const text = (value) =>
     .replace(/\s+/g, " ")
     .trim();
 
+const withoutFrontMatter = (markdown) =>
+  String(markdown ?? "").replace(/^---\r?\n[\s\S]*?\r?\n---/, "");
+
 /** The words of a Markdown page as a reader sees them: no link targets, images, front matter or markup. */
 export const pageText = (markdown) =>
   text(
-    String(markdown ?? "")
-      .replace(/^---\r?\n[\s\S]*?\r?\n---/, "")
+    withoutFrontMatter(markdown)
       // what stands in code is text, also when it looks like a tag: `jobs.<job_id>.needs`
       .replace(/`([^`]*)`/g, (_, code) =>
         code.replaceAll("<", "&lt;").replaceAll(">", "&gt;"),
@@ -94,16 +96,23 @@ async function ask(url, accept, fetchImpl) {
 /**
  * Reads one page. `path` is a Learn path or a GitHub Docs path (`/en/...`). Returns { path, title, description },
  * with the address the site itself gives a page that moved, or null when there is no such page. With `text: true` it
- * also has `text`, the words of the page (its description first).
+ * also has `text`, the words of the page (its description first); with `markdown: true` a Learn page has `markdown`,
+ * the page as Learn writes it.
  */
 export async function readPage(
   path,
-  { fetchImpl = globalThis.fetch, text: withText = false } = {},
+  {
+    fetchImpl = globalThis.fetch,
+    text: withText = false,
+    markdown: withMarkdown = false,
+  } = {},
 ) {
-  const words = (page, markdown) =>
-    withText
-      ? { ...page, text: `${page.description} ${pageText(markdown)}`.trim() }
-      : page;
+  const words = (page, markdown) => ({
+    ...page,
+    ...(withText
+      ? { text: `${page.description} ${pageText(markdown)}`.trim() }
+      : {}),
+  });
   if (!path.startsWith("/en/")) {
     // a module answers in Markdown only at its address with a slash
     const slash = path.startsWith("/training/") ? "/" : "";
@@ -115,7 +124,14 @@ export async function readPage(
     if (!response) return null;
     const markdown = await response.text();
     const page = parseLearnPage(markdown, path);
-    return page && words(page, markdown);
+    return (
+      page && {
+        ...words(page, markdown),
+        ...(withMarkdown
+          ? { markdown: withoutFrontMatter(markdown).trim() }
+          : {}),
+      }
+    );
   }
   const github = (what) =>
     ask(
@@ -141,23 +157,46 @@ const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
  * Reads several pages, each address once. Returns Map(path -> what readPage says, or the Error of a page that could
  * not be read). Microsoft Learn answers 429 (too many requests) to a client that reads more than about three pages at a
  * time, so they are read one after the other with a pause between them, and a site that is busy is asked again after
- * the time it names (`Retry-After`), at most a minute, up to `retries` times.
+ * the time it names (`Retry-After`), at most a minute, up to `retries` times. A site that is still too busy then is
+ * left alone: its other pages come back as errors, for a later run.
  */
 export async function readPages(
   paths,
-  { fetchImpl, text: withText, pauseMs = 250, retries = 3, wait = sleep } = {},
+  {
+    fetchImpl,
+    text: withText,
+    markdown,
+    pauseMs = 250,
+    retries = 3,
+    wait = sleep,
+  } = {},
 ) {
   const pages = new Map();
+  const tooBusy = new Set();
+  const siteOf = (path) => (path.startsWith("/en/") ? "github" : "learn");
   for (const path of new Set(paths)) {
+    if (tooBusy.has(siteOf(path))) {
+      pages.set(
+        path,
+        Object.assign(new Error("not read: the site is too busy"), {
+          status: 429,
+        }),
+      );
+      continue;
+    }
     if (pages.size && pauseMs) await wait(pauseMs);
     for (let attempt = 0; ; attempt++) {
       try {
-        pages.set(path, await readPage(path, { fetchImpl, text: withText }));
+        pages.set(
+          path,
+          await readPage(path, { fetchImpl, text: withText, markdown }),
+        );
         break;
       } catch (error) {
         const busy = error.status === 429 || error.status >= 500;
         if (!busy || attempt >= retries) {
           pages.set(path, error);
+          if (error.status === 429) tooBusy.add(siteOf(path));
           break;
         }
         await wait(Math.min(60, error.retryAfter ?? 2 ** (attempt + 1)) * 1000);

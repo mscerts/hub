@@ -34,6 +34,10 @@ The fundamentals of a skill group ([courses.md](courses.md)) are judged in the b
 
 `node scripts/course-judge.mjs prepare <CODE> --foundations-only` writes batches of the fundamentals alone (the tasks are left out, their wordings stay as context), which is the cheap way to judge them on their own; `--group` picks one skill group.
 
+## The gap round
+
+`node scripts/course-judge.mjs prepare <CODE> --gaps` makes batches of `<CODE>.gaps.json` ([course-search.md](course-search.md)): only the tasks that the course has no page for, and only those that the round found something for. Their files are named `<CODE>.gaps-01-<group>.*` (`gaps2-` for a second round, and so on), next to those of the first round, and the gates read all judged files of the exam together. There are no fundamentals in a gap round.
+
 ## The files
 
 All of a batch's files share a prefix, `<CODE>.<nn>-<group>` (for example `AZ-104.03-manage-microsoft-entra-users-and-groups`), in `<tmp>/course-judge` unless `--out` says otherwise. Nothing is written to the repository.
@@ -47,7 +51,7 @@ All of a batch's files share a prefix, `<CODE>.<nn>-<group>` (for example `AZ-10
 | `<prefix>.judgments.json` | the judge | The answer. |
 | `<prefix>.judged.json` | `merge` | The judge's answer per candidate. |
 
-The **evidence** of a candidate is the text a judge may quote: for a module its title, its unit titles and its products; for a unit its own title, its module's title and the other units of that module; for a documentation page its title, its description and the texts of the links modules use to point to it. It is exactly what the quote check compares with, so the check never depends on anything the judge did not see.
+The **evidence** of a candidate is the text a judge may quote: for a module its title, its unit titles and its products; for a unit its own title, its module's title and the other units of that module; for a documentation page its title, its description and the texts of the links modules use to point to it. A page that a step has read on its site ([the search](course-search.md), the proposals) also brings its opening and the headings and sentences closest to the task (`excerpts`), which is all there is for a page that learnsync has no text for and for a page of GitHub Docs. It is exactly what the quote check compares with, so the check never depends on anything the judge did not see.
 
 ## The judge's answer
 
@@ -106,7 +110,7 @@ What replaced it: the judge's own confidence and out-of-scope flags. A pick the 
 ## Running it
 
 ```bash
-node scripts/course-candidates.mjs AZ-104                  # the shortlist (course-candidates.md)
+node scripts/course-candidates.mjs AZ-104                  # the shortlist (course-candidates.md), then the proposals and the search
 node scripts/course-judge.mjs prepare AZ-104 [--group "external"] [--max-candidates 150]   # batches and prompts; prints their size
 # give <prefix>.judge.md to the judge, save its JSON as <prefix>.judgments.json
 node scripts/course-judge.mjs check <prefix>               # exit 1: the judge redoes the listed entries

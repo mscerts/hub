@@ -310,6 +310,42 @@ test("--urls rejects a candidate that is not a current Learn page", async () => 
   assert.match(result.io.out.join("\n"), /\d+ not current/);
 });
 
+test("--urls asks Learn's validator about Learn's pages only: a page of GitHub Docs is not its business", async () => {
+  const w = world();
+  const file = join(
+    w.tmp,
+    "course-judge",
+    "NET-100.01-configure-virtual-networks.judged.json",
+  );
+  const judged = readJson(file);
+  const [task] = judged.tasks;
+  const path = "/en/actions/get-started/understand-github-actions";
+  task.items.push({
+    ...task.items.find((i) => i.judge.verdict === "core"),
+    target: { kind: "github", path },
+    title: "Understanding GitHub Actions - GitHub Docs",
+    source: "P6",
+  });
+  write(file, judged);
+  const asked = [];
+  const result = await run(
+    ["gate", "NET-100", "--out", w.out, "--urls"],
+    w,
+    capture(),
+    {
+      verdictsFor: async (paths) => {
+        asked.push(...paths);
+        return new Map(paths.map((p) => [p, { path: p, verdict: "valid" }]));
+      },
+    },
+  );
+  assert.equal(result.code, 0, result.io.err.join("\n"));
+  assert.ok(asked.length > 0 && !asked.includes(path));
+  const gated = readJson(join(w.out, "NET-100.gated.json"));
+  const item = gated.items.find((i) => i.target.path === path);
+  assert.equal(item.gate.decision, "accept");
+});
+
 test("loadAges reads the age of a page from learnsync: lastmod for documentation, lastModified for a module and its units", () => {
   const base = mkdtempSync(join(tmpdir(), "course-gates-"));
   temps.push(base);

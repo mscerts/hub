@@ -39,6 +39,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { currentFromVerdict, learnsyncVerdicts } from "./course-file.mjs";
 import { learnsyncDir } from "./course-source.mjs";
+import { isLearnKind, kindOfPath } from "./lib/course-format.mjs";
 import { numberReview } from "./lib/course-render.mjs";
 import {
   ageInDays,
@@ -463,6 +464,7 @@ export async function main(argv, deps = {}) {
       const lookup =
         verdictsFor ?? (await learnsyncVerdicts({ dir, live: options.live }));
       // the candidates, and the pages the maintainer accepted (one of those may not be a candidate: it is added anyway)
+      // (Learn's validator knows nothing of the pages of other sites)
       const paths = [
         ...new Set([
           ...judged.flatMap((f) =>
@@ -472,7 +474,7 @@ export async function main(argv, deps = {}) {
             .filter((d) => d.decision === "accept")
             .map((d) => d.target),
         ]),
-      ];
+      ].filter((path) => isLearnKind(kindOfPath(path)));
       const verdicts = await lookup(paths);
       isCurrent = (path) => currentFromVerdict(verdicts.get(path));
     }

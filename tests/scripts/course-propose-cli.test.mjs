@@ -229,7 +229,10 @@ test("check accepts a valid answer and sends an invalid one back with the reason
   const ok = proposed();
   const good = await run(["check", ok.prefix], ok);
   assert.equal(good.code, 0, good.io.err.join("\n"));
-  assert.match(good.io.out[0], /2 of 2 tasks answered, 4 pages proposed\./);
+  assert.match(
+    good.io.out[0],
+    /2 of 2 tasks answered, 4 pages proposed, search phrases for 0 tasks\./,
+  );
   const bad = proposed({ answer: "invalid" });
   const sent = await run(["check", bad.prefix], bad);
   assert.equal(sent.code, 1);
@@ -247,11 +250,7 @@ test("merge adds what exists as P5, marks what the word search had, and reports 
   const w = proposed();
   const { code, io } = await run(["merge", EXAM.code], w, mergeDeps);
   assert.equal(code, 0, io.err.join("\n"));
-  const outFile = join(
-    w.tmp,
-    "course-candidates",
-    `${EXAM.code}.proposed.json`,
-  );
+  const outFile = join(w.tmp, "course-candidates", `${EXAM.code}.merged.json`);
   const merged = readJson(outFile);
   const p5 = merged.tasks.flatMap((t) =>
     t.candidates
@@ -280,7 +279,7 @@ test("merge adds what exists as P5, marks what the word search had, and reports 
   assert.match(text, /exist: 3 \(75%\)/);
   assert.match(
     text,
-    /already on the shortlist: 1; new P5 candidates: 2 \(2 docs, 0 modules, 0 units\) for 2 tasks/,
+    /already on the shortlist: 1; new candidates: 2 \(2 docs, 0 modules, 0 units\) for 2 tasks/,
   );
   assert.match(text, /not found: 1 \(not-learn 1\)/);
   assert.match(
@@ -303,7 +302,7 @@ test("merge --only-new --out keeps only the new P5 candidates, for the judge", a
     merged.tasks.flatMap((t) => t.candidates).map((c) => c.source),
     ["P5", "P5"],
   );
-  assert.match(io.out.at(-1), /\(the new P5 candidates only\)$/);
+  assert.match(io.out.at(-1), /\(the new candidates only\)$/);
 });
 
 test("merge stops with a reason when it has nothing to merge or the answer is wrong", async () => {
@@ -332,9 +331,7 @@ test("merge stops with a reason when it has nothing to merge or the answer is wr
     /is not valid: fix it \(node scripts\/course-propose\.mjs check /,
   );
   assert.equal(
-    existsSync(
-      join(bad.tmp, "course-candidates", `${EXAM.code}.proposed.json`),
-    ),
+    existsSync(join(bad.tmp, "course-candidates", `${EXAM.code}.merged.json`)),
     false,
     "nothing is written",
   );
@@ -398,11 +395,7 @@ test("merge --probe asks Learn about the addresses the catalogs do not know and 
     "/azure/virtual-network/never-existed",
     "/azure/virtual-network/old-route-table",
   ]);
-  const outFile = join(
-    w.tmp,
-    "course-candidates",
-    `${EXAM.code}.proposed.json`,
-  );
+  const outFile = join(w.tmp, "course-candidates", `${EXAM.code}.merged.json`);
   const report = readJson(`${outFile}.report.json`);
   assert.deepEqual(report.probe, { asked: 2, moved: 1, failed: 1 });
   assert.equal(report.how.live, 1);
@@ -429,4 +422,140 @@ test("merge --probe asks Learn about the addresses the catalogs do not know and 
   });
   assert.equal(off.code, 0);
   assert.equal(calls, 0);
+});
+
+test("merge --probe reads the pages that the catalog has no text for, once in a run", async () => {
+  const w = proposed();
+  const users = "/entra/identity/users/unnamed"; // in the address list only
+  const file = `${w.prefix}.proposals.json`;
+  const answer = readJson(file);
+  answer.tasks[1].pages.push({ path: users, title: "Manage users" });
+  write(file, answer);
+  let reads = 0;
+  const probe = () =>
+    run(["merge", EXAM.code, "--probe"], w, {
+      loadPoolsImpl: async () => {
+        const all = worldPools();
+        all.pools.docPaths.add(users);
+        return all;
+      },
+      env: { PROBE_DELAY_MS: "0" },
+      wait: async () => {},
+      fetchImpl: async (url) => {
+        assert.equal(
+          url,
+          `https://learn.microsoft.com/en-us${users}?accept=text/markdown`,
+        );
+        reads++;
+        return {
+          ok: true,
+          status: 200,
+          headers: new Map(),
+          text: async () =>
+            "---\ntitle: Manage users | Microsoft Learn\ndescription: d\n---\n# Manage users\n\nHere you manage external users of a tenant.\n",
+        };
+      },
+    });
+  const { code, io } = await probe();
+  assert.equal(code, 0, io.err.join("\n"));
+  assert.match(
+    io.out.join("\n"),
+    /Reading 1 pages that the catalog has no text for/,
+  );
+  const outFile = join(w.tmp, "course-candidates", `${EXAM.code}.merged.json`);
+  assert.deepEqual(readJson(`${outFile}.report.json`).probe, {
+    toRead: 1,
+    read: 1,
+    readFailed: 0,
+  });
+  const added = readJson(outFile)
+    .tasks.find((t) => t.key === T1)
+    .candidates.find((c) => c.target.path === users);
+  assert.equal(added.source, "P5");
+  assert.equal(added.title, "Manage users");
+  assert.ok(added.excerpts.some((e) => /manage external users/.test(e.text)));
+  assert.equal((await probe()).code, 0);
+  assert.equal(reads, 1, "kept in the run");
+});
+
+test("--gaps asks only for the skills that a course has no page for, and merge leaves out what was decided", async () => {
+  const w = proposed({ answer: "none" });
+  const course = (picks) => ({
+    code: EXAM.code,
+    name: EXAM.name,
+    inputs: { guideHash: "guide-hash" },
+    rejected: [
+      { taskKey: T1, path: "/azure/virtual-network/manage-route-table" },
+    ],
+    domains: [
+      {
+        title: "Networking",
+        groups: [
+          {
+            title: "Configure virtual networks",
+            tasks: [
+              {
+                key: T0,
+                text: "Configure user-defined routes",
+                picks: [{ target: { kind: "docs", path: "/azure/x" } }],
+              },
+              { key: T1, text: "Manage external users", picks },
+            ],
+          },
+        ],
+      },
+    ],
+  });
+  const file = join(w.base, "course.json");
+  write(file, course([]));
+  const gaps = ["--gaps", "--course", file];
+  const made = await run(["prepare", EXAM.code, ...gaps], w);
+  assert.equal(made.code, 0, made.io.err.join("\n"));
+  const prefix = join(
+    w.answers,
+    `${EXAM.code}.gaps-01-configure-virtual-networks`,
+  );
+  const batch = readJson(`${prefix}.propose-batch.json`);
+  assert.deepEqual(batch.tasks, [{ key: T1, text: "Manage external users" }]);
+
+  write(`${prefix}.proposals.json`, {
+    schemaVersion: 1,
+    kind: "proposals",
+    batchId: batch.batchId,
+    tasks: [
+      {
+        task: T1,
+        pages: [
+          { path: "/azure/virtual-network/manage-route-table", title: "a" },
+          { path: "/azure/network-watcher/next-hop-overview", title: "b" },
+        ],
+      },
+    ],
+  });
+  const merged = await run(["merge", EXAM.code, ...gaps], w, mergeDeps);
+  assert.equal(merged.code, 0, merged.io.err.join("\n"));
+  const out = readJson(
+    join(w.tmp, "course-candidates", `${EXAM.code}.gaps.json`),
+  );
+  assert.equal(out.round, "gaps");
+  assert.deepEqual(
+    out.tasks.map((t) => [t.key, t.candidates.map((c) => c.target.path)]),
+    [[T1, ["/azure/network-watcher/next-hop-overview"]]],
+  );
+
+  write(file, course([{ target: { kind: "docs", path: "/azure/y" } }]));
+  const full = await run(["prepare", EXAM.code, ...gaps], w);
+  assert.equal(full.code, 0);
+  assert.match(full.io.out[0], /every skill has a page/);
+  for (const [argv, message] of [
+    [["prepare", EXAM.code, "--course", file], /add --gaps/],
+    [
+      ["merge", EXAM.code, "--gaps", "--candidates", "x"],
+      /--gaps takes its skills from a course/,
+    ],
+  ]) {
+    const { code, io } = await run(argv, w);
+    assert.equal(code, 2);
+    assert.match(io.err[0], message);
+  }
 });

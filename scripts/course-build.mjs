@@ -36,7 +36,7 @@ import {
 } from "./course-source.mjs";
 import { decisionsProblems } from "./lib/course-audience.mjs";
 import { buildCourse } from "./lib/course-build.mjs";
-import { eachPick } from "./lib/course-format.mjs";
+import { eachPick, isLearnKind } from "./lib/course-format.mjs";
 import {
   builtForVersion,
   versionRef,
@@ -233,12 +233,14 @@ export async function main(argv, deps = {}) {
       );
       return 2;
     }
+    // Learn's validator knows nothing of the pages of other sites
+    const onLearn = [...eachPick(result.course)].filter(({ pick }) =>
+      isLearnKind(pick.target.kind),
+    );
     const verdicts = await lookup([
-      ...new Set(
-        [...eachPick(result.course)].map(({ pick }) => pick.target.path),
-      ),
+      ...new Set(onLearn.map(({ pick }) => pick.target.path)),
     ]);
-    const stale = [...eachPick(result.course)].filter(
+    const stale = onLearn.filter(
       ({ pick }) =>
         currentFromVerdict(verdicts.get(pick.target.path)).ok === false,
     );
@@ -319,12 +321,10 @@ export async function main(argv, deps = {}) {
   );
   if (result.audit?.bareTasks.length) {
     log(
-      `audit warning: ${result.audit.bareTasks.length} bare task(s) have 0 picks and 0 overlaps (check for recall gaps or misrouted modules):`,
+      `${result.audit.bareTasks.length} bare task(s): they have no page and no pointer to one. Run the gap round for them (docs/course-search.md: course-search.mjs ${code} --gaps) and build again; course-publish.mjs refuses the course until it has looked at every one:`,
     );
-    for (const t of result.audit.bareTasks.slice(0, 10))
+    for (const t of result.audit.bareTasks)
       log(`  - ${t.group} > ${t.text} (${t.key})`);
-    if (result.audit.bareTasks.length > 10)
-      log(`  ... and ${result.audit.bareTasks.length - 10} more`);
   }
   if (result.audit?.heavyTasks.length) {
     log(

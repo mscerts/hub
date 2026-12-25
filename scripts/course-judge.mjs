@@ -5,12 +5,14 @@
  * files a person or an agent session gives to a model, and the answers are files they save back.
  *
  *   node scripts/course-judge.mjs prepare <CODE> [--candidates FILE] [--group TEXT] [--out DIR] [--max-candidates N]
- *                                  [--foundations-only]
- *       One batch per skill group of the candidates file (scripts/course-candidates.mjs), with the text a judge
- *       may quote: <prefix>.batch.json and <prefix>.judge.md (prompt) in DIR (default <tmp>/course-judge),
+ *                                  [--foundations-only] [--gaps]
+ *       One batch per skill group of the shortlist (scripts/course-candidates.mjs; <CODE>.merged.json when
+ *       course-propose.mjs merge or course-search.mjs added to it), with the text a judge may quote:
+ *       <prefix>.batch.json and <prefix>.judge.md (prompt) in DIR (default <tmp>/course-judge),
  *       where <prefix> is <CODE>.<nn>-<group>. A group with more than N candidates (default 150, so that a
  *       prompt stays within one session) is cut into parts <CODE>.<nn>-<group>-p<k>of<n>, each judged on its
- *       own; nothing is left out. Prints the size of each prompt (a rough token count).
+ *       own; nothing is left out. Prints the size of each prompt (a rough token count). --gaps judges the gap round
+ *       (docs/course-search.md): <CODE>.gaps.json, the skills that ended up without a page, as <CODE>.gaps-....
  *   node scripts/course-judge.mjs check <prefix>
  *       Validates <prefix>.judgments.json against the batch: every candidate judged once, a verdict, a reason, a
  *       relation for a supporting pick, and for every pick a quote that is really in the evidence. Exit 1 when
@@ -25,7 +27,6 @@ import {
   existsSync,
   mkdirSync,
   readdirSync,
-  readFileSync,
   statSync,
   writeFileSync,
 } from "node:fs";
@@ -34,6 +35,14 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadPools } from "./course-candidates.mjs";
 import { readGuides } from "./course-source.mjs";
+import {
+  batchName,
+  gapRoundName,
+  gapsFile,
+  judgeDir,
+  readJson,
+  shortlistFile,
+} from "./lib/course-run.mjs";
 import {
   applyReuseToBatches,
   buildBatches,
@@ -45,7 +54,7 @@ import {
 } from "./lib/course-judge.mjs";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
-const USAGE = `Usage: node scripts/course-judge.mjs prepare <CODE> [--candidates FILE] [--group TEXT] [--out DIR] [--run-dir DIR] [--max-candidates N] [--foundations-only] [--reuse DIR_OR_FILE] [--no-propagate-rejects]
+const USAGE = `Usage: node scripts/course-judge.mjs prepare <CODE> [--candidates FILE] [--group TEXT] [--out DIR] [--run-dir DIR] [--max-candidates N] [--foundations-only] [--gaps] [--reuse DIR_OR_FILE] [--no-propagate-rejects]
        node scripts/course-judge.mjs check <prefix>
        node scripts/course-judge.mjs merge <prefix> [--keep-unverified]`;
 
@@ -64,12 +73,14 @@ function parseArgs(argv) {
     maxCandidates: null,
     keepUnverified: false,
     foundationsOnly: false,
+    gaps: false,
   };
   const positional = [];
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--keep-unverified") options.keepUnverified = true;
     else if (arg === "--foundations-only") options.foundationsOnly = true;
+    else if (arg === "--gaps") options.gaps = true;
     else if (arg === "--no-propagate-rejects")
       options.noPropagateRejects = true;
     else if (arg === "--max-candidates") {
@@ -102,24 +113,10 @@ function parseArgs(argv) {
     );
   if (options.command === "prepare")
     options.subject = options.subject.toUpperCase();
+  if (options.gaps && options.foundationsOnly)
+    throw new Error("A gap round has no fundamentals to judge");
   return options;
 }
-
-const slug = (text) =>
-  String(text)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 60);
-
-const readJson = (file, what) => {
-  if (!existsSync(file)) throw new Error(`${what} not found: ${file}`);
-  try {
-    return JSON.parse(readFileSync(file, "utf8"));
-  } catch (e) {
-    throw new Error(`${what} is not valid JSON (${file}): ${e.message}`);
-  }
-};
 
 const write = (file, data) =>
   writeFileSync(
@@ -183,17 +180,17 @@ async function prepare(
   { env, log, error, fetchImpl, root, tmp, loadPoolsImpl },
 ) {
   const code = options.subject;
+  const where = { runDir: options.runDir, tmp };
   const candidatesFile =
     options.candidates ??
-    (options.runDir
-      ? join(options.runDir, "candidates", `${code}.candidates.json`)
-      : join(tmp, "course-candidates", `${code}.candidates.json`));
+    (options.gaps ? gapsFile(where, code) : shortlistFile(where, code));
   if (!existsSync(candidatesFile)) {
     error(
-      `No candidates file for ${code}: ${candidatesFile}. Run node scripts/course-candidates.mjs ${code} first.`,
+      `No candidates file for ${code}: ${candidatesFile}. Run node scripts/${options.gaps ? `course-search.mjs ${code} --gaps` : `course-candidates.mjs ${code}`} first.`,
     );
     return 2;
   }
+  log(`Judging the candidates of ${candidatesFile}`);
   const candidates = readJson(candidatesFile, "the candidates file");
   if (candidates.code !== code) {
     error(`${candidatesFile} is for ${candidates.code}, not ${code}.`);
@@ -207,7 +204,11 @@ async function prepare(
     error(`No stored study guide text for ${code}.`);
     return 2;
   }
-  if (candidates.inputs?.guideHash !== guide.hash)
+  // a gap round on a course of the site has no candidates file to compare with: its skills are the course's own
+  if (
+    candidates.inputs?.guideHash !== guide.hash &&
+    !(options.gaps && !candidates.inputs?.guideHash)
+  )
     log(
       `warning: the candidates were built from another study guide text than the stored one: run course-candidates again`,
     );
@@ -235,11 +236,25 @@ async function prepare(
       return 2;
     }
   }
-  const outDir =
-    options.out ??
-    (options.runDir
-      ? join(options.runDir, "judge")
-      : join(tmp, "course-judge"));
+  // a skill that the gap round found nothing new for has nothing to judge
+  if (options.gaps) {
+    batches = batches
+      .map((b) => ({
+        ...b,
+        tasks: b.tasks.filter((t) => t.candidates.length > 0),
+      }))
+      .filter((b) => b.tasks.length > 0);
+    if (batches.length === 0) {
+      log(
+        `${code}: the gap round found nothing new. There is nothing to judge.`,
+      );
+      return 0;
+    }
+  }
+  const outDir = options.out ?? judgeDir(where);
+  const round = options.gaps
+    ? `${gapRoundName(outDir, code, ".judged.json")}-`
+    : "";
   mkdirSync(outDir, { recursive: true });
 
   if (options.reuse) {
@@ -266,7 +281,7 @@ async function prepare(
     const applied = applyReuseToBatches(batches, reuseIndex);
     batches = applied.remainingBatches;
     if (applied.reusedJudged) {
-      const reusedFile = join(outDir, `${code}.00-reused.judged.json`);
+      const reusedFile = join(outDir, `${code}.${round}00-reused.judged.json`);
       write(reusedFile, applied.reusedJudged);
       log(
         `Reused ${applied.stats.reusedExact} cached + ${applied.stats.reusedPropagated} propagated out-of-scope verdicts (${applied.stats.remaining} remaining to judge) -> ${reusedFile}`,
@@ -277,7 +292,7 @@ async function prepare(
   batches.forEach((batch, i) => {
     const prefix = join(
       outDir,
-      `${code}.${String(i + 1).padStart(String(batches.length).length > 2 ? 3 : 2, "0")}-${slug(batch.group.title)}${batch.part ? `-p${batch.part.n}of${batch.part.of}` : ""}`,
+      `${code}.${round}${batchName(i, batches.length, batch.group.title)}${batch.part ? `-p${batch.part.n}of${batch.part.of}` : ""}`,
     );
     const prompt = judgePrompt(batch);
     write(`${prefix}.batch.json`, batch);

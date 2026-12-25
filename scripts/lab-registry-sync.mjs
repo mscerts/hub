@@ -29,10 +29,13 @@
  * Failsafes (extraction_failed, nothing written):
  *   - the catalog, the course list or an exam's page cannot be read, or the catalog lists fewer than MIN_MODULES
  *     modules, the course list fewer than MIN_COURSES courses;
- *   - more than MAX_GONE_PCT of the registry's pages vanish from the universe at once (the data changed shape).
- *     FORCE_BASELINE=1 accepts that;
+ *   - more than MAX_GONE_PCT of the registry's pages vanish from the universe at once (the data changed shape), counted
+ *     for the pages of the catalog and for the docs tutorials and quickstarts on their own. FORCE_BASELINE=1 accepts
+ *     that;
  *   - a corrupt registry.
- * A page that cannot be read is never evidence: more than MAX_PAGE_FAILURE_PCT failures stop the page reads (a
+ * Data that cannot be read is never evidence: without docs-catalog.json or module-links.json (a warning) every docs
+ * tutorial and quickstart keeps its entry and its decision, and the next run catches up.
+ * A page that cannot be read is no evidence either: more than MAX_PAGE_FAILURE_PCT failures stop the page reads (a
  * warning), the module stays unscanned and is tried again next run.
  *
  * Env overrides (defaults shown):
@@ -53,7 +56,7 @@
  *                              modules that have an entry; all: every module of the catalog, about 27,500 pages)
  *   PAGE_DELAY_MS       350
  *   MIN_MODULES         2000   MIN_COURSES 50   MAX_GONE_PCT 30   MAX_PAGE_FAILURE_PCT 25
- *   DOCS                1      (0: no docs tutorials and quickstarts, the docs catalog is not read)
+ *   DOCS                1      (0: the docs catalog is not read, its tutorials and quickstarts stay as they are)
  *   MAX_ROWS            60     (rows per table of the report)
  *   FORCE_BASELINE      (1 = accept a big drop of the universe silently)
  *   CREATE_ISSUES       0      (1 = create, comment on and close the running issue with the gh CLI)
@@ -460,15 +463,22 @@ async function runSync(
       throw new Failsafe(
         `the course list has ${courses?.length ?? 0} courses, fewer than MIN_COURSES (${cfg.minCourses}).`,
       );
+    const notes = [];
+    const docsUnread = (what, error) => {
+      warnLoud(
+        `${what} could not be read (${error.message}): tutorials and quickstarts are left as they are.`,
+        { title: ANNOTATION_TITLE },
+      );
+      notes.push(
+        `${what} could not be read this run, so tutorials and quickstarts stay as they were; the next run catches up.`,
+      );
+    };
     let docs = null;
     if (cfg.docs) {
       try {
         docs = await learnsyncFile("docs-catalog.json", cfg, fetchImpl);
       } catch (error) {
-        warnLoud(
-          `the docs catalog could not be read (${error.message}): tutorials and quickstarts are left as they are.`,
-          { title: ANNOTATION_TITLE },
-        );
+        docsUnread("The docs catalog (docs-catalog.json)", error);
       }
     }
 
@@ -485,13 +495,15 @@ async function runSync(
     const courseExams = examsByModule(codes, scopeOf);
     let moduleLinks = null;
     try {
-      moduleLinks = await learnsyncFile("module-links.json", cfg, fetchImpl);
+      const links = await learnsyncFile("module-links.json", cfg, fetchImpl);
+      if (!Array.isArray(links?.modules) || links.modules.length === 0)
+        throw new Error("it lists no module");
+      moduleLinks = links;
     } catch (error) {
-      warnLoud(
-        `module-links.json could not be read (${error.message}): the docs families of the exam courses are left out.`,
-        { title: ANNOTATION_TITLE },
-      );
+      docsUnread("The link list of the modules (module-links.json)", error);
     }
+    // Without either file the universe lacks docs pages that Learn still has.
+    const docsKnown = docs !== null && moduleLinks !== null;
     const families = new Set([
       ...contentFamilies,
       ...familiesFromModuleLinks(moduleLinks, courseExams.keys()),
@@ -501,20 +513,27 @@ async function runSync(
       `universe: ${universe.entries.size} pages (${JSON.stringify(universe.stats)}), ${universe.modules.length} modules, ${courseExams.size} modules in an exam course`,
     );
 
-    // 5. failsafe against a shrinking universe
-    const before = previous.entries.filter(
-      (e) =>
-        e.state !== "retiring" && e.kind !== "docs" && e.why !== "demo link",
-    );
-    const missing = before.filter((e) => !universe.entries.has(e.key));
-    if (
-      !cfg.forceBaseline &&
-      before.length >= 50 &&
-      missing.length / before.length > cfg.maxGonePct / 100
-    )
-      throw new Failsafe(
-        `${missing.length} of ${before.length} hands-on pages vanished from the universe at once (more than ${cfg.maxGonePct} percent): the data probably changed shape. Run again with FORCE_BASELINE=1 if the change is real.`,
+    // 5. failsafe against a shrinking universe. The docs pages come from a file of their own, so they are counted on
+    // their own: their loss must not hide behind the units of the catalog.
+    const groups = [
+      ["hands-on pages", (e) => e.kind !== "docs" && e.why !== "demo link"],
+    ];
+    if (docsKnown)
+      groups.push(["tutorials and quickstarts", (e) => e.kind === "docs"]);
+    for (const [what, belongs] of groups) {
+      const before = previous.entries.filter(
+        (e) => e.state !== "retiring" && belongs(e),
       );
+      const missing = before.filter((e) => !universe.entries.has(e.key));
+      if (
+        !cfg.forceBaseline &&
+        before.length >= 50 &&
+        missing.length / before.length > cfg.maxGonePct / 100
+      )
+        throw new Failsafe(
+          `${missing.length} of ${before.length} ${what} vanished from the universe at once (more than ${cfg.maxGonePct} percent): the data probably changed shape. Run again with FORCE_BASELINE=1 if the change is real.`,
+        );
+    }
 
     // 6. the page reads
     let reads = {
@@ -554,6 +573,7 @@ async function runSync(
       pageExams,
       demoUnits: reads.demoUnits,
       scanned: reads.scanned,
+      docsKnown,
       today: cfg.today,
     });
     const check = checkLabPages({
@@ -562,7 +582,6 @@ async function runSync(
       hasLabPage: (exam) => pageExams.has(exam),
     });
     const work = worklist(registry, pageExams);
-    const notes = [];
     const age = Math.floor(
       (Date.parse(cfg.today) - Date.parse(catalog.lastChecked ?? "")) /
         86400000,

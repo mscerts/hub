@@ -1,0 +1,91 @@
+{
+ "_about": "Real answers of the two search services (Microsoft Learn's MCP server and GitHub Docs' search API), read on 2026-12-25 and shortened",
+ "learn": {
+  "initialize": "event: message\ndata: {\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"logging\":{},\"prompts\":{},\"resources\":{},\"tools\":{}},\"serverInfo\":{\"name\":\"Microsoft Learn MCP Server\",\"version\":\"1.0.0\"}},\"id\":1,\"jsonrpc\":\"2.0\"}\n\n",
+  "tools/list": "event: message\ndata: {\"result\":{\"tools\":[{\"name\":\"microsoft_docs_search\",\"title\":\"Microsoft Docs Search\",\"description\":\"Search official Microsoft/Azure documentation to find the most relevant and trustworthy co\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":null}},{\"name\":\"microsoft_docs_fetch\",\"title\":\"Microsoft Docs Fetch\",\"description\":\"Fetch and convert a Microsoft Learn documentation webpage to markdown format. This tool re\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"url\":{\"type\":\"string\"}},\"required\":[\"url\"]}},{\"name\":\"microsoft_code_sample_search\",\"title\":\"Microsoft Code Sample Search\",\"description\":\"Search for code snippets and examples in official Microsoft Learn documentation. This tool\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"language\":{\"type\":\"string\"}},\"required\":[\"query\"]}}]},\"id\":2,\"jsonrpc\":\"2.0\"}\n\n",
+  "tools/call": "event: message\ndata: {\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"results\\\": [{\\\"title\\\": \\\"Set up Audio Conferencing for Microsoft Teams\\\", \\\"content\\\": \\\"# Set up Audio Conferencing for Microsoft Teams\\\\n## Step 5: Set the default and alternate languages for a conferencing bridge\\\\nNext, you want to [Set auto attendant languages for Audio Conferencing in Microsoft Teams](https://learn.microsoft.com/microsoftteams/set-auto-attendant-languages-for-audio-conferencing-in-teams) that the conferencing auto attendant uses to greet callers when they dial in to a phone number for Audio Conferencing.\\\\n**Using the Microsoft Teams admin center**:\\\\n1. From the Home, go to **Meetings** > **Conference bridges**.\\\\n2. Select the conferencing bridge phone number, select **Edit**, and then choose the default language.\\\\n## Step 6: Set your conferencing bridge settings\\\\nA\\\", \\\"contentUrl\\\": \\\"https://learn.microsoft.com/microsoftteams/set-up-audio-conferencing-in-teams#step-5-set-the-default-and-alternate-languages-for-a-conferencing-bridge\\\"}, {\\\"title\\\": \\\"Manage the Audio Conferencing settings for your organization in Microsoft Teams\\\", \\\"content\\\": \\\"# Manage the Audio Conferencing settings for your organization in Microsoft Teams\\\\n## Choose Audio Conferencing bridge settings\\\\n### Set the meeting experience when callers join a meeting using the Microsoft Teams admin center\\\\n1. In the navigation pane, go to **Meetings** > **Conference Bridges**.\\\\n2. Select **Bridge settings**.\\\\n3. In the **Bridge settings** pane, toggle **Meeting entry and exit notifications** on or off.\\\\n This setting is on by default. If you turn off this option, users who already joined the meeting by default aren't notified when someone enters or leaves the meeting.\\\\n4. Under **Entry/exit announcement type**, choose either **Tones** or **Names or phone numbers**.\\\\n If you cho\\\", \\\"contentUrl\\\": \\\"https://learn.microsoft.com/microsoftteams/manage-the-audio-conferencing-settings-for-my-organization-in-teams#choose-audio-conferencing-bridge-settings\\\"}, {\\\"title\\\": \\\"Set-CsOnlineDialInConferencingBridge-Syntax\\\", \\\"content\\\": \\\"# Set-CsOnlineDialInConferencingBridge\\\\r\\\\n\\\\r\\\\n- Module:\\\\r\\\\n    - [MicrosoftTeams PowerShell module](https://learn.microsoft.com/powershell/module/microsoftteams/?view=teams-ps)\\\\r\\\\n\\\\r\\\\nUse the `Set-CsOnlineDialInConferencingBridge` cmdlet to modify the settings of a Microsoft audio conferencing bridge.\\\\r\\\\n\\\\r\\\\n## Syntax\\\\r\\\\n\\\\r\\\", \\\"contentUrl\\\": \\\"https://learn.microsoft.com/powershell/module/microsoftteams/set-csonlinedialinconferencingbridge?view=teams-ps\\\"}, {\\\"title\\\": \\\"Set-CsOnlineDialInConferencingBridge-Syntax\\\", \\\"content\\\": \\\"# Set-CsOnlineDialInConferencingBridge\\\\r\\\\n\\\\r\\\\n- Module:\\\\r\\\\n    - [MicrosoftTeams PowerShell module](https://learn.microsoft.com/powershell/module/microsoftteams/?view=teams-ps)\\\\r\\\\n\\\\r\\\\nUse the `Set-CsOnlineDialInConferencingBridge` cmdlet to modify the settings of a Microsoft audio conferencing bridge.\\\\r\\\\n\\\\r\\\\n## Syntax\\\\r\\\\n\\\\r\\\", \\\"contentUrl\\\": \\\"https://learn.microsoft.com/powershell/module/microsoftteams/set-csonlinedialinconferencingbridge?view=teams-ps\\\"}, {\\\"title\\\": \\\"Teams settings and policies reference\\\", \\\"content\\\": \\\"# Teams settings and policies reference\\\\n## Meetings\\\\n### Conference bridges\\\\n**Navigation:** Teams admin center > Meetings > Conference bridges\\\\nConference bridges let people dial into meetings using a phone. You can use the default settings for a conference bridge or change the phone numbers (toll and toll-free) and other settings such as the PIN or entry/exit announcement types.\\\\n[![Screenshot of Teams conference bridges policies in the Teams admin center.](https://learn.microsoft.com/microsoftteams/media/bridge-settings-tac.png)](media/bridge-settings-tac-expand.png#lightbox)\\\\n| Setting | Default | Description| \\\\n|  --- | --- | ---  |\\\\n| Meeting entry and exit notifications | On | When **On**, u\\\", \\\"contentUrl\\\": \\\"https://learn.microsoft.com/microsoftteams/settings-policies-reference#meetings\\\"}]}\"}]},\"id\":3,\"jsonrpc\":\"2.0\"}\n\n",
+  "unknown tool": "event: message\ndata: {\"error\":{\"code\":-32602,\"message\":\"Unknown tool: \\u0027no_such_tool\\u0027\"},\"id\":4,\"jsonrpc\":\"2.0\"}\n\n"
+ },
+ "github": {
+  "free-pro-team": {
+   "meta": {
+    "found": {
+     "value": 1441,
+     "relation": "eq"
+    },
+    "took": {
+     "query_msec": 7,
+     "total_msec": 37
+    },
+    "page": 1,
+    "size": 3
+   },
+   "hits": [
+    {
+     "id": "/en/copilot/concepts/enterprise/about-enterprise-accounts-for-copilot-business",
+     "url": "/en/copilot/concepts/enterprise/about-enterprise-accounts-for-copilot-business",
+     "title": "About enterprise accounts for Copilot Business",
+     "breadcrumbs": "GitHub Copilot / Concepts / Enterprise",
+     "intro": "An enterprise account lets you manage only Copilot Business licenses, without consuming GitHub Enterprise Cloud licenses.",
+     "headings": "How can my enterprise use GitHub Copilot only?\nHow will I manage access for users?\nGetting started"
+    },
+    {
+     "id": "/en/code-security/how-tos/find-and-fix-code-vulnerabilities/manage-your-configuration/configure-larger-runners",
+     "url": "/en/code-security/how-tos/find-and-fix-code-vulnerabilities/manage-your-configuration/configure-larger-runners",
+     "title": "Configuring larger runners for default setup",
+     "breadcrumbs": "Security and code quality / How-tos / Find and fix code vulnerabilities / Manage your configuration",
+     "intro": "Run code scanning default setup more quickly on bigger codebases using larger runners.",
+     "headings": "Provisioning organization-level larger runners for default setup\nExtra steps for Swift analysis"
+    },
+    {
+     "id": "/en/actions/how-tos/deploy/deploy-to-third-party-platforms/sign-xcode-applications",
+     "url": "/en/actions/how-tos/deploy/deploy-to-third-party-platforms/sign-xcode-applications",
+     "title": "Installing an Apple certificate on macOS runners for Xcode development",
+     "breadcrumbs": "GitHub Actions / How-tos / Deploy / Deploy to third-party platforms",
+     "intro": "Learn how to sign Xcode apps within a continuous integration (CI) workflow by installing an Apple code signing certificate on GitHub Actions runners.",
+     "headings": "Creating secrets for your certificate and provisioning profile\nAdd a step to your workflow\nRequired clean-up on self-hosted runners"
+    }
+   ]
+  },
+  "enterprise-cloud@latest": {
+   "meta": {
+    "found": {
+     "value": 1620,
+     "relation": "eq"
+    },
+    "took": {
+     "query_msec": 10,
+     "total_msec": 38
+    },
+    "page": 1,
+    "size": 3
+   },
+   "hits": [
+    {
+     "id": "/en/enterprise-cloud@latest/admin/managing-iam/provisioning-user-accounts-with-scim/configuring-scim-provisioning-for-users",
+     "url": "/en/enterprise-cloud@latest/admin/managing-iam/provisioning-user-accounts-with-scim/configuring-scim-provisioning-for-users",
+     "title": "Configuring SCIM provisioning for Enterprise Managed Users",
+     "breadcrumbs": "Enterprise administrators / Identity and access management / Provision managed user accounts",
+     "intro": "You can manage the lifecycle of your enterprise's user accounts from your identity provider (IdP) using System for Cross-domain Identity Management (SCIM).",
+     "headings": "About user lifecycle management with SCIM\nConfiguring user provisioning for Enterprise Managed Users\nAssigning users and groups"
+    },
+    {
+     "id": "/en/enterprise-cloud@latest/admin/managing-iam/provisioning-user-accounts-with-scim/configuring-scim-provisioning-with-okta",
+     "url": "/en/enterprise-cloud@latest/admin/managing-iam/provisioning-user-accounts-with-scim/configuring-scim-provisioning-with-okta",
+     "title": "Configuring SCIM provisioning with Okta",
+     "breadcrumbs": "Enterprise administrators / Identity and access management / Provision managed user accounts",
+     "intro": "Learn how to configure Okta to communicate with your enterprise on GitHub.com or GHE.com.",
+     "headings": "About provisioning with Okta\nSupported features\nConfiguring SCIM\nHow do I assign users and groups?"
+    },
+    {
+     "id": "/en/enterprise-cloud@latest/admin/managing-iam/provisioning-user-accounts-with-scim/provisioning-users-and-groups-with-scim-using-the-rest-api",
+     "url": "/en/enterprise-cloud@latest/admin/managing-iam/provisioning-user-accounts-with-scim/provisioning-users-and-groups-with-scim-using-the-rest-api",
+     "title": "Provisioning users and groups with SCIM using the REST API",
+     "breadcrumbs": "Enterprise administrators / Identity and access management / Provision managed user accounts",
+     "intro": "Manage the lifecycle of user accounts from your identity provider using GitHub's REST API for System for Cross-domain Identity Management (SCIM).",
+     "headings": "About IAM for Enterprise Managed Users\nBest practices for SCIM provisioning with GitHub's REST API\nProvisioning users with the REST API\nSoft-deprovisioning users with the REST API"
+    }
+   ]
+  }
+ }
+}

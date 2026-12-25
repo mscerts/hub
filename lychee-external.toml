@@ -27,8 +27,12 @@ exclude = ['^https?://']
 include = [
   # --- code and lab repositories --------------------------------------------
   # owner/repo links only. A bare github.com/<name>/ page is skipped on purpose:
-  # every exam page carries a github.com/copilot/?prompt=... share button.
-  '^https?://(www\.)?github\.com/[^/?#]+/[^/?#]+',
+  # every exam page carries a github.com/copilot/?prompt=... share button. So is
+  # owner/repo/edit/..., the "edit this page" link of every docs page (222 on 2026-12-25):
+  # GitHub answers it with its sign-in page whether the file exists or not, and the requests
+  # cost the lab repositories their share of the rate limit. An `include` match wins over every
+  # exclude and the patterns have no "not followed by": hence the spelled-out end.
+  '^https?://(www\.)?github\.com/[^/?#]+/[^/?#]+(/?([?#].*)?$|/([^e]|e[^d]|ed[^i]|edi[^t]|edit[^/]))',
   '^https?://raw\.githubusercontent\.com/',
   '^https?://microsoftlearning\.github\.io/',
   '^https?://microsoft\.github\.io/',
@@ -81,11 +85,12 @@ include = [
 # must cost one timeout and no more: 15 s (it was 155 s with a timeout of 30 and 3 retries
 # waiting 5, 10 and 20 s). A host whose links all stay silent takes ceil(links / lanes) x 15 s,
 # the lanes being host_concurrency or the concurrency of its [hosts."..."] table below, and the
-# hosts run side by side (links counted in the built site on 2026-10-14 with
+# hosts run side by side (links counted in the built site on 2026-12-25 with
 # `node scripts/link-failures.mjs list`):
-#   microsoftlearning.github.io   338 links, 4 lanes   85 x 15 s   about 21 min
-#   github.com                    111 links, 2 lanes   56 x 15 s   about 14 min
-#   www.youtube.com                87 links, 2 lanes   44 x 15 s   about 11 min
+#   microsoftlearning.github.io   335 links, 4 lanes   84 x 15 s   about 21 min
+#   github.com                    159 links, 2 lanes   80 x 15 s   about 20 min
+#   www.youtube.com               148 links, 2 lanes   74 x 15 s   about 19 min
+#   docs.github.com               178 links, 4 lanes   45 x 15 s   about 11 min
 no_progress = true
 # lychee lists the chain of every redirect in its JSON report (`redirect_map`) only when it runs
 # verbose: the redirect check of scripts/link-failures.mjs reads it, an empty `redirect_map` means
