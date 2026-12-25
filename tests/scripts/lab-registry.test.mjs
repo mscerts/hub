@@ -814,6 +814,78 @@ test("a page Learn stops listing is retiring while a lab page links it, dropped 
   assert.equal(back.changes.back.length, 1);
 });
 
+test("a tutorial stays with its decision while the docs data could not be read; a unit that is gone still counts", () => {
+  const docs = (key, extra) =>
+    entry(key, { kind: "docs", why: "tutorial", ...extra });
+  const decided = [
+    docs("/azure/storage/tutorial-active", {
+      exams: { "AZ-104": "judged" },
+      state: "active",
+    }),
+    docs("/azure/storage/tutorial-gone", {
+      exams: { "AZ-104": "judged" },
+      state: "retiring",
+      goneSince: "2026-10-14",
+    }),
+    docs("/azure/storage/tutorial-no-exam", { state: "no-exam", note: "kept" }),
+    docs("/azure/storage/tutorial-not-hands-on", { state: "excluded" }),
+    docs("/azure/storage/tutorial-waiting", { state: "new" }),
+  ];
+  const previous = {
+    ...emptyRegistry(),
+    entries: [
+      ...decided,
+      entry("/training/modules/gone/exercise-old", {
+        exams: { "AZ-104": "course" },
+        state: "active",
+      }),
+    ],
+  };
+  const pageExams = new Map([
+    [
+      "AZ-104",
+      cardIndex([
+        "/azure/storage/tutorial-active",
+        "/azure/storage/tutorial-gone",
+        "/training/modules/gone/2-exercise-old",
+      ]),
+    ],
+  ]);
+  const sync = (docsKnown) =>
+    syncRegistry({
+      previous,
+      universe: universeOf(),
+      pageExams,
+      docsKnown,
+      today: "2026-10-21",
+    });
+  const kept = sync(false);
+  assert.deepEqual(
+    kept.registry.entries.filter((e) => e.kind === "docs"),
+    decided,
+    "every tutorial as it was",
+  );
+  assert.deepEqual(
+    kept.changes.retiring.map((e) => e.key),
+    ["/training/modules/gone/exercise-old"],
+    "the catalog was read, so a unit it no longer lists is gone",
+  );
+  assert.deepEqual(kept.changes.dropped, []);
+
+  // The same list with the docs data at hand: now their absence means something.
+  const known = sync(true);
+  assert.deepEqual(
+    known.registry.entries
+      .filter((e) => e.kind === "docs")
+      .map((e) => [e.key, e.state]),
+    [
+      ["/azure/storage/tutorial-active", "retiring"],
+      ["/azure/storage/tutorial-gone", "retiring"],
+    ],
+  );
+  assert.equal(known.changes.dropped.length, 3);
+});
+
 test("a unit found by its page is an entry; it stays while the unit is listed and goes when a re-read no longer finds the link", () => {
   const universe = universeOf();
   const found = new Map([
@@ -1449,6 +1521,99 @@ test("failsafes: a catalog or course list that is too small, a mass vanishing, a
   });
   assert.equal(result.extractionFailed, true);
   assert.match(corrupt.read("error.md"), /not valid JSON/);
+});
+
+test("a docs catalog or a link list that cannot be read costs no decision: the registry stays as it is and no issue is touched", async () => {
+  for (const [file, broken] of [
+    ["docs-catalog.json", null],
+    ["docs-catalog.json", '[{"title":"Tutorial: Filt'],
+    ["module-links.json", null],
+    ["module-links.json", '{"modules":[]}'],
+  ]) {
+    const w = await world();
+    await run(loadConfig(w.env), {
+      fetchImpl: fakeLearn().impl,
+      gh: memoryGh().gh,
+    });
+    // The maintainer decided about the tutorial, which only a link of the exam course brings in.
+    const registry = parseRegistry(w.read("lab-registry.json"));
+    const tutorial = registry.entries.find(
+      (e) => e.key === "/azure/virtual-network/tutorial-filter",
+    );
+    tutorial.state = "no-exam";
+    tutorial.note = "checked by hand";
+    writeFileSync(w.registryFile, serializeRegistry(registry));
+    await run(loadConfig(w.env), {
+      fetchImpl: fakeLearn().impl,
+      gh: memoryGh().gh,
+    });
+    const before = w.read("lab-registry.json");
+    assert.match(before, /checked by hand/);
+
+    const path = join(w.base, "learnsync", file);
+    if (broken === null) await rm(path);
+    else writeFileSync(path, broken);
+    const github = memoryGh();
+    const result = await run(loadConfig({ ...w.env, TODAY: "2026-10-28" }), {
+      fetchImpl: fakeLearn().impl,
+      gh: github.gh,
+    });
+    const label = `${file} ${broken ?? "missing"}`;
+    assert.equal(result.extractionFailed, false, label);
+    assert.equal(result.baselineUpdated, false, label);
+    assert.equal(w.read("lab-registry.json"), before, label);
+    assert.deepEqual(github.calls, [], label);
+    // The report says what this run could not see.
+    const check = await run(loadConfig(w.env), {
+      fetchImpl: fakeLearn().impl,
+      gh: memoryGh().gh,
+      checkOnly: true,
+    });
+    assert.match(check.report, /stay as they were/, label);
+  }
+});
+
+test("failsafe: tutorials that vanish at once from docs data that was read stop the run, however many units are fine", async () => {
+  const docs = Array.from({ length: 60 }, (_, i) =>
+    entry(`/azure/virtual-network/tutorial-${i}`, {
+      kind: "docs",
+      why: "tutorial",
+      state: "no-exam",
+    }),
+  );
+  const units = Array.from({ length: 400 }, (_, i) => [
+    `Exercise - Step ${i}`,
+    `${i + 1}-exercise-step-${i}`,
+  ]);
+  const catalog = {
+    ...CATALOG,
+    modules: [...CATALOG.modules, mod("many", "Many", units)],
+  };
+  const known = units.map((_, i) =>
+    entry(`/training/modules/many/exercise-step-${i}`, { state: "no-exam" }),
+  );
+  const registryText = serializeRegistry({
+    ...emptyRegistry(),
+    entries: [...docs, ...known],
+  });
+  const w = await world({ registry: registryText, catalog });
+  const settings = { ...w.env, MAX_PAGE_READS: "0" };
+  let result = await run(loadConfig(settings), {
+    fetchImpl: fakeLearn().impl,
+    gh: memoryGh().gh,
+  });
+  assert.equal(result.extractionFailed, true);
+  assert.match(
+    w.read("error.md"),
+    /60 of 60 tutorials and quickstarts vanished/,
+  );
+  assert.equal(w.read("lab-registry.json"), registryText, "untouched");
+  result = await run(loadConfig({ ...settings, FORCE_BASELINE: "1" }), {
+    fetchImpl: fakeLearn().impl,
+    gh: memoryGh().gh,
+  });
+  assert.equal(result.extractionFailed, false);
+  assert.ok(!/tutorial-59/.test(w.read("lab-registry.json")));
 });
 
 test("a unit page that cannot be read is no evidence: the module stays unscanned and nothing is invented", async () => {

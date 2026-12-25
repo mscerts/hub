@@ -63,10 +63,10 @@ One issue, `Lab registry: hands-on pages need attention` (label `enhancement`), 
 
 - the catalog or the course list cannot be read, or lists fewer than `MIN_MODULES` (2000) modules / `MIN_COURSES` (50) courses;
 - a hub exam page cannot be found (the folder layout changed);
-- more than `MAX_GONE_PCT` (30) percent of the registry's pages vanish from the universe at once (the data changed shape). `force_baseline` accepts that;
+- more than `MAX_GONE_PCT` (30) percent of the registry's pages vanish from the universe at once (the data changed shape), counted on their own for the pages of the catalog and for the docs tutorials and quickstarts, which come from another file. `force_baseline` accepts that;
 - a corrupt registry.
 
-Not a failure, a warning and a note in the report: the docs catalog cannot be read (tutorials and quickstarts stay as they are), the unit page reads stop because more than `MAX_PAGE_FAILURE_PCT` (25) percent failed (Learn unreachable or blocking), the learnsync catalog is more than 21 days old, modules still wait for their pages to be read.
+Not a failure, a warning and a note in the report: `docs-catalog.json` or `module-links.json` cannot be read (every tutorial and quickstart keeps its entry with the decision in it, whether the hub links it or not, and the next run catches up: missing data is no evidence that Learn removed a page), the unit page reads stop because more than `MAX_PAGE_FAILURE_PCT` (25) percent failed (Learn unreachable or blocking), the learnsync catalog is more than 21 days old, modules still wait for their pages to be read.
 
 ## Running it locally
 

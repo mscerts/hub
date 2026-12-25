@@ -511,6 +511,8 @@ export const stateFromExams = (entry) =>
  *   pageExams      Map exam -> cardIndex of its lab page
  *   demoUnits      Map unitKey -> { hosts, path, title, module } found by reading pages this run
  *   scanned        Map modulePath -> unitSig of the modules whose pages were read this run
+ *   docsKnown      false when the data behind the docs pages could not be read this run: a tutorial or quickstart that
+ *                  is not in the universe then keeps its entry, because its absence says nothing
  *   today          YYYY-MM-DD
  * Returns { registry, changes }; changes lists what happened this run:
  *   added[]     entries that did not exist     mapped[]  { key, exam, origin } links made
@@ -524,6 +526,7 @@ export function syncRegistry({
   pageExams = new Map(),
   demoUnits = new Map(),
   scanned = new Map(),
+  docsKnown = true,
   today,
 }) {
   const changes = {
@@ -601,6 +604,13 @@ export function syncRegistry({
     ) {
       const entry = { ...old, exams: { ...(old.exams ?? {}) } };
       finish(entry, mod, courseExams, pageExams, changes);
+      next.set(key, entry);
+      continue;
+    }
+    if (old.kind === "docs" && !docsKnown) {
+      const entry = { ...old, exams: { ...(old.exams ?? {}) } };
+      if (old.state !== "retiring")
+        finish(entry, null, courseExams, pageExams, changes);
       next.set(key, entry);
       continue;
     }
