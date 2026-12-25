@@ -109,6 +109,25 @@ function tipAndNoteProblems(data) {
   return problems;
 }
 
+// Microsoft lets nobody in these countries take a beta exam ("About beta
+// Certification exams"), so every beta page has to say it in its beta tip.
+const EXCLUDED_COUNTRIES = ["China", "India", "Pakistan", "Türkiye"];
+
+function countryProblems(data) {
+  return betaExams(data).flatMap(({ area, code }) => {
+    const text = data.pages.get(`${area}/${code}`);
+    if (text === undefined || !inspectBetaNote(text).hasTip) return [];
+    const missing = EXCLUDED_COUNTRIES.filter(
+      (country) => !text.includes(country),
+    );
+    return missing.length === 0
+      ? []
+      : [
+          `${code}: the beta tip in ${pageFile(area, code)} does not say that people in ${missing.join(", ")} can't take beta exams: use the standard beta text (BETA_TIP in scripts/new-exam.mjs)`,
+        ];
+  });
+}
+
 function trackerProblems(data) {
   const problems = [];
   for (const { area, code } of betaExams(data)) {
@@ -214,6 +233,8 @@ const rules = {
   "every BETA exam has an exam page": pageProblems,
   "every BETA exam page has the beta tip and exactly one note right after it":
     tipAndNoteProblems,
+  "every BETA exam page names the countries whose candidates can't take beta exams":
+    countryProblems,
   "every BETA exam is tracked in beta-exams.json with a valid betaStart and announcement":
     trackerProblems,
   "the note of every BETA exam agrees with its entry in beta-exams.json":
@@ -277,7 +298,7 @@ const START = "2026-10-14";
 const ANNOUNCEMENT =
   "https://techcommunity.microsoft.com/blog/skills-hub-blog/new-exam/123?WT.mc_id=studentamb_165290";
 const TIP =
-  ":::tip\nThis is a beta exam. The content is still being developed and there are not many resources available yet. We will update this page as we find more resources and as the exam content is finalized.\n\nIf you have any resources that you would like to recommend, please let us know and we will add them.\n:::";
+  ":::tip\nThis is a beta exam. The content is still being developed and there are not many resources available yet. We will update this page as we find more resources and as the exam content is finalized.\n\nIf you are in China, India, Pakistan or Türkiye, you [can't take beta exams](https://learn.microsoft.com/credentials/support/about-beta-exams?WT.mc_id=studentamb_165290). You can take this exam as soon as it is generally available.\n\nIf you have any resources that you would like to recommend, please let us know and we will add them.\n:::";
 const page = (...blocks) =>
   `---\ntitle: AB-999 Study Materials\n---\nimport { Card } from '@components/docs';\n\n${blocks.join("\n\n")}\n\n<Card title="Get Started" icon="star">\n</Card>\n`;
 const noteFor = (announcement, expects) =>
@@ -369,6 +390,20 @@ test("a BETA page without the tip, without a note or with two notes is named", (
   );
   assert.deepEqual(problemsOf(two), [
     'AB-999: src/content/docs/aibusiness/AB-999.mdx has 2 ":::note" boxes right after the beta tip: keep exactly one, the beta timeline (node scripts/beta-note.mjs --code AB-999 writes the note for the entry in src/data_files/beta-exams.json)',
+  ]);
+});
+
+test("a BETA page that does not name an excluded country is named, with the country", () => {
+  const data = world();
+  data.pages.set(
+    "aibusiness/AB-999",
+    page(
+      TIP.replace("China, India, Pakistan or Türkiye", "China or Pakistan"),
+      noteFor("pending"),
+    ),
+  );
+  assert.deepEqual(problemsOf(data), [
+    "AB-999: the beta tip in src/content/docs/aibusiness/AB-999.mdx does not say that people in India, Türkiye can't take beta exams: use the standard beta text (BETA_TIP in scripts/new-exam.mjs)",
   ]);
 });
 
