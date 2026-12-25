@@ -40,6 +40,7 @@ import {
   summarise,
   versionState,
 } from "../../src/utils/guide-changes/state.mjs";
+import { keptElsewhere } from "../../src/utils/guide-changes/notes.mjs";
 import {
   taskFingerprint,
   taskTuples,
@@ -666,6 +667,77 @@ test("a version that the page went back to is named when it is one we had seen b
     plain(tab(page, "Changes").note),
     /It is the version we first saw on October 15, 2026\./,
   );
+});
+
+test("a version that Microsoft still has at another address is linked while its page shows the older guide", () => {
+  const versions = [
+    [null, domains(), "2026-10-15"],
+    ["2026-10-07", REWEIGHED(), "2026-10-16"],
+    [null, domains(), "2026-11-02"],
+  ];
+  const ai200 = (...more) => ({
+    ...historyOf(...versions, ...more),
+    code: "AI-200",
+  });
+  const link =
+    '<a href="https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-200?WT.mc_id=studentamb_165290" target="_blank" rel="noopener noreferrer">another address</a>';
+  const page = buildChangePage(ai200(), { now: at("2026-12-26") });
+  const { note } = tab(page, "Changes");
+  assert.match(
+    plain(note),
+    /On December 25, 2026 Microsoft still had the version of October 7, 2026 at another address ?\. Microsoft's page has shown an older study guide by mistake before/,
+  );
+  assert.ok(note.includes(link), note);
+  assert.ok(tab(page, "History").html.includes(link));
+
+  // another exam in the same state has no such address
+  const other = buildChangePage(historyOf(...versions), {
+    now: at("2026-12-26"),
+  });
+  assert.doesNotMatch(tab(other, "Changes").note, /another address/);
+
+  // once Microsoft's page has the newer guide again, or one that follows it, nothing is said about it
+  for (const next of [
+    ["2026-10-07", REWEIGHED(), "2027-01-05"],
+    [
+      "2027-01-04",
+      domains((d) => {
+        d[0].weight = "40–45%";
+        d[1].groups[0].tasks.push("Process intercompany invoices");
+      }),
+      "2027-01-05",
+    ],
+  ]) {
+    const later = buildChangePage(ai200(next), { now: at("2027-01-10") });
+    assert.doesNotMatch(tab(later, "Changes").note, /another address/);
+  }
+});
+
+test("every version said to be at another address is one we recorded, at a study guide address", () => {
+  for (const [code, kept] of keptElsewhere) {
+    const history = JSON.parse(
+      readFileSync(
+        new URL(
+          `../../src/data_files/study-guide-history/${code}.json`,
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    assert.ok(
+      history.versions.some((v) => v.asOf === kept.asOf),
+      `${code} has a version dated ${kept.asOf}`,
+    );
+    assert.match(
+      kept.url,
+      /^https:\/\/learn\.microsoft\.com\/credentials\/certifications\/resources\/study-guides\/[a-z]{2}-\d{3}\?WT\.mc_id=studentamb_165290$/,
+    );
+    assert.ok(
+      !kept.url.includes(`/${code.toLowerCase()}?`),
+      `${code}: the exam's own address is no other address`,
+    );
+    assert.match(kept.checked, /^\d{4}-\d{2}-\d{2}$/);
+  }
 });
 
 test("an older guide that the page showed for a while, and then the same version again, changed nothing", () => {

@@ -24,7 +24,7 @@ import {
   versionState,
 } from "./state.mjs";
 import { applyTaskReview } from "./task-review.mjs";
-import { guideChangeNoteFor } from "./notes.mjs";
+import { guideChangeNoteFor, keptElsewhereFor } from "./notes.mjs";
 
 export const esc = (text) =>
   String(text)
@@ -503,10 +503,11 @@ function changeBody(diff, kind, { upcomingOn = null } = {}) {
 // ---------------------------------------------------------------------------
 
 /**
- * What Microsoft's page went back to when `v` took the place of the newer version `from`, while nothing newer has
- * followed yet: `title` for the bold part of a note ("Microsoft's page went back to ..."), `text` for the rest.
+ * What Microsoft's page of the exam `code` went back to when `v` took the place of the newer version `from`, while
+ * nothing newer has followed yet: `title` for the bold part of a note ("Microsoft's page went back to ..."), `text`
+ * for the rest.
  */
-function stepBackText(versions, v, from) {
+function stepBackText(code, versions, v, from) {
   const same = versions.find(
     (x) =>
       x !== v &&
@@ -514,11 +515,12 @@ function stepBackText(versions, v, from) {
       x.lines.length === v.lines.length &&
       x.lines.every((line, i) => line === v.lines[i]),
   );
+  const kept = keptElsewhereFor(code, from.asOf);
   return {
     title: v.asOf
       ? `an older version, dated ${prettyDate(v.asOf)}`
       : "a version without a date",
-    text: `It took the place of the version dated ${prettyDate(from.asOf)}.${same ? ` It is the version we first saw on ${prettyDate(same.firstSeen)}.` : ""} Microsoft's page has shown an older study guide by mistake before and later had the newer one again, so we do not announce this as a change of the exam. As long as Microsoft's page shows it, it is the version on the <strong>Current</strong> tab.`,
+    text: `It took the place of the version dated ${prettyDate(from.asOf)}.${same ? ` It is the version we first saw on ${prettyDate(same.firstSeen)}.` : ""}${kept ? ` On ${prettyDate(kept.checked)} Microsoft still had the version of ${prettyDate(from.asOf)} at <a href="${esc(kept.url)}" target="_blank" rel="noopener noreferrer">another address</a>.` : ""} Microsoft's page has shown an older study guide by mistake before and later had the newer one again, so we do not announce this as a change of the exam. As long as Microsoft's page shows it, it is the version on the <strong>Current</strong> tab.`,
   };
 }
 
@@ -613,7 +615,7 @@ function historyEntries(history) {
     } else {
       const d = describe(before.lines, v.lines);
       const from = stepBackFrom(versions, index, mistakes);
-      const back = from && stepBackText(versions, v, from);
+      const back = from && stepBackText(history.code, versions, v, from);
       const afterMistake = mistakes.has(index - 1);
       const again = afterMistake && v.asOf === before.asOf && d.kind === "none";
       const when = back
@@ -722,7 +724,7 @@ function changesTab(history, st) {
       ? `<p><strong>A copy of Microsoft's page that the Internet Archive saved on ${prettyDate(pair.to.firstSeen)} shows the new version.</strong> Microsoft states no effective date for it, and the copy before it was saved on ${prettyDate(pair.from.firstSeen)}.</p>`
       : `<p><strong>The study guide changed between ${prettyDate(pair.from.firstSeen)} and ${prettyDate(pair.to.firstSeen)}.</strong> The older version comes from a copy of Microsoft's page that the Internet Archive saved on ${prettyDate(pair.from.firstSeen)}, and we first saw the new one on ${prettyDate(pair.to.firstSeen)}.${pair.to.asOf ? "" : " Microsoft states no effective date for the new version."}</p>`;
   } else if (change.regressed) {
-    const back = stepBackText(st.versions, pair.to, pair.from);
+    const back = stepBackText(history.code, st.versions, pair.to, pair.from);
     note = `<p><strong>On ${prettyDate(pair.to.firstSeen)} Microsoft's page went back to ${back.title}.</strong> ${back.text}${also} The differences between the two are below.</p>`;
   } else if (effective.basis === "seen") {
     note = `<p><strong>We saw the study guide change on ${prettyDate(effective.date)}.</strong>${also}${pair.to.asOf ? "" : " Microsoft states no effective date for the new version, and it is already on Microsoft's page."}</p>`;
