@@ -12,6 +12,7 @@ import { examStatusNames } from "../../src/data_files/exam-status.mjs";
 import { loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
 import { detours } from "../../src/utils/guide-changes/state.mjs";
 import {
+  hubLink,
   model as today,
   newestGuide,
 } from "../../tools/mega-diagram/build-model.mjs";
@@ -624,6 +625,51 @@ test("an older guide that Microsoft's page showed by mistake is not the guide of
     );
   }
   assert.ok(shown > 0, "the history of autumn 2026 has such guides");
+});
+
+test("a link from a monitor's data has the hub's code and does not lead to a page that is gone", () => {
+  const track = "WT.mc_id=studentamb_165290";
+  for (const [from, to] of [
+    [
+      "https://www.measureup.com/a.html",
+      "https://www.measureup.com/a.html#u44",
+    ],
+    [
+      "/training/courses/x",
+      `https://learn.microsoft.com/training/courses/x?${track}`,
+    ],
+    [
+      "https://learn.microsoft.com/x?a=b#c",
+      `https://learn.microsoft.com/x?a=b&${track}#c`,
+    ],
+    ["https://aka.ms/x", "https://aka.ms/x"],
+  ]) {
+    assert.equal(hubLink(from), to);
+    assert.equal(hubLink(to), to, "once is enough");
+  }
+
+  const { courses } = JSON.parse(read("src/data_files/learn-courses.json"));
+  const gone = new Set(
+    courses.filter((c) => c.state === "removed").map((c) => c.number),
+  );
+  assert.ok(gone.size > 0, "Learn has removed courses before");
+  let links = 0;
+  for (const [code, exam] of Object.entries(today.exams)) {
+    const { announcements, beta, learnCourse, measureUp } = exam;
+    for (const url of [
+      ...measureUp.map((product) => product.url),
+      ...(learnCourse ? [learnCourse.url] : []),
+      ...announcements,
+    ]) {
+      assert.equal(url, hubLink(url), code);
+      links++;
+    }
+    assert.ok(!gone.has(learnCourse?.number), `${code}: no such course`);
+    // the hub's own link is checked by hand, and the page has it already
+    if (beta?.announcement?.startsWith("https:"))
+      assert.deepEqual(announcements, [], code);
+  }
+  assert.ok(links > 100, `${links}`);
 });
 
 test("the page takes every rule that it uses", () => {

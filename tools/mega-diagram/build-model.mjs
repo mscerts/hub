@@ -273,10 +273,23 @@ for (const [area, byCode] of Object.entries(examStatuses))
 const retiringOf = new Map(retiring.exams.map((e) => [e.code, e]));
 const betaOf = new Map(beta.exams.map((e) => [e.code, e]));
 const learnExamOf = new Map((learnExams.exams ?? []).map((e) => [e.code, e]));
+/** An address from a monitor's data the way the hub's pages link it: with the hub's code for MeasureUp or Microsoft. */
+export function hubLink(address) {
+  const url = new URL(address, "https://learn.microsoft.com");
+  if (/(^|\.)measureup\.com$/.test(url.hostname)) url.hash ||= "#u44";
+  if (/(^|\.)microsoft\.com$/.test(url.hostname))
+    url.searchParams.set("WT.mc_id", "studentamb_165290");
+  return url.href;
+}
+
 const mu = new Map();
 for (const p of measureup.products ?? []) {
   if (!mu.has(p.examCode)) mu.set(p.examCode, []);
-  mu.get(p.examCode).push({ name: p.name, type: p.type, url: p.url });
+  mu.get(p.examCode).push({
+    name: p.name,
+    type: p.type,
+    url: hubLink(p.url),
+  });
 }
 const cv = new Map(
   Array.isArray(courseVideos.courses)
@@ -288,7 +301,8 @@ for (const c of Object.values(channelVideos.channels ?? {}))
   for (const v of c.videos ?? []) savill.push({ ...v, channel: c.name });
 const learnCourseOf = new Map();
 for (const c of learnCourses.courses ?? [])
-  if (c.kind === "exam" && c.exam) learnCourseOf.set(c.exam, c);
+  if (c.kind === "exam" && c.exam && c.state !== "removed")
+    learnCourseOf.set(c.exam, c);
 const partnerAreas = (partnerPages.pages ?? []).map((p) => ({
   label: p.label,
   url: p.url,
@@ -349,7 +363,7 @@ function buildExam(code, certSlugs, fromCert) {
       ? (({ number, title, url, levels, roles, products }) => ({
           number,
           title,
-          url,
+          url: hubLink(url),
           levels,
           roles,
           products,
@@ -377,7 +391,10 @@ function buildExam(code, certSlugs, fromCert) {
         };
       return g;
     })(),
-    announcements: le?.announcements ?? [],
+    // what the New Exam Monitor found on Learn, until the hub has the announcement itself
+    announcements: bt?.announcement?.startsWith("https:")
+      ? []
+      : (le?.announcements ?? []).map(hubLink),
     missing: Object.entries(missing)
       .filter(([, list]) => Array.isArray(list) && list.includes(code))
       .map(([type]) => type),

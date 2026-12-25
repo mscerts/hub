@@ -1245,13 +1245,13 @@ function renderExamFull(code) {
   h += `<div class="tags">${e.href ? link(e.href, "Hub page") : ""}${e.href ? " · " : ""}${e.flags?.changesCard ? link(`/certs/changelog/${code.toLowerCase()}/`, "Study Guide Changes") + " · " : ""}${e.course?.page ? link(`/certs/courses/${code.toLowerCase()}/`, "Study Guide Course") + " · " : ""}${e.lab ? link(`/certs/labs/${e.area}/${code.toLowerCase()}/`, "Labs page") : ""}</div>`;
   if (e.description) h += `<p class="muted">${esc(e.description)}</p>`;
   h += `<div class="tags">${resTags}</div>`;
-  if (e.retirement) h += `<p>${statusTag("RETIRING")} Retirement: <b>${fmtDate(e.retirement.date)}</b>${e.retirement.replacement ? `, replaced by ${examChip(e.retirement.replacement)}` : ""}</p>`;
+  if (e.retirement) h += `<p>${statusTag(e.status?.text === "RETIRED" ? "RETIRED" : "RETIRING")} Retirement: <b>${fmtDate(e.retirement.date)}</b>${e.retirement.replacement ? `, replaced by ${examChip(e.retirement.replacement)}` : ""}</p>`;
   if (e.replacement) h += `<p>Replaced by ${examChip(e.replacement)}.</p>`;
   if (e.replaces?.length) h += `<p>Replaces ${e.replaces.map(examChip).join(", ")}.</p>`;
   if (e.beta) h += `<p>${statusTag("BETA")} Beta started <b>${fmtDate(e.beta.start)}</b>${e.beta.flaggedGA ? " · Learn now lists it as generally available" : ""}${e.beta.announcement && e.beta.announcement !== "pending" && e.beta.announcement !== "unannounced" ? ` · ${link(e.beta.announcement, "announcement")}` : e.beta.announcement ? ` · announcement: ${esc(e.beta.announcement)}` : ""}</p>`;
   if (e.learn) h += `<p class="muted">On Microsoft Learn since ${fmtDate(e.learn.firstSeen)}, last seen ${fmtDate(e.learn.lastSeen)}${e.learn.products?.length ? ` · ${esc(e.learn.products.join(", "))}` : ""}</p>`;
-  if (e.learnCourse) h += `<p>Learn course: ${link(e.learnCourse.url?.startsWith("/") ? "https://learn.microsoft.com" + e.learnCourse.url : e.learnCourse.url, `${e.learnCourse.number}: ${e.learnCourse.title}`)}</p>`;
-  if (e.announcements?.length) h += `<p>Announcements: ${e.announcements.map((a, i) => link(a, "post " + (i + 1))).join(", ")}</p>`;
+  if (e.learnCourse) h += `<p>Learn course: ${link(e.learnCourse.url, `${e.learnCourse.number}: ${e.learnCourse.title}`)}</p>`;
+  if (e.announcements?.length) h += `<p>${e.announcements.map((a, i, all) => link(a, `Microsoft's announcement${all.length > 1 ? ` ${i + 1}` : ""}`)).join(", ")}</p>`;
   if (e.missing?.length) h += `<p class="muted">The hub page has no card for: ${e.missing.map(esc).join(", ")}.</p>`;
   if (e.guide) {
     h += `<details><summary>Study guide · ${e.guide.asOf ? `as of ${esc(e.guide.asOf)}` : "no date stated"} · ${e.guide.versions.length} version${e.guide.versions.length === 1 ? "" : "s"} recorded${e.guide.learn?.lastChanged ? " · changed on Learn " + esc(e.guide.learn.lastChanged) : ""}</summary><div>`;
