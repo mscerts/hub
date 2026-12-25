@@ -179,3 +179,35 @@ test("a site that is busy is asked again after the time it names", async () => {
   assert.equal(asked.filter((a) => a.url === learn("/b")).length, 4);
   assert.equal(asked.filter((a) => a.url === learn("/c")).length, 1);
 });
+
+test("a site that stays busy is left alone, the other one is still read", async () => {
+  const { fetchImpl, asked } = site({
+    [learn("/a")]: 429,
+    [learn("/b")]: "---\ntitle: B\n---\n",
+    [github("meta", "/en/c")]: { title: "C", intro: "" },
+  });
+  const pages = await readPages(["/a", "/b", "/en/c"], {
+    fetchImpl,
+    pauseMs: 0,
+    retries: 1,
+    wait: async () => {},
+  });
+  assert.equal(pages.get("/a").message, "HTTP 429");
+  assert.equal(pages.get("/b").message, "not read: the site is too busy");
+  assert.equal(pages.get("/b").status, 429);
+  assert.equal(pages.get("/en/c").title, "C - GitHub Docs");
+  assert.equal(asked.filter((a) => a.url === learn("/b")).length, 0);
+});
+
+test("the page as Learn writes it comes along on request, without its front matter", async () => {
+  const path = "/fabric/data-factory/pipeline-runs";
+  const { fetchImpl } = site({ [learn(path)]: LEARN });
+  const options = { fetchImpl, pauseMs: 0 };
+  const plain = (await readPages([path], options)).get(path);
+  assert.equal(plain.markdown, undefined);
+  const page = (await readPages([path], { ...options, markdown: true })).get(
+    path,
+  );
+  assert.equal(page.title, plain.title);
+  assert.match(page.markdown, /^# Pipeline runs\n\nUse the \[monitoring hub\]/);
+});

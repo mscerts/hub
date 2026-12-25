@@ -25,6 +25,7 @@ import {
   batches,
   candidatesFile,
   judgmentsFor,
+  worldPools,
 } from "./helpers/example-judging.mjs";
 
 const one = () => batches().batches[0];
@@ -169,6 +170,37 @@ test("the evidence of a candidate is the text a judge may quote: titles, units, 
     [],
   );
   assert.ok(bs.length > 0);
+});
+
+test("a page that no catalog has a text for is quoted by its title and by what was read on it", () => {
+  const { pools } = worldPools();
+  const page = {
+    target: { kind: "docs", path: "/entra/identity/users/manage" },
+    title: "Manage users",
+    excerpts: [
+      { where: "opening of the page", text: "Add and delete users." },
+      { where: "opening of the page", text: "Manage users" },
+    ],
+  };
+  const evidence = evidenceOf(page, pools);
+  assert.deepEqual(
+    evidence.filter((e) => !/^link text/.test(e.where)),
+    [
+      { where: "page title", text: "Manage users" },
+      { where: "opening of the page", text: "Add and delete users." },
+    ],
+    "nothing twice",
+  );
+  assert.ok(findQuote("add and delete users", evidence).verified);
+  const github = {
+    target: { kind: "github", path: "/en/actions/get-started" },
+    title: "About Actions",
+    excerpts: [{ where: "text of the page", text: "A workflow has jobs." }],
+  };
+  assert.deepEqual(
+    evidenceOf(github, pools).map((e) => e.text),
+    ["About Actions", "A workflow has jobs."],
+  );
 });
 
 test("one batch per skill group: the group's tasks, every candidate with its evidence and where it came from", () => {

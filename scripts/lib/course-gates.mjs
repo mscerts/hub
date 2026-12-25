@@ -188,7 +188,9 @@ const daysBetween = (from, to) =>
  * "current" (not a current page), "judge" (the judge rejected it), "gates" (the rules below).
  */
 export function gateItem(task, item, ctx) {
-  const { decisions, isCurrent, ageOf } = ctx;
+  const { decisions, ageOf } = ctx;
+  // Learn's validator knows nothing of a page of another site: the search or the lookup that found it has read it
+  const isCurrent = isLearnKind(item.target.kind) ? ctx.isCurrent : undefined;
   const options = { ...GATE_DEFAULTS, ...(ctx.options ?? {}) };
   const path = item.target.path;
   const flags = item.flags ?? [];

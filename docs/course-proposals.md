@@ -1,8 +1,8 @@
 # Model proposals: the pages a word search cannot find
 
-*Runbook of the proposal step (`scripts/course-propose.mjs`, `scripts/lib/course-propose.mjs`). Repo-wide rules live in [AGENTS.md](../AGENTS.md). It sits between the [candidate generator](course-candidates.md) and the [judging protocol](course-judging.md); the classes and sources it feeds are those of [courses.md](courses.md).*
+*Runbook of the proposal step (`scripts/course-propose.mjs`, `scripts/lib/course-propose.mjs`). Repo-wide rules live in [AGENTS.md](../AGENTS.md). It sits between the [candidate generator](course-candidates.md) and the [search](course-search.md), which uses its search phrases; after that comes the [judging protocol](course-judging.md); the classes and sources it feeds are those of [courses.md](courses.md).*
 
-The candidate generator finds a page when the page's title, description, address or link texts share words with a task. A page that teaches the task without those words is invisible to it: on AZ-104, 140 of the 365 pages of a single-prompt course page were on no shortlist even with every limit off, 115 of them relevant when judged (see "Why" below). A model knows such pages. This step asks a model, task by task, which Microsoft Learn pages teach it, **checks that every page it names exists**, and adds the ones that do to the shortlist as a fifth source, **`P5`**. Everything after that is unchanged: the judge decides whether a `P5` page belongs, exactly as for a page the word search found.
+The candidate generator finds a page when the page's title, description, address or link texts share words with a task. A page that teaches the task without those words is invisible to it: on AZ-104, 140 of the 365 pages of a single-prompt course page were on no shortlist even with every limit off, 115 of them relevant when judged (see "Why" below). A model knows such pages. This step asks a model, task by task, which Microsoft Learn pages teach it (for a GitHub exam also which GitHub Docs pages), **checks that every page it names exists**, and adds the ones that do to the shortlist as a fifth source, **`P5`** (`P6` for a page of GitHub Docs). It also asks for two to four **search phrases** per task, in the words the documentation uses; [the search](course-search.md) looks for them. Everything after that is unchanged: the judge decides whether a `P5` page belongs, exactly as for a page the word search found.
 
 No AI is part of the code. The scripts build prompts and look pages up; a person or an agent session gives a prompt to a model and saves its JSON answer.
 
@@ -16,7 +16,7 @@ That the page exists, nothing more. A model writes addresses from memory, so som
 4. **The title**, when the address failed: the exact title, with or without the product the catalog appends ("Assign roles using the portal - Azure RBAC"), in the area the model named; the same title on several pages is settled by the closest address and never guessed on a tie (`how: title`, `ambiguous-title`). When exact normalized titles still miss because of minor portal suffixes ("Manage agent settings for Copilot" vs "Manage agent settings for Copilot in the Microsoft 365 admin center"), a scoped core-word title fallback checks pages inside the exact proposed documentation family (`>= 0.85` recall and F1 with a clear winner, returning `ambiguous-title` on ties).
 5. The hard filters of the generator (retired, classic, moved, not in the cache, boilerplate, not English) drop what exists but must not be offered (`dropped`).
 
-A page that is live but has no text in the catalog cannot be judged and is counted as `no-catalog-text`.
+A page that is live but has no text in the catalog (Teams, Power BI, Purview and other areas that learnsync has only addresses of), and a page of GitHub Docs, is known once somebody has read it: `merge --probe` reads each on its site, one at a time, and keeps it in the run (`search/<CODE>.answers.json`, shared with the search). It is then found with `how: read` and carries what it says as `excerpts`, which is what the judge may quote. Without `--probe` it is counted as `no-catalog-text`.
 
 ## The files
 
@@ -26,11 +26,11 @@ All of a batch's files share a prefix, `<CODE>.<nn>-<group>`, in `<tmp>/course-p
 |------|-----------|------------|
 | `<prefix>.propose-batch.json` | `prepare` | The skill group and its tasks (key and wording). **Nothing the word search found is in it.** |
 | `<prefix>.propose.md` | `prepare` | The prompt: the tasks, what to name, the rules, the answer format. |
-| `<prefix>.proposals.json` | the model | The answer: per task a list of `{ path, title, why }`. |
+| `<prefix>.proposals.json` | the model | The answer: per task a list of `{ path, title, why }` and a list of `searches`. |
 
 The prompt tells the model to answer from what it knows (no files, browsing or search), that there is **no limit and no minimum** per task (the maintainer's rule: a relevant page is a pick, however many there are), to give its best guess and the exact title when it is unsure of an address, and not to pad. Its examples are from an unrelated product so that they do not steer the answer.
 
-`check` validates an answer against its batch: the right `kind`, `schemaVersion` and `batchId`, every task a key of the batch and answered once, every page with a path or a title, a `why` of at most 200 characters. A task left out is not an error (the model may know nothing for it).
+`check` validates an answer against its batch: the right `kind`, `schemaVersion` and `batchId`, every task a key of the batch and answered once, every page with a path or a title, a `why` of at most 200 characters, at most six `searches` of at most 120 characters each. A task left out is not an error (the model may know nothing for it).
 
 ## The merge
 
@@ -49,8 +49,11 @@ node scripts/course-candidates.mjs AZ-104 --run-dir .course-runs/AZ-104  # the w
 node scripts/course-propose.mjs prepare AZ-104 --run-dir .course-runs/AZ-104  # one batch/prompt per skill group (injects exam folder prefixes, never candidate pages)
 # give each <prefix>.propose.md to a FRESH model session, save its JSON as <prefix>.proposals.json
 node scripts/course-propose.mjs check <prefix>                           # exit 1: the model corrects the entries listed
-node scripts/course-propose.mjs merge AZ-104 --run-dir .course-runs/AZ-104 --probe --out .course-runs/AZ-104/candidates/AZ-104.merged.json
+node scripts/course-propose.mjs merge AZ-104 --run-dir .course-runs/AZ-104 --probe    # candidates/AZ-104.merged.json
+node scripts/course-search.mjs AZ-104 --run-dir .course-runs/AZ-104                   # adds what the search finds to the same file
 ```
+
+**In a gap round** (`--gaps [--course FILE]`, [course-search.md](course-search.md)) `prepare` asks only for the tasks that the course has no page for, in batches named `<CODE>.gaps-01-<group>`, and `merge` writes `<CODE>.gaps.json` without the pages a judge has already decided. Useful when the search alone found nothing that fits.
 
 - **Who proposes:** a local Claude session per few skill groups, given only the prompt. It must not see the exam's existing course page or the shortlist: a proposal is only independent of the word search, and a fair test of the step, if the model answers from its own knowledge.
 - **Judge the new pages only.** `--only-new` makes a candidates file with just the `P5` pages the shortlist did not have. If the earlier shortlist was judged already, judge this file into its own folder and give `course-gates.mjs gate --judged` one folder that holds the judged files of both runs (rename the second run's files so that their prefixes differ, for example `AZ-104.p5-01-...`). A page that both found is judged in the first run only; the flag `alsoProposed` is in the full merged candidates file (without `--only-new`).

@@ -1319,14 +1319,9 @@ export function generateCandidates({
     groupModules: new Map(),
   };
 
-  const onlyTaskKeys = options.onlyTaskKeys
-    ? new Set(options.onlyTaskKeys)
-    : null;
   const tasks = options.audienceOnly
     ? []
-    : flattenTasks(guide)
-        .filter((task) => !onlyTaskKeys || onlyTaskKeys.has(task.key))
-        .map((task) => candidatesForTask(task, ctx));
+    : flattenTasks(guide).map((task) => candidatesForTask(task, ctx));
   const bySource = { P1: 0, P2: 0, P3: 0, P4: 0 };
   let candidates = 0;
   for (const t of tasks)

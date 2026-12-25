@@ -99,8 +99,9 @@ test("prepare writes a batch and a prompt for each skill group and says how big 
   );
   const prompt = readFileSync(`${prefix}.judge.md`, "utf8");
   assert.match(prompt, /Judge the candidates of one skill group/);
+  assert.match(io.out[0], /^Judging the candidates of /);
   assert.match(
-    io.out[0],
+    io.out[1],
     /01-configure-virtual-networks: 2 tasks, \d+ candidates, prompt about \d+ tokens/,
   );
   assert.match(io.out.at(-1), /^1 batches, about \d+ prompt tokens in all/);
@@ -145,6 +146,73 @@ test("prepare --max-candidates cuts a group into parts that each get their own f
       /--max-candidates must be a whole number of at least 1/,
     );
   }
+});
+
+test("prepare judges the shortlist that the search added to", async () => {
+  const w = world();
+  const dir = join(w.tmp, "course-candidates");
+  const file = readJson(join(dir, `${EXAM.code}.candidates.json`));
+  file.tasks[1].candidates = [];
+  write(join(dir, `${EXAM.code}.merged.json`), file);
+  const { io, batch } = await prepared(w);
+  assert.match(io.out[0], /NET-100\.merged\.json$/);
+  assert.equal(batch.tasks[1].candidates.length, 0);
+});
+
+test("prepare --gaps judges the gap round: files of its own, and only the skills that have something new", async () => {
+  const w = world();
+  const none = await run(["prepare", EXAM.code, "--out", w.out, "--gaps"], w);
+  assert.equal(none.code, 2);
+  assert.match(
+    none.io.err[0],
+    /No candidates file for NET-100: .*NET-100\.gaps\.json\. Run node scripts\/course-search\.mjs NET-100 --gaps first\./,
+  );
+  const gapsFile = join(w.tmp, "course-candidates", `${EXAM.code}.gaps.json`);
+  const { candidates } = candidatesFile();
+  const [first, second] = candidates.tasks;
+  // the gap round of a course on the site: there is no guide hash to compare with, and one skill has nothing new
+  const gaps = {
+    ...candidates,
+    round: "gaps",
+    inputs: {},
+    tasks: [{ ...first, candidates: [] }, second],
+  };
+  write(gapsFile, gaps);
+  const go = () => run(["prepare", EXAM.code, "--out", w.out, "--gaps"], w);
+  const { code, io } = await go();
+  assert.equal(code, 0, io.err.join("\n"));
+  const name = (round) =>
+    join(w.out, `${EXAM.code}.${round}-01-configure-virtual-networks`);
+  const batch = readJson(`${name("gaps")}.batch.json`);
+  assert.deepEqual(
+    batch.tasks.map((t) => t.key),
+    [second.key],
+  );
+  assert.doesNotMatch(io.out.join("\n"), /another study guide text/);
+
+  // once it is judged, the next gap round gets a name of its own: the gates read both
+  write(`${name("gaps")}.judgments.json`, judgmentsFor(batch));
+  assert.equal((await run(["merge", name("gaps")], w)).code, 0);
+  await go();
+  assert.ok(existsSync(`${name("gaps2")}.batch.json`));
+  assert.ok(existsSync(`${name("gaps")}.judged.json`));
+
+  write(gapsFile, {
+    ...gaps,
+    tasks: gaps.tasks.map((t) => ({ ...t, candidates: [] })),
+  });
+  const empty = await go();
+  assert.equal(empty.code, 0);
+  assert.match(
+    empty.io.out.at(-1),
+    /NET-100: the gap round found nothing new\. There is nothing to judge\./,
+  );
+  const both = await run(
+    ["prepare", EXAM.code, "--gaps", "--foundations-only"],
+    w,
+  );
+  assert.equal(both.code, 2);
+  assert.match(both.io.err[0], /A gap round has no fundamentals to judge/);
 });
 
 test("prepare without --out writes to a temporary folder, never to the repository", async () => {

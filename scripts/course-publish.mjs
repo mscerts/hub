@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
  * Publish a built Study Guide Course into the repository in one verified step:
- *   1. Refuses an unreviewed build (non-empty <source>.review.json) unless --allow-review is given, and refuses
- *      unresolved queue items (<run-dir>/gates/<CODE>.queue.json) unless --allow-queue is given.
+ *   1. Refuses an unreviewed build (non-empty <source>.review.json) unless --allow-review is given, refuses
+ *      unresolved queue items (<run-dir>/gates/<CODE>.queue.json) unless --allow-queue is given, and refuses a new
+ *      build with skills that have no page and that no gap round has looked for (docs/course-search.md) unless
+ *      --allow-empty is given.
  *   2. Validates the course file against the stored study guide and learnsync (--live by default; --offline skips
  *      live HTTP probes). Never overwrites src/data_files/courses/<CODE>.json if validation fails.
  *   3. Copies the validated course file to src/data_files/courses/<CODE>.json (when --from or --run-dir is given).
@@ -11,6 +13,7 @@
  *   6. Adds and verifies the <CODE> Study Guide Course LinkCard on the exam page.
  *
  *   node scripts/course-publish.mjs <CODE> [--from FILE] [--run-dir DIR] [--offline] [--allow-review] [--allow-queue]
+ *                                   [--allow-empty]
  *
  * Exit code: 0 published, 1 validation or review check failed, 2 usage or input error.
  */
@@ -32,9 +35,18 @@ import {
 } from "./course-cards.mjs";
 import { main as courseFileMain } from "./course-file.mjs";
 import { auditBuiltCourse } from "./lib/course-build.mjs";
+import {
+  gapsFile,
+  gatesDir,
+  judgeDir,
+  judgedFiles,
+  readJson,
+  runOf,
+} from "./lib/course-run.mjs";
+import { judgedPairs, unsearchedGaps } from "./lib/course-search.mjs";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
-const USAGE = `Usage: node scripts/course-publish.mjs <CODE> [--from FILE] [--run-dir DIR] [--offline] [--allow-review] [--allow-queue]`;
+const USAGE = `Usage: node scripts/course-publish.mjs <CODE> [--from FILE] [--run-dir DIR] [--offline] [--allow-review] [--allow-queue] [--allow-empty]`;
 
 function parseArgs(argv) {
   const options = {
@@ -44,12 +56,14 @@ function parseArgs(argv) {
     offline: false,
     allowReview: false,
     allowQueue: false,
+    allowEmpty: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--offline") options.offline = true;
     else if (arg === "--allow-review") options.allowReview = true;
     else if (arg === "--allow-queue") options.allowQueue = true;
+    else if (arg === "--allow-empty") options.allowEmpty = true;
     else if (arg === "--from" || arg === "--run-dir") {
       if (argv[i + 1] === undefined) throw new Error(`${arg} needs a value`);
       const key = arg === "--run-dir" ? "runDir" : "from";
@@ -112,15 +126,34 @@ export async function main(argv, deps = {}) {
     }
   }
 
-  const queueFile = options.runDir
-    ? resolve(join(options.runDir, "gates", `${code}.queue.json`))
-    : resolve(join(dirname(sourceJson), "..", "gates", `${code}.queue.json`));
+  // where the other steps of the same run left their files
+  const run = options.runDir
+    ? { runDir: resolve(options.runDir) }
+    : runOf(sourceJson);
+  const queueFile = join(gatesDir(run), `${code}.queue.json`);
   if (existsSync(queueFile) && !options.allowQueue) {
     const queueData = JSON.parse(readFileSync(queueFile, "utf8"));
     if (Array.isArray(queueData.items) && queueData.items.length > 0) {
       error(
         `${code}: ${queueData.items.length} unresolved queue item(s) remain in ${queueFile}. Run 'node scripts/course-gates.mjs show ${code}' and 'resolve ${code}', gate, and rebuild before publishing (or pass --allow-queue).`,
       );
+      return 1;
+    }
+  }
+
+  // a skill without a page is allowed, but only after someone has looked for one with more than the word search
+  if (resolve(sourceJson) !== resolve(destJson) && !options.allowEmpty) {
+    const gaps = gapsFile(run, code);
+    const open = unsearchedGaps({
+      course: readJson(sourceJson, "the course file"),
+      gaps: existsSync(gaps) ? readJson(gaps, "the gap round's file") : null,
+      judged: judgedPairs(judgedFiles(judgeDir(run), code)),
+    });
+    if (open.length > 0) {
+      error(
+        `${code}: ${open.length} skill(s) have no page, and the gap round has not looked for one (or its pages are not judged). Run it (docs/course-search.md: node scripts/course-search.mjs ${code} --gaps), judge, gate and rebuild before publishing (or pass --allow-empty):`,
+      );
+      for (const t of open) error(`  - ${t.group} > ${t.text}`);
       return 1;
     }
   }

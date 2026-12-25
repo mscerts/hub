@@ -25,7 +25,7 @@
  * Exit code: 0 done, 2 usage or input error (no stored guide, guide not parsable, no learnsync data).
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -46,7 +46,7 @@ import { buildScopeMap } from "./lib/course-scope.mjs";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const USAGE = `Usage: node scripts/course-candidates.mjs <CODE> [--out DIR_OR_FILE] [--run-dir DIR] [--no-foundations] [--units all] [--no-sidebar]
-                                         [--uncapped] [--p4-limit N] [--p4-floor F] [--fill-gaps COURSE_JSON] [--require-full-caches]
+                                         [--uncapped] [--p4-limit N] [--p4-floor F] [--require-full-caches]
        node scripts/course-candidates.mjs <CODE> --task <text> [--json]`;
 
 function parseArgs(argv) {
@@ -62,7 +62,6 @@ function parseArgs(argv) {
     uncapped: false,
     p4Limit: null,
     p4Floor: null,
-    fillGaps: null,
     requireFullCaches: false,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -89,20 +88,9 @@ function parseArgs(argv) {
       if (!Number.isFinite(f) || f < 0 || f > 1)
         throw new Error("--p4-floor must be between 0 and 1");
       options.p4Floor = f;
-    } else if (
-      arg === "--out" ||
-      arg === "--task" ||
-      arg === "--run-dir" ||
-      arg === "--fill-gaps"
-    ) {
+    } else if (arg === "--out" || arg === "--task" || arg === "--run-dir") {
       if (argv[i + 1] === undefined) throw new Error(`${arg} needs a value`);
-      const key =
-        arg === "--run-dir"
-          ? "runDir"
-          : arg === "--fill-gaps"
-            ? "fillGaps"
-            : arg.slice(2);
-      options[key] = argv[++i];
+      options[arg === "--run-dir" ? "runDir" : arg.slice(2)] = argv[++i];
     } else if (arg.startsWith("-")) throw new Error(`Unknown option ${arg}`);
     else if (options.code) throw new Error("Only one exam code can be given");
     else options.code = arg.toUpperCase();
@@ -181,16 +169,18 @@ export function describeTask(task) {
 /**
  * Everything the generator searches, loaded from learnsync (a checkout, else GitHub) and the catalog API:
  * { learnsync, docs, courses, pools }. The judging step needs the same pools for the text it quotes.
+ * `courseList` replaces the catalog API's list of courses: a step that has no use for it gives [] and asks nothing.
  */
 export async function loadPools({
   root = repoRoot,
   env = process.env,
   fetchImpl = globalThis.fetch,
+  courseList = null,
 } = {}) {
   const dir = learnsyncDir({ root, env });
   const learnsync = await loadLearnsync({ dir, fetchImpl });
   const docs = await loadLearnsyncDocs({ dir, fetchImpl });
-  const courses = await fetchCourses(fetchImpl);
+  const courses = courseList ?? (await fetchCourses(fetchImpl));
   const pools = buildPools({
     catalog: learnsync.catalog,
     courses,
@@ -267,41 +257,10 @@ export async function main(argv, deps = {}) {
     return 2;
   }
 
-  let onlyTaskKeys = null;
-  if (options.fillGaps) {
-    if (!existsSync(options.fillGaps)) {
-      error(`Course file not found for --fill-gaps: ${options.fillGaps}`);
-      return 2;
-    }
-    let course;
-    try {
-      course = JSON.parse(readFileSync(options.fillGaps, "utf8"));
-    } catch (e) {
-      error(`Invalid JSON in ${options.fillGaps}: ${e.message}`);
-      return 2;
-    }
-    onlyTaskKeys = [];
-    for (const d of course.domains ?? []) {
-      for (const g of d.groups ?? []) {
-        for (const t of g.tasks ?? []) {
-          if (
-            !(t.picks?.length > 0) &&
-            !(t.overlaps?.length > 0) &&
-            !(t.docOverlaps?.length > 0)
-          ) {
-            onlyTaskKeys.push(t.key);
-          }
-        }
-      }
-    }
-  }
-
   const p4DocsLimit = options.uncapped
     ? NO_LIMIT
     : (options.p4Limit ?? undefined);
-  const p4RelFloor = options.uncapped
-    ? 0
-    : (options.p4Floor ?? (options.fillGaps ? 0.2 : undefined));
+  const p4RelFloor = options.uncapped ? 0 : (options.p4Floor ?? undefined);
 
   const result = generateCandidates({
     code: options.code,
@@ -309,15 +268,11 @@ export async function main(argv, deps = {}) {
     scope,
     pools,
     options: {
-      ...(options.noFoundations || options.fillGaps
-        ? { foundations: false }
-        : {}),
+      ...(options.noFoundations ? { foundations: false } : {}),
       ...(options.units ? { units: options.units } : {}),
       ...(options.noSidebar ? { sidebar: false } : {}),
       ...(p4DocsLimit !== undefined ? { limits: { p4Docs: p4DocsLimit } } : {}),
       ...(p4RelFloor !== undefined ? { p4RelativeFloor: p4RelFloor } : {}),
-      ...(options.fillGaps ? { minCoverage: { P4: 0.35 } } : {}),
-      ...(onlyTaskKeys ? { onlyTaskKeys } : {}),
     },
   });
 
@@ -347,12 +302,7 @@ export async function main(argv, deps = {}) {
         ? join(options.runDir, "candidates")
         : join(tmp, "course-candidates"));
     mkdirSync(outDir, { recursive: true });
-    file = join(
-      outDir,
-      options.fillGaps
-        ? `${options.code}.gaps.candidates.json`
-        : `${options.code}.candidates.json`,
-    );
+    file = join(outDir, `${options.code}.candidates.json`);
   }
   writeFileSync(file, `${JSON.stringify(result, null, 2)}\n`);
   const s = result.stats;

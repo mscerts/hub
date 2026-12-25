@@ -129,7 +129,7 @@ scripts/
 ├── lib/                       # Shared plumbing of the monitor scripts (docs/monitors/README.md > Shared plumbing)
 ├── archive-retired-exams.mjs  # Moves the page and lab page of every RETIRED exam into the archive (docs/monitors/archive-retired-exams.md)
 ├── beta-note.mjs              # Prints the :::note timeline of a beta exam page (see Beta Exam Pages)
-├── course-*.mjs               # The course tooling (study guide scope, candidates, judging, gates, builder, rebuild check, labs,
+├── course-*.mjs               # The course tooling (study guide scope, candidates, proposals, search, judging, gates, builder, rebuild check, labs,
 │                              # placement); start from docs/courses.md and the docs/course-*.md it links. course-next.mjs and
 │                              # course-promote.mjs make and promote the upcoming course of an exam, keeping the one it replaced as <CODE>.previous.json (docs/course-next.md)
 └── *.mjs, *.sh                # One dependency-free script per monitor, plus new-exam.mjs, tasks.mjs and the audits
