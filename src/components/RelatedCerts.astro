@@ -7,6 +7,7 @@ import {
   externalPrerequisites,
 } from "../data_files/related-certs";
 import { examStatuses } from "../data_files/exam-status.mjs";
+import { relatedCertifications } from "../utils/related-certs.mjs";
 
 interface Props {
   examCode: string;
@@ -18,71 +19,18 @@ const { examCode, title = "Related certifications" } = Astro.props;
 // icon tile, title, description and a caret on the right, which turns when the dropdown is open.
 const SUMMARY_CLASS =
   "group not-prose hover:shadow-default flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-inherit no-underline shadow-sm transition hover:border-border-strong sm:gap-4 sm:p-5 [&::-webkit-details-marker]:hidden";
-const code = examCode.toUpperCase();
-const requirement = certificationRequirements.find(
-  (item) => item.expert === code,
-);
-const related = certificationRequirements.flatMap<{
-  code: string;
-  relation: "Prerequisite" | "Qualifies toward";
-  source: string;
-}>((item) => {
-  if (item.expert === code)
-    return item.prerequisites.map((target) => ({
-      code: target,
-      relation: "Prerequisite",
-      source: item.source,
-    }));
-  if ((item.prerequisites as readonly string[]).includes(code))
-    return [
-      { code: item.expert, relation: "Qualifies toward", source: item.source },
-    ];
-  return [];
-});
-const entries = [
-  ...(await getCollection("docs")),
-  ...(await getCollection("archive")),
-];
-const relatedItems = related.map((item) => {
-  const entry = entries.find(
-    (entry) =>
-      entry.id.split("/").length === 2 &&
-      entry.id.endsWith(`/${item.code.toLowerCase()}`),
-  );
-  if (!entry) {
-    const external = externalPrerequisites[item.code];
-    if (!external)
-      throw new Error(`Related certification page missing: ${item.code}`);
-    return {
-      ...item,
-      ...external,
-      href: `${external.href}?WT.mc_id=studentamb_165290`,
-      status: "",
-      external: true,
-    };
-  }
-  const status = Object.values(examStatuses)
-    .flatMap((area) => Object.entries(area))
-    .find(([code]) => code === item.code)?.[1].text;
-  return {
-    ...item,
-    name:
-      typeof entry.data.examName === "string"
-        ? entry.data.examName
-        : entry.data.title,
-    href: `/certs/${entry.collection === "archive" ? "archive/" : ""}${entry.id}/`,
-    status:
-      status === "RETIRING"
-        ? " (retiring)"
-        : status === "BETA"
-          ? " (beta)"
-          : "",
-    external: false,
-  };
+const { requirement, items } = relatedCertifications(examCode.toUpperCase(), {
+  requirements: certificationRequirements,
+  external: externalPrerequisites,
+  entries: [
+    ...(await getCollection("docs")),
+    ...(await getCollection("archive")),
+  ],
+  statuses: examStatuses,
 });
 ---
 
-{relatedItems.length > 0 && (
+{items.length > 0 && (
   <details class="my-4">
     <summary class={SUMMARY_CLASS}>
       <span class="flex min-w-0 flex-1 items-start gap-2 sm:gap-3">
@@ -117,7 +65,7 @@ const relatedItems = related.map((item) => {
             : " You must earn the following certification.")}
       </p>
       <CardGrid>
-        {relatedItems.map((item) => (
+        {items.map((item) => (
           <LinkCard
             title={`${item.code}${item.status}`}
             description={`${item.relation}: ${item.name}`}
