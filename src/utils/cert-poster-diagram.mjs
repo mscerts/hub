@@ -3,16 +3,18 @@
 // cert-poster-plan.mjs: the page's script builds the boxes and draws what these return, and the tests
 // check them over thousands of plans (tests/scripts/cert-poster-diagram.test.mjs).
 //
-// Four steps, each a function:
+// Five steps, each a function:
 // 1. planForest: the certifications held or planned as trees, each with its next steps.
-// 2. diagramPlaces: a column and a row for every box. All trees share the columns and the rows, one box
+// 2. foldForest: the weaker next steps of each certification fold into one box, "More options".
+// 3. diagramPlaces: a column and a row for every box. All trees share the columns and the rows, one box
 //    to a cell, so the strips between the columns and between the rows are always free.
-// 3. diagramRoutes: the lines, which run only in those strips, each in a lane of its own.
-// 4. diagramLines: the lines as points, from the sizes the page measured.
-// On a narrow screen diagramOutline and outlineLines take the place of 2 to 4: one box under the other.
+// 4. diagramRoutes: the lines, which run only in those strips, each in a lane of its own.
+// 5. diagramLines: the lines as points, from the sizes the page measured.
+// On a narrow screen diagramOutline and outlineLines take the place of 3 to 5: one box under the other.
 
 import {
   byTierThenExam,
+  foldStages,
   levelOf,
   outgrownFundamentals,
   retiringUnlessReplaced,
@@ -38,7 +40,23 @@ import {
  * @property {DiagramStep[]} steps its next steps, the strongest first
  * @property {DiagramStep[]} before next steps recommended before the first of `next` (GH-700 before
  *   GH-300), which sit beside it
+ * @property {DiagramMore} [more] its weaker next steps, which are not in `steps` (foldForest)
  */
+
+/**
+ * @typedef {object} DiagramMore the weaker next steps of a certification, behind one box
+ * @property {string} slug the box's own, unlike any certification's
+ * @property {string} of the certification they follow from
+ * @property {DiagramStep[]} steps
+ * @property {string[]} options the next steps in it, a prerequisite that is one itself included
+ * @property {boolean} open whether the visitor opened it: the steps then follow the box
+ */
+
+/**
+ * The weaker next steps that show: those of an opened "More options" box.
+ * @param {DiagramNode} node
+ */
+const unfolded = ({ more }) => (more?.open ? more.steps : []);
 
 /** @param {PlanCert | undefined} cert */
 const columnsOf = (cert) =>
@@ -400,6 +418,54 @@ export function planForest({
 }
 
 /**
+ * The trees as the page draws them: the next steps that the list folds into its "More options" (foldStages)
+ * fold here too, into one box under the certification they hang from, until the visitor opens it. A step
+ * stays when it brings a prerequisite that the list shows, and so does one recommended before the next
+ * certification of the plan.
+ * @param {DiagramNode[]} forest
+ * @param {object} input
+ * @param {{ stages: NextGroup[] }[]} input.sections the sections of the list (planPath)
+ * @param {Set<string>} [input.opened] the certifications whose box the visitor opened
+ * @returns {DiagramNode[]}
+ */
+export function foldForest(forest, { sections, opened = new Set() }) {
+  /** @param {(stages: NextGroup[]) => NextGroup[]} pick */
+  const stepsIn = (pick) =>
+    new Set(
+      sections
+        .flatMap(({ stages }) => pick(stages))
+        .flatMap((stage) => stage.slugs),
+    );
+  const listed = stepsIn((stages) => stages);
+  const inView = stepsIn((stages) => foldStages(stages).open);
+  /** @param {DiagramNode} node @returns {DiagramNode} */
+  const fold = (node) => {
+    /** @param {DiagramStep} step */
+    const shows = (step) =>
+      [step.slug, ...step.needs].some((slug) => inView.has(slug));
+    const weaker = node.steps.filter((step) => !shows(step));
+    const next = node.next.map(fold);
+    if (!weaker.length) return { ...node, next };
+    return {
+      ...node,
+      next,
+      steps: node.steps.filter(shows),
+      more: {
+        slug: `${node.slug}+more`,
+        of: node.slug,
+        steps: weaker,
+        options: weaker.flatMap((step) => [
+          ...step.needs.filter((slug) => listed.has(slug)),
+          step.slug,
+        ]),
+        open: opened.has(node.slug),
+      },
+    };
+  };
+  return forest.map(fold);
+}
+
+/**
  * What each certification of the plan is a prerequisite of, of the ones a line of the diagram joins it to.
  * @param {DiagramNode[]} forest
  * @param {Map<string, PlanCert>} certs
@@ -416,7 +482,11 @@ export function dependentsOf(forest, certs) {
   /** @param {DiagramNode} node */
   const visit = (node) => {
     for (const { slug } of node.next) join(node.slug, slug);
-    for (const { slug, also } of [...node.steps, ...node.before])
+    for (const { slug, also } of [
+      ...node.steps,
+      ...unfolded(node),
+      ...node.before,
+    ])
       for (const from of [node.slug, ...also]) join(from, slug);
     node.next.forEach(visit);
   };
@@ -425,11 +495,12 @@ export function dependentsOf(forest, certs) {
 }
 
 /**
- * @typedef {object} DiagramItem a cell of the diagram: a certification of the plan, or a next step with
- *   its prerequisites in front of it
+ * @typedef {object} DiagramItem a cell of the diagram: a certification of the plan, a next step with its
+ *   prerequisites in front of it, or the box of a certification's weaker next steps
  * @property {string} slug
  * @property {DiagramNode} [node]
  * @property {DiagramStep} [step]
+ * @property {DiagramMore} [more]
  * @property {string} [parent] the certification it hangs from
  * @property {string} [before] the certification it is recommended before
  * @property {number} tree
@@ -451,7 +522,8 @@ export function dependentsOf(forest, certs) {
  * A column and a row for every box. A tree's first certification is in row 0, and what hangs from a
  * certification is in the next row, the plan before the suggestions. The first certification of the plan
  * is right under the one it follows, with one or two next steps on its left (unless `left` is off); what
- * hangs from the others follows on the right, as near to them as the row allows.
+ * hangs from the others follows on the right, as near to them as the row allows. The weaker next steps
+ * follow their box, so opening it moves nothing that is before it.
  * @param {DiagramNode[]} forest
  * @param {{ left?: boolean }} [options]
  * @returns {{ items: DiagramItem[], trees: { slug: string, column: number, start: number, end: number }[], columns: number, rows: number, nets: DiagramNet[] }}
@@ -513,9 +585,12 @@ export function diagramPlaces(forest, { left = true } = {}) {
             : step.also.every((slug) => (treeOf.get(slug) ?? 0) < tree)
               ? 0
               : 2;
-        const steps = [0, 1, 2].flatMap((place) =>
-          node.steps.filter((step) => side(step) === place),
-        );
+        /** @param {DiagramStep[]} list */
+        const inOrder = (list) =>
+          [0, 1, 2].flatMap((place) =>
+            list.filter((step) => side(step) === place),
+          );
+        const steps = inOrder(node.steps);
         const onLeft =
           left &&
           index === 0 &&
@@ -540,7 +615,19 @@ export function diagramPlaces(forest, { left = true } = {}) {
           following.push({ node: next, column: cell });
           cell = put(next, cell, row, node.slug);
         }
-        if (!onLeft.length) steps.forEach(putStep);
+        const right = onLeft.length ? [] : steps;
+        right.filter((step) => side(step) !== 2).forEach(putStep);
+        if (node.more)
+          own.push({
+            slug: node.more.slug,
+            more: node.more,
+            parent: node.slug,
+            tree,
+            column: cell++,
+            row,
+          });
+        inOrder(unfolded(node)).forEach(putStep);
+        right.filter((step) => side(step) === 2).forEach(putStep);
         free = Math.max(free, cell);
       });
       current = following;
@@ -973,6 +1060,10 @@ export function diagramOutline(forest) {
         });
       for (const next of node.next) visit(next, depth + 1, node.slug);
       for (const step of node.steps)
+        items.push({ slug: step.slug, step, ...under });
+      if (node.more)
+        items.push({ slug: node.more.slug, more: node.more, ...under });
+      for (const step of unfolded(node))
         items.push({ slug: step.slug, step, ...under });
     };
     visit(root, 0);

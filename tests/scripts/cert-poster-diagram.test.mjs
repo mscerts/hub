@@ -14,10 +14,11 @@ import {
   diagramOutline,
   diagramPlaces,
   diagramRoutes,
+  foldForest,
   outlineLines,
   planForest,
 } from "../../src/utils/cert-poster-diagram.mjs";
-import { planPath } from "../../src/utils/cert-poster-plan.mjs";
+import { foldStages, planPath } from "../../src/utils/cert-poster-plan.mjs";
 import { certNextSteps, posterColumn } from "../../src/utils/cert-poster.mjs";
 import { readRoadmap } from "../../src/utils/cert-roadmap.mjs";
 import {
@@ -100,6 +101,7 @@ const plans = (() => {
 const forests = plans.map((input) => ({
   input,
   forest: planForest({ certs, nextSteps, ...input }),
+  sections: planPath({ certs, nextSteps, ...input }).sections,
 }));
 
 /** Every certification of a forest with the one it hangs from and the tree it is in. */
@@ -114,6 +116,16 @@ const nodesOf = (forest) => {
   });
   return nodes;
 };
+// As the page draws them: the weaker next steps behind their "More options" boxes, all closed, and all of
+// them opened or every other one.
+const drawn = forests.flatMap(({ input, forest, sections }, index) => {
+  const boxes = nodesOf(forest).map(({ node }) => node.slug);
+  const opened = new Set(boxes.filter((_, at) => index % 2 || at % 2));
+  return [
+    { input, forest: foldForest(forest, { sections }) },
+    { input, forest: foldForest(forest, { sections, opened }) },
+  ];
+});
 const leadsTo = (from, to) =>
   (nextSteps[from] ?? []).some((group) => group.slugs.includes(to));
 const needs = (slug) => certs.get(slug).prerequisites;
@@ -323,6 +335,172 @@ test("a prerequisite still to get goes in front of its step, once", () => {
   assert.deepEqual(stepOf(power, "AB-100").needs, []);
 });
 
+/** Every next step of a forest by where it is: shown (with the prerequisites in front of it) or in a box. */
+const stepsOf = (forest) => {
+  const nodes = nodesOf(forest).map(({ node }) => node);
+  const open = nodes.flatMap(({ steps, before }) => [...steps, ...before]);
+  const boxes = nodes.flatMap(({ more }) => more ?? []);
+  return { open, boxes };
+};
+const withNeeds = (steps) =>
+  steps.flatMap((step) => [...step.needs, step.slug]);
+
+test("the diagram folds the next steps that the list folds, and loses none", () => {
+  for (const { input, forest, sections } of forests) {
+    const about = () => nameOf(input);
+    const folded = foldForest(forest, { sections });
+    const { open, boxes } = stepsOf(folded);
+    const listed = new Set(
+      sections.flatMap(({ stages }) => stages.flatMap(({ slugs }) => slugs)),
+    );
+    const inView = new Set(
+      sections.flatMap(({ stages }) =>
+        foldStages(stages).open.flatMap(({ slugs }) => slugs),
+      ),
+    );
+    // What the list shows is on the diagram without opening anything (a stage names what is planned too).
+    const seen = new Set([...withNeeds(open), ...input.plan, ...input.held]);
+    for (const slug of inView) check(seen.has(slug), about);
+    // A box holds nothing that the list shows, says how many next steps it holds, and has at least one.
+    for (const { steps, options } of boxes) {
+      check(steps.length > 0, about);
+      check(!withNeeds(steps).some((slug) => inView.has(slug)), about);
+      assert.deepEqual(
+        options,
+        withNeeds(steps).filter((slug) => listed.has(slug)),
+        nameOf(input),
+      );
+    }
+    // Everything else is as it was, in the same order.
+    const all = (trees) =>
+      nodesOf(trees).map(({ node, parent, tree }) => [
+        node.slug,
+        parent,
+        tree,
+        node.before,
+        new Set([...node.steps, ...(node.more?.steps ?? [])]),
+      ]);
+    assert.deepEqual(all(folded), all(forest), nameOf(input));
+  }
+});
+
+test("a step with a prerequisite in front of it folds only when the list shows neither", () => {
+  const step = (slug, ...first) => ({ slug, needs: first });
+  const stage = (level, ...slugs) => ({ level, slugs });
+  const [tree] = foldForest(
+    [
+      {
+        slug: "plan",
+        next: [],
+        before: [],
+        steps: [
+          step("strong"),
+          step("weak", "seen elsewhere"),
+          step("weaker", "folded too"),
+          step("weakest", "not a next step"),
+        ],
+      },
+    ],
+    {
+      sections: [
+        {
+          stages: [
+            stage(1, "strong"),
+            stage(3, "weak", "folded too"),
+            stage(4, "weaker", "weakest"),
+          ],
+        },
+        // nothing below level 3 here, so the list keeps it open
+        { stages: [stage(3, "seen elsewhere")] },
+      ],
+    },
+  );
+  assert.deepEqual(
+    tree.steps.map(({ slug }) => slug),
+    ["strong", "weak"],
+  );
+  assert.deepEqual(tree.more.options, ["folded too", "weaker", "weakest"]);
+});
+
+test("a next step only stays hidden behind a box while something else is there to see", () => {
+  for (const { input, forest } of drawn.filter((_, index) => index % 2 === 0)) {
+    const { open, boxes } = stepsOf(forest);
+    if (boxes.length) check(open.length > 0, () => nameOf(input));
+  }
+});
+
+test("an opened box shows its next steps right after it, and moves nothing before it", () => {
+  for (const { input, forest, sections } of forests.filter(
+    (_, index) => index % 5 === 0,
+  )) {
+    const closed = diagramPlaces(foldForest(forest, { sections }));
+    for (const box of closed.items.filter(({ more }) => more)) {
+      const opened = diagramPlaces(
+        foldForest(forest, { sections, opened: new Set([box.more.of]) }),
+      );
+      const before = ({ row, column }) =>
+        row < box.row || (row === box.row && column <= box.column);
+      const places = (items) =>
+        items.map(({ slug, column, row }) => `${slug} ${column} ${row}`);
+      const now = new Set(places(opened.items));
+      for (const place of places(
+        closed.items.filter((item) => item.tree === box.tree && before(item)),
+      ))
+        check(now.has(place), () => `${place}: ${nameOf(input)}`);
+      assert.deepEqual(
+        opened.items
+          .filter(
+            ({ row, column }) =>
+              row === box.row &&
+              column > box.column &&
+              column <= box.column + box.more.steps.length,
+          )
+          .map(({ slug }) => slug)
+          .sort(),
+        box.more.steps.map(({ slug }) => slug).sort(),
+        nameOf(input),
+      );
+    }
+  }
+});
+
+test("AZ-104 shows its strongest next steps and folds the others", () => {
+  const input = planOf([slugOf("AZ-104")]);
+  const { sections } = planPath({
+    certs: tiles,
+    nextSteps: sampleNextSteps,
+    ...input,
+  });
+  const forest = draw(["AZ-104"]);
+  const [azure] = foldForest(forest, { sections });
+  assert.deepEqual(
+    azure.steps.map((step) => named(step.slug)),
+    ["AZ-305", "AZ-401", "SC-500"],
+  );
+  assert.equal(azure.more.open, false);
+  assert.ok(azure.more.options.length > 3);
+  // Closed, a box stands for its next steps, and AZ-104 names only what a line joins it to.
+  const slugs = (trees) =>
+    diagramPlaces(trees).items.map(({ slug, more }) =>
+      more ? "more" : named(slug),
+    );
+  assert.deepEqual(slugs([azure]), [
+    "AZ-104",
+    "AZ-305",
+    "AZ-401",
+    "SC-500",
+    "more",
+  ]);
+  const opened = foldForest(forest, { sections, opened: input.plan });
+  assert.equal(slugs(opened).length, 5 + azure.more.steps.length);
+  assert.deepEqual(
+    diagramOutline(opened)
+      .slice(5)
+      .map(({ slug }) => slug),
+    azure.more.steps.map(({ slug }) => slug),
+  );
+});
+
 test("a step recommended before the next certification of the plan sits beside the one above", () => {
   const [github] = draw(["GH-300", "GH-900"]);
   assert.deepEqual(
@@ -359,7 +537,7 @@ test("a certification of the plan names what it is a prerequisite for", () => {
 });
 
 test("each box has a cell of its own, in the row under what it hangs from", () => {
-  for (const { input, forest } of forests) {
+  for (const { input, forest } of drawn) {
     const { items, trees, columns, rows } = diagramPlaces(forest);
     const bySlug = new Map(items.map((item) => [item.slug, item]));
     assert.equal(
@@ -438,7 +616,7 @@ const segmentsOf = (line) =>
 
 test("the lines join their boxes, never cross one, and never run together", () => {
   // As wide as the page's boxes, and narrower, as with smaller text.
-  for (const [index, { input, forest }] of forests.entries()) {
+  for (const [index, { input, forest }] of drawn.entries()) {
     const width = index % 3 ? 184 : 138;
     const places = diagramPlaces(forest);
     const routes = diagramRoutes(places);
@@ -502,8 +680,19 @@ test("the lines join their boxes, never cross one, and never run together", () =
 });
 
 test("ordinary plans have no crossing lines at all", () => {
-  const crossings = (plan, held) => {
-    const places = diagramPlaces(draw(plan, held));
+  const crossings = (plan, held, open) => {
+    const input = planOf(plan.map(slugOf), held.map(slugOf));
+    const { sections } = planPath({
+      certs: tiles,
+      nextSteps: sampleNextSteps,
+      ...input,
+    });
+    const places = diagramPlaces(
+      foldForest(draw(plan, held), {
+        sections,
+        opened: open ? new Set([...input.plan, ...input.held]) : new Set(),
+      }),
+    );
     const routes = diagramRoutes(places);
     const { tops, bottom } = measure(places, routes, 184, 1);
     const segments = diagramLines({
@@ -534,11 +723,16 @@ test("ordinary plans have no crossing lines at all", () => {
     [["DP-600", "DP-700", "DP-300"], ["DP-900"]],
     [["SC-200", "SC-300", "SC-100"], ["SC-900"]],
   ])
-    assert.equal(crossings(plan, held), 0, `${plan} after ${held}`);
+    for (const open of [false, true])
+      assert.equal(
+        crossings(plan, held, open),
+        0,
+        `${plan} after ${held}, ${open ? "opened" : "closed"}`,
+      );
 });
 
 test("on a phone the same trees are an outline, with a line into each box", () => {
-  for (const { input, forest } of forests) {
+  for (const { input, forest } of drawn) {
     const items = diagramOutline(forest);
     const wide = diagramPlaces(forest).items;
     assert.deepEqual(

@@ -2912,6 +2912,44 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     :global(.is-outline .cert-tree-step + .cert-tree-step)::before {
     left: 0.5rem;
   }
+  /* The weaker next steps, folded into one box: dashed, because it is not a certification itself. */
+  .cert-next-tree :global(.cert-tree-options) {
+    display: grid;
+    align-content: center;
+    gap: 0.2rem;
+    width: 100%;
+    min-height: 2.25rem;
+    padding: 0.45rem 0.6rem;
+    border: 1px dashed var(--tree-step-line);
+    border-radius: 0.5rem;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.7rem;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+  }
+  .cert-next-tree :global(.cert-tree-options:hover) {
+    border-style: solid;
+  }
+  .cert-next-tree :global(.cert-tree-options strong) {
+    font-size: 0.8rem;
+  }
+  .cert-next-tree :global(.cert-tree-options strong)::before {
+    content: "▸";
+    content: "▸" / "";
+    display: inline-block;
+    width: 1em;
+  }
+  .cert-next-tree
+    :global(.cert-tree-options[aria-expanded="true"] strong)::before {
+    content: "▾";
+    content: "▾" / "";
+  }
+  .cert-next-tree :global(.cert-tree-options > span) {
+    opacity: 0.75;
+  }
   .cert-next-tree :global(.cert-tree-locate) {
     display: grid;
     width: 100%;

@@ -32,7 +32,11 @@ import {
   searchRank,
   searchWords,
 } from "@utils/cert-poster-plan.mjs";
-import { dependentsOf, planForest } from "@utils/cert-poster-diagram.mjs";
+import {
+  dependentsOf,
+  foldForest,
+  planForest,
+} from "@utils/cert-poster-diagram.mjs";
 import { posterScaler, sheetScale } from "@utils/cert-poster-scale.mjs";
 import scaleSource from "@utils/cert-poster-scale.mjs?raw";
 import { storedText, storeText } from "@utils/browser-storage.mjs";
@@ -181,8 +185,10 @@ function setUpPoster(root: HTMLElement) {
     mentioned?: string[];
   };
   type PathEdge = { from: string; to: string; next: boolean };
-  // The "After ..." sections whose "More options" box the visitor opened, kept across redraws.
+  // The "After ..." sections whose "More options" box the visitor opened, kept across redraws, and the
+  // certifications whose box in the diagram they opened.
   const openMore = new Set<string>();
+  const openBranches = new Set<string>();
   const nextSteps: Record<string, NextGroup[]> = JSON.parse(
     root.dataset.nextSteps ?? "{}",
   );
@@ -710,8 +716,27 @@ function setUpPoster(root: HTMLElement) {
     );
     return box;
   };
-  const diagramBoxes = ({ node, step, parent, before }: DiagramCell) => {
+  // The weaker next steps of a certification: one box that names their exams. Opened, it stays, and they
+  // follow it.
+  const moreBox = ({ of, options, open }: NonNullable<DiagramCell["more"]>) => {
+    const box = document.createElement("button");
+    box.type = "button";
+    box.className = "cert-tree-options";
+    box.dataset.treeOptions = of;
+    box.setAttribute("aria-expanded", String(open));
+    const label = document.createElement("strong");
+    label.textContent = `More options (${options.length})`;
+    box.append(label);
+    if (!open) {
+      const codes = document.createElement("span");
+      codes.append(...withCodes(options.map(codesText).join(", ")));
+      box.append(codes);
+    }
+    return box;
+  };
+  const diagramBoxes = ({ node, step, more, parent, before }: DiagramCell) => {
     if (node) return [planBox(node.slug)];
+    if (more) return [moreBox(more)];
     if (!step || !parent) return [];
     const code = codesText(step.slug);
     // A prerequisite still to get goes in front.
@@ -735,8 +760,8 @@ function setUpPoster(root: HTMLElement) {
     draftPanel.querySelector<HTMLElement>("[data-draft-next-tree]")!,
     {
       boxes: diagramBoxes,
-      heading: ({ slug, next, steps }) =>
-        next.length || steps.length
+      heading: ({ slug, next, steps, more }) =>
+        next.length || steps.length || more
           ? `Starting from ${certs.get(slug)?.name ?? codesText(slug)}`
           : draft.held.has(slug)
             ? "Also earned"
@@ -744,6 +769,8 @@ function setUpPoster(root: HTMLElement) {
       codes: codesText,
     },
   );
+  // Draws the diagram of the plan as it is now (set by renderDraft).
+  let showTree = () => {};
   // On while the exams of the plan are drawn anew (see keepDate).
   let redrawing = false;
   const renderDraft = () => {
@@ -881,7 +908,7 @@ function setUpPoster(root: HTMLElement) {
       }),
     );
     // The same next steps as a diagram, once there is one to show.
-    const trees = nextBlock.hidden
+    const forest = nextBlock.hidden
       ? []
       : planForest({
           certs,
@@ -890,8 +917,15 @@ function setUpPoster(root: HTMLElement) {
           held: draft.held,
           shown: onPoster,
         });
-    dependents = dependentsOf(trees, certs);
-    diagram.show(trees);
+    showTree = () => {
+      const trees = foldForest(forest, {
+        sections: path.sections,
+        opened: openBranches,
+      });
+      dependents = dependentsOf(trees, certs);
+      diagram.show(trees);
+    };
+    showTree();
     applyNextView();
     draftPanel.hidden = !editing && isEmpty(draft);
     poster.classList.toggle(
@@ -2178,8 +2212,42 @@ function setUpPoster(root: HTMLElement) {
       inline: "nearest",
     });
   };
+  // "More options" in the diagram opens and closes where it is: the new steps come after it. The first of
+  // them comes into view, in case the box is at the edge.
+  const toggleBranch = (slug: string) => {
+    const find = () =>
+      draftPanel.querySelector<HTMLElement>(
+        `[data-tree-options="${CSS.escape(slug)}"]`,
+      );
+    const before = find()?.getBoundingClientRect();
+    const opens = !openBranches.delete(slug);
+    if (opens) openBranches.add(slug);
+    showTree();
+    const box = find();
+    if (!box || !before) return;
+    box.focus({ preventScroll: true });
+    const now = box.getBoundingClientRect();
+    box
+      .closest(".cert-tree-scroll")
+      ?.scrollBy({ left: now.left - before.left, behavior: "instant" });
+    (root.classList.contains("is-fullscreen") ? root : window).scrollBy({
+      top: now.top - before.top,
+      behavior: "instant",
+    });
+    if (opens)
+      box.closest(".cert-tree-cell")?.nextElementSibling?.scrollIntoView({
+        behavior: scrolling(),
+        block: "nearest",
+        inline: "nearest",
+      });
+  };
   root.addEventListener("click", (event) => {
     const target = event.target as HTMLElement;
+    const options = target.closest<HTMLElement>("[data-tree-options]");
+    if (options) {
+      toggleBranch(options.dataset.treeOptions ?? "");
+      return;
+    }
     const locator = target.closest<HTMLElement>("[data-locate]");
     if (locator) {
       event.preventDefault();

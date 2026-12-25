@@ -13,10 +13,11 @@ import {
 import { dragToScroll } from "./drag-to-scroll";
 
 export type DiagramTree = Parameters<typeof diagramPlaces>[0][number];
-/** A certification of the plan (`node`) or a next step (`step`), and the one it hangs from. */
+/** A certification of the plan (`node`), a next step (`step`) or the box of the weaker ones (`more`), and
+ * the certification it hangs from. */
 export type DiagramCell = Pick<
   ReturnType<typeof diagramPlaces>["items"][number],
-  "slug" | "node" | "step" | "parent" | "before"
+  "slug" | "node" | "step" | "more" | "parent" | "before"
 >;
 type DiagramLine = ReturnType<typeof diagramLines>[number];
 

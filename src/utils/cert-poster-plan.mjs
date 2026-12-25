@@ -356,7 +356,8 @@ export function planPath({ certs, nextSteps, plan, held, shown = () => true }) {
  * The stages of one "After ..." section of the panel, split for showing: when the section has a stage below
  * FOLD_LEVEL (a next step or a strong follow-on), the stages from FOLD_LEVEL on ("Fits your interest",
  * "Adjacent", "Stretch or too early") fold into a closed "More options" box, counted by certification; a
- * section with nothing below FOLD_LEVEL keeps every stage open, so it never shows only a closed box.
+ * section with nothing below FOLD_LEVEL keeps every stage open, so it never shows only a closed box. The
+ * diagram folds the same next steps (foldForest in cert-poster-diagram.mjs).
  * @param {NextGroup[]} stages
  * @returns {{ open: NextGroup[], more: NextGroup[], count: number }}
  */
