@@ -2124,7 +2124,22 @@
             {
               "key": "implement-the-inventory-to-deliver-process/manage-warehouse-operations/configure-work-policies-and-work-breaks",
               "text": "Configure work policies and work breaks",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/supply-chain/warehousing/warehouse-work-policies"
+                  },
+                  "title": "Work policies - Supply Chain Management | Dynamics 365",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "A work policy controls whether warehouse work is created when a manufactured item is reported as finished, or when goods are received by using the Warehouse Management mobile app.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-the-inventory-to-deliver-process/manage-warehouse-operations/implement-location-directives",
@@ -5693,7 +5708,22 @@
             {
               "key": "implement-the-plan-to-produce-process/plan-production-operations/execute-explosion-and-validate-results",
               "text": "Execute explosion and validate results",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/supply-chain/master-planning/trace-explosion"
+                  },
+                  "title": "Use tracing for explosion",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how you can use tracing to explore the causes behind the outcome of an order explosion, including outlines on various examples.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-the-plan-to-produce-process/plan-production-operations/manage-production-order-lifecycle-stages-including-create-es",
@@ -5812,7 +5842,22 @@
             {
               "key": "implement-the-plan-to-produce-process/run-production-operations/configure-bom-and-formula-lines-resources-routes-and-warehou",
               "text": "Configure BOM and formula lines, resources, routes, and warehouses for subcontracting items",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/supply-chain/production-control/manage-subcontract-work-production"
+                  },
+                  "title": "Manage subcontracting work in production",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how subcontracted operations are managed in Dynamics 365 Supply Chain Management, including an outline on allocated production operations.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-the-plan-to-produce-process/run-production-operations/process-production-and-batch-orders-by-using-the-production",
@@ -5928,12 +5973,34 @@
             {
               "key": "implement-the-plan-to-produce-process/run-production-operations/create-and-process-picking-list-journals",
               "text": "Create and process picking list journals",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/dynamics365/finance/general-ledger/production-posting",
+                  "title": "Production order posting",
+                  "shownUnder": "implement-the-plan-to-produce-process/develop-production-strategies/configure-scrap-and-production-error-quantity-posting-parame"
+                }
+              ]
             },
             {
               "key": "implement-the-plan-to-produce-process/run-production-operations/create-and-process-job-card-and-route-card-journals",
               "text": "Create and process job card and route card journals",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/supply-chain/production-control/production-feedback"
+                  },
+                  "title": "Production feedback",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "The Production job card and Production route card journals are used to report time and quantities per job or operation.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-the-plan-to-produce-process/run-production-operations/create-and-process-reports-as-finished-journals",

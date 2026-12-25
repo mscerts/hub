@@ -1373,6 +1373,27 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "manage-and-maintain-devices/perform-remote-actions-on-devices/perform-bulk-remote-actions",
+      "target": "/intune/device-management/actions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Microsoft Intune supports bulk device actions, so IT admins can perform tasks on up to 100 devices at the same time.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Device Actions - Wipe, Lock, Locate, and More - Microsoft Intune"
+    },
+    {
+      "task": "manage-and-maintain-devices/perform-remote-actions-on-devices/sync-restart-retire-or-wipe-devices",
+      "target": "/intune/device-management/actions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "remotely manage, wipe, lock, restart, and secure",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Device Actions - Wipe, Lock, Locate, and More - Microsoft Intune"
     }
   ],
   "excludedFamilies": []

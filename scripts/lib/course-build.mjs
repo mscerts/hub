@@ -134,10 +134,14 @@ function pickOf(item, day) {
   return { pick };
 }
 
+/** Where a pick stands among the picks of its task: by class, then by where it came from, then by kind. */
+export const pickRank = (pick) =>
+  CLASS_ORDER[pick.class] * 100 +
+  SOURCE_ORDER[pick.source] * 10 +
+  KIND_ORDER[pick.target.kind];
+
 const pickOrder = (a, b) =>
-  CLASS_ORDER[a.pick.class] - CLASS_ORDER[b.pick.class] ||
-  SOURCE_ORDER[a.pick.source] - SOURCE_ORDER[b.pick.source] ||
-  KIND_ORDER[a.pick.target.kind] - KIND_ORDER[b.pick.target.kind] ||
+  pickRank(a.pick) - pickRank(b.pick) ||
   (b.item.coverage ?? 0) - (a.item.coverage ?? 0) ||
   byText(a.pick.target.path, b.pick.target.path);
 

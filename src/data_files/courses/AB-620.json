@@ -1158,7 +1158,36 @@
             {
               "key": "plan-and-configure-agent-solutions/configure-agent-identity-instructions-and-behavior/enable-and-manage-memory-for-user-specific-context",
               "text": "Enable and manage memory for user-specific context",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-copilot-studio/agents-experience/memory-manage-privacy"
+                  },
+                  "title": "Memory management and privacy (Microsoft Copilot) - Microsoft Copilot Studio",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how makers turn on Memory and review memories while they build, how users review and remove what an agent in Microsoft Copilot Studio remembers, and how memories are stored and retained.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-copilot-studio/agents-experience/memory-overview"
+                  },
+                  "title": "Memory (Microsoft Copilot) - Microsoft Copilot Studio",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn what Memory in Microsoft Copilot Studio is, what an agent remembers, where memories come from, and how agents apply them.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "plan-and-configure-agent-solutions/configure-agent-identity-instructions-and-behavior/select-and-configure-ai-models",

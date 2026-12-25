@@ -477,7 +477,50 @@
             {
               "key": "administer-github-enterprise-environment/support-github-enterprise-users-and-stakeholders/define-standards-for-workflows-branching-reviews-and-release",
               "text": "Define standards for workflows, branching, reviews, and releases",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/pull-requests/reference/managing-and-standardizing-pull-requests"
+                  },
+                  "title": "Managing and standardizing pull requests - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Manage and standardize pull requests using templates, code owners, protected branches, rulesets, and automated tools for consistent and secure repository contributions.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/pull-requests/reference/pull-request-reviews"
+                  },
+                  "title": "Pull request reviews - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Review pull requests to provide feedback, suggest changes, and ensure code quality before merging.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/repositories/releasing-projects-on-github/about-releases"
+                  },
+                  "title": "About releases - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can create a release to package software, along with release notes and links to binary files, for other people to use.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -547,12 +590,70 @@
             {
               "key": "administer-github-enterprise-environment/manage-deployment-and-licensing/explain-licensing-and-billing-models",
               "text": "Explain licensing and billing models",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/billing/concepts/enterprise-billing/billing-for-enterprises"
+                  },
+                  "title": "Billing for GitHub Enterprise - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Understand what makes up your enterprise bill so you can better forecast and manage costs.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/billing/get-started/how-billing-works"
+                  },
+                  "title": "How GitHub billing works - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Learn what you'll be charged for, when charges occur, and how to track your usage on GitHub to avoid billing surprises.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "administer-github-enterprise-environment/manage-deployment-and-licensing/monitor-license-usage-and-consumption",
               "text": "Monitor license usage and consumption",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/billing/how-tos/products/view-productlicense-use"
+                  },
+                  "title": "Viewing your usage of metered products and licenses - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Explore your use of features that are billed by usage and see how they contribute to your bill.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/billing/reference/license-reports"
+                  },
+                  "title": "License reports reference - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "License reports show details of the users consuming licenses that you pay for.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -791,7 +892,36 @@
             {
               "key": "implement-secure-software-development-and-compliance/enable-repository-security-features/define-and-implement-a-security-response-plan",
               "text": "Define and implement a security response plan",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/tutorials/secure-your-organization/prepare-for-a-security-incident"
+                  },
+                  "title": "Preparing for a security incident - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Create and maintain an up-to-date Security Incident Response Plan (SIRP) for your enterprise.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/tutorials/secure-your-organization/respond-to-a-security-incident"
+                  },
+                  "title": "Responding to a security incident - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Respond strategically to a security incident affecting organizations or repositories in your GitHub enterprise.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -801,7 +931,50 @@
             {
               "key": "implement-secure-software-development-and-compliance/manage-api-access-and-integrations/configure-personal-access-tokens",
               "text": "Configure personal access tokens",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+                  },
+                  "title": "Managing your personal access tokens - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can use a personal access token in place of a password when authenticating to GitHub in the command line or with the API.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-personal-access-tokens-in-your-enterprise"
+                  },
+                  "title": "Enforcing policies for personal access tokens in your enterprise - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Enterprise owners can control access to resources by applying policies to personal access tokens",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization"
+                  },
+                  "title": "Setting a personal access token policy for your organization - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Organization owners can control access to resources by applying policies to personal access tokens",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-secure-software-development-and-compliance/manage-api-access-and-integrations/understand-rate-limits-for-pats-and-github-apps",
@@ -860,7 +1033,50 @@
             {
               "key": "implement-secure-software-development-and-compliance/manage-api-access-and-integrations/approve-or-deny-app-usage-based-on-policy",
               "text": "Approve or deny app usage based on policy",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions"
+                  },
+                  "title": "About OAuth app access restrictions - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Organizations can choose which OAuth apps have access to their repositories and other resources by enabling OAuth app access restrictions.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization"
+                  },
+                  "title": "Approving OAuth apps for your organization - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "When an organization member or outside collaborator requests OAuth app access to organization resources, organization owners can approve or deny the request.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/organizations/managing-programmatic-access-to-your-organization/limiting-oauth-app-and-github-app-access-requests-and-installations"
+                  },
+                  "title": "Limiting OAuth app and GitHub App access requests and installations - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "As an organization owner, you can control which users can request organization access for apps, and whether repository admins can install GitHub Apps.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -994,12 +1210,70 @@
             {
               "key": "manage-github-actions/manage-runners/apply-ip-allow-lists-and-configure-networking-including-azur",
               "text": "Apply IP allow lists and configure networking (including Azure private networking)",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/enterprise-cloud@latest/admin/configuring-settings/hardening-security-for-your-enterprise/restricting-network-traffic-to-your-enterprise-with-an-ip-allow-list"
+                  },
+                  "title": "Restricting network traffic to your enterprise with an IP allow list - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can restrict access to your enterprise and only allow access to your resources from specified IP addresses by using an IP allow list.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/organizations/managing-organization-settings/about-azure-private-networking-for-github-hosted-runners-in-your-organization"
+                  },
+                  "title": "About Azure private networking for GitHub-hosted runners in your organization - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can create a private network configuration for your organization to use GitHub-hosted runners in your Azure Virtual Network(s) (VNET).",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "manage-github-actions/manage-runners/monitor-and-troubleshoot-runner-performance",
               "text": "Monitor and troubleshoot runner performance",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/actions/how-tos/administer/view-metrics"
+                  },
+                  "title": "Viewing GitHub Actions metrics - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can view metrics to monitor where your organization or repositories use GitHub Actions and how they are performing.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+                  },
+                  "title": "Monitoring and troubleshooting self-hosted runners - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can monitor your self-hosted runners to view their activity and diagnose common issues.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1048,7 +1322,22 @@
             {
               "key": "manage-github-actions/manage-encrypted-secrets/integrate-third-party-vaults",
               "text": "Integrate third-party vaults",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-hashicorp-vault"
+                  },
+                  "title": "Configuring OpenID Connect in HashiCorp Vault - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "OpenID Connect (OIDC) allows your GitHub Actions workflows to authenticate with a HashiCorp Vault to retrieve secrets.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -1067,7 +1356,36 @@
             {
               "key": "monitor-and-optimize-github-usage/monitor-enterprise-usage-and-activity/analyze-audit-logs-and-api-usage",
               "text": "Analyze audit logs and API usage",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
+                  },
+                  "title": "Reviewing the audit log for your organization - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "The audit log allows organization admins to quickly review the actions performed by members of your organization. It includes details such as who performed the action, what the action was, and when it was performed.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/rest/orgs/api-insights"
+                  },
+                  "title": "REST API endpoints for API Insights - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Use the REST API to view statistics for API usage in an organization.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "monitor-and-optimize-github-usage/monitor-enterprise-usage-and-activity/distinguish-admin-responsibilities-vs-github-support-and-gen",
@@ -1101,12 +1419,56 @@
             {
               "key": "monitor-and-optimize-github-usage/optimize-cost-and-performance/interpret-usage-reports-for-metered-products",
               "text": "Interpret usage reports for metered products",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/billing/reference/billing-reports"
+                  },
+                  "title": "Billing reports reference - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Billing reports show detailed GitHub usage, AI credits consumption, and billing information for your account.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "monitor-and-optimize-github-usage/optimize-cost-and-performance/recommend-strategies-for-license-and-resource-optimization",
               "text": "Recommend strategies for license and resource optimization",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/billing/concepts/budgets-and-alerts"
+                  },
+                  "title": "Budgets and alerts - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Budgets help you track and control spending on different products.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/billing/concepts/cost-centers"
+                  },
+                  "title": "Cost centers - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Cost centers allow you to attribute usage and spending to business units, improving accountability, forecasting, and cost allocation.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }

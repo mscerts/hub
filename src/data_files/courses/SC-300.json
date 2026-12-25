@@ -13072,7 +13072,14 @@
             {
               "key": "plan-and-implement-workload-identities/manage-and-monitor-app-access-by-using-microsoft-defender-fo/implement-application-enforced-restrictions",
               "text": "Implement application-enforced restrictions",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/entra/identity/conditional-access/policy-all-users-app-enforced-restrictions",
+                  "title": "Use application enforced restrictions to protect access from unmanaged devices",
+                  "shownUnder": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-conditional-access/implement-device-enforced-restrictions"
+                }
+              ]
             },
             {
               "key": "plan-and-implement-workload-identities/manage-and-monitor-app-access-by-using-microsoft-defender-fo/configure-conditional-access-app-control",

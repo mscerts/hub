@@ -3127,6 +3127,27 @@
       "at": "2026-11-14",
       "pinned": true,
       "title": "Plan a single sign-on deployment"
+    },
+    {
+      "task": "plan-and-implement-workload-identities/manage-and-monitor-app-access-by-using-microsoft-defender-fo/implement-application-enforced-restrictions",
+      "target": "/entra/identity/conditional-access/policy-all-users-app-enforced-restrictions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Under Access controls > Session, select Use app enforced restrictions, then select Select.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Use application enforced restrictions to protect access from unmanaged devices"
+    },
+    {
+      "task": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-conditional-access/implement-device-enforced-restrictions",
+      "target": "/entra/identity/conditional-access/policy-all-users-app-enforced-restrictions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use application enforced restrictions to protect access from unmanaged devices",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Use application enforced restrictions to protect access from unmanaged devices"
     }
   ],
   "excludedFamilies": []

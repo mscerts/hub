@@ -11,7 +11,12 @@
     },
     "scopeFingerprint": "f56e424ab131b61b250e956eef8c3c1974155958",
     "scope": {
-      "courses": [["AZ-401T00", "2026-11-30T22:40:00+00:00"]],
+      "courses": [
+        [
+          "AZ-401T00",
+          "2026-11-30T22:40:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/automate-inspection-health",
@@ -525,7 +530,22 @@
             {
               "key": "design-and-implement-processes-and-communications/design-traceability-and-flow-of-work/design-a-structure-for-the-flow-of-work-including-plan-build",
               "text": "Design a structure for the flow of work, including plan, build, deploy, and operate phases",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/devops/what-is-devops"
+                  },
+                  "title": "What is DevOps? - Azure DevOps",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/introduction-to-devops",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-processes-and-communications/design-traceability-and-flow-of-work/design-a-strategy-for-feedback-cycles-including-notification",
@@ -3116,7 +3136,36 @@
             {
               "key": "design-and-implement-build-and-release-pipelines/design-and-implement-azure-devops-pipelines-and-github-actio/design-and-implement-a-strategy-for-job-execution-order-incl",
               "text": "Design and implement a strategy for job execution order, including parallelism and multi-stage pipelines",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/devops/pipelines/process/phases"
+                  },
+                  "title": "Jobs in Azure Pipelines - Azure Pipelines",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/create-release-pipeline-devops",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/devops/pipelines/process/runs"
+                  },
+                  "title": "Pipeline runs - Azure Pipelines",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Understand how Azure Pipelines handles jobs, stages, and agents during pipeline runs. Learn to resolve issues and improve your pipelines.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-build-and-release-pipelines/design-and-implement-azure-devops-pipelines-and-github-actio/create-reusable-pipeline-elements-including-yaml-templates-t",

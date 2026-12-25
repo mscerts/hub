@@ -1302,7 +1302,22 @@
             {
               "key": "implement-tool-use-and-environment-interaction/operate-agents-with-safe-execution-paths-and-robust-error-ha/implement-escalation-paths",
               "text": "Implement escalation paths",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/use-copilot-agents/cloud-agent/manage-rationale-confidence-approvals"
+                  },
+                  "title": "Managing rationale, confidence, and approvals for issues - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Changes rated below the threshold are held as suggestions; changes at or above it apply automatically.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-tool-use-and-environment-interaction/operate-agents-with-safe-execution-paths-and-robust-error-ha/implement-traceability-and-accountability-for-agent-actions",
@@ -1579,7 +1594,22 @@
             {
               "key": "perform-evaluation-error-analysis-and-tuning/define-success-criteria-and-evaluation-signals-for-agent-tas/specify-expected-outcomes-and-operational-constraints-for-ag",
               "text": "Specify expected outcomes and operational constraints for agent tasks",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/tutorials/cloud-agent/get-the-best-results"
+                  },
+                  "title": "Best practices for using GitHub Copilot to work on tasks - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Complete acceptance criteria on what a good solution looks like (for example, should there be unit tests?).",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "perform-evaluation-error-analysis-and-tuning/define-success-criteria-and-evaluation-signals-for-agent-tas/identify-qualitative-and-quantitative-evaluation-signals-to",
@@ -1693,7 +1723,36 @@
             {
               "key": "perform-evaluation-error-analysis-and-tuning/tune-agent-behavior-based-on-evaluation-results/revise-instructions-workflows-or-constraints",
               "text": "Revise instructions, workflows, or constraints",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/prompting-and-context/custom-instructions"
+                  },
+                  "title": "Custom instructions for GitHub Copilot - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Customize GitHub Copilot responses to your preferences, project conventions, and organization requirements.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions"
+                  },
+                  "title": "Adding repository custom instructions for GitHub Copilot - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Create repository custom instructions files that give Copilot additional context on how to understand your project and how to build, test and validate its changes.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "perform-evaluation-error-analysis-and-tuning/tune-agent-behavior-based-on-evaluation-results/refine-memory-usage",
@@ -1710,7 +1769,36 @@
             {
               "key": "perform-evaluation-error-analysis-and-tuning/tune-agent-behavior-based-on-evaluation-results/refine-tool-usage-and-tool-access",
               "text": "Refine tool usage and tool access",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools"
+                  },
+                  "title": "Allowing and denying tool use - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Control which tools Copilot CLI can use to avoid unintended changes.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/reference/custom-agents-configuration"
+                  },
+                  "title": "Custom agents configuration - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "The custom agent tools property controls which tools are available to your agent, including those from MCP servers.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -1894,7 +1982,36 @@
             {
               "key": "orchestrate-multi-agent-coordination/detect-and-respond-to-multi-agent-failures-and-degraded-beha/implement-multi-agent-recovery-patterns-including-rollback-a",
               "text": "Implement multi-agent recovery patterns, including rollback and human-in-the-loop",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes"
+                  },
+                  "title": "Canceling operations and rolling back changes in GitHub Copilot CLI - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Stop an active Copilot CLI operation, or rewind a session to undo changes in conversation history and optionally restore files.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-cli/use-copilot-cli/steer-agents"
+                  },
+                  "title": "Steering agents in GitHub Copilot CLI - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Interrupt an agent that is heading in the wrong direction.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1926,7 +2043,22 @@
             {
               "key": "orchestrate-multi-agent-coordination/manage-the-lifecycle-of-agents-within-multi-agent-workflows/update-reconfigure-or-replace-agents-without-disrupting-acti",
               "text": "Update, reconfigure, or replace agents without disrupting active workflows",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/test-custom-agents"
+                  },
+                  "title": "Testing and releasing custom agents in your organization or enterprise - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Before you release or update a custom agent in your organization or enterprise, you can test the agent privately to ensure it meets your standards.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "orchestrate-multi-agent-coordination/manage-the-lifecycle-of-agents-within-multi-agent-workflows/retire-agents-while-preserving-auditability-and-workflow-con",
@@ -2049,7 +2181,36 @@
             {
               "key": "implement-guardrails-and-accountability/implement-guardrails-and-human-in-the-loop-workflows/preserve-execution-velocity-by-minimizing-approvals-that-do",
               "text": "Preserve execution velocity by minimizing approvals that do not materially reduce risk",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/autopilot"
+                  },
+                  "title": "Allowing GitHub Copilot to work autonomously - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Autopilot mode lets Copilot carry a well-defined coding task through multiple steps without waiting for you after each step.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/customizations/allowing-safe-commands"
+                  },
+                  "title": "Allowing safe commands to run without manual approval - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "The assisted permissions option reduces manual approval prompts by using a large language model to assess permission requests.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }

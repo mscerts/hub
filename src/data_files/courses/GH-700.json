@@ -219,12 +219,70 @@
             {
               "key": "use-github-platform-features/apply-github-management-best-practices-and-policies/adhere-to-organizational-standards",
               "text": "Adhere to organizational standards",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-organization-instructions"
+                  },
+                  "title": "Adding organization custom instructions for GitHub Copilot - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Customize Copilot responses for members of your organization.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/pull-requests/reference/managing-and-standardizing-pull-requests"
+                  },
+                  "title": "Managing and standardizing pull requests - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Manage and standardize pull requests using templates, code owners, protected branches, rulesets, and automated tools for consistent and secure repository contributions.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "use-github-platform-features/apply-github-management-best-practices-and-policies/understand-considerations-for-secrets-management",
               "text": "Understand considerations for secrets management",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/concepts/secret-security/secret-leakage-risks"
+                  },
+                  "title": "Secret leakage risks - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Secrets like API keys, passwords, and tokens committed to repositories can be exploited by unauthorized users, creating security, compliance, and financial risk to your organization.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/get-started/learning-to-code/storing-your-secrets-safely"
+                  },
+                  "title": "Storing your secrets safely - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Learn about secrets in software development and how you can manage them safely.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "use-github-platform-features/apply-github-management-best-practices-and-policies/evaluate-governance-privacy-usage-and-risk-controls",
@@ -601,12 +659,42 @@
             {
               "key": "use-github-platform-features/track-and-capture-work/link-pull-requests",
               "text": "Link pull requests",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue"
+                  },
+                  "title": "Linking a pull request to an issue - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can link a pull request or branch to an issue to show that a fix is in progress and to automatically close the issue when the pull request or branch is merged.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "use-github-platform-features/track-and-capture-work/link-project-items",
               "text": "Link project items",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/issues/planning-and-tracking-with-projects/managing-items-in-your-project/adding-items-to-your-project"
+                  },
+                  "title": "Adding items to your project - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Learn how to add pull requests, issues, and draft issues to your projects individually or in bulk.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "use-github-platform-features/track-and-capture-work/create-and-update-wikis",
@@ -676,17 +764,54 @@
             {
               "key": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/manage-sessions-including-starting-resuming-renaming-pinning",
               "text": "Manage sessions, including starting, resuming, renaming, pinning, and archiving",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/github-copilot-app/agent-sessions"
+                  },
+                  "title": "Working with agent sessions in the GitHub Copilot app - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Run multiple isolated agent sessions simultaneously, each with its own branch, and steer them using different session modes, models, and tools.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
               "text": "Select an agent",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents"
+                  },
+                  "title": "About GitHub Copilot agents - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Copilot agents use context and tools to plan and complete tasks. You can choose where and how you work with them.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/use-mentions-to-attach-content-including-tools-files-and-iss",
               "text": "Use @ mentions to attach content including tools, files, and issues",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/reference/chat-cheat-sheet",
+                  "title": "GitHub Copilot Chat cheat sheet - GitHub Docs",
+                  "shownUnder": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/use-slash-commands-including-explain-fix-tests-doc-clear-del"
+                }
+              ]
             },
             {
               "key": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/use-slash-commands-including-explain-fix-tests-doc-clear-del",
@@ -767,17 +892,62 @@
             {
               "key": "enhance-productivity-by-using-github-copilot/write-instructions-and-prompts-that-produce-reliable-outputs/define-the-data-to-be-acted-on-and-input-variables",
               "text": "Define the data to be acted on and input variables",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/prompting-and-context/prompt-files"
+                  },
+                  "title": "Prompt files for GitHub Copilot - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "They can include input variables and additional context so you can reuse a prompt with different inputs.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "enhance-productivity-by-using-github-copilot/write-instructions-and-prompts-that-produce-reliable-outputs/specify-structure-of-the-response-such-as-table-format-or-ma",
               "text": "Specify structure of the response, such as table format or maximum length",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/openai/concepts/prompt-engineering"
+                  },
+                  "title": "Prompt engineering techniques | Microsoft Foundry Models",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Using your prompt to specify the structure of the output can have a significant effect on the nature and quality of the results.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "enhance-productivity-by-using-github-copilot/write-instructions-and-prompts-that-produce-reliable-outputs/revert-changes-by-using-checkpoints",
               "text": "Revert changes by using checkpoints",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes"
+                  },
+                  "title": "Canceling operations and rolling back changes in GitHub Copilot CLI - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Stop an active Copilot CLI operation, or rewind a session to undo changes in conversation history and optionally restore files.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -804,12 +974,56 @@
             {
               "key": "enhance-productivity-by-using-github-copilot/create-and-manage-custom-agents/create-a-custom-agent-by-adding-web-search-to-instructions-o",
               "text": "Create a custom agent by adding web search to instructions or prompts",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/customizations/custom-agents"
+                  },
+                  "title": "Custom agents - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "An agent profile is a Markdown file with YAML frontmatter. It describes the agent's purpose, gives it instructions, and can restrict its available tools.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/reference/custom-agents-configuration"
+                  },
+                  "title": "Custom agents configuration - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "The custom agent tools property controls which tools are available to your agent, including those from MCP servers.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "enhance-productivity-by-using-github-copilot/create-and-manage-custom-agents/save-an-agent-to-a-github-project",
               "text": "Save an agent to a GitHub project",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/create-custom-agents"
+                  },
+                  "title": "Creating custom agents for Copilot cloud agent - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can create specialized agents with tailored expertise for specific development tasks.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "enhance-productivity-by-using-github-copilot/create-and-manage-custom-agents/implement-agent-guardrails",
@@ -850,7 +1064,22 @@
             {
               "key": "enhance-productivity-by-using-github-copilot/create-and-manage-custom-agents/review-custom-agent-activities",
               "text": "Review custom agent activities",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents"
+                  },
+                  "title": "Managing agent sessions - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Monitor an agent's progress in real time, steer it with follow-up prompts, and stop or archive sessions.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -886,7 +1115,36 @@
             {
               "key": "design-and-implement-agentic-workflows-and-automations/design-agentic-workflows-and-automations/identify-use-cases-that-can-be-optimized-by-agentic-workflow",
               "text": "Identify use cases that can be optimized by agentic workflows or automations",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations"
+                  },
+                  "title": "Copilot automations - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Automations let you run Copilot cloud agent automatically on a schedule, in response to events in a repository, or programmatically via the API.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows"
+                  },
+                  "title": "GitHub Agentic Workflows - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "GitHub Agentic Workflows are AI-powered repository automations that you define in markdown and run as GitHub Actions workflows.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/design-agentic-workflows-and-automations/decompose-use-cases-into-processes-and-tasks",
@@ -913,7 +1171,22 @@
             {
               "key": "design-and-implement-agentic-workflows-and-automations/design-agentic-workflows-and-automations/specify-decision-making-criteria",
               "text": "Specify decision-making criteria",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/actions/tutorials/develop-agentic-workflows-in-github-actions"
+                  },
+                  "title": "Develop agentic workflows in GitHub Actions - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Ask the agent to refine the review criteria, add more checks, or debug a failed run—all in natural language.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/design-agentic-workflows-and-automations/align-agentic-workflows-with-common-design-patterns",
@@ -961,27 +1234,78 @@
             {
               "key": "design-and-implement-agentic-workflows-and-automations/implement-agentic-workflows/create-agentic-workflow-files",
               "text": "Create agentic workflow files",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/github-agentic-workflows/creating-github-agentic-workflows"
+                  },
+                  "title": "Creating GitHub Agentic Workflows - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "To create an agentic workflow, you define the workflow in markdown, compile it into a .lock.yml file, commit both files, then run it through GitHub Actions triggers or the GitHub CLI.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/implement-agentic-workflows/configure-workflow-schedule-permissions-and-output",
               "text": "Configure workflow, schedule, permissions, and output",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/how-tos/github-agentic-workflows/creating-github-agentic-workflows",
+                  "title": "Creating GitHub Agentic Workflows - GitHub Docs",
+                  "shownUnder": "design-and-implement-agentic-workflows-and-automations/implement-agentic-workflows/create-agentic-workflow-files"
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/implement-agentic-workflows/configure-folder-structure-for-an-agentic-workflow",
               "text": "Configure folder structure for an agentic workflow",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/how-tos/github-agentic-workflows/creating-github-agentic-workflows",
+                  "title": "Creating GitHub Agentic Workflows - GitHub Docs",
+                  "shownUnder": "design-and-implement-agentic-workflows-and-automations/implement-agentic-workflows/create-agentic-workflow-files"
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/implement-agentic-workflows/create-agentic-workflow-instructions",
               "text": "Create agentic workflow instructions",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/how-tos/github-agentic-workflows/creating-github-agentic-workflows",
+                  "title": "Creating GitHub Agentic Workflows - GitHub Docs",
+                  "shownUnder": "design-and-implement-agentic-workflows-and-automations/implement-agentic-workflows/create-agentic-workflow-files"
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/implement-agentic-workflows/configure-self-critique-loops",
               "text": "Configure self-critique loops",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/getting-a-second-opinion"
+                  },
+                  "title": "Getting a second opinion with the rubber duck agent - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Use the rubber duck agent to get an independent critique of plans, code, and tests in GitHub Copilot CLI or the GitHub Copilot app.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -991,17 +1315,46 @@
             {
               "key": "design-and-implement-agentic-workflows-and-automations/implement-automations/select-and-configure-triggers",
               "text": "Select and configure triggers",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations"
+                  },
+                  "title": "Creating automations with Copilot cloud agent - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Create and manage automations to run Copilot cloud agent on a schedule, in response to events in a repository, or programmatically via the API.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/implement-automations/configure-prompts-and-models",
               "text": "Configure prompts and models",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations",
+                  "title": "Creating automations with Copilot cloud agent - GitHub Docs",
+                  "shownUnder": "design-and-implement-agentic-workflows-and-automations/implement-automations/select-and-configure-triggers"
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/implement-automations/select-and-configure-tools-within-automations",
               "text": "Select and configure tools within automations",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations",
+                  "title": "Creating automations with Copilot cloud agent - GitHub Docs",
+                  "shownUnder": "design-and-implement-agentic-workflows-and-automations/implement-automations/select-and-configure-triggers"
+                }
+              ]
             }
           ]
         },
@@ -1086,7 +1439,22 @@
             {
               "key": "design-and-implement-agentic-workflows-and-automations/integrate-skills-and-mcp-servers/call-skills",
               "text": "Call skills",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/customizations/agent-skills"
+                  },
+                  "title": "Agent skills - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Agent skills are folders of instructions, scripts, and resources that Copilot can load when relevant to improve its performance in specialized tasks.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/integrate-skills-and-mcp-servers/connect-agentic-workflows-to-mcp-servers-to-improve-context",
@@ -1149,7 +1517,22 @@
             {
               "key": "perform-human-in-the-loop-tasks-for-agentic-workflows/design-human-review-and-validation-practices/design-and-configure-escalation-paths-based-on-tool-usage",
               "text": "Design and configure escalation paths based on tool usage",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools"
+                  },
+                  "title": "Allowing and denying tool use - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can allow or deny permissions for tools either when you start the CLI or during your interactive session.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1159,22 +1542,74 @@
             {
               "key": "perform-human-in-the-loop-tasks-for-agentic-workflows/interact-with-agentic-workflows/respond-to-requests-for-interaction-from-agentic-workflows-i",
               "text": "Respond to requests for interaction from agentic workflows, including approvals, rejections, or revisions",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/use-copilot-agents/cloud-agent/manage-rationale-confidence-approvals"
+                  },
+                  "title": "Managing rationale, confidence, and approvals for issues - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Set up and manage rationale, confidence, and approvals for issues handled by automations.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "perform-human-in-the-loop-tasks-for-agentic-workflows/interact-with-agentic-workflows/interact-with-an-agentic-workflow-while-it-is-running",
               "text": "Interact with an agentic workflow while it is running",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents",
+                  "title": "Managing agent sessions - GitHub Docs",
+                  "shownUnder": "enhance-productivity-by-using-github-copilot/create-and-manage-custom-agents/review-custom-agent-activities"
+                }
+              ]
             },
             {
               "key": "perform-human-in-the-loop-tasks-for-agentic-workflows/interact-with-agentic-workflows/interact-with-agentic-workflows-to-resolve-failures",
               "text": "Interact with agentic workflows to resolve failures",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/actions/how-tos/monitor-workflows/use-workflow-run-logs"
+                  },
+                  "title": "Using workflow run logs - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can view, search, and download the logs for each job in a workflow run.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "perform-human-in-the-loop-tasks-for-agentic-workflows/interact-with-agentic-workflows/stop-an-agentic-workflow-that-is-running",
               "text": "Stop an agentic workflow that is running",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/actions/how-tos/manage-workflow-runs/cancel-a-workflow-run"
+                  },
+                  "title": "Canceling a workflow run - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can cancel a workflow run, including all jobs and steps, that is in progress.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1184,17 +1619,54 @@
             {
               "key": "perform-human-in-the-loop-tasks-for-agentic-workflows/supervise-and-monitor-agentic-workflows/ensure-that-agentic-workflows-meet-requirements",
               "text": "Ensure that agentic workflows meet requirements",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output"
+                  },
+                  "title": "Review output from Copilot - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Inspect the proposed changes in the pull request and ensure that you are comfortable running your workflows on the pull request branch.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "perform-human-in-the-loop-tasks-for-agentic-workflows/supervise-and-monitor-agentic-workflows/review-agentic-workflow-outputs",
               "text": "Review agentic workflow outputs",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output",
+                  "title": "Review output from Copilot - GitHub Docs",
+                  "shownUnder": "perform-human-in-the-loop-tasks-for-agentic-workflows/supervise-and-monitor-agentic-workflows/ensure-that-agentic-workflows-meet-requirements"
+                }
+              ]
             },
             {
               "key": "perform-human-in-the-loop-tasks-for-agentic-workflows/supervise-and-monitor-agentic-workflows/monitor-agentic-workflow-runs",
               "text": "Monitor agentic workflow runs",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/actions/how-tos/monitor-workflows/view-workflow-run-history"
+                  },
+                  "title": "Viewing workflow run history - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can view logs for each run of a workflow. Logs include the status for each job and step in a workflow.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }

@@ -6651,7 +6651,22 @@
             {
               "key": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/manage-copilot-user-experiences",
               "text": "Manage Copilot user experiences",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/copilot/implement/configure-copilot-admin-center"
+                  },
+                  "title": "Configure Microsoft Copilot settings in the Microsoft 365 admin center",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/configure-copilot-settings-extensibility",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/manage-microsoft-365-copilot-cowork",

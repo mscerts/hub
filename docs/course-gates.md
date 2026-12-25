@@ -96,6 +96,20 @@ A course that was edited by hand (a page added, moved to another task, a pointer
 | Say that a module shown under one task also covers another (the pointer note) | An `accept` for the other task, class `core`, **not** pinned, and a pinned `accept` where the module is shown. The builder writes the note when the other task has no module of its own. |
 | Follow a page that Learn moved | An `accept` for the new address and a `reject` for the old one, so that the old address is not added back. |
 
+**`scripts/course-add.mjs` does the first and the fourth row for you** (2026-12-25; the pure half is `scripts/lib/course-add.mjs`, the page reader `scripts/lib/course-page.mjs`):
+
+```bash
+node scripts/course-add.mjs AZ-104 --task "<task key>" --page /azure/storage/common/storage-redundancy --quote "a sentence of the page" [--write]
+node scripts/course-add.mjs AZ-104 --from pages.json [--write]     # a JSON list of { task, page, quote }
+```
+
+- It reads every page on its site first, one at a time. The page must exist at exactly that address, and the quote, the sentence that shows why the page covers the task, must be on it word for word. A `supporting` page also needs `relation` and `why`.
+- The page goes into **every course file of the exam that has the task**: the course in force, the upcoming and the previous one. A page added to only one of them would be marked as a difference between the two versions, though the study guide never changed there. When a course shows the page under another task already, the task gets a pointer instead of a second card.
+- It writes the decisions of the table above, counts again what the course gained and lost at its last change (`src/data_files/course-changes.json`) and renders the page of the course.
+- Without `--write` it only says what it would do. Nothing is written when one page is not right, when a changed course file would not be valid, or when the maintainer rejected the page for that task (change the decision first).
+
+On 2026-12-25 it added the 397 pages and pointers of 265 tasks that had none, in 37 courses; building all 46 courses again from their records gave back every one of them, word for word.
+
 Measured on 2026-11-15 on the 42 course files, with the candidates reconstructed from each course and none of the 357 pinned hand placements offered as a candidate again: the rebuild returned every pick under its task with its class, and every pointer note. Without the two rules the same rebuild lost 340 picks and all 125 hand-written pointer notes. The same day AZ-104 was rebuilt for real from its stored judgments (`gate`, then `build`) after eleven pages had been moved or added by hand: the builder returned the hand-edited course exactly, 1192 picks and 41 pointer notes, twelve of the picks from the `manual` list. What a rebuild does not keep for a page that is no candidate any more: the judge's evidence quote (the maintainer's reason takes its place), the `was` of a moved page, and the exact source label of a module (`P1` when it is in the exam's course, else `P3`).
 
 ## Running it

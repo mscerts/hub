@@ -2291,6 +2291,169 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/configure-copilot-for-third-party-ccaas-solutions",
+      "target": "/contact-center-intelligence/implement/overview-contact-center-intelligence",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Microsoft Contact Center Intelligence adds an intelligent layer to your existing CCaaS platforms. Discover how to deploy omnichannel agents and improve AI workflows today.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Overview of Microsoft Contact Center Intelligence"
+    },
+    {
+      "task": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/configure-copilot-for-third-party-ccaas-solutions",
+      "target": "/dynamics365/customer-service/develop/embed-third-party-contact-center",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to build a Channel Integration Framework 2.0 agent panel that brings calls, a live transcript, and case handling from NiCE CXone or another contact center as a service (CCaaS) provider into Copilot Service workspace.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Embed a non-Microsoft contact center in Copilot Service workspace (preview)"
+    },
+    {
+      "task": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-agent-simulation-to-evaluate-journeys",
+      "target": "/dynamics365/contact-center/administer/configure-simulation-agent",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Simulate your AI agents in Dynamics 365 Contact Center to validate routing. Ensure accurate voice call handling by running natural language prompts.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Use AI-generated conversations for agentic simulations in Dynamics 365 Contact Center (preview)"
+    },
+    {
+      "task": "implement-channels/configure-chat-and-digital-channels/configure-the-record-based-channel",
+      "target": "/dynamics365/customer-service/administer/set-up-record-routing",
+      "decision": "accept",
+      "class": "core",
+      "reason": "To route records, you must enable them for routing in the records channel configuration.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Set up unified routing for records"
+    },
+    {
+      "task": "configure-work-distribution/configure-basic-and-unified-routing/configure-routing-for-records",
+      "target": "/dynamics365/customer-service/administer/set-up-record-routing",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Set up unified routing for records",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Set up unified routing for records"
+    },
+    {
+      "task": "implement-channels/configure-chat-and-digital-channels/manage-chat-in-native-mobile-apps-by-using-the-messaging-sdk",
+      "target": "/dynamics365/customer-service/develop/render-live-chat-widget-mobile",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about the mobile messaging SDK and how to use sample code to embed live chat widget code directly in your mobile apps.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Customize live chat widgets for mobile apps"
+    },
+    {
+      "task": "implement-channels/provision-and-manage-the-voice-channel/configure-inbound-and-outbound-calling-profiles",
+      "target": "/dynamics365/customer-service/administer/configure-outbound-inbound-profiles",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to create outbound and inbound profiles for direct inward dialing and outbound calling.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Configure outbound and inbound profiles"
+    },
+    {
+      "task": "implement-channels/provision-and-manage-the-voice-channel/configure-the-voice-channel",
+      "target": "/dynamics365/customer-service/administer/configure-outbound-inbound-profiles",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Inbound and outbound profiles are configured for the voice channel next to the channel setup.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Configure outbound and inbound profiles"
+    },
+    {
+      "task": "implement-channels/configure-channel-features/use-best-practices-for-developing-ai-capabilities",
+      "target": "/dynamics365/customer-service/administer/configure-bot-best-practices",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Explore best practices for configuring AI agents in Dynamics 365 Contact Center.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Best practices for configuring AI agents"
+    },
+    {
+      "task": "configure-agents-and-ai-capabilities/configure-voice-agents/implement-best-practices-for-configuring-voice-agents",
+      "target": "/dynamics365/customer-service/administer/configure-bot-best-practices",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Best practices for configuring AI agents"
+    },
+    {
+      "task": "implement-channels/configure-channel-features/evaluate-the-total-cost-of-ownership-for-a-dynamics-365-cont",
+      "target": "/dynamics365/customer-service/administer/voice-channel-pricing-scenarios",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use this article to understand how pricing works in the voice channel.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Pricing scenarios for voice calling"
+    },
+    {
+      "task": "implement-channels/configure-channel-features/evaluate-the-total-cost-of-ownership-for-a-dynamics-365-cont",
+      "target": "/power-platform/admin/manage-usage-customer-conversation-harness",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to plan, control, and monitor Copilot Credit consumption for Microsoft Contact Center AI customer conversations.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Manage costs for agents powered by the Customer Conversation harness - Power Platform"
+    },
+    {
+      "task": "configure-agents-and-ai-capabilities/configure-agent-assist-capabilities-in-dynamics-365-contact/extend-copilot-capabilities-with-prompt-plugins-and-tools",
+      "target": "/dynamics365/customer-service/administer/extend-copilot-with-copilot-studio",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to extend Copilot in Dynamics 365 Customer Service by using the Microsoft Copilot Studio.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Extend Copilot with Copilot Studio (preview)"
+    },
+    {
+      "task": "configure-agents-and-ai-capabilities/configure-voice-agents/configure-compliant-call-recording-in-copilot-studio",
+      "target": "/microsoft-copilot-studio/voice-consent-based-record",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use the consent based recording settings so your voice-enabled agent requests a user's consent when interacting with your customers.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Consent-based recording - Microsoft Copilot Studio"
+    },
+    {
+      "task": "configure-agents-and-ai-capabilities/configure-voice-agents/configure-the-real-time-speech-agent",
+      "target": "/microsoft-copilot-studio/voice-realtime-configure",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Handle dynamic customer interactions by configuring real-time agents in Microsoft Copilot Studio. Learn how to enable voice and customize speech.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Configure real-time agents - Microsoft Copilot Studio"
     }
   ],
   "excludedFamilies": []

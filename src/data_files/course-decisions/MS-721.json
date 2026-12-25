@@ -952,6 +952,192 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-meetings/recommend-methods-for-assigning-policies",
+      "target": "/microsoftteams/assign-policies-users-and-groups",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn the different ways to assign policies to users and groups in Microsoft Teams.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Assign policies to users and groups - Microsoft Teams"
+    },
+    {
+      "task": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-meetings/recommend-methods-for-assigning-policies",
+      "target": "/microsoftteams/policy-assignment-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn the different ways to assign policies and policy packages to users and groups in Microsoft Teams.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Assign policies in Teams - Microsoft Teams"
+    },
+    {
+      "task": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-phone-and-pstn-connectivity/recommend-an-appropriate-billing-method-for-communications-c",
+      "target": "/microsoftteams/calling-plans-for-office-365",
+      "decision": "accept",
+      "class": "core",
+      "reason": "These customers need to purchase Communication Credits to fund their Pay-As-You-Go Calling Plan.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Microsoft Teams Calling Plans - Microsoft Teams"
+    },
+    {
+      "task": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-phone-and-pstn-connectivity/recommend-an-appropriate-billing-method-for-communications-c",
+      "target": "/microsoftteams/what-are-communications-credits",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Communication Credits are a billing tool to pay for consumed minutes of Audio Conferencing and Microsoft Calling Plan overages.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "What are Communication Credits? - Microsoft Teams"
+    },
+    {
+      "task": "plan-and-design-collaboration-communications-systems/prepare-the-network-for-teams/specify-the-network-configuration-for-certified-devices",
+      "target": "/microsoftteams/phones/prepare-network-teams-phones",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about how to prepare your network infrastructure for deploying Microsoft Teams phones so that you can take advantage of all of the available features.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Prepare your network for Team phones - Microsoft Teams"
+    },
+    {
+      "task": "configure-and-manage-teams-meetings-webinars-and-town-halls/configure-and-manage-teams-meetings/configure-cloud-video-interop-policies",
+      "target": "/microsoftteams/cloud-video-interop",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use Cloud Video Interop(CVI) as an intermediate solution to allow third-party meeting room devices to join Microsoft Teams meetings and events. This article explains how you can plan and set up Cloud Video Interop(CVI) for users in your organization and has release notes. Presenters can join and present in Teams events using their own Video Teleconferencing (VTC) devices, even if they're not Teams Rooms devices. Organizers can share CVI join codes directly from the event's share event dialog with presenters.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Manage and set up Cloud Video Interop for Microsoft Teams - Microsoft Teams"
+    },
+    {
+      "task": "configure-and-manage-teams-phone/create-and-configure-teams-phone-policies/create-and-configure-routing-of-unassigned-numbers",
+      "target": "/microsoftteams/routing-calls-to-unassigned-numbers",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to configure routing options for unassigned phone numbers in Microsoft Teams.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Configure routing options for unassigned phone numbers - Microsoft Teams"
+    },
+    {
+      "task": "configure-and-manage-teams-phone/configure-emergency-calling/configure-networks-and-locations-location-information-servic",
+      "target": "/microsoftteams/add-change-remove-emergency-location-organization",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to add, change, or remove an emergency location for your organization and how to assign a location to your users.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Manage emergency locations - Microsoft Teams"
+    },
+    {
+      "task": "configure-and-manage-teams-phone/configure-emergency-calling/configure-networks-and-locations-location-information-servic",
+      "target": "/microsoftteams/cloud-voice-network-settings",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about the network settings that you must configure for Location-Based Routing for Direct Routing and enhanced emergency services.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Network settings for cloud voice features - Microsoft Teams"
+    },
+    {
+      "task": "configure-and-manage-teams-phone/configure-emergency-calling/configure-networks-and-locations-location-information-servic",
+      "target": "/microsoftteams/configure-dynamic-emergency-calling",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to configure the Teams Phone dynamic emergency calling feature.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Configure dynamic emergency calling - Microsoft Teams"
+    },
+    {
+      "task": "configure-and-manage-teams-phone/configure-and-manage-calling-features-for-teams-phone/configure-group-call-pickup",
+      "target": "/microsoftteams/call-sharing-and-group-call-pickup",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Call sharing and group call pickup in Microsoft Teams let users share incoming calls with colleagues so that calls can be captured when the user is unavailable.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Call sharing and group call pickup - Microsoft Teams"
+    },
+    {
+      "task": "configure-and-manage-teams-phone/configure-and-manage-direct-routing-for-teams-phone/create-and-configure-a-pstn-gateway",
+      "target": "/microsoftteams/direct-routing-connect-the-sbc",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to configure and connect your SBC to Teams Phone Direct Routing.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Connect your Session Border Controller (SBC) to Direct Routing - Microsoft Teams"
+    },
+    {
+      "task": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-phone-and-pstn-connectivity/plan-and-design-direct-routing",
+      "target": "/microsoftteams/direct-routing-connect-the-sbc",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Connect your Session Border Controller (SBC) to Direct Routing"
+    },
+    {
+      "task": "configure-and-manage-teams-rooms-and-devices/manage-and-maintain-teams-rooms-and-devices/specify-intune-configuration-requirements-for-teams-devices",
+      "target": "/microsoftteams/devices/teams-aosp-enrollment",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn to configure Intune for automatic enrollment for Teams Android devices",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Intune Enrollment for Teams Android Devices - Microsoft Teams"
+    },
+    {
+      "task": "configure-and-manage-teams-rooms-and-devices/manage-and-maintain-teams-rooms-and-devices/specify-intune-configuration-requirements-for-teams-devices",
+      "target": "/microsoftteams/phones/phones-deploy",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This article gives you an overview of how to deploy and configure Intune and Conditional Access to support Teams Phones.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Deploy Teams Phones using Conditional Access and Intune - Microsoft Teams"
+    },
+    {
+      "task": "configure-and-manage-teams-rooms-and-devices/configure-and-manage-teams-rooms-on-windows/customize-teams-rooms-on-windows-settings-by-using-an-xml-co",
+      "target": "/microsoftteams/rooms/xml-config-file",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Remote management of the default settings used by a Microsoft Teams Rooms device and creating a master settings file.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Remotely manage Microsoft Teams Rooms device settings - Microsoft Teams"
+    },
+    {
+      "task": "configure-and-manage-teams-rooms-and-devices/configure-optional-features-for-teams-rooms-and-devices/configure-hot-desking-on-teams-shared-devices",
+      "target": "/microsoftteams/devices/hot-desking-teams-displays",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to set up and deploy hot desking for Teams Displays.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Hot desking Teams displays - Microsoft Teams"
     }
   ],
   "excludedFamilies": []

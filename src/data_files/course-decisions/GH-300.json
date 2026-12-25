@@ -336,6 +336,115 @@
       "at": "2026-11-17",
       "pinned": true,
       "title": "Prompt engineering for GitHub Copilot - GitHub Docs"
+    },
+    {
+      "task": "use-github-copilot-features/use-github-copilot-cli/identify-the-steps-for-installing-github-copilot-cli",
+      "target": "/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to install Copilot CLI so that you can use Copilot directly from the command line.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Installing GitHub Copilot CLI - GitHub Docs"
+    },
+    {
+      "task": "use-github-copilot-features/use-github-copilot-cli/generate-scripts-and-manage-files-with-github-copilot-cli",
+      "target": "/en/copilot/concepts/copilot-surfaces/copilot-cli",
+      "decision": "accept",
+      "class": "core",
+      "reason": "The command-line interface (CLI) for GitHub Copilot allows you to use Copilot directly from your terminal.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "GitHub Copilot CLI - GitHub Docs"
+    },
+    {
+      "task": "use-github-copilot-features/use-github-copilot-cli/generate-scripts-and-manage-files-with-github-copilot-cli",
+      "target": "/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to use GitHub Copilot from the command line.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Using GitHub Copilot CLI - GitHub Docs"
+    },
+    {
+      "task": "use-github-copilot-features/manage-organization-wide-settings-and-policies/utilize-audit-log-events",
+      "target": "/en/copilot/how-tos/administer-copilot/manage-for-enterprise/review-audit-logs",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can use the audit log to review actions taken in your enterprise.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Reviewing audit logs for GitHub Copilot - GitHub Docs"
+    },
+    {
+      "task": "use-github-copilot-features/manage-organization-wide-settings-and-policies/utilize-audit-log-events",
+      "target": "/en/copilot/reference/enterprise-administrators/agentic-audit-log-events",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Understand the structure of audit log events for agents in your enterprise.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Audit log events for agents - GitHub Docs"
+    },
+    {
+      "task": "use-github-copilot-features/manage-organization-wide-settings-and-policies/manage-subscriptions-using-the-rest-api",
+      "target": "/en/rest/copilot/copilot-user-management",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use the REST API to manage the GitHub Copilot Business subscription for your organization.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "REST API endpoints for Copilot user management - GitHub Docs"
+    },
+    {
+      "task": "understand-github-copilot-data-and-architecture/describe-data-handling-and-flow/explain-proxy-filtering-and-post-processing",
+      "target": "/en/copilot/responsible-use/inline-suggestions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Public code matching: GitHub Copilot uses a duplication detection system designed to identify when suggestions match publicly available code.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Application card: GitHub Copilot inline suggestions - GitHub Docs"
+    },
+    {
+      "task": "understand-github-copilot-data-and-architecture/understand-lifecycle-and-limitations/visualize-code-suggestion-lifecycle",
+      "target": "/en/copilot/responsible-use/inline-suggestions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to use GitHub Copilot inline suggestions responsibly by understanding their purposes, capabilities, and limitations.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Application card: GitHub Copilot inline suggestions - GitHub Docs"
+    },
+    {
+      "task": "improve-developer-productivity-with-github-copilot/support-testing-and-security/suggest-security-improvements-and-performance-optimizations",
+      "target": "/en/copilot/tutorials/copilot-cookbook/analyze-security/find-vulnerabilities",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Copilot Chat can help find common vulnerabilities in your code and suggest fixes.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Finding existing vulnerabilities in code - GitHub Docs"
+    },
+    {
+      "task": "improve-developer-productivity-with-github-copilot/support-testing-and-security/suggest-security-improvements-and-performance-optimizations",
+      "target": "/en/copilot/tutorials/copilot-cookbook/refactor-code/refactor-for-optimization",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Copilot Chat can identify performance hotspots and suggest refactoring strategies such as optimizing data structures (for example, using hashmaps instead of arrays), reducing redundant calculations, and improving algorithmic efficiency.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Refactoring for performance optimization - GitHub Docs"
     }
   ],
   "excludedFamilies": []

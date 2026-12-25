@@ -226,7 +226,36 @@
             {
               "key": "configure-and-manage-a-teams-environment/plan-network-settings-for-teams/calculate-network-bandwidth-capacity-for-teams-voice-video-m",
               "text": "Calculate network bandwidth capacity for Teams voice, video, meetings, and events",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/network-planner"
+                  },
+                  "title": "Use the Network planner for Microsoft Teams - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Admin can learn how to use the Network Planner to determine network requirements for Microsoft Teams.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/prepare-network"
+                  },
+                  "title": "Prepare your organization's network for Teams - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about preparing your organization's network for Microsoft Teams, including network requirements, network optimization, and bandwidth requirements.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-manage-a-teams-environment/plan-network-settings-for-teams/analyze-network-impact-by-using-teams-network-planner",
@@ -452,7 +481,36 @@
             {
               "key": "configure-and-manage-a-teams-environment/plan-and-implement-governance-for-teams/identify-where-teams-stores-content",
               "text": "Identify where Teams stores content",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/privacy/location-of-data-in-teams"
+                  },
+                  "title": "Location of data in Microsoft Teams - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "In this article, you will learn about where does the data resides geographically in Microsoft Teams.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/sharepoint/teams-connected-sites"
+                  },
+                  "title": "Teams and SharePoint integration - SharePoint in Microsoft 365",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "These sites are where the team's files are stored.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-manage-a-teams-environment/plan-and-implement-governance-for-teams/plan-and-manage-update-policies",
@@ -778,7 +836,36 @@
             {
               "key": "configure-and-manage-a-teams-environment/configure-and-manage-external-collaboration/configure-a-multitenant-organization-mto",
               "text": "Configure a multitenant organization (MTO)",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-365/tenant/plan-multi-tenant-org-overview"
+                  },
+                  "title": "Plan for multitenant organizations in Microsoft 365",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to plan for multitenant organizations in Microsoft 365.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-365/tenant/set-up-multi-tenant-org"
+                  },
+                  "title": "Set up a multitenant org in Microsoft 365",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can set up a multitenant organization or add tenants to an existing one in the Microsoft 365 admin center.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1269,7 +1356,50 @@
             {
               "key": "manage-teams-channels-chats-and-apps/create-and-manage-teams/create-and-manage-frontline-teams-and-experiences",
               "text": "Create and manage frontline teams and experiences",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-365/frontline/deploy-flexible-membership-teams-at-scale"
+                  },
+                  "title": "Deploy frontline teams with flexible membership",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to deploy and manage frontline teams in bulk to drive collaboration for every location in your frontline workforce.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-365/frontline/deploy-teams-at-scale"
+                  },
+                  "title": "Deploy frontline static teams at scale with PowerShell for frontline workers",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use PowerShell to deploy static teams at scale for the frontline workers in your organization.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-365/frontline/frontline-team-options"
+                  },
+                  "title": "How to find the best frontline team solution for your organization",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn whether flexible teams or static teams are the best option for your organization's frontline teams.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1954,7 +2084,22 @@
             {
               "key": "monitor-report-on-and-troubleshoot-teams/troubleshoot-audio-video-and-client-issues/troubleshoot-microsoft-365-copilot-and-ai-experiences-in-tea",
               "text": "Troubleshoot Microsoft 365 Copilot and AI experiences in Teams",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/copilot/implement/copilot-service-diagnostic-tool"
+                  },
+                  "title": "Microsoft Copilot service plan diagnostic tool and service plans",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use this information to troubleshoot missing Copilot functionality by checking if the issue is associated with a missing service plan.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "monitor-report-on-and-troubleshoot-teams/troubleshoot-audio-video-and-client-issues/troubleshoot-issues-with-joining-meetings-and-accessing-feat",

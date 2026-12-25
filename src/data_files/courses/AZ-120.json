@@ -12,7 +12,12 @@
     },
     "scopeFingerprint": "6f3ebee40db9a2ee0712ce19892af8dd9a2825ac",
     "scope": {
-      "courses": [["AZ-120T00", "2025-04-21T21:10:00+00:00"]],
+      "courses": [
+        [
+          "AZ-120T00",
+          "2025-04-21T21:10:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/configure-azure-enhanced-monitoring-extension-for-sap",
@@ -975,7 +980,22 @@
             {
               "key": "migrate-sap-workloads-to-azure/identify-requirements-for-target-infrastructure/identify-cost-implications-for-target-workloads",
               "text": "Identify cost implications for target workloads",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/sap/workloads/planning-guide"
+                  },
+                  "title": "Plan and implement an SAP deployment on Azure",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can incur substantial cost if the SAP application layer and the DBMS layer are segregated between two peered Azure virtual networks.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "migrate-sap-workloads-to-azure/identify-requirements-for-target-infrastructure/specify-an-azure-support-plan-for-the-target-infrastructure",
@@ -2253,7 +2273,36 @@
             {
               "key": "migrate-sap-workloads-to-azure/design-and-implement-integration-with-sap-rise/design-and-implement-integration-of-data-management-services",
               "text": "Design and implement integration of data management services such as data archiving",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/sap/workloads/dbms-guide-sapiq"
+                  },
+                  "title": "Implement SAP BW NLS with SAP IQ on Azure",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the SAP BW near-line storage (NLS) solution with SAP IQ on Azure, including architecture, sizing, storage, and high availability.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/sap/workloads/sap-information-lifecycle-management"
+                  },
+                  "title": "SAP Information Lifecycle Management with Microsoft Azure Blob Storage",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about SAP Information Lifecycle Management (ILM) with Microsoft Azure Blob Storage.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "migrate-sap-workloads-to-azure/design-and-implement-integration-with-sap-rise/design-and-implement-integration-of-identity-and-security-se",
@@ -11256,7 +11305,22 @@
             {
               "key": "maintain-sap-workloads-on-azure/optimize-performance-and-costs/optimize-performance-and-costs-for-an-sap-workload-by-using",
               "text": "Optimize performance and costs for an SAP workload by using Azure Advisor recommendations",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/sap/center-sap-solutions/view-advisor-recommendation"
+                  },
+                  "title": "View Advisor recommendations - Azure Workload Center for SAP",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to view Advisor recommendations in Azure Workload Center to spot risks and optimize workload configurations fast.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "maintain-sap-workloads-on-azure/optimize-performance-and-costs/analyze-and-optimize-network-performance",
@@ -11283,7 +11347,22 @@
             {
               "key": "maintain-sap-workloads-on-azure/optimize-performance-and-costs/optimize-costs-by-using-azure-savings-plans-or-reserved-inst",
               "text": "Optimize costs by using Azure Savings Plans or Reserved Instances for SAP virtual machines",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/cost-management-billing/savings-plan/decide-between-savings-plan-reservation"
+                  },
+                  "title": "Decide between a savings plan and a reservation - Microsoft Cost Management",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to decide between a savings plan and a reservation.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "maintain-sap-workloads-on-azure/optimize-performance-and-costs/optimize-performance-and-costs-by-resizing-azure-virtual-mac",

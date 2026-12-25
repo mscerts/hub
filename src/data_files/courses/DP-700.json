@@ -460,7 +460,50 @@
             {
               "key": "implement-and-manage-an-analytics-solution/configure-microsoft-fabric-workspace-settings/configure-onelake-workspace-settings",
               "text": "Configure OneLake workspace settings",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/onelake/configure-soft-delete"
+                  },
+                  "title": "Configure file-level soft delete - Microsoft Fabric",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to configure the OneLake file-level soft-delete retention period for a Microsoft Fabric workspace.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/onelake/onelake-diagnostics-overview"
+                  },
+                  "title": "OneLake diagnostics",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "OneLake diagnostics makes it simple to answer \"who accessed what, when, and how\" across your Fabric workspaces",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/onelake/onelake-storage-tiers"
+                  },
+                  "title": "Storage tiers in OneLake",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Manage your storage costs in OneLake by moving data between storage tiers.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-and-manage-an-analytics-solution/configure-microsoft-fabric-workspace-settings/configure-apache-airflow-workspace-settings",
@@ -989,7 +1032,36 @@
             {
               "key": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-workspace-level-access-controls",
               "text": "Implement workspace-level access controls",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/fundamentals/give-access-workspaces"
+                  },
+                  "title": "Give Users Access to Workspaces",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to give others access to workspaces, and how to modify their access.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/fundamentals/roles-workspaces"
+                  },
+                  "title": "Roles in workspaces in Microsoft Fabric",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the different roles you can assign to workspace users to grant access to read, write, edit, and more.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-item-level-access-controls",
@@ -1409,12 +1481,84 @@
             {
               "key": "implement-and-manage-an-analytics-solution/orchestrate-processes/design-and-implement-schedules-and-event-based-triggers",
               "text": "Design and implement schedules and event-based triggers",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-factory/pipeline-runs"
+                  },
+                  "title": "Run, schedule, or use events to trigger a pipeline - Microsoft Fabric",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Event-based runs: Use event triggers to start your pipeline when specific events occur, such as new files arriving in a data lake or changes in a database.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/fundamentals/job-scheduler"
+                  },
+                  "title": "Job Scheduler in Microsoft Fabric - Microsoft Fabric",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use the job scheduler in Microsoft Fabric to automate recurring jobs, manage multiple schedules, and integrate with CI/CD.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-and-manage-an-analytics-solution/orchestrate-processes/implement-orchestration-patterns-with-notebooks-and-pipeline",
               "text": "Implement orchestration patterns with notebooks and pipelines, including parameters and dynamic expressions",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-factory/expression-language"
+                  },
+                  "title": "Expressions and functions",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article provides information about expressions and functions that you can use in creating pipeline entities for Data Factory in Microsoft Fabric.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-factory/notebook-activity"
+                  },
+                  "title": "Notebook activity - Microsoft Fabric",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to add a notebook activity to a pipeline and use it to invoke a notebook in Data Factory in Microsoft Fabric.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-factory/parameters"
+                  },
+                  "title": "Parameters",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about parameters for Data Factory in Microsoft Fabric.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -1599,7 +1743,22 @@
             {
               "key": "ingest-and-transform-data/design-and-implement-loading-patterns/design-and-implement-a-loading-pattern-for-streaming-data",
               "text": "Design and implement a loading pattern for streaming data",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/fundamentals/get-data"
+                  },
+                  "title": "Data ingestion options in Microsoft Fabric",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Eventstreams and Eventhouse items in the Real-Time Intelligence workload support streaming data scenarios.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -3501,17 +3660,82 @@
             {
               "key": "ingest-and-transform-data/ingest-and-transform-batch-data/denormalize-data",
               "text": "Denormalize data",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/fabric/data-warehouse/dimensional-modeling-dimension-tables",
+                  "title": "Modeling Dimension Tables in Warehouse",
+                  "shownUnder": "ingest-and-transform-data/design-and-implement-loading-patterns/prepare-data-for-loading-into-a-dimensional-model"
+                }
+              ]
             },
             {
               "key": "ingest-and-transform-data/ingest-and-transform-batch-data/group-and-aggregate-data",
               "text": "Group and aggregate data",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-warehouse/analytical-functions"
+                  },
+                  "title": "Analytical and aggregate functions in Fabric - Microsoft Fabric",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to summarize data, calculate percentiles, rank rows, and use window functions in Fabric Data Warehouse and the SQL analytics endpoint.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/kusto/query/summarize-operator"
+                  },
+                  "title": "summarize operator - Kusto",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Produces a table that aggregates the content of the input table.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-query/group-by"
+                  },
+                  "title": "How to GROUP BY or Summarize Rows - Power Query",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "In Power Query, you can group or summarize the values in various rows into a single value by grouping the rows according to the values in one or more columns. Power Query has two types of Group By operations: aggregate a column with an aggregate function, or perform an operation.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "ingest-and-transform-data/ingest-and-transform-batch-data/handle-duplicate-missing-and-late-arriving-data",
               "text": "Handle duplicate, missing, and late-arriving data",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-warehouse/validate-data"
+                  },
+                  "title": "Validate and Clean Up Data in the Warehouse",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to validate and clean up data in your warehouse tables in Microsoft Fabric.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },

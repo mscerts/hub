@@ -1710,7 +1710,36 @@
             {
               "key": "design-and-implement-core-networking-infrastructure/design-and-implement-vnet-connectivity-and-routing/design-and-implement-azure-route-server",
               "text": "Design and implement Azure Route Server",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/route-server/multiregion"
+                  },
+                  "title": "Multi-region networking with Azure Route Server",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to design multi-region network architectures using Azure Route Server for high availability and disaster recovery scenarios.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/route-server/overview"
+                  },
+                  "title": "What is Azure Route Server?",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how Azure Route Server simplifies dynamic routing between network virtual appliances and Azure virtual networks using BGP protocol for automated route management.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-core-networking-infrastructure/design-and-implement-vnet-connectivity-and-routing/identify-appropriate-use-cases-for-azure-nat-gateway",
@@ -3092,7 +3121,22 @@
             {
               "key": "design-implement-and-manage-connectivity-services/design-implement-and-manage-a-point-to-site-vpn-connection/specify-azure-requirements-for-azure-network-adapter",
               "text": "Specify Azure requirements for Azure Network Adapter",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows-server/manage/windows-admin-center/azure/use-azure-network-adapter"
+                  },
+                  "title": "Connect server to Azure Virtual Network - Azure Network Adapter",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article provides requirements and steps on how to use Azure Network Adapter to connect a server to an Azure Virtual Network.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -3190,7 +3234,36 @@
             {
               "key": "design-implement-and-manage-connectivity-services/design-implement-and-manage-azure-expressroute/design-and-implement-expressroute-to-meet-requirements-inclu",
               "text": "Design and implement ExpressRoute to meet requirements, including cross-region connectivity, redundancy, and disaster recovery",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/expressroute/design-architecture-for-resiliency"
+                  },
+                  "title": "Design and architect Azure ExpressRoute for resiliency",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to design and architect Azure ExpressRoute for resiliency to ensure high availability and reliability in your network connections between on-premises and Azure.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/expressroute/designing-for-disaster-recovery-with-expressroute-privatepeering"
+                  },
+                  "title": "Azure ExpressRoute: Designing for disaster recovery",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This page provides architectural recommendations for disaster recovery while using Azure ExpressRoute.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-implement-and-manage-connectivity-services/design-implement-and-manage-azure-expressroute/design-and-implement-expressroute-options-including-global-r",
@@ -4364,7 +4437,22 @@
             {
               "key": "design-and-implement-application-delivery-services/design-and-implement-azure-load-balancer-and-azure-traffic-m/implement-gateway-load-balancer",
               "text": "Implement Gateway Load Balancer",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/load-balancer/gateway-overview"
+                  },
+                  "title": "Gateway load balancer",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Overview of gateway load balancer SKU for Azure Load Balancer.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-application-delivery-services/design-and-implement-azure-load-balancer-and-azure-traffic-m/implement-a-load-balancing-rule",
@@ -4824,7 +4912,36 @@
             {
               "key": "design-and-implement-application-delivery-services/design-and-implement-azure-application-gateway/configure-routing-rules",
               "text": "Configure routing rules",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/application-gateway/configuration-request-routing-rules"
+                  },
+                  "title": "Azure Application Gateway request routing rules configuration",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article describes how to configure the Azure Application Gateway request routing rules.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/application-gateway/url-route-overview"
+                  },
+                  "title": "Azure Application Gateway URL-based content routing overview",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article provides an overview of the Azure Application Gateway URL-based content routing, UrlPathMap configuration and PathBasedRouting rule.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-application-delivery-services/design-and-implement-azure-application-gateway/configure-http-settings",

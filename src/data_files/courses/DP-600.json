@@ -976,7 +976,36 @@
             {
               "key": "maintain-a-data-analytics-solution/maintain-the-analytics-development-lifecycle/perform-impact-analysis-of-downstream-dependencies-from-lake",
               "text": "Perform impact analysis of downstream dependencies from lakehouses, warehouses, dataflows, and semantic models",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/governance/impact-analysis"
+                  },
+                  "title": "Impact analysis",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to visualize and analyze the downstream impact of making changes to Fabric items.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/governance/lineage"
+                  },
+                  "title": "Lineage in Fabric",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "To explore an item's downstream connections outside the workspace, open the item's impact analysis.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "maintain-a-data-analytics-solution/maintain-the-analytics-development-lifecycle/deploy-and-manage-semantic-models-by-using-the-xmla-endpoint",
@@ -2272,7 +2301,36 @@
             {
               "key": "prepare-data/transform-data/convert-column-data-types",
               "text": "Convert column data types",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-query/data-types"
+                  },
+                  "title": "Data Types in Power Query - Power Query",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "A comprehensive article on the concepts of data types in Power Query, how to define data types for values and the importance of the data types.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/sql/t-sql/data-types/data-type-conversion-database-engine"
+                  },
+                  "title": "Data Type Conversion (Database Engine) - SQL Server",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about SQL Server data type compatibility and implicit and explicit conversion.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "prepare-data/transform-data/filter-data",
@@ -2505,7 +2563,36 @@
             {
               "key": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-relationships-such-as-bridge-tables-and-many-to-ma",
               "text": "Implement relationships, such as bridge tables and many-to-many relationships",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/guidance/relationships-many-to-many"
+                  },
+                  "title": "Many-to-many relationship guidance - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Guidance for developing many-to-many model relationships.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/transform-model/desktop-many-to-many-relationships"
+                  },
+                  "title": "Many-to-many relationships in Power BI Desktop - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use relationships with a many-to-many cardinality to more easily create data models that contain two or more data sources in Power BI Desktop.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-and-manage-semantic-models/design-and-build-semantic-models/write-calculations-that-use-dax-variables-and-functions-such",

@@ -541,7 +541,22 @@
             {
               "key": "identify-the-business-value-of-generative-ai-solutions/identify-the-foundational-concepts-of-generative-ai/describe-the-differences-between-ai-models-including-fine-tu",
               "text": "Describe the differences between AI models, including fine-tuned and pretrained models",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/fine-tuning/overview"
+                  },
+                  "title": "Training in Microsoft Foundry - Microsoft Foundry",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Training in Microsoft Foundry adapts a pretrained model to your task with task-specific data.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "identify-the-business-value-of-generative-ai-solutions/identify-the-foundational-concepts-of-generative-ai/explain-the-cost-drivers-in-generative-ai-usage-including-to",
@@ -830,7 +845,14 @@
             {
               "key": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-differences-in-capabilities-between-versions-of-c",
               "text": "Understand differences in capabilities between versions of Copilot",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/copilot/plan/copilot-overview",
+                  "title": "Overview of Microsoft Copilot Chat",
+                  "shownUnder": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-chat-web-and-mo"
+                }
+              ]
             },
             {
               "key": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-chat-web-and-mo",
@@ -1233,12 +1255,42 @@
             {
               "key": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-graph",
               "text": "Understand capabilities of Microsoft Graph",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/graph/overview"
+                  },
+                  "title": "Microsoft Graph overview - Microsoft Graph",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use Microsoft Graph to derive insights and analytics from Microsoft 365 and Microsoft Entra data, and build unique, intelligent apps. Start building today.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/identify-benefits-and-capabilities-of-an-integrated-microsof",
               "text": "Identify benefits and capabilities of an integrated Microsoft AI solution, including risk mitigation and safety benefits",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/copilot/plan/security-microsoft-copilot"
+                  },
+                  "title": "Security for Microsoft Copilot",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how Microsoft secures Microsoft Copilot and how Copilot inherits Microsoft 365 security, compliance, and privacy protections.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/map-business-processes-and-use-cases-to-microsoft-s-ai-apps",
@@ -2283,12 +2335,56 @@
             {
               "key": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/establish-an-ai-council-to-guide-strategy-oversight-and-cros",
               "text": "Establish an AI council to guide strategy, oversight, and cross-functional alignment",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/cloud-adoption-framework/ai/responsible-ai-policies"
+                  },
+                  "title": "Responsible AI Policies - Cloud Adoption Framework",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Establish an AI Center of Excellence or ethics committee that includes representatives from legal, security, product, and engineering teams.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/ensure-that-ai-solutions-meet-responsible-ai-standards-inclu",
               "text": "Ensure that AI solutions meet responsible AI standards, including fairness, reliability, safety, privacy, security, inclusiveness, transparency, and accountability",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/compliance/assurance/assurance-artificial-intelligence"
+                  },
+                  "title": "Artificial Intelligence overview - Microsoft Service Assurance",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Responsible AI Policy: Microsoft's Responsible AI policy is grounded in six core principles: fairness, reliability and safety, privacy and security, inclusiveness, transparency, and accountability.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-copilot-studio/guidance/responsible-ai"
+                  },
+                  "title": "Apply responsible AI principles - Microsoft Copilot Studio",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to design, build, and operate agents that align with Microsoft's Responsible AI principles, ensuring safety, fairness, transparency, and accountability across every stage of the solution lifecycle.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },

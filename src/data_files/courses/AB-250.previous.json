@@ -673,17 +673,76 @@
             {
               "key": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/configure-copilot-for-third-party-ccaas-solutions",
               "text": "Configure Copilot for third-party CCaaS solutions",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/contact-center-intelligence/implement/overview-contact-center-intelligence"
+                  },
+                  "title": "Overview of Microsoft Contact Center Intelligence",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Microsoft Contact Center Intelligence adds an intelligent layer to your existing CCaaS platforms. Discover how to deploy omnichannel agents and improve AI workflows today.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/customer-service/develop/embed-third-party-contact-center"
+                  },
+                  "title": "Embed a non-Microsoft contact center in Copilot Service workspace (preview)",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to build a Channel Integration Framework 2.0 agent panel that brings calls, a live transcript, and case handling from NiCE CXone or another contact center as a service (CCaaS) provider into Copilot Service workspace.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-agent-simulation-to-evaluate-journeys",
               "text": "Enable agent simulation to evaluate journeys",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/contact-center/administer/configure-simulation-agent"
+                  },
+                  "title": "Use AI-generated conversations for agentic simulations in Dynamics 365 Contact Center (preview)",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Simulate your AI agents in Dynamics 365 Contact Center to validate routing. Ensure accurate voice call handling by running natural language prompts.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-the-health-agent-to-proactively-investigate-issues",
               "text": "Enable the Health Agent to proactively investigate issues",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/customer-service/administer/check-contact-center-health"
+                  },
+                  "title": "Check your contact center health",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how, as an admin, you can check the contact center health to diagnose configuration errors and address them by using the health check results.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-agents-to-perform-transformation-environment-migratio",
@@ -1527,7 +1586,14 @@
             {
               "key": "implement-channels/configure-chat-and-digital-channels/configure-the-record-based-channel",
               "text": "Configure the record-based channel",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/dynamics365/customer-service/administer/set-up-record-routing",
+                  "title": "Set up unified routing for records",
+                  "shownUnder": "configure-work-distribution/configure-basic-and-unified-routing/configure-routing-for-records"
+                }
+              ]
             },
             {
               "key": "implement-channels/configure-chat-and-digital-channels/configure-digital-channels",
@@ -1839,7 +1905,22 @@
             {
               "key": "implement-channels/configure-chat-and-digital-channels/manage-chat-in-native-mobile-apps-by-using-the-messaging-sdk",
               "text": "Manage chat in native mobile apps by using the Messaging SDK for Dynamics 365 Contact Center",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/customer-service/develop/render-live-chat-widget-mobile"
+                  },
+                  "title": "Customize live chat widgets for mobile apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the mobile messaging SDK and how to use sample code to embed live chat widget code directly in your mobile apps.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-channels/configure-chat-and-digital-channels/configure-a-custom-messaging-channel-by-using-messaging-apis",
@@ -2449,7 +2530,14 @@
             {
               "key": "implement-channels/provision-and-manage-the-voice-channel/configure-inbound-and-outbound-calling-profiles",
               "text": "Configure inbound and outbound calling profiles",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/dynamics365/customer-service/administer/configure-outbound-inbound-profiles",
+                  "title": "Configure outbound and inbound profiles",
+                  "shownUnder": "implement-channels/provision-and-manage-the-voice-channel/configure-the-voice-channel"
+                }
+              ]
             },
             {
               "key": "implement-channels/provision-and-manage-the-voice-channel/configure-call-recording-transcription-and-real-time-transla",
@@ -4509,12 +4597,48 @@
             {
               "key": "implement-channels/configure-channel-features/use-best-practices-for-developing-ai-capabilities",
               "text": "Use best practices for developing AI capabilities",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/dynamics365/customer-service/administer/configure-bot-best-practices",
+                  "title": "Best practices for configuring AI agents",
+                  "shownUnder": "configure-agents-and-ai-capabilities/configure-voice-agents/implement-best-practices-for-configuring-voice-agents"
+                }
+              ]
             },
             {
               "key": "implement-channels/configure-channel-features/evaluate-the-total-cost-of-ownership-for-a-dynamics-365-cont",
               "text": "Evaluate the total cost of ownership for a Dynamics 365 Contact Center implementation",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/customer-service/administer/voice-channel-pricing-scenarios"
+                  },
+                  "title": "Pricing scenarios for voice calling",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use this article to understand how pricing works in the voice channel.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-platform/admin/manage-usage-customer-conversation-harness"
+                  },
+                  "title": "Manage costs for agents powered by the Customer Conversation harness - Power Platform",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to plan, control, and monitor Copilot Credit consumption for Microsoft Contact Center AI customer conversations.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -4895,7 +5019,22 @@
             {
               "key": "configure-agents-and-ai-capabilities/configure-agent-assist-capabilities-in-dynamics-365-contact/extend-copilot-capabilities-with-prompt-plugins-and-tools",
               "text": "Extend Copilot capabilities with prompt plugins and tools",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/customer-service/administer/extend-copilot-with-copilot-studio"
+                  },
+                  "title": "Extend Copilot with Copilot Studio (preview)",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to extend Copilot in Dynamics 365 Customer Service by using the Microsoft Copilot Studio.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-agents-and-ai-capabilities/configure-agent-assist-capabilities-in-dynamics-365-contact/interpret-the-copilot-analytics-report",
@@ -5109,7 +5248,22 @@
             {
               "key": "configure-agents-and-ai-capabilities/configure-voice-agents/configure-compliant-call-recording-in-copilot-studio",
               "text": "Configure compliant call recording in Copilot Studio",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-copilot-studio/voice-consent-based-record"
+                  },
+                  "title": "Consent-based recording - Microsoft Copilot Studio",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use the consent based recording settings so your voice-enabled agent requests a user's consent when interacting with your customers.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-agents-and-ai-capabilities/configure-voice-agents/configure-sip-header-transfers",
@@ -5126,7 +5280,22 @@
             {
               "key": "configure-agents-and-ai-capabilities/configure-voice-agents/configure-the-real-time-speech-agent",
               "text": "Configure the Real-time Speech agent",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-copilot-studio/voice-realtime-configure"
+                  },
+                  "title": "Configure real-time agents - Microsoft Copilot Studio",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Handle dynamic customer interactions by configuring real-time agents in Microsoft Copilot Studio. Learn how to enable voice and customize speech.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-agents-and-ai-capabilities/configure-voice-agents/configure-dual-tone-multi-frequency-dtmf-natural-language-un",

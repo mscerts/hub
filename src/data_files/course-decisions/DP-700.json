@@ -1419,6 +1419,193 @@
       "reason": "Not part of this task; the page fits a neighbouring task, another method or product, or is a generic overview.",
       "by": "maintainer",
       "at": "2026-11-04"
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/configure-microsoft-fabric-workspace-settings/configure-onelake-workspace-settings",
+      "target": "/fabric/onelake/configure-soft-delete",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to configure the OneLake file-level soft-delete retention period for a Microsoft Fabric workspace.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Configure file-level soft delete - Microsoft Fabric"
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/configure-microsoft-fabric-workspace-settings/configure-onelake-workspace-settings",
+      "target": "/fabric/onelake/onelake-diagnostics-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "OneLake diagnostics makes it simple to answer \"who accessed what, when, and how\" across your Fabric workspaces",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "OneLake diagnostics"
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/configure-microsoft-fabric-workspace-settings/configure-onelake-workspace-settings",
+      "target": "/fabric/onelake/onelake-storage-tiers",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Manage your storage costs in OneLake by moving data between storage tiers.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Storage tiers in OneLake"
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-workspace-level-access-controls",
+      "target": "/fabric/fundamentals/give-access-workspaces",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to give others access to workspaces, and how to modify their access.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Give Users Access to Workspaces"
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/configure-security-and-governance/implement-workspace-level-access-controls",
+      "target": "/fabric/fundamentals/roles-workspaces",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about the different roles you can assign to workspace users to grant access to read, write, edit, and more.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Roles in workspaces in Microsoft Fabric"
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/orchestrate-processes/design-and-implement-schedules-and-event-based-triggers",
+      "target": "/fabric/data-factory/pipeline-runs",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Event-based runs: Use event triggers to start your pipeline when specific events occur, such as new files arriving in a data lake or changes in a database.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Run, schedule, or use events to trigger a pipeline - Microsoft Fabric"
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/orchestrate-processes/design-and-implement-schedules-and-event-based-triggers",
+      "target": "/fabric/fundamentals/job-scheduler",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to use the job scheduler in Microsoft Fabric to automate recurring jobs, manage multiple schedules, and integrate with CI/CD.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Job Scheduler in Microsoft Fabric - Microsoft Fabric"
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/orchestrate-processes/implement-orchestration-patterns-with-notebooks-and-pipeline",
+      "target": "/fabric/data-factory/expression-language",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This article provides information about expressions and functions that you can use in creating pipeline entities for Data Factory in Microsoft Fabric.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Expressions and functions"
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/orchestrate-processes/implement-orchestration-patterns-with-notebooks-and-pipeline",
+      "target": "/fabric/data-factory/notebook-activity",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to add a notebook activity to a pipeline and use it to invoke a notebook in Data Factory in Microsoft Fabric.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Notebook activity - Microsoft Fabric"
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/orchestrate-processes/implement-orchestration-patterns-with-notebooks-and-pipeline",
+      "target": "/fabric/data-factory/parameters",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about parameters for Data Factory in Microsoft Fabric.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Parameters"
+    },
+    {
+      "task": "ingest-and-transform-data/design-and-implement-loading-patterns/design-and-implement-a-loading-pattern-for-streaming-data",
+      "target": "/fabric/fundamentals/get-data",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Eventstreams and Eventhouse items in the Real-Time Intelligence workload support streaming data scenarios.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Data ingestion options in Microsoft Fabric"
+    },
+    {
+      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/denormalize-data",
+      "target": "/fabric/data-warehouse/dimensional-modeling-dimension-tables",
+      "decision": "accept",
+      "class": "core",
+      "reason": "While normalization is the term used to describe data that's stored in a way that reduces repetitious data, denormalization is the term used to define where precomputed redundant data exists.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Modeling Dimension Tables in Warehouse"
+    },
+    {
+      "task": "ingest-and-transform-data/design-and-implement-loading-patterns/prepare-data-for-loading-into-a-dimensional-model",
+      "target": "/fabric/data-warehouse/dimensional-modeling-dimension-tables",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "deeper",
+      "reason": "It gives more depth on modeling dimension tables, the table design step that precedes loading a dimensional model.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Modeling Dimension Tables in Warehouse"
+    },
+    {
+      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/group-and-aggregate-data",
+      "target": "/fabric/data-warehouse/analytical-functions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to summarize data, calculate percentiles, rank rows, and use window functions in Fabric Data Warehouse and the SQL analytics endpoint.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Analytical and aggregate functions in Fabric - Microsoft Fabric"
+    },
+    {
+      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/group-and-aggregate-data",
+      "target": "/kusto/query/summarize-operator",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Produces a table that aggregates the content of the input table.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "summarize operator - Kusto"
+    },
+    {
+      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/group-and-aggregate-data",
+      "target": "/power-query/group-by",
+      "decision": "accept",
+      "class": "core",
+      "reason": "In Power Query, you can group or summarize the values in various rows into a single value by grouping the rows according to the values in one or more columns. Power Query has two types of Group By operations: aggregate a column with an aggregate function, or perform an operation.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "How to GROUP BY or Summarize Rows - Power Query"
+    },
+    {
+      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/handle-duplicate-missing-and-late-arriving-data",
+      "target": "/fabric/data-warehouse/validate-data",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to validate and clean up data in your warehouse tables in Microsoft Fabric.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Validate and Clean Up Data in the Warehouse"
     }
   ],
   "excludedFamilies": []

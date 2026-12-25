@@ -2048,6 +2048,83 @@
       "at": "2026-11-14",
       "pinned": true,
       "title": "Microsoft Copilot data protection architecture"
+    },
+    {
+      "task": "design-solutions-that-align-with-security-best-practices-and/design-solutions-that-align-with-the-microsoft-cloud-adoptio/design-a-devsecops-process-that-aligns-with-best-practices-i",
+      "target": "/azure/cloud-adoption-framework/ready/considerations/devops-principles-and-practices",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Design area guidance for DevOps considerations in Azure Landing Zones.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "DevOps considerations - Cloud Adoption Framework"
+    },
+    {
+      "task": "design-solutions-that-align-with-security-best-practices-and/design-solutions-that-align-with-the-microsoft-cloud-adoptio/design-a-devsecops-process-that-aligns-with-best-practices-i",
+      "target": "/azure/cloud-adoption-framework/ready/landing-zone/design-area/platform-automation-devops",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Scope: The goal of platform automation and DevOps is to align your desired DevOps principles and practices to Azure Landing Zone lifecycle management.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Platform automation and DevOps design area - Cloud Adoption Framework"
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/design-a-solution-for-centralized-logging-and-auditing-inclu",
+      "target": "/purview/audit-solutions-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Explore Microsoft Purview's unified audit log to monitor thousands of user and admin operations across your organization’s services.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Learn about auditing solutions in Microsoft Purview"
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/design-a-solution-for-centralized-logging-and-auditing-inclu",
+      "target": "/security/zero-trust/sfi/centralize-access-to-security-logs",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Centralize access to security logs is part of the Monitor and detect threats pillar of the Secure Future Initiative (SFI). This pillar supports Microsoft environments providing high-fidelity signals, comprehensive visibility, and advanced detection capabilities to identify and respond to evolving threats",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Centralize access to security logs - Microsoft Secure Future Initiative"
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/design-and-evaluate-threat-detection-coverage-by-using-mitre",
+      "target": "/azure/sentinel/mitre-coverage",
+      "decision": "accept",
+      "class": "core",
+      "reason": "View your organization's MITRE ATT&CK coverage in Microsoft Sentinel. Identify active detections and available rules to strengthen security.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "View MITRE ATT&CK Coverage in Microsoft Sentinel"
+    },
+    {
+      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/specify-priorities-for-mitigating-threats-to-data",
+      "target": "/azure/defender-for-cloud/concept-data-security-posture",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can prioritize your security team's concerns while considering your organization's specific context and conventions.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Overview - Data security posture management"
+    },
+    {
+      "task": "design-security-solutions-for-infrastructure/design-solutions-for-security-posture-management-in-hybrid-a/design-integrated-security-posture-management-solutions-that",
+      "target": "/azure/defender-for-cloud/concept-data-security-posture",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Data posture across multicloud environments in Defender for Cloud is a neighbouring part of an integrated posture design.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Overview - Data security posture management"
     }
   ],
   "excludedFamilies": []

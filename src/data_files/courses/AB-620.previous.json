@@ -1410,7 +1410,36 @@
             {
               "key": "plan-and-configure-agent-solutions/configure-topics/manage-variables",
               "text": "Manage variables",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-copilot-studio/authoring-variables"
+                  },
+                  "title": "Work with variables - Microsoft Copilot Studio",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Create customized conversations by using variables with custom and prebuilt entities in Microsoft Copilot Studio.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-copilot-studio/authoring-variables-about"
+                  },
+                  "title": "Variables overview - Microsoft Copilot Studio",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the types of variables and entities you can use in Microsoft Copilot Studio to customize conversations.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -2601,7 +2630,36 @@
             {
               "key": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/configure-generative-answers-by-using-azure-ai-search-with-f",
               "text": "Configure generative answers by using Azure AI Search with Foundry",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-copilot-studio/knowledge-azure-ai-search"
+                  },
+                  "title": "Add Azure AI Search as a knowledge source - Microsoft Copilot Studio",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use Azure AI Search as a knowledge source for custom agents in Microsoft Copilot Studio.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-copilot-studio/nlu-generative-answers-azure-openai"
+                  },
+                  "title": "Connect your data to Azure OpenAI for generative answers - Microsoft Copilot Studio",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Connect Azure OpenAI Service to a generative answers node in Microsoft Copilot Studio so your agent can answer questions from your data.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/configure-custom-prompts-to-use-the-foundry-model-catalog",

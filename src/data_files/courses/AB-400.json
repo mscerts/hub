@@ -11,7 +11,12 @@
     },
     "scopeFingerprint": "6b9a0a298f09ecdd5d46deb77a1ccb5d711955fe",
     "scope": {
-      "courses": [["AB-400T00", "2026-10-21T20:00:00+00:00"]],
+      "courses": [
+        [
+          "AB-400T00",
+          "2026-10-21T20:00:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/apply-client-logic-model-driven-apps",
@@ -453,7 +458,50 @@
             {
               "key": "build-microsoft-power-platform-solutions/design-the-technical-architecture/determine-when-to-use-standard-tables-virtual-tables-elastic",
               "text": "Determine when to use standard tables, virtual tables, elastic tables, or connectors",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/maker/data-platform/create-edit-virtual-entities"
+                  },
+                  "title": "Create and edit virtual tables with Microsoft Dataverse - Power Apps",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/design-power-platform-architectures",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/maker/data-platform/create-edit-elastic-tables"
+                  },
+                  "title": "Create and edit elastic tables - Power Apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to create an elastic Microsoft Dataverse table.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/maker/data-platform/types-of-entities"
+                  },
+                  "title": "Types of tables - Power Apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the different types of Microsoft Dataverse tables.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "build-microsoft-power-platform-solutions/design-the-technical-architecture/assess-the-impact-of-microsoft-power-platform-security-featu",
@@ -1948,7 +1996,22 @@
             {
               "key": "extend-the-user-experience/apply-business-logic-in-model-driven-apps-by-using-client-sc/determine-an-event-handler-registration-approach",
               "text": "Determine an event handler registration approach",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/developer/model-driven-apps/clientapi/events-forms-grids"
+                  },
+                  "title": "Events in Forms and Grids in Model-Driven Apps - Power Apps",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/apply-client-logic-model-driven-apps",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "extend-the-user-experience/apply-business-logic-in-model-driven-apps-by-using-client-sc/create-client-scripting-that-targets-the-dataverse-web-api",
@@ -3914,7 +3977,22 @@
             {
               "key": "extend-microsoft-power-platform/build-microsoft-foundry-agents-by-using-code-that-integrates/consume-copilot-studio-agents-by-using-the-copilot-studio-cl",
               "text": "Consume Copilot Studio agents by using the Copilot Studio client library",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-copilot-studio/agents-experience/integrate-copilot-studio-web-native-apps"
+                  },
+                  "title": "Integrate an agent into a web or native app with Microsoft 365 Agents SDK - Microsoft Copilot Studio",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Integrate a Copilot Studio agent with web or native apps by using Microsoft 365 Agents SDK.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }

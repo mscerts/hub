@@ -1659,7 +1659,22 @@
             {
               "key": "create-intelligent-applications/create-model-driven-apps/create-generative-pages-by-using-natural-language",
               "text": "Create generative pages by using natural language",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/maker/model-driven-apps/generative-pages"
+                  },
+                  "title": "Generate a page using natural language with model-driven apps in Power Apps - Power Apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use natural language to create an AI-generative page in a model-driven app.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "create-intelligent-applications/create-model-driven-apps/compose-a-model-driven-app",
@@ -2068,7 +2083,36 @@
             {
               "key": "create-intelligent-applications/create-canvas-apps/test-canvas-apps-including-using-monitor",
               "text": "Test canvas apps, including using Monitor",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/maker/canvas-apps/test-studio"
+                  },
+                  "title": "Test Studio - Power Apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Describes Test Studio with overview, terminology, best practices, and limitations.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/maker/monitor-canvasapps"
+                  },
+                  "title": "Debugging canvas apps with Live monitor - Power Apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about debugging canvas apps by using Live monitor.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "create-intelligent-applications/create-canvas-apps/create-a-copilot-studio-agent-from-a-canvas-app",
@@ -2242,7 +2286,50 @@
             {
               "key": "build-business-application-logic-and-automation/create-cloud-flows/implement-flow-control-with-conditions-and-loops",
               "text": "Implement flow control with conditions and loops",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-automate/add-condition"
+                  },
+                  "title": "Add a condition to a cloud flow in Power Automate - Power Automate",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Specify that a cloud flow performs one or more tasks only if a condition is true.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-automate/apply-to-each"
+                  },
+                  "title": "Use the Apply to each action to process a list of items periodically - Power Automate",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use Power Automate to loop through an array of items to check multiple conditions and take actions based on those conditions.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-automate/use-expressions-in-conditions"
+                  },
+                  "title": "Use expressions in conditions in Power Automate - Power Automate",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use expressions such as 'and', 'or', 'empty', 'less', and 'greater' in Power Automate Conditions.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "build-business-application-logic-and-automation/create-cloud-flows/test-and-troubleshoot-cloud-flows",
@@ -2334,7 +2421,22 @@
             {
               "key": "build-business-application-logic-and-automation/create-prompts-and-models-in-ai-hub/customize-prompt-settings-including-models",
               "text": "Customize prompt settings, including models",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-copilot-studio/prompt-model-settings"
+                  },
+                  "title": "Change the model version and settings - Microsoft Copilot Studio",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to change model versions and settings in the prompt builder to optimize the performance and behavior of your Microsoft Copilot Studio agents.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "build-business-application-logic-and-automation/create-prompts-and-models-in-ai-hub/add-inputs-to-a-prompt",
@@ -2351,7 +2453,36 @@
             {
               "key": "build-business-application-logic-and-automation/create-prompts-and-models-in-ai-hub/consume-an-ai-model-in-apps",
               "text": "Consume an AI model in apps",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/ai-builder/powerfx-in-powerapps"
+                  },
+                  "title": "Use AI Builder models in Power Apps - AI Builder",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to add more powerful and flexible integrations of AI models into your Power App.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/ai-builder/use-in-powerapps-overview"
+                  },
+                  "title": "Overview of AI Builder in Power Apps - AI Builder",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Provides an overview of the AI Builder components that are available to use with canvas and model-driven apps in Power Apps.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "build-business-application-logic-and-automation/create-prompts-and-models-in-ai-hub/consume-an-ai-model-in-cloud-flows",

@@ -12,7 +12,12 @@
     },
     "scopeFingerprint": "92c39d4632c4bf9b85933fd0b9c1d68165bc3f5d",
     "scope": {
-      "courses": [["SC-401T00", "2026-07-06T20:03:00+00:00"]],
+      "courses": [
+        [
+          "SC-401T00",
+          "2026-07-06T20:03:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/apply-manage-sensitivity-labels",
@@ -582,7 +587,22 @@
             {
               "key": "implement-information-protection/implement-and-manage-data-classification/configure-optical-character-recognition-ocr-support-for-sens",
               "text": "Configure optical character recognition (OCR) support for sensitive info types",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/ocr-learn-about"
+                  },
+                  "title": "Learn about optical character recognition in Microsoft Purview",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how optical character recognition (OCR) in Microsoft Purview scans images for sensitive information across Exchange, SharePoint, OneDrive, Teams, and devices.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -931,7 +951,22 @@
             {
               "key": "implement-information-protection/implement-information-protection-for-windows-file-shares-and/plan-and-implement-the-microsoft-purview-information-protect",
               "text": "Plan and implement the Microsoft Purview Information Protection client",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/information-protection-client"
+                  },
+                  "title": "Extend sensitivity labeling on Windows",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Extend sensitivity labels to more file types on Windows, using the Microsoft Purview Information Protection client.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-information-protection/implement-information-protection-for-windows-file-shares-and/manage-files-by-using-the-microsoft-purview-information-prot",
@@ -2233,7 +2268,22 @@
             {
               "key": "manage-risks-alerts-and-activities/implement-and-manage-microsoft-purview-insider-risk-manageme/configure-policy-indicators",
               "text": "Configure policy indicators",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/insider-risk-management-settings-policy-indicators"
+                  },
+                  "title": "Configure policy indicators in Insider Risk Management",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Configure policy indicators in Microsoft Purview Insider Risk Management to define the type of risk activities that you want to detect and investigate.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "manage-risks-alerts-and-activities/implement-and-manage-microsoft-purview-insider-risk-manageme/select-an-appropriate-policy-template",
@@ -2322,7 +2372,36 @@
             {
               "key": "manage-risks-alerts-and-activities/implement-and-manage-microsoft-purview-insider-risk-manageme/manage-forensic-evidence-settings",
               "text": "Manage forensic evidence settings",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/insider-risk-management-forensic-evidence"
+                  },
+                  "title": "Learn about Insider Risk Management forensic evidence",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about Insider Risk Management forensic evidence in Microsoft Purview. Forensic evidence is an investigative tool for viewing captured user activity to help determine whether the user's actions pose a risk and might lead to a security incident.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/insider-risk-management-forensic-evidence-configure"
+                  },
+                  "title": "Get started with Insider Risk Management forensic evidence",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Get started with Insider Risk Management forensic evidence in Microsoft Purview. Forensic evidence is an investigative tool for viewing captured security-related user activity to help determine whether the user's actions pose a risk and might lead to a security incident.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "manage-risks-alerts-and-activities/implement-and-manage-microsoft-purview-insider-risk-manageme/enable-and-configure-insider-risk-levels-for-adaptive-protec",

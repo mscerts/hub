@@ -50,7 +50,7 @@ const noun = (name, n) =>
     ? `${n} Microsoft Learn module${n === 1 ? "" : "s"}`
     : name === "docs"
       ? `${n} documentation page${n === 1 ? "" : "s"}`
-      : `${n} GitHub repositor${n === 1 ? "y" : "ies"}`;
+      : `${n} GitHub page${n === 1 ? "" : "s"}`;
 
 const list = (items) =>
   items.length < 2
