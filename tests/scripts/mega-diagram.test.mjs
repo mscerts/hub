@@ -10,7 +10,11 @@ import { test } from "node:test";
 import { Script } from "node:vm";
 import { examStatusNames } from "../../src/data_files/exam-status.mjs";
 import { loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
-import { model as today } from "../../tools/mega-diagram/build-model.mjs";
+import { detours } from "../../src/utils/guide-changes/state.mjs";
+import {
+  model as today,
+  newestGuide,
+} from "../../tools/mega-diagram/build-model.mjs";
 import { assemblePage, sitePage } from "../../tools/mega-diagram/page.mjs";
 import { readable } from "../../tools/mega-diagram/read.mjs";
 import * as rules from "../../tools/mega-diagram/view.mjs";
@@ -585,6 +589,41 @@ test("every line joins two tiles, and every step says why it is there", () => {
     assert.ok(known.has(edge.from) && known.has(edge.to), edge.from);
     if (edge.level) assert.ok(edge.context?.trim(), `${edge.from} ${edge.to}`);
   }
+});
+
+test("an older guide that Microsoft's page showed by mistake is not the guide of an exam", () => {
+  const version = (n, asOf, firstSeen, ...tasks) => ({
+    n,
+    asOf,
+    firstSeen,
+    lines: ["## Skills measured", "### Do things (100%)", ...tasks],
+  });
+  const old = version(1, "2025-01-01", "2025-01-01", "- Paint a wall");
+  const current = version(2, "2026-01-01", "2026-01-01", "- Build a house");
+  const announced = version(3, "2026-12-01", "2026-10-01", "- Build a town");
+  const back = { ...old, n: 4, firstSeen: "2026-11-01" };
+  assert.equal(newestGuide({ versions: [old, current] }), current);
+  assert.equal(
+    newestGuide({ versions: [old, current, announced, back] }),
+    announced,
+  );
+
+  let shown = 0;
+  for (const [code, { guide }] of Object.entries(today.exams)) {
+    if (!guide) continue;
+    const history = JSON.parse(
+      read(`src/data_files/study-guide-history/${code}.json`),
+    );
+    const mistakes = detours(history.versions);
+    shown += mistakes.size;
+    assert.equal(guide.asOf, newestGuide(history).asOf, code);
+    assert.deepEqual(
+      guide.versions.map(({ mistake }) => mistake === true),
+      history.versions.map((_, i) => mistakes.has(i)),
+      code,
+    );
+  }
+  assert.ok(shown > 0, "the history of autumn 2026 has such guides");
 });
 
 test("the page takes every rule that it uses", () => {

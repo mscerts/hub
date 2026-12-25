@@ -1254,13 +1254,13 @@ function renderExamFull(code) {
   if (e.announcements?.length) h += `<p>Announcements: ${e.announcements.map((a, i) => link(a, "post " + (i + 1))).join(", ")}</p>`;
   if (e.missing?.length) h += `<p class="muted">The hub page has no card for: ${e.missing.map(esc).join(", ")}.</p>`;
   if (e.guide) {
-    h += `<details><summary>Study guide · as of ${esc(e.guide.asOf)} · ${e.guide.versions.length} version${e.guide.versions.length === 1 ? "" : "s"} recorded${e.guide.learn?.lastChanged ? " · changed on Learn " + esc(e.guide.learn.lastChanged) : ""}</summary><div>`;
+    h += `<details><summary>Study guide · ${e.guide.asOf ? `as of ${esc(e.guide.asOf)}` : "no date stated"} · ${e.guide.versions.length} version${e.guide.versions.length === 1 ? "" : "s"} recorded${e.guide.learn?.lastChanged ? " · changed on Learn " + esc(e.guide.learn.lastChanged) : ""}</summary><div>`;
     if (e.guide.audience?.length) h += e.guide.audience.map((l) => `<p class="muted">${esc(l)}</p>`).join("");
     if (e.guide.skills?.length) h += `<b>Skills at a glance</b><ul class="tight">${e.guide.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
-    h += `<div class="muted">Versions: ${e.guide.versions.map((v) => `v${v.n} (${esc(v.asOf)})`).join(", ")}</div></div></details>`;
+    h += `<div class="muted">Versions: ${e.guide.versions.map((v) => `v${v.n} (${esc(v.asOf ?? "no date")}${v.mistake ? ", an older guide that Microsoft's page showed for a while" : ""})`).join(", ")}</div></div></details>`;
   }
   if (e.course) {
-    h += `<details><summary>Study Guide Course · ${e.course.picks} picked pages${e.course.upcoming ? " · an upcoming version is prepared" : ""}</summary><div><ul class="tight">${e.course.domains.map((d) => `<li>${esc(d.title)}${d.weight ? ` <span class="muted">(${d.weight.min}–${d.weight.max}%)</span>` : ""}</li>`).join("")}</ul><div class="muted">Guide as of ${esc(e.course.guideAsOf)}</div></div></details>`;
+    h += `<details><summary>Study Guide Course · ${e.course.picks} picked pages${e.course.upcoming ? " · an upcoming version is prepared" : ""}</summary><div><ul class="tight">${e.course.domains.map((d) => `<li>${esc(d.title)}${d.weight ? ` <span class="muted">(${d.weight.min}–${d.weight.max}%)</span>` : ""}</li>`).join("")}</ul><div class="muted">${e.course.guideAsOf ? `Guide as of ${esc(e.course.guideAsOf)}` : "Its guide states no date"}</div></div></details>`;
   }
   if (e.lab) h += `<details><summary>Labs · ${e.lab.tabs.map((t) => `${esc(t.label)} ${t.count}`).join(" · ")}</summary><div>${e.lab.appliedSkills.length ? `<b>Applied Skills</b><ul class="tight">${e.lab.appliedSkills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : '<span class="muted">No Applied Skills linked.</span>'}</div></details>`;
   if (e.measureUp?.length) h += `<details><summary>MeasureUp · ${e.measureUp.length} product${e.measureUp.length === 1 ? "" : "s"}</summary><div><ul class="tight">${e.measureUp.map((p) => `<li>${link(p.url, p.name)}</li>`).join("")}</ul></div></details>`;

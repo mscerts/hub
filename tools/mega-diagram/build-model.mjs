@@ -53,7 +53,9 @@ const { relationSteps, interestFor } = await imp(
 );
 // guide-change.mjs loads its data with Vite's import.meta.glob, which plain Node lacks: the same
 // banner is built here from the history file with the module that decides it.
-const { versionState } = await imp("src/utils/guide-changes/state.mjs");
+const { detours, versionBefore, versionState } = await imp(
+  "src/utils/guide-changes/state.mjs",
+);
 const { changePath } = await imp("src/utils/guide-changes/codes.mjs");
 const guideChangeFor = (code) => {
   const history = readJson(`src/data_files/study-guide-history/${code}.json`);
@@ -178,10 +180,18 @@ function cardsByTab(text) {
 const hasTag = (text, tag) => new RegExp(`<${tag}\\b`).test(text ?? "");
 
 // ── study guide history ──────────────────────────────────────────────────────────────────────
+/**
+ * The study guide of an exam: its newest recorded version, but never an older guide that Microsoft's page showed by
+ * mistake for a while (docs/study-guide-changes.md, "An older guide on Microsoft's page").
+ */
+export const newestGuide = ({ versions }) =>
+  versions[versionBefore(versions, versions.length)];
+
 function guideInfo(code) {
   const h = readJson(`src/data_files/study-guide-history/${code}.json`);
   if (!h?.versions?.length) return null;
-  const v = h.versions[h.versions.length - 1];
+  const v = newestGuide(h);
+  const mistakes = detours(h.versions);
   const lines = v.lines ?? [];
   const take = (heading) => {
     const i = lines.findIndex((l) => l.replace(/^#+\s*/, "") === heading);
@@ -192,10 +202,11 @@ function guideInfo(code) {
     return out;
   };
   return {
-    versions: h.versions.map((x) => ({
+    versions: h.versions.map((x, i) => ({
       n: x.n,
       asOf: x.asOf,
       firstSeen: x.firstSeen,
+      ...(mistakes.has(i) ? { mistake: true } : {}),
     })),
     asOf: v.asOf,
     audience: take("Audience profile")
@@ -972,7 +983,7 @@ export const unknownNames = { likely: [], broad: [] };
   const ignore = new Set(vocab.ignore ?? []);
   const guideLines = (code) => {
     const h = readJson("src/data_files/study-guide-history/" + code + ".json");
-    return h?.versions?.length ? h.versions[h.versions.length - 1].lines : null;
+    return h?.versions?.length ? newestGuide(h).lines : null;
   };
   // words that start a line in the guides (verbs, fillers) are not names
   const lead = new Map();
