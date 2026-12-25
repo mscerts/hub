@@ -2,7 +2,7 @@
 title: Exam Scheduling & Voucher Redemption
 description: "Step-by-step guide to scheduling a Microsoft certification exam through Pearson VUE, including how to redeem an exam voucher code."
 ---
-import { Card, CardGrid, LinkCard, Tabs, TabItem } from '@components/docs';
+import { Card, CardGrid, Dropdown, LinkCard, Tabs, TabItem } from '@components/docs';
 
 If you need an accessibility adjustment, see [Exam Accommodations](/certs/guide/exam-accommodations/) before you book.
 
@@ -11,13 +11,17 @@ You can schedule certification exams **no more than 90 days in advance**. See Mi
 :::
 
 
-You can start the exam ordering process on the exam website, the URL is: aka.ms/examname so for example [aka.ms/sc100](https://learn.microsoft.com/credentials/certifications/exams/sc-100/?WT.mc_id=studentamb_165290) or [aka.ms/az-400](https://learn.microsoft.com/credentials/certifications/exams/az-400/?WT.mc_id=studentamb_165290) , if it doesn't work then you can find all of them [here](https://aka.ms/traincertposter).
+You start the booking on Microsoft's page of the exam. To get there, open your exam in our [list of all exams](/certs/) and click its first card, for example **Exam AZ-104: Microsoft Azure Administrator**.
 
 :::caution
 You can only have 2 exams scheduled at the same time.
 :::
 
-Then you scroll down to the "Schedule exam" section. For some exams there is also the option to take it through CertiPort, this option is mainly for students, you want the **PearsonVue** option here.
+Then you scroll down to the "Schedule exam" section. For some exams there is also the option to take it through Certiport, this option is mainly for students, you want the **PearsonVue** option here.
+
+:::note
+The **Microsoft Office Specialist** exams (the ones whose code starts with MO) are different. You [book them through Certiport](https://learn.microsoft.com/credentials/certifications/register-schedule-exam?WT.mc_id=studentamb_165290), which doesn't offer online exams, so the steps below don't apply to them.
+:::
 
 <img src="/az900orderexam.png" alt="AZ-900 Exam order page"/>
 
@@ -61,7 +65,8 @@ After you click on one of the options, you can see more specific information. Wh
     ### For the testing center exams:
 <img src="/pearsonvue_onsite.png" alt="PearsonVue Testing Center Information"/>
 :::tip
-    * Bring government issued ID with a photo on it with you. If you are taking the exam from another country, there are special ID requirements.
+    * Bring a valid government-issued ID with your name, photo and signature. If it wasn't issued by the country where you take the exam, you need an international travel passport.
+    * In **India, China and Pakistan**, only residents of that country can take an exam at a test center ([Microsoft's rule](https://learn.microsoft.com/credentials/support/exam-and-assessment-lab-security-policies?WT.mc_id=studentamb_165290)).
     * Arrive at least 15 minutes early to start the check-in process (if you are running late, call ahead so they don't cancel your exam) but if you arrive late there is a chance the exam will be revoked and cancelled. Also, it is good to arrive sooner to have a buffer in case of technical difficulties.
     * [Helpful resources for test-takers // Pearson VUE](https://home.pearsonvue.com/Test-takers/Resources.aspx?ot=collapse15)
 :::
@@ -74,13 +79,26 @@ After you click on one of the options, you can see more specific information. Wh
 
   After selecting a language you get to the policy and general information page. For an online option you need to agree to a bunch of stuff (you can click the text, no need to hit the boxes, saves a few seconds).
 
-  <img src="/pearsonvuepolicies.png" alt="PearsonVue Exam Policies Page"/>
+<Dropdown title="Test center rules" description="When to arrive, which ID to bring and what you can't take into the exam room." icon="ph:buildings">
 
-  <img src="/pearsonvuemicrosoftpolicy.png" alt="Microsoft Exam Policy Page"/>
+The rules from the policy page below, as text:
 
-  <img src="/pearsonvue_onsite_findatestcenter.png" alt="Microsoft Exam Policy Page"/>
-  <img src="/pearsonvue_onsite_selecttestcenter.png" alt="Microsoft Exam Policy Page"/>
-  <img src="/pearsonvue_onsite_selectappointment.png" alt="Microsoft Exam Policy Page"/>
+* **Arrive 15 minutes early.** If you come more than 15 minutes late, you may not be let in and you lose the exam fee.
+* **Bring one original, valid ID** that a government issued, with your name, photo and signature. The first and last name have to match your booking exactly.
+* **The ID has to be from the country where you take the exam.** If you don't have one, bring an international travel passport from your country of citizenship.
+* **India, China and Pakistan:** only residents of that country can take an exam at a test center there. Pearson VUE's customer service has to approve an exception to this or to the ID rule [at least three business days before the exam](https://learn.microsoft.com/credentials/support/exam-and-assessment-lab-security-policies?WT.mc_id=studentamb_165290).
+* **At the check-in** they take your photo and your signature digitally.
+* **Leave your things outside the exam room:** bags, books, notes, computers, phones, watches and wallets.
+
+</Dropdown>
+
+  <img src="/pearsonvuepolicies.png" alt="PearsonVue page with the agreements you have to accept before you can book"/>
+
+  <img src="/pearsonvuemicrosoftpolicy.png" alt="Microsoft's test center rules: admission, ID, rescheduling and cancellation"/>
+
+  <img src="/pearsonvue_onsite_findatestcenter.png" alt="PearsonVue page where you search for a test center by location"/>
+  <img src="/pearsonvue_onsite_selecttestcenter.png" alt="PearsonVue list and map of test centers, of which you can select up to three"/>
+  <img src="/pearsonvue_onsite_selectappointment.png" alt="PearsonVue calendar with the free days of the selected test center"/>
   </TabItem>
   <TabItem label="Online">
     ### For online exams
@@ -101,12 +119,51 @@ If you are not a native English speaker, you can request more time here: [**Engl
 <img src="/pearsonvueselectlanguage.png" alt="PearsonVue Select Exam Language Page"/>
 
 After selecting a language you get to the policy and general information page.
-<img src="/pearsonvuepolicies.png" alt="PearsonVue Exam Policies Page"/>
-<img src="/onvuepolicy1.png" alt="Online Exam Policies"/>
-<img src="/onvuepolicy2.png" alt="Online Exam Policies"/>
-<img src="/onvuepolicy3.png" alt="Online Exam Policies"/>
-<img src="/onvuepolicy4.png" alt="Online Exam Policies"/>
-<img src="/onvuepolicy5.png" alt="Online Exam Policies"/>
+
+<Dropdown title="Online exam rules" description="Your computer, room and ID, and what can end the exam without a refund." icon="ph:webcam">
+
+The rules from the policy pages below, together with [Microsoft's rules for online exams](https://learn.microsoft.com/credentials/certifications/online-exams?WT.mc_id=studentamb_165290), as text. If you break them, the exam can be ended without a warning and you lose the fee.
+
+**Your computer and internet**
+
+* Run the [system test](https://system-test.onvue.com/system_test?customer=pearson_vue&clientcode=MICROSOFT&locale=en_US) on the same computer, in the same place and on the same network as the exam. Run it again on the day of the exam.
+* You need Windows 10 or macOS 13 or newer, a webcam, a microphone and a speaker. Virtual machines, beta versions and touch screens aren't allowed.
+* Use your own computer and not a work computer, with an account that has administrator rights.
+* Use one screen only. Unplug all others and turn them away from you.
+* No VPN and no company network. You need a steady 6 Mbps down and up, and a network cable is better than Wi-Fi.
+* Close all other apps and restart the computer just before the check-in. Plug in your laptop.
+
+**Your room**
+
+* You need a quiet room with walls and a closed door. If anybody else is seen or heard, the exam ends without a score and without a refund.
+* Cover windows through which somebody could see your screen.
+* Clear the desk: no books, notes, paper, pens or other electronics within reach.
+* No headphones, earbuds, watch, sunglasses or coat.
+* You take the check-in photos with your phone. After that it has to be out of reach, but close enough to hear it if the proctor calls.
+
+**Your ID**
+
+* You need a valid government-issued photo ID, for example a passport, driver's license, national ID card or residence card. Digital IDs, copies and paper IDs aren't accepted.
+* The name on it has to match your booking and your certification profile exactly.
+* If you are under 18, a parent or guardian has to show their ID and agree on camera.
+* Pearson VUE doesn't accept IDs from Cuba, Iran, North Korea, Sudan, Syria, Russia, Belarus and some regions of Ukraine (Donetsk, Luhansk, Sevastopol and Crimea).
+
+**During the exam**
+
+* You are recorded on video and audio the whole time, and Pearson VUE may compare your face with your ID. If you don't want that, book a test center.
+* Stay quiet and in view of the webcam. Only leave during a [break](/certs/guide/takingtheexams/#take-a-break) that you started in the exam app. Don't touch your phone without the proctor's permission.
+* No help from other people or AI tools, and no copying or sharing of questions.
+* No eating, smoking or chewing gum (Pearson VUE's page below allows gum, but Microsoft's rules don't). A drink is fine in a transparent, spill-proof container.
+* The proctors speak English, some of them Japanese. They can't pause the exam or add time.
+
+</Dropdown>
+
+<img src="/pearsonvuepolicies.png" alt="PearsonVue page with the agreements you have to accept before you can book"/>
+<img src="/onvuepolicy1.png" alt="Online exam agreement: your session is recorded on video and audio"/>
+<img src="/onvuepolicy2.png" alt="Online exam agreement: nobody else in the room, comparison of your face with your ID, photos of your room"/>
+<img src="/onvuepolicy3.png" alt="Online exam rules for your computer, your internet connection and your room"/>
+<img src="/onvuepolicy4.png" alt="Accepted IDs for online exams and the rules during the exam"/>
+<img src="/onvuepolicy5.png" alt="Checks for the day of the online exam and the rules for rescheduling and cancelling"/>
 After agreeing to everything, you need to pick the language of your proctor.
 <img src="/proctorlanguage.png" alt="PearsonVue Proctor Language Page"/>
 After that you pick a timezone and time slot for your exam.
@@ -138,7 +195,7 @@ On this screen, you can also see the voucherless discount being applied automati
 
 ## Checkout and redeeming Voucher Codes
 
-After **Proceeding to check out** here is the final page where after you enter payment information.
+After **Proceeding to check out** here is the final page where after you enter payment information. Tax can be added here, so you may pay more than the [price on Microsoft's page](/certs/guide/overview/#what-an-exam-costs).
 
 If you have a voucher code, you will input it under the estimated price, the button is **Add voucher or Promo Code**. If you have 100% off voucher, the payment option will disappear and you can order the exam immediately.
 
@@ -149,6 +206,31 @@ If there is a voucherless discount associated with your profile, you will need t
 <img src="/pearsonvuepayment.png" alt="PearsonVue Exam Checkout and Payment"/>
 
 After successfully ordering the exam, you should see the details of the appointment in the [Certification Dashboard](https://learn.microsoft.com/users/me/credentials?tab=credentials-tab&WT.mc_id=studentamb_165290). If you don't, contact [Certification Support](https://aka.ms/certificationsupport) immediately.
+
+## Moving, Cancelling or Retaking an Exam
+
+<Dropdown title="Moving or cancelling an exam" description="At least 24 hours before the exam, or you lose the fee." icon="ph:calendar-x">
+
+* If you move or cancel later than that, or don't show up, you lose the exam fee. A voucher that your company bought is lost too.
+* Do it in your [Learn profile](https://learn.microsoft.com/users/me/credentials?tab=credentials-tab&WT.mc_id=studentamb_165290): open **Credentials**, choose **Certifications**, scroll to the exam and click **Reschedule** or **Cancel**.
+* To change from a test center to an online exam or back, you have to cancel and book again.
+
+This is Microsoft's [reschedule and cancellation policy](https://learn.microsoft.com/credentials/support/reschedule-and-cancellation-policy?WT.mc_id=studentamb_165290).
+
+</Dropdown>
+
+<Dropdown title="Retaking an exam" description="Wait 24 hours after the first failed attempt and 14 days after each one that follows." icon="ph:arrow-counter-clockwise">
+
+* You can take the same exam at most five times within 12 months of the first attempt.
+* You pay for every attempt.
+* You can't retake an exam you passed, unless your certification has expired.
+* If your internet or equipment failed during the exam and Pearson VUE opened a case for it, you can [ask Microsoft to waive the waiting time](https://learn.microsoft.com/credentials/support/retake-policy?WT.mc_id=studentamb_165290#submit-a-request-for-an-exam-retake-inside-the-waiting-period).
+* You can take a beta exam only once while it is in beta.
+* **Microsoft Office Specialist** exams have their own rules: wait 24 hours after the first failed attempt and two days after each one that follows. There is no yearly limit, and you can take an exam again after you passed it.
+
+This is Microsoft's [exam retake policy](https://learn.microsoft.com/credentials/support/retake-policy?WT.mc_id=studentamb_165290).
+
+</Dropdown>
 
 ---
 

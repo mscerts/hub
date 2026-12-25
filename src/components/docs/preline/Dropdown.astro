@@ -1,0 +1,44 @@
+---
+// Text that is hidden until the reader opens it: a native <details>, so it works without scripts, with the keyboard and
+// in the browser's own page search. The trigger has the size and layout of a LinkCard (LinkCard.astro): icon tile, title,
+// description and a caret on the right, which turns when the dropdown is open.
+import { Icon } from "astro-icon/components";
+interface Props {
+  title: string;
+  /** One line under the title. It stays visible while the dropdown is closed, so the most important fact belongs here. */
+  description?: string;
+  icon?: string;
+}
+const { title, description, icon = "ph:list-checks" } = Astro.props;
+---
+
+<details class="my-4">
+  <summary class="group not-prose hover:shadow-default flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-inherit no-underline shadow-sm transition hover:border-border-strong sm:gap-4 sm:p-5 [&::-webkit-details-marker]:hidden">
+    <span class="flex min-w-0 flex-1 items-start gap-2 sm:gap-3">
+      <span
+        class="border-border bg-muted text-card-foreground grid size-9 shrink-0 place-items-center rounded-lg border"
+        aria-hidden="true"
+      >
+        <Icon name={icon} class="size-4.5" />
+      </span>
+      <span class="min-w-0">
+        <span class="text-card-foreground group-hover:text-primary block text-base leading-snug font-semibold transition-colors">
+          {title}
+        </span>
+        {description && (
+          <span class="text-muted-foreground mt-1 block text-sm leading-normal">
+            {description}
+          </span>
+        )}
+      </span>
+    </span>
+    <Icon
+      name="ph:caret-down"
+      class="text-muted-foreground group-hover:text-primary size-4 shrink-0 transition-transform [details[open]>summary>&]:rotate-180"
+      aria-hidden="true"
+    />
+  </summary>
+  <div class="mt-4 [&_p+p]:mt-4">
+    <slot />
+  </div>
+</details>
