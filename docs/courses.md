@@ -64,6 +64,8 @@ A supporting pick must carry, in the file:
 
 The page has two tabs under every task, **"Learning"** (modules) and **"Documentation"** (documentation pages). The core picks come first in each; a supporting pick follows them. No button carries a description (maintainer, 2026-10-21): the relation and the reason stay in the course file, where the judging and the validator use them, but the page does not show them. There is no tab of its own for supporting picks.
 
+A task without a page says "We have not picked a page for this task yet", because an empty task is no statement about what Microsoft documents: Learn has a page for most of them. A course links specific pages that cover a task and nothing else, so there is no search link in its place either (maintainer, 2026-12-25).
+
 **Three rules of the page** (maintainer, 2026-10-20), applied by the builder and checked by the validator:
 
 - **Classic material is left out**: a page whose title has the word "classic", or whose address has a `classic` segment (`create-classic-file-share`), is the old way of doing something and is not learned ("azure classic is not a thing that needs to be learnt"). The candidate generator drops such a page before it is judged (hard filter `classic`, `scripts/lib/course-classic.mjs`); the builder and the validator catch one that got through. It is a word rule: outside Azure the word has other meanings (classic Outlook, the classic SharePoint experience), and Microsoft also uses it in the names of current pages ("classic file share", "classic subscription administrator roles"), which the rule drops too. Narrow it in `course-classic.mjs` if that matters for an exam.

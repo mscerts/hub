@@ -105,6 +105,8 @@ The day is written into the page (`<CourseVersions effective="...">`), so a page
 - **Other tasks were announced instead** (`stale`): build the upcoming course again (`build <CODE> --write --force`) and finish it as usual.
 - **The change is off** (`leftover`): the course in force has the skills of the newest version, and an upcoming course is still beside it. Delete `<CODE>.next.json` and render the page. The same status finds an upcoming course that is left when Microsoft goes back to the old skills after the new ones had counted for some days.
 
+- **Microsoft's page shows an older guide for a while**: nothing to do. The announced version stands, and so do the upcoming course and its tab; when the page has the announced version again under another number, the course made for it is still the one for it (`firstRecorded` of `state.mjs`).
+
 `render` leaves out an upcoming course whose version was replaced before its day, and says why. Which version counted is decided in one place, `neverCounted` of `src/utils/guide-changes/state.mjs` ([study-guide-changes.md](study-guide-changes.md#tabs)); `replacedBeforeItsDay` of `scripts/lib/course-version.mjs` asks it for the version a course names.
 
 ### The link from the exam page

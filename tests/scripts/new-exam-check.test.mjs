@@ -72,6 +72,7 @@ import {
   syncDriftFailureIssue,
   syncDriftIssue,
   trackerContent,
+  guideStepNote,
 } from "../../scripts/new-exam-check.mjs";
 import { AREA_BY_PREFIX as SHARED_AREA_BY_PREFIX } from "../../scripts/lib/areas.mjs";
 import { findBetaNote, inspectBetaNote } from "../../scripts/lib/beta-note.mjs";
@@ -10146,6 +10147,100 @@ test("the monitor records every covered study guide in the study guide history, 
   } finally {
     await learn.close();
   }
+});
+
+test("an older guide on Learn is reported as a step back, and the newer one again as nothing to do", async () => {
+  const { world, learn, box } = await guideBaselined({});
+  try {
+    const now = { ...world.guides["AZ-901"] };
+    // Learn's page goes back to a guide dated before the one it had.
+    Object.assign(world.guides["AZ-901"], {
+      lastmod: "2026-10-12",
+      updatedAt: "2026-10-12T10:00:00Z",
+      heading: "Skills measured as of March 2, 2026",
+      groups: [
+        { title: "Group A (20–25%)", bullets: ["Do A1", "Do old A2"] },
+        { title: "Group B (30–35%)", bullets: ["Do B1", "Do old B2"] },
+      ],
+    });
+    const older = await runMonitor(box, learn, { TODAY: "2026-10-12" });
+    assert.equal(older.code, 0, older.stderr);
+    const back = await readFile(box.report, "utf8");
+    assert.match(
+      back,
+      /#### AZ-901[^\n]*\n\n\*\*Microsoft's page went back to an older study guide:\*\* it shows the skills measured as of March 2, 2026 in place of the skills measured as of September 1, 2026\./,
+    );
+    assert.match(back, /Do not change the exam page or the course for it\./);
+
+    // Some weeks later it has the newer guide again, word for word.
+    Object.assign(world.guides["AZ-901"], now, {
+      lastmod: "2026-11-20",
+      updatedAt: "2026-11-20T10:00:00Z",
+    });
+    const newer = await runMonitor(box, learn, { TODAY: "2026-11-20" });
+    assert.equal(newer.code, 0, newer.stderr);
+    assert.match(
+      await readFile(box.report, "utf8"),
+      /\*\*Microsoft's page has the newer study guide again\.\*\* From October 12, 2026 it showed an older one by mistake, and the lines below are compared with that one\. Compared with the version before it \(the skills measured as of September 1, 2026\): the skills are the same, so there is nothing to do\./,
+    );
+
+    // A change of the guide itself has no such note.
+    Object.assign(world.guides["AZ-901"], {
+      lastmod: "2026-12-01",
+      updatedAt: "2026-12-01T10:00:00Z",
+      heading: "Skills measured as of January 11, 2027",
+      groups: [
+        { title: "Group A (20–25%)", bullets: ["Do A1", "Do A2", "Do A9"] },
+        { title: "Group B (30–35%)", bullets: ["Do B1", "Do B2"] },
+      ],
+    });
+    const changed = await runMonitor(box, learn, { TODAY: "2026-12-01" });
+    assert.equal(changed.code, 0, changed.stderr);
+    assert.doesNotMatch(
+      await readFile(box.report, "utf8"),
+      /\*\*Microsoft's page (?:went back|has the newer)/,
+    );
+  } finally {
+    await learn.close();
+  }
+});
+
+test("the note on a changed guide says when the announced change stands, and is empty for a change of another day", () => {
+  const version = (n, asOf, firstSeen, tasks) => ({
+    n,
+    asOf,
+    firstSeen,
+    lines: [
+      `## Skills measured as of ${asOf}`,
+      "### Group A (50–55%)",
+      "#### Work with A",
+      ...tasks.map((task) => `- ${task}`),
+      "### Group B (45–50%)",
+      "#### Work with B",
+      "- Do B1",
+    ],
+  });
+  const history = {
+    versions: [
+      version(1, "2026-10-14", "2026-10-15", ["Do A1", "Do A2", "Do A3"]),
+      version(2, "2027-01-11", "2026-12-11", ["Do A1", "Do A2", "Plan A4"]),
+      version(3, "2026-03-11", "2026-12-20", [
+        "Do A1",
+        "Set up rules",
+        "Do A3",
+      ]),
+    ],
+  };
+  const note = guideStepNote(history, "2026-12-20");
+  assert.match(
+    note,
+    /it shows the skills measured as of March 11, 2026 in place of the skills measured as of January 11, 2027\./,
+  );
+  assert.match(note, /keeps the change that was announced\./);
+  assert.equal(guideStepNote(history, "2026-12-21"), "");
+  assert.equal(guideStepNote({ versions: [] }, "2026-12-21"), "");
+  const usual = { versions: history.versions.slice(0, 2) };
+  assert.equal(guideStepNote(usual, "2026-12-11"), "");
 });
 
 test("a MOS exam page's skills outline is read like a study guide: recorded silently, then reported when it changes", async () => {

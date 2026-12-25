@@ -353,12 +353,26 @@ import {
   writeOutput,
 } from "./lib/actions.mjs";
 import { AREA_BY_PREFIX, UNCOVERED_CODES } from "./lib/areas.mjs";
-import { recordGuides } from "./lib/guide-history.mjs";
+import { readHistory, recordGuides } from "./lib/guide-history.mjs";
 import { readSkillsOutline, skillsOutlineLink } from "./lib/skills-outline.mjs";
 import { listOpenIssues, makeGh, readIssueBody } from "./lib/gh.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 import { readExamName } from "../src/utils/exam-name.mjs";
 import { OUTLINE_PREFIXES } from "../src/utils/guide-changes/codes.mjs";
+import {
+  VERSION_TITLE_THRESHOLD,
+  changeKind,
+  diffVersions,
+} from "../src/utils/guide-changes/diff.mjs";
+import {
+  STEP_BACK_DAYS,
+  detourPeriods,
+  detours,
+  prettyDate,
+  stepBackFrom,
+  summarise,
+  versionBefore,
+} from "../src/utils/guide-changes/state.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -2948,6 +2962,45 @@ function safeText(text) {
 /** Learn text in a table cell or a link text: safeText, and the pipe escaped. */
 const learnCell = (text) => plainCell(safeText(text));
 
+/**
+ * What the recorded versions of a guide say about the change of today, for the issue: Microsoft's page went back to
+ * an older study guide, or has the newer one again (docs/study-guide-changes.md, "An older guide on Microsoft's
+ * page"). Empty for every other change, so nobody works on a change of the exam that never happened.
+ */
+export function guideStepNote(history, today) {
+  const { versions } = history;
+  const index = versions.length - 1;
+  if (versions[index]?.firstSeen !== today) return "";
+  const dated = (version) =>
+    version.asOf
+      ? `the skills measured as of ${prettyDate(version.asOf)}`
+      : "a version that states no date";
+  const mistakes = detours(versions);
+  const from = stepBackFrom(versions, index, mistakes);
+  if (from)
+    return (
+      `**Microsoft's page went back to an older study guide:** it shows ${dated(versions[index])} in place of ${dated(from)}. ` +
+      "This has happened before by mistake (six exams in autumn 2026), and the newer guide came back after two to seven weeks. " +
+      "Do not change the exam page or the course for it. " +
+      (mistakes.has(index)
+        ? "The site takes it for a mistake on Microsoft's page and keeps the change that was announced. "
+        : `The site does not announce it as a change, and the Course Guide Watch asks for nothing for ${STEP_BACK_DAYS} days. `) +
+      "The lines below show what the older guide has in place of the newer one."
+    );
+  if (!mistakes.has(index - 1)) return "";
+  const before = versions[versionBefore(versions, index, mistakes)];
+  const diff = diffVersions(before.lines, versions[index].lines, {
+    titleThreshold: VERSION_TITLE_THRESHOLD,
+  });
+  const kind = changeKind(diff);
+  const [period] = detourPeriods(versions, mistakes).slice(-1);
+  return (
+    `**Microsoft's page has the newer study guide again.** From ${prettyDate(period.from)} it showed an older one by mistake, and the ` +
+    `lines below are compared with that one. Compared with the version before it (${dated(before)}): ` +
+    `${kind === "none" ? "the skills are the same, so there is nothing to do." : summarise(diff, kind)}`
+  );
+}
+
 /** The "Study guides updated" section: table, per guide diff, steps. */
 function buildGuideSection(guides, { perGuide, total }, shortened) {
   const sorted = [...guides].sort((a, b) => byCodePoint(a.code, b.code));
@@ -2969,6 +3022,7 @@ function buildGuideSection(guides, { perGuide, total }, shortened) {
   const blocks = sorted.map((guide) => {
     const parts = [
       `#### ${guide.code}${guide.name ? `: ${safeText(guide.name)}` : ""}`,
+      ...(guide.note ? [guide.note] : []),
     ];
     if (!guide.diff) {
       parts.push(
@@ -5825,7 +5879,13 @@ async function main(cfg) {
   });
   const alertedCerts = alerting.certs.map((slug) => nextCerts.get(slug));
   // A silent run, a skipped check and a tripped failsafe have no changes.
-  const alertedGuides = guideRun ? guideRun.changes : [];
+  const alertedGuides = (guideRun ? guideRun.changes : []).map((guide) => ({
+    ...guide,
+    note: guideStepNote(
+      readHistory(cfg.guideHistoryDir, guide.code),
+      cfg.today,
+    ),
+  }));
   const changesFound =
     alertedExams.length > 0 ||
     alertedCerts.length > 0 ||

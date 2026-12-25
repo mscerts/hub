@@ -2,6 +2,7 @@
 // what state a history is in on a given day, and the pages built from it (docs/study-guide-changes.md).
 // Offline; the guides are the small fixtures of tests/fixtures/study-guide-changes.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
   emptyHistory,
@@ -33,6 +34,7 @@ import {
   changeSize,
   daysBetween,
   dayBefore,
+  firstRecorded,
   prettyDate,
   shortLabels,
   summarise,
@@ -595,19 +597,295 @@ test("an undated version takes the day we first saw it", () => {
   );
 });
 
-test("a date earlier than the one it replaced is still the current version, with a note", () => {
-  const history = historyOf(
-    ["2026-10-19", domains(), "2026-10-20"],
-    ["2026-03-11", TOPICS(), "2026-10-29"],
-  );
-  const state = versionState(history, at("2026-11-10"));
-  assert.equal(state.current.n, 2);
-  assert.equal(state.change.regressed, true);
-  assert.deepEqual(state.change.effective, {
-    date: "2026-10-29",
-    basis: "seen",
+// ---------------------------------------------------------------------------
+// Microsoft's page shows an older guide (docs/study-guide-changes.md): six exams in autumn 2026
+// ---------------------------------------------------------------------------
+
+/** An older guide: like TOPICS, with other words in several places. */
+const OLDER = () =>
+  domains((d) => {
+    d[0].groups[0].tasks[0] = "Set up a workspace for lakehouses";
+    d[0].groups[1].tasks[0] = "Share items with viewers";
+    d[1].groups[0].tasks[0] = "Load files with a pipeline";
+    d[2].groups[0].tasks[0] = "Watch refresh failures";
   });
-  assert.match(state.banner.dateNote, /earlier than the one it replaced/);
+const PLUS_ONE = () =>
+  domains((d) => {
+    d[0].groups[0].tasks[0] = "Configure Spark and Python workspace settings";
+    d[1].groups[0].tasks.push(
+      "Handle duplicate, missing, and late-arriving data",
+      "Process intercompany invoices",
+    );
+    d[2].groups[0].tasks.shift();
+  });
+
+test("an older guide on Microsoft's page is the current version while nothing newer follows, and no change of the exam", () => {
+  for (const [asOf, title] of [
+    ["2026-03-11", "an older version, dated March 11, 2026"],
+    [null, "a version without a date"],
+  ]) {
+    const history = historyOf(
+      ["2026-10-19", TOPICS(), "2026-10-20"],
+      [asOf, OLDER(), "2026-10-29"],
+    );
+    const state = versionState(history, at("2026-11-10"));
+    assert.equal(state.current.n, 2);
+    assert.equal(state.previous.n, 1);
+    assert.equal(state.change.regressed, true);
+    assert.deepEqual(state.change.effective, {
+      date: "2026-10-29",
+      basis: "seen",
+    });
+    assert.equal(state.banner, null);
+    const page = buildChangePage(history, { now: at("2026-11-10") });
+    const note = plain(tab(page, "Changes").note);
+    assert.ok(
+      note.includes(
+        `On October 29, 2026 Microsoft's page went back to ${title}. It took the place of the version dated October 19, 2026.`,
+      ),
+      note,
+    );
+    assert.match(note, /we do not announce this as a change of the exam/);
+    assert.ok(
+      plain(tab(page, "History").html).includes(
+        `October 29, 2026 : Microsoft's page went back to ${title}.`,
+      ),
+    );
+  }
+});
+
+test("a version that the page went back to is named when it is one we had seen before", () => {
+  // AI-200: the undated first version, the dated one, and the undated one again
+  const history = historyOf(
+    [null, domains(), "2026-10-15"],
+    ["2026-10-07", REWEIGHED(), "2026-10-16"],
+    [null, domains(), "2026-11-02"],
+  );
+  const page = buildChangePage(history, { now: at("2026-11-10") });
+  assert.match(
+    plain(tab(page, "Changes").note),
+    /It is the version we first saw on October 15, 2026\./,
+  );
+});
+
+test("an older guide that the page showed for a while, and then the same version again, changed nothing", () => {
+  // AZ-104, DP-600 and DP-700
+  const history = historyOf(
+    ["2026-10-19", TOPICS(), "2026-10-15"],
+    [null, OLDER(), "2026-11-02"],
+    ["2026-10-19", TOPICS(), "2026-12-09"],
+  );
+  const state = versionState(history, at("2026-12-20"));
+  assert.equal(state.current.n, 3);
+  assert.equal(state.previous, null);
+  assert.equal(state.pair, null);
+  assert.equal(state.banner, null);
+  assert.deepEqual(state.mistakes, [
+    { from: "2026-11-02", to: "2026-12-09", asOf: null, again: true },
+  ]);
+  const page = buildChangePage(history, { now: at("2026-12-20") });
+  assert.deepEqual(labels(page), ["Changes", "Current", "History"]);
+  assert.match(
+    plain(tab(page, "Changes").note),
+    /No changes recorded\. .* From November 2, 2026 to December 9, 2026 Microsoft's page showed an older version, and then the newer one again\. We take that for a mistake on the page and do not count it as a change\./,
+  );
+  const log = plain(tab(page, "History").html);
+  assert.match(
+    log,
+    /December 9, 2026 : Microsoft's page showed the version dated October 19, 2026 again\./,
+  );
+  assert.match(
+    log,
+    /November 2, 2026 : Microsoft's page went back to an older version \(no date stated\), by the look of it a mistake\. The page showed it until December 9, 2026/,
+  );
+
+  // and it may happen twice
+  const twice = historyOf(
+    ["2026-10-19", TOPICS(), "2026-10-15"],
+    [null, OLDER(), "2026-11-02"],
+    ["2026-10-19", TOPICS(), "2026-12-09"],
+    ["2026-03-11", OLDER(), "2026-12-20"],
+    ["2026-10-19", TOPICS(), "2027-01-05"],
+  );
+  const later = versionState(twice, at("2027-01-10"));
+  assert.equal(later.pair, null);
+  assert.equal(later.mistakes.length, 2);
+  assert.equal(later.mistakes[1].asOf, "2026-03-11");
+});
+
+test("a change is told from the version before the older guide, and dated by what the guide states", () => {
+  // MB-310: one task more, dated four days after the version before
+  const history = historyOf(
+    ["2026-08-14", TOPICS(), "2026-10-15"],
+    ["2025-07-25", OLDER(), "2026-11-21"],
+    ["2026-08-18", PLUS_ONE(), "2026-12-07"],
+  );
+  const state = versionState(history, at("2026-12-20"));
+  assert.deepEqual([state.previous.n, state.current.n], [1, 3]);
+  assert.equal(state.diff.stats.added, 1);
+  assert.equal(state.diff.stats.removed, 0);
+  assert.deepEqual(state.change.effective, {
+    date: "2026-08-18",
+    basis: "effective",
+  });
+  assert.equal(state.banner, null, "a change of August is no news in December");
+  const page = buildChangePage(history, { now: at("2026-12-20") });
+  assert.match(
+    plain(tab(page, "Changes").note),
+    /The new version took effect on August 18, 2026\. From November 21, 2026 to December 7, 2026 Microsoft's page showed an older version, dated July 25, 2025, and then a version that continues the newer one\./,
+  );
+  assert.match(
+    plain(tab(page, "Previous").html),
+    /First recorded on October 15, 2026; we first saw the next version on December 7, 2026\./,
+  );
+  assert.match(
+    plain(tab(page, "History").html),
+    /December 7, 2026 : new version published, dated August 18, 2026\. .*Compared with the version of August 14, 2026, not with the older one that Microsoft's page showed in between\./,
+  );
+
+  // DP-750 and DP-800: the version that follows is dated ahead
+  const ahead = versionState(
+    historyOf(
+      ["2026-10-19", TOPICS(), "2026-10-15"],
+      ["2026-03-11", OLDER(), "2026-10-29"],
+      ["2027-01-14", PLUS_ONE(), "2026-12-16"],
+    ),
+    at("2026-12-20"),
+  );
+  assert.deepEqual([ahead.current.n, ahead.upcoming.n], [1, 3]);
+  assert.equal(ahead.pair.from.n, 1);
+  assert.equal(ahead.banner.kind, "upcoming");
+});
+
+test("an announced version with the same skills says that nothing changes for the exam", () => {
+  const page = buildChangePage(
+    historyOf(
+      ["2026-10-19", TOPICS(), "2026-10-15"],
+      ["2027-01-14", TOPICS(), "2026-12-16"],
+    ),
+    { now: at("2026-12-20") },
+  );
+  assert.match(
+    plain(tab(page, "Changes").note),
+    /A new version takes effect on January 14, 2027, but its skills stay the same\. They are worded exactly as in the version of October 19, 2026/,
+  );
+});
+
+test("older guides shown one after the other are one mistake", () => {
+  const history = historyOf(
+    ["2026-10-19", TOPICS(), "2026-10-15"],
+    [null, OLDER(), "2026-11-02"],
+    ["2026-03-11", domains(), "2026-11-20"],
+    ["2026-10-19", TOPICS(), "2026-12-09"],
+  );
+  const state = versionState(history, at("2026-12-20"));
+  assert.equal(state.pair, null);
+  assert.deepEqual(state.mistakes, [
+    { from: "2026-11-02", to: "2026-12-09", asOf: null, again: true },
+  ]);
+});
+
+test("a version that Microsoft really went back to counts: what follows continues it, not the newer one", () => {
+  const history = historyOf(
+    ["2026-10-19", REWRITTEN(), "2026-10-15"],
+    ["2026-03-11", TOPICS(), "2026-10-29"],
+    ["2027-01-14", PLUS_ONE(), "2026-12-16"],
+  );
+  const state = versionState(history, at("2026-12-20"));
+  assert.deepEqual([state.current.n, state.upcoming.n], [2, 3]);
+  assert.deepEqual(state.mistakes, []);
+  assert.equal(state.kind, "topics");
+});
+
+test("an older guide in place of an announced version is a mistake at once, and the announced change stands", () => {
+  const versions = [
+    ["2026-10-14", domains(), "2026-10-15"],
+    ["2027-01-11", TOPICS(), "2026-11-20"],
+    ["2026-03-11", OLDER(), "2026-12-05"],
+  ];
+  const during = historyOf(...versions);
+  const state = versionState(during, at("2026-12-10"));
+  assert.deepEqual([state.current.n, state.upcoming.n], [1, 2]);
+  assert.equal(state.banner.kind, "upcoming");
+  assert.equal(state.announced, null);
+  assert.equal(state.change.regressed, false);
+  let page = buildChangePage(during, { now: at("2026-12-10") });
+  assert.match(
+    plain(tab(page, "Changes").note),
+    /takes effect on January 11, 2027\. .* Since December 5, 2026 Microsoft's page has shown an older version, dated March 11, 2026, which says nothing about the change it announced before\. We take that for a mistake on the page, so the announced change stands\./,
+  );
+  assert.doesNotMatch(
+    plain(tab(page, "Upcoming").html),
+    /the version on Microsoft's page today/,
+  );
+  // its day comes while the page still shows the older guide
+  assert.equal(versionState(during, at("2027-01-15")).current.n, 2);
+
+  // the page shows the announced version again: nothing was moved or replaced
+  const after = historyOf(...versions, ["2027-01-11", TOPICS(), "2026-12-28"]);
+  const back = versionState(after, at("2027-01-03"));
+  assert.deepEqual([back.current.n, back.upcoming.n], [1, 4]);
+  assert.equal(back.announced, null);
+  page = buildChangePage(after, { now: at("2027-01-03") });
+  const log = plain(tab(page, "History").html);
+  assert.match(
+    log,
+    /December 28, 2026 : Microsoft's page showed the version dated January 11, 2027 again\./,
+  );
+  assert.doesNotMatch(log, /never took effect/);
+  const taken = versionState(after, at("2027-01-15"));
+  assert.deepEqual([taken.previous.n, taken.current.n], [1, 4]);
+  assert.equal(taken.banner.kind, "recent");
+  // a course made for the announced version is the course for the same version shown again
+  assert.equal(firstRecorded(after.versions, taken.current).n, 2);
+});
+
+test("the skills in force without a date, in place of an announced version, take the announcement back", () => {
+  const state = versionState(
+    historyOf(
+      ["2026-10-14", domains(), "2026-10-15"],
+      ["2027-01-11", TOPICS(), "2026-11-20"],
+      [null, domains(), "2026-12-05"],
+    ),
+    at("2026-12-10"),
+  );
+  assert.equal(state.upcoming, null);
+  assert.equal(state.current.n, 3);
+  assert.equal(state.announced.change, "withdrawn");
+  assert.equal(state.banner, null);
+});
+
+test("the recorded guides of autumn 2026: what the page showed by mistake changed no exam", () => {
+  const recorded = (code) => {
+    const history = JSON.parse(
+      readFileSync(
+        new URL(
+          `../../src/data_files/study-guide-history/${code}.json`,
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    return { ...history, versions: history.versions.slice(0, 3) };
+  };
+  const on = (code) => versionState(recorded(code), at("2026-12-25"));
+  for (const code of ["AZ-104", "DP-600", "DP-700"]) {
+    const state = on(code);
+    assert.equal(state.pair, null, code);
+    assert.equal(state.mistakes.length, 1, code);
+  }
+  const mb310 = on("MB-310");
+  assert.equal(mb310.previous.n, 1);
+  assert.equal(mb310.diff.stats.added, 1);
+  assert.equal(mb310.change.effective.date, "2026-08-18");
+  // Microsoft's own change log of January 14, 2027 names the same two skill groups
+  const dp750 = on("DP-750");
+  assert.deepEqual([dp750.current.n, dp750.upcoming.n], [1, 3]);
+  assert.equal(dp750.diff.stats.reworded, 2);
+  const dp800 = on("DP-800");
+  assert.deepEqual([dp800.current.n, dp800.upcoming.n], [1, 3]);
+  assert.equal(dp800.kind, "none");
+  for (const code of ["MB-310", "DP-800"]) assert.equal(on(code).banner, null);
 });
 
 test("Microsoft's own 'prior to' section is the previous version only when none was recorded", () => {

@@ -28,6 +28,8 @@ interface Props {
   };
   /** Replaces the last breadcrumb item with a trail (for example exam page, then the change page). */
   trail?: { label: string; href?: string }[];
+  /** The names the site's search knows an exam page by (src/utils/search-names.mjs). */
+  searchNames?: import("@utils/search-names.mjs").SearchNames;
 }
 
 import DocsSidebar from "./DocsSidebar.astro";
@@ -54,6 +56,7 @@ const {
   archiveNotice,
   guideChange,
   trail,
+  searchNames,
 } = Astro.props;
 const currentPath = Astro.url.pathname;
 const { previous, next } = docsPagination(sidebarItems, currentPath, {
@@ -192,12 +195,16 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
         <header class="mt-6 border-b border-border pb-8 dark:border-neutral-700">
           <h1
             data-docs-title
+            data-pagefind-meta={searchNames && `title:${searchNames.title}`}
             class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl dark:text-[#f4f4f4]"
           >
             {hero?.title ?? title}
           </h1>
           <DocsPageActions title={title} />
-          <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground dark:text-[#b8b8b8]">
+          <p
+            data-pagefind-meta={searchNames?.certification && `certification:${searchNames.certification}`}
+            class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground dark:text-[#b8b8b8]"
+          >
             {hero?.tagline ?? description}
           </p>
           {guideChange?.state && (
@@ -616,15 +623,56 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
     background: var(--nb-card);
   }
 
-  /* A table of up to three columns wraps its text to fit the page; a wider one keeps its natural width and scrolls sideways. */
-  .docs-content :global(table:has(th:nth-child(4), td:nth-child(4))) {
-    width: max-content;
-    min-width: 100%;
+  /* Every table wraps its text to the width of the page, so that all columns show. One with four or more columns has less
+     padding (and smaller text from five on); on a small screen it keeps a readable width and scrolls sideways. */
+  .docs-content :global(table:has(th:nth-child(4), td:nth-child(4)) th),
+  .docs-content :global(table:has(th:nth-child(4), td:nth-child(4)) td) {
+    padding-inline: 0.75rem;
   }
 
-  @media (max-width: 63.999rem) {
+  .docs-content :global(table:has(th:nth-child(5), td:nth-child(5)) td) {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 47.999rem) {
     .docs-content :global(table:has(th:nth-child(4), td:nth-child(4))) {
-      min-width: 42rem;
+      min-width: 40rem;
+    }
+  }
+
+  /* The right edge of a table fades out while there is more to scroll to, because the scroll bar only shows during
+     scrolling. A table that fits can't be scrolled, so it has no fade. */
+  @property --docs-table-fade {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  @keyframes docs-table-fade {
+    from,
+    85% {
+      --docs-table-fade: 3rem;
+    }
+    to {
+      --docs-table-fade: 0px;
+    }
+  }
+
+  @media screen {
+    @supports (animation-timeline: scroll()) {
+      .docs-content :global(.docs-table-wrapper) {
+        mask-image: linear-gradient(
+          to right,
+          #000 calc(100% - var(--docs-table-fade)),
+          transparent
+        );
+        /* Not the "animation" shorthand: the build's minifier puts the timeline into it, which no browser accepts. */
+        animation-name: docs-table-fade;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(self inline);
+      }
     }
   }
 

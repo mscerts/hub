@@ -2,11 +2,23 @@ import { access, readdir, readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readExamName } from "../src/utils/exam-name.mjs";
 import {
   fromAddress,
   indexModel,
   toAddress,
 } from "../tools/mega-diagram/view.mjs";
+
+const EXAM_AREAS = [
+  "azure",
+  "github",
+  "aibusiness",
+  "dynamics",
+  "microsoft365",
+  "office",
+  "power",
+  "security",
+];
 
 async function walkHtmlFiles(dir, out = []) {
   for (const ent of await readdir(dir, { withFileTypes: true })) {
@@ -173,8 +185,46 @@ export async function verifyBuiltHtmlAnchorsAndAssets(
   return { checkedPages: pageByRoute.size, errors };
 }
 
+/** The text of an HTML attribute with its character references resolved. */
+const decodeAttribute = (value) =>
+  value
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replaceAll("&quot;", '"')
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&amp;", "&");
+
+/**
+ * Every exam page tells the site's search its official exam name (src/utils/search-names.mjs). Without it nobody who
+ * searches for that name finds the page: until December 25, 2026 none of the 62 names brought up its page first.
+ * Reads the pages' sources, so a new exam page is covered the day it is added.
+ */
+export async function verifyExamSearchNames(distDir, docsDir) {
+  const errors = [];
+  let checked = 0;
+  for (const area of EXAM_AREAS) {
+    for (const file of await readdir(join(docsDir, area)).catch(() => [])) {
+      if (!file.endsWith(".mdx")) continue;
+      const source = await readFile(join(docsDir, area, file), "utf8");
+      const examName = readExamName(source);
+      if (!examName || /^draft:\s*true\s*$/m.test(source.split("\n---")[0]))
+        continue;
+      const route = `certs/${area}/${file.slice(0, -4).toLowerCase()}`;
+      const html = await readFile(join(distDir, route, "index.html"), "utf8");
+      const title = html.match(/data-pagefind-meta="title:([^"]*)"/)?.[1];
+      checked++;
+      if (!title || !decodeAttribute(title).endsWith(`: ${examName}`))
+        errors.push(
+          `/${route}/: the search doesn't get the exam name "${examName}" (it gets ${title ? `"${decodeAttribute(title)}"` : "none"})`,
+        );
+    }
+  }
+  return { checked, errors };
+}
+
 export async function verifyPublicRoutes(
   distDir = fileURLToPath(new URL("../dist", import.meta.url)),
+  docsDir = fileURLToPath(new URL("../src/content/docs", import.meta.url)),
 ) {
   const read = (p) => readFile(join(distDir, p), "utf8");
   const [index, sitemap, redirects] = await Promise.all([
@@ -183,16 +233,7 @@ export async function verifyPublicRoutes(
     read("_redirects"),
   ]);
   assert.match(index, /Microsoft Exam Study Materials/);
-  for (const area of [
-    "azure",
-    "github",
-    "aibusiness",
-    "dynamics",
-    "microsoft365",
-    "office",
-    "power",
-    "security",
-  ]) {
+  for (const area of EXAM_AREAS) {
     assert.match(
       index,
       new RegExp(`href="/certs/${area}/[^"/]+/"`),
@@ -231,9 +272,12 @@ export async function verifyPublicRoutes(
   const { checkedPages, errors } =
     await verifyBuiltHtmlAnchorsAndAssets(distDir);
   assert.deepEqual(errors, []);
+  const names = await verifyExamSearchNames(distDir, docsDir);
+  assert.deepEqual(names.errors, []);
+  assert.ok(names.checked > 0, "no exam page with an official exam name");
 
   console.log(
-    `Verified exam index, sitemap exclusions, ${checkedPages} HTML pages' anchors/assets, and ${rules.size} deployment redirects.`,
+    `Verified exam index, sitemap exclusions, ${checkedPages} HTML pages' anchors/assets, the exam names of ${names.checked} pages for the search, and ${rules.size} deployment redirects.`,
   );
 }
 

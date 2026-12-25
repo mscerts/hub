@@ -4,7 +4,7 @@ import {
   courseContentChanges,
 } from "./guide-changes/course-content.mjs";
 import { studyGuideHistory } from "./guide-changes/load.mjs";
-import { versionState } from "./guide-changes/state.mjs";
+import { firstRecorded, versionState } from "./guide-changes/state.mjs";
 import { GUIDE_CHANGE_RECENT_DAYS } from "./guide-change-date.mjs";
 import { changePath, examCodeOfEntry } from "./guide-changes/codes.mjs";
 import {
@@ -51,6 +51,10 @@ const courseInForce = (code) =>
 
 export { GUIDE_CHANGE_RECENT_DAYS, changePath, examCodeOfEntry };
 
+/** The version a change leads to, as the courses name it (`inputs.guideVersion`): under its first number. */
+const changedTo = ({ versions, pair }) =>
+  pair ? firstRecorded(versions, pair.to) : undefined;
+
 /**
  * What an exam page needs: the link to the change page and, while a change is upcoming or recent, the
  * banner (and, while the change is upcoming and its upcoming course is complete, the link to that course's tab).
@@ -63,12 +67,13 @@ export function guideChangeFor(code, now = new Date()) {
   const versions = versionState(history, now);
   const state = versions.banner;
   const next = upcomingCourse(code);
-  let courseHref = upcomingCourseHref(code, state, next, versions.pair?.to);
+  const to = changedTo(versions);
+  let courseHref = upcomingCourseHref(code, state, next, to);
   let courseLabel;
   // a course whose guide only reworded tasks is one course with no Upcoming tab to open
   if (
     courseHref &&
-    courseView(code, versions.pair?.to, courseInForce(code), next) === "single"
+    courseView(code, to, courseInForce(code), next) === "single"
   ) {
     courseHref = courseHref.replace("#upcoming", "");
     courseLabel = "See the course with the new wording";
@@ -107,7 +112,7 @@ export function guideChangeForCourse(code, now = new Date()) {
   if (!versions.banner) return null;
   const course = courseInForce(code);
   const next = upcomingCourse(code);
-  const to = versions.pair?.to;
+  const to = changedTo(versions);
   const view = courseView(code, to, course, next);
   const notes = courseNote(versions.banner, to, course, next, view);
   // a course whose pages did not change has nothing to count: the note already says so
@@ -165,7 +170,9 @@ function courseContentSentences(code, to, course, next) {
       after: contentChangeSentence(changes, "now"),
     };
   }
-  const recorded = courseChanges[code]?.[String(to?.n)];
+  const recorded = Object.entries(courseChanges[code] ?? {}).find(
+    ([n]) => Number(n) >= to?.n,
+  )?.[1];
   const followed = course?.inputs?.guideVersion?.n;
   if (!recorded || !(followed >= to?.n)) return {};
   const sentence = contentChangeSentence(recorded, "now");

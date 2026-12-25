@@ -42,6 +42,7 @@ export const collections = {
     schema: z.looseObject({
       title: z.string(),
       description: z.string().optional(),
+      examName: z.string().min(1).optional(),
       draft: z.boolean().optional(),
     }),
   }),

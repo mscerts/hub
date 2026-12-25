@@ -3,12 +3,11 @@
   "code": "DP-800",
   "name": "Developing AI-Enabled Database Solutions",
   "inputs": {
-    "guideHash": "7783b6fab0764b9aa97868a6d866f9f69b88226c2c8fad5c4a0d7287126ca57a",
-    "guideAsOf": "March 12, 2026",
+    "guideAsOf": "January 14, 2027",
     "guideVersion": {
-      "n": 2,
-      "asOf": "2026-03-12",
-      "firstSeen": "2026-10-29"
+      "n": 3,
+      "asOf": "2027-01-14",
+      "firstSeen": "2026-12-16"
     },
     "scopeFingerprint": "9b08ef18073c5798156e90c1c8d752fcaf10584d",
     "scope": {
@@ -146,7 +145,7 @@
         "cf0c84b8577bb5eae89fdbe92d5b946fa7bf9002"
       ]
     ],
-    "builtAt": "2026-11-04"
+    "builtAt": "2026-12-16"
   },
   "audience": {
     "intro": [
@@ -250,7 +249,7 @@
           "tasks": [
             {
               "key": "design-and-develop-database-solutions/design-and-implement-database-objects/design-and-implement-tables-including-data-types-size-column",
-              "text": "Design and implement tables, including data types, size, columns, indexes, and column store indexes",
+              "text": "Design and implement tables, including data types, size, columns, indexes, and columnstore indexes",
               "picks": [
                 {
                   "target": {
@@ -2390,8 +2389,8 @@
               ]
             },
             {
-              "key": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
-              "text": "Enable GitHub Copilot and Microsoft Copilot in Fabric",
+              "key": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
+              "text": "Enable GitHub Copilot and Copilot in Fabric",
               "picks": [
                 {
                   "target": {
@@ -6033,7 +6032,7 @@
             },
             {
               "key": "implement-ai-capabilities-in-database-solutions/design-and-implement-models-and-embeddings/choose-an-embedding-maintenance-method-including-table-trigg",
-              "text": "Choose an embedding maintenance method, including table triggers, Change Tracking, Azure Functions with SQL trigger binding, Azure Logic Apps, CDC, CES, and Microsoft Foundry",
+              "text": "Choose an embedding maintenance method, including table triggers, Change Tracking, Azure Functions with SQL trigger binding, Azure Logic Apps, CDC, and Microsoft Foundry",
               "picks": [],
               "overlaps": [
                 {
@@ -6631,8 +6630,8 @@
               ]
             },
             {
-              "key": "implement-ai-capabilities-in-database-solutions/design-and-implement-intelligent-search/choose-between-using-ann-and-enn-for-vector-search",
-              "text": "Choose between using ANN and ENN for vector search",
+              "key": "implement-ai-capabilities-in-database-solutions/design-and-implement-intelligent-search/choose-between-using-ann-and-knn-for-vector-search",
+              "text": "Choose between using ANN and KNN for vector search",
               "picks": [],
               "overlaps": [
                 {
@@ -7340,115 +7339,115 @@
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/azure-monitor/optimization-insights/code-optimizations-github-copilot",
       "reason": "Assigning Azure Monitor insights to the Copilot coding agent; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/boards/github/work-item-integration-github-copilot",
       "reason": "Azure Boards work items with GitHub Copilot; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/release-notes/2025/sprint-262-update",
       "reason": "Azure Boards preview release note; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/release-notes/2026/sprint-269-update",
       "reason": "Azure Boards release note; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/release-notes/2026/sprint-275-update",
       "reason": "Azure DevOps release note; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/release-notes/2026/sprint-279-update",
       "reason": "Azure Repos code review release note; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/release-notes/2026/sprint-281-update",
       "reason": "Azure Pipelines and Repos release note; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/release-notes/roadmap/2025/boards/work-item-integration-with-github-coding-agent",
       "reason": "Azure Boards release note; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/repos/git/copilot-code-reviews",
       "reason": "Copilot code review for Azure Repos; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/repos/git/copilot-code-reviews-faq",
       "reason": "Troubleshooting Copilot code review in Azure Repos; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/repos/security/github-advanced-security-autofix",
       "reason": "Copilot Autofix for Azure Repos security alerts; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/fabric/data-science/data-agent-enable-co-publishers",
       "reason": "Fabric data agent co-publisher management; a different feature.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/fabric/data-science/data-agent-microsoft-365-copilot",
       "reason": "Consuming a data agent from Microsoft 365 Copilot; a different feature.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/fabric/data-science/data-agent-microsoft-copilot-feedback",
       "reason": "Reading user feedback on a data agent; a different feature.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/fabric/data-science/data-agent-microsoft-copilot-studio",
       "reason": "Consuming a data agent in Copilot Studio; a different feature.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/fabric/data-science/data-agent-microsoft-copilot-studio-tool",
       "reason": "Using a Fabric data agent as a Copilot Studio tool; a different feature.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/fabric/database/sql/copilot-faq",
       "reason": "Not part of this task; the page fits a neighbouring task, another product, or is a generic overview.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/training/modules/adopt-finops-on-azure",
       "reason": "Cloud cost management (FinOps) module; a different job role.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/training/modules/get-started-with-finops",
       "reason": "Cloud cost management (FinOps) module; a different job role.",
       "at": "2026-11-04"
@@ -13011,6 +13010,12 @@
     },
     {
       "taskKey": "secure-optimize-and-deploy-database-solutions/integrate-sql-solutions-with-azure-services/recommend-azure-monitor-configurations-including-application",
+      "path": "/azure/azure-monitor",
+      "reason": "A landing page of the Azure Monitor documentation.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "secure-optimize-and-deploy-database-solutions/integrate-sql-solutions-with-azure-services/recommend-azure-monitor-configurations-including-application",
       "path": "/azure/data-explorer/query-monitor-data",
       "reason": "Azure Data Explorer cross-service queries, another product area from configuring Azure Monitor for the database.",
       "at": "2026-11-04"
@@ -13242,12 +13247,6 @@
       "path": "/training/modules/integrate-sql-solutions-azure-services",
       "reason": "Not part of this task; the page fits a neighbouring task, another product, or is a generic overview.",
       "at": "2026-11-04"
-    },
-    {
-      "taskKey": "secure-optimize-and-deploy-database-solutions/integrate-sql-solutions-with-azure-services/recommend-azure-monitor-configurations-including-application",
-      "path": "/azure/azure-monitor",
-      "reason": "A landing page of the Azure Monitor documentation.",
-      "at": "2026-11-14"
     }
   ]
 }

@@ -57,7 +57,7 @@ The version live on Microsoft's page is the first "Skills measured" section of t
 | a different `asOf` (also when only the date moved) | a new version is appended                                                                                                    |
 | the same `asOf`, different text                    | an in-place correction: the old lines go into `corrections`, which History shows as "corrected"                              |
 | no date, different text                            | a new version (two undated versions are never "the same date")                                                               |
-| an `asOf` earlier than the previous version's      | a new version: the page wins, whatever the dates say (DP-750 and DP-800 went from "October 19, 2026" to "March 11/12, 2026") |
+| an `asOf` earlier than the previous version's      | a new version: the history keeps what the page showed (what it means for the exam is decided later: "An older guide")        |
 
 ### Rebaselined guides are not recorded
 
@@ -95,6 +95,7 @@ The state of a history on a day (`versionState`):
 - _upcoming_: the newest version, when its date is still ahead;
 - _current_: the newest version not dated in the future;
 - _previous_: the version that counted before the current one, else Microsoft's own "prior to" section (the Previous tab says which);
+- a version that the page showed by mistake (below) is none of them;
 - the Changes tab compares current with upcoming when one exists, otherwise previous with current.
 
 **A version that Microsoft replaced before its day never counted** (`neverCounted`: it was still dated ahead on the day the next version was first seen). It is never the current or the previous version, so nobody is told that they are tested on it, and the History tab says so. What became of it (`announced`) decides what the page adds:
@@ -105,14 +106,24 @@ The state of a history on a day (`versionState`):
 | announced other skills instead                               | the change is the one from the version in force to the newest; the banner and the Changes tab say that the skills announced before were replaced                                                            |
 | took it back (the new version counts from the day we saw it) | with the old skills: no banner, the Changes tab says that the announced version was taken back, and the News page has a notice, because it had announced the change; with other skills: a change of its own |
 
-Until 2026-12-25 such a version became the current one as soon as its old date passed. DP-750 and DP-800 (October 2026) are not this case: their versions of October 19 had counted for ten days when Microsoft went back to the ones of March. The course pages have their part in this, see [course-next.md](course-next.md#when-microsoft-moves-the-day-or-takes-the-change-back).
+Until 2026-12-25 such a version became the current one as soon as its old date passed. The course pages have their part in this, see [course-next.md](course-next.md#when-microsoft-moves-the-day-or-takes-the-change-back).
+
+**An older guide on Microsoft's page is most likely a mistake.** In autumn 2026 the pages of six exams (AZ-104, DP-600, DP-700, DP-750, DP-800 and MB-310) went back to an older study guide, dated earlier or without a date, and had the newer one again, or a version that continues it, after 15 to 48 days. Until 2026-12-25 the hub announced both steps as changes of the exam, which never happened. Microsoft's own change log agrees with the rule below: the one of DP-750 (January 14, 2027) names the two skill groups that differ from the version of October 19, and not the third one that differs from the guide of March that the page had shown last. The rule is in `src/utils/guide-changes/state.mjs`:
+
+- A **step back** (`stepBackFrom`) is a version dated earlier than the version that counted when it appeared, or without a date when that one had one.
+- It was **a mistake** (`detours`) when a later version is dated like the one before the step back, or later, and has at least as much in common with that one as with the older guide (`distance`: the tasks that differ, plus one each for other weights and another audience profile). Such a version is never the current or the previous one, and the change after it is told from the version before it, with the date Microsoft states. The Changes tab names the days ("From November 2, 2026 to December 9, 2026 Microsoft's page showed an older version, and then the newer one again"), and the History tab keeps the entry, says that it is not counted, and says what the next entry is compared with.
+- It is a mistake **at once** when it took the place of an announced version: nobody takes a change back by going behind the version it was to replace. The announced change stands, its banner stays, and the Changes tab says what Microsoft's page shows. (The skills in force without a date are no older guide: there Microsoft took the announcement back.)
+- **While nothing newer has followed**, any other step back is the current version, because that is what Microsoft's page shows, but there is no banner, no News entry and no feed item (`change.regressed`): the Changes tab says that the page went back and that it is not announced as a change of the exam. AI-200 has been in this state since November 2, 2026.
+- When a later version has more in common with the older guide, Microsoft did go back, and that version counts like any other.
+
+The Course Guide Watch asks for nothing for 60 days after a step back (`STEP_BACK_DAYS`, [its runbook](monitors/course-guide-watch.md#which-version-a-course-is-compared-with)), and the New Exam Monitor's issue says that it is one.
 
 ### The Changes view depends on the kind of change (`changeKind`)
 
 | Kind         | Meant when                                                                            | Shown                                                                                                                                                                                                                    |
 | ------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `none`       | nothing but the date changed                                                          | a note that no skill changed                                                                                                                                                                                             |
-| `weights`    | only the weight of domains changed                                                    | a table (Domain, Now, From `<date>`) and a line that no skills changed; for an upcoming change a "what this means for you" hint                                                                                          |
+| `weights`    | only the weight of domains changed                                                    | a table (Domain, Now, From `<date>`; once in effect Domain, Before, Now) and a line that no skills changed; for an upcoming change a "what this means for you" hint                                                                                          |
 | `topics`     | skills or the audience profile changed                                                | a legend, counts and the whole guide inline: additions green and underlined (`<ins>`), removals red and struck through (`<del>`), a reworded skill as a word diff; the audience dropdown opens when the audience changed |
 | `rewritten`  | more than half of the new guide's skills are new or reworded (`REWRITTEN_SHARE`, 0.5) | a "largely rewritten" sentence, counts, a Domains table (Before, Now) and every change behind a closed "Show every change" dropdown                                                                                      |
 | `unreadable` | a version cannot be parsed as a guide                                                 | a plain line comparison                                                                                                                                                                                                  |
@@ -145,7 +156,7 @@ When Microsoft changes a guide of a pair, the tab shows the stale notice and fal
 
 ### Dates
 
-The date of a change is the date the new version states. For an undated version, or one dated earlier than the version it replaced, it is the day the monitor first saw it, and the page then says "We saw the skills measured change on `<date>`". A date in the future reads "changes on `<date>`".
+The date of a change is the date the new version states. For an undated version, or one whose date had passed when it appeared, it is the day the monitor first saw it, and the page then says "We saw the study guide change on `<date>`"; only after an older guide shown by mistake is it the stated date, because the day we saw it is just the day Microsoft's page was right again (MB-310: August 18, 2026, seen on December 7). A date in the future reads "takes effect on `<date>`".
 
 ### The banner and the 30-day window
 
