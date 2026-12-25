@@ -37,7 +37,11 @@ import {
   rejectPending,
 } from "./lib/course-next.mjs";
 import { NEXT_SUFFIX, validateCourse } from "./lib/course-format.mjs";
-import { findVersion, guideOfVersion } from "./lib/course-version.mjs";
+import {
+  findVersion,
+  followsGuide,
+  guideOfVersion,
+} from "./lib/course-version.mjs";
 import { readHistory } from "./lib/guide-history.mjs";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -45,9 +49,10 @@ const USAGE = `Usage: node scripts/course-next.mjs build <CODE> [--version N] [-
        node scripts/course-next.mjs status <CODE>
        node scripts/course-next.mjs confirm <CODE> (--all | TASKKEY...)
        node scripts/course-next.mjs reject <CODE> TASKKEY
-       node scripts/course-next.mjs merge <CODE> --from FILE`;
+       node scripts/course-next.mjs merge <CODE> --from FILE
+       node scripts/course-next.mjs follow <CODE>`;
 
-const COMMANDS = ["build", "status", "confirm", "reject", "merge"];
+const COMMANDS = ["build", "status", "confirm", "reject", "merge", "follow"];
 
 function parseArgs(argv) {
   const [command, code, ...rest] = argv;
@@ -312,6 +317,33 @@ export function main(argv, deps = {}) {
       log(`Still to build (the built course has no picks for them):`);
       for (const key of r.missing) log(`  ${key}`);
     }
+  } else if (options.command === "follow") {
+    // Microsoft moved the day of the change (or only its weights): the same tasks in a newer version of the guide
+    const newest = history.versions.at(-1);
+    const guide = newest ? guideOfVersion(newest) : null;
+    if (newest?.n === next.inputs?.guideVersion?.n) {
+      log(
+        `${code}: the upcoming course follows version ${newest.n}, the newest.`,
+      );
+      return 0;
+    }
+    if (!guide || !followsGuide(next, guide)) {
+      error(
+        `${code}: the newest version of the guide${newest ? ` (${newest.n})` : ""} has other tasks than the upcoming course. Build it again (build ${code} --write --force) or, when Microsoft took the change back, delete ${nextFile} and render the page.`,
+      );
+      return 1;
+    }
+    const { next: same } = buildNext({
+      course: next,
+      guide,
+      version: newest,
+      today,
+      force: true,
+    });
+    changed = next.pending ? { ...same, pending: next.pending } : same;
+    log(
+      `${code}: the upcoming course follows version ${newest.n} now (as of ${newest.asOf ?? "not stated"}); its picks stay as they are. Render the page again.`,
+    );
   }
   const problems = problemsOf(changed);
   if (problems.length) {

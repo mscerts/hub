@@ -223,7 +223,10 @@ export function examEvents({
  * page whose `guideChange` state (the banner state of guide-change.mjs) is
  * recent. The pubDate is the change's real effective day (the date the guide
  * states, or the day the hub saw the change). Upcoming notices use the
- * recorded discovery date and identify the future effective date separately.
+ * recorded discovery date and identify the future effective date separately;
+ * one whose day Microsoft moved says so (`dateNote`). A change Microsoft took
+ * back before its day (`withdrawn`) gets a notice of its own, because the
+ * feed had announced it.
  */
 export function guideChangeEvents({ guideChange, docsIds, now = new Date() }) {
   const docs = toSet(docsIds);
@@ -232,7 +235,20 @@ export function guideChangeEvents({ guideChange, docsIds, now = new Date() }) {
   for (const id of [...docs].sort()) {
     const code = examCodeOfId(id);
     if (!code) continue;
-    const { state, firstSeen } = guideChange?.(code, now) ?? {};
+    const { state, firstSeen, withdrawn } = guideChange?.(code, now) ?? {};
+    const goneOn = isoDay(withdrawn?.seen);
+    if (goneOn !== null && goneOn <= today) {
+      const guid = eventGuid("guide-withdrawn", code, withdrawn.asOf);
+      events.set(guid, {
+        guid,
+        title: `Exam ${code} study guide does not change on ${prettyDate(withdrawn.asOf)}`,
+        link: `/certs/changelog/${code.toLowerCase()}/`,
+        pubDate: new Date(goneOn),
+        description:
+          "Microsoft took the announced version back before it took effect. The skills measured are the same as before the announcement.",
+        category: "Study guides",
+      });
+    }
     const effective = isoDay(state?.effective);
     const seen = isoDay(firstSeen);
     if (
@@ -248,7 +264,7 @@ export function guideChangeEvents({ guideChange, docsIds, now = new Date() }) {
         title: `Exam ${code} study guide changes on ${prettyDate(state.effective)}`,
         link: `/certs/changelog/${code.toLowerCase()}/`,
         pubDate: new Date(seen),
-        description: state.summary,
+        description: [state.dateNote, state.summary].filter(Boolean).join(" "),
         category: "Study guides",
       });
     }

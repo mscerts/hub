@@ -10,6 +10,7 @@
  * Everything here is pure.
  */
 
+import { neverCounted } from "../../src/utils/guide-changes/state.mjs";
 import { guideVersionProblem } from "./course-format.mjs";
 import { parseGuide } from "./course-guide.mjs";
 import { planGuideChanges } from "./course-status.mjs";
@@ -27,6 +28,16 @@ export const versionRef = (version) => ({
 export function findVersion(history, ref) {
   if (!ref) return null;
   return (history?.versions ?? []).find((v) => v.n === ref.n) ?? null;
+}
+
+/**
+ * Whether Microsoft replaced the version a course names before its day came (postponed it, changed it again or took
+ * it back). Its skills never counted, so its day must not switch a page or let the upcoming course take over.
+ */
+export function replacedBeforeItsDay(history, ref) {
+  const versions = history?.versions ?? [];
+  const index = versions.findIndex((v) => v.n === ref?.n);
+  return index >= 0 && neverCounted(versions, index);
 }
 
 /** The parsed guide (course-guide.mjs parseGuide) of a history version; `ok` says whether it parsed completely. */

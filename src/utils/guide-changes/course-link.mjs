@@ -14,12 +14,24 @@ export function upcomingCourseComplete(next) {
 }
 
 /**
- * The address of the upcoming tab of the exam's course page, or undefined: only while the banner says the change
- * is upcoming (from the effective day the page is the new course alone) and only for a complete upcoming course
- * (the page has the tab then; the tab link `#upcoming` opens it).
+ * Whether an upcoming course is ready for the change to the guide version `to`: it is complete, and it was made for
+ * that version and not for one that Microsoft has replaced since.
  */
-export function upcomingCourseHref(code, state, next) {
-  if (state?.kind !== "upcoming" || !next || !upcomingCourseComplete(next))
+export function upcomingCourseReady(next, to) {
+  return Boolean(
+    next &&
+    upcomingCourseComplete(next) &&
+    (next.inputs?.guideVersion?.n ?? 0) >= (to?.n ?? Infinity),
+  );
+}
+
+/**
+ * The address of the upcoming tab of the exam's course page, or undefined: only while the banner says the change
+ * is upcoming (from the effective day the page is the new course alone) and only when the upcoming course is ready
+ * for the version `to` (the page has the tab then; the tab link `#upcoming` opens it).
+ */
+export function upcomingCourseHref(code, state, next, to) {
+  if (state?.kind !== "upcoming" || !upcomingCourseReady(next, to))
     return undefined;
   return `/certs/courses/${code.toLowerCase()}/#upcoming`;
 }
@@ -44,11 +56,7 @@ export function courseNote(state, to, course, next, view = "tabs") {
   const followed = course?.inputs?.guideVersion?.n;
   if (!state || !Number.isInteger(to?.n) || !Number.isInteger(followed))
     return undefined;
-  const upcomingReady = Boolean(
-    next &&
-    upcomingCourseComplete(next) &&
-    (next.inputs?.guideVersion?.n ?? 0) >= to.n,
-  );
+  const upcomingReady = upcomingCourseReady(next, to);
   const updated = followed >= to.n;
   const day = state.effective
     ? prettyDate(state.effective)

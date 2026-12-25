@@ -10,6 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { after } from "node:test";
+import { main as renderMain } from "../../scripts/course-file.mjs";
 import { main as nextMain } from "../../scripts/course-next.mjs";
 import { main } from "../../scripts/course-promote.mjs";
 import { parseGuide } from "../../scripts/lib/course-guide.mjs";
@@ -258,6 +259,105 @@ test("course-promote: it refuses before the day, an incomplete course and a brok
   const invalid = await promote(broken, []);
   assert.equal(invalid.code, 1);
   assert.match(invalid.err.join(" | "), /must name the version/);
+});
+
+test("course-promote and the page refuse a version Microsoft replaced before its day; `follow` points the course at the new day", async () => {
+  const w = world();
+  const file = withUpcoming(w);
+  const historyFile = w.data("study-guide-history", "GH-900.json");
+  const history = JSON.parse(readFileSync(historyFile, "utf8"));
+  const [, second] = history.versions;
+  const later = {
+    ...second,
+    n: 3,
+    asOf: "2026-12-15",
+    firstSeen: "2026-11-20",
+    lines: second.lines.map((l) => l.replace("December 1,", "December 15,")),
+  };
+  history.versions.push(later);
+  writeFileSync(historyFile, JSON.stringify(history));
+
+  // the old day comes: nothing takes over, not even by force, and the page shows the course in force only
+  for (const flags of [["--write"], ["--write", "--force"]]) {
+    const refused = await promote(w, flags);
+    assert.equal(refused.code, 1);
+    assert.match(
+      refused.err.join(" | "),
+      /replaced version 2 of the guide before its day came \(node scripts\/course-next\.mjs follow GH-900/,
+    );
+  }
+  const page = join(w.root, "page.mdx");
+  const render = async () => {
+    const io = capture();
+    const code = await renderMain(["render", "GH-900", "--out", page], {
+      root: w.root,
+      env: {},
+      ...io,
+      write() {},
+    });
+    assert.equal(code, 0, io.err.join(" | "));
+    return { text: readFileSync(page, "utf8"), said: io.out.join(" | ") };
+  };
+  const without = await render();
+  assert.match(without.said, /replaced version 2 of the guide/);
+  assert.doesNotMatch(without.text, /<CourseVersions/);
+
+  // the same tasks, another day: only the version (and the day) of the upcoming course changes
+  const before = JSON.parse(readFileSync(file, "utf8"));
+  const io = capture();
+  const follow = () =>
+    nextMain(["follow", "GH-900"], {
+      root: w.root,
+      now: new Date("2026-11-21T12:00:00Z"),
+      env: {},
+      ...io,
+    });
+  assert.equal(follow(), 0, io.err.join(" | "));
+  const after = JSON.parse(readFileSync(file, "utf8"));
+  assert.deepEqual(after.inputs.guideVersion, {
+    n: 3,
+    asOf: "2026-12-15",
+    firstSeen: "2026-11-20",
+  });
+  assert.deepEqual(after.domains, before.domains);
+  assert.deepEqual(after.rejected, before.rejected);
+  assert.match((await render()).text, /<CourseVersions effective="2026-12-15"/);
+  assert.equal(follow(), 0);
+  assert.match(io.out.at(-1), /follows version 3, the newest/);
+  const early = await promote(w, []);
+  assert.match(early.err.join(" | "), /count from 2026-12-15, which has not/);
+  assert.equal(
+    (await promote(w, [], new Date("2026-12-15T12:00:00Z"))).code,
+    0,
+  );
+
+  // the day came and went, and Microsoft went back to the old skills: the upcoming course is not what is measured
+  history.versions.push({
+    ...history.versions[0],
+    n: 4,
+    firstSeen: "2026-12-20",
+  });
+  writeFileSync(historyFile, JSON.stringify(history));
+  const old = await promote(w, ["--force"], new Date("2026-12-21T12:00:00Z"));
+  assert.equal(old.code, 1);
+  assert.match(
+    old.err.join(" | "),
+    /the exam measures version 4 of the guide by now, which has other tasks than the upcoming course \(made for version 3\)/,
+  );
+  history.versions.pop();
+
+  // Microsoft takes the change back: there is nothing to follow
+  history.versions.push({
+    ...history.versions[0],
+    n: 4,
+    firstSeen: "2026-11-25",
+  });
+  writeFileSync(historyFile, JSON.stringify(history));
+  assert.equal(follow(), 1);
+  assert.match(
+    io.err.at(-1),
+    /took the change back, delete .*GH-900\.next\.json/,
+  );
 });
 
 test("course-promote: usage and input problems are exit code 2", async () => {

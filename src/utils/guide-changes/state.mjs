@@ -87,10 +87,11 @@ const PARTIAL_SHARE = 0.35;
 /**
  * How big a change is, for the colour and the first word of the banner: "minor" (wording, headings, the audience
  * profile, the weights, or a small share of new and removed tasks), "moderate" (part of the guide) or "major" (a
- * rewrite, or a substantial share). The same tiers as the sentence of `summarise`.
+ * rewrite, or a substantial share). The same tiers as the sentence of `summarise`. null when nothing changed or the
+ * guides could not be compared (the banner then has its neutral colour).
  */
 export function changeSize(diff, kind) {
-  if (!diff || kind === "none") return null;
+  if (!diff || kind === "none" || kind === "unreadable") return null;
   if (kind === "rewritten") return "major";
   const { added, removed, totalBefore, totalNow } = diff.stats;
   const share = (added + removed) / Math.max(totalBefore, totalNow, 1);
@@ -185,32 +186,80 @@ export function summarise(diff, kind) {
 }
 
 /**
+ * Whether the version at `index` never counted for anybody: it was still dated ahead on the day the next version
+ * was first seen, so Microsoft replaced it (postponed it, corrected it or took it back) before its day came.
+ */
+export function neverCounted(versions, index) {
+  const { asOf } = versions[index];
+  const next = versions[index + 1];
+  return Boolean(next && asOf && asOf > next.firstSeen);
+}
+
+/**
+ * The announced version that Microsoft replaced before its day came, when there is one between `from` and `to`:
+ * `{ asOf, change }`. `change` says what became of it: "moved" (`to` has the same skills and another day),
+ * "replaced" (`to` was announced for a day of its own, with other skills) or "withdrawn" (`to` counted from the
+ * day it appeared: the announced change was off). null when nothing was announced in between.
+ */
+function announcedBefore(versions, from, to) {
+  const first = versions.indexOf(from); // -1 for Microsoft's own "prior to" section
+  for (let i = versions.indexOf(to) - 1; i > first; i--) {
+    if (!neverCounted(versions, i)) continue;
+    const { asOf, lines } = versions[i];
+    const diff = diffVersions(lines, to.lines, {
+      titleThreshold: VERSION_TITLE_THRESHOLD,
+    });
+    const ahead = to.asOf !== null && to.asOf > to.firstSeen;
+    if (changeKind(diff) === "none") return { asOf, change: "moved" };
+    return { asOf, change: ahead ? "replaced" : "withdrawn" };
+  }
+  return null;
+}
+
+/** What became of an announced version (`announcedBefore`), in a sentence. Empty without one. */
+export function announcedSentence(announced, to) {
+  if (!announced) return "";
+  const day = prettyDate(announced.asOf);
+  if (announced.change === "moved")
+    return `Microsoft first announced this change for ${day}${to.asOf ? ` and then moved it to ${prettyDate(to.asOf)}` : ""}.`;
+  if (announced.change === "replaced")
+    return `Microsoft had announced other skills for ${day} and replaced them before they took effect.`;
+  return `Microsoft had announced a new version for ${day} and took it back before it took effect.`;
+}
+
+/**
  * The state of a history at `now`:
  * - `upcoming`: the newest version, when its date is still ahead;
  * - `current`: the newest version that is not dated in the future (the page wins whatever the dates
  *   say, so an earlier-dated replacement is still the current one);
- * - `previous`: the version recorded before `current`, else the version Microsoft's page lists as
+ * - `previous`: the version that counted before `current`, else the version Microsoft's page lists as
  *   "prior to" (`previousSource` says which);
  * - `pair`: the two versions the Changes tab compares: current to upcoming when one is announced,
- *   otherwise previous to current.
+ *   otherwise previous to current;
+ * - `announced`: the version Microsoft had announced between the two and replaced before its day came
+ *   (`announcedBefore`), or null.
+ * A version that was replaced before its day (`neverCounted`) is never the current or the previous one.
  */
 export function versionState(history, now = new Date()) {
   const today = now.toISOString().slice(0, 10);
   const versions = history.versions;
   const future = (v) => v.asOf !== null && v.asOf > today;
-  let upcoming = null;
-  let index = versions.length - 1;
-  if (index >= 0 && future(versions[index])) {
-    upcoming = versions[index];
-    index--;
-    while (index >= 0 && future(versions[index])) index--;
-  }
+  /** The newest version before `end` that counted on some day until today; -1 when there is none. */
+  const newestThatCounted = (end) => {
+    let i = end - 1;
+    while (i >= 0 && (future(versions[i]) || neverCounted(versions, i))) i--;
+    return i;
+  };
+  const newest = versions.at(-1);
+  const upcoming = newest && future(newest) ? newest : null;
+  const index = newestThatCounted(versions.length);
   const current = index >= 0 ? versions[index] : null;
+  const before = newestThatCounted(index);
   const anchor = current ?? upcoming; // the version whose "prior to" section is Microsoft's own previous
   let previous = null;
   let previousSource = null;
-  if (current && index > 0) {
-    previous = versions[index - 1];
+  if (before >= 0) {
+    previous = versions[before];
     previousSource = "recorded";
   } else if (anchor?.priorOnPage) {
     previous = {
@@ -229,6 +278,7 @@ export function versionState(history, now = new Date()) {
   else if (current && previous)
     pair = { from: previous, to: current, fromSource: previousSource };
 
+  const announced = pair ? announcedBefore(versions, pair.from, pair.to) : null;
   const result = {
     today,
     versions,
@@ -237,6 +287,7 @@ export function versionState(history, now = new Date()) {
     previous,
     previousSource,
     pair,
+    announced,
   };
   if (!pair)
     return { ...result, diff: null, kind: "none", change: null, banner: null };
@@ -278,7 +329,9 @@ export function versionState(history, now = new Date()) {
             ? {
                 dateNote: `Microsoft replaced the guide with a version dated ${prettyDate(pair.to.asOf)}, earlier than the one it replaced.`,
               }
-            : {}),
+            : announced && when.kind === "upcoming"
+              ? { dateNote: announcedSentence(announced, pair.to) }
+              : {}),
         }
       : null;
   return { ...result, diff, kind, change, banner };

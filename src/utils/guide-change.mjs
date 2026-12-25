@@ -13,8 +13,8 @@ import {
 } from "../../scripts/lib/course-next.mjs";
 import {
   courseNote,
-  upcomingCourseComplete,
   upcomingCourseHref,
+  upcomingCourseReady,
 } from "./guide-changes/course-link.mjs";
 
 // The upcoming courses (src/data_files/courses/<CODE>.next.json), loaded for the build like the histories.
@@ -63,7 +63,7 @@ export function guideChangeFor(code, now = new Date()) {
   const versions = versionState(history, now);
   const state = versions.banner;
   const next = upcomingCourse(code);
-  let courseHref = upcomingCourseHref(code, state, next);
+  let courseHref = upcomingCourseHref(code, state, next, versions.pair?.to);
   let courseLabel;
   // a course whose guide only reworded tasks is one course with no Upcoming tab to open
   if (
@@ -79,7 +79,19 @@ export function guideChangeFor(code, now = new Date()) {
     courseHref,
     courseLabel,
     firstSeen: versions.upcoming?.firstSeen,
+    withdrawn: withdrawnChange(versions),
   };
+}
+
+/**
+ * The announced change Microsoft took back before its day came, `{ asOf, seen }` (the day it was announced for and
+ * the day we saw that it was gone), while the skills measured are the ones of before; else undefined. The News page
+ * says so, because it had announced the change.
+ */
+function withdrawnChange({ announced, kind, pair }) {
+  return kind === "none" && announced?.change === "withdrawn"
+    ? { asOf: announced.asOf, seen: pair.to.firstSeen }
+    : undefined;
 }
 
 /**
@@ -125,12 +137,7 @@ export function guideChangeForChangesPage(code, now = new Date()) {
  * renders the page, from the same two courses.
  */
 function courseView(code, to, course, next) {
-  const ready = Boolean(
-    next &&
-    upcomingCourseComplete(next) &&
-    (next.inputs?.guideVersion?.n ?? 0) >= (to?.n ?? Infinity),
-  );
-  if (ready)
+  if (upcomingCourseReady(next, to))
     return versionsDiffer(versionMarks({ current: course, next }))
       ? "tabs"
       : "single";
@@ -151,12 +158,7 @@ function courseView(code, to, course, next) {
  * takes effect, when the page shows the upcoming course alone.
  */
 function courseContentSentences(code, to, course, next) {
-  const ready = Boolean(
-    next &&
-    upcomingCourseComplete(next) &&
-    (next.inputs?.guideVersion?.n ?? 0) >= (to?.n ?? Infinity),
-  );
-  if (ready) {
+  if (upcomingCourseReady(next, to)) {
     const changes = courseContentChanges(course, next);
     return {
       now: contentChangeSentence(changes, "upcoming"),

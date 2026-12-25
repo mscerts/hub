@@ -42,7 +42,11 @@ import {
   versionsDiffer,
 } from "./lib/course-next.mjs";
 import { NEXT_SUFFIX, PREVIOUS_SUFFIX } from "./lib/course-format.mjs";
-import { findVersion, guideOfVersion } from "./lib/course-version.mjs";
+import {
+  findVersion,
+  guideOfVersion,
+  replacedBeforeItsDay,
+} from "./lib/course-version.mjs";
 import { readHistory } from "./lib/guide-history.mjs";
 import { learnsyncDir, parsedGuide, readGuides } from "./course-source.mjs";
 
@@ -159,7 +163,7 @@ function preparePageOf(examPage) {
 /**
  * The upcoming course of an exam, read for the page: { course, effective } when it is valid against the version of
  * the guide it names and complete, { reason } when it is not ready to be shown (it still has things to build or
- * to confirm), and an Error when the file is wrong.
+ * to confirm, or Microsoft replaced its version before the day came), and an Error when the file is wrong.
  */
 function readUpcoming({ file, env, root, code }) {
   const course = JSON.parse(readFileSync(file, "utf8"));
@@ -184,6 +188,10 @@ function readUpcoming({ file, env, root, code }) {
     };
   if (!version?.asOf)
     return { reason: "The upcoming version states no day it counts from." };
+  if (replacedBeforeItsDay(history, course.inputs?.guideVersion))
+    return {
+      reason: `Microsoft replaced version ${version.n} of the guide, which the upcoming course follows, before its day came (node scripts/course-next.mjs follow ${code}).`,
+    };
   return { course, effective: version.asOf };
 }
 

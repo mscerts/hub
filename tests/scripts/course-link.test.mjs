@@ -29,29 +29,25 @@ test("a complete upcoming course counts as complete; anything left to build or c
   );
 });
 
-test("the banner links the upcoming tab only while the change is upcoming and the upcoming course is complete", () => {
-  const complete = { code: "DP-700" };
-  assert.equal(
-    upcomingCourseHref("DP-700", upcoming, complete),
-    "/certs/courses/dp-700/#upcoming",
-  );
-  // no upcoming course, or one with things left: no link
-  assert.equal(upcomingCourseHref("DP-700", upcoming, undefined), undefined);
-  assert.equal(
-    upcomingCourseHref("DP-700", upcoming, { pending: { added: ["a"] } }),
-    undefined,
-  );
-  // from the effective day the course page is the new course alone: no tab to link
-  assert.equal(
-    upcomingCourseHref("DP-700", { kind: "recent" }, complete),
-    undefined,
-  );
-  assert.equal(upcomingCourseHref("DP-700", null, complete), undefined);
-});
-
 const course = (n) => ({ inputs: { guideVersion: { n } } });
 const complete = (n) => ({ inputs: { guideVersion: { n } }, pending: {} });
 const to = { n: 3 };
+
+test("the banner links the upcoming tab only while the change is upcoming and the upcoming course is ready for it", () => {
+  const href = (state, next) => upcomingCourseHref("DP-700", state, next, to);
+  assert.equal(href(upcoming, complete(3)), "/certs/courses/dp-700/#upcoming");
+  // no upcoming course, or one with things left: no link
+  assert.equal(href(upcoming, undefined), undefined);
+  assert.equal(
+    href(upcoming, { ...course(3), pending: { added: ["a"] } }),
+    undefined,
+  );
+  // made for a version that Microsoft has replaced since: its tab is not the course for the upcoming skills
+  assert.equal(href(upcoming, complete(2)), undefined);
+  // from the effective day the course page is the new course alone: no tab to link
+  assert.equal(href({ kind: "recent" }, complete(3)), undefined);
+  assert.equal(href(null, complete(3)), undefined);
+});
 
 test("a course page's banner says which skills the course follows, and what changes on the day", () => {
   assert.equal(courseCodeOfEntry("courses/ab-410"), "AB-410");
