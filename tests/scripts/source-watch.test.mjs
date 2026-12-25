@@ -2041,20 +2041,24 @@ test("every Titan journey the partner guide quotes is watched, by its own entry 
     join(root, "src/content/docs/guide/partneremployees.mdx"),
     "utf8",
   );
+  // a journey is addressed by its number, or by a name of its own (/frontier)
   const quoted = new Set(
     [
       ...guide.matchAll(
-        /skillupwithlevelup\.com\/journeys\/(\d+)\)[^\n]*?(?:\d+ tasks?, ~\d+ hours?|\|\s*\d+\s*\|\s*~\d+\s*\|)/g,
+        /skillupwithlevelup\.com\/(?:journeys\/)?([a-z0-9-]+)\)[^\n]*?(?:\d+ tasks?, ~\d+ hours?|\|\s*\d+\s*\|\s*~\d+\s*\|)/g,
       ),
     ].map((match) => match[1]),
   );
-  assert.ok(quoted.size >= 13, `only ${quoted.size} journeys quoted`);
+  assert.ok(quoted.size >= 14, `only ${quoted.size} journeys quoted`);
+  assert.ok(quoted.has("frontier"), "a journey with a name counts too");
   const watch = committedWatch();
   const own = new Set(
     watch
       .map(
         (source) =>
-          source.url.match(/skillupwithlevelup\.com\/journeys\/(\d+)$/)?.[1],
+          source.url.match(
+            /skillupwithlevelup\.com\/(?:journeys\/)?([a-z0-9-]+)$/,
+          )?.[1],
       )
       .filter(Boolean),
   );
