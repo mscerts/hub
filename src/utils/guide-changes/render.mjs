@@ -14,9 +14,13 @@ import {
 import {
   announcedSentence,
   dayBefore,
+  detourSentence,
+  detours,
   neverCounted,
   prettyDate,
+  stepBackFrom,
   summarise,
+  versionBefore,
   versionState,
 } from "./state.mjs";
 import { applyTaskReview } from "./task-review.mjs";
@@ -301,7 +305,7 @@ function diffDoc(diff, titleLines, { audienceOpen, title, compare = null }) {
   });
 }
 
-function weightsTable(diff, newLabel) {
+function weightsTable(diff, [before, after]) {
   const rows = diff.domains
     .filter((d) => d.status === "same")
     .map((d) => {
@@ -317,7 +321,7 @@ function weightsTable(diff, newLabel) {
       ];
     });
   // Three columns at most: the site's CSS wraps those to fit a phone, four or more scroll sideways.
-  return table(["Domain", "Now", esc(newLabel)], rows);
+  return table(["Domain", esc(before), esc(after)], rows);
 }
 
 /**
@@ -470,10 +474,13 @@ function changeBody(diff, kind, { upcomingOn = null } = {}) {
       html: `${h("domain-weights", "Domain weights")}${weightsTable(
         diff,
         upcomingOn
-          ? `From ${prettyDate(upcomingOn)
-              .replace(/^(\w{3})\w*/, "$1")
-              .replace(/, \d{4}$/, "")}`
-          : "Now",
+          ? [
+              "Now",
+              `From ${prettyDate(upcomingOn)
+                .replace(/^(\w{3})\w*/, "$1")
+                .replace(/, \d{4}$/, "")}`,
+            ]
+          : ["Before", "Now"],
       )}${h("skills", "Skills")}<p>No skills were added, removed or reworded. All ${diff.stats.totalNow} skill statements are worded exactly the same in both versions: only the weight of each domain changed.</p>${hint}`,
       headings,
     };
@@ -495,9 +502,30 @@ function changeBody(diff, kind, { upcomingOn = null } = {}) {
 // History
 // ---------------------------------------------------------------------------
 
+/**
+ * What Microsoft's page went back to when `v` took the place of the newer version `from`, while nothing newer has
+ * followed yet: `title` for the bold part of a note ("Microsoft's page went back to ..."), `text` for the rest.
+ */
+function stepBackText(versions, v, from) {
+  const same = versions.find(
+    (x) =>
+      x !== v &&
+      x.firstSeen < v.firstSeen &&
+      x.lines.length === v.lines.length &&
+      x.lines.every((line, i) => line === v.lines[i]),
+  );
+  return {
+    title: v.asOf
+      ? `an older version, dated ${prettyDate(v.asOf)}`
+      : "a version without a date",
+    text: `It took the place of the version dated ${prettyDate(from.asOf)}.${same ? ` It is the version we first saw on ${prettyDate(same.firstSeen)}.` : ""} Microsoft's page has shown an older study guide by mistake before and later had the newer one again, so we do not announce this as a change of the exam. As long as Microsoft's page shows it, it is the version on the <strong>Current</strong> tab.`,
+  };
+}
+
 function historyEntries(history) {
   const entries = [];
   const versions = history.versions;
+  const mistakes = detours(versions);
   const describe = (before, after) => {
     const diff = diffVersions(before, after, {
       titleThreshold: VERSION_TITLE_THRESHOLD,
@@ -507,7 +535,7 @@ function historyEntries(history) {
   };
   const detail = ({ diff, kind }) => {
     if (kind === "weights")
-      return `${weightsTable(diff, "Now")}<p>No skills were added, removed or reworded.</p>`;
+      return `${weightsTable(diff, ["Before", "After"])}<p>No skills were added, removed or reworded.</p>`;
     if (kind === "none")
       return "<p>No skills were added, removed or reworded, and the domain weights did not change.</p>";
     if (kind === "unreadable") return linesHtml(diff.lineEntries);
@@ -517,14 +545,28 @@ function historyEntries(history) {
           open: true,
         })
       : "";
-    return `${kind === "rewritten" ? domainSummary(diff) : ""}${audience}${body}`;
+    return `${kind === "rewritten" ? domainSummary(diff, ["Before", "After"]) : ""}${audience}${body}`;
   };
 
   versions.forEach((v, index) => {
     const label = v.asOf
       ? `skills measured as of ${prettyDate(v.asOf)}`
       : "no date stated";
-    if (v.archived) {
+    // what a version is compared with: the one before it, but never one that Microsoft's page showed by mistake
+    const before = versions[versionBefore(versions, index, mistakes)];
+    if (mistakes.has(index)) {
+      const d = describe(before.lines, v.lines);
+      const next = versions[index + 1];
+      const about = next
+        ? `The page showed it until ${prettyDate(next.firstSeen)}, and what came after it continues the newer version.`
+        : "It says nothing about the change that the page announced before, which still stands.";
+      entries.push({
+        day: v.firstSeen,
+        order: v.n * 10,
+        summary: `<strong>${prettyDate(v.firstSeen)}</strong>: Microsoft's page went back to an older version (${label}), by the look of it a mistake.`,
+        body: `<p>${about} It is not counted as a change. This is how it differed from the version before it:</p>${detail(d)}`,
+      });
+    } else if (v.archived) {
       // A version read from a copy of Microsoft's page that the Internet Archive saved: its day is the day the
       // copy was saved, not the day Microsoft published it.
       const copy = `<p>From a <a href="${esc(v.archived)}" target="_blank" rel="noopener">copy of Microsoft's page</a> that the Internet Archive saved on ${prettyDate(v.firstSeen)}.</p>`;
@@ -540,7 +582,7 @@ function historyEntries(history) {
           body: `${copy}${counts}`,
         });
       } else {
-        const d = describe(versions[index - 1].lines, v.lines);
+        const d = describe(before.lines, v.lines);
         entries.push({
           day: v.firstSeen,
           order: v.n * 10,
@@ -569,24 +611,34 @@ function historyEntries(history) {
         });
       }
     } else {
-      const d = describe(versions[index - 1].lines, v.lines);
-      const when = v.asOf
-        ? v.asOf > v.firstSeen
-          ? `new version published, effective ${prettyDate(v.asOf)}${neverCounted(versions, index) ? " (replaced before that day, so it never took effect)" : ""}`
-          : `new version published, dated ${prettyDate(v.asOf)}`
-        : "new version published, no date stated";
-      const earlier =
-        v.asOf && versions[index - 1].asOf && v.asOf < versions[index - 1].asOf;
+      const d = describe(before.lines, v.lines);
+      const from = stepBackFrom(versions, index, mistakes);
+      const back = from && stepBackText(versions, v, from);
+      const afterMistake = mistakes.has(index - 1);
+      const again = afterMistake && v.asOf === before.asOf && d.kind === "none";
+      const when = back
+        ? `Microsoft's page went back to ${back.title}`
+        : again
+          ? `Microsoft's page showed the ${v.asOf ? `version dated ${prettyDate(v.asOf)}` : "newer version"} again`
+          : v.asOf
+            ? v.asOf > v.firstSeen
+              ? `new version published, effective ${prettyDate(v.asOf)}${neverCounted(versions, index, mistakes) ? " (replaced before that day, so it never took effect)" : ""}`
+              : `new version published, dated ${prettyDate(v.asOf)}`
+            : "new version published, no date stated";
       // The first version we recorded ourselves after versions from the Internet Archive: we only know it was
       // published between the last saved copy and the day we first saw it.
-      const afterArchive = versions[index - 1].archived
-        ? `<p>The version before it comes from a copy of Microsoft's page saved on ${prettyDate(versions[index - 1].firstSeen)}, and we first saw this one on ${prettyDate(v.firstSeen)}, so Microsoft published it at some point between the two.</p>`
+      const afterArchive = before.archived
+        ? `<p>The version before it comes from a copy of Microsoft's page saved on ${prettyDate(before.firstSeen)}, and we first saw this one on ${prettyDate(v.firstSeen)}, so Microsoft published it at some point between the two.</p>`
         : "";
+      const comparedWith =
+        afterMistake && !again
+          ? `<p>Compared with the version ${versionLabel(before)}, not with the older one that Microsoft's page showed in between.</p>`
+          : "";
       entries.push({
         day: v.firstSeen,
         order: v.n * 10,
-        summary: `<strong>${prettyDate(v.firstSeen)}</strong>: ${when}.${d.summary ? ` ${esc(d.summary)}` : ""}`,
-        body: `${afterArchive}${earlier ? "<p>Microsoft's page now shows a version whose date is earlier than the one we had recorded. We treat the page as the source of truth, so the version on it is the current one.</p>" : ""}${detail(d)}`,
+        summary: `<strong>${prettyDate(v.firstSeen)}</strong>: ${when}.${d.summary && !back ? ` ${esc(d.summary)}` : ""}`,
+        body: `${afterArchive}${back ? `<p>${back.text}</p>` : ""}${comparedWith}${detail(d)}`,
       });
     }
     (v.corrections ?? []).forEach((c, i) => {
@@ -632,13 +684,15 @@ const versionLabel = (v) =>
 
 function changesTab(history, st) {
   const first = history.versions[0];
+  // an older guide that Microsoft's page showed for a while is named, so nobody wonders where it went
+  const mistakes = detourSentence(st.mistakes);
   if (!st.pair) {
     const announced =
       st.upcoming && !st.current
         ? `<p>A new version is dated ${prettyDate(st.upcoming.asOf)}, and we have not recorded the version before it. It is on the <strong>Upcoming</strong> tab.</p>`
         : "";
     return {
-      note: `<p><strong>No changes recorded.</strong> We have recorded this study guide since ${prettyDate(first.firstSeen)} and its skills measured have not changed since. If they do, the change will appear here first.</p>`,
+      note: `<p><strong>No changes recorded.</strong> We have recorded this study guide since ${prettyDate(first.firstSeen)} and its skills measured have not changed since. If they do, the change will appear here first.${mistakes ? ` ${mistakes}` : ""}</p>`,
       html: `${announced}<p>The <strong>Current</strong> tab shows the guide as it is today, and <strong>History</strong> will list every change we record.</p>`,
       headings: [],
     };
@@ -647,10 +701,15 @@ function changesTab(history, st) {
   const { effective } = change;
   // an announced version that Microsoft replaced before its day came: nobody was ever tested on it
   const announced = announcedSentence(st.announced, pair.to);
-  const also = announced ? ` ${announced}` : "";
+  const sentence = (text) => (text ? ` ${text}` : "");
+  const also = `${sentence(announced)}${sentence(mistakes)}`;
   let note;
   if (pair.to === st.upcoming) {
-    note = `<p><strong>A new version takes effect on ${prettyDate(effective.date)}.</strong>${also} Until then the version ${versionLabel(st.current ?? pair.from)} is the one you are tested on. The changes below are from that version to the new one.</p>`;
+    const until = versionLabel(st.current ?? pair.from);
+    note =
+      change.kind === "none"
+        ? `<p><strong>A new version takes effect on ${prettyDate(effective.date)}, but its skills stay the same.</strong>${sentence(announced)} They are worded exactly as in the version ${until}, the one you are tested on until then.${sentence(mistakes)}</p>`
+        : `<p><strong>A new version takes effect on ${prettyDate(effective.date)}.</strong>${sentence(announced)} Until then the version ${until} is the one you are tested on. The changes below are from that version to the new one.${sentence(mistakes)}</p>`;
   } else if (pair.fromSource === "onPage") {
     note = effective
       ? `<p><strong>Microsoft's page itself lists the version before this one.</strong> The change took effect on ${prettyDate(effective.date)}, which is before we started recording. The differences are below for reference.</p>`
@@ -662,8 +721,11 @@ function changesTab(history, st) {
     note = pair.to.archived
       ? `<p><strong>A copy of Microsoft's page that the Internet Archive saved on ${prettyDate(pair.to.firstSeen)} shows the new version.</strong> Microsoft states no effective date for it, and the copy before it was saved on ${prettyDate(pair.from.firstSeen)}.</p>`
       : `<p><strong>The study guide changed between ${prettyDate(pair.from.firstSeen)} and ${prettyDate(pair.to.firstSeen)}.</strong> The older version comes from a copy of Microsoft's page that the Internet Archive saved on ${prettyDate(pair.from.firstSeen)}, and we first saw the new one on ${prettyDate(pair.to.firstSeen)}.${pair.to.asOf ? "" : " Microsoft states no effective date for the new version."}</p>`;
+  } else if (change.regressed) {
+    const back = stepBackText(st.versions, pair.to, pair.from);
+    note = `<p><strong>On ${prettyDate(pair.to.firstSeen)} Microsoft's page went back to ${back.title}.</strong> ${back.text}${also} The differences between the two are below.</p>`;
   } else if (effective.basis === "seen") {
-    note = `<p><strong>We saw the study guide change on ${prettyDate(effective.date)}.</strong>${also}${pair.to.asOf ? "" : " Microsoft states no effective date for the new version, and it is already on Microsoft's page."}${change.regressed ? ` Microsoft's page now shows a version dated ${prettyDate(pair.to.asOf)}, earlier than the ${prettyDate(pair.from.asOf)} version it replaced. We treat the page as the source of truth, so the new version is the current one.` : ""}</p>`;
+    note = `<p><strong>We saw the study guide change on ${prettyDate(effective.date)}.</strong>${also}${pair.to.asOf ? "" : " Microsoft states no effective date for the new version, and it is already on Microsoft's page."}</p>`;
   } else {
     note = `<p><strong>The new version took effect on ${prettyDate(effective.date)}.</strong>${also}</p>`;
   }
@@ -1135,7 +1197,7 @@ export function buildChangePage(
   if (st.upcoming)
     tabs.push({
       label: "Upcoming",
-      html: `<p>Applies to exams taken from ${prettyDate(st.upcoming.asOf)}. First seen on ${prettyDate(st.upcoming.firstSeen)}. This is the version on Microsoft's page today.</p>${plainDoc(st.upcoming.lines)}`,
+      html: `<p>Applies to exams taken from ${prettyDate(st.upcoming.asOf)}. First seen on ${prettyDate(st.upcoming.firstSeen)}.${st.upcoming === st.versions.at(-1) ? " This is the version on Microsoft's page today." : ""}</p>${plainDoc(st.upcoming.lines)}`,
     });
   if (st.previous) {
     const next = st.current ?? st.upcoming;
@@ -1144,7 +1206,7 @@ export function buildChangePage(
         ? `The version Microsoft's page lists as "prior to ${st.previous.asOf ? prettyDate(st.previous.asOf) : "the current version"}".`
         : st.previous.archived
           ? `${st.previous.asOf ? `Dated ${prettyDate(st.previous.asOf)}. ` : ""}From a <a href="${esc(st.previous.archived)}" target="_blank" rel="noopener">copy of Microsoft's page</a> that the Internet Archive saved on ${prettyDate(st.previous.firstSeen)}; ${next.archived ? "a copy saved" : "we first saw the next version"} on ${prettyDate(next.firstSeen)}${next.archived ? " shows the next version" : ""}.`
-          : `${st.previous.asOf ? `Dated ${prettyDate(st.previous.asOf)}. ` : ""}First recorded on ${prettyDate(st.previous.firstSeen)}; replaced on ${prettyDate(next.firstSeen)}.`;
+          : `${st.previous.asOf ? `Dated ${prettyDate(st.previous.asOf)}. ` : ""}First recorded on ${prettyDate(st.previous.firstSeen)}; ${st.mistakes.length ? `we first saw the next version on ${prettyDate(next.firstSeen)}` : `replaced on ${prettyDate(next.firstSeen)}`}.`;
     tabs.push({
       label: "Previous",
       html: `<p>${intro}</p>${plainDoc(st.previous.lines)}`,

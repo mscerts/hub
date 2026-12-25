@@ -415,7 +415,7 @@ test("a task with no pick says so instead of showing empty tabs; no tab is rende
   const page = renderCourse(course);
   assert.match(
     page,
-    /#### Explain the GitHub Flow for collaboration\n\n:::note\nNo Learn module or documentation page covers this task yet\.\n:::/,
+    /#### Explain the GitHub Flow for collaboration\n\n:::note\nWe have not picked a page for this task yet\.\n:::/,
   );
   assert.ok(!/<CardGrid>\s*<\/CardGrid>/.test(page));
   assert.ok(!/<TabItem label="[^"]+">\s*<\/TabItem>/.test(page));
@@ -566,7 +566,7 @@ test("a task without a module of its own gets a note naming the module and linki
     /#### Explain the GitHub Flow for collaboration\n\n:::note\nThe Microsoft Learn module "[^"]+" also covers this task\. It is listed once, under \[Describe GitHub accounts, organizations, and enterprise options\]\(#describe-github-accounts-organizations-and-enterprise-options\)\.\n:::\n/,
   );
   assert.ok(
-    !/Explain the GitHub Flow for collaboration\n\n:::note\nNo Learn module/.test(
+    !/Explain the GitHub Flow for collaboration\n\n:::note\nWe have not picked/.test(
       page,
     ),
     "the overlap note replaces the empty-task note",

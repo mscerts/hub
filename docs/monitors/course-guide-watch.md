@@ -26,6 +26,8 @@ A history file holds every version of a guide with the day it says its skills ar
 | a newest version dated in the future whose tasks the course already has | that version | `current` (the report of the run notes that the course is ahead of what is measured today) |
 | no version dated in the future | the newest version | `changed` when its tasks differ, else `current` |
 | a version that Microsoft replaced before its day came | never that one: its skills did not count | as if it were not there |
+| a version that Microsoft's page showed by mistake ([study-guide-changes.md](../study-guide-changes.md#tabs)) | never that one | as if it were not there |
+| a newest version that is a step back to an older guide, first seen less than 60 days ago (`STEP_BACK_DAYS`) | nothing yet | `waiting`: the report of the run says so, no issue is opened, rewritten or closed. If the older guide is still there after 60 days, it is what the exam measures, and the course is compared with it |
 | no recorded version at all | the guide text the tracker stores (`learn-exams.json`) | `changed` or `current` |
 | nothing that parses as a guide | nothing | `unknown`: no issue is opened and none is closed |
 

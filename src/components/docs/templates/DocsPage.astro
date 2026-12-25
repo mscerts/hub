@@ -32,6 +32,7 @@ interface Props {
     noteAfter?: string;
   };
   trail?: { label: string; href?: string }[];
+  searchNames?: import("@utils/search-names.mjs").SearchNames;
 }
 
 const {
@@ -49,6 +50,7 @@ const {
   archiveNotice,
   guideChange,
   trail,
+  searchNames,
 } = Astro.props;
 ---
 
@@ -67,6 +69,7 @@ const {
   {archiveNotice}
   {guideChange}
   {trail}
+  {searchNames}
 >
   <slot />
 </DocsShell>

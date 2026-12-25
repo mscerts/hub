@@ -3,12 +3,11 @@
   "code": "DP-750",
   "name": "Implementing Data Engineering Solutions Using Azure Databricks",
   "inputs": {
-    "guideHash": "235e3f6915546f34e40fd595889765ebd30a2368f2e317e1c3c64363ae8659b8",
-    "guideAsOf": "March 11, 2026",
+    "guideAsOf": "October 19, 2026",
     "guideVersion": {
-      "n": 2,
-      "asOf": "2026-03-11",
-      "firstSeen": "2026-10-29"
+      "n": 1,
+      "asOf": "2026-10-19",
+      "firstSeen": "2026-10-15"
     },
     "scopeFingerprint": "d95f52a32f2e85ba2e879bcf43de3997c41ab2fd",
     "scope": {
@@ -110,7 +109,7 @@
         "8dafa0ed1ddcf1315db3f154b841e469dbe245cf"
       ]
     ],
-    "builtAt": "2026-11-04"
+    "builtAt": "2026-12-25"
   },
   "audience": {
     "intro": [
@@ -1967,7 +1966,7 @@
             },
             {
               "key": "prepare-and-process-data/design-and-implement-data-modeling-in-unity-catalog/design-and-implement-a-clustering-strategy-including-liquid",
-              "text": "Design and implement a clustering strategy, including liquid clustering, Z-ordering, and deletion vectors",
+              "text": "Design and implement a clustering strategy, including liquid clustering and Z-ordering",
               "picks": [
                 {
                   "target": {
@@ -3573,8 +3572,8 @@
               ]
             },
             {
-              "key": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/configure-and-package-databricks-asset-bundles",
-              "text": "Configure and package Databricks Asset Bundles",
+              "key": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/configure-and-package-declarative-automation-bundles",
+              "text": "Configure and package Declarative Automation Bundles",
               "picks": [],
               "overlaps": [
                 {
@@ -3585,8 +3584,8 @@
               ]
             },
             {
-              "key": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/deploy-a-bundle-by-using-the-azure-databricks-command-line-i",
-              "text": "Deploy a bundle by using the Azure Databricks command-line interface (CLI)",
+              "key": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/deploy-a-bundle-by-using-the-databricks-cli",
+              "text": "Deploy a bundle by using the Databricks CLI",
               "picks": [
                 {
                   "target": {
@@ -3967,31 +3966,31 @@
       "at": "2026-11-04"
     },
     {
-      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/configure-and-package-databricks-asset-bundles",
+      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/configure-and-package-declarative-automation-bundles",
       "path": "/azure/databricks/machine-learning/ai-runtime/monitor-deploy/configure-bundle-tasks",
       "reason": "Bundle tasks for AI Runtime GPU training are a specialty outside this group.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/configure-and-package-databricks-asset-bundles",
+      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/configure-and-package-declarative-automation-bundles",
       "path": "/azure/databricks/oltp/projects/dabs-typical-project",
       "reason": "A Lakebase project example is a different product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/configure-and-package-databricks-asset-bundles",
+      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/configure-and-package-declarative-automation-bundles",
       "path": "/azure/databricks/oltp/update-to-autoscaling-dabs",
       "reason": "Updating a bundle for Lakebase Autoscaling resources is a different product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/deploy-a-bundle-by-using-the-azure-databricks-command-line-i",
+      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/deploy-a-bundle-by-using-the-databricks-cli",
       "path": "/azure/databricks/admin/workspace/azure-cli",
       "reason": "Deploying a workspace with the Azure CLI is an administrator task, not deploying a bundle.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/deploy-a-bundle-by-using-the-azure-databricks-command-line-i",
+      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/deploy-a-bundle-by-using-the-databricks-cli",
       "path": "/azure/databricks/dev-tools/databricks-sql-cli",
       "reason": "The SQL CLI runs queries on SQL warehouses and is not a bundle deployment tool.",
       "at": "2026-11-04"

@@ -19,6 +19,9 @@
  *   carried forward to the new version and only what is new is built; the issue lists what is left in the upcoming
  *   course and closes once it is complete ("next-ready"). When the day has come and the upcoming course is
  *   complete the issue only asks for it to take over the course file ("promote").
+ * - Microsoft's page went back to an older version of the guide ("waiting"): that has been a mistake on the page each
+ *   time so far, so nothing is said for STEP_BACK_DAYS days. If the older version is still there then, it is what
+ *   the exam measures, and the course is compared with it like with any other.
  * - The issue is still open and what it says changed (the day came, Microsoft changed the guide again, a part of
  *   the course was updated): its text is rewritten and a comment says so. A run that changes nothing is silent.
  *
@@ -48,7 +51,12 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { versionState } from "../src/utils/guide-changes/state.mjs";
+import {
+  STEP_BACK_DAYS,
+  daysBetween,
+  stepBackFrom,
+  versionState,
+} from "../src/utils/guide-changes/state.mjs";
 import { closeOpenIssues } from "./failure-issue.mjs";
 import { appendStepSummary, writeOutput } from "./lib/actions.mjs";
 import { parseGuide } from "./lib/course-guide.mjs";
@@ -111,29 +119,26 @@ function readVersion(version) {
  *             version is dated ahead, the "Skills measured prior to" section Microsoft's page carried with it
  *   upcoming  the newest version, when its date is still ahead
  * `stored` is the guide's lines in the tracker (learn-exams.json), used when no history is recorded yet. Returns
- * { measured, upcoming, earlierThanPrevious }: either may be null, and a version that does not parse as a guide
- * has `readable: false`.
+ * { measured, upcoming, steppedBack }: either version may be null, and one that does not parse as a guide has
+ * `readable: false`. `steppedBack` says that `measured` is an older version than the one it took the place of
+ * (`stepBackFrom`).
  */
 export function versionsFor({ history, stored = null, now = new Date() }) {
   if (!history?.versions?.length)
     return {
       measured: stored ? readVersion({ lines: stored }) : null,
       upcoming: null,
-      earlierThanPrevious: false,
+      steppedBack: false,
     };
   const state = versionState(history, now);
   const measured = state.current ?? (state.upcoming ? state.previous : null);
-  // "The page wins, whatever the dates say": a version dated before the one it replaced took effect when it appeared
-  const earlierThanPrevious = Boolean(
-    state.current?.asOf &&
-    state.previousSource === "recorded" &&
-    state.previous?.asOf &&
-    state.current.asOf < state.previous.asOf,
-  );
   return {
     measured: readVersion(measured),
     upcoming: readVersion(state.upcoming),
-    earlierThanPrevious,
+    steppedBack: Boolean(
+      state.current &&
+      stepBackFrom(history.versions, history.versions.indexOf(state.current)),
+    ),
   };
 }
 
@@ -213,6 +218,8 @@ export function nextStateFor({ next, version, course }) {
  *               (the day the version states, else the day the monitor first saw it), or null when neither is known
  *   "leftover"  the course has the tasks of the newest version, and an upcoming course is still beside it: Microsoft
  *               took the announced change back, or went back to the old skills (`next.why`)
+ *   "waiting"   Microsoft's page went back to an older version less than STEP_BACK_DAYS days ago: nothing is said and
+ *               nothing is closed until `until`
  *   "unknown"   no version of the guide can be read: nothing is said, and nothing is closed
  * `plan` is planGuideChanges of the version to follow; `followsMeasured` says, for an upcoming change, whether the
  * course has the tasks of what is measured today (null when that version cannot be read); `ahead` is true when the
@@ -226,11 +233,17 @@ export function checkCourse({
   next = null,
 }) {
   const code = course.code;
-  const { measured, upcoming, earlierThanPrevious } = versionsFor({
+  const { measured, upcoming, steppedBack } = versionsFor({
     history,
     stored,
     now,
   });
+  // an older version on Microsoft's page is most likely a mistake: wait and see whether the newer one comes back
+  const waiting =
+    steppedBack &&
+    !upcoming &&
+    daysBetween(measured.firstSeen, now.toISOString().slice(0, 10)) <
+      STEP_BACK_DAYS;
   const tasks = flattenTasks(course).length;
   const planOf = (version) =>
     version?.readable
@@ -238,7 +251,21 @@ export function checkCourse({
       : null;
   const planNow = planOf(measured);
   const planNext = planOf(upcoming);
-  const result = (status, extra = {}) => ({ code, status, tasks, ...extra });
+  const result = (status, extra = {}) =>
+    waiting && status !== "unknown"
+      ? {
+          code,
+          status: "waiting",
+          tasks,
+          version: measured,
+          until: new Date(
+            Date.parse(`${measured.firstSeen}T00:00:00Z`) +
+              STEP_BACK_DAYS * 86400000,
+          )
+            .toISOString()
+            .slice(0, 10),
+        }
+      : { code, status, tasks, ...extra };
   const staying = (plan) =>
     tasks - plan.removed.length - plan.moved.length - plan.renameHints.length;
 
@@ -289,7 +316,8 @@ export function checkCourse({
     return upcoming
       ? result("current", { version: measured })
       : upToDate(measured, planNow);
-  const stated = measured.asOf && !earlierThanPrevious;
+  // "the page wins, whatever the dates say": a version dated before the one it replaced took effect when it appeared
+  const stated = measured.asOf && !steppedBack;
   const day = stated ? measured.asOf : measured.firstSeen;
   // an upcoming course that has the tasks of what is measured now is ready to take over
   const takeover = next
@@ -694,6 +722,7 @@ const STATUS_TEXT = {
   changed: "the skills changed",
   promote: "the skills changed, the upcoming course can take over",
   leftover: "the upcoming course is left over",
+  waiting: "Microsoft's page went back to an older version",
   unknown: "no version of the guide can be read",
 };
 
@@ -703,7 +732,9 @@ export function describe(result) {
     ? ` on ${prettyDay(result.effective.day)}`
     : ["changed", "promote"].includes(result.status) && result.effective
       ? ` (${result.effective.basis === "stated" ? "in effect since" : "first seen on"} ${prettyDay(result.effective.day)})`
-      : "";
+      : result.status === "waiting"
+        ? ` on ${prettyDay(result.version.firstSeen)}, most likely by mistake: the course stays as it is, and it is compared with that version from ${prettyDay(result.until)}`
+        : "";
   const p = result.plan;
   const what = p?.treeChanged
     ? `: ${p.added.length} new, ${p.removed.length} gone, ${p.renameHints.length} reworded, ${p.moved.length} moved`
@@ -852,7 +883,7 @@ export function main(env = process.env) {
   let steps;
   try {
     steps = results
-      .filter(({ result }) => result.status !== "unknown")
+      .filter(({ result }) => !["unknown", "waiting"].includes(result.status))
       .map(({ course, result }) => ({
         result,
         step: planIssue({

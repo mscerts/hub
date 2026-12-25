@@ -185,15 +185,153 @@ export function summarise(diff, kind) {
   return "";
 }
 
+const compare = (a, b) =>
+  diffVersions(a.lines, b.lines, { titleThreshold: VERSION_TITLE_THRESHOLD });
+
+/** Whether two versions are one: the same date and the same skills, weights and audience profile. */
+const sameVersion = (a, b) =>
+  a.asOf !== null && a.asOf === b.asOf && changeKind(compare(a, b)) === "none";
+
+/**
+ * The first recording of a version of the history: when Microsoft's page showed an older guide for a while and then
+ * the same version again, that one is recorded twice, and a course made for either is made for both.
+ */
+export const firstRecorded = (versions, version) =>
+  versions.find((v) => v === version || sameVersion(v, version)) ?? version;
+
+/** How many tasks differ between two versions, plus one for other weights and one for another audience profile. */
+function distance(a, b) {
+  const diff = compare(a, b);
+  const kind = changeKind(diff);
+  if (kind === "none") return 0;
+  if (kind === "unreadable") return Infinity;
+  const { added, removed, reworded, moved, weightsChanged } = diff.stats;
+  return (
+    added +
+    removed +
+    reworded +
+    (moved ?? 0) +
+    (weightsChanged ? 1 : 0) +
+    (diff.audience.changed ? 1 : 0)
+  );
+}
+
+/**
+ * How long an older version on Microsoft's page is taken for a mistake before a course is asked to follow it
+ * (scripts/course-guide-watch.mjs). The mistakes of autumn 2026 lasted 15 to 48 days.
+ */
+export const STEP_BACK_DAYS = 60;
+
+/** The newest version before `index` that Microsoft's page did not show by mistake; -1 when there is none. */
+export function versionBefore(versions, index, mistakes = detours(versions)) {
+  let i = index - 1;
+  while (i >= 0 && mistakes.has(i)) i--;
+  return i;
+}
+
+/**
+ * The version that counted when the version at `index` appeared, if that one is a step back: dated earlier, or not
+ * dated at all. null when it is no step back.
+ */
+export function stepBackFrom(versions, index, mistakes = detours(versions)) {
+  const { asOf } = versions[index];
+  for (let i = index - 1; i >= 0; i--) {
+    if (mistakes.has(i) || neverCounted(versions, i, mistakes)) continue;
+    const before = versions[i];
+    return before.asOf !== null && (asOf === null || asOf < before.asOf)
+      ? before
+      : null;
+  }
+  return null;
+}
+
+/**
+ * The detours: the versions that Microsoft's page showed by mistake, as a set of indexes. In autumn 2026 the pages
+ * of AZ-104, DP-600, DP-700, DP-750, DP-800 and MB-310 went back to an older study guide for two to seven weeks. A
+ * step back (`stepBackFrom`) was such a mistake when a later version is as new as the one before it, or newer, and
+ * at least as close to that one as to the older guide: Microsoft went on from the newer one. What changed is then
+ * told from the version before the detour, and the History tab says what the page showed.
+ * A step back is a mistake at once when it took the place of an announced version: nobody takes a change back by
+ * going behind the version it was to replace, so the announced change stands.
+ * Any other step back that nothing newer followed yet is not in the set: as long as the older guide is all that
+ * Microsoft's page shows, it is the current version, and it is not announced as a change (`regressed` in
+ * `versionState`).
+ */
+export function detours(versions) {
+  const found = new Set();
+  versions.forEach((version, index) => {
+    const before = stepBackFrom(versions, index, found);
+    if (!before) return;
+    const behindAnnounced =
+      versions[versionBefore(versions, index, found)] !== before &&
+      distance(before, version) > 0;
+    const later = versions
+      .slice(index + 1)
+      .find((v) => v.asOf !== null && v.asOf >= before.asOf);
+    if (
+      behindAnnounced ||
+      (later && distance(before, later) <= distance(version, later))
+    )
+      found.add(index);
+  });
+  return found;
+}
+
 /**
  * Whether the version at `index` never counted for anybody: it was still dated ahead on the day the next version
- * was first seen, so Microsoft replaced it (postponed it, corrected it or took it back) before its day came.
+ * was first seen, so Microsoft replaced it (postponed it, corrected it or took it back) before its day came. A
+ * version the page showed by mistake is not the next one: it replaced nothing. Neither is the same version again.
  */
-export function neverCounted(versions, index) {
+export function neverCounted(versions, index, mistakes = detours(versions)) {
   const { asOf } = versions[index];
-  const next = versions[index + 1];
-  return Boolean(next && asOf && asOf > next.firstSeen);
+  if (!asOf || mistakes.has(index)) return false;
+  const next = versions.find(
+    (v, i) => i > index && !mistakes.has(i) && !sameVersion(versions[index], v),
+  );
+  return Boolean(next && asOf > next.firstSeen);
 }
+
+/**
+ * The days on which Microsoft's page showed an older guide by mistake, after the version at `after` (an index; the
+ * whole history without one): `[{ from, to, asOf, again }]`, the day we first saw the older guide, the day the page had
+ * the next one (null while the page still shows the older guide), the older guide's date (null when it states none, or
+ * when the page showed more than one) and whether the page then had the version of before again, unchanged.
+ */
+export function detourPeriods(
+  versions,
+  mistakes = detours(versions),
+  after = -1,
+) {
+  const periods = [];
+  for (let i = after + 1; i < versions.length; i++) {
+    if (!mistakes.has(i)) continue;
+    let end = i;
+    while (mistakes.has(end + 1)) end++;
+    const next = versions[end + 1];
+    periods.push({
+      from: versions[i].firstSeen,
+      to: next?.firstSeen ?? null,
+      asOf: end === i ? versions[i].asOf : null,
+      again: Boolean(
+        next &&
+        sameVersion(versions[versionBefore(versions, i, mistakes)], next),
+      ),
+    });
+    i = end;
+  }
+  return periods;
+}
+
+/** What the page showed by mistake (`detourPeriods`), a sentence or two for each time. Empty without any. */
+export const detourSentence = (periods) =>
+  periods
+    .map(({ from, to, asOf, again }) => {
+      const older = `an older version${asOf ? `, dated ${prettyDate(asOf)}` : ""}`;
+      return to
+        ? `From ${prettyDate(from)} to ${prettyDate(to)} Microsoft's page showed ${older}, and then ${again ? "the newer one again" : "a version that continues the newer one"}. We take that for a mistake on the page and do not count it as a change.`
+        : `Since ${prettyDate(from)} Microsoft's page has shown ${older}, which says nothing about the change it announced before. We take that for a mistake on the page, so the announced change stands.`;
+    })
+    .join(" ");
 
 /**
  * The announced version that Microsoft replaced before its day came, when there is one between `from` and `to`:
@@ -201,16 +339,16 @@ export function neverCounted(versions, index) {
  * "replaced" (`to` was announced for a day of its own, with other skills) or "withdrawn" (`to` counted from the
  * day it appeared: the announced change was off). null when nothing was announced in between.
  */
-function announcedBefore(versions, from, to) {
+function announcedBefore(versions, from, to, mistakes) {
   const first = versions.indexOf(from); // -1 for Microsoft's own "prior to" section
   for (let i = versions.indexOf(to) - 1; i > first; i--) {
-    if (!neverCounted(versions, i)) continue;
-    const { asOf, lines } = versions[i];
-    const diff = diffVersions(lines, to.lines, {
-      titleThreshold: VERSION_TITLE_THRESHOLD,
-    });
+    if (!neverCounted(versions, i, mistakes)) continue;
+    // the page showed something else for a while, and then the announced version again: nothing was moved
+    if (sameVersion(versions[i], to)) continue;
+    const { asOf } = versions[i];
     const ahead = to.asOf !== null && to.asOf > to.firstSeen;
-    if (changeKind(diff) === "none") return { asOf, change: "moved" };
+    if (changeKind(compare(versions[i], to)) === "none")
+      return { asOf, change: "moved" };
     return { asOf, change: ahead ? "replaced" : "withdrawn" };
   }
   return null;
@@ -229,32 +367,54 @@ export function announcedSentence(announced, to) {
 
 /**
  * The state of a history at `now`:
- * - `upcoming`: the newest version, when its date is still ahead;
+ * - `upcoming`: the newest version that is no mistake, when its date is still ahead;
  * - `current`: the newest version that is not dated in the future (the page wins whatever the dates
- *   say, so an earlier-dated replacement is still the current one);
+ *   say, so an earlier-dated replacement is still the current one while no newer version follows it);
  * - `previous`: the version that counted before `current`, else the version Microsoft's page lists as
  *   "prior to" (`previousSource` says which);
  * - `pair`: the two versions the Changes tab compares: current to upcoming when one is announced,
  *   otherwise previous to current;
  * - `announced`: the version Microsoft had announced between the two and replaced before its day came
- *   (`announcedBefore`), or null.
- * A version that was replaced before its day (`neverCounted`) is never the current or the previous one.
+ *   (`announcedBefore`), or null;
+ * - `mistakes`: the days on which the page showed an older guide by mistake (`detourPeriods`), since the older
+ *   version of the pair, or in the whole history when nothing changed;
+ * - `change.regressed`: the current version is a step back that nothing newer has followed yet (`stepBackFrom`).
+ *   It has no banner: it looks like a mistake on the page, and nobody is told that the exam changed.
+ * A version that was replaced before its day (`neverCounted`) or that the page showed by mistake (`detours`) is
+ * never the current or the previous one.
  */
 export function versionState(history, now = new Date()) {
   const today = now.toISOString().slice(0, 10);
   const versions = history.versions;
+  const mistakes = detours(versions);
   const future = (v) => v.asOf !== null && v.asOf > today;
   /** The newest version before `end` that counted on some day until today; -1 when there is none. */
   const newestThatCounted = (end) => {
     let i = end - 1;
-    while (i >= 0 && (future(versions[i]) || neverCounted(versions, i))) i--;
+    while (
+      i >= 0 &&
+      (future(versions[i]) ||
+        mistakes.has(i) ||
+        neverCounted(versions, i, mistakes))
+    )
+      i--;
     return i;
   };
-  const newest = versions.at(-1);
+  const newest = versions[versionBefore(versions, versions.length, mistakes)];
   const upcoming = newest && future(newest) ? newest : null;
   const index = newestThatCounted(versions.length);
   const current = index >= 0 ? versions[index] : null;
-  const before = newestThatCounted(index);
+  let before = newestThatCounted(index);
+  // the page showed an older guide for a while and then this version again: they are one, so what came before it?
+  let since = index;
+  while (
+    before >= 0 &&
+    versionBefore(versions, since, mistakes) === before &&
+    sameVersion(versions[before], current)
+  ) {
+    since = before;
+    before = newestThatCounted(before);
+  }
   const anchor = current ?? upcoming; // the version whose "prior to" section is Microsoft's own previous
   let previous = null;
   let previousSource = null;
@@ -278,7 +438,9 @@ export function versionState(history, now = new Date()) {
   else if (current && previous)
     pair = { from: previous, to: current, fromSource: previousSource };
 
-  const announced = pair ? announcedBefore(versions, pair.from, pair.to) : null;
+  const announced = pair
+    ? announcedBefore(versions, pair.from, pair.to, mistakes)
+    : null;
   const result = {
     today,
     versions,
@@ -288,13 +450,16 @@ export function versionState(history, now = new Date()) {
     previousSource,
     pair,
     announced,
+    mistakes: detourPeriods(
+      versions,
+      mistakes,
+      pair ? versions.indexOf(pair.from) : -1,
+    ),
   };
   if (!pair)
     return { ...result, diff: null, kind: "none", change: null, banner: null };
 
-  const diff = diffVersions(pair.from.lines, pair.to.lines, {
-    titleThreshold: VERSION_TITLE_THRESHOLD,
-  });
+  const diff = compare(pair.from, pair.to);
   const kind = changeKind(diff);
 
   // When did the change take effect, and on what footing: a date the guide states, or the day we saw it.
@@ -305,33 +470,33 @@ export function versionState(history, now = new Date()) {
     effective = pair.to.asOf
       ? { date: pair.to.asOf, basis: "effective" }
       : null;
-  else if (pair.to.asOf && pair.to.asOf > pair.to.firstSeen)
+  else if (
+    pair.to.asOf &&
+    (pair.to.asOf > pair.to.firstSeen ||
+      // after a mistake the day we saw it is only the day Microsoft's page was right again
+      (mistakes.has(versions.indexOf(pair.to) - 1) &&
+        pair.to.asOf > (pair.from.asOf ?? "")))
+  )
     effective = { date: pair.to.asOf, basis: "effective" };
   else effective = { date: pair.to.firstSeen, basis: "seen" };
 
-  const regressed = Boolean(
+  const regressed =
+    pair.to === current &&
     pair.fromSource === "recorded" &&
-    pair.to.asOf &&
-    pair.from.asOf &&
-    pair.to.asOf < pair.from.asOf,
-  );
+    stepBackFrom(versions, index, mistakes) !== null;
   const change = { diff, kind, effective, regressed };
   const when = effective ? guideChangeWhen(effective.date, now) : null;
   const banner =
-    when && kind !== "none"
+    when && kind !== "none" && !regressed
       ? {
           ...when,
           effective: effective.date,
           basis: effective.basis,
           summary: summarise(diff, kind),
           size: changeSize(diff, kind),
-          ...(regressed
-            ? {
-                dateNote: `Microsoft replaced the guide with a version dated ${prettyDate(pair.to.asOf)}, earlier than the one it replaced.`,
-              }
-            : announced && when.kind === "upcoming"
-              ? { dateNote: announcedSentence(announced, pair.to) }
-              : {}),
+          ...(announced && when.kind === "upcoming"
+            ? { dateNote: announcedSentence(announced, pair.to) }
+            : {}),
         }
       : null;
   return { ...result, diff, kind, change, banner };

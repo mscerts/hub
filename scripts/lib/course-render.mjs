@@ -6,7 +6,8 @@
  * `####` task, and under every task a Tabs block with two tabs: "Learning" (modules and units) and
  * "Documentation" (docs pages). Core picks come first in each tab; a supporting pick follows them (maintainer,
  * 2026-10-20: no separate tab for them; 2026-10-21: no description on any button, the relation and the reason
- * stay in the course file). A tab with nothing in it is left out; a task with no pick at all says so.
+ * stay in the course file). A tab with nothing in it is left out; a task with no pick at all says that none is
+ * picked yet (it never says that Microsoft has none: Learn covers most of these tasks).
  *
  * There are no draft pages (maintainer, 2026-10-21): a generated page is an ordinary page of the site, and it is
  * only reachable from the exam pages, the sidebar or the landing page when the maintainer links it there.
@@ -479,7 +480,7 @@ function courseBody(
         else if (tabs.length === 0)
           out.push(
             ":::note",
-            "No Learn module or documentation page covers this task yet.",
+            "We have not picked a page for this task yet.",
             ":::",
             "",
           );
