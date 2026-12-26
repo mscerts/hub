@@ -5,6 +5,7 @@
 // ago still says the right thing.
 import {
   GUIDE_CHANGE_RECENT_DAYS,
+  changeName,
   guideChangeSentence,
   isMonth,
 } from "@utils/guide-change-date.mjs";
@@ -29,7 +30,7 @@ interface Props {
   noteAfter?: string;
   /** The upcoming tab of the exam's course page, while a complete upcoming course exists. */
   courseHref?: string;
-  /** The words of that link; "See the course for the upcoming skills" when the page has an Upcoming tab. */
+  /** The words of that link (guideChangeFor in src/utils/guide-change.mjs). */
   courseLabel?: string;
 }
 
@@ -46,7 +47,7 @@ const {
   note,
   noteAfter,
   courseHref,
-  courseLabel = "See the course for the upcoming skills",
+  courseLabel,
 } = Astro.props;
 
 // Grey for a change a reader can ignore, amber for part of the guide, red for a rewrite. Only colours of the theme in
@@ -55,24 +56,21 @@ const TONES = {
   minor: {
     box: "border-neutral-300 border-l-neutral-500 bg-neutral-50 text-neutral-900 dark:border-neutral-700 dark:border-l-neutral-400 dark:bg-neutral-800/70 dark:text-neutral-100",
     link: "text-neutral-800 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-neutral-100",
-    name: "MINOR CHANGE",
   },
   moderate: {
     box: "border-amber-300 border-l-amber-600 bg-amber-50 text-amber-950 dark:border-amber-800 dark:border-l-amber-400 dark:bg-amber-950/40 dark:text-amber-100",
     link: "text-amber-900 hover:text-amber-950 dark:text-amber-300 dark:hover:text-amber-100",
-    name: "MODERATE CHANGE",
   },
   major: {
     box: "border-red-300 border-l-red-600 bg-red-50 text-red-950 dark:border-red-800 dark:border-l-red-400 dark:bg-red-950/40 dark:text-red-100",
     link: "text-red-800 hover:text-red-950 dark:text-red-300 dark:hover:text-red-100",
-    name: "MAJOR CHANGE",
   },
 };
 const tone = (size && TONES[size]) || {
   box: "border-blue-300 border-l-blue-700 bg-blue-50 text-blue-950 dark:border-blue-800 dark:border-l-blue-400 dark:bg-blue-950/40 dark:text-blue-100",
   link: "text-blue-800 hover:text-blue-950 dark:text-blue-300 dark:hover:text-blue-100",
-  name: "STUDY GUIDE CHANGE",
 };
+const name = changeName(size);
 const dateLabel = prettyDate(effective);
 const month = isMonth(effective);
 const when = guideChangeSentence(
@@ -92,11 +90,11 @@ const when = guideChangeSentence(
   data-date-label={dateLabel}
   data-basis={basis}
   data-window={GUIDE_CHANGE_RECENT_DAYS}
-  data-name={tone.name}
+  data-name={name}
   data-size={size}
 >
   <strong class="block font-semibold" data-guide-change-label>
-    {kind === "upcoming" ? `${tone.name} · UPCOMING` : `${tone.name} · RECENT`}
+    {kind === "upcoming" ? `${name} · UPCOMING` : `${name} · RECENT`}
   </strong>
   <span>
     <span data-guide-change-when>{when}</span>

@@ -81,6 +81,29 @@ test("a course page's banner says which skills the course follows, and what chan
     after:
       "This course follows the new skills; only the wording of some tasks changed.",
   });
+  // a copy without tabs holds the course in force: which one it is, and where the other one is
+  const text = { text: true };
+  assert.equal(
+    courseNote(dated, to, course(2), complete(3), "tabs", text).now,
+    "This is the course for the skills measured until November 30, 2026. The course for the new skills is on the Upcoming tab of the course page.",
+  );
+  assert.equal(
+    courseNote(
+      { kind: "recent", effective: "2026-12-01" },
+      to,
+      course(3),
+      undefined,
+      "tabs",
+      text,
+    ).now,
+    "This course follows the new skills. The course for the skills measured until November 30, 2026 is on the Previous tab of the course page.",
+  );
+  for (const view of ["single", "none"])
+    assert.deepEqual(
+      courseNote(dated, to, course(3), undefined, view, text),
+      courseNote(dated, to, course(3), undefined, view),
+      `${view}: no tabs to name, the same words`,
+    );
   // upcoming, nothing built yet: it will be updated, and on the day it has not been
   assert.deepEqual(courseNote(upcoming, to, course(2), undefined), {
     now: "This course follows the current skills and will be updated for the new ones.",

@@ -6,6 +6,8 @@ import test from "node:test";
 import {
   redirectsInSitemap,
   verifyBuiltHtmlAnchorsAndAssets,
+  verifyChangeNotices,
+  verifyRedirectTargets,
 } from "../../scripts/verify-public-routes.mjs";
 
 function makeScratchDist(files) {
@@ -64,6 +66,59 @@ test("redirectsInSitemap names the addresses of the sitemap that only send the v
   });
   try {
     assert.deepEqual(await redirectsInSitemap(dist), ["/guide/"]);
+  } finally {
+    rmSync(dist, { recursive: true, force: true });
+  }
+});
+
+test("verifyRedirectTargets names the redirects that lead to a missing page or anchor", async () => {
+  const dist = makeScratchDist({
+    "certs/index.html": `<main><div id="azure"></div></main>`,
+    "certs/azure/az-104.md": "# AZ-104",
+  });
+  try {
+    assert.deepEqual(
+      await verifyRedirectTargets(dist, [
+        "/certs/",
+        "/certs/#azure",
+        "/certs/azure/az-104.md",
+        "https://example.org/elsewhere",
+      ]),
+      [],
+    );
+    assert.deepEqual(
+      await verifyRedirectTargets(dist, ["/certs/#power", "/gone/#azure"]),
+      [
+        "a redirect leads to /certs/#power: no such anchor on the page",
+        "a redirect leads to /gone/: no such page",
+      ],
+    );
+  } finally {
+    rmSync(dist, { recursive: true, force: true });
+  }
+});
+
+test("verifyChangeNotices names the pages with a study guide change whose Markdown copy is silent about it", async () => {
+  const banner = `<main><div data-guide-change="upcoming">MINOR CHANGE</div></main>`;
+  const copy = (code) =>
+    `---\ntitle: "T"\n---\n> **MINOR CHANGE · UPCOMING:**\n>\n> [See what changed](/certs/changelog/${code}/)\n\nText.\n`;
+  const dist = makeScratchDist({
+    "certs/azure/az-104/index.html": banner,
+    "certs/azure/az-104.md": copy("az-104"),
+    "certs/azure/az-700/index.html": "<main>no change</main>",
+    "certs/azure/az-700.md": "Text.",
+    "certs/courses/az-104/index.html": banner,
+    "certs/courses/az-104.md": '---\ntitle: "T"\n---\nText.\n',
+    "certs/security/sc-200/index.html": banner,
+    "certs/changelog/az-104/index.html": banner,
+  });
+  try {
+    const { checked, errors } = await verifyChangeNotices(dist);
+    assert.equal(checked, 3);
+    assert.deepEqual(
+      errors.map((error) => error.split(":")[0]),
+      ["/certs/security/sc-200.md", "/certs/courses/az-104.md"],
+    );
   } finally {
     rmSync(dist, { recursive: true, force: true });
   }

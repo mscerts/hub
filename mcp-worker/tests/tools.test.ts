@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { describe, test } from "node:test";
+import { versionState } from "../../src/utils/guide-changes/state.mjs";
 import {
   attrVal,
   buildDocs,
@@ -7,8 +9,10 @@ import {
   examLifecycle,
   expandMeasureUpCard,
   extractLinks,
+  skillsChangeOf,
   unwrapActiveCourseVersion,
 } from "../scripts/bundle.ts";
+import { skillsChange, skillsChangeOn } from "../src/skills-change.ts";
 import { examTools } from "../src/tools/exams.ts";
 import {
   blogTools,
@@ -17,7 +21,7 @@ import {
   labTools,
   voucherTools,
 } from "../src/tools/rest.ts";
-import type { ContentBundle } from "../src/types.ts";
+import type { ContentBundle, DocPage } from "../src/types.ts";
 
 function parseResult(result: { content: { text: string }[]; isError?: boolean }) {
   assert.notEqual(result.isError, true, result.content[0]?.text);
@@ -140,6 +144,91 @@ Text after it.
       assert.match(doc.retirementDate ?? "", /^\d{4}-\d{2}-\d{2}$/, doc.slug);
       assert.match(doc.body, /being retired on|were retired on|was retired on/, doc.slug);
     }
+  });
+
+  test("tells of a change to the skills on the exam page and on the page of its course", () => {
+    const guide = (asOf: string, firstSeen: string, n: number, task: string) => ({
+      n,
+      asOf,
+      firstSeen,
+      lines: [
+        "## Skills measured",
+        "### Audience profile",
+        "You know Azure.",
+        "### Skills at a glance",
+        "- Plan (100%)",
+        "### Plan (100%)",
+        "#### Prepare",
+        "- Create a resource group",
+        "- Tag a resource",
+        `- ${task}`,
+      ],
+    });
+    const files: Record<string, unknown> = {
+      "study-guide-history/AZ-104.json": {
+        code: "AZ-104",
+        versions: [
+          guide("2026-10-01", "2026-10-15", 1, "Lock a resource"),
+          guide("2027-01-11", "2026-12-20", 2, "Move a subscription"),
+        ],
+      },
+      "courses/AZ-104.json": { inputs: { guideVersion: { n: 1 } } },
+    };
+    const of = (slug: string, today = "2026-12-26") =>
+      skillsChangeOf(slug, today, (...names: string[]) => files[names.join("/")])
+        .skillsChange;
+    const change = of("azure/az-104");
+    assert.equal(change?.date, "2027-01-11");
+    assert.equal(
+      change?.before,
+      "The skills measured change on January 11, 2027.",
+    );
+    assert.match(change?.summary ?? "", /^Microsoft .*added 1 task/);
+    assert.equal(change?.path, "/certs/changelog/az-104/");
+    assert.equal(change?.course, undefined);
+    assert.equal(
+      of("courses/az-104")?.course,
+      "This course follows the current skills and will be updated for the new ones.",
+    );
+    // no change known, another page of the exam, and a month after the day
+    assert.equal(of("azure/az-400"), undefined);
+    assert.equal(of("labs/azure/az-104"), undefined);
+    assert.ok(of("azure/az-104", "2027-02-09"));
+    assert.equal(of("azure/az-104", "2027-02-10"), undefined);
+  });
+
+  test("the hub's own exam and course pages get the change their study guides announce", () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const docs = buildDocs(today);
+    const histories = new URL(
+      "../../src/data_files/study-guide-history/",
+      import.meta.url,
+    );
+    const told = new Map(
+      fs.readdirSync(histories).map((file) => [
+        file.slice(0, -".json".length).toLowerCase(),
+        versionState(
+          JSON.parse(fs.readFileSync(new URL(file, histories), "utf8")),
+          new Date(`${today}T00:00:00Z`),
+        ).banner?.effective,
+      ]),
+    );
+    let checked = 0;
+    for (const doc of docs) {
+      const [folder, code = ""] = doc.slug.split("/");
+      const page = folder !== "labs" && /^[a-z]{2,3}-\d{3}$/.test(code);
+      const date = page ? told.get(code) : undefined;
+      assert.equal(doc.skillsChange?.date, date, doc.slug);
+      if (date) checked++;
+      // only the page of a course says which skills it follows
+      if (doc.skillsChange && folder !== "courses")
+        assert.equal(doc.skillsChange.course, undefined, doc.slug);
+    }
+    assert.equal(
+      checked > 0,
+      [...told.values()].some(Boolean),
+      "a study guide changes, and no page says so",
+    );
   });
 
   test("ignores commented-out tabs/cards and groups post-Tabs MeasureUp links separately", () => {
@@ -382,6 +471,73 @@ describe("MCP content tools", () => {
     assert.equal(matches.length, 1);
     assert.equal(matches[0]?.examName, "Microsoft Azure Administrator");
     assert.equal(matches[0]?.url, "https://msfthub.com/certs/azure/az-104/");
+  });
+
+  test("says on the day of the question whether a change of the skills is still ahead", async () => {
+    const doc: DocPage = {
+      ...sampleBundle.docs[0]!,
+      skillsChange: {
+        date: "2027-01-11",
+        firstDay: "2027-01-11",
+        lastDay: "2027-02-09",
+        before: "They change on January 11, 2027.",
+        after: "They changed on January 11, 2027.",
+        summary: "One task is new.",
+        path: "/certs/changelog/az-104/",
+      },
+    };
+    assert.deepEqual(skillsChange(doc, "2027-01-10"), {
+      skillsChange: {
+        date: "2027-01-11",
+        text: "They change on January 11, 2027. One task is new.",
+        url: "https://msfthub.com/certs/changelog/az-104/",
+      },
+    });
+    assert.deepEqual(skillsChangeOn(doc, "2027-01-10"), {
+      skillsChangeOn: "2027-01-11",
+    });
+    for (const day of ["2027-01-11", "2027-02-09"]) {
+      assert.equal(
+        skillsChange(doc, day).skillsChange?.text,
+        "They changed on January 11, 2027. One task is new.",
+      );
+      assert.deepEqual(skillsChangeOn(doc, day), {});
+    }
+    assert.deepEqual(skillsChange(doc, "2027-02-10"), {});
+    assert.deepEqual(skillsChange(sampleBundle.docs[0]!, "2027-01-10"), {});
+
+    // the answers have it: the whole change for one exam or course, its day in a list
+    const ahead = {
+      ...doc.skillsChange!,
+      date: "2999-01-11",
+      firstDay: "2999-01-11",
+      lastDay: "2999-02-09",
+    };
+    const bundle: ContentBundle = {
+      ...sampleBundle,
+      docs: sampleBundle.docs.map((d) =>
+        d.slug === "azure/az-104"
+          ? { ...d, skillsChange: ahead }
+          : d.slug === "courses/az-104"
+            ? { ...d, skillsChange: { ...ahead, course: "The old skills." } }
+            : d,
+      ),
+    };
+    const ask = async (name: string, args: Record<string, unknown>) =>
+      parseResult(
+        await [...examTools(bundle), ...courseTools(bundle)]
+          .find((tool) => tool.definition.name === name)!
+          .handler(args),
+      ) as Record<string, any>;
+    const exam = await ask("msfthub_get_exam", { slug: "AZ-104" });
+    assert.match(exam["skillsChange"].text, /^They change on .* One task is new\.$/);
+    const course = await ask("msfthub_get_course", { exam: "AZ-104" });
+    assert.equal(course["skillsChange"].course, "The old skills.");
+    const list = await ask("msfthub_list_exams", {});
+    assert.equal(list[0].skillsChangeOn, "2999-01-11");
+    assert.equal(list[0].skillsChange, undefined);
+    const found = await ask("msfthub_search_exams", { query: "AZ-104" });
+    assert.equal(found[0].skillsChangeOn, "2999-01-11");
   });
 
   test("excludes paused/unlisted vouchers lacking voucherCategory", async () => {

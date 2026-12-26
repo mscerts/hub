@@ -52,9 +52,18 @@ export function courseCodeOfEntry(id) {
  * (`inputs.guideVersion.n`); from the effective day the page shows the upcoming course alone, when there is a
  * complete one (docs/course-next.md). undefined when the course does not name its version. `view` is what the
  * page shows: "tabs" (two versions that differ in more than wording), "single" (one course, only the wording
- * differs) or "none" (no earlier version to compare with). The note tells a reader which tab is theirs.
+ * differs) or "none" (no earlier version to compare with). The note tells a reader which tab is theirs. `text: true`
+ * is for a copy of the page without tabs (the Markdown copy, the MCP server), which holds the course in force only:
+ * its note says which course it is and where the other one is.
  */
-export function courseNote(state, to, course, next, view = "tabs") {
+export function courseNote(
+  state,
+  to,
+  course,
+  next,
+  view = "tabs",
+  { text = false } = {},
+) {
   const followed = course?.inputs?.guideVersion?.n;
   if (!state || !Number.isInteger(to?.n) || !Number.isInteger(followed))
     return undefined;
@@ -68,10 +77,13 @@ export function courseNote(state, to, course, next, view = "tabs") {
     view === "single"
       ? "This course follows the new skills; only the wording of some tasks changed."
       : "This course follows the new skills.";
+  const older = text
+    ? `The course for the skills measured ${until} is on the Previous tab of the course page.`
+    : `The Previous tab is the course for the skills measured ${until}.`;
   const after =
     updated || upcomingReady
       ? view === "tabs"
-        ? `${follows} The Previous tab is the course for the skills measured ${until}.`
+        ? `${follows} ${older}`
         : follows
       : "This course has not been updated for the new skills yet.";
   if (state.kind !== "upcoming") return { now: after, after };
@@ -80,7 +92,9 @@ export function courseNote(state, to, course, next, view = "tabs") {
     : upcomingReady
       ? view === "single"
         ? "The course below already uses the new wording, and its modules and documentation pages are the same as before."
-        : `Taking the exam before ${day}? Use the Current tab. ${capital(on)} or later? Use the Upcoming tab.`
+        : text
+          ? `This is the course for the skills measured ${until}. The course for the new skills is on the Upcoming tab of the course page.`
+          : `Taking the exam before ${day}? Use the Current tab. ${capital(on)} or later? Use the Upcoming tab.`
       : "This course follows the current skills and will be updated for the new ones.";
   return { now, after };
 }

@@ -16,6 +16,7 @@ import {
   pushesToMain,
   readText as read,
   root,
+  scalar,
   workflowDir,
 } from "./helpers/workflows.mjs";
 
@@ -1127,6 +1128,55 @@ test("RSS Publish runs daily at 12:00 UTC and cannot publish to staging", () => 
     /^ {4}if: github\.ref == 'refs\/heads\/main'$/m,
     "the publish job of RSS Publish must be guarded by if: github.ref == 'refs/heads/main' so a manual dispatch from another ref cannot publish",
   );
+});
+
+test("the MCP server is deployed again when a file changes that its content is made from", () => {
+  // the program that writes the server's content, everything it imports, and the data files they read by name
+  const files = new Set();
+  const follow = (file) => {
+    if (files.has(file)) return;
+    files.add(file);
+    if (!/\.(?:mjs|ts)$/.test(file)) return;
+    const source = read(join(root, file));
+    for (const [, path] of source.matchAll(/\bfrom\s+"(\.[^"]+)"/g))
+      follow(relative(root, join(root, dirname(file), path)));
+    for (const [, name] of source.matchAll(/"data_files",\s*"([\w.-]+)"/g))
+      files.add(`src/data_files/${name}`);
+  };
+  const posix = (file) => file.replaceAll("\\", "/");
+  follow("mcp-worker/scripts/bundle.ts");
+  const paths = read(join(workflowDir, "deploy-mcp.yml"))
+    .match(/^    paths:\n((?:      - .*\n)+)/m)[1]
+    .trim()
+    .split("\n")
+    .map((line) => scalar(line.replace(/^\s*- /, "")));
+  const matches = (file) =>
+    paths.some((path) =>
+      new RegExp(
+        `^${path
+          .replace(/[.+^${}()|[\]\\]/g, "\\$&")
+          .replace(/\*\*|\*/g, (star) => (star === "**" ? ".*" : "[^/]*"))}$`,
+      ).test(file),
+    );
+  const made = [...files].map(posix);
+  for (const name of [
+    "src/data_files/retiring-exams.json",
+    "src/data_files/measureup-products.json",
+    "src/utils/guide-changes/state.mjs",
+    "scripts/lib/course-next.mjs",
+  ])
+    assert.ok(made.includes(name), `the walk no longer finds ${name}`);
+  assert.deepEqual(
+    made.filter((file) => !matches(file)),
+    [],
+    "add these files to the paths of deploy-mcp.yml",
+  );
+  for (const folder of [
+    "src/content/docs/azure/AZ-104.mdx",
+    "src/data_files/study-guide-history/AZ-104.json",
+    "src/data_files/courses/AZ-104.json",
+  ])
+    assert.ok(matches(folder), folder);
 });
 
 test("Dependabot keeps the pinned actions current, in one pull request", async () => {
