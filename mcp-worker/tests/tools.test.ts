@@ -819,6 +819,46 @@ describe("certification poster tools", () => {
     );
   });
 
+  test("a certification's exam names the day from which it measures other skills", () => {
+    const change = {
+      date: "2999-01-11",
+      firstDay: "2999-01-11",
+      lastDay: "2999-02-09",
+      before: "The skills measured change on January 11, 2999.",
+      after: "The skills measured changed on January 11, 2999.",
+      summary: "Microsoft added 1 task.",
+      path: "/certs/changelog/az-104/",
+    };
+    const examsOf = (skillsChange: typeof change, code: string) => {
+      const url = "https://msfthub.com/certs/azure/az-104/";
+      const tools = certificationTools({
+        ...bundle,
+        docs: [{ slug: "azure/az-104", skillsChange } as DocPage],
+        certifications: bundle.certifications!.map((item) => ({
+          ...item,
+          exams: item.exams.map((exam) =>
+            exam.code === "AZ-104" ? { ...exam, url } : exam,
+          ),
+        })),
+      });
+      const answer = parseResult(tools[1]!.handler({ certification: code }));
+      return (answer as { exams: { skillsChangeOn?: string }[] }).exams;
+    };
+    assert.equal(examsOf(change, "AZ-104")[0]?.skillsChangeOn, "2999-01-11");
+    assert.equal(examsOf(change, "AZ-305")[0]?.skillsChangeOn, undefined);
+    // from the day itself on the exam has its new skills
+    const over = { ...change, date: "2026-01-11", firstDay: "2026-01-11" };
+    assert.equal(examsOf(over, "AZ-104")[0]?.skillsChangeOn, undefined);
+    // the exams of the hub's own map lead to its own pages
+    const slugs = new Set(buildDocs().map((doc) => doc.slug));
+    const live = buildCertifications()
+      .filter((item) => !item.retired)
+      .flatMap((item) => item.exams)
+      .map((exam) => /^https:\/\/msfthub\.com\/certs\/(.+)\/$/.exec(exam.url)?.[1]);
+    assert.ok(live.length > 50);
+    assert.ok(live.filter((slug) => slug && slugs.has(slug)).length > 50);
+  });
+
   test("an exam code in any spelling, and a name that fits several certifications", () => {
     const slug = (certification: string) =>
       (parseResult(get!.handler({ certification })) as { slug: string }).slug;

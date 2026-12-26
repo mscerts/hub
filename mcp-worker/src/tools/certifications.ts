@@ -1,6 +1,7 @@
 import type { RegisteredTool, ToolResult } from "../protocol.ts";
+import { skillsChangeOn } from "../skills-change.ts";
 import type { ContentBundle, MapCertification } from "../types.ts";
-import { LIFECYCLE_HELP } from "./exams.ts";
+import { LIST_HELP } from "./exams.ts";
 
 // The hub's Certification Poster (https://msfthub.com/certs/guide/certification-poster/) as tools: every
 // certification the hub covers, what it needs, what it counts toward and what usually comes next.
@@ -73,6 +74,14 @@ const summary = (cert: MapCertification) => ({
 export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
   const certifications = bundle.certifications ?? [];
   const bySlug = new Map(certifications.map((cert) => [cert.slug, cert]));
+  // an exam of the map names its page, which knows of a coming change of its skills
+  const pages = new Map(
+    bundle.docs.map((doc) => [`https://msfthub.com/certs/${doc.slug}/`, doc]),
+  );
+  const withSkillsChange = (exam: MapCertification["exams"][number]) => {
+    const page = pages.get(exam.url);
+    return page ? { ...exam, ...skillsChangeOn(page) } : exam;
+  };
   const named = (slugs: string[]) =>
     slugs
       .map((slug) => bySlug.get(slug))
@@ -138,7 +147,7 @@ export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
           "status, the certifications it needs first, the Expert certifications it counts toward, its " +
           "replacement if it is retiring, and what usually comes next (from the Certification Roadmap). " +
           "Pass an exam code ('AZ-104'), a certification name or its slug. " +
-          LIFECYCLE_HELP,
+          LIST_HELP,
         inputSchema: {
           type: "object",
           properties: {
@@ -183,7 +192,7 @@ export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
           ...(cert.learnUrl ? { learnUrl: cert.learnUrl } : {}),
           map: `${MAP_URL}#${cert.slug}`,
           roles: cert.roles,
-          exams: cert.exams,
+          exams: cert.exams.map(withSkillsChange),
           prerequisites: cert.prerequisites.length
             ? {
                 need: cert.prerequisitesAll ? "all of" : "one of",

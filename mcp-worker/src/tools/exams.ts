@@ -14,12 +14,12 @@ const EXAM_CATEGORIES = [
   "dynamics",
 ] as const;
 
-export const LIFECYCLE_HELP =
+const LIFECYCLE_HELP =
   "'status' says where an exam stands: New, Beta, Upcoming, Potential (Microsoft has not confirmed it), " +
   "At risk, Retiring or Retired; an exam without it is generally available. " +
   "'retirementDate' and 'replacedBy' come with an exam that retires or has retired. ";
 
-const LIST_HELP =
+export const LIST_HELP =
   LIFECYCLE_HELP +
   "'skillsChangeOn' is the day from which an exam measures other skills; msfthub_get_exam says what changes.";
 
