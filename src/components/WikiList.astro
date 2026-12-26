@@ -18,6 +18,7 @@ interface Props {
     | "security";
 }
 
+// The area is the list's anchor as well: /certs/azure/ leads to /certs/#azure (deployment-redirects.mjs).
 const { category } = Astro.props;
 
 const docs = await getCollection("docs");
@@ -77,7 +78,7 @@ function examTier(
 ---
 
 {exams.length > 0 ? (
-  <CardGrid>
+  <CardGrid id={category} class="scroll-mt-56">
     {exams.map((exam) => {
       const codeLower = exam.id.split("/").pop() ?? "";
       const examCode = codeLower.toUpperCase();
@@ -168,7 +169,9 @@ function examTier(
     })}
   </CardGrid>
 ) : (
-  <p>No study materials available in this category.</p>
+  <p id={category} class="scroll-mt-56">
+    No study materials available in this category.
+  </p>
 )}
 
 <style>

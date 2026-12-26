@@ -304,11 +304,7 @@ export async function verifyPublicRoutes(
     rules.size <= 2000,
     "Cloudflare Pages permits at most 2000 static redirects",
   );
-  for (const target of new Set(rules.values())) {
-    if (!target.startsWith("/")) continue;
-    const file = target.endsWith("/") ? `${target}index.html` : target;
-    await access(join(distDir, file.replace(/^\//, "")));
-  }
+  assert.deepEqual(await verifyRedirectTargets(distDir, rules.values()), []);
   for (const [, href] of index.matchAll(/href="(\/certs\/[^"?#]+\/)"/g)) {
     await access(join(distDir, `${href.replace(/^\//, "")}index.html`));
   }

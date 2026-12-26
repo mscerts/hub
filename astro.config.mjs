@@ -37,15 +37,14 @@ export default defineConfig({
     "/privacy.md": "/privacy/",
     "/wiki/privacy": "/privacy/",
     "/wiki/privacy.md": "/privacy/",
+    // The addresses of the folders themselves ("/certs/azure/", "/azure/") are generated in
+    // src/utils/deployment-redirects.mjs. "/guide" is written here as well, for its Markdown and /wiki/ addresses.
+    // The Office exams were phased out on 2025-04-26 with a notice page at /certs/office/; these are its other
+    // addresses.
     "/guide": "/certs/guide/introduction/",
-    // The Office exams were phased out on 2025-04-26 with a notice page here; the MOS exams for Microsoft 365
-    // Apps came back as exam pages under /certs/office/<code>/, and the folder itself has no page. The
-    // generator only makes bare and /wiki/ aliases for pages, so the notice page's old ones are kept here.
-    "/certs/office/": "/certs/",
     "/certs/office.md": "/certs/",
-    "/office": "/certs/",
     "/office.md": "/certs/",
-    "/wiki/office": "/certs/",
+    "/wiki/office": "/certs/#office",
     "/wiki/office.md": "/certs/",
     "/vouchers/ab650beta/": "/certs/archive/vouchers/ab650beta/",
     "/azure/az-800": "/certs/archive/azure/az-800/",
@@ -112,16 +111,7 @@ export default defineConfig({
       "/certs/archive/vouchers/githubuniverse2026/",
     "/certs/vouchers/githubuniverse2026.md":
       "/certs/archive/vouchers/githubuniverse2026/",
-    "/microsoft365": "/certs/",
-    "/azure": "/certs/",
-    "/powerplatform": "/certs/",
-    "/security": "/certs/",
-    "/dynamics": "/certs/",
-    "/ai&ab/ai-900": "/certs/azure/ai-901/",
-    "/ai&ab/ai-102": "/certs/azure/ai-103/",
-    "/ai&ab/ai-103": "/certs/azure/ai-103/",
-    "/ai&ab/ai-300": "/certs/azure/ai-300/",
-    "/ai&ab/ai-901": "/certs/azure/ai-901/",
+    "/powerplatform": "/certs/#power",
     "/azure/dp-100": "/certs/azure/ai-300/",
     "/azure/ai-102": "/certs/archive/azure/ai-102/",
     "/azure/ai-900": "/certs/archive/azure/ai-900/",
@@ -138,6 +128,13 @@ export default defineConfig({
     "/azure/az-500": "/certs/archive/azure/az-500/",
     "/labs/azure/az-500": "/certs/labs/security/sc-500/",
     "/microsoft365/ms-900": "/certs/aibusiness/ab-900/",
+    // The AI exams were in one folder with the AB exams from February to April 2026.
+    "/aiab": "/certs/#aibusiness",
+    "/aiab/ai-102": "/certs/archive/azure/ai-102/",
+    "/aiab/ai-103": "/certs/azure/ai-103/",
+    "/aiab/ai-300": "/certs/azure/ai-300/",
+    "/aiab/ai-900": "/certs/archive/azure/ai-900/",
+    "/aiab/ai-901": "/certs/azure/ai-901/",
     "/aiab/ab-900/": "/certs/aibusiness/ab-900/",
     "/aiab/ab-100/": "/certs/aibusiness/ab-100/",
     "/aiab/ab-730/": "/certs/aibusiness/ab-730/",
@@ -169,6 +166,40 @@ export default defineConfig({
       "/certs/archive/labs/microsoft365/ms-102/",
     "/certs/labs/microsoft365/ms-102.md":
       "/certs/archive/labs/microsoft365/ms-102/",
+    // Pages that were removed or renamed in 2026 without a redirect. The labs of a retired exam lead to the labs of its
+    // successor, or to the exam's archived page when it has none.
+    "/labs/azure/ai-102": "/certs/labs/azure/ai-103/",
+    "/labs/azure/ai-900": "/certs/labs/azure/ai-901/",
+    "/labs/azure/az-204": "/certs/labs/azure/ai-200/",
+    "/labs/azure/dp-100": "/certs/labs/azure/ai-300/",
+    "/labs/dynamics/mb-240": "/certs/archive/dynamics/mb-240/",
+    "/labs/dynamics/mb-280": "/certs/labs/aibusiness/ab-210/",
+    "/labs/microsoft365/ms-900": "/certs/labs/aibusiness/ab-900/",
+    "/labs/power/pl-500": "/certs/archive/power/pl-500/",
+    "/labs/power/pl-600": "/certs/archive/power/pl-600/",
+    "/prepare/associate": "/certs/prepare/role-based/",
+    "/prepare/expert": "/certs/prepare/role-based/",
+    "/prepare/specialty": "/certs/prepare/role-based/",
+    "/courses/az-104course": "/certs/courses/az-104/",
+    "/wiki/courses/az-104course": "/certs/courses/az-104/",
+    "/certs/courses/az-104course": "/certs/courses/az-104/",
+    "/certs/courses/az-104course-v2": "/certs/courses/az-104/",
+    "/vouchers/partnercertweek": "/certs/vouchers/partnerweek/",
+    "/vouchers/aiskillsfest": "/certs/vouchers/",
+    "/vouchers/getfabriccertified": "/certs/vouchers/",
+    "/vouchers/ab210beta": "/certs/vouchers/",
+    "/vouchers/ab250beta": "/certs/vouchers/",
+    "/vouchers/ab410beta": "/certs/vouchers/",
+    "/vouchers/ab620beta": "/certs/vouchers/",
+    "/vouchers/ai103beta": "/certs/vouchers/",
+    "/vouchers/ai901beta": "/certs/vouchers/",
+    "/vouchers/gh600beta": "/certs/vouchers/",
+    "/vouchers/sc730beta": "/certs/vouchers/",
+    // The news were a blog of the documentation until March 2026.
+    "/blog": "/news/",
+    "/blog/githubexamsandignite": "/news/github-exams-and-ignite/",
+    "/blog/newsiteandchanges": "/news/new-site-and-changes/",
+    "/blog/newupdate": "/news/new-revamp-and-changes/",
     "/discord":
       "https://discord.com/invite/microsoft-certification-study-group-676990910176821270",
   },
