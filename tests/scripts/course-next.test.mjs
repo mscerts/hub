@@ -1199,6 +1199,31 @@ test("versionLabels: the words come from the day, with the day before for the co
     "gone",
   );
   assert.equal(labels.cardAdded, "New from December 1, 2026");
+  assert.match(
+    labels.currentLegend,
+    /^For exams taken until November 30, 2026\. Grey ends on November 30, 2026, /,
+  );
+});
+
+test("versionLabels and previousLabels: a guide that names only the month has no last day to name", () => {
+  const labels = versionLabels({
+    effective: "2027-03",
+    counts: { added: 1, reworded: 2, tasks: 12 },
+  });
+  assert.equal(labels.current, "Current, before March 2027");
+  assert.equal(labels.upcoming, "Upcoming, from March 2027");
+  assert.equal(labels.leaves, "Ends before March 2027");
+  assert.equal(labels.cardRemoved, "Ends before March 2027");
+  assert.equal(labels.cardAdded, "New from March 2027");
+  assert.match(
+    labels.currentLegend,
+    /^For exams taken before March 2027\. Grey ends before March 2027, /,
+  );
+  const past = previousLabels({ effective: "2027-03" });
+  assert.equal(past.current, "Current, from March 2027");
+  assert.equal(past.previous, "Previous, before March 2027");
+  assert.equal(past.cardRemoved, "Before March 2027");
+  assert.match(past.previousLegend, /^For exams taken before March 2027\. /);
 });
 
 test("renderCourseVersions: two slots, plain HTML headings with their own ids, and every mark in words", () => {

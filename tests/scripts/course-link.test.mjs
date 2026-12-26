@@ -61,6 +61,20 @@ test("a course page's banner says which skills the course follows, and what chan
     after:
       "This course follows the new skills. The Previous tab is the course for the skills measured until November 30, 2026.",
   });
+  // a guide that names only the month: no day, and no day before
+  assert.deepEqual(
+    courseNote(
+      { ...upcoming, effective: "2027-03" },
+      to,
+      course(2),
+      complete(3),
+    ),
+    {
+      now: "Taking the exam before March 2027? Use the Current tab. In March 2027 or later? Use the Upcoming tab.",
+      after:
+        "This course follows the new skills. The Previous tab is the course for the skills measured before March 2027.",
+    },
+  );
   // only the wording differs: one course, no tabs to choose between
   assert.deepEqual(courseNote(dated, to, course(2), complete(3), "single"), {
     now: "The course below already uses the new wording, and its modules and documentation pages are the same as before.",

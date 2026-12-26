@@ -1,6 +1,8 @@
 // The link from an exam page's study guide banner to the course page of the exam while a change is upcoming
 // (docs/course-next.md). Pure: guide-change.mjs loads the upcoming courses at build time and passes one here.
-import { dayBefore, prettyDate } from "./state.mjs";
+import { onDate, prettyDate, untilDate } from "./state.mjs";
+
+const capital = (text) => text[0].toUpperCase() + text.slice(1);
 
 /** Whether an upcoming course has nothing left to build or confirm. */
 export function upcomingCourseComplete(next) {
@@ -58,12 +60,10 @@ export function courseNote(state, to, course, next, view = "tabs") {
     return undefined;
   const upcomingReady = upcomingCourseReady(next, to);
   const updated = followed >= to.n;
-  const day = state.effective
-    ? prettyDate(state.effective)
-    : "the effective day";
-  const eve = state.effective
-    ? prettyDate(dayBefore(state.effective))
-    : "the day before";
+  const { effective } = state;
+  const day = effective ? prettyDate(effective) : "the effective day";
+  const on = effective ? onDate(effective) : "on the effective day";
+  const until = effective ? untilDate(effective) : "until the day before";
   const follows =
     view === "single"
       ? "This course follows the new skills; only the wording of some tasks changed."
@@ -71,7 +71,7 @@ export function courseNote(state, to, course, next, view = "tabs") {
   const after =
     updated || upcomingReady
       ? view === "tabs"
-        ? `${follows} The Previous tab is the course for the skills measured until ${eve}.`
+        ? `${follows} The Previous tab is the course for the skills measured ${until}.`
         : follows
       : "This course has not been updated for the new skills yet.";
   if (state.kind !== "upcoming") return { now: after, after };
@@ -80,7 +80,7 @@ export function courseNote(state, to, course, next, view = "tabs") {
     : upcomingReady
       ? view === "single"
         ? "The course below already uses the new wording, and its modules and documentation pages are the same as before."
-        : `Taking the exam before ${day}? Use the Current tab. On ${day} or later? Use the Upcoming tab.`
+        : `Taking the exam before ${day}? Use the Current tab. ${capital(on)} or later? Use the Upcoming tab.`
       : "This course follows the current skills and will be updated for the new ones.";
   return { now, after };
 }

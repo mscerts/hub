@@ -1,15 +1,18 @@
 ---
-// PROTOTYPE: banner under the exam page's tagline while a study guide change is upcoming or recent.
+// The banner under a page's tagline while a study guide change is upcoming or recent (docs/study-guide-changes.md).
 // The text is built when the site is built; the script below recomputes the day count (and hides the
 // banner once the recent window is over) in the visitor's browser, so a page that was built a day
 // ago still says the right thing.
 import {
   GUIDE_CHANGE_RECENT_DAYS,
   guideChangeSentence,
+  isMonth,
 } from "@utils/guide-change-date.mjs";
+import { prettyDate } from "@utils/guide-changes/state.mjs";
 
 interface Props {
   kind: "upcoming" | "recent";
+  /** The day the change counts from (YYYY-MM-DD), or the month (YYYY-MM) when the guide names no day. */
   effective: string;
   days?: number;
   daysAgo?: number;
@@ -46,25 +49,12 @@ const {
   courseLabel = "See the course for the upcoming skills",
 } = Astro.props;
 
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-// grey for a change a reader can ignore, amber for part of the guide, red for a rewrite
+// Grey for a change a reader can ignore, amber for part of the guide, red for a rewrite. Only colours of the theme in
+// global.css exist: it drops Tailwind's own palette (tests/scripts/theme-colors.test.mjs).
 const TONES = {
   minor: {
-    box: "border-slate-300 border-l-slate-500 bg-slate-50 text-slate-900 dark:border-slate-700 dark:border-l-slate-400 dark:bg-slate-900/50 dark:text-slate-100",
-    link: "text-slate-800 hover:text-slate-950 dark:text-slate-300 dark:hover:text-slate-100",
+    box: "border-neutral-300 border-l-neutral-500 bg-neutral-50 text-neutral-900 dark:border-neutral-700 dark:border-l-neutral-400 dark:bg-neutral-800/70 dark:text-neutral-100",
+    link: "text-neutral-800 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-neutral-100",
     name: "MINOR CHANGE",
   },
   moderate: {
@@ -83,12 +73,12 @@ const tone = (size && TONES[size]) || {
   link: "text-blue-800 hover:text-blue-950 dark:text-blue-300 dark:hover:text-blue-100",
   name: "STUDY GUIDE CHANGE",
 };
-const [y, m, d] = effective.split("-").map(Number);
-const dateLabel = `${MONTHS[m - 1]} ${d}, ${y}`;
+const dateLabel = prettyDate(effective);
+const month = isMonth(effective);
 const when = guideChangeSentence(
   kind === "upcoming"
-    ? { kind, days: days ?? 0 }
-    : { kind, daysAgo: daysAgo ?? 0 },
+    ? { kind, days: days ?? 0, month }
+    : { kind, daysAgo: daysAgo ?? 0, month },
   dateLabel,
   basis,
 );

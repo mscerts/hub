@@ -1,7 +1,12 @@
 // What a study guide history means today: which version is current, which is upcoming or previous,
 // what changed between them and what the exam page's banner should say. Pure. Runbook:
 // docs/study-guide-changes.md.
-import { guideChangeWhen } from "../guide-change-date.mjs";
+import {
+  firstDayOf,
+  guideChangeWhen,
+  isEarlier,
+  isMonth,
+} from "../guide-change-date.mjs";
 import { VERSION_TITLE_THRESHOLD, changeKind, diffVersions } from "./diff.mjs";
 
 const MONTHS = [
@@ -19,18 +24,28 @@ const MONTHS = [
   "December",
 ];
 
-/** "2026-11-16" -> "November 16, 2026". */
+/** "2026-11-16" -> "November 16, 2026"; a guide that names only the month ("2026-07") -> "July 2026". */
 export function prettyDate(iso) {
-  const [year, month, day] = iso.split("-").map(Number);
-  return `${MONTHS[month - 1]} ${day}, ${year}`;
+  const [year, month, day] = String(iso).split("-").map(Number);
+  return `${MONTHS[month - 1]}${isMonth(iso) ? "" : ` ${day},`} ${year}`;
 }
 
-/** The day before an ISO date. */
+/** The day before a date (for a month, the last day of the month before). */
 export function dayBefore(iso) {
-  return new Date(Date.parse(`${iso}T00:00:00Z`) - 86400000)
+  return new Date(Date.parse(`${firstDayOf(iso)}T00:00:00Z`) - 86400000)
     .toISOString()
     .slice(0, 10);
 }
+
+/** "on November 16, 2026", or "in July 2026" for a month. */
+export const onDate = (iso) =>
+  `${isMonth(iso) ? "in" : "on"} ${prettyDate(iso)}`;
+
+/** The time before a date, in words: "until November 15, 2026", or "before July 2026" for a month. */
+export const untilDate = (iso) =>
+  isMonth(iso)
+    ? `before ${prettyDate(iso)}`
+    : `until ${prettyDate(dayBefore(iso))}`;
 
 /** Whole days from one ISO day to another. */
 export const daysBetween = (from, to) =>
@@ -238,7 +253,8 @@ export function stepBackFrom(versions, index, mistakes = detours(versions)) {
   for (let i = index - 1; i >= 0; i--) {
     if (mistakes.has(i) || neverCounted(versions, i, mistakes)) continue;
     const before = versions[i];
-    return before.asOf !== null && (asOf === null || asOf < before.asOf)
+    return before.asOf !== null &&
+      (asOf === null || isEarlier(asOf, before.asOf))
       ? before
       : null;
   }
@@ -267,7 +283,7 @@ export function detours(versions) {
       distance(before, version) > 0;
     const later = versions
       .slice(index + 1)
-      .find((v) => v.asOf !== null && v.asOf >= before.asOf);
+      .find((v) => v.asOf !== null && !isEarlier(v.asOf, before.asOf));
     if (
       behindAnnounced ||
       (later && distance(before, later) <= distance(version, later))
@@ -475,7 +491,7 @@ export function versionState(history, now = new Date()) {
     (pair.to.asOf > pair.to.firstSeen ||
       // after a mistake the day we saw it is only the day Microsoft's page was right again
       (mistakes.has(versions.indexOf(pair.to) - 1) &&
-        pair.to.asOf > (pair.from.asOf ?? "")))
+        (!pair.from.asOf || isEarlier(pair.from.asOf, pair.to.asOf))))
   )
     effective = { date: pair.to.asOf, basis: "effective" };
   else effective = { date: pair.to.firstSeen, basis: "seen" };

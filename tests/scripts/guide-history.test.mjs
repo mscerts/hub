@@ -36,7 +36,7 @@ const record = (history, lines, today) => recordVersion(history, lines, today);
 const start = (lines, today = "2026-10-01") =>
   record(emptyHistory("DP-700"), lines, today);
 
-test("a heading's date is read as a day, and a heading without one has none", () => {
+test("a heading's date is read as a day or as a month, and a heading without one has none", () => {
   assert.equal(
     asOfOfHeading("## Skills measured as of October 14, 2026"),
     "2026-10-14",
@@ -44,6 +44,11 @@ test("a heading's date is read as a day, and a heading without one has none", ()
   assert.equal(
     asOfOfHeading("## Skills measured as of March 2, 2026"),
     "2026-03-02",
+  );
+  assert.equal(
+    asOfOfHeading("## Skills measured as of July 2026"),
+    "2026-07",
+    "GH-100, GH-200 and GH-500 name only the month",
   );
   assert.equal(asOfOfHeading("## Skills measured"), null);
   // "prior to <date>" is not an "as of" date: a prior section has none of its own.
@@ -93,12 +98,17 @@ test("a guide whose skills part is named Domains (GH-900) is recorded as its ski
     "2026-12-19",
   );
   assert.equal(event.kind, "first");
-  assert.equal(history.versions[0].asOf, null);
+  // the date is in the "Skills at a glance" heading of this guide
+  assert.equal(history.versions[0].asOf, "2026-01");
   assert.doesNotThrow(() => validateHistory(history));
-  // the same text again is nothing, and a changed task is a new version of the undated guide
+  // the same text again is nothing, other text with the same date is a correction, and another date a new version
   assert.equal(record(history, lines, "2026-12-20").event, null);
   const edited = lines.map((l) => l.replace("benefits of", "value of"));
-  assert.equal(record(history, edited, "2026-12-20").event.kind, "new");
+  assert.equal(record(history, edited, "2026-12-20").event.kind, "corrected");
+  const dated = edited.map((l) => l.replace("January 2026", "March 2027"));
+  const { history: after, event: next } = record(history, dated, "2026-12-20");
+  assert.equal(next.kind, "new");
+  assert.equal(after.versions[1].asOf, "2027-03");
   // an empty Domains section is not a guide
   assert.deepEqual(skillsSections(["## Domains"]), []);
 });

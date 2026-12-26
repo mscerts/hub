@@ -13,16 +13,18 @@ import {
 } from "./diff.mjs";
 import {
   announcedSentence,
-  dayBefore,
   detourSentence,
   detours,
   neverCounted,
+  onDate,
   prettyDate,
   stepBackFrom,
   summarise,
+  untilDate,
   versionBefore,
   versionState,
 } from "./state.mjs";
+import { isMonth } from "../guide-change-date.mjs";
 import { applyTaskReview } from "./task-review.mjs";
 import { guideChangeNoteFor, keptElsewhereFor } from "./notes.mjs";
 
@@ -708,13 +710,16 @@ function changesTab(history, st) {
   let note;
   if (pair.to === st.upcoming) {
     const until = versionLabel(st.current ?? pair.from);
+    const noDay = isMonth(effective.date)
+      ? " Microsoft names the month, not the day."
+      : "";
     note =
       change.kind === "none"
-        ? `<p><strong>A new version takes effect on ${prettyDate(effective.date)}, but its skills stay the same.</strong>${sentence(announced)} They are worded exactly as in the version ${until}, the one you are tested on until then.${sentence(mistakes)}</p>`
-        : `<p><strong>A new version takes effect on ${prettyDate(effective.date)}.</strong>${sentence(announced)} Until then the version ${until} is the one you are tested on. The changes below are from that version to the new one.${sentence(mistakes)}</p>`;
+        ? `<p><strong>A new version takes effect ${onDate(effective.date)}, but its skills stay the same.</strong>${noDay}${sentence(announced)} They are worded exactly as in the version ${until}, the one you are tested on until then.${sentence(mistakes)}</p>`
+        : `<p><strong>A new version takes effect ${onDate(effective.date)}.</strong>${noDay}${sentence(announced)} Until then the version ${until} is the one you are tested on. The changes below are from that version to the new one.${sentence(mistakes)}</p>`;
   } else if (pair.fromSource === "onPage") {
     note = effective
-      ? `<p><strong>Microsoft's page itself lists the version before this one.</strong> The change took effect on ${prettyDate(effective.date)}, which is before we started recording. The differences are below for reference.</p>`
+      ? `<p><strong>Microsoft's page itself lists the version before this one.</strong> The change took effect ${onDate(effective.date)}, which is before we started recording. The differences are below for reference.</p>`
       : "<p><strong>Microsoft's page itself lists the version before this one</strong>, but states no date for the change. The differences are below for reference.</p>";
   } else if (
     effective.basis === "seen" &&
@@ -729,7 +734,7 @@ function changesTab(history, st) {
   } else if (effective.basis === "seen") {
     note = `<p><strong>We saw the study guide change on ${prettyDate(effective.date)}.</strong>${also}${pair.to.asOf ? "" : " Microsoft states no effective date for the new version, and it is already on Microsoft's page."}</p>`;
   } else {
-    note = `<p><strong>The new version took effect on ${prettyDate(effective.date)}.</strong>${also}</p>`;
+    note = `<p><strong>The new version took effect ${onDate(effective.date)}.</strong>${also}</p>`;
   }
   if (change.kind === "none" && st.announced?.change === "withdrawn")
     note = `<p><strong>${announced}</strong> We saw it on ${prettyDate(pair.to.firstSeen)}. The skills measured are the same as before the announcement.</p>`;
@@ -1187,7 +1192,7 @@ export function buildChangePage(
 
   if (st.current) {
     const until = st.upcoming
-      ? `Applies to exams taken until ${prettyDate(dayBefore(st.upcoming.asOf))}.`
+      ? `Applies to exams taken ${untilDate(st.upcoming.asOf)}.`
       : st.current.asOf
         ? `Microsoft's page labels this version "as of ${prettyDate(st.current.asOf)}".`
         : `The version we first saw on ${prettyDate(st.current.firstSeen)}. Microsoft states no effective date for it.`;

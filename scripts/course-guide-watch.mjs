@@ -54,6 +54,8 @@ import { pathToFileURL } from "node:url";
 import {
   STEP_BACK_DAYS,
   daysBetween,
+  onDate,
+  prettyDate,
   stepBackFrom,
   versionState,
 } from "../src/utils/guide-changes/state.mjs";
@@ -79,25 +81,8 @@ export const MAX_NEW_ISSUES = 5;
 /** How many tasks of one kind an issue lists before it says "and N more". */
 const LIST_LIMIT = 40;
 
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-/** 2026-10-30 as "October 30, 2026", the way the rest of the repository writes a day. */
-export function prettyDay(iso) {
-  const [y, m, d] = String(iso).split("-").map(Number);
-  return `${MONTHS[m - 1]} ${d}, ${y}`;
-}
+/** 2026-10-30 as "October 30, 2026" and 2026-07 as "July 2026", the way the rest of the repository writes a date. */
+export const prettyDay = prettyDate;
 
 /** A version of a guide (a history version, or the tracker's stored text) as { n, asOf, firstSeen, guide }. */
 function readVersion(version) {
@@ -389,7 +374,7 @@ export function whenSentence(result) {
   if (result.status === "leftover")
     return "The course in force has the skills of the newest version, so the upcoming course is left over.";
   if (result.status === "upcoming")
-    return `The new skills are measured from **${prettyDay(e.day)}**. They are not in effect yet: until that day the exam measures the skills of the version before.`;
+    return `The new skills are measured from **${prettyDay(e.day)}**. They are not in effect yet: until then the exam measures the skills of the version before.`;
   if (!e) return "The new skills are **in effect now**.";
   return e.basis === "stated"
     ? `The new skills are **in effect since ${prettyDay(e.day)}**.`
@@ -729,7 +714,7 @@ const STATUS_TEXT = {
 /** One line of the run's report for a course. */
 export function describe(result) {
   const when = ["upcoming", "next-ready"].includes(result.status)
-    ? ` on ${prettyDay(result.effective.day)}`
+    ? ` ${onDate(result.effective.day)}`
     : ["changed", "promote"].includes(result.status) && result.effective
       ? ` (${result.effective.basis === "stated" ? "in effect since" : "first seen on"} ${prettyDay(result.effective.day)})`
       : result.status === "waiting"

@@ -40,7 +40,7 @@ The parser anchors on the "Skills at a glance" list, which names every domain an
 - **Bullets directly under a domain**: collected in an implicit group named after the domain.
 - **No glance list**: the headings that carry a weight are the domains.
 
-Each task has a `key` (`domain/group/task` in slug form, unique in the guide) for later comparison. `asOf` is `{ text, iso }` (`iso` is `YYYY-MM-DD`, `YYYY-MM` for a month-only date such as GH-900's, or null). Thirteen guides state no date (beta or very new exams).
+Each task has a `key` (`domain/group/task` in slug form, unique in the guide) for later comparison. `asOf` is `{ text, iso }` (`iso` is `YYYY-MM-DD`, `YYYY-MM` for a month-only date such as GH-900's, or null), read by `scripts/lib/guide-date.mjs` like the date of a recorded version. Thirteen guides state no date (beta or very new exams).
 
 `diffTrees(guideTree, courseTree)` compares two trees by title, level by level (whitespace, quote and dash variants are ignored, case is not), so one inserted task is one difference, not a cascade: `missing-*`, `extra-*` and `reordered-*`. `treeFromCourseMdx` reads a course page written with `##` domain (weight in the title), `###` group and `####` task headings, which is what `--check` uses.
 

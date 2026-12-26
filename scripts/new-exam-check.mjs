@@ -353,7 +353,11 @@ import {
   writeOutput,
 } from "./lib/actions.mjs";
 import { AREA_BY_PREFIX, UNCOVERED_CODES } from "./lib/areas.mjs";
-import { readHistory, recordGuides } from "./lib/guide-history.mjs";
+import {
+  readHistory,
+  recordGuides,
+  unreadDateOf,
+} from "./lib/guide-history.mjs";
 import { readSkillsOutline, skillsOutlineLink } from "./lib/skills-outline.mjs";
 import { listOpenIssues, makeGh, readIssueBody } from "./lib/gh.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
@@ -2957,6 +2961,22 @@ export function guideStepNote(history, today) {
     `**Microsoft's page has the newer study guide again.** From ${prettyDate(period.from)} it showed an older one by mistake, and the ` +
     `lines below are compared with that one. Compared with the version before it (${dated(before)}): ` +
     `${kind === "none" ? "the skills are the same, so there is nothing to do." : summarise(diff, kind)}`
+  );
+}
+
+/**
+ * The warning for a guide whose new version names a year in a form the hub cannot read as a date, for the issue.
+ * Without a date the site takes the new skills for ones in effect, also when Microsoft published them ahead.
+ */
+export function guideDateNote(history, today) {
+  const version = history.versions.at(-1);
+  const heading = version?.firstSeen === today ? unreadDateOf(version) : null;
+  if (!heading) return "";
+  return (
+    `**The date of the new skills could not be read.** The guide says "${safeText(heading)}", so the site shows them as in effect ` +
+    "already, even if Microsoft published them ahead. Teach `scripts/lib/guide-date.mjs` this form (with a test), then run " +
+    "`node scripts/study-guide-history-redate.mjs --write`, which corrects the recorded date " +
+    '(`docs/study-guide-changes.md`, "The date of a version").'
   );
 }
 
@@ -5824,6 +5844,15 @@ async function main(cfg) {
       console.log(
         `Study guide history: ${recorded.map((e) => `${e.code} (${e.kind})`).join(", ")}.`,
       );
+    // a guide's first version is no change, so no issue tells about a date that cannot be read
+    for (const { code, kind } of recorded) {
+      const [version] = readHistory(cfg.guideHistoryDir, code).versions;
+      const heading = kind === "first" ? unreadDateOf(version) : null;
+      if (heading)
+        warnLoud(
+          `the date of the skills measured of ${code} could not be read ("${heading}"); see "The date of a version" in docs/study-guide-changes.md.`,
+        );
+    }
   }
 
   // The report needs to know whether the status is known and where the exam was
@@ -5838,13 +5867,13 @@ async function main(cfg) {
   });
   const alertedCerts = alerting.certs.map((slug) => nextCerts.get(slug));
   // A silent run, a skipped check and a tripped failsafe have no changes.
-  const alertedGuides = (guideRun ? guideRun.changes : []).map((guide) => ({
-    ...guide,
-    note: guideStepNote(
-      readHistory(cfg.guideHistoryDir, guide.code),
-      cfg.today,
-    ),
-  }));
+  const alertedGuides = (guideRun ? guideRun.changes : []).map((guide) => {
+    const history = readHistory(cfg.guideHistoryDir, guide.code);
+    const notes = [guideDateNote, guideStepNote].map((note) =>
+      note(history, cfg.today),
+    );
+    return { ...guide, note: notes.filter(Boolean).join("\n\n") };
+  });
   const changesFound =
     alertedExams.length > 0 ||
     alertedCerts.length > 0 ||

@@ -35,9 +35,11 @@ import {
   daysBetween,
   dayBefore,
   firstRecorded,
+  onDate,
   prettyDate,
   shortLabels,
   summarise,
+  untilDate,
   versionState,
 } from "../../src/utils/guide-changes/state.mjs";
 import { keptElsewhere } from "../../src/utils/guide-changes/notes.mjs";
@@ -257,7 +259,13 @@ test("a guide that cannot be read falls back to a line comparison", () => {
 
 test("small date helpers", () => {
   assert.equal(prettyDate("2026-03-02"), "March 2, 2026");
+  assert.equal(prettyDate("2026-07"), "July 2026");
   assert.equal(dayBefore("2026-03-01"), "2026-02-28");
+  assert.equal(dayBefore("2026-03"), "2026-02-28");
+  assert.equal(onDate("2026-03-02"), "on March 2, 2026");
+  assert.equal(onDate("2026-03"), "in March 2026");
+  assert.equal(untilDate("2026-03-02"), "until March 1, 2026");
+  assert.equal(untilDate("2026-03"), "before March 2026");
   assert.equal(daysBetween("2026-10-01", "2026-10-31"), 30);
   assert.deepEqual(
     shortLabels([
@@ -427,6 +435,92 @@ test("once the date has come the new version is current, the old one previous", 
     { kind: state.banner.kind, daysAgo: state.banner.daysAgo },
     { kind: "recent", daysAgo: 4 },
   );
+});
+
+// The guides of GH-100, GH-200, GH-500 and GH-900 name only the month
+const MONTH_AHEAD = () =>
+  historyOf(
+    ["2026-07", domains(), "2026-10-15"],
+    ["2027-03", TOPICS(), "2026-12-20"],
+  );
+
+test("a guide that names only the month: the new version is upcoming until the 1st, and no day is invented", () => {
+  const history = MONTH_AHEAD();
+  for (const day of ["2026-12-26", "2027-02-28"]) {
+    const state = versionState(history, at(day));
+    assert.equal(state.upcoming.n, 2, day);
+    assert.equal(state.current.n, 1, day);
+    assert.equal(state.banner.kind, "upcoming", day);
+    assert.equal(state.banner.effective, "2027-03", day);
+  }
+  const from = versionState(history, at("2027-03-01"));
+  assert.equal(from.upcoming, null);
+  assert.equal(from.current.n, 2);
+  assert.equal(from.banner.kind, "recent");
+  assert.equal(from.banner.basis, "effective");
+  assert.equal(versionState(history, at("2027-03-31")).banner, null);
+});
+
+test("the change page of a guide that names only the month says so, and which tab is whose", () => {
+  const history = MONTH_AHEAD();
+  const page = buildChangePage(history, { now: at("2026-12-26") });
+  assert.match(
+    plain(tab(page, "Changes").note),
+    /A new version takes effect in March 2027\. Microsoft names the month, not the day\. Until then the version of July 2026 is the one you are tested on\./,
+  );
+  assert.match(
+    plain(tab(page, "Current").html),
+    /^ ?Applies to exams taken before March 2027\./,
+  );
+  assert.match(
+    plain(tab(page, "Upcoming").html),
+    /^ ?Applies to exams taken from March 2027\. First seen on December 20, 2026\./,
+  );
+  const log = plain(tab(page, "History").html);
+  assert.match(
+    log,
+    /first version recorded \(skills measured as of July 2026\)/,
+  );
+  assert.match(log, /new version published, effective March 2027\./);
+  const after = buildChangePage(history, { now: at("2027-03-05") });
+  assert.match(
+    plain(tab(after, "Changes").note),
+    /The new version took effect in March 2027\./,
+  );
+  assert.match(
+    plain(tab(after, "Current").html),
+    /^ ?Microsoft's page labels this version "as of March 2027"\./,
+  );
+  assert.match(plain(tab(after, "Previous").html), /^ ?Dated July 2026\. /);
+  // weights: the column of the table names the month too
+  const weights = buildChangePage(
+    historyOf(
+      ["2026-07", domains(), "2026-10-15"],
+      ["2027-03", REWEIGHED(), "2026-12-20"],
+    ),
+    { now: at("2026-12-26") },
+  );
+  assert.match(plain(tab(weights, "Changes").html), /From Mar 2027/);
+});
+
+test("a day in the month that the version before names is no step back", () => {
+  const history = historyOf(
+    ["2026-07", domains(), "2026-10-15"],
+    ["2026-07-20", TOPICS(), "2026-12-20"],
+  );
+  const state = versionState(history, at("2026-12-26"));
+  assert.equal(state.change.regressed, false);
+  assert.equal(state.banner.kind, "recent");
+  // an earlier month is one
+  const back = versionState(
+    historyOf(
+      ["2026-07", domains(), "2026-10-15"],
+      ["2026-06", TOPICS(), "2026-12-20"],
+    ),
+    at("2026-12-26"),
+  );
+  assert.equal(back.change.regressed, true);
+  assert.equal(back.banner, null);
 });
 
 // Microsoft announced TOPICS for January 11, 2027 and changed the page again before that day came
