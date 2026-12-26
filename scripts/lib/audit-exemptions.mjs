@@ -37,6 +37,18 @@ export const EXEMPT = Object.freeze({
       "the course repository's labs are the Learn exercise units that wrap them, already on the Microsoft Learn tab (checked 2026-10-16)",
     "AI-901":
       "the labs of mslearn-ai-fundamentals and mslearn-ai-concepts are the Learn exercise units that wrap them (each unit opens the lab through a go.microsoft.com link), all on the Microsoft Learn tab; the GitHub cards were replaced by them on 2026-10-21 (AGENTS.md, Lab Page Workflow)",
+    "AB-730":
+      "the four labs of AB-730-AI-business-professional are the Learn exercise units that open them, already on the Microsoft Learn tab (checked 2026-12-26)",
+    "AI-200":
+      "the labs of mslearn-azure-ai that fit the exam are the Learn exercise units that open them, already on the Microsoft Learn tab (checked 2026-12-26)",
+    "DP-420":
+      "all 89 labs of dp-420-cosmos-db-dev are opened by the Learn exercise units on the Microsoft Learn tab, the setup pages too (checked 2026-12-26)",
+    "DP-800":
+      "the eleven labs of mslearn-sql-developer are the Learn exercise units that open them, already on the Microsoft Learn tab (checked 2026-12-26)",
+    "DP-900":
+      "the six labs of DP-900T00A-Azure-Data-Fundamentals are the Learn exercise units that open them, already on the Microsoft Learn tab (checked 2026-12-26)",
+    "PL-300":
+      "the labs of PL-300-Microsoft-Power-BI-Data-Analyst are the Learn exercise units that open them, already on the Microsoft Learn tab; its instructor demos (Instructions/Demos) are not on Learn and are not listed, like those of AZ-700 (checked 2026-12-26)",
     "MO-110":
       "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
     "MO-111":
