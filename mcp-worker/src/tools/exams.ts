@@ -1,4 +1,5 @@
 import type { RegisteredTool, ToolResult } from "../protocol.ts";
+import { MAX_RESULTS, examSearch } from "../search.ts";
 import type { ContentBundle, DocPage } from "../types.ts";
 
 const EXAM_CATEGORIES = [
@@ -45,6 +46,7 @@ function summary(d: DocPage) {
     slug: d.slug,
     title: d.title,
     ...(d.examName ? { examName: d.examName } : {}),
+    ...(d.certification ? { certification: d.certification } : {}),
     description: d.description,
     category: d.category,
     ...lifecycle(d),
@@ -70,6 +72,9 @@ function notFound(msg: string): ToolResult {
 }
 
 export function examTools(bundle: ContentBundle): RegisteredTool[] {
+  const search = examSearch(
+    bundle.docs.filter((d: DocPage) => isExamCategory(d.category)),
+  );
   return [
     // ── msfthub_list_exams ───────────────────────────────────────────────────
     {
@@ -148,6 +153,7 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
           slug: doc.slug,
           title: doc.title,
           ...(doc.examName ? { examName: doc.examName } : {}),
+          ...(doc.certification ? { certification: doc.certification } : {}),
           description: doc.description,
           category: doc.category,
           ...lifecycle(doc),
@@ -163,8 +169,9 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
       definition: {
         name: "msfthub_search_exams",
         description:
-          "Search Microsoft certification exam pages by keyword. " +
-          "Searches exam codes, official exam names, titles, and descriptions. " +
+          "Search Microsoft certification exam pages by keywords, in any order: products, roles, topics or exam codes. " +
+          "Searches the exam codes, official exam names, certification names, descriptions and the titles of the study resources. " +
+          `Returns up to ${MAX_RESULTS} exams, the best match first; msfthub_list_exams has all of them. ` +
           LIFECYCLE_HELP,
         inputSchema: {
           type: "object",
@@ -172,24 +179,19 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
             query: {
               type: "string",
               description:
-                "Keywords, e.g. 'Azure fundamentals', 'identity security'",
+                "Keywords, e.g. 'Azure fundamentals', 'identity security', 'Teams administrator', 'SC-200'",
             },
           },
           required: ["query"],
         },
       },
       handler({ query }) {
-        const lower = String(query).trim().toLowerCase();
-        const matches = bundle.docs
-          .filter((d: DocPage) => isExamCategory(d.category))
-          .filter(
-            (d: DocPage) =>
-              d.title.toLowerCase().includes(lower) ||
-              (d.examName ?? "").toLowerCase().includes(lower) ||
-              (d.description ?? "").toLowerCase().includes(lower) ||
-              d.slug.toLowerCase().includes(lower),
-          )
-          .map(summary);
+        const words = String(query ?? "").trim();
+        if (!words)
+          return notFound(
+            "Give at least one keyword or an exam code. msfthub_list_exams lists every exam.",
+          );
+        const matches = search(words).map(summary);
         return json(matches);
       },
     },
