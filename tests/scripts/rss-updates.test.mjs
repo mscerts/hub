@@ -352,6 +352,33 @@ test("guideChangeEvents: a change whose day Microsoft moved says so, and one it 
   assert.equal(events[1].link, "/certs/changelog/dp-750/");
 });
 
+test("guideChangeEvents: a guide that names only the month is announced for the month, and dated its 1st once it counts", () => {
+  const states = (kind) => ({
+    state: { kind, effective: "2027-03", summary: "One skill was added." },
+    firstSeen: "2026-12-20",
+  });
+  const events = (kind, now) =>
+    guideChangeEvents({
+      guideChange: () => states(kind),
+      docsIds: ["github/gh-100"],
+      now: new Date(now),
+    }).map((e) => [e.guid, e.title, e.pubDate.toISOString().slice(0, 10)]);
+  assert.deepEqual(events("upcoming", "2026-12-26T12:00:00Z"), [
+    [
+      "urn:msfthub:event:guide-preview:gh-100:2027-03",
+      "Exam GH-100 study guide changes in March 2027",
+      "2026-12-20",
+    ],
+  ]);
+  assert.deepEqual(events("recent", "2027-03-05T12:00:00Z"), [
+    [
+      "urn:msfthub:event:guide-change:gh-100:2027-03",
+      "Study guide changes for Exam GH-100",
+      "2027-03-01",
+    ],
+  ]);
+});
+
 test("guideChangeEvents: an upcoming change, a summary-less state and non-exam ids are skipped", () => {
   const events = guideChangeEvents({
     guideChange: (code) => {

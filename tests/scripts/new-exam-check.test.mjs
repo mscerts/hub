@@ -72,6 +72,7 @@ import {
   syncDriftFailureIssue,
   syncDriftIssue,
   trackerContent,
+  guideDateNote,
   guideStepNote,
 } from "../../scripts/new-exam-check.mjs";
 import { AREA_BY_PREFIX as SHARED_AREA_BY_PREFIX } from "../../scripts/lib/areas.mjs";
@@ -10241,6 +10242,74 @@ test("the note on a changed guide says when the announced change stands, and is 
   assert.equal(guideStepNote({ versions: [] }, "2026-12-21"), "");
   const usual = { versions: history.versions.slice(0, 2) };
   assert.equal(guideStepNote(usual, "2026-12-11"), "");
+});
+
+test("a changed guide whose date cannot be read says so in the issue, and one that names a month has a date", async () => {
+  const { world, learn, box } = await guideBaselined({});
+  const versions = async (code) =>
+    JSON.parse(
+      await readFile(
+        join(box.dir, "study-guide-history", `${code}.json`),
+        "utf8",
+      ),
+    ).versions;
+  try {
+    const changedOn = (code, day, heading, bullet) =>
+      Object.assign(world.guides[code], {
+        lastmod: day,
+        updatedAt: `${day}T10:00:00Z`,
+        heading,
+        groups: [
+          { title: "Group A (20–25%)", bullets: ["Do A1", "Do A2", bullet] },
+          { title: "Group B (30–35%)", bullets: ["Do B1", "Do B2"] },
+        ],
+      });
+    changedOn("AZ-901", "2026-10-12", "Skills measured as of Q1 2027", "Do C1");
+    changedOn(
+      "AZ-902",
+      "2026-10-12",
+      "Skills measured as of March 2027",
+      "Do C2",
+    );
+    const run = await runMonitor(box, learn, { TODAY: "2026-10-12" });
+    assert.equal(run.code, 0, run.stderr);
+    const report = await readFile(box.report, "utf8");
+    assert.match(
+      report,
+      /#### AZ-901[^\n]*\n\n\*\*The date of the new skills could not be read\.\*\* The guide says "Skills measured as of Q1 2027", so the site shows them as in effect already/,
+    );
+    assert.match(report, /study-guide-history-redate\.mjs --write/);
+    assert.equal(report.match(/could not be read\.\*\*/g).length, 1);
+    assert.equal((await versions("AZ-901")).at(-1).asOf, null);
+    assert.equal((await versions("AZ-902")).at(-1).asOf, "2027-03");
+  } finally {
+    await learn.close();
+  }
+});
+
+test("the note about an unreadable date is for the version first seen today, and never for a guide without a date", () => {
+  const history = (heading, asOf = null) => ({
+    versions: [
+      {
+        n: 1,
+        asOf,
+        firstSeen: "2026-12-20",
+        lines: [heading, "### Skills at a glance", "- Group A (50–55%)"],
+      },
+    ],
+  });
+  const unread = history("## Skills measured as of Q1 2027");
+  assert.match(guideDateNote(unread, "2026-12-20"), /as of Q1 2027/);
+  assert.equal(guideDateNote(unread, "2026-12-21"), "");
+  assert.equal(guideDateNote(history("## Skills measured"), "2026-12-20"), "");
+  assert.equal(
+    guideDateNote(
+      history("## Skills measured as of March 2027", "2027-03"),
+      "2026-12-20",
+    ),
+    "",
+  );
+  assert.equal(guideDateNote({ versions: [] }, "2026-12-20"), "");
 });
 
 test("a MOS exam page's skills outline is read like a study guide: recorded silently, then reported when it changes", async () => {

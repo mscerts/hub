@@ -5,6 +5,7 @@
 // directly (tests/scripts/cert-poster-plan.test.mjs).
 
 import { FOLD_LEVEL } from "./cert-roadmap-nav.mjs";
+import { firstDayOf, isMonth } from "./guide-change-date.mjs";
 
 /**
  * @typedef {object} PlanCert one certification of the poster, as the page knows it
@@ -1146,18 +1147,20 @@ export function roundedPath(points, radius = ROUTE.RADIUS) {
  * @property {string} [replacement] the code of the exam that replaces it
  * @property {string} [betaStart] YYYY-MM-DD, for a beta exam
  * @property {"upcoming" | "recent"} [guideChange] a study guide change, and its day
- * @property {string} [guideChangeDate]
+ * @property {string} [guideChangeDate] YYYY-MM-DD, or YYYY-MM when the guide names only the month
  * @property {string} [guideChangeHref]
  */
 
 const DAY = 86_400_000;
-const prettyDate = (iso) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
+/** "January 19, 2027", or "March 2027" for a date that is only a month. */
+export const prettyDate = (iso) =>
+  new Date(`${firstDayOf(iso)}T00:00:00Z`).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
-    day: "numeric",
+    ...(isMonth(iso) ? {} : { day: "numeric" }),
     timeZone: "UTC",
   });
+const onDate = (iso) => `${isMonth(iso) ? "in" : "on"} ${prettyDate(iso)}`;
 
 /**
  * Whether an exam's last day is over, in UTC: the cut-off of RetirementBanner.astro and of the Retiring Exam
@@ -1208,8 +1211,8 @@ export function examBadges(info, today) {
       kind: "change",
       text:
         info.guideChange === "upcoming"
-          ? `Study guide changes${info.guideChangeDate ? ` on ${prettyDate(info.guideChangeDate)}` : " soon"}`
-          : `Study guide changed${info.guideChangeDate ? ` on ${prettyDate(info.guideChangeDate)}` : ""}`,
+          ? `Study guide changes ${info.guideChangeDate ? onDate(info.guideChangeDate) : "soon"}`
+          : `Study guide changed${info.guideChangeDate ? ` ${onDate(info.guideChangeDate)}` : ""}`,
       ...(info.guideChangeHref ? { href: info.guideChangeHref } : {}),
     });
   return badges;

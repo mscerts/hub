@@ -166,6 +166,8 @@ test("guideVersionProblem: the shape, and the history when it is given", () => {
   assert.equal(guideVersionProblem(undefined), null);
   assert.equal(guideVersionProblem(ref), null);
   assert.equal(guideVersionProblem({ ...ref, asOf: null }), null);
+  assert.equal(guideVersionProblem({ ...ref, asOf: "2027-03" }), null);
+  assert.match(guideVersionProblem({ ...ref, asOf: "2027-13" }), /YYYY-MM/);
   for (const bad of [
     null,
     [],

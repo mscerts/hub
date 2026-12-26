@@ -18,7 +18,7 @@ A new "skills measured as of" date, new domain weights, a changed audience profi
 
 ## Which version a course is compared with
 
-A history file holds every version of a guide with the day it says its skills are measured from (`asOf`) and the day the hub first saw it (`firstSeen`). On the day of the run:
+A history file holds every version of a guide with the day it says its skills are measured from (`asOf`, a month for a guide that names no day: it counts from the 1st) and the day the hub first saw it (`firstSeen`). On the day of the run:
 
 | The history has | The course is compared with | Status |
 | --- | --- | --- |

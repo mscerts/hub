@@ -110,10 +110,7 @@
       "url": "https://learn.microsoft.com/credentials/certifications/deals",
       "kind": "html",
       "label": "Offers (Exam Replay)",
-      "alsoFeeds": [
-        "src/content/docs/vouchers/mindhubreplayvoucherbundles.mdx"
-      ],
-      "note": "Not linked from the hub; it is Microsoft's own description of the Exam Replay offer that the MindHub replay voucher page is about (checked 2026-10-14)."
+      "note": "The MindHub replay voucher page takes the conditions from it: both attempts within 12 months of the purchase, and the retake can only be booked after a failed first attempt (checked 2026-12-25)."
     },
     {
       "url": "https://learn.microsoft.com/credentials/certifications/renew-your-microsoft-certification",
@@ -227,7 +224,15 @@
       "kind": "html",
       "label": "Microsoft Titan Skilling Academy (journey overview)",
       "root": "body",
-      "note": "The partner guide quotes the task and hour counts of each journey. This overview lists nine of the fourteen with those counts (journeys 13, 14, 15, 16, 35, 36, 40, 41 and 46, checked 2026-11-26; journey 16 was removed from LevelUp on 2026-11-19 and is listed again), so a change to one of them is caught here; the other five have their own entries below."
+      "note": "The partner guide quotes the task and hour counts of each journey. This overview lists eight of the fourteen with those counts (journeys 13, 14, 15, 16, 36, 40, 41 and 46, checked 2026-12-25; journey 16 was removed from LevelUp on 2026-11-19 and is listed again), so a change to one of them is caught here; the other six have their own entries below. For the Frontier Transformation Engineer journey (35) the overview still shows old numbers (22 tasks, 99 hours), so its own page counts."
+    },
+    {
+      "url": "https://skillupwithlevelup.com/frontier",
+      "kind": "html",
+      "label": "Titan journey: Frontier Transformation Engineer",
+      "root": "body",
+      "aliases": ["https://skillupwithlevelup.com/journeys/35"],
+      "note": "The partner guide takes the number of courses and hours from the top of this page (11 courses, about 86 hours, checked 2026-12-25). The old address of the journey (35) leads here."
     },
     {
       "url": "https://skillupwithlevelup.com/journeys/47",
@@ -277,7 +282,7 @@
       "label": "MindHub Exam Replay",
       "root": "body",
       "aliases": ["https://tatrck.com/h/0Hu30_OD0tBE"],
-      "note": "The hub links this page through a tracking redirect (the alias); the monitor only ever reads the direct address."
+      "note": "The hub links this page through a tracking redirect (the alias); the monitor only ever reads the direct address. The voucher page takes from its FAQ that the bundles are not valid for beta exams and Microsoft Office Specialist exams (checked 2026-12-25)."
     },
     {
       "url": "https://azure.microsoft.com/free/students",

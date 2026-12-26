@@ -9,6 +9,8 @@
 // `lastUpdated`); nothing here invents a date or publishes one from the
 // future. GUIDs are stable per event (type + code + day), never per build.
 import { isExamStatusVisible } from "../data_files/exam-status.mjs";
+import { firstDayOf } from "./guide-change-date.mjs";
+import { onDate, prettyDate } from "./guide-changes/state.mjs";
 
 export function escapeXml(value) {
   return String(value)
@@ -31,27 +33,6 @@ export function isoDay(iso) {
 /** UTC midnight of a Date. */
 const utcMidnight = (date) =>
   Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
-/** "2026-11-30" -> "November 30, 2026" (the date wording the site uses elsewhere). */
-const prettyDate = (iso) => {
-  const [year, month, day] = iso.split("-").map(Number);
-  return `${MONTHS[month - 1]} ${day}, ${year}`;
-};
 
 /** A real date at UTC midnight from a Date or a YYYY-MM-DD string, else null. */
 const asUtcDay = (value) => {
@@ -241,7 +222,7 @@ export function guideChangeEvents({ guideChange, docsIds, now = new Date() }) {
       const guid = eventGuid("guide-withdrawn", code, withdrawn.asOf);
       events.set(guid, {
         guid,
-        title: `Exam ${code} study guide does not change on ${prettyDate(withdrawn.asOf)}`,
+        title: `Exam ${code} study guide does not change ${onDate(withdrawn.asOf)}`,
         link: `/certs/changelog/${code.toLowerCase()}/`,
         pubDate: new Date(goneOn),
         description:
@@ -249,7 +230,9 @@ export function guideChangeEvents({ guideChange, docsIds, now = new Date() }) {
         category: "Study guides",
       });
     }
-    const effective = isoDay(state?.effective);
+    const effective = state?.effective
+      ? isoDay(firstDayOf(state.effective))
+      : null;
     const seen = isoDay(firstSeen);
     if (
       state?.kind === "upcoming" &&
@@ -261,7 +244,7 @@ export function guideChangeEvents({ guideChange, docsIds, now = new Date() }) {
       const guid = eventGuid("guide-preview", code, state.effective);
       events.set(guid, {
         guid,
-        title: `Exam ${code} study guide changes on ${prettyDate(state.effective)}`,
+        title: `Exam ${code} study guide changes ${onDate(state.effective)}`,
         link: `/certs/changelog/${code.toLowerCase()}/`,
         pubDate: new Date(seen),
         description: [state.dateNote, state.summary].filter(Boolean).join(" "),

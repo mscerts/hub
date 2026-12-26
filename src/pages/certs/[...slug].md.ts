@@ -10,15 +10,16 @@ export async function getStaticPaths() {
     .filter((entry) => entry.id !== "wiki" && (isDev || entry.data.draft !== true))
     .map((entry) => ({
       params: { slug: entry.id.toLowerCase() },
-      props: { entry },
+      props: { entry, docs },
     }));
 }
 
 export const GET: APIRoute = async ({ props }) => {
-  return new Response(await serializeEntry(props.entry), {
+  return new Response(await serializeEntry(props.entry, props.docs), {
+    // for `pnpm dev`; the live site takes its headers from public/_headers
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
-      "X-Robots-Tag": "noindex, nofollow",
+      "X-Robots-Tag": "noindex",
     },
   });
 };

@@ -13,6 +13,8 @@
 // Pure: the caller passes the data in, so the tests can build a map from
 // fixtures and the site from its collections.
 
+import { lastDayOver, prettyDate } from "./cert-poster-plan.mjs";
+
 /**
  * @typedef {object} MapExam
  * @property {string} code
@@ -1040,4 +1042,97 @@ export function buildPoster(certifications, overlay = {}) {
     span: columns.filter((column) => column.group === group.id).length,
   })).filter((group) => group.span > 0);
   return { groups, columns, rows, cells, bridges, problems };
+}
+
+/**
+ * The poster as a list, column by column and row by row: what the page shows on a phone in place of the poster. A
+ * certification across the line between two columns is listed under both.
+ * @param {ReturnType<typeof buildPoster>} poster
+ */
+export function posterList(poster) {
+  return poster.columns
+    .map((column) => ({
+      column,
+      rows: poster.rows
+        .map((row) => ({
+          row,
+          certs: [
+            ...(poster.cells[`${row.id}|${column.id}`] ?? []).flat(),
+            ...poster.bridges
+              .filter(
+                (bridge) =>
+                  bridge.row === row.id &&
+                  (bridge.left === column.id || bridge.right === column.id),
+              )
+              .flatMap((bridge) => bridge.certs),
+          ],
+        }))
+        .filter((entry) => entry.certs.length > 0),
+    }))
+    .filter((entry) => entry.rows.length > 0);
+}
+
+/**
+ * The poster as one nested list for the Markdown copy of the page: the page's list, with the exams of each
+ * certification and what it needs, and the exams that are on no certification yet. The page shows a retired
+ * certification only on request, so it is left out; a retiring one says when.
+ * @param {{ certifications: MapCertification[], unplaced?: UnplacedExam[] }} map buildCertPoster
+ * @param {object} [overlay] certPosterOverlay
+ * @param {string} [today] YYYY-MM-DD
+ * @returns {import("./cert-roadmap.mjs").OutlineItem[]}
+ */
+export function posterOutline(
+  { certifications, unplaced = [] },
+  overlay = {},
+  today,
+) {
+  const bySlug = new Map(certifications.map((cert) => [cert.slug, cert]));
+  const examLine = (exam) => {
+    const note = exam.retirementDate
+      ? `${lastDayOver(exam.retirementDate, today) ? "retired" : "retires"} ${prettyDate(exam.retirementDate)}${exam.replacementCode ? `, replaced by ${exam.replacementCode}` : ""}`
+      : exam.status?.toLowerCase();
+    return {
+      text: `${exam.code}${exam.name ? `: ${exam.name}` : ""}${note ? ` (${note})` : ""}`,
+      href: exam.href,
+    };
+  };
+  const prerequisite = (cert) => {
+    const all = cert.prerequisiteCertifications ?? [];
+    const names = all.length
+      ? all.map((slug) => bySlug.get(slug)?.name ?? slug)
+      : cert.prerequisites.map((item) => {
+          const name = bySlug.get(item.certifications[0])?.name;
+          const code = `${item.code}${item.archived ? ", retired" : ""}`;
+          return name ? `${name} (${code})` : code;
+        });
+    if (names.length === 0) return [];
+    const which =
+      names.length === 1
+        ? "this certification"
+        : `${all.length ? "all" : "at least one"} of these certifications`;
+    return [
+      { text: `Prerequisite: ${which}, still active: ${names.join(", ")}` },
+    ];
+  };
+  const live = certifications.filter((cert) => !cert.retired);
+  return [
+    ...posterList(buildPoster(live, overlay)).map(({ column, rows }) => ({
+      text: column.name,
+      children: rows.map(({ row, certs }) => ({
+        text: row.name,
+        children: certs.map((cert) => ({
+          text: cert.name,
+          children: [...cert.exams.map(examLine), ...prerequisite(cert)],
+        })),
+      })),
+    })),
+    ...(unplaced.length > 0
+      ? [
+          {
+            text: "Exams not on a certification yet",
+            children: unplaced.map(examLine),
+          },
+        ]
+      : []),
+  ];
 }

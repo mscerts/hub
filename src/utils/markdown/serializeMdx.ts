@@ -4,12 +4,21 @@ import remarkMdx from "remark-mdx";
 import remarkParse from "remark-parse";
 import remarkStringify from "remark-stringify";
 import { visit } from "unist-util-visit";
+import {
+  labEntries,
+  NO_LABS,
+  NO_VOUCHERS,
+  voucherEntries,
+} from "../content-lists.mjs";
 import { daysUntil } from "../guide-change-date.mjs";
 import {
   bundlesForExam,
   examCodeOfEntryId,
   productsForExam,
 } from "../measureup-bundles.mjs";
+import { certPosterOverlay } from "../../data_files/cert-poster-overlay.mjs";
+import { posterOutline } from "../cert-poster.mjs";
+import { loadCertPoster } from "../cert-poster-data.mjs";
 import { describeExam, readRoadmap, roadmapOutline } from "../cert-roadmap.mjs";
 import remarkCallouts from "./remark-callouts.mjs";
 import { retirementNotice } from "../retirement-notice.mjs";
@@ -27,6 +36,7 @@ type MdxNode = {
   url?: string;
   depth?: number;
   ordered?: boolean;
+  /** A list whose items stand apart, with an empty line between them. */
   spread?: boolean;
   attributes?: MdxAttribute[];
   children?: MdxNode[];
@@ -95,6 +105,40 @@ function headingNode(title: string, href?: string): MdxNode {
   };
 }
 
+/** One item of a list: the link and, behind it, what the page says about it. */
+function linkItem(title: string, href: string, about = ""): MdxNode {
+  return {
+    type: "listItem",
+    children: [
+      paragraphNode(
+        { type: "link", url: href, children: [textNode(title)] },
+        ...(about ? [textNode(about)] : []),
+      ),
+    ],
+  };
+}
+
+/** A nested list of texts and links (roadmapOutline, posterOutline). */
+function outlineList(items: ReturnType<typeof roadmapOutline>): MdxNode {
+  return {
+    type: "list",
+    ordered: false,
+    spread: false,
+    children: items.map((item) => ({
+      type: "listItem",
+      spread: false,
+      children: [
+        paragraphNode(
+          item.href
+            ? { type: "link", url: item.href, children: [textNode(item.text)] }
+            : textNode(item.text),
+        ),
+        ...(item.children?.length ? [outlineList(item.children)] : []),
+      ],
+    })),
+  };
+}
+
 function childrenOf(node: MdxNode): MdxNode[] {
   return node.children ?? [];
 }
@@ -111,7 +155,21 @@ function plainText(node: MdxNode): string {
   return childrenOf(node).map(plainText).join("");
 }
 
+/** The components that show nothing but what stands between their tags. */
+const WRAPPERS = new Set([
+  "Badge",
+  "Button",
+  "FileTree",
+  "TabsContent",
+  "TabsList",
+  "TabsTrigger",
+]);
+
 type SerializeOptions = {
+  /** The page, for the message of an error: "vouchers". */
+  page?: string;
+  /** The `docs` collection: a list that builds itself (VoucherList, LabList) is written from it. */
+  docs?: Parameters<typeof voucherEntries>[0];
   /** The hub's code of the exam the page is about: the MeasureUp card lists the bundles that include it. */
   examCode?: string;
   /** The bundles to choose from (default: those of the MeasureUp baseline). */
@@ -379,39 +437,27 @@ export async function serializeMdx(
 
           if (name === "CertRoadmap") {
             // the decision tree is a page of links in the browser; the copy lists it as one nested list
-            type Item = ReturnType<typeof roadmapOutline>[number];
-            const toList = (items: Item[]): MdxNode => ({
-              type: "list",
-              ordered: false,
-              spread: false,
-              children: items.map((item) => ({
-                type: "listItem",
-                spread: false,
-                children: [
-                  paragraphNode(
-                    item.href
-                      ? {
-                          type: "link",
-                          url: item.href,
-                          children: [textNode(item.text)],
-                        }
-                      : textNode(item.text),
-                  ),
-                  ...(item.children?.length ? [toList(item.children)] : []),
-                ],
-              })),
-            });
             const roadmap = readRoadmap();
             parent.children?.splice(
               index,
               1,
-              toList(
+              outlineList(
                 roadmapOutline(
                   roadmap,
                   describeExam,
                   attributeValue(node, "start") ?? roadmap.start,
                 ),
               ),
+            );
+            return index;
+          }
+
+          if (name === "CertificationPoster") {
+            // the poster is drawn by the page; the copy lists its certifications as the page does on a phone
+            parent.children?.splice(
+              index,
+              1,
+              outlineList(posterOutline(loadCertPoster(), certPosterOverlay)),
             );
             return index;
           }
@@ -455,10 +501,49 @@ export async function serializeMdx(
             return index;
           }
 
-          if (name && /^[A-Z]/.test(name)) {
+          if (name === "VoucherList" || name === "LabList") {
+            if (!options.docs)
+              throw new Error(
+                `The Markdown copy of ${options.page ?? "a page"} needs the docs collection for <${name}> (serializeMdx, option docs)`,
+              );
+            const category = attributeValue(node, "category") ?? "";
+            const items =
+              name === "LabList"
+                ? labEntries(options.docs, category).map((lab) =>
+                    linkItem(lab.title, lab.href),
+                  )
+                : voucherEntries(options.docs, category).map((voucher) => {
+                    const facts = [
+                      ...(voucher.upcoming ? ["Upcoming"] : []),
+                      ...voucher.chips,
+                    ].join("; ");
+                    return linkItem(
+                      voucher.title,
+                      voucher.href,
+                      `${voucher.summary ? `: ${voucher.summary}` : ""}${facts ? ` (${facts})` : ""}`,
+                    );
+                  });
+            const empty = name === "LabList" ? NO_LABS : NO_VOUCHERS;
+            parent.children?.splice(
+              index,
+              1,
+              items.length > 0
+                ? { type: "list", spread: false, children: items }
+                : paragraphNode(textNode(empty)),
+            );
+            return index;
+          }
+
+          if (name && WRAPPERS.has(name)) {
             parent.children?.splice(index, 1, ...children);
             return index;
           }
+
+          // what a component shows is lost without a word unless it is written here: the build stops instead
+          if (name && /^[A-Z]/.test(name))
+            throw new Error(
+              `The Markdown copy of ${options.page ?? "a page"} would leave out <${name}>: say in src/utils/markdown/serializeMdx.ts what the copy shows for it`,
+            );
         },
       );
     })
@@ -477,7 +562,15 @@ export function serializeFrontmatter(data: MarkdownEntry["data"]): string {
   return lines.join("\n");
 }
 
-export async function serializeEntry(entry: MarkdownEntry): Promise<string> {
-  const examCode = examCodeOfEntryId(entry.id);
-  return `${serializeFrontmatter(entry.data)}${(await serializeMdx(entry.body ?? "", { examCode })).trim()}\n`;
+/** The Markdown copy of a page. `docs` is the docs collection, which the pages with a VoucherList or LabList need. */
+export async function serializeEntry(
+  entry: MarkdownEntry,
+  docs?: SerializeOptions["docs"],
+): Promise<string> {
+  const copy = await serializeMdx(entry.body ?? "", {
+    page: entry.id,
+    examCode: examCodeOfEntryId(entry.id),
+    docs,
+  });
+  return `${serializeFrontmatter(entry.data)}${copy.trim()}\n`;
 }

@@ -7,27 +7,33 @@ import { certPosterOverlay } from "../../src/data_files/cert-poster-overlay.mjs"
 import { isPotentialExam } from "../../src/data_files/exam-status.mjs";
 import {
   AREAS,
-  TIERS,
   POSTER_COLUMNS,
   POSTER_ROWS,
+  TIERS,
   buildCertPoster,
   buildPoster,
-  orderCell,
-  packTracks,
-  posterColumn,
-  posterRow,
-  posterRowsByExam,
   certNextSteps,
   certTier,
   examHref,
+  orderCell,
+  packTracks,
   partnerDesignations,
   partnerName,
+  posterColumn,
+  posterList,
+  posterOutline,
+  posterRow,
+  posterRowsByExam,
   shortTitle,
 } from "../../src/utils/cert-poster.mjs";
 import { EXAM_AREAS } from "../../scripts/lib/areas.mjs";
 import { hubPages, loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
 import { relatedCertifications } from "../../src/utils/related-certs.mjs";
-import { sampleNextSteps } from "./helpers/cert-sample.mjs";
+import { serializeMdx } from "../../src/utils/markdown/serializeMdx.ts";
+import {
+  sampleCertifications,
+  sampleNextSteps,
+} from "./helpers/cert-sample.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
 const readJson = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
@@ -1268,6 +1274,95 @@ test("every certification on the poster says what it is about", () => {
   // A description belongs to a certification that exists.
   for (const slug of Object.keys(certPosterOverlay.focus ?? {}))
     assert.ok(bySlug.has(slug), `focus names a certification: ${slug}`);
+});
+
+test("the Markdown copy of the page lists what the page lists", async () => {
+  const { certifications } = realMap();
+  const live = certifications.filter((cert) => !cert.retired);
+  const outline = posterOutline(realMap(), certPosterOverlay);
+  // Column, type, certification: the same as in the page's list for phones.
+  const listed = outline.map((column) => [
+    column.text,
+    column.children.map((row) => [
+      row.text,
+      row.children.map((cert) => cert.text),
+    ]),
+  ]);
+  assert.deepEqual(
+    listed,
+    posterList(buildPoster(live, certPosterOverlay)).map(({ column, rows }) => [
+      column.name,
+      rows.map(({ row, certs }) => [row.name, certs.map(({ name }) => name)]),
+    ]),
+  );
+  // Every certification that can still be earned is on it, with a link to each of its exams, and no retired one.
+  const items = outline.flatMap(({ children }) =>
+    children.flatMap((row) => row.children),
+  );
+  assert.deepEqual(
+    [...new Set(items.map((item) => item.text))].sort(),
+    live.map((cert) => cert.name).sort(),
+  );
+  for (const cert of live)
+    assert.deepEqual(
+      items
+        .find((item) => item.text === cert.name)
+        .children.flatMap(({ href }) => href ?? []),
+      cert.exams.map((exam) => exam.href),
+    );
+  const copy = await serializeMdx("<CertificationPoster />\n");
+  assert.doesNotMatch(copy, /undefined|null|\[object|CertificationPoster/);
+  for (const { text } of items) assert.ok(copy.includes(`* ${text}\n`), text);
+});
+
+test("a certification of the Markdown copy says when its exam retires and what it needs", () => {
+  const lines = (code, today) =>
+    posterOutline(
+      {
+        certifications: sampleCertifications,
+        unplaced: [{ code: "ZZ-100", name: "", href: "/zz/", status: "BETA" }],
+      },
+      certPosterOverlay,
+      today,
+    )
+      .flatMap((column) => column.children)
+      .flatMap((row) => row.children ?? [row])
+      .find((cert) =>
+        (cert.children ?? [cert]).some((item) => item.text.startsWith(code)),
+      );
+  const texts = (item) => (item.children ?? [item]).map(({ text }) => text);
+  assert.deepEqual(texts(lines("AZ-305")), [
+    "AZ-305: Designing Microsoft Azure Infrastructure Solutions",
+    "Prerequisite: this certification, still active: Azure Administrator Associate (AZ-104)",
+  ]);
+  const needs =
+    "Prerequisite: at least one of these certifications, still active: Azure Administrator Associate (AZ-104), ";
+  for (const [today, word] of [
+    ["2026-12-26", "retires"],
+    ["2027-02-02", "retired"],
+  ])
+    assert.deepEqual(texts(lines("AZ-400", today)), [
+      `AZ-400: Designing and Implementing Microsoft DevOps Solutions (${word} February 1, 2027, replaced by AZ-401)`,
+      `${needs}Azure Developer Associate (AZ-204, retired)`,
+    ]);
+  assert.deepEqual(texts(lines("AZ-401")), [
+    "AZ-401: Designing and Implementing Microsoft Agentic DevOps Solutions (beta)",
+    `${needs}GitHub Copilot (GH-300)`,
+  ]);
+  // An exam that Microsoft lists under no certification yet: the page has a list of its own for it.
+  assert.deepEqual(texts(lines("ZZ-100")), ["ZZ-100 (beta)"]);
+  // A certification that is earned by collecting others needs all of them.
+  const combined = posterOutline(
+    { certifications: sampleCertifications },
+    certPosterOverlay,
+  )
+    .flatMap((column) => column.children)
+    .flatMap((row) => row.children)
+    .find((cert) => cert.children.filter((item) => item.href).length > 1);
+  assert.match(
+    combined.children.at(-1).text,
+    /^Prerequisite: all of these certifications, still active: .+, .+/,
+  );
 });
 
 test("the icons of a certification's details have their drawing on the page", () => {

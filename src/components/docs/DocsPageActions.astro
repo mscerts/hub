@@ -15,10 +15,12 @@ const encodedTitle = encodeURIComponent(
   Astro.props.title ?? "Microsoft Certification Hub",
 );
 // A course page can hold two versions of the course while a study guide change is upcoming (docs/course-next.md);
-// its Markdown copy is the course in force, so that is what an assistant is pointed at.
+// its Markdown copy is the course in force, so that is what an assistant is pointed at. The copies of the roadmap and
+// the poster say as text what their pages draw.
 const promptUrl =
   currentPath.startsWith("/certs/courses/") ||
-  currentPath === "/certs/guide/roadmap"
+  currentPath === "/certs/guide/roadmap" ||
+  currentPath === "/certs/guide/certification-poster"
     ? new URL(`${currentPath}.md`, Astro.url).href
     : currentUrl;
 const prompt = encodeURIComponent(`Help me understand this page: ${promptUrl}`);

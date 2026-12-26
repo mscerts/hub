@@ -18,6 +18,7 @@ import {
   readProducts,
 } from "../../src/utils/measureup-bundles.mjs";
 import { retirementNotice } from "../../src/utils/retirement-notice.mjs";
+import { searchNames } from "../../src/utils/search-names.mjs";
 import {
   describeExam,
   readRoadmap,
@@ -324,6 +325,15 @@ export function examLifecycle(
   };
 }
 
+/** The certification an exam is for, by the name Microsoft Learn gives it; undefined for an exam Learn lists without one. */
+export function certificationOf(
+  examCode: string | undefined,
+  certifications: { title: string; exams: string[] }[],
+): string | undefined {
+  if (!examCode) return undefined;
+  return searchNames(examCode, { title: "" }, certifications).certification;
+}
+
 /** "azure/az-104" -> "AZ-104" (an exam page of one of the eight areas; four digits: a blueprint survey's code), else undefined. */
 function examCodeOfSlug(slug: string): string | undefined {
   return /^(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)\/([a-z]{2,3}-\d{3,4})$/i
@@ -467,6 +477,12 @@ export function buildDocs(
   todayIso = new Date().toISOString().slice(0, 10),
 ): DocPage[] {
   const docsDir = path.join(CONTENT_ROOT, "docs");
+  const { certifications } = JSON.parse(
+    fs.readFileSync(
+      path.join(REPO_ROOT, "src", "data_files", "learn-exams.json"),
+      "utf8",
+    ),
+  );
   return walkDir(docsDir).flatMap((file): DocPage[] => {
     const slug = slugFrom(file, docsDir);
     if (
@@ -487,6 +503,10 @@ export function buildDocs(
         : undefined;
     const voucherStarts = formatIsoDay(data["voucherStarts"]);
     const voucherEnds = formatIsoDay(data["voucherEnds"]);
+    const certification = certificationOf(
+      examCodeOfSlug(slug),
+      certifications,
+    );
     return [
       {
         slug,
@@ -494,6 +514,7 @@ export function buildDocs(
         ...(typeof data["examName"] === "string" && data["examName"].trim()
           ? { examName: data["examName"].trim() }
           : {}),
+        ...(certification ? { certification } : {}),
         ...(data["description"]
           ? { description: String(data["description"]) }
           : {}),

@@ -3,8 +3,11 @@ import test from "node:test";
 import {
   GUIDE_CHANGE_RECENT_DAYS,
   daysUntil,
+  firstDayOf,
   guideChangeSentence,
   guideChangeWhen,
+  isEarlier,
+  isMonth,
 } from "../../src/utils/guide-change-date.mjs";
 
 const at = (iso) => new Date(`${iso}T23:59:59Z`);
@@ -63,6 +66,46 @@ test("the last day shown is the effective day plus 29, the 30th day hides it", (
   );
   assert.equal(guideChangeWhen(EFFECTIVE, at("2026-12-16")), null);
   assert.equal(sentence("2027-03-01"), null);
+});
+
+test("a guide that names only the month counts from its 1st, and the sentence names no day", () => {
+  const MONTH = "2027-03";
+  assert.equal(isMonth(MONTH), true);
+  assert.equal(isMonth(EFFECTIVE), false);
+  assert.equal(firstDayOf(MONTH), "2027-03-01");
+  assert.equal(firstDayOf(EFFECTIVE), EFFECTIVE);
+  assert.equal(daysUntil(MONTH, at("2027-02-27")), 2);
+  const says = (iso) => {
+    const when = guideChangeWhen(MONTH, at(iso));
+    return when ? guideChangeSentence(when, "March 2027") : null;
+  };
+  assert.deepEqual(guideChangeWhen(MONTH, at("2026-12-26")), {
+    kind: "upcoming",
+    days: 65,
+    month: true,
+  });
+  assert.equal(says("2026-12-26"), "The skills measured change in March 2027.");
+  assert.equal(says("2027-02-28"), "The skills measured change in March 2027.");
+  // from the 1st it is a recent change, for as long as any other
+  assert.equal(
+    says("2027-03-01"),
+    "The skills measured changed in March 2027.",
+  );
+  assert.equal(
+    says("2027-03-30"),
+    "The skills measured changed in March 2027.",
+  );
+  assert.equal(says("2027-03-31"), null);
+});
+
+test("a month and a day in it are not earlier or later than each other", () => {
+  assert.equal(isEarlier("2026-07", "2026-07-20"), false);
+  assert.equal(isEarlier("2026-07-20", "2026-07"), false);
+  assert.equal(isEarlier("2026-07", "2026-07"), false);
+  assert.equal(isEarlier("2026-06", "2026-07-01"), true);
+  assert.equal(isEarlier("2026-07-31", "2026-08"), true);
+  assert.equal(isEarlier("2026-07-01", "2026-07-02"), true);
+  assert.equal(isEarlier("2026-08", "2026-07-31"), false);
 });
 
 test("a date we saw, not one Microsoft stated, says so", () => {

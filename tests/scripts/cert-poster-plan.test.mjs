@@ -721,6 +721,15 @@ test("an exam's badges say its status and what changes", () => {
       },
     ],
   );
+  // Some GitHub guides name only the month: the badge does not make up a day.
+  for (const [guideChange, text] of [
+    ["upcoming", "Study guide changes in March 2027"],
+    ["recent", "Study guide changed in March 2027"],
+  ])
+    assert.equal(
+      examBadges({ guideChange, guideChangeDate: "2027-03" })[0].text,
+      text,
+    );
 });
 
 test("voucher offers are the ones that name or link a planned exam, and beta offers for beta exams", () => {

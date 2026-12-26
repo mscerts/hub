@@ -17,10 +17,10 @@ const MONTHS = [
   "December",
 ];
 
-/** "2026-11-16" -> "November 16, 2026" */
+/** "2026-11-16" -> "November 16, 2026", and "2026-11" -> "November 2026" */
 export function longDate(iso) {
   const [year, month, day] = iso.split("-").map(Number);
-  return `${MONTHS[month - 1]} ${day}, ${year}`;
+  return `${MONTHS[month - 1]}${day ? ` ${day},` : ""} ${year}`;
 }
 
 export const AUDIENCE = [
@@ -33,7 +33,7 @@ export const AUDIENCE = [
 
 /**
  * The lines of one guide.
- * `asOf`: YYYY-MM-DD or null (an undated heading). `domains`: `[{ title, min, max, groups:
+ * `asOf`: YYYY-MM-DD, YYYY-MM (a guide that names only the month) or null (an undated heading). `domains`: `[{ title, min, max, groups:
  * [{ title, tasks: [text] }] }]`. `audience`: the audience profile lines (default `AUDIENCE`).
  */
 export function guide({ asOf = null, domains, audience = AUDIENCE }) {

@@ -37,7 +37,12 @@ import {
 import { buildAudience, eachConcept } from "./course-audience.mjs";
 import { DOC_KINDS, moduleOfPick } from "./course-format.mjs";
 import { squish } from "./course-guide.mjs";
-import { prettyDate, dayBefore } from "../../src/utils/guide-changes/state.mjs";
+import {
+  dayBefore,
+  prettyDate,
+  untilDate,
+} from "../../src/utils/guide-changes/state.mjs";
+import { isMonth } from "../../src/utils/guide-change-date.mjs";
 import { diffAudience } from "./course-status.mjs";
 import { versionRef, withVersion } from "./course-version.mjs";
 
@@ -906,18 +911,28 @@ export function sideCounts(side) {
 }
 
 /**
- * The words of the page with a previous course (docs/course-next.md), from the day the skills of the course in
- * force count from (YYYY-MM-DD): the labels of the two tabs, the line above each, the words of the strip of counts
+ * How the end of the old skills is written, from the date the new ones count from: `until` for a sentence ("until
+ * January 18, 2027") and `end` for the mark of a card ("January 18, 2027"). A guide that names only the month has no
+ * last day to name: "before March 2027" for both.
+ */
+const endWords = (effective) =>
+  isMonth(effective)
+    ? { until: untilDate(effective), end: untilDate(effective) }
+    : { until: untilDate(effective), end: prettyDate(dayBefore(effective)) };
+
+/**
+ * The words of the page with a previous course (docs/course-next.md), from the date the skills of the course in
+ * force count from (YYYY-MM-DD, or YYYY-MM for a guide that names only the month): the labels of the two tabs, the line above each, the words of the strip of counts
  * and the text of every mark. The old course is red here: what it has and the course in force has not is gone.
  */
 export function previousLabels({ effective }) {
   const day = prettyDate(effective);
-  const eve = prettyDate(dayBefore(effective));
+  const { until, end } = endWords(effective);
   return {
     current: `Current, from ${day}`,
-    previous: `Previous, until ${eve}`,
+    previous: `Previous, ${until}`,
     currentLegend: `For exams taken from ${day}. Green is new since the previous course and yellow moved here from another task.`,
-    previousLegend: `For exams taken until ${eve}. Red is no longer in the course, yellow moved to another task, and a reworded task keeps its old wording.`,
+    previousLegend: `For exams taken ${until}. Red is no longer in the course, yellow moved to another task, and a reworded task keeps its old wording.`,
     added: `New from ${day}`,
     reworded: "Reworded",
     rewordedCurrent: `Reworded from ${day}`,
@@ -928,7 +943,7 @@ export function previousLabels({ effective }) {
     singleLegend: `Tasks marked “Reworded from ${day}” use new wording from that day, with the old wording under them. The modules and documentation pages are the same as before.`,
     leaves: `Left ${day}`,
     cardAdded: `New from ${day}`,
-    cardRemoved: `Until ${eve}`,
+    cardRemoved: `${until[0].toUpperCase()}${until.slice(1)}`,
     movedOut: "Moved to",
     movedIn: "Moved here from",
     // the words after the number in the strip: "3 tasks reworded", "20 tasks gone"
@@ -944,17 +959,17 @@ export function previousLabels({ effective }) {
 }
 
 /**
- * The words of the page with two tabs while the change is upcoming, from the day the new skills count from
- * (YYYY-MM-DD). The course in force is not red: it is the course the exam measures until the day, so what leaves
+ * The words of the page with two tabs while the change is upcoming, from the date the new skills count from
+ * (YYYY-MM-DD, or YYYY-MM). The course in force is not red: it is the course the exam measures until the day, so what leaves
  * is "ending", in grey; red is for the previous course after the change has taken effect.
  */
 export function versionLabels({ effective }) {
   const day = prettyDate(effective);
-  const eve = prettyDate(dayBefore(effective));
+  const { until, end } = endWords(effective);
   return {
-    current: `Current, until ${eve}`,
+    current: `Current, ${until}`,
     upcoming: `Upcoming, from ${day}`,
-    currentLegend: `For exams taken until ${eve}. Grey ends on ${eve}, yellow moves to another task, and a reworded task keeps its old wording here.`,
+    currentLegend: `For exams taken ${until}. Grey ends ${isMonth(effective) ? end : `on ${end}`}, yellow moves to another task, and a reworded task keeps its old wording here.`,
     upcomingLegend: `For exams taken from ${day}. Green is new, and yellow moves here from another task.`,
     added: `New from ${day}`,
     reworded: "Reworded",
@@ -964,9 +979,9 @@ export function versionLabels({ effective }) {
     was: "Was",
     now: "Now",
     singleLegend: `Tasks marked “Reworded from ${day}” use new wording from that day, with the old wording under them. The modules and documentation pages are the same as before.`,
-    leaves: `Ends ${eve}`,
+    leaves: `Ends ${end}`,
     cardAdded: `New from ${day}`,
-    cardRemoved: `Ends ${eve}`,
+    cardRemoved: `Ends ${end}`,
     movedOut: "Moves to",
     movedIn: "Moves here from",
     words: {

@@ -33,6 +33,7 @@ import {
 import { handsOnReason } from "./course-handson.mjs";
 import { diffTrees, squish } from "./course-guide.mjs";
 import { fingerprintOfSnapshot } from "./course-scope.mjs";
+import { firstDayOf } from "../../src/utils/guide-change-date.mjs";
 
 export const COURSE_SCHEMA_VERSION = 1;
 
@@ -184,8 +185,8 @@ export function guideVersionProblem(ref, history = null) {
     return "inputs.guideVersion must be { n, asOf, firstSeen }";
   if (!Number.isInteger(ref.n) || ref.n < 1)
     return "inputs.guideVersion.n must be a version number of the guide's history (1 or more)";
-  if (ref.asOf !== null && !isDay(ref.asOf))
-    return "inputs.guideVersion.asOf must be YYYY-MM-DD, or null for a guide without a date";
+  if (ref.asOf !== null && !isDay(firstDayOf(ref.asOf)))
+    return "inputs.guideVersion.asOf must be YYYY-MM-DD, YYYY-MM for a guide that names only the month, or null for a guide without a date";
   if (!isDay(ref.firstSeen))
     return "inputs.guideVersion.firstSeen must be YYYY-MM-DD";
   if (!history) return null;

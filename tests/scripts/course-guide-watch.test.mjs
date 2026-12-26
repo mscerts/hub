@@ -295,6 +295,37 @@ test("once the day has come the same change is in effect, and a course that was 
   assert.equal(onTime.ahead, undefined);
 });
 
+test("a guide that names only the month: ahead until the 1st, and the words name no day", () => {
+  const hist = history(
+    version(
+      guide({ asOf: "2026-07", domains: domains() }),
+      "2026-07",
+      "2026-10-15",
+    ),
+    version(v2("2027-03"), "2027-03", "2026-12-20"),
+  );
+  const course = courseOf(V1, "July 2026");
+  const ahead = checkCourse({
+    course,
+    history: hist,
+    now: new Date("2027-02-28T23:00:00Z"),
+  });
+  assert.equal(ahead.status, "upcoming");
+  assert.deepEqual(ahead.effective, { day: "2027-03", basis: "stated" });
+  assert.match(describe(ahead), /^DP-700: the skills change in March 2027: /);
+  assert.match(
+    whenSentence(ahead),
+    /measured from \*\*March 2027\*\*\. They are not in effect yet: until then the exam measures/,
+  );
+  const inForce = checkCourse({
+    course,
+    history: hist,
+    now: new Date("2027-03-01T00:00:00Z"),
+  });
+  assert.equal(inForce.status, "changed");
+  assert.match(whenSentence(inForce), /in effect since March 2027\*\*/);
+});
+
 test("an undated version, or one dated before the version it replaced, took effect when the hub first saw it", () => {
   // both look like a mistake on Microsoft's page at first (the next test), so on the first day they count
   const now = new Date("2027-01-02T12:00:00Z");

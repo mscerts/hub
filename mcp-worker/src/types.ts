@@ -9,6 +9,8 @@ export interface DocPage {
   slug: string;
   title: string;
   examName?: string;
+  /** Exam pages only: the certification the exam is for ("Microsoft Certified: Azure Administrator Associate"). */
+  certification?: string;
   description?: string;
   category: string;
   /** Exam pages only: the exam's badge on the site ("Beta", "Retiring", ...); an exam without one is generally available. */

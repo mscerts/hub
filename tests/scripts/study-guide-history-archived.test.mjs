@@ -5,8 +5,10 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -19,13 +21,18 @@ import {
   readHistory,
   recordVersion,
   serializeHistory,
+  showsVersion,
   validateHistory,
   withArchivedVersions,
   writeHistory,
 } from "../../scripts/lib/guide-history.mjs";
+import { parseStudyGuide } from "../../scripts/new-exam-check.mjs";
 import {
+  ArchiveBusy,
   guideAddresses,
+  lastOlderCopy,
   renumberedCourses,
+  run,
   savedSnapshot,
   snapshotsOfIndex,
 } from "../../scripts/study-guide-history-archived.mjs";
@@ -363,30 +370,33 @@ test("--saved reads the saved copies of the exam made before the hub's record, a
       '<h2 id="ms--additional-resources',
     );
     writeFileSync(join(saved, "PL-600-20260201120000.html"), empty);
-    const run = spawnSync(
-      process.execPath,
-      [
-        resolve(
-          import.meta.dirname,
-          "../../scripts/study-guide-history-archived.mjs",
-        ),
-        "PL-600",
-        "--saved",
-        saved,
-        "--dir",
-        dir,
-        "--courses",
-        courses,
-        "--write",
-      ],
-      { encoding: "utf8", timeout: 30000 },
-    );
-    assert.equal(run.status, 0, run.stderr + run.stdout);
-    assert.match(run.stdout, /PL-600: 2 saved copies before 2026-12-09/);
-    assert.match(
-      run.stdout,
-      /2026-02-01: skipped, the skills section is empty/,
-    );
+    const importSaved = (...options) => {
+      const done = spawnSync(
+        process.execPath,
+        [
+          resolve(
+            import.meta.dirname,
+            "../../scripts/study-guide-history-archived.mjs",
+          ),
+          "PL-600",
+          ...["--saved", saved, "--dir", dir, "--courses", courses],
+          ...options,
+        ],
+        { encoding: "utf8", timeout: 30000 },
+      );
+      assert.equal(done.status, 0, done.stderr + done.stdout);
+      return done.stdout;
+    };
+    // The newest copy already shows an older version, so the one before it is not even looked at ...
+    const output = importSaved("--write");
+    assert.match(output, /PL-600: 2 saved copies before 2026-12-09/);
+    assert.doesNotMatch(output, /2026-02-01/);
+    // ... unless every copy is asked for. Without --write nothing is written.
+    const before = readFileSync(join(dir, "PL-600.json"), "utf8");
+    const all = importSaved("--all");
+    assert.match(all, /2026-02-01: skipped, the skills section is empty/);
+    assert.match(all, /dry run/);
+    assert.equal(readFileSync(join(dir, "PL-600.json"), "utf8"), before);
     const written = readHistory(dir, "PL-600");
     assert.deepEqual(
       written.versions.map((v) => [v.n, !!v.archived, v.firstSeen]),
@@ -403,4 +413,275 @@ test("--saved reads the saved copies of the exam made before the hub's record, a
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("the last older copy is found in a few looks, wherever the change lies", async () => {
+  for (let count = 0; count <= 40; count++)
+    for (let older = 0; older <= count; older++) {
+      const copies = Array.from({ length: count }, (_, i) => i);
+      const looked = new Set();
+      const found = await lastOlderCopy(copies, async (i) => {
+        looked.add(i);
+        return i < older ? "older" : "ours";
+      });
+      assert.equal(found, older ? older - 1 : null, `${older} of ${count}`);
+      assert.ok(looked.size <= 11, `${looked.size} looks at ${count} copies`);
+    }
+});
+
+test("copies that cannot be read are passed over, and none is overlooked because of them", async () => {
+  // every way five copies can be unreadable (x), with the change at any place
+  for (let mask = 0; mask < 32; mask++)
+    for (let older = 0; older <= 5; older++) {
+      const states = [0, 1, 2, 3, 4].map((i) =>
+        mask & (1 << i) ? null : i < older ? "older" : "ours",
+      );
+      const found = await lastOlderCopy(
+        [0, 1, 2, 3, 4],
+        async (i) => states[i],
+      );
+      const expected = states.lastIndexOf("older");
+      assert.equal(found, expected < 0 ? null : expected, states.join());
+    }
+});
+
+test("a page shows a version by its date, or by the same lines when the guide has no date", () => {
+  const own = ownHistory(["2026-12-18", domains(), "2026-12-09"]).versions[0];
+  assert.equal(
+    showsVersion(guide({ asOf: "2026-12-18", domains: OLD() }), own),
+    true,
+  );
+  assert.equal(
+    showsVersion(guide({ asOf: "2025-06-01", domains: domains() }), own),
+    false,
+  );
+  const undated = ownHistory([null, domains(), "2026-12-09"]).versions[0];
+  assert.equal(
+    showsVersion(guide({ asOf: null, domains: domains() }), undated),
+    true,
+  );
+  assert.equal(
+    showsVersion(guide({ asOf: null, domains: OLD() }), undated),
+    false,
+  );
+  assert.equal(showsVersion(["## Study resources"], own), false);
+});
+
+/**
+ * A made-up archive of PL-600's study guide in a scratch folder, and the import run against it: 60 copies, the
+ * hub's own version ("ours") on the page from copy `changed` on, the version dated January 15, 2024 before.
+ */
+function fakeArchive(t, { changed = 41, busyAt = Infinity, missing } = {}) {
+  const folder = mkdtempSync(join(tmpdir(), "archived-run-"));
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  const dir = join(folder, "history");
+  const courses = join(folder, "courses");
+  const cache = join(folder, "cache");
+  for (const d of [dir, courses]) mkdirSync(d);
+  const ours = readFileSync(
+    resolve(
+      import.meta.dirname,
+      "../fixtures/new-exam/study-guide-pl-600.html",
+    ),
+    "utf8",
+  );
+  const older = ours
+    .replaceAll("September 23, 2024", "January 15, 2024")
+    .replace("<li>", "<li>(formerly) ");
+  assert.notEqual(older, ours);
+  writeHistory(
+    dir,
+    recordVersion(
+      emptyHistory("PL-600"),
+      parseStudyGuide(ours, "PL-600").lines,
+      "2026-10-15",
+    ).history,
+  );
+  const stamps = Array.from({ length: 60 }, (_, i) => {
+    const day = new Date(Date.UTC(2026, 7, 1 + i)).toISOString().slice(0, 10);
+    return `${day.replaceAll("-", "")}120000`;
+  });
+  const asked = [];
+  const get = async (url) => {
+    if (asked.length >= busyAt)
+      throw new ArchiveBusy("the archive answered 429");
+    asked.push(url);
+    if (url.includes("/cdx/"))
+      return url.includes("en-us")
+        ? JSON.stringify([
+            ["timestamp", "original", "statuscode"],
+            ...stamps.map((stamp) => [
+              stamp,
+              `https://${guideAddresses("PL-600")[0]}`,
+              "200",
+            ]),
+          ])
+        : "";
+    const at = stamps.indexOf(/\/web\/(\d{14})id_\//.exec(url)[1]);
+    return at === missing ? null : at < changed ? older : ours;
+  };
+  const lines = [];
+  t.mock.method(console, "log", (line) => lines.push(line));
+  t.mock.method(console, "error", (line) => lines.push(line));
+  return {
+    asked,
+    cache,
+    get,
+    history: () => readHistory(dir, "PL-600"),
+    file: () => readFileSync(join(dir, "PL-600.json"), "utf8"),
+    output: () => lines.splice(0).join("\n"),
+    run: (args, how = get) =>
+      run(
+        [...args, "--dir", dir, "--courses", courses, "--cache", cache],
+        how ?? undefined,
+      ),
+    dir,
+  };
+}
+
+test("the import asks the archive for its list and a few copies, and adds the version before ours", async (t) => {
+  const archive = fakeArchive(t);
+  assert.equal(await archive.run(["PL-600", "--write"]), 0);
+  assert.ok(archive.asked.length <= 14, `${archive.asked.length} requests`);
+  assert.deepEqual(
+    archive.history().versions.map((v) => [v.asOf, v.firstSeen, !!v.archived]),
+    // copy 41 of 60 (counted from August 1) is the last one before the change
+    [
+      ["2024-01-15", "2026-09-10", true],
+      ["2024-09-23", "2026-10-15", false],
+    ],
+  );
+  assert.match(archive.output(), /Added a version to: PL-600$/);
+  const page = buildChangePage(archive.history(), { now: at("2026-12-10") });
+  assert.match(
+    tab(page, "Previous").html,
+    /Dated January 15, 2024\. From a .+copy of Microsoft's page<\/a> that the Internet Archive saved on September 10, 2026; we first saw the next version on October 15, 2026\./,
+  );
+
+  // Every page it got is kept: running it again needs nothing from the archive and changes nothing.
+  const written = archive.file();
+  const requests = archive.asked.length;
+  assert.equal(await archive.run(["PL-600", "--write"]), 0);
+  assert.equal(archive.asked.length, requests);
+  assert.equal(archive.file(), written);
+});
+
+test("an archive that refuses more requests stops the run, which goes on from there the next time", async (t) => {
+  const archive = fakeArchive(t, { busyAt: 5 });
+  const before = archive.file();
+  assert.equal(await archive.run(["PL-600", "MB-800", "--write"]), 1);
+  assert.equal(archive.file(), before);
+  assert.equal(archive.asked.length, 5);
+  assert.match(
+    archive.output(),
+    /PL-600: the archive answered 429[\s\S]*Added a version to: none\nNot done, because the archive refuses more requests now: PL-600, MB-800\. Run the same command again later/,
+  );
+  // three of the five requests were copies, and they are kept with the list
+  assert.equal(
+    readdirSync(archive.cache).filter((f) => f.endsWith(".htm")).length,
+    3,
+  );
+  assert.ok(existsSync(join(archive.cache, "PL-600-copies.json")));
+});
+
+test("a copy that the archive lists but has no page for is passed over, and not kept", async (t) => {
+  // copy 40 is the last one before the change: without its page the one before it is the last older copy
+  const archive = fakeArchive(t, { missing: 40 });
+  assert.equal(await archive.run(["PL-600", "--write"]), 0);
+  assert.equal(archive.history().versions[0].firstSeen, "2026-09-09");
+  assert.match(
+    archive.output(),
+    /2026-09-10: skipped, the archive has no page for this copy/,
+  );
+  assert.ok(!existsSync(join(archive.cache, "PL-600-20260910120000.htm")));
+});
+
+test("when the copies only show our own version, the history stays as it is", async (t) => {
+  const archive = fakeArchive(t, { changed: 0 });
+  // a version that an earlier import added is not lost either
+  const kept = withArchivedVersions(archive.history(), [
+    {
+      day: "2024-03-01",
+      url: `https://web.archive.org/web/20240301120000/https://${guideAddresses("PL-600")[0]}`,
+      lines: guide({ asOf: "2024-01-15", domains: OLD() }),
+    },
+  ]).history;
+  writeHistory(archive.dir, kept);
+  const before = archive.file();
+  assert.equal(await archive.run(["PL-600", "--write"]), 0);
+  assert.equal(archive.file(), before);
+  assert.match(archive.output(), /No older version found: PL-600$/);
+});
+
+/** The script's own way to ask, with a made-up network and waits that are written down instead of waited for. */
+function fakeNetwork(t, answer) {
+  const waits = [];
+  const requests = [];
+  t.mock.method(globalThis, "setTimeout", (done, ms) => {
+    waits.push(ms);
+    queueMicrotask(done);
+  });
+  t.mock.method(globalThis, "fetch", async (url, { headers }) => {
+    requests.push({ url, agent: headers["User-Agent"] });
+    return answer(url, requests.length);
+  });
+  return { waits, requests };
+}
+const answerWith = (url, text, { status = 200, headers = {} } = {}) => ({
+  ok: status === 200,
+  status,
+  url,
+  headers: new Headers(headers),
+  text: async () => text,
+});
+/** No second argument for `run`: the script asks the (made-up) network itself. */
+const overTheNetwork = null;
+
+test("the script waits between its requests, and as long as the archive tells it to", async (t) => {
+  const archive = fakeArchive(t);
+  const { waits, requests } = fakeNetwork(t, async (url, n) =>
+    n === 3
+      ? answerWith(url, "", { status: 429, headers: { "retry-after": "120" } })
+      : answerWith(url, await archive.get(url)),
+  );
+  assert.equal(await archive.run(["PL-600", "--write"], overTheNetwork), 0);
+  assert.equal(archive.history().versions[0].asOf, "2024-01-15");
+  assert.ok(waits.includes(120000), "the wait that the archive asked for");
+  // one wait before every request but the first, of about six seconds
+  assert.ok(waits.filter((ms) => ms > 5000).length >= requests.length - 1);
+  assert.equal(requests[2].url, requests[3].url);
+  assert.match(requests[0].agent, /msfthub-study-guide-history/);
+});
+
+test("the script gives up after a few refusals, and at once when it is not welcome", async (t) => {
+  for (const [status, tries] of [
+    [429, 4],
+    [503, 4],
+    [403, 1],
+  ])
+    await t.test(`${status}`, async (t) => {
+      const archive = fakeArchive(t);
+      const { requests } = fakeNetwork(t, async (url) =>
+        answerWith(url, "", { status }),
+      );
+      assert.equal(await archive.run(["PL-600", "MB-800"], overTheNetwork), 1);
+      assert.equal(requests.length, tries);
+      assert.match(
+        archive.output(),
+        /refuses more requests now: PL-600, MB-800\./,
+      );
+    });
+});
+
+test("a copy that leads to another day, or to nothing, is no copy", async (t) => {
+  const archive = fakeArchive(t);
+  fakeNetwork(t, async (url) => {
+    if (url.includes("/20260910120000id_/"))
+      return answerWith(url.replace("20260910120000", "20260101120000"), "?");
+    if (url.includes("/20260909120000id_/"))
+      return answerWith(url, "", { status: 404 });
+    return answerWith(url, await archive.get(url));
+  });
+  assert.equal(await archive.run(["PL-600", "--write"], overTheNetwork), 0);
+  assert.equal(archive.history().versions[0].firstSeen, "2026-09-08");
 });

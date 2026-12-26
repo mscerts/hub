@@ -15,9 +15,10 @@ export const GET: APIRoute = async ({ props }) =>
   new Response(
     `> Archived content: retained for historical reference and may be outdated.\n\n${await serializeEntry(props.entry)}`,
     {
+      // for `pnpm dev`; the live site takes its headers from public/_headers
       headers: {
         "Content-Type": "text/markdown; charset=utf-8",
-        "X-Robots-Tag": "noindex, nofollow",
+        "X-Robots-Tag": "noindex",
       },
     },
   );

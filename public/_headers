@@ -10,3 +10,7 @@
   Content-Type: application/rss+xml; charset=utf-8
 /news/feeds/*
   Content-Type: application/rss+xml; charset=utf-8
+
+# The Markdown copies of the pages: assistants may read them, search engines should show the page instead.
+/*.md
+  X-Robots-Tag: noindex

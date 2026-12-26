@@ -26,6 +26,7 @@ import {
   buildPoster,
   certNextSteps,
   partnerDesignations,
+  posterList,
 } from "@utils/cert-poster.mjs";
 import certRelations from "@data/cert-relations.json";
 import { examNextSteps } from "@utils/cert-relations.mjs";
@@ -201,28 +202,8 @@ const roadmapHref =
   Object.keys(import.meta.glob("../content/docs/guide/roadmap.mdx")).length > 0
     ? "/certs/guide/roadmap/"
     : undefined;
-// The list shown on small screens instead of the poster: each column with its certifications, row
-// by row. A certification across the line between two columns is listed under both.
-const listColumns = poster.columns
-  .map((column) => ({
-    column,
-    rows: poster.rows
-      .map((row) => ({
-        row,
-        certs: [
-          ...(poster.cells[`${row.id}|${column.id}`] ?? []).flat(),
-          ...poster.bridges
-            .filter(
-              (bridge) =>
-                bridge.row === row.id &&
-                (bridge.left === column.id || bridge.right === column.id),
-            )
-            .flatMap((bridge) => bridge.certs),
-        ],
-      }))
-      .filter((entry) => entry.certs.length > 0),
-  }))
-  .filter((entry) => entry.rows.length > 0);
+// The list shown on small screens instead of the poster. The page's Markdown copy is written from it too.
+const listColumns = posterList(poster);
 const checked = learnExams.lastSynced
   ? new Date(`${learnExams.lastSynced.slice(0, 10)}T00:00:00Z`)
   : null;
