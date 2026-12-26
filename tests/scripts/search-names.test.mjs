@@ -101,8 +101,9 @@ function scratch(pages) {
   }
   return [join(dir, "dist"), join(dir, "docs")];
 }
-const h1 = (title) =>
-  `<h1 data-docs-title data-pagefind-meta="title:${title}">x</h1>`;
+/** A built page: what the site's search gets, and the <title> that search engines show. */
+const page = (searchTitle, title) =>
+  `<title>${title}</title><h1 data-docs-title data-pagefind-meta="title:${searchTitle}">x</h1>`;
 
 test("the build check accepts pages that have their name, also with escaped characters", async () => {
   const result = await verifyExamSearchNames(
@@ -110,12 +111,18 @@ test("the build check accepts pages that have their name, also with escaped char
       {
         code: "AZ-104",
         name: "Microsoft Azure Administrator",
-        html: h1("AZ-104 Study Materials: Microsoft Azure Administrator"),
+        html: page(
+          "AZ-104 Study Materials: Microsoft Azure Administrator",
+          "AZ-104: Microsoft Azure Administrator Study Materials | MSFTHub",
+        ),
       },
       {
         code: "AZ-105",
         name: "'Copilot & \"Agents\"'",
-        html: h1("AZ-105 Study Materials: Copilot &#38; &#34;Agents&#34;"),
+        html: page(
+          "AZ-105 Study Materials: Copilot &#38; &#34;Agents&#34;",
+          "AZ-105: Copilot &amp; &quot;Agents&quot; Study Materials | MSFTHub",
+        ),
       },
       { code: "AZ-106", html: "<h1>no exam name in the frontmatter</h1>" },
       { code: "AZ-107", name: "Not built", draft: true },
@@ -130,12 +137,15 @@ test("the build check names a page whose exam name is missing or another one", a
       {
         code: "AZ-104",
         name: "Microsoft Azure Administrator",
-        html: "<h1 data-docs-title>AZ-104 Study Materials</h1>",
+        html: "<title>AZ-104: Microsoft Azure Administrator Study Materials | MSFTHub</title><h1 data-docs-title>AZ-104 Study Materials</h1>",
       },
       {
         code: "AZ-105",
         name: "New Name",
-        html: h1("AZ-105 Study Materials: Old Name"),
+        html: page(
+          "AZ-105 Study Materials: Old Name",
+          "AZ-105: New Name Study Materials | MSFTHub",
+        ),
       },
     ]),
   );
@@ -148,4 +158,22 @@ test("the build check names a page whose exam name is missing or another one", a
     errors[1],
     /"New Name" \(it gets "AZ-105 Study Materials: Old Name"\)/,
   );
+});
+
+test("the build check names a page whose title for search engines has only the code", async () => {
+  const { errors } = await verifyExamSearchNames(
+    ...scratch([
+      {
+        code: "AZ-104",
+        name: "Microsoft Azure Administrator",
+        html: page(
+          "AZ-104 Study Materials: Microsoft Azure Administrator",
+          "AZ-104 Study Materials | Microsoft Certification Hub",
+        ),
+      },
+    ]),
+  );
+  assert.deepEqual(errors, [
+    '/certs/azure/az-104/: the page\'s title "AZ-104 Study Materials | Microsoft Certification Hub" doesn\'t say the exam name "Microsoft Azure Administrator"',
+  ]);
 });

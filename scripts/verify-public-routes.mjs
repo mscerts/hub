@@ -188,7 +188,8 @@ const decodeAttribute = (value) =>
 
 /**
  * Every exam page tells the site's search its official exam name (src/utils/search-names.mjs). Without it nobody who
- * searches for that name finds the page: until December 25, 2026 none of the 62 names brought up its page first.
+ * searches for that name finds the page: until December 25, 2026 none of the 62 names brought up its page first. Search
+ * engines get the name in the page's title (src/utils/page-title.mjs).
  * Reads the pages' sources, so a new exam page is covered the day it is added.
  */
 export async function verifyExamSearchNames(distDir, docsDir) {
@@ -208,6 +209,11 @@ export async function verifyExamSearchNames(distDir, docsDir) {
       if (!title || !decodeAttribute(title).endsWith(`: ${examName}`))
         errors.push(
           `/${route}/: the search doesn't get the exam name "${examName}" (it gets ${title ? `"${decodeAttribute(title)}"` : "none"})`,
+        );
+      const shown = decodeAttribute(html.match(/<title>([^<]*)</)?.[1] ?? "");
+      if (!shown.includes(`: ${examName} `))
+        errors.push(
+          `/${route}/: the page's title "${shown}" doesn't say the exam name "${examName}"`,
         );
     }
   }
