@@ -4,14 +4,16 @@ import {
   courseContentChanges,
 } from "./guide-changes/course-content.mjs";
 import { studyGuideHistory } from "./guide-changes/load.mjs";
-import { firstRecorded, versionState } from "./guide-changes/state.mjs";
+import {
+  changeMarkdown,
+  changedTo,
+  courseView,
+} from "./guide-changes/notice.mjs";
+import { versionState } from "./guide-changes/state.mjs";
 import { GUIDE_CHANGE_RECENT_DAYS } from "./guide-change-date.mjs";
 import { changePath, examCodeOfEntry } from "./guide-changes/codes.mjs";
 import {
-  versionMarks,
-  versionsDiffer,
-} from "../../scripts/lib/course-next.mjs";
-import {
+  courseCodeOfEntry,
   courseNote,
   upcomingCourseHref,
   upcomingCourseReady,
@@ -51,9 +53,13 @@ const courseInForce = (code) =>
 
 export { GUIDE_CHANGE_RECENT_DAYS, changePath, examCodeOfEntry };
 
-/** The version a change leads to, as the courses name it (`inputs.guideVersion`): under its first number. */
-const changedTo = ({ versions, pair }) =>
-  pair ? firstRecorded(versions, pair.to) : undefined;
+/** What the course page of an exam shows for the change to the version `to` (`courseView` in notice.mjs). */
+const viewOf = (code, to) =>
+  courseView(to, {
+    course: courseInForce(code),
+    next: upcomingCourse(code),
+    previous: previousCourse(code),
+  });
 
 /**
  * What an exam page needs: the link to the change page and, while a change is upcoming or recent, the
@@ -69,12 +75,9 @@ export function guideChangeFor(code, now = new Date()) {
   const next = upcomingCourse(code);
   const to = changedTo(versions);
   let courseHref = upcomingCourseHref(code, state, next, to);
-  let courseLabel;
+  let courseLabel = "See the course for the upcoming skills";
   // a course whose guide only reworded tasks is one course with no Upcoming tab to open
-  if (
-    courseHref &&
-    courseView(code, to, courseInForce(code), next) === "single"
-  ) {
+  if (courseHref && viewOf(code, to) === "single") {
     courseHref = courseHref.replace("#upcoming", "");
     courseLabel = "See the course with the new wording";
   }
@@ -113,7 +116,7 @@ export function guideChangeForCourse(code, now = new Date()) {
   const course = courseInForce(code);
   const next = upcomingCourse(code);
   const to = changedTo(versions);
-  const view = courseView(code, to, course, next);
+  const view = viewOf(code, to);
   const notes = courseNote(versions.banner, to, course, next, view);
   // a course whose pages did not change has nothing to count: the note already says so
   const content =
@@ -124,7 +127,27 @@ export function guideChangeForCourse(code, now = new Date()) {
     state: versions.banner,
     note: join(notes?.now, content.now),
     noteAfter: join(notes?.after, content.after),
+    // for the Markdown copy, which holds one version of the course
+    textNote: courseNote(versions.banner, to, course, next, view, {
+      text: true,
+    })?.now,
+    ...(versions.banner.kind === "upcoming" && view === "tabs"
+      ? { textHref: upcomingCourseHref(code, versions.banner, next, to) }
+      : {}),
   };
+}
+
+/** The banner of an exam or a course page as the box at the top of its Markdown copy; "" for any other page. */
+export function guideChangeMarkdown(id, now = new Date()) {
+  const exam = examCodeOfEntry(id);
+  const course = courseCodeOfEntry(id);
+  return changeMarkdown(
+    exam
+      ? guideChangeFor(exam, now)
+      : course
+        ? guideChangeForCourse(course, now)
+        : null,
+  );
 }
 
 /** What the Study Guide Changes page needs: the banner's text alone (the page is the link's target). */
@@ -133,26 +156,6 @@ export function guideChangeForChangesPage(code, now = new Date()) {
     ? versionState(studyGuideHistory(code), now).banner
     : null;
   return state ? { state } : null;
-}
-
-/**
- * What the page of a course shows for this change: "tabs" when the two versions of the course differ in more than
- * wording, "single" when only wording differs (the page is one course with the reworded tasks marked) and "none"
- * when there is no earlier version to compare with. Decided the way scripts/course-file.mjs decides it when it
- * renders the page, from the same two courses.
- */
-function courseView(code, to, course, next) {
-  if (upcomingCourseReady(next, to))
-    return versionsDiffer(versionMarks({ current: course, next }))
-      ? "tabs"
-      : "single";
-  const previous = previousCourse(code);
-  const before = previous?.inputs?.guideVersion?.n;
-  const followed = course?.inputs?.guideVersion?.n;
-  if (!previous || !(before < followed)) return "none";
-  return versionsDiffer(versionMarks({ current: previous, next: course }))
-    ? "tabs"
-    : "single";
 }
 
 /**

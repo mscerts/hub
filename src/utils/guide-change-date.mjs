@@ -55,19 +55,30 @@ const plural = (n) => `${n} day${n === 1 ? "" : "s"}`;
 /**
  * The sentence the banner opens with, for a date label such as "November 16, 2026". `basis` says what the
  * date is: "effective" (the date the guide itself states) or "seen" (the day we saw the change, used when
- * Microsoft states no date). A month ("March 2027") gets no count of days, because nobody knows the day.
+ * Microsoft states no date). A month ("March 2027") gets no count of days, because nobody knows the day, and
+ * neither does a `when` without one (`{ kind: "upcoming" }`), for a text that is read later than it is written.
  */
 export function guideChangeSentence(when, dateLabel, basis = "effective") {
   if (when.month)
     return `The skills measured ${when.kind === "upcoming" ? "change" : "changed"} in ${dateLabel}.`;
   if (when.kind === "upcoming")
-    return `The skills measured change on ${dateLabel} (in ${plural(when.days)}).`;
+    return `The skills measured change on ${dateLabel}${when.days === undefined ? "" : ` (in ${plural(when.days)})`}.`;
+  const ago =
+    when.daysAgo === undefined ? "" : ` (${plural(when.daysAgo)} ago)`;
   if (basis === "seen") {
     if (when.daysAgo === 0)
       return `We saw the skills measured change today, ${dateLabel}.`;
-    return `We saw the skills measured change on ${dateLabel} (${plural(when.daysAgo)} ago).`;
+    return `We saw the skills measured change on ${dateLabel}${ago}.`;
   }
   if (when.daysAgo === 0)
     return `The skills measured changed today, ${dateLabel}.`;
-  return `The skills measured changed on ${dateLabel} (${plural(when.daysAgo)} ago).`;
+  return `The skills measured changed on ${dateLabel}${ago}.`;
 }
+
+/** The first words of the banner by the size of the change (`changeSize` in guide-changes/state.mjs). */
+export const changeName = (size) =>
+  ({
+    minor: "MINOR CHANGE",
+    moderate: "MODERATE CHANGE",
+    major: "MAJOR CHANGE",
+  })[size] ?? "STUDY GUIDE CHANGE";

@@ -63,6 +63,13 @@ test("new or removed public routes require an explicit baseline update", async (
   await writeFile(join(root, "dist/_redirects"), "/new/ /certs/ 301\n");
   assert.match(run().stderr, /Public route set changed/);
 });
+test("a redirect may lead to an anchor of a page", async (t) => {
+  const { root, run } = await fixture(t);
+  await writeFile(join(root, "dist/_redirects"), "/old/ /certs/#azure 301\n");
+  assert.equal(run().status, 0, run().stderr);
+  await writeFile(join(root, "dist/_redirects"), "/old/ /gone/#azure 301\n");
+  assert.match(run().stderr, /Public route disappeared/);
+});
 test("redirect loops and missing built analytics IDs fail the build guard", async (t) => {
   const { root, run } = await fixture(t);
   await writeFile(join(root, "dist/_redirects"), "/old/ /old/ 301\n");

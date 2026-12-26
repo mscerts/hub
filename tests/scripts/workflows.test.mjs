@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync } from "node:fs";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join, posix, relative } from "node:path";
+import { dirname, join, relative } from "node:path";
 import test from "node:test";
 import * as prettier from "prettier";
 import {
@@ -16,6 +16,7 @@ import {
   pushesToMain,
   readText as read,
   root,
+  scalar,
   workflowDir,
 } from "./helpers/workflows.mjs";
 
@@ -1129,6 +1130,57 @@ test("RSS Publish runs daily at 12:00 UTC and cannot publish to staging", () => 
   );
 });
 
+test("the MCP server is deployed again when a file changes that its content is made from", () => {
+  // the program that writes the server's content, everything it imports, and the data files they read by name
+  const files = new Set();
+  const follow = (file) => {
+    if (files.has(file)) return;
+    files.add(file);
+    if (!/\.(?:mjs|ts)$/.test(file)) return;
+    const source = read(join(root, file));
+    for (const [, path] of source.matchAll(/\bfrom\s+"(\.[^"]+)"/g))
+      follow(relative(root, join(root, dirname(file), path)));
+    for (const [, name] of source.matchAll(/["/]([\w-]+\.json)"/g))
+      if (existsSync(join(root, "src", "data_files", name)))
+        files.add(`src/data_files/${name}`);
+  };
+  const posix = (file) => file.replaceAll("\\", "/");
+  follow("mcp-worker/scripts/bundle.ts");
+  const paths = read(join(workflowDir, "deploy-mcp.yml"))
+    .match(/^    paths:\n((?:      - .*\n)+)/m)[1]
+    .trim()
+    .split("\n")
+    .map((line) => scalar(line.replace(/^\s*- /, "")));
+  const matches = (file) =>
+    paths.some((path) =>
+      new RegExp(
+        `^${path
+          .replace(/[.+^${}()|[\]\\]/g, "\\$&")
+          .replace(/\*\*|\*/g, (star) => (star === "**" ? ".*" : "[^/]*"))}$`,
+      ).test(file),
+    );
+  const made = [...files].map(posix);
+  for (const name of [
+    "src/data_files/cert-relations.json",
+    "src/data_files/retiring-exams.json",
+    "src/data_files/measureup-products.json",
+    "src/utils/guide-changes/state.mjs",
+    "scripts/lib/course-next.mjs",
+  ])
+    assert.ok(made.includes(name), `the walk no longer finds ${name}`);
+  assert.deepEqual(
+    made.filter((file) => !matches(file)),
+    [],
+    "add these files to the paths of deploy-mcp.yml",
+  );
+  for (const folder of [
+    "src/content/docs/azure/AZ-104.mdx",
+    "src/data_files/study-guide-history/AZ-104.json",
+    "src/data_files/courses/AZ-104.json",
+  ])
+    assert.ok(matches(folder), folder);
+});
+
 test("Dependabot keeps the pinned actions current, in one pull request", async () => {
   const text = read(join(root, ".github", "dependabot.yml"));
   await assert.doesNotReject(prettier.format(text, { parser: "yaml" }));
@@ -1225,33 +1277,5 @@ test("nothing uses linkinator any more, so it is not a dependency", () => {
     read(join(root, "pnpm-lock.yaml")),
     /linkinator/,
     "pnpm-lock.yaml still mentions linkinator",
-  );
-});
-
-test("the MCP server is deployed again when any file its bundle is built from changes", () => {
-  // The workflow runs only on the paths it lists. The files are the bundle's
-  // imports, followed, and the data files that those modules name.
-  const deploy = workflows.find(({ name }) => name === "deploy-mcp.yml");
-  const paths = [...deploy.code.matchAll(/^ {6}- "(\S+)"$/gm)];
-  const files = new Set();
-  const follow = (file) => {
-    if (files.has(file)) return;
-    files.add(file);
-    const source = read(join(root, file));
-    for (const [, target] of source.matchAll(/\bfrom "(\.[^"]+)"/g))
-      follow(posix.join(posix.dirname(file), target));
-    for (const [, name] of source.matchAll(/["/]([\w-]+\.json)"/g))
-      if (existsSync(join(root, "src", "data_files", name)))
-        files.add(`src/data_files/${name}`);
-  };
-  follow("mcp-worker/scripts/bundle.ts");
-  for (const file of ["cert-relations.json", "retiring-exams.json"])
-    assert.ok(files.has(`src/data_files/${file}`), `${file} was not found`);
-  assert.deepEqual(
-    [...files].filter(
-      (file) => !paths.some(([, path]) => posix.matchesGlob(file, path)),
-    ),
-    [],
-    "add these to the paths of deploy-mcp.yml",
   );
 });

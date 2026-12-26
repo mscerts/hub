@@ -68,6 +68,8 @@ for (const original of manifest.paths) {
     path.startsWith("/") && !path.includes(".."),
     `Unsafe route: ${path}`,
   );
+  // a redirect may lead to an anchor ("/certs/#azure"): verify-public-routes.mjs looks for it on the page
+  path = path.split("#")[0];
   const file = path.endsWith("/") ? `${path}index.html` : path;
   await access(new URL(`dist${file}`, root)).catch(() => {
     throw new Error(`Public route disappeared without a redirect: ${original}`);

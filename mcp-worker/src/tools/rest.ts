@@ -1,4 +1,5 @@
 import type { RegisteredTool } from "../protocol.ts";
+import { skillsChange } from "../skills-change.ts";
 import type { ContentBundle, DocPage } from "../types.ts";
 
 const AREA_BY_PREFIX: Record<string, string> = {
@@ -332,7 +333,8 @@ export function courseTools(bundle: ContentBundle): RegisteredTool[] {
         description:
           "Get the structured Study Guide Course for a Microsoft certification exam, " +
           "including task-by-task learning modules and documentation links. " +
-          "Pass the exam code, e.g. 'AZ-104', 'SC-300', 'PL-300'.",
+          "Pass the exam code, e.g. 'AZ-104', 'SC-300', 'PL-300'. " +
+          "'skillsChange' says when the skills the exam measures change, or changed in the last 30 days, and which skills the course follows.",
         inputSchema: {
           type: "object",
           properties: {
@@ -357,6 +359,7 @@ export function courseTools(bundle: ContentBundle): RegisteredTool[] {
           title: doc.title,
           description: doc.description,
           category: courseArea(doc.slug),
+          ...skillsChange(doc),
           url: canonicalDocUrl(doc.slug),
           content: doc.body,
           resources: groupLinks(doc),

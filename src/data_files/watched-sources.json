@@ -306,6 +306,12 @@
       "kind": "html",
       "label": "DataCamp: discount for the AZ-900 exam",
       "note": "The DataCamp voucher page takes the conditions from it: paying subscribers only, up to 3 days, valid for 3 to 6 months (checked 2026-12-25)."
+    },
+    {
+      "url": "https://learn.microsoft.com/training/support/faq",
+      "kind": "html",
+      "label": "Microsoft Learn training FAQ (sandboxes)",
+      "note": "The notes on the lab pages and the practice page take two facts from it: the free Learn sandboxes are gone, and the free 30-day Azure trial replaces them. If Microsoft brings sandboxes back or changes the trial, change the notes in src/content/docs/labs (checked 2026-12-26)."
     }
   ]
 }

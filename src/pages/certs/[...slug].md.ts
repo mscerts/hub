@@ -1,5 +1,6 @@
 import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
+import { guideChangeMarkdown } from "@utils/guide-change.mjs";
 import { serializeEntry } from "@utils/markdown/serializeMdx";
 
 export async function getStaticPaths() {
@@ -15,7 +16,9 @@ export async function getStaticPaths() {
 }
 
 export const GET: APIRoute = async ({ props }) => {
-  return new Response(await serializeEntry(props.entry, props.docs), {
+  const { entry, docs } = props;
+  const notice = guideChangeMarkdown(entry.id);
+  return new Response(await serializeEntry(entry, docs, notice), {
     // for `pnpm dev`; the live site takes its headers from public/_headers
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",

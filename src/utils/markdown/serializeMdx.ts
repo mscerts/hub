@@ -562,15 +562,20 @@ export function serializeFrontmatter(data: MarkdownEntry["data"]): string {
   return lines.join("\n");
 }
 
-/** The Markdown copy of a page. `docs` is the docs collection, which the pages with a VoucherList or LabList need. */
+/**
+ * The Markdown copy of a page. `docs` is the docs collection, which the pages with a VoucherList or LabList need;
+ * `notice` is a box that the page shows above its content without having it in its source (the banner of a study
+ * guide change, guideChangeMarkdown in ../guide-change.mjs).
+ */
 export async function serializeEntry(
   entry: MarkdownEntry,
   docs?: SerializeOptions["docs"],
+  notice = "",
 ): Promise<string> {
   const copy = await serializeMdx(entry.body ?? "", {
     page: entry.id,
     examCode: examCodeOfEntryId(entry.id),
     docs,
   });
-  return `${serializeFrontmatter(entry.data)}${copy.trim()}\n`;
+  return `${serializeFrontmatter(entry.data)}${notice && `${notice}\n`}${copy.trim()}\n`;
 }

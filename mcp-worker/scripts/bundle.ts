@@ -13,6 +13,17 @@ import {
   examStatusNames,
   visibleExamStatuses,
 } from "../../src/data_files/exam-status.mjs";
+import { changePath } from "../../src/utils/guide-changes/codes.mjs";
+import {
+  courseCodeOfEntry,
+  courseNote,
+} from "../../src/utils/guide-changes/course-link.mjs";
+import {
+  changeWords,
+  changedTo,
+  courseView,
+} from "../../src/utils/guide-changes/notice.mjs";
+import { versionState } from "../../src/utils/guide-changes/state.mjs";
 import {
   productsForExam,
   readProducts,
@@ -334,6 +345,49 @@ export function certificationOf(
   return searchNames(examCode, { title: "" }, certifications).certification;
 }
 
+/** A JSON file of src/data_files, or undefined when there is none. */
+function readDataFile(...names: string[]) {
+  const file = path.join(REPO_ROOT, "src", "data_files", ...names);
+  return fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, "utf8"))
+    : undefined;
+}
+
+/**
+ * A change to the skills an exam measures that is ahead or took effect in the last 30 days, in the words of the
+ * banner on its exam page and on the page of its course (which also says which of its two versions the text is).
+ */
+export function skillsChangeOf(
+  slug: string,
+  todayIso = new Date().toISOString().slice(0, 10),
+  read = readDataFile,
+): Pick<DocPage, "skillsChange"> {
+  const ofCourse = courseCodeOfEntry(slug);
+  const code = examCodeOfSlug(slug) ?? ofCourse;
+  const history = code && read("study-guide-history", `${code}.json`);
+  if (!history) return {};
+  const versions = versionState(history, new Date(`${todayIso}T00:00:00Z`));
+  if (!versions.banner) return {};
+  let note: string | undefined;
+  if (ofCourse) {
+    const to = changedTo(versions);
+    const [course, next, previous] = ["", ".next", ".previous"].map((which) =>
+      read("courses", `${code}${which}.json`),
+    );
+    const view = courseView(to, { course, next, previous });
+    note = courseNote(versions.banner, to, course, next, view, {
+      text: true,
+    })?.now;
+  }
+  return {
+    skillsChange: {
+      ...changeWords(versions.banner),
+      ...(note ? { course: note } : {}),
+      path: changePath(code),
+    },
+  };
+}
+
 /** "azure/az-104" -> "AZ-104" (an exam page of one of the eight areas; four digits: a blueprint survey's code), else undefined. */
 function examCodeOfSlug(slug: string): string | undefined {
   return /^(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)\/([a-z]{2,3}-\d{3,4})$/i
@@ -520,6 +574,7 @@ export function buildDocs(
           : {}),
         category: categoryFrom(file, docsDir),
         ...examLifecycle(examCodeOfSlug(slug), todayIso),
+        ...skillsChangeOf(slug, todayIso),
         ...(voucherCategory ? { voucherCategory } : {}),
         ...(voucherStarts ? { voucherStarts } : {}),
         ...(voucherEnds ? { voucherEnds } : {}),

@@ -15,6 +15,7 @@ interface Props {
     | "security";
 }
 
+// The area is the list's anchor as well: /certs/labs/azure/ leads to /certs/labs/#azure (deployment-redirects.mjs).
 const { category } = Astro.props;
 
 // the Markdown copy of the page lists the same entries (src/utils/markdown/serializeMdx.ts)
@@ -22,11 +23,11 @@ const labs = labEntries(await getCollection("docs"), category);
 ---
 
 {labs.length > 0 ? (
-  <CardGrid>
+  <CardGrid id={category} class="scroll-mt-56">
     {labs.map(({ title, href }) => (
       <LinkCard title={title} href={href} />
     ))}
   </CardGrid>
 ) : (
-  <p>{NO_LABS}</p>
+  <p id={category} class="scroll-mt-56">{NO_LABS}</p>
 )}

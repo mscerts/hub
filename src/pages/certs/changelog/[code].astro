@@ -11,9 +11,12 @@ import { comparisonInput } from "@utils/guide-changes/compare.mjs";
 import { studyGuideHistory } from "@utils/guide-changes/load.mjs";
 import { buildChangePage } from "@utils/guide-changes/render.mjs";
 import {
+  changePath,
   examCodeOfEntry,
   guideChangeForChangesPage,
 } from "@utils/guide-change.mjs";
+import { pageTitle } from "@utils/page-title.mjs";
+import { socialCards } from "@utils/social/catalog";
 import { OUTLINE_PREFIXES } from "@utils/guide-changes/codes.mjs";
 
 export async function getStaticPaths() {
@@ -33,6 +36,7 @@ export async function getStaticPaths() {
 
 const { history } = Astro.props;
 const code = history.code;
+const card = (await socialCards()).get(changePath(code));
 const docs = await getCollection("docs");
 const exam = docs.find((entry) => examCodeOfEntry(entry.id) === code);
 // The exams being replaced and their replacement have a tab that compares their guides.
@@ -58,7 +62,7 @@ const trail = exam
 ---
 
 <MainLayout
-  title={`${page.title} | Microsoft Certification Hub`}
+  title={pageTitle(page.title, card?.title)}
   customDescription={page.description}
   wide
   noindex

@@ -19,6 +19,15 @@ const btnTitle = "Go Back";
   noindex
   structuredData={false}
 >
+  {/* Every address of the site is in small letters. Somebody who types one writes the exam code as Microsoft does,
+      "/certs/azure/AZ-104/", so try the same address in small letters before showing the error. */}
+  <script is:inline>
+    (() => {
+      const path = location.pathname;
+      const small = path.toLowerCase();
+      if (small !== path) location.replace(small + location.search + location.hash);
+    })();
+  </script>
   <section class="grid h-svh place-content-center">
     <div class="mx-auto max-w-(--breakpoint-xl) px-4 py-8 lg:px-6 lg:py-16">
       <div class="mx-auto max-w-(--breakpoint-sm) text-center">

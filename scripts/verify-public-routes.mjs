@@ -214,7 +214,8 @@ const decodeAttribute = (value) =>
 
 /**
  * Every exam page tells the site's search its official exam name (src/utils/search-names.mjs). Without it nobody who
- * searches for that name finds the page: until December 25, 2026 none of the 62 names brought up its page first.
+ * searches for that name finds the page: until December 25, 2026 none of the 62 names brought up its page first. Search
+ * engines get the name in the page's title (src/utils/page-title.mjs).
  * Reads the pages' sources, so a new exam page is covered the day it is added.
  */
 export async function verifyExamSearchNames(distDir, docsDir) {
@@ -235,9 +236,61 @@ export async function verifyExamSearchNames(distDir, docsDir) {
         errors.push(
           `/${route}/: the search doesn't get the exam name "${examName}" (it gets ${title ? `"${decodeAttribute(title)}"` : "none"})`,
         );
+      const shown = decodeAttribute(html.match(/<title>([^<]*)</)?.[1] ?? "");
+      if (!shown.includes(`: ${examName} `))
+        errors.push(
+          `/${route}/: the page's title "${shown}" doesn't say the exam name "${examName}"`,
+        );
     }
   }
   return { checked, errors };
+}
+
+/**
+ * A page with the banner of a study guide change says the same at the top of its Markdown copy, which assistants
+ * read in place of the page (guideChangeMarkdown in src/utils/guide-change.mjs). The change page has no copy.
+ */
+export async function verifyChangeNotices(distDir) {
+  const errors = [];
+  let checked = 0;
+  for (const folder of [...EXAM_AREAS, "courses"]) {
+    const pages = await readdir(join(distDir, "certs", folder), {
+      withFileTypes: true,
+    }).catch(() => []);
+    for (const page of pages.filter((entry) => entry.isDirectory())) {
+      const route = `certs/${folder}/${page.name}`;
+      const html = await readFile(join(distDir, route, "index.html"), "utf8");
+      if (!/\bdata-guide-change="/.test(html)) continue;
+      checked++;
+      const copy = await readFile(join(distDir, `${route}.md`), "utf8").catch(
+        () => "",
+      );
+      const code = page.name.toLowerCase();
+      if (
+        !/\n---\n> \*\*/.test(copy) ||
+        !copy.includes(`> [See what changed](/certs/changelog/${code}/)`)
+      )
+        errors.push(
+          `/${route}.md: the copy doesn't tell of the study guide change that the page shows`,
+        );
+    }
+  }
+  return { checked, errors };
+}
+
+/** Every page that a redirect leads to exists, and so does the anchor when the redirect names one ("/certs/#azure"). */
+export async function verifyRedirectTargets(distDir, targets) {
+  const errors = [];
+  for (const target of new Set(targets)) {
+    if (!target.startsWith("/")) continue;
+    const [path, anchor] = target.split("#");
+    const file = path.endsWith("/") ? `${path}index.html` : path;
+    const page = await readFile(join(distDir, file), "utf8").catch(() => null);
+    if (page === null) errors.push(`a redirect leads to ${path}: no such page`);
+    else if (anchor && !page.includes(`id="${anchor}"`))
+      errors.push(`a redirect leads to ${target}: no such anchor on the page`);
+  }
+  return errors;
 }
 
 export async function verifyPublicRoutes(
@@ -283,11 +336,7 @@ export async function verifyPublicRoutes(
     rules.size <= 2000,
     "Cloudflare Pages permits at most 2000 static redirects",
   );
-  for (const target of new Set(rules.values())) {
-    if (!target.startsWith("/")) continue;
-    const file = target.endsWith("/") ? `${target}index.html` : target;
-    await access(join(distDir, file.replace(/^\//, "")));
-  }
+  assert.deepEqual(await verifyRedirectTargets(distDir, rules.values()), []);
   for (const [, href] of index.matchAll(/href="(\/certs\/[^"?#]+\/)"/g)) {
     await access(join(distDir, `${href.replace(/^\//, "")}index.html`));
   }
@@ -298,9 +347,11 @@ export async function verifyPublicRoutes(
   const names = await verifyExamSearchNames(distDir, docsDir);
   assert.deepEqual(names.errors, []);
   assert.ok(names.checked > 0, "no exam page with an official exam name");
+  const notices = await verifyChangeNotices(distDir);
+  assert.deepEqual(notices.errors, []);
 
   console.log(
-    `Verified exam index, sitemap exclusions, ${checkedPages} HTML pages' anchors/assets, the exam names of ${names.checked} pages for the search, and ${rules.size} deployment redirects.`,
+    `Verified exam index, sitemap exclusions, ${checkedPages} HTML pages' anchors/assets, the exam names of ${names.checked} pages for the search, the study guide changes in ${notices.checked} Markdown copies, and ${rules.size} deployment redirects.`,
   );
 }
 

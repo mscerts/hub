@@ -98,6 +98,22 @@ test("a guide that names only the month counts from its 1st, and the sentence na
   assert.equal(says("2027-03-31"), null);
 });
 
+test("a text that is read later than it is written names the date without a count of days", () => {
+  const says = (kind, basis) => guideChangeSentence({ kind }, LABEL, basis);
+  assert.equal(
+    says("upcoming"),
+    "The skills measured change on November 16, 2026.",
+  );
+  assert.equal(
+    says("recent"),
+    "The skills measured changed on November 16, 2026.",
+  );
+  assert.equal(
+    says("recent", "seen"),
+    "We saw the skills measured change on November 16, 2026.",
+  );
+});
+
 test("a month and a day in it are not earlier or later than each other", () => {
   assert.equal(isEarlier("2026-07", "2026-07-20"), false);
   assert.equal(isEarlier("2026-07-20", "2026-07"), false);

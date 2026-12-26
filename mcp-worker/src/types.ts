@@ -5,6 +5,22 @@ export interface ResourceLink {
   tab?: string;
 }
 
+/** The banner of a study guide change in words (src/utils/guide-changes/notice.mjs). */
+export interface SkillsChange {
+  /** The day the new skills count from (YYYY-MM-DD), or the month (YYYY-MM) when Microsoft names no day. */
+  date: string;
+  /** The first day on which `after` holds in place of `before`, and the last day on which anything is said. */
+  firstDay: string;
+  lastDay: string;
+  before: string;
+  after: string;
+  summary: string;
+  /** Course pages only: which of the two versions of the course the text is. */
+  course?: string;
+  /** The page that shows what changed, from the root of the site. */
+  path: string;
+}
+
 export interface DocPage {
   slug: string;
   title: string;
@@ -19,6 +35,8 @@ export interface DocPage {
   retirementDate?: string;
   /** Exam pages only: the code of the exam that replaces it. */
   replacedBy?: string;
+  /** Exam and course pages: a change to the skills measured that is ahead or took effect in the last 30 days. */
+  skillsChange?: SkillsChange;
   voucherCategory?: "100%" | "50%" | "Special";
   voucherStarts?: string;
   voucherEnds?: string;

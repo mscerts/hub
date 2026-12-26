@@ -345,6 +345,15 @@ test("the lists of the voucher page and the lab page are written out in their co
   );
 });
 
+test("a box that the page shows above its content stands between the front matter and the text", async () => {
+  const entry = { id: "azure/az-104", data: { title: "T" }, body: "Text.\n" };
+  assert.equal(
+    await serializeEntry(entry, [], "> Box.\n"),
+    '---\ntitle: "T"\n---\n> Box.\n\nText.\n',
+  );
+  assert.equal(await serializeEntry(entry), '---\ntitle: "T"\n---\nText.\n');
+});
+
 test("a component the copy knows nothing about stops the build, with the page and the component in the message", async () => {
   await assert.rejects(
     serializeEntry({

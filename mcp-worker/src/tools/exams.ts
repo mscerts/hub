@@ -1,5 +1,6 @@
 import type { RegisteredTool, ToolResult } from "../protocol.ts";
 import { MAX_RESULTS, examSearch } from "../search.ts";
+import { skillsChange, skillsChangeOn } from "../skills-change.ts";
 import type { ContentBundle, DocPage } from "../types.ts";
 
 const EXAM_CATEGORIES = [
@@ -16,7 +17,11 @@ const EXAM_CATEGORIES = [
 export const LIFECYCLE_HELP =
   "'status' says where an exam stands: New, Beta, Upcoming, Potential (Microsoft has not confirmed it), " +
   "At risk, Retiring or Retired; an exam without it is generally available. " +
-  "'retirementDate' and 'replacedBy' come with an exam that retires or has retired.";
+  "'retirementDate' and 'replacedBy' come with an exam that retires or has retired. ";
+
+const LIST_HELP =
+  LIFECYCLE_HELP +
+  "'skillsChangeOn' is the day from which an exam measures other skills; msfthub_get_exam says what changes.";
 
 function isExamCategory(cat: string): boolean {
   return (EXAM_CATEGORIES as readonly string[]).includes(cat);
@@ -50,6 +55,7 @@ function summary(d: DocPage) {
     description: d.description,
     category: d.category,
     ...lifecycle(d),
+    ...skillsChangeOn(d),
     url: canonicalDocUrl(d.slug),
   };
 }
@@ -83,7 +89,7 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
         description:
           "List Microsoft certification exam study pages on msfthub. " +
           "Filter by category to narrow results. " +
-          LIFECYCLE_HELP,
+          LIST_HELP,
         inputSchema: {
           type: "object",
           properties: {
@@ -113,7 +119,8 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
           "Get all study resources for a specific Microsoft certification exam, " +
           "grouped by resource type (free courses, videos, practice tests, paid, misc). " +
           "Pass the exam code, e.g. 'AZ-900', 'SC-300', 'DP-900'. " +
-          LIFECYCLE_HELP,
+          LIFECYCLE_HELP +
+          "'skillsChange' says when the skills the exam measures change, or changed in the last 30 days, and what Microsoft changed.",
         inputSchema: {
           type: "object",
           properties: {
@@ -157,6 +164,7 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
           description: doc.description,
           category: doc.category,
           ...lifecycle(doc),
+          ...skillsChange(doc),
           url: canonicalDocUrl(doc.slug),
           content: doc.body,
           resources: grouped,
@@ -172,7 +180,7 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
           "Search Microsoft certification exam pages by keywords, in any order: products, roles, topics or exam codes. " +
           "Searches the exam codes, official exam names, certification names, descriptions and the titles of the study resources. " +
           `Returns up to ${MAX_RESULTS} exams, the best match first; msfthub_list_exams has all of them. ` +
-          LIFECYCLE_HELP,
+          LIST_HELP,
         inputSchema: {
           type: "object",
           properties: {
