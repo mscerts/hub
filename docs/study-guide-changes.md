@@ -185,7 +185,7 @@ The build writes the banner's text, but the day count ("in 6 days", "3 days ago"
 **For assistants.** Two places hand a page on as plain text, and both say what the banner says (since 2026-12-26; before that an assistant could not know that an exam was about to change):
 
 - the Markdown copy of an exam or a course page (`<route>.md`) has the banner as a box between its front matter and the text, with the same links (`guideChangeMarkdown`). `scripts/verify-public-routes.mjs` fails a build in which a page has the banner and its copy does not;
-- the MCP server answers `msfthub_get_exam` and `msfthub_get_course` with `skillsChange` (the date, what Microsoft changed and the address of the change page), and gives `skillsChangeOn`, the day of a change that is still ahead, in its lists of exams.
+- the MCP server answers `msfthub_get_exam` and `msfthub_get_course` with `skillsChange` (the date, what Microsoft changed and the address of the change page), and gives `skillsChangeOn`, the day of a change that is still ahead, in its lists of exams and with the exams of a certification (`msfthub_get_certification_path`).
 
 Both are written before the day they are read, so they name the date and no count of days (`changeWords` in `notice.mjs`). The MCP server's content can be weeks old, so it holds the sentence for before the day and the one for after it, and the server picks one on the day of the question (`mcp-worker/src/skills-change.ts`). A course page's text holds one version of the course, so it says which one that is and that the other one is on the Upcoming or the Previous tab of the page (`courseNote` with `text: true`).
 

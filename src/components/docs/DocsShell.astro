@@ -71,7 +71,10 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
 
 <div data-docs class="w-full bg-background dark:bg-neutral-900">
   <CodeBlocks />
-  <div class="docs-layout relative flex min-h-[calc(100vh-4rem)] w-full" data-docs-layout>
+  <div
+    class="docs-layout relative flex min-h-[calc(100vh-4rem)] w-full"
+    data-docs-layout
+  >
     <aside
       id="docs-desktop-sidebar"
       class="docs-sidebar hidden min-h-[calc(100vh-4rem)] w-80 shrink-0 border-r border-border bg-chrome lg:block dark:border-neutral-700 dark:bg-neutral-900"
@@ -95,18 +98,23 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
             if (!scroller.clientHeight) return;
             try {
               const saved = JSON.parse(
-                sessionStorage.getItem("docs-sidebar:scroll:v1:desktop") ?? "null",
+                sessionStorage.getItem("docs-sidebar:scroll:v1:desktop") ??
+                  "null",
               );
               if (!Number.isFinite(saved?.top)) return;
               const groups = JSON.parse(
                 sessionStorage.getItem("docs-sidebar:groups:v1") ?? "null",
               );
-              for (const group of scroller.querySelectorAll("[data-docs-group-key]")) {
+              for (const group of scroller.querySelectorAll(
+                "[data-docs-group-key]",
+              )) {
                 const stored = groups?.[group.dataset.docsGroupKey];
-                group.open = Boolean(group.querySelector('[aria-current="page"]')) ||
+                group.open =
+                  Boolean(group.querySelector('[aria-current="page"]')) ||
                   (typeof stored === "boolean" ? stored : group.open);
                 group.classList.toggle("active", group.open);
-                group.querySelector(":scope > summary")
+                group
+                  .querySelector(":scope > summary")
                   ?.setAttribute("aria-expanded", String(group.open));
               }
               scroller.scrollTop = Math.max(0, saved.top);
@@ -147,7 +155,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
         class="mx-auto max-w-4xl px-5 py-8 sm:px-8 sm:py-12 lg:px-10"
       >
         <nav
-          class="text-xs font-medium text-neutral-500 dark:text-[#9aa7b5]"
+          class="text-xs font-medium text-neutral-600 dark:text-[#9aa7b5]"
           aria-label="Breadcrumb"
         >
           <a
@@ -285,7 +293,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
                 />
               </span>
               <span class="min-w-0 flex-1">
-                <span class="block text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                <span class="block text-xs font-medium text-neutral-600 dark:text-neutral-400">
                   On this page
                 </span>
                 <span data-docs-toc-current class="block truncate">
@@ -294,7 +302,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
               </span>
               <Icon
                 name="ph:caret-down"
-                class="docs-mobile-toc-chevron size-4 text-neutral-500 transition-transform duration-200 dark:text-neutral-400"
+                class="docs-mobile-toc-chevron size-4 text-neutral-600 transition-transform duration-200 dark:text-neutral-400"
                 aria-hidden="true"
               />
             </summary>
@@ -321,7 +329,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
                 rel="prev"
                 class="min-w-0 rounded-xl border border-neutral-200 p-4 text-neutral-700 transition hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:border-neutral-700 dark:text-neutral-200 dark:hover:border-blue-500"
               >
-                <span class="block text-xs text-neutral-500 dark:text-neutral-400">
+                <span class="block text-xs text-neutral-600 dark:text-neutral-400">
                   <span aria-hidden="true">← </span>Previous
                 </span>
                 <span class="mt-1 block break-words text-sm font-semibold">
@@ -335,7 +343,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
                 rel="next"
                 class="min-w-0 rounded-xl border border-neutral-200 p-4 text-right text-neutral-700 transition hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:col-start-2 dark:border-neutral-700 dark:text-neutral-200 dark:hover:border-blue-500"
               >
-                <span class="block text-xs text-neutral-500 dark:text-neutral-400">
+                <span class="block text-xs text-neutral-600 dark:text-neutral-400">
                   Next<span aria-hidden="true"> →</span>
                 </span>
                 <span class="mt-1 block break-words text-sm font-semibold">
@@ -351,7 +359,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
               href={editUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-sm text-sm font-medium text-neutral-600 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 dark:text-neutral-400 dark:hover:text-blue-300"
+              class="inline-flex min-h-9 items-center gap-2 rounded-sm text-sm font-medium text-neutral-600 md:min-h-0 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 dark:text-neutral-400 dark:hover:text-blue-300"
             >
               <Icon name="ph:pencil-simple" class="size-4" aria-hidden="true" />
               Edit this page

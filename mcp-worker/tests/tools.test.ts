@@ -4,9 +4,12 @@ import { describe, test } from "node:test";
 import { versionState } from "../../src/utils/guide-changes/state.mjs";
 import {
   attrVal,
+  WHAT_COMES_AFTER,
+  buildCertifications,
   buildDocs,
   cleanDocBody,
   examLifecycle,
+  expandCertRoadmap,
   expandMeasureUpCard,
   extractLinks,
   skillsChangeOf,
@@ -14,6 +17,10 @@ import {
 } from "../scripts/bundle.ts";
 import { skillsChange, skillsChangeOn } from "../src/skills-change.ts";
 import { examTools } from "../src/tools/exams.ts";
+import {
+  certificationTools,
+  matchCertifications,
+} from "../src/tools/certifications.ts";
 import {
   blogTools,
   courseTools,
@@ -23,7 +30,10 @@ import {
 } from "../src/tools/rest.ts";
 import type { ContentBundle, DocPage } from "../src/types.ts";
 
-function parseResult(result: { content: { text: string }[]; isError?: boolean }) {
+function parseResult(result: {
+  content: { text: string }[];
+  isError?: boolean;
+}) {
   assert.notEqual(result.isError, true, result.content[0]?.text);
   return JSON.parse(result.content[0]?.text ?? "null") as unknown;
 }
@@ -40,6 +50,37 @@ describe("bundle extraction helpers", () => {
     assert.equal(
       attrVal(`title="Exam &quot;Beta&quot; &amp; Prep"`, "title"),
       'Exam "Beta" & Prep',
+    );
+  });
+
+  test("writes the certification roadmap into the page as a nested list", () => {
+    const body = expandCertRoadmap("Intro\n\n<CertRoadmap />\n");
+    assert.match(
+      body,
+      /^- What are you looking for\?[\s\S]*Why are you interested in Microsoft Certifications\?/m,
+    );
+    assert.match(
+      body,
+      /\[AZ-104: Microsoft Azure Administrator\]\(\/certs\/azure\/az-104\/\)/,
+    );
+    assert.equal(expandCertRoadmap("no roadmap"), "no roadmap");
+    const branch = expandCertRoadmap(
+      '<CertRoadmap start="security-focus" history />',
+    );
+    assert.match(branch, /^- What do you do in security\?/);
+    assert.doesNotMatch(branch, /What do you do on Azure/);
+  });
+
+  test("leaves what comes after an exam to the tool for it, so that the roadmap fits into one answer", () => {
+    const body = expandCertRoadmap("<CertRoadmap />");
+    // apps cut or refuse an answer of more than about 25,000 tokens
+    assert.ok(body.length < 100_000, `${body.length} characters`);
+    assert.ok(body.includes(WHAT_COMES_AFTER));
+    const tools = certificationTools({ docs: [], blogs: [] });
+    assert.ok(
+      tools.some(({ definition }) =>
+        WHAT_COMES_AFTER.startsWith(`${definition.name} `),
+      ),
     );
   });
 
@@ -144,6 +185,28 @@ Text after it.
       assert.match(doc.retirementDate ?? "", /^\d{4}-\d{2}-\d{2}$/, doc.slug);
       assert.match(doc.body, /being retired on|were retired on|was retired on/, doc.slug);
     }
+  });
+
+  test("the exam tools and the certification tools say the same about an exam", () => {
+    const pages = new Map(
+      buildDocs()
+        .filter((doc) => !/^(?:courses|labs)\//.test(doc.slug))
+        .map((doc) => [doc.slug.split("/")[1]?.toUpperCase(), doc]),
+    );
+    let compared = 0;
+    for (const cert of buildCertifications())
+      for (const exam of cert.exams) {
+        const page = pages.get(exam.code);
+        if (!page) continue; // archived: the exam tools do not have it
+        compared++;
+        for (const field of [
+          "status",
+          "retirementDate",
+          "replacedBy",
+        ] as const)
+          assert.equal(exam[field], page[field], `${exam.code}: ${field}`);
+      }
+    assert.ok(compared > 50, String(compared));
   });
 
   test("tells of a change to the skills on the exam page and on the page of its course", () => {
@@ -331,9 +394,14 @@ Text after it.
       { title: "Current Module", href: "https://learn.microsoft.com/current" },
     ]);
     assert.deepEqual(extractLinks(mdx, "2027-01-11"), [
-      { title: "Upcoming Module", href: "https://learn.microsoft.com/upcoming" },
+      {
+        title: "Upcoming Module",
+        href: "https://learn.microsoft.com/upcoming",
+      },
     ]);
-    const currentBody = cleanDocBody(unwrapActiveCourseVersion(mdx, "2026-11-18"));
+    const currentBody = cleanDocBody(
+      unwrapActiveCourseVersion(mdx, "2026-11-18"),
+    );
     assert.match(currentBody, /## Current Domain/);
     assert.doesNotMatch(currentBody, /Upcoming Domain|Leaves|Legend/);
   });
@@ -464,7 +532,9 @@ describe("MCP content tools", () => {
 
   test("searches examName and returns canonical /certs/ URLs", async () => {
     const tools = examTools(sampleBundle);
-    const search = tools.find((t) => t.definition.name === "msfthub_search_exams")!;
+    const search = tools.find(
+      (t) => t.definition.name === "msfthub_search_exams",
+    )!;
     const matches = parseResult(
       await search.handler({ query: "Azure Administrator" }),
     ) as Array<{ slug: string; examName?: string; url: string }>;
@@ -542,14 +612,22 @@ describe("MCP content tools", () => {
 
   test("excludes paused/unlisted vouchers lacking voucherCategory", async () => {
     const tools = voucherTools(sampleBundle);
-    const list = tools.find((t) => t.definition.name === "msfthub_list_vouchers")!;
+    const list = tools.find(
+      (t) => t.definition.name === "msfthub_list_vouchers",
+    )!;
     const get = tools.find((t) => t.definition.name === "msfthub_get_voucher")!;
     const items = parseResult(await list.handler({})) as Array<{
       slug: string;
       url: string;
     }>;
-    assert.deepEqual(items.map((i) => i.slug), ["vouchers/studentdiscount"]);
-    assert.equal(items[0]?.url, "https://msfthub.com/certs/vouchers/studentdiscount/");
+    assert.deepEqual(
+      items.map((i) => i.slug),
+      ["vouchers/studentdiscount"],
+    );
+    assert.equal(
+      items[0]?.url,
+      "https://msfthub.com/certs/vouchers/studentdiscount/",
+    );
 
     const paused = await get.handler({ slug: "virtualtrainingdays" });
     assert.equal(paused.isError, true);
@@ -557,8 +635,12 @@ describe("MCP content tools", () => {
 
   test("includes both guide and prepare pages in guideTools", async () => {
     const tools = guideTools(sampleBundle);
-    const list = tools.find((t) => t.definition.name === "msfthub_list_guides")!;
-    const items = parseResult(await list.handler({})) as Array<{ slug: string }>;
+    const list = tools.find(
+      (t) => t.definition.name === "msfthub_list_guides",
+    )!;
+    const items = parseResult(await list.handler({})) as Array<{
+      slug: string;
+    }>;
     assert.deepEqual(
       items.map((i) => i.slug),
       ["guide/schedulingexam", "prepare/role-based"],
@@ -612,6 +694,234 @@ describe("MCP content tools", () => {
     const posts = parseResult(await listBlog!.handler({})) as Array<{
       url: string;
     }>;
-    assert.equal(posts[0]?.url, "https://msfthub.com/news/new-site-and-changes/");
+    assert.equal(
+      posts[0]?.url,
+      "https://msfthub.com/news/new-site-and-changes/",
+    );
+  });
+});
+
+describe("certification poster tools", () => {
+  const cert = (
+    slug: string,
+    tier: string,
+    codes: string[],
+    extra: Partial<import("../src/types.ts").MapCertification> = {},
+  ) => ({
+    slug,
+    title: `Microsoft Certified: ${slug}`,
+    name: slug,
+    area: "azure",
+    column: "azure-infrastructure",
+    tier,
+    retired: false,
+    roles: [],
+    exams: codes.map((code) => ({
+      code,
+      name: `Exam ${code}`,
+      url: `https://msfthub.com/certs/azure/${code.toLowerCase()}/`,
+    })),
+    prerequisites: [],
+    prerequisitesAll: false,
+    qualifiesToward: [],
+    replacedBy: [],
+    partnerDesignations: [],
+    nextSteps: [],
+    ...extra,
+  });
+  const bundle = {
+    docs: [],
+    blog: [],
+    generatedAt: "2026-12-11T00:00:00.000Z",
+    contentTrust: "untrusted",
+    certifications: [
+      cert("azure-administrator", "associate", ["AZ-104"], {
+        qualifiesToward: ["azure-solutions-architect"],
+        nextSteps: [
+          {
+            label: "Then take (Expert)",
+            summary: "AZ-305 needs AZ-104:",
+            certifications: ["azure-solutions-architect"],
+          },
+        ],
+      }),
+      cert("azure-solutions-architect", "expert", ["AZ-305"], {
+        prerequisites: ["azure-administrator"],
+      }),
+      cert("azure-developer", "associate", ["AZ-204"], { retired: true }),
+    ],
+  } as ContentBundle;
+  const [list, get] = certificationTools(bundle);
+
+  test("lists live certifications, filtered by tier and name", () => {
+    const all = parseResult(list!.handler({})) as {
+      certifications: { slug: string }[];
+    };
+    assert.deepEqual(
+      all.certifications.map((c) => c.slug),
+      ["azure-administrator", "azure-solutions-architect"],
+    );
+    const experts = parseResult(list!.handler({ tier: "expert" })) as {
+      certifications: { slug: string }[];
+    };
+    assert.deepEqual(
+      experts.certifications.map((c) => c.slug),
+      ["azure-solutions-architect"],
+    );
+    const retired = parseResult(
+      list!.handler({ includeRetired: true, query: "developer" }),
+    ) as { certifications: { slug: string; retired?: boolean }[] };
+    assert.deepEqual(retired.certifications, [
+      {
+        slug: "azure-developer",
+        name: "Microsoft Certified: azure-developer",
+        tier: "associate",
+        exams: ["AZ-204"],
+        retired: true,
+      },
+    ]);
+  });
+
+  test("a certification's path: by exam code, with its prerequisites and next steps", () => {
+    const path = parseResult(get!.handler({ certification: "az-305" })) as {
+      slug: string;
+      map: string;
+      prerequisites: { need: string; certifications: { slug: string }[] };
+    };
+    assert.equal(path.slug, "azure-solutions-architect");
+    assert.equal(
+      path.map,
+      "https://msfthub.com/certs/guide/certification-poster/#azure-solutions-architect",
+    );
+    assert.equal(path.prerequisites.need, "one of");
+    assert.deepEqual(
+      path.prerequisites.certifications.map((c) => c.slug),
+      ["azure-administrator"],
+    );
+    const admin = parseResult(
+      get!.handler({ certification: "Azure-Administrator" }),
+    ) as {
+      countsToward: { slug: string }[];
+      nextSteps: {
+        stage: string;
+        why: string;
+        certifications: { slug: string }[];
+      }[];
+    };
+    assert.deepEqual(
+      admin.countsToward.map((c) => c.slug),
+      ["azure-solutions-architect"],
+    );
+    assert.equal(admin.nextSteps[0]?.why, "AZ-305 needs AZ-104:");
+    assert.equal(
+      get!.handler({ certification: "nothing like it" }).isError,
+      true,
+    );
+  });
+
+  test("a certification's exam names the day from which it measures other skills", () => {
+    const change = {
+      date: "2999-01-11",
+      firstDay: "2999-01-11",
+      lastDay: "2999-02-09",
+      before: "The skills measured change on January 11, 2999.",
+      after: "The skills measured changed on January 11, 2999.",
+      summary: "Microsoft added 1 task.",
+      path: "/certs/changelog/az-104/",
+    };
+    const examsOf = (skillsChange: typeof change, code: string) => {
+      const url = "https://msfthub.com/certs/azure/az-104/";
+      const tools = certificationTools({
+        ...bundle,
+        docs: [{ slug: "azure/az-104", skillsChange } as DocPage],
+        certifications: bundle.certifications!.map((item) => ({
+          ...item,
+          exams: item.exams.map((exam) =>
+            exam.code === "AZ-104" ? { ...exam, url } : exam,
+          ),
+        })),
+      });
+      const answer = parseResult(tools[1]!.handler({ certification: code }));
+      return (answer as { exams: { skillsChangeOn?: string }[] }).exams;
+    };
+    assert.equal(examsOf(change, "AZ-104")[0]?.skillsChangeOn, "2999-01-11");
+    assert.equal(examsOf(change, "AZ-305")[0]?.skillsChangeOn, undefined);
+    // from the day itself on the exam has its new skills
+    const over = { ...change, date: "2026-01-11", firstDay: "2026-01-11" };
+    assert.equal(examsOf(over, "AZ-104")[0]?.skillsChangeOn, undefined);
+    // the exams of the hub's own map lead to its own pages
+    const slugs = new Set(buildDocs().map((doc) => doc.slug));
+    const live = buildCertifications()
+      .filter((item) => !item.retired)
+      .flatMap((item) => item.exams)
+      .map((exam) => /^https:\/\/msfthub\.com\/certs\/(.+)\/$/.exec(exam.url)?.[1]);
+    assert.ok(live.length > 50);
+    assert.ok(live.filter((slug) => slug && slugs.has(slug)).length > 50);
+  });
+
+  test("an exam code in any spelling, and a name that fits several certifications", () => {
+    const slug = (certification: string) =>
+      (parseResult(get!.handler({ certification })) as { slug: string }).slug;
+    for (const spelling of ["AZ-104", "az104", " Exam AZ-104 ", "exam az 104"])
+      assert.equal(slug(spelling), "azure-administrator", spelling);
+    assert.equal(slug("solutions"), "azure-solutions-architect");
+    // a retired one is meant only when no other certification has the words
+    assert.equal(slug("developer"), "azure-developer");
+    const several = get!.handler({ certification: "azure" });
+    assert.equal(several.isError, true);
+    assert.match(
+      several.content[0]!.text,
+      /^'azure' fits several certifications: .*\(AZ-104\); .*\(AZ-305\)\. Pass an exam code\.$/,
+    );
+    assert.doesNotMatch(several.content[0]!.text, /AZ-204/);
+    const byCode = parseResult(list!.handler({ query: "az-305" })) as {
+      certifications: { slug: string }[];
+    };
+    assert.deepEqual(
+      byCode.certifications.map((c) => c.slug),
+      ["azure-solutions-architect"],
+    );
+  });
+
+  test("the bundle's certifications come from the hub's map, every next step among them", () => {
+    const certifications = buildCertifications();
+    const slugs = new Set(certifications.map((c) => c.slug));
+    assert.ok(certifications.length > 50);
+    const admin = certifications.find((c) => c.slug === "azure-administrator");
+    assert.ok(admin);
+    assert.ok(admin.qualifiesToward.includes("azure-solutions-architect"));
+    const meant = (query: string) =>
+      matchCertifications(certifications, query).map((c) => c.slug);
+    // the words of AZ-104's name are in DP-300's too, but only AZ-104 has them as they stand
+    assert.deepEqual(meant("Azure Administrator"), ["azure-administrator"]);
+    assert.ok(meant("Fabric").length > 1);
+    // every certification is found by its slug, its title and its exams' codes (an exam of a combined
+    // certification stands for its own)
+    for (const c of certifications) {
+      assert.deepEqual(meant(c.slug), [c.slug]);
+      assert.deepEqual(meant(c.title), [c.slug]);
+      for (const exam of c.exams) {
+        const [one, ...others] = matchCertifications(certifications, exam.code);
+        assert.equal(others.length, 0);
+        assert.ok(
+          one?.exams.some((e) => e.code === exam.code),
+          exam.code,
+        );
+      }
+    }
+    assert.ok(
+      admin.exams.every((e) => e.url.startsWith("https://msfthub.com/")),
+    );
+    for (const c of certifications) {
+      for (const stage of c.nextSteps)
+        for (const slug of stage.certifications)
+          assert.ok(slugs.has(slug), `${c.slug} -> ${slug}`);
+      for (const slug of [
+        ...c.prerequisites,
+        ...c.qualifiesToward,
+        ...c.replacedBy,
+      ])
+        assert.ok(slugs.has(slug), `${c.slug} names ${slug}`);
+    }
   });
 });

@@ -3,6 +3,11 @@ import assert from "node:assert/strict";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readExamName } from "../src/utils/exam-name.mjs";
+import {
+  fromAddress,
+  indexModel,
+  toAddress,
+} from "../tools/mega-diagram/view.mjs";
 
 const EXAM_AREAS = [
   "azure",
@@ -72,8 +77,22 @@ export async function redirectsInSitemap(distDir) {
 }
 
 /**
+ * What a link to a view of the mega diagram gets wrong, or null: its address (`#open=AZ-104`) names no element, so
+ * the diagram's own rules read it, with the data that is in the page.
+ */
+function wrongOnDiagram(page, fragment) {
+  const data = page.html.match(/const MODEL = (\{.*\});\r?\n/)?.[1];
+  if (!data) return "finds no data in the page";
+  page.index ??= indexModel(JSON.parse(data));
+  const { view, open, unknown } = fromAddress(page.index, fragment);
+  if (unknown.length) return `names ${unknown.join(", ")}`;
+  return toAddress(page.index, view, open) ? null : "changes nothing";
+}
+
+/**
  * Verify across a built `dist/` tree that:
- * 1. Every internal `#fragment` link resolves to an actual `id="..."` on the target HTML page.
+ * 1. Every internal `#fragment` link resolves to an actual `id="..."` on the target HTML page, or to a view of the
+ *    mega diagram.
  * 2. Every `https://msfthub.com/...` image referenced in `<meta property="og:image">`,
  *    `<meta name="twitter:image">`, or JSON-LD structured data exists in `dist/`.
  */
@@ -136,7 +155,14 @@ export async function verifyBuiltHtmlAnchorsAndAssets(
         );
         continue;
       }
-      if (!target.ids.has(fragment)) {
+      if (target.ids.has(fragment)) continue;
+      if (targetRoute === "/certs/mega-diagram/") {
+        const wrong = wrongOnDiagram(target, rawFrag);
+        if (wrong)
+          errors.push(
+            `${route}: link "${rawHref}" to the mega diagram ${wrong}`,
+          );
+      } else {
         errors.push(
           `${route}: anchor link "${rawHref}" targets missing id="#${fragment}" on "${targetRoute}"`,
         );

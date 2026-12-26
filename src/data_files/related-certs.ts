@@ -1,7 +1,20 @@
 // Official certification requirements, verified December 25, 2026. An Expert certification whose exam has retired is left
 // out of the dropdown by itself (src/utils/related-certs.mjs), so its entry can be removed whenever it is convenient.
+// Every Expert's prerequisite is a certification that has to be held and active ("certification"):
+// passing its exam is not enough once the certification has expired, and certifications change
+// less often than their exams. AZ-401's announcement says "pass" one of the exams, and Learn's page
+// lists no prerequisite yet; the maintainers decided on December 12, 2026 that it follows the same
+// rule as every other Expert. "exam" stays supported for a requirement that really is a pass.
 // PL-400 is now AB-400, earning the same Power Platform Developer certification.
-export const certificationRequirements = [
+/** One Expert certification's requirement: its prerequisites and what holding them means. */
+type CertificationRequirement = {
+  readonly expert: string;
+  readonly prerequisites: readonly string[];
+  readonly source: string;
+  readonly kind: "certification" | "exam";
+};
+
+export const certificationRequirements: readonly CertificationRequirement[] = [
   {
     expert: "AZ-305",
     prerequisites: ["AZ-104"],
@@ -28,7 +41,7 @@ export const certificationRequirements = [
     prerequisites: ["AZ-104", "GH-300"],
     source:
       "https://techcommunity.microsoft.com/blog/skills-hub-blog/new-microsoft-certified-agentic-devops-engineer-expert/4528356",
-    kind: "exam",
+    kind: "certification",
   },
   {
     expert: "AI-500",
@@ -58,7 +71,7 @@ export const certificationRequirements = [
       "https://learn.microsoft.com/credentials/certifications/agentic-ai-business-solutions-architect/",
     kind: "certification",
   },
-] as const;
+];
 
 // Where the card of a prerequisite leads while the hub has no page for its exam. All three have one today.
 export const externalPrerequisites: Record<

@@ -12,7 +12,7 @@ import {
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import test, { after } from "node:test";
+import { after } from "node:test";
 import { outlineLines, outlinePdf } from "./helpers/outline-pdf.mjs";
 import {
   AREA_BY_PREFIX,
@@ -56,6 +56,7 @@ import {
   parseExamNameFromTitle,
   parseHubPage,
   parseListing,
+  certificationKind,
   parseSitemapIndex,
   parseStudyGuide,
   potentialExams,
@@ -87,6 +88,10 @@ import {
   rejectFirstPushes,
   runBash,
 } from "./helpers/git-remote.mjs";
+import { concurrentTests } from "./helpers/concurrent-tests.mjs";
+
+// Independent end-to-end tests, run side by side (see the helper).
+const { test, register } = concurrentTests("new exam monitor");
 
 const root = resolve(import.meta.dirname, "../..");
 const fixtureDir = join(root, "tests", "fixtures", "new-exam");
@@ -207,6 +212,60 @@ test("a trailing (beta) marker is split off names and titles", () => {
     text: "Microsoft 365 Certified: Admin Associate",
     beta: false,
   });
+});
+
+test("a certification records its type, levels and roles as the listing files them", () => {
+  // Shape of the real listing item (Learn contentbrowser, 2026-12-10).
+  const item = {
+    uid: "certification.azure-administrator",
+    title: "Microsoft Certified: Azure Administrator Associate",
+    url: "/credentials/certifications/azure-administrator/",
+    credential_types: ["certification", "role-based"],
+    levels: ["intermediate"],
+    roles: ["administrator"],
+    display_roles: ["Administrator"],
+    display_levels: ["Intermediate"],
+    products: ["azure"],
+    display_products: ["Azure"],
+    exams: [],
+  };
+  assert.deepEqual(certificationKind(item), {
+    type: "role-based",
+    levels: ["intermediate"],
+    roles: ["Administrator"],
+  });
+  const [cert] = parseListing([item]).certifications;
+  assert.equal(cert.type, "role-based");
+  assert.deepEqual(cert.levels, ["intermediate"]);
+  assert.deepEqual(cert.roles, ["Administrator"]);
+  // Raw roles when no display names are given; nothing at all is no error.
+  assert.deepEqual(
+    certificationKind({
+      credential_types: ["certification", "MOS"],
+      levels: ["Advanced"],
+      roles: ["business-user"],
+    }),
+    { type: "mos", levels: ["advanced"], roles: ["business-user"] },
+  );
+  assert.deepEqual(certificationKind({}), { type: "", levels: [], roles: [] });
+  // A listing in another shape counts as one without them: no crash, and no "[object Object]" on the poster.
+  for (const odd of [
+    null,
+    "Administrator",
+    3,
+    {},
+    [{ name: "Admin" }, null, 3],
+  ])
+    assert.deepEqual(
+      certificationKind({
+        credential_types: odd,
+        levels: odd,
+        display_roles: odd,
+        roles: ["administrator"],
+      }),
+      { type: "", levels: [], roles: ["administrator"] },
+      JSON.stringify(odd),
+    );
 });
 
 test("the listing keeps certifications and standalone exams and ignores the rest", () => {
@@ -4517,26 +4576,18 @@ test("a degraded Learn that never answers hits the run deadline and reports it",
   const { world, learn, box } = await baselined();
   try {
     const before = await readFile(box.tracker);
-    for (const c of world.certs) {
-      world.pageHooks.set(c.slug, (_request, response) => {
-        setTimeout(() => {
-          response.setHeader("content-type", "text/html");
-          response.end(certHtml(c));
-        }, 400);
-        return true;
-      });
-    }
+    // The listing is read at once, the pages never answer.
+    for (const c of world.certs) world.pageHooks.set(c.slug, () => true);
     const started = Date.now();
-    const result = await runMonitor(box, learn, { RUN_DEADLINE_MS: "1500" });
+    const result = await runMonitor(box, learn, { RUN_DEADLINE_MS: "4000" });
 
     assert.equal(result.code, 1);
     assert.equal(result.outputs.extraction_failed, "true");
     assert.match(
       await readFile(box.error, "utf8"),
-      /run deadline \(RUN_DEADLINE_MS=1500\) was reached while reading certification pages/,
+      /run deadline \(RUN_DEADLINE_MS=4000\) was reached while reading certification pages/,
     );
     assert.deepEqual(await readFile(box.tracker), before);
-    // 13 pages at 400 ms on two workers would take about 2.6 s.
     assert.ok(Date.now() - started < 20000);
 
     // The listing is under the same deadline.
@@ -4691,7 +4742,8 @@ test("a Retry-After header is honoured and capped", async () => {
     assert.equal(result.code, 0, result.stderr);
     assert.ok(limitedAgain);
     assert.match(result.stderr, /attempt 1 failed \(429\)/);
-    assert.ok(Date.now() - startedCapped < 5000);
+    // Not capped at 20 ms, it would wait for a minute (the default cap).
+    assert.ok(Date.now() - startedCapped < 30000);
   } finally {
     await learn.close();
   }
@@ -6014,23 +6066,19 @@ test("slow guide pages hit the guide deadline: the guides keep their record and 
   const { world, learn, box } = await guideBaselined();
   try {
     const before = await readFile(box.tracker);
-    // Learn answers, but slower than the guide budget allows.
+    // The guides do not answer before the deadline, which also covers the two sitemap
+    // files: those are read at once, so the deadline only has to be long enough for a
+    // busy machine (this server shares its process with the tests running beside it).
     for (const code of COVERED) {
       Object.assign(world.guides[code], {
         lastmod: "2026-09-20",
         updates: [...world.guides[code].updates, "A new sentence."],
       });
-      world.guideHooks.set(code, (_request, response) => {
-        setTimeout(() => {
-          response.setHeader("content-type", "text/html");
-          response.end(guideHtml(code, world.guides[code]));
-        }, 400);
-        return true;
-      });
+      world.guideHooks.set(code, () => true);
     }
     world.certs.push(cert("azure-new-thing", [exam("AZ-950", "")]));
     world.studyGuides["AZ-950"] = "Designing New Things";
-    const result = await runMonitor(box, learn, { GUIDE_DEADLINE_MS: "250" });
+    const result = await runMonitor(box, learn, { GUIDE_DEADLINE_MS: "4000" });
 
     assert.equal(result.code, 0, result.stderr);
     assert.equal(result.outputs.guide_check_failed, "false");
@@ -10373,3 +10421,5 @@ test("an outline that names another exam is reported as unreadable and never rec
     await learn.close();
   }
 });
+
+register();

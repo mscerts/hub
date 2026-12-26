@@ -1140,8 +1140,9 @@ test("the MCP server is deployed again when a file changes that its content is m
     const source = read(join(root, file));
     for (const [, path] of source.matchAll(/\bfrom\s+"(\.[^"]+)"/g))
       follow(relative(root, join(root, dirname(file), path)));
-    for (const [, name] of source.matchAll(/"data_files",\s*"([\w.-]+)"/g))
-      files.add(`src/data_files/${name}`);
+    for (const [, name] of source.matchAll(/["/]([\w-]+\.json)"/g))
+      if (existsSync(join(root, "src", "data_files", name)))
+        files.add(`src/data_files/${name}`);
   };
   const posix = (file) => file.replaceAll("\\", "/");
   follow("mcp-worker/scripts/bundle.ts");
@@ -1160,6 +1161,7 @@ test("the MCP server is deployed again when a file changes that its content is m
     );
   const made = [...files].map(posix);
   for (const name of [
+    "src/data_files/cert-relations.json",
     "src/data_files/retiring-exams.json",
     "src/data_files/measureup-products.json",
     "src/utils/guide-changes/state.mjs",

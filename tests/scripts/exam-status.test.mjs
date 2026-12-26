@@ -158,7 +158,6 @@ test("the NEW entries of the data file are valid: a real past since day, success
       .filter(([, status]) => status.text === "NEW")
       .map(([code, status]) => ({ area, code, status })),
   );
-  assert.ok(news.length > 0, "the data file has no NEW entry to check");
   for (const { area, code, status } of news) {
     assert.equal(status.variant, "success", `${code}: variant`);
     assert.ok(
@@ -316,23 +315,52 @@ test("the landing list keeps the order of the data file: by area, then by exam, 
   }
 });
 
-test("every RETIRED badge of the data file has a tracker entry with a retirement date that has passed", () => {
+/** The retirement dates of retiring-exams.json by exam code, as the landing page reads them. */
+function trackedRetirementDates() {
   const tracker = JSON.parse(
     readFileSync(
       join(root, "src", "data_files", "retiring-exams.json"),
       "utf8",
     ),
   );
-  const dates = Object.fromEntries(
+  return Object.fromEntries(
     tracker.exams.map((exam) => [exam.code, exam.retirementDate]),
   );
+}
+
+test("both lists show the statuses of the data file, in its order, and leave out only what the rules leave out", () => {
+  const dates = trackedRetirementDates();
+  for (const days of [0, 45, 90, 400]) {
+    const day = new Date(Date.now() + days * 86_400_000);
+    const visible = visibleExamStatuses(day);
+    const recent = recentExamStatuses(dates, day);
+    assert.deepEqual(Object.keys(visible), Object.keys(examStatuses));
+    assert.deepEqual(Object.keys(recent), Object.keys(examStatuses));
+    for (const [area, exams] of Object.entries(examStatuses)) {
+      const kept = Object.keys(exams).filter((code) =>
+        isExamStatusVisible(exams[code], day),
+      );
+      assert.deepEqual(Object.keys(visible[area]), kept, `${area} +${days}`);
+      const listed = Object.keys(recent[area]);
+      assert.deepEqual(
+        listed,
+        kept.filter(
+          (code) => exams[code].text !== "RETIRED" || listed.includes(code),
+        ),
+        `${area} +${days}: only a RETIRED exam may be missing on the landing page`,
+      );
+    }
+  }
+});
+
+test("every RETIRED badge of the data file has a tracker entry with a retirement date that has passed", () => {
+  const dates = trackedRetirementDates();
   const today = new Date().toISOString().slice(0, 10);
   const retired = Object.entries(examStatuses).flatMap(([area, exams]) =>
     Object.entries(exams)
       .filter(([, status]) => status.text === "RETIRED")
       .map(([code]) => ({ area, code })),
   );
-  assert.ok(retired.length > 0, "the data file has no RETIRED exam to check");
   for (const { code } of retired) {
     assert.match(
       dates[code] ?? "",

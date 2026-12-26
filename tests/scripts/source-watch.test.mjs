@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import test from "node:test";
+
 import {
   ATTENTION_ISSUE_TITLE,
   FAILED_ISSUE_TITLE,
@@ -49,6 +49,10 @@ import {
 } from "../../scripts/source-watch.mjs";
 import { listOpenIssues } from "../../scripts/lib/gh.mjs";
 import { retryDelayMs } from "../../scripts/lib/retry.mjs";
+import { concurrentTests } from "./helpers/concurrent-tests.mjs";
+
+// Independent end-to-end tests, run side by side (see the helper).
+const { test, register } = concurrentTests("source watch");
 
 const root = resolve(import.meta.dirname, "../..");
 const script = join(root, "scripts/source-watch.mjs");
@@ -2979,6 +2983,30 @@ test("end to end: a host that is too slow cuts the run off at its deadline, noth
   }
 });
 
+test("the first source is always requested, even when the deadline passes before it starts", async () => {
+  // every look at the clock is past the deadline, as after a pause of a loaded runner
+  let clock = 0;
+  const asked = [];
+  const reads = await readAllSources(
+    { runDeadlineMs: 1, fetchDelayMs: 0 },
+    ["a", "b", "c"],
+    {
+      startedAt: 0,
+      now: () => (clock += 50),
+      wait: async () => {},
+      read: async (_cfg, source) => {
+        asked.push(source);
+        return { ok: true };
+      },
+    },
+  );
+  assert.deepEqual(asked, ["a"]);
+  assert.deepEqual(
+    reads.map((read) => Boolean(read.skipped)),
+    [false, true, true],
+  );
+});
+
 test("end to end: the deadline counts from the first request, so slow setup never cuts off the first source", async () => {
   const world = await makeWorld();
   try {
@@ -3501,3 +3529,5 @@ test("a failed fetch says why: the cause Node hides behind 'fetch failed' is par
   );
   assert.equal(errorText("odd"), "odd");
 });
+
+register();

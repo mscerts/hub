@@ -16,6 +16,10 @@ import {
   examCodeOfEntryId,
   productsForExam,
 } from "../measureup-bundles.mjs";
+import { certPosterOverlay } from "../../data_files/cert-poster-overlay.mjs";
+import { posterOutline } from "../cert-poster.mjs";
+import { loadCertPoster } from "../cert-poster-data.mjs";
+import { describeExam, readRoadmap, roadmapOutline } from "../cert-roadmap.mjs";
 import remarkCallouts from "./remark-callouts.mjs";
 import { retirementNotice } from "../retirement-notice.mjs";
 
@@ -31,6 +35,7 @@ type MdxNode = {
   value?: string;
   url?: string;
   depth?: number;
+  ordered?: boolean;
   /** A list whose items stand apart, with an empty line between them. */
   spread?: boolean;
   attributes?: MdxAttribute[];
@@ -110,6 +115,27 @@ function linkItem(title: string, href: string, about = ""): MdxNode {
         ...(about ? [textNode(about)] : []),
       ),
     ],
+  };
+}
+
+/** A nested list of texts and links (roadmapOutline, posterOutline). */
+function outlineList(items: ReturnType<typeof roadmapOutline>): MdxNode {
+  return {
+    type: "list",
+    ordered: false,
+    spread: false,
+    children: items.map((item) => ({
+      type: "listItem",
+      spread: false,
+      children: [
+        paragraphNode(
+          item.href
+            ? { type: "link", url: item.href, children: [textNode(item.text)] }
+            : textNode(item.text),
+        ),
+        ...(item.children?.length ? [outlineList(item.children)] : []),
+      ],
+    })),
   };
 }
 
@@ -405,6 +431,33 @@ export async function serializeMdx(
                   ]
                 : []),
               ...defaultSlot,
+            );
+            return index;
+          }
+
+          if (name === "CertRoadmap") {
+            // the decision tree is a page of links in the browser; the copy lists it as one nested list
+            const roadmap = readRoadmap();
+            parent.children?.splice(
+              index,
+              1,
+              outlineList(
+                roadmapOutline(
+                  roadmap,
+                  describeExam,
+                  attributeValue(node, "start") ?? roadmap.start,
+                ),
+              ),
+            );
+            return index;
+          }
+
+          if (name === "CertificationPoster") {
+            // the poster is drawn by the page; the copy lists its certifications as the page does on a phone
+            parent.children?.splice(
+              index,
+              1,
+              outlineList(posterOutline(loadCertPoster(), certPosterOverlay)),
             );
             return index;
           }

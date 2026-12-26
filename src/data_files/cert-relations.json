@@ -1,0 +1,1655 @@
+{
+  "_readme": "One relationship per pair of certifications (tiles), hand-edited. The Certification Roadmap and the Certification Poster build their next steps from this file (src/utils/cert-relations.mjs), and the mega diagram (tools/mega-diagram) draws it. level (1 to 5, defined in levels) says how relevant the step is as a next step: 1 is take this next, 5 is a stretch; interest names the path a step is for, and the roadmap and the poster show it before the step's text ('Interest: networking.'); on a two-way line 'A / B' is A from the from tile to the to tile and B on the way back, and an interest without a slash reads both ways. A two-way line (mutual) has one text for both directions; reverseLevel is its level read the other way (from the to tile back to the from tile) when that differs. unreviewed: true means the level and text were written by Claude and have not been checked by the maintainer yet (delete it once checked); levelSeed: true means the level was set automatically. text is shown on the line and in the panel. from/to are certification slugs; pair is only a label for reading. Delete review once checked. rank orders the steps of a tile within a level (1 first), both ways of a two-way line. after (exam codes) says what is recommended first: the connection stays, it is just not recommended before those exams; caution is soft (a suggestion) or firm (Expert exams: see rules.expert). areas gives a whole solution area a gateway exam: every connection into that area from outside it (or from Fundamentals) gets after = the gateway automatically. rules.expert holds the wording for Expert exams: every connection into an Expert exam from a tile that is not one of its prerequisites gets after = the prerequisite certification(s) with caution firm, and the text and exception are shown with it (the site shows the text, not the exception). On the roadmap and the poster, after shows as 'Take X first.' (firm, with advice when it is written) or 'Possible directly, but recommended to take X first.' (soft), unless the visitor holds or plans X. rules.retiring: a connection into a retiring exam (it keeps working, in case someone insists) is never recommended; it replaces any other advice. Relationships that touch a retired tile are ignored. lead (per level) introduces the exams of that level on the roadmap and the poster.",
+  "levels": {
+    "1": {
+      "name": "Next step",
+      "short": "Take this next",
+      "meaning": "The step to take next. Do not deviate from it unless circumstances force you to (for example a voucher that expires). Includes the prerequisite that gates an Expert and the one clear path from an exam.",
+      "use": "Show first and say so. At most a few per exam, and when one exists nothing below it should be pushed ahead of it.",
+      "lead": {
+        "one": "The exam to take next:",
+        "plural": "The exams to take next, in this order:"
+      }
+    },
+    "2": {
+      "name": "Strong follow-on",
+      "short": "A natural next step",
+      "meaning": "A natural, recommended follow-on for most people in this field. It can compete with other level 1 and 2 steps from the same exam, so pick by your goal or job.",
+      "use": "Recommended by default. List after the level 1 steps, in order of how well they fit.",
+      "lead": {
+        "one": "A strong next step for most people in this area:",
+        "plural": "Strong next steps for most people in this area; pick the one that fits your goal:"
+      }
+    },
+    "3": {
+      "name": "Fits your interest",
+      "short": "If you care about this path",
+      "meaning": "Recommended only if you are interested in the path or specialty named in interest (networking, security, data...). A good step for that goal, not for everyone.",
+      "use": "Recommended when the visitor's interests match; otherwise collapsed under the stronger levels.",
+      "lead": {
+        "one": "If this is the area you want to go into:",
+        "plural": "If one of these is the area you want to go into:"
+      }
+    },
+    "4": {
+      "name": "Adjacent",
+      "short": "Broadens your skills",
+      "meaning": "Shares skills, products or context with this exam and is useful to broaden what you know, but it is not a progression. Take it after the steps you actually want.",
+      "use": "Hidden unless the visitor asks for more or the stronger levels are empty.",
+      "lead": {
+        "one": "A related exam that broadens your skills, rather than a next step:",
+        "plural": "Related exams that broaden your skills, rather than a next step:"
+      }
+    },
+    "5": {
+      "name": "Stretch or too early",
+      "short": "Better than nothing, or not yet",
+      "meaning": "Only vaguely related, or closely related but not recommended yet: an Expert before its prerequisite certification, or an exam that builds on one you do not have. Listed last; better than no suggestion.",
+      "use": "Listed last, folded behind More options with levels 3 and 4. For a too-early step, say what has to come first.",
+      "lead": {
+        "one": "Only loosely related, or not recommended yet; its text says what to take first:",
+        "plural": "Only loosely related, or not recommended yet; their texts say what to take first:"
+      }
+    }
+  },
+  "rules": {
+    "expert": {
+      "caution": "firm",
+      "text": "An Expert certification is only earned once you hold its prerequisite certification, so passing the exam on its own gets you nothing yet.",
+      "exception": "Sitting the Expert exam first only makes sense when circumstances outside your control force it, for example a voucher that expires before you can prepare for both. Then earn the prerequisite afterwards to complete the certification. Do not plan it that way by choice."
+    },
+    "retiring": {
+      "text": "This exam retires on {date} and {replacement} replaces it. Taking it is in no way recommended. The connection is only here for someone who, against all advice, still wants to take it."
+    }
+  },
+  "areas": {
+    "azure-infrastructure": {
+      "gateway": "AZ-104",
+      "exceptions": ["AI-200", "AZ-802"],
+      "text": "AZ-104 is the core of Azure infrastructure. Take it before any other exam in this area: it is the introduction to the whole area, networking included. Going straight there from AZ-900 is possible but not recommended. AI-200, which covers the services infrastructure behind Azure applications rather than core Azure infrastructure, and AZ-802, which is Windows Server administration with Azure only as the hybrid layer, are the exceptions."
+    },
+    "microsoft365": {
+      "gateway": "AB-650",
+      "exceptions": [],
+      "text": "AB-650 is the core of Microsoft 365 administration. Take it before the workload exams in this area (Intune, Teams, Teams Phone and Rooms): it is the introduction to tenant-wide administration. Going straight there from AB-900 is possible but not recommended."
+    }
+  },
+  "relations": [
+    {
+      "pair": "AB-900 → AB-650",
+      "from": "copilot-and-agent-administration-fundamentals",
+      "to": "ai-services-administrator-associate",
+      "level": 1,
+      "interest": "",
+      "text": "AB-650 (Administering Microsoft 365 and AI Services) is the best next step after AB-900: the core of Microsoft 365 administration, the way AZ-104 is the core of Azure infrastructure. It is not an absolute must, but it is the recommended route before the workload exams (Intune, Teams, Teams Phone and Rooms).",
+      "rank": 1
+    },
+    {
+      "pair": "AB-900 → MD-102",
+      "from": "copilot-and-agent-administration-fundamentals",
+      "to": "modern-desktop",
+      "level": 3,
+      "interest": "device management with Intune",
+      "text": "AB-900 is the fundamentals exam for Microsoft 365 administration, and MD-102 is where its Intune side goes deep: enrolling, configuring, securing and updating devices and apps. It suits someone whose interest is specifically devices."
+    },
+    {
+      "pair": "AB-900 → MS-700",
+      "from": "copilot-and-agent-administration-fundamentals",
+      "to": "m365-teams-administrator-associate",
+      "level": 3,
+      "interest": "Teams administration",
+      "text": "AB-900 is the fundamentals exam for Microsoft 365 administration, and MS-700 is where its Teams side goes deep: teams, channels, meetings, Teams Phone, external collaboration and governance. It suits someone whose interest is specifically Teams."
+    },
+    {
+      "pair": "AB-900 → MS-721",
+      "from": "copilot-and-agent-administration-fundamentals",
+      "to": "m365-collaboration-communications-systems-engineer",
+      "level": 4,
+      "interest": "Teams Phone and Rooms",
+      "text": "MS-721 (Collaboration Communications Systems Engineer) is niche: it is about Teams Phone, meetings and Rooms, and it builds on Teams administration rather than on AB-900. It is not a general next step after AB-900.",
+      "after": ["MS-700"],
+      "caution": "soft"
+    },
+    {
+      "pair": "AB-900 → SC-300",
+      "from": "copilot-and-agent-administration-fundamentals",
+      "to": "identity-and-access-administrator",
+      "level": 3,
+      "interest": "identity and access",
+      "text": "AB-900 touches identity as part of Microsoft 365 administration (users, groups and roles, and access to Copilot and agents); SC-300 is identity and access with Microsoft Entra as the whole subject. It suits someone who wants to specialize in identity, though AB-650 is the usual step after AB-900 and has an identity part of its own."
+    },
+    {
+      "pair": "AI-901 → AI-103",
+      "from": "azure-ai-fundamentals",
+      "to": "azure-ai-apps-and-agents-developer-associate",
+      "level": 1,
+      "interest": "",
+      "text": "AI-103 is the core exam of Azure AI and the step to take after AI-901. AI-901 already has you build small things in Microsoft Foundry and read code samples; AI-103 takes the same platform to planning, building, deploying and securing full generative AI applications and agents."
+    },
+    {
+      "pair": "AI-901 → AI-300",
+      "from": "azure-ai-fundamentals",
+      "to": "operationalizing-machine-learning-and-generative-ai-solutions",
+      "level": 3,
+      "interest": "AI operations",
+      "text": "AI-300 is the operations side of Azure AI: the infrastructure, the model lifecycle and the quality and monitoring of generative AI, for both machine learning and generative AI. It suits someone after AI-901 who wants to run AI systems rather than build them; for most people AI-103 comes first, since it is the exam the other Azure AI exams build on."
+    },
+    {
+      "pair": "AI-901 → AI-200",
+      "from": "azure-ai-fundamentals",
+      "to": "azure-ai-cloud-developer-associate",
+      "level": 4,
+      "interest": "services infrastructure",
+      "text": "AI-200 is about the services that AI-enabled applications run on (containers, data stores with vector search, messaging, Key Vault, monitoring), which is infrastructure rather than AI. It broadens an AI-901 holder toward the platform side, but it builds on Azure administration more than on AI-901."
+    },
+    {
+      "pair": "AI-901 → AI-500",
+      "from": "azure-ai-fundamentals",
+      "to": "multi-agent-ai-solutions-expert",
+      "level": 5,
+      "interest": "",
+      "text": "AI-500 is the Expert exam for production multi-agent AI systems on Azure. Its certification needs an active AI-103, so passing AI-500 alone does not earn it: take AI-103 first. Sitting AI-500 first is only worth it when circumstances outside your control force it, such as a voucher that is about to expire, and AI-103 then has to follow."
+    },
+    {
+      "pair": "AZ-900 → AI-200",
+      "from": "azure-fundamentals",
+      "to": "azure-ai-cloud-developer-associate",
+      "level": 2,
+      "interest": "services infrastructure",
+      "text": "AI-200 is about the services infrastructure behind Azure applications, not core server infrastructure like AZ-104. Despite the Developer in its certification title, most of it is about deploying, configuring and operating those services rather than writing applications: container hosting (Container Registry, App Service, Container Apps, AKS), data stores tuned for vector search (Cosmos DB, PostgreSQL, Redis), messaging and eventing (Service Bus, Event Grid, Functions), secrets and configuration (Key Vault, App Configuration) and monitoring (OpenTelemetry, KQL). The AI part is that these are the services AI-enabled applications run on. After AZ-900, AZ-104 is the route into core Azure infrastructure and AI-200 the route into Azure services infrastructure.",
+      "rank": 2
+    },
+    {
+      "pair": "AZ-900 → AZ-104",
+      "from": "azure-fundamentals",
+      "to": "azure-administrator",
+      "level": 1,
+      "interest": "",
+      "text": "AZ-104 is the core of Azure infrastructure and the step to take after AZ-900. AZ-900 teaches you to describe the Azure services; AZ-104 makes you create, configure and troubleshoot those same networks, storage, compute and identity settings by hand. Every other Azure infrastructure exam builds on it.",
+      "rank": 1
+    },
+    {
+      "pair": "AZ-900 → AZ-120",
+      "from": "azure-fundamentals",
+      "to": "azure-for-sap-workloads-specialty",
+      "level": 5,
+      "interest": "SAP on Azure",
+      "text": "AZ-120 is Azure for SAP workloads: planning, migrating and operating an SAP landscape on Azure.",
+      "after": ["AZ-104"],
+      "caution": "firm",
+      "advice": "AZ-120 builds on top of AZ-104 for one specialized use case, SAP, and its study guide strongly recommends the Azure Administrator Associate certification. Passing AZ-120 without that foundation is possible, but it is not a good idea."
+    },
+    {
+      "pair": "AZ-900 → AZ-140",
+      "from": "azure-fundamentals",
+      "to": "azure-virtual-desktop-specialty",
+      "level": 4,
+      "interest": "virtual desktops",
+      "text": "AZ-140 is Azure Virtual Desktop from end to end: host pools, images, the user environment, and the networking, storage and identity they sit on. AZ-900 mentions Azure Virtual Desktop only as one of the compute services, and the networking, storage and identity groundwork is what AZ-104 covers."
+    },
+    {
+      "pair": "AZ-900 → AZ-305",
+      "from": "azure-fundamentals",
+      "to": "azure-solutions-architect",
+      "level": 5,
+      "interest": "",
+      "text": "AZ-305 is the Azure Solutions Architect Expert exam, a design exam that comes down to knowing the Azure products, their differences and their SKUs. AZ-900's tour of the portfolio is a start, but the certification needs an active AZ-104, so passing AZ-305 alone does not earn it: take AZ-104 first. Sitting AZ-305 first is only worth it when circumstances outside your control force it, such as a voucher that is about to expire, and AZ-104 then has to follow."
+    },
+    {
+      "pair": "AZ-900 → AZ-401",
+      "from": "azure-fundamentals",
+      "to": "agentic-devops-engineer-expert",
+      "level": 5,
+      "interest": "",
+      "text": "AZ-401 is the Agentic DevOps Engineer Expert exam: pipelines, quality gates and operations with GitHub Copilot and AI agents. AZ-900 covers none of the DevOps or GitHub side, and the certification needs an active AZ-104 or GH-300, so passing AZ-401 alone does not earn it: take one of them first. Sitting AZ-401 first is only worth it when circumstances outside your control force it, such as a voucher that is about to expire, and the prerequisite then has to follow."
+    },
+    {
+      "pair": "AZ-900 → AZ-700",
+      "from": "azure-fundamentals",
+      "to": "azure-network-engineer-associate",
+      "level": 4,
+      "interest": "networking",
+      "text": "AZ-700 is the deep Azure networking exam: choosing and configuring VPN gateways, ExpressRoute, load balancing and private access, and fixing connectivity. AZ-900 only names these services, and the networking part of AZ-104 is the hands-on step between the two."
+    },
+    {
+      "pair": "AZ-900 → AZ-802",
+      "from": "azure-fundamentals",
+      "to": "windows-server-hybrid-administrator",
+      "level": 3,
+      "interest": "Windows Server",
+      "text": "AZ-802 is Windows Server administration (Active Directory, DNS, Hyper-V, file servers) with Azure services added for the hybrid part. It suits someone after AZ-900 who works with Windows Server on premises. Little of AZ-900 carries over beyond the names of those Azure services; AZ-104 makes the hybrid part (Azure Arc, Azure Files, Azure Monitor) more familiar, but it is not required."
+    },
+    {
+      "pair": "DP-900 → DP-600",
+      "from": "azure-data-fundamentals",
+      "to": "fabric-analytics-engineer-associate",
+      "level": 2,
+      "interest": "analytics in Microsoft Fabric",
+      "text": "DP-600 builds the analytical side of Microsoft Fabric: the semantic models, warehouses and lakehouses that reports run on. DP-900 introduces analytics workloads and Microsoft Fabric, so it is the step for someone heading into analytics and reporting on Fabric."
+    },
+    {
+      "pair": "DP-900 → DP-700",
+      "from": "azure-data-fundamentals",
+      "to": "fabric-data-engineer-associate",
+      "level": 2,
+      "interest": "data engineering",
+      "text": "DP-700 is the data engineering exam on Microsoft Fabric: ingesting, transforming, orchestrating and monitoring data with pipelines, Dataflows Gen2, notebooks and Real-Time Intelligence. DP-900 describes the data concepts it builds on, batch and streaming data included, so it is the step for someone heading into data engineering."
+    },
+    {
+      "pair": "DP-900 → DP-750",
+      "from": "azure-data-fundamentals",
+      "to": "implementing-data-engineering-solutions-using-azure-databricks",
+      "level": 3,
+      "interest": "data engineering on Azure Databricks",
+      "text": "DP-750 is data engineering on Azure Databricks, the Spark-based platform Microsoft sells as an Azure service. It is the same job as DP-700 on another platform, so it suits someone after DP-900 whose organization runs Databricks rather than Fabric."
+    },
+    {
+      "pair": "DP-900 → DP-300",
+      "from": "azure-data-fundamentals",
+      "to": "azure-database-administrator-associate",
+      "level": 2,
+      "interest": "database administration",
+      "text": "DP-300 (Administering Microsoft Azure SQL Solutions) is the database administrator exam. DP-900's study guide lists the database administrator among the roles it prepares you for, and the Azure SQL family (Azure SQL Database, SQL Managed Instance, SQL Server on Azure Virtual Machines) is part of DP-900's relational content, so this is a direct next step for someone heading into database administration."
+    },
+    {
+      "pair": "DP-900 → DP-420",
+      "from": "azure-data-fundamentals",
+      "to": "azure-cosmos-db-developer-specialty",
+      "level": 3,
+      "interest": "Azure Cosmos DB",
+      "text": "DP-420 is Azure Cosmos DB in depth: designing, configuring, securing and tuning it as the store behind applications and AI agents. The non-relational part of DP-900 introduces Cosmos DB, so it suits someone who works with application data rather than analytics."
+    },
+    {
+      "pair": "DP-900 → DP-800",
+      "from": "azure-data-fundamentals",
+      "to": "developing-ai-enabled-database-solutions",
+      "level": 3,
+      "interest": "SQL database development",
+      "text": "DP-800 develops SQL databases from the inside (T-SQL, programmability, CI/CD and AI features such as vector search) on SQL Server, Azure SQL and SQL databases in Fabric. The relational part of DP-900 is the groundwork, so it suits someone heading into database development rather than administration, which is DP-300."
+    },
+    {
+      "pair": "DP-900 → PL-300",
+      "from": "azure-data-fundamentals",
+      "to": "data-analyst-associate",
+      "level": 3,
+      "interest": "Power BI reporting",
+      "text": "PL-300 is the Power BI data analyst exam: preparing and modeling data and building reports and dashboards. DP-900 covers data visualization and Power BI only briefly, but its data concepts are the groundwork, so it suits someone who wants to work on reports rather than on the data platform."
+    },
+    {
+      "pair": "GH-900 → GH-100",
+      "from": "github-foundations",
+      "to": "github-administration",
+      "level": 2,
+      "interest": "administering GitHub",
+      "text": "GH-100 is the GitHub Administration exam: users and access, security and compliance policies, Actions at enterprise level, licensing and cost for a GitHub Enterprise. GH-900 covers the features it administers, so it is the step for someone who runs GitHub for an organization."
+    },
+    {
+      "pair": "GH-900 → GH-200",
+      "from": "github-foundations",
+      "to": "github-actions",
+      "level": 2,
+      "interest": "automation and CI/CD",
+      "text": "GH-200 is the GitHub Actions exam: writing, running, troubleshooting and securing workflows, from a single workflow file to custom actions. GH-900 introduces automation with Actions, so it is the step for someone who builds CI/CD and automation on GitHub."
+    },
+    {
+      "pair": "GH-900 → GH-300",
+      "from": "github-foundations",
+      "to": "github-copilot",
+      "level": 2,
+      "interest": "coding with GitHub Copilot",
+      "text": "GH-300 is the GitHub Copilot exam: using Copilot well in the IDE, in chat, in the command line and with agents, prompting it, and managing its policies. GH-900 introduces Copilot as one GitHub feature, so it is the step for someone who writes code with GitHub."
+    },
+    {
+      "pair": "GH-900 → GH-500",
+      "from": "github-foundations",
+      "to": "github-advanced-security",
+      "level": 3,
+      "interest": "GitHub Advanced Security",
+      "text": "GH-500 is the GitHub Advanced Security exam: Secret Protection, supply chain security and Code Security with CodeQL, from turning them on to triaging alerts and governing them across an organization. GH-900 introduces these features, so it suits someone heading into application security."
+    },
+    {
+      "pair": "GH-900 → GH-600",
+      "from": "github-foundations",
+      "to": "agentic-ai-developer",
+      "level": 3,
+      "interest": "AI coding agents",
+      "text": "GH-600 operates, supervises and governs AI coding agents in the software development lifecycle. It goes well beyond GH-900, and GH-300 (using Copilot) is the usual step before it, so from GH-900 it suits someone who already works with coding agents."
+    },
+    {
+      "pair": "GH-900 → GH-700",
+      "from": "github-foundations",
+      "to": "agentic-ai-business-professional",
+      "level": 2,
+      "interest": "agentic workflows for business roles",
+      "text": "GH-700 uses GitHub and GitHub Copilot for business work, with agentic workflows and a human in the loop. It is aimed at business roles but is fairly technical, and it sits between GH-900 and GH-300 in difficulty, so it is a natural step after GH-900 for someone who manages work on GitHub rather than writing code."
+    },
+    {
+      "pair": "PL-900 → AB-400",
+      "from": "power-platform-fundamentals",
+      "to": "power-platform-developer-associate",
+      "level": 3,
+      "interest": "pro-code development",
+      "text": "AB-400 extends the Power Platform with code: plug-ins, custom connectors, APIs and custom components, with generative AI inside them. It suits a developer after PL-900; for someone who does not write code, AB-410 is the low-code step."
+    },
+    {
+      "pair": "PL-900 → AB-410",
+      "from": "power-platform-fundamentals",
+      "to": "intelligent-applications-builder-associate",
+      "level": 1,
+      "interest": "low-code apps and automation",
+      "text": "AB-410 builds business applications and automation on the Power Platform with low-code tools, Dataverse, Copilot and AI prompts. PL-900 describes those same parts and AB-410 makes you build with them, so it is the default next step after PL-900. If building agents appeals to you more, AB-620 comes first instead."
+    },
+    {
+      "pair": "PL-900 → AB-620",
+      "from": "power-platform-fundamentals",
+      "to": "ai-agent-builder-associate",
+      "level": 2,
+      "interest": "building agents in Copilot Studio",
+      "text": "AB-620 builds, extends and integrates custom agents in Microsoft Copilot Studio. PL-900 introduces Copilot Studio as part of the Power Platform, so it is the step for someone heading into building agents rather than apps."
+    },
+    {
+      "pair": "PL-900 → AB-100",
+      "from": "power-platform-fundamentals",
+      "to": "agentic-ai-business-solutions-architect",
+      "level": 5,
+      "interest": "",
+      "text": "AB-100 is the architect Expert for agentic business solutions across Microsoft Copilot, Copilot Studio, Microsoft Foundry, Dynamics 365 and the Power Platform. Its certification needs an active Associate certification first (AB-410, AB-400, AB-620, AI-103, AI-300 or a qualifying Dynamics 365 one), so passing AB-100 alone does not earn it: take one of those first."
+    },
+    {
+      "pair": "PL-900 → PL-300",
+      "from": "power-platform-fundamentals",
+      "to": "data-analyst-associate",
+      "level": 4,
+      "interest": "Power BI reporting",
+      "text": "PL-300 is the Power BI data analyst exam. Power BI is not part of the current PL-900 study guide, so little of PL-900 carries over: it is a move across to reporting rather than a next step."
+    },
+    {
+      "pair": "SC-900 → SC-200",
+      "from": "security-compliance-and-identity-fundamentals",
+      "to": "security-operations-analyst",
+      "level": 2,
+      "interest": "security operations",
+      "text": "SC-200 is the security operations exam: engineering and running the SOC systems on Microsoft Defender XDR and Microsoft Sentinel, from ingesting data and building detections to incident response and threat hunting. SC-900 names those tools and the threats they handle; SC-200 makes you configure and use them."
+    },
+    {
+      "pair": "SC-900 → SC-300",
+      "from": "security-compliance-and-identity-fundamentals",
+      "to": "identity-and-access-administrator",
+      "level": 1,
+      "interest": "identity and access",
+      "text": "SC-300 is the identity and access exam: designing and operating Microsoft Entra, from users and authentication to application identities and identity governance. The identity part of SC-900 is the concept side of the same material, and identity runs through almost every Microsoft cloud exam, so SC-300 is the default next step after SC-900. If security operations or data protection appeals to you more, SC-200 or SC-401 comes first instead."
+    },
+    {
+      "pair": "SC-900 → SC-500",
+      "from": "security-compliance-and-identity-fundamentals",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "level": 3,
+      "interest": "Azure and AI workload security",
+      "text": "SC-500 secures Azure, hybrid and AI workloads with security controls. SC-900 gives the security concepts behind it, and SC-500 puts them into practice on Azure.",
+      "after": ["AZ-104"],
+      "caution": "firm",
+      "advice": "SC-500 is about securing Azure resources, and it is hard to secure something you do not understand, so Azure administration comes first. Going straight to SC-500 is possible, but not recommended."
+    },
+    {
+      "pair": "SC-900 → SC-100",
+      "from": "security-compliance-and-identity-fundamentals",
+      "to": "cybersecurity-architect-expert",
+      "level": 5,
+      "interest": "Zero Trust security architecture",
+      "text": "SC-100 is the architect exam of the Security area. Its certification requires an active SC-200, SC-300 or SC-500 certification, and it is very strongly recommended to earn one of them before the exam as well: SC-100 is all about designing and judging solutions across identity, security operations, infrastructure, applications and data, so it needs the hands-on background of at least one of those exams. SC-900 gives the concepts, but it is not the step before SC-100."
+    },
+    {
+      "pair": "SC-900 → SC-401",
+      "from": "security-compliance-and-identity-fundamentals",
+      "to": "information-security-administrator",
+      "level": 3,
+      "interest": "information protection and compliance",
+      "text": "SC-401 (Administering Information Security in Microsoft 365) is the data security and compliance exam, the Microsoft Purview side of SC-900. SC-900's compliance part (20-25%: Purview, Compliance Manager, sensitivity labels, data loss prevention, retention, insider risk, eDiscovery and audit) is the groundwork for it, so it is a direct next step for someone heading into information protection and compliance. It does not count toward SC-100."
+    },
+    {
+      "pair": "AB-210 → AB-100",
+      "from": "d365-sales-ai-consultant-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "level": 1,
+      "interest": "",
+      "text": "AB-100 is the Expert above AB-210, and an active AB-210 certification meets its prerequisite. AB-210 configures Dynamics 365 Sales and the agents built into it; AB-100 designs agent-based business solutions across Microsoft Copilot, Copilot Studio, Microsoft Foundry, Dynamics 365 and the Power Platform, so it is the architect step for a Sales consultant.",
+      "unreviewed": true
+    },
+    {
+      "pair": "AB-210 → AB-250",
+      "from": "d365-sales-ai-consultant-associate",
+      "to": "d365-contact-center-ai-engineer-associate",
+      "level": 4,
+      "interest": "customer engagement apps",
+      "text": "AB-210 configures Dynamics 365 Sales and AB-250 configures Dynamics 365 Contact Center. Both are customer engagement apps on the same platform, with Copilot and agents built in, so a consultant on either one can broaden to the other, from selling to service or from service to selling, but the processes are different.",
+      "unreviewed": true,
+      "mutual": true
+    },
+    {
+      "pair": "AB-210 → MB-230",
+      "from": "d365-sales-ai-consultant-associate",
+      "to": "d365-functional-consultant-customer-service-v3",
+      "level": 4,
+      "interest": "customer engagement apps",
+      "text": "AB-210 configures Dynamics 365 Sales and MB-230 implements Dynamics 365 Customer Service. Both are customer engagement apps on the same platform, so a consultant on either one can broaden to the other, between the sales process and case management, but little of the configuration carries over.",
+      "unreviewed": true,
+      "mutual": true
+    },
+    {
+      "pair": "AB-250 → AB-100",
+      "from": "d365-contact-center-ai-engineer-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "level": 1,
+      "interest": "",
+      "text": "AB-100 is the Expert above AB-250, and an active AB-250 certification meets its prerequisite. AB-250 configures Dynamics 365 Contact Center with its Copilot assistance and voice and service agents; AB-100 designs agent-based business solutions across Microsoft Copilot, Copilot Studio, Microsoft Foundry, Dynamics 365 and the Power Platform, so it is the architect step for a Contact Center consultant.",
+      "unreviewed": true
+    },
+    {
+      "pair": "AB-250 → MB-230",
+      "from": "d365-contact-center-ai-engineer-associate",
+      "to": "d365-functional-consultant-customer-service-v3",
+      "level": 3,
+      "interest": "customer service on Dynamics 365",
+      "text": "AB-250 configures Dynamics 365 Contact Center (channels, routing, the representative experience) and MB-230 implements Dynamics 365 Customer Service, whose case management is where much of that contact center work ends up. They are the two halves of customer service on Dynamics 365, so a consultant on either half gains from knowing the other.",
+      "unreviewed": true,
+      "mutual": true
+    },
+    {
+      "pair": "AB-330 → AB-100",
+      "from": "supply-chain-management-ai-consultant-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "level": 5,
+      "interest": "",
+      "text": "AB-100 designs agent-based business solutions across Microsoft Copilot, Copilot Studio, Microsoft Foundry, Dynamics 365 and the Power Platform. AB-330 earns a new certification that is not on its prerequisite list (MB-330, the exam AB-330 replaces, is, and so is MB-310 on the finance and operations side), so passing AB-100 does not earn the certification on AB-330 alone: take one of the listed Associate exams first.",
+      "unreviewed": true
+    },
+    {
+      "pair": "AB-330 → AB-410",
+      "from": "supply-chain-management-ai-consultant-associate",
+      "to": "intelligent-applications-builder-associate",
+      "level": 4,
+      "interest": "low-code apps and automation",
+      "text": "AB-330 implements Dynamics 365 Supply Chain Management, and AB-410 builds low-code apps and automation on the Power Platform, which is often used to extend Dynamics 365 processes. It broadens a supply chain consultant toward building, but it is a different job.",
+      "unreviewed": true
+    },
+    {
+      "pair": "AB-400 → AB-100",
+      "from": "power-platform-developer-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "level": 1,
+      "interest": "",
+      "text": "AB-100 is the Expert above AB-400, and an active AB-400 certification meets its prerequisite. AB-400 builds the custom code behind Power Platform solutions; AB-100 designs agent-based business solutions across Microsoft Copilot, Copilot Studio, Microsoft Foundry, Dynamics 365 and the Power Platform, so it is the architect step for a Power Platform developer."
+    },
+    {
+      "pair": "AB-400 → AB-410",
+      "from": "power-platform-developer-associate",
+      "to": "intelligent-applications-builder-associate",
+      "level": 3,
+      "interest": "low-code and pro-code on the Power Platform",
+      "text": "AB-400 extends the Power Platform with code, and AB-410 builds apps and flows with its low-code tools. A developer usually extends what low-code builders have made, so knowing how those apps and flows are built helps; and an app maker who wants to go further with plug-ins, custom connectors, APIs and custom components goes to AB-400, a common move from maker to developer.",
+      "mutual": true
+    },
+    {
+      "pair": "AB-400 → AB-620",
+      "from": "power-platform-developer-associate",
+      "to": "ai-agent-builder-associate",
+      "level": 3,
+      "interest": "agents and pro-code on the Power Platform",
+      "text": "AB-620 builds agents in Copilot Studio and extends and integrates them with other systems through connectors and APIs, which is where the pro-code skills of AB-400 meet agents. A Power Platform developer who wants to build agents goes to AB-620, and an agent builder who wants to write the custom connectors, APIs and plug-ins behind their agents goes to AB-400.",
+      "mutual": true
+    },
+    {
+      "pair": "AB-410 → AB-100",
+      "from": "intelligent-applications-builder-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "level": 1,
+      "interest": "",
+      "text": "AB-100 is the Expert above AB-410, and an active AB-410 certification meets its prerequisite. AB-410 builds apps and automation with low-code tools; AB-100 designs agent-based business solutions across Microsoft Copilot, Copilot Studio, Microsoft Foundry, Dynamics 365 and the Power Platform, so it is the architect step for an app builder."
+    },
+    {
+      "pair": "AB-410 → AB-620",
+      "from": "intelligent-applications-builder-associate",
+      "to": "ai-agent-builder-associate",
+      "level": 3,
+      "interest": "apps and agents on the Power Platform",
+      "text": "AB-410 builds apps and flows on the Power Platform, with Copilot and AI prompts inside them; AB-620 builds custom agents in Copilot Studio, part of the same platform. An app builder who wants to build agents goes to AB-620, and an agent builder who wants to build the apps and flows around their agents goes to AB-410.",
+      "mutual": true
+    },
+    {
+      "pair": "AB-620 → AB-100",
+      "from": "ai-agent-builder-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "level": 1,
+      "interest": "",
+      "text": "AB-100 is the Expert above AB-620, and an active AB-620 certification meets its prerequisite. AB-620 builds agents in Copilot Studio; AB-100 decides which agent solutions to build across Microsoft Copilot, Copilot Studio, Microsoft Foundry, Dynamics 365 and the Power Platform."
+    },
+    {
+      "pair": "AB-650 → MD-102",
+      "from": "ai-services-administrator-associate",
+      "to": "modern-desktop",
+      "level": 2,
+      "interest": "device management with Intune / administering the Microsoft 365 tenant",
+      "text": "AB-650 and MD-102 are the two main administration exams of Microsoft 365. Their skills overlap very little (AB-650 barely touches devices), but they administer the same tenant from two sides: AB-650 the tenant-wide administration of Microsoft 365, users, groups, licensing, governance and AI services, and MD-102 the devices and apps that people use it on with Intune. MD-102's guide expects you to work with Microsoft 365 administrators, so a tenant administrator who goes on to MD-102 learns the endpoint side, and an endpoint administrator who takes AB-650 learns the tenant behind it.",
+      "mutual": true
+    },
+    {
+      "pair": "AB-650 → MS-700",
+      "from": "ai-services-administrator-associate",
+      "to": "m365-teams-administrator-associate",
+      "level": 2,
+      "interest": "Teams administration / administering the Microsoft 365 tenant",
+      "text": "AB-650 and MS-700 share real ground: AB-650 has skills on creating and managing teams in Microsoft Teams, Copilot settings in Teams meetings, SharePoint sites, Microsoft 365 groups, guest users and external access, and licensing, and MS-700 goes deep into the same things for Teams (Microsoft 365 group creation, expiration and naming policies, guest access, external sharing and licensing for each Teams feature). A tenant administrator goes on to Teams in depth, and a Teams administrator takes AB-650 to learn the tenant that Teams runs in.",
+      "mutual": true
+    },
+    {
+      "pair": "AB-650 → MS-721",
+      "from": "ai-services-administrator-associate",
+      "to": "m365-collaboration-communications-systems-engineer",
+      "level": 4,
+      "interest": "Teams Phone and Rooms",
+      "text": "MS-721 is the niche Teams Phone, meetings and Rooms exam. AB-650 administers the tenant that Teams runs in, but MS-721 builds on Teams administration, so MS-700 is the step between them; from AB-650 it only suits someone whose job is already Teams voice or meeting rooms."
+    },
+    {
+      "pair": "AB-650 → SC-300",
+      "from": "ai-services-administrator-associate",
+      "to": "identity-and-access-administrator",
+      "level": 3,
+      "interest": "identity for Microsoft 365 / administering the Microsoft 365 tenant",
+      "text": "AB-650 has a part on identity (Microsoft 365 roles with Privileged Identity Management, authentication methods, Password Protection, Conditional Access with ID Protection and MFA, and Entra Agent ID for AI agents), and SC-300 is the exam where Entra identity and access is the whole subject. A Microsoft 365 administrator goes deeper into identity, and an identity administrator learns the tenant and AI services that identities are used in.",
+      "mutual": true
+    },
+    {
+      "pair": "AB-650 → SC-401",
+      "from": "ai-services-administrator-associate",
+      "to": "information-security-administrator",
+      "level": 3,
+      "interest": "protecting Microsoft 365 data / administering the Microsoft 365 tenant",
+      "text": "AB-650 has a part on data protection (identifying requirements for Microsoft Purview DLP policies, sensitivity labels and retention, responding to DLP alerts, DSPM for AI monitoring, data readiness for Copilot and compliance gaps with Agent 365), and SC-401 is the exam where those policies are configured and run. A Microsoft 365 administrator goes deeper into protecting the tenant's data, and an information security administrator learns the tenant and AI services that the data lives in.",
+      "mutual": true
+    },
+    {
+      "pair": "AI-103 → AB-100",
+      "from": "azure-ai-apps-and-agents-developer-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "level": 3,
+      "interest": "agentic business solutions",
+      "text": "AB-100 is the architect exam for AI-driven business solutions across Microsoft Copilot, Copilot Studio, Microsoft Foundry and the AI in Dynamics 365 and the Power Platform. An active AI-103 certification meets its prerequisite and Foundry is shared ground, but most of AB-100 is business applications, so it suits someone who wants to design agent solutions for the business side rather than go deeper on Azure."
+    },
+    {
+      "pair": "AI-103 → AI-500",
+      "from": "azure-ai-apps-and-agents-developer-associate",
+      "to": "multi-agent-ai-solutions-expert",
+      "level": 1,
+      "interest": "",
+      "text": "AI-500 is the Expert exam of Azure AI and builds directly on AI-103: it takes the agent building of AI-103 to production multi-agent systems, with orchestration, evaluation, security and deployment at scale. An active AI-103 certification is its prerequisite, so this is the natural next step."
+    },
+    {
+      "pair": "AI-103 → AI-300",
+      "from": "azure-ai-apps-and-agents-developer-associate",
+      "to": "operationalizing-machine-learning-and-generative-ai-solutions",
+      "level": 3,
+      "interest": "AI operations / building AI applications and agents",
+      "text": "AI-103 builds and deploys generative AI applications and agents on Microsoft Foundry; AI-300 runs the operations around them (infrastructure, the model lifecycle, generative AI quality, observability and optimization). It suits a builder moving into running AI in production, or an operations engineer learning what is being built.",
+      "mutual": true,
+      "reverseLevel": 2
+    },
+    {
+      "pair": "AI-200 → AI-103",
+      "from": "azure-ai-cloud-developer-associate",
+      "to": "azure-ai-apps-and-agents-developer-associate",
+      "level": 2,
+      "interest": "building AI applications and agents / services infrastructure",
+      "text": "AI-200 and AI-103 are close exams on the same foundations: AI-200 covers the services infrastructure (containers, data stores, messaging and monitoring) that AI applications run on, and AI-103 covers building, deploying and securing those AI applications and agents on Microsoft Foundry. Someone who has run the infrastructure usually moves on to the AI side of the same applications, though AI-901 is the more usual first step into Azure AI. And someone who builds AI applications on Foundry often has to deploy and run the services they sit on (containers, data stores with vector search, messaging, Key Vault), which is what AI-200 covers.",
+      "mutual": true,
+      "reverseLevel": 3
+    },
+    {
+      "pair": "AI-200 → AI-300",
+      "from": "azure-ai-cloud-developer-associate",
+      "to": "operationalizing-machine-learning-and-generative-ai-solutions",
+      "level": 3,
+      "interest": "AI operations",
+      "text": "AI-200 runs the services that applications use; AI-300 runs the infrastructure and lifecycle of machine learning and generative AI models (compute, deployment, monitoring and quality). It suits someone who already operates Azure application services and wants to take on the operations of the AI models themselves."
+    },
+    {
+      "pair": "AI-200 → AI-500",
+      "from": "azure-ai-cloud-developer-associate",
+      "to": "multi-agent-ai-solutions-expert",
+      "level": 5,
+      "interest": "",
+      "text": "AI-500 is about production multi-agent AI systems on Azure, many of them running on the services AI-200 covers. But its certification needs an active AI-103, so passing AI-500 alone does not earn it: take AI-103 first. Sitting AI-500 first is only worth it when circumstances outside your control force it, such as a voucher that is about to expire."
+    },
+    {
+      "pair": "AI-300 → AB-100",
+      "from": "operationalizing-machine-learning-and-generative-ai-solutions",
+      "to": "agentic-ai-business-solutions-architect",
+      "level": 3,
+      "interest": "agentic business solutions",
+      "text": "AB-100 designs AI-driven business solutions across Microsoft Copilot, Copilot Studio, Microsoft Foundry, Dynamics 365 and the Power Platform. An active AI-300 certification meets its prerequisite, but AB-100 is about designing business solutions, not operating models, so it is a move across to the business side for someone who wants to architect rather than run AI."
+    },
+    {
+      "pair": "AI-300 → AI-500",
+      "from": "operationalizing-machine-learning-and-generative-ai-solutions",
+      "to": "multi-agent-ai-solutions-expert",
+      "level": 5,
+      "interest": "",
+      "text": "AI-500 covers evaluating, securing and deploying production multi-agent systems, which overlaps with the generative AI quality and observability of AI-300. But its certification needs an active AI-103, which AI-300 does not meet, so take AI-103 first."
+    },
+    {
+      "pair": "AZ-104 → AZ-305",
+      "from": "azure-administrator",
+      "to": "azure-solutions-architect",
+      "level": 1,
+      "interest": "",
+      "text": "AZ-305 is the Expert step above AZ-104 and the usual exam after it. AZ-104 makes you configure Azure by hand; AZ-305 makes you choose between the Azure products, tiers and SKUs for a set of requirements, and an active AZ-104 certification is its prerequisite. Many people find it easier than AZ-104, because it is design and memorization rather than hands-on work."
+    },
+    {
+      "pair": "AZ-104 → AZ-401",
+      "from": "azure-administrator",
+      "to": "agentic-devops-engineer-expert",
+      "level": 2,
+      "interest": "DevOps with AI assistance / Azure administration",
+      "text": "AZ-401 is the Expert exam for DevOps with AI assistance: pipelines, quality gates, releases and operations with GitHub Copilot and AI agents. An active AZ-104 certification meets its prerequisite, so it is the other Expert that AZ-104 opens, for an administrator who moves toward delivering software rather than designing infrastructure. AZ-401's prerequisite can also be GH-300, and someone who came from the GitHub side gets from AZ-104 the Azure administration that much of AZ-401's Azure DevOps and Azure work runs on.",
+      "mutual": true,
+      "reverseLevel": 3
+    },
+    {
+      "pair": "AZ-104 → AZ-120",
+      "from": "azure-administrator",
+      "to": "azure-for-sap-workloads-specialty",
+      "level": 3,
+      "interest": "SAP on Azure / Azure administration",
+      "text": "AZ-120 builds on top of AZ-104 for a specialized use case: running SAP on Azure. The foundations (compute, storage, networking, monitoring, backup) are the AZ-104 ones, and AZ-120 applies them to SAP landscapes with design, migration, high availability and disaster recovery. The study guide strongly recommends the Azure Administrator Associate certification before it, so someone who came to AZ-120 without AZ-104 should take AZ-104 next, which is also what AZ-305 and SC-500 build on.",
+      "mutual": true,
+      "reverseLevel": 2
+    },
+    {
+      "pair": "AZ-104 → AZ-140",
+      "from": "azure-administrator",
+      "to": "azure-virtual-desktop-specialty",
+      "level": 3,
+      "interest": "virtual desktops / Azure administration",
+      "text": "AZ-140 is Azure Virtual Desktop from end to end, and its groundwork (virtual networks, storage, identity, virtual machines) is the AZ-104 material applied to one product. It suits an administrator whose job includes virtual desktops or remote apps; and a virtual desktop administrator who came to AZ-140 without AZ-104 gets the full Azure administration around it from AZ-104, which is also what AZ-305 and SC-500 build on.",
+      "mutual": true,
+      "reverseLevel": 2
+    },
+    {
+      "pair": "AZ-104 → AZ-700",
+      "from": "azure-administrator",
+      "to": "azure-network-engineer-associate",
+      "level": 3,
+      "interest": "networking / Azure administration",
+      "text": "AZ-700 is Azure networking in depth: choosing and configuring gateways, ExpressRoute, load balancers and Front Door tiers, private access and network security, and fixing connectivity. It goes much deeper than the networking part of AZ-104, so it suits an administrator who wants to specialize in the network; and a network specialist who came to AZ-700 without AZ-104 gets the rest of Azure administration (identity, compute, storage, monitoring) from it, which is also what AZ-305 and SC-500 build on.",
+      "mutual": true,
+      "reverseLevel": 2
+    },
+    {
+      "pair": "AZ-104 → AZ-802",
+      "from": "azure-administrator",
+      "to": "windows-server-hybrid-administrator",
+      "level": 3,
+      "interest": "Windows Server / Azure administration",
+      "text": "AZ-802 is Windows Server administration, with Azure only as the hybrid layer, so it does not need AZ-104 and AZ-104 does not need it. A Windows Server administrator who passed AZ-802 broadens into Azure administration (identity, storage, compute, networking and monitoring in Azure) with AZ-104, which is also the core of Azure infrastructure and unlocks AZ-305. An Azure administrator who looks after Windows Server estates, on premises or in Azure, can go deeper with AZ-802.",
+      "mutual": true,
+      "reverseLevel": 2
+    },
+    {
+      "pair": "AZ-104 → SC-500",
+      "from": "azure-administrator",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "level": 2,
+      "interest": "securing Azure resources",
+      "text": "AZ-104 is the recommended step before SC-500. SC-500 expects practical experience in administering Azure and hybrid environments (compute, network and storage), and it secures exactly those resources, so the administrator exam comes first: it is hard to secure something you do not understand."
+    },
+    {
+      "pair": "AZ-700 → AZ-305",
+      "from": "azure-network-engineer-associate",
+      "to": "azure-solutions-architect",
+      "level": 5,
+      "interest": "",
+      "text": "AZ-700 and AZ-305 are both design-heavy: AZ-700 chooses network services and SKUs, AZ-305 chooses solutions across all of Azure, networking included. But the AZ-305 certification needs an active AZ-104, which AZ-700 does not meet, so it is only a step up once AZ-104 is in hand."
+    },
+    {
+      "pair": "AZ-700 → SC-100",
+      "from": "azure-network-engineer-associate",
+      "to": "cybersecurity-architect-expert",
+      "level": 5,
+      "interest": "network security design",
+      "text": "AZ-700 covers Azure networking, and SC-100 has only a small network part (network designs for security, Microsoft Entra Internet Access and Private Access). It is a distant connection through network security, so earn one of the prerequisites of SC-100 (SC-200, SC-300 or SC-500) first."
+    },
+    {
+      "pair": "AZ-802 → AZ-140",
+      "from": "windows-server-hybrid-administrator",
+      "to": "azure-virtual-desktop-specialty",
+      "level": 3,
+      "interest": "virtual desktops",
+      "text": "Azure Virtual Desktop session hosts are Windows machines, and AZ-140 has you build their images, user profiles with FSLogix, apps and domain join with Active Directory Domain Services, which is close to what a Windows Server administrator already does. AZ-140 then adds the Azure side (host pools, networking, scaling), so it suits a Windows Server administrator who runs desktops for users."
+    },
+    {
+      "pair": "AZ-802 → SC-500",
+      "from": "windows-server-hybrid-administrator",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "level": 4,
+      "interest": "securing hybrid servers",
+      "text": "The hybrid part of AZ-802 protects Windows Server with Defender for Servers and Azure Arc, and SC-500 secures Azure and hybrid systems more broadly. It is a move across to security for a server administrator.",
+      "after": ["AZ-104"],
+      "caution": "firm",
+      "advice": "SC-500 is about securing Azure resources, and it is hard to secure something you do not understand, so Azure administration comes first. Going straight to SC-500 is possible, but not recommended."
+    },
+    {
+      "pair": "DP-300 → AZ-104",
+      "from": "azure-database-administrator-associate",
+      "to": "azure-administrator",
+      "level": 3,
+      "interest": "Azure administration / Azure SQL administration",
+      "text": "DP-300 and AZ-104 do not have much in common as exams, but SQL is usually a big part of the Azure infrastructure an administrator has to look after. A database administrator who passed DP-300 gets the broader Azure administration around the databases with AZ-104; an Azure administrator who looks after SQL databases can go deeper with DP-300.",
+      "mutual": true
+    },
+    {
+      "pair": "DP-300 → DP-420",
+      "from": "azure-database-administrator-associate",
+      "to": "azure-cosmos-db-developer-specialty",
+      "level": 4,
+      "interest": "NoSQL with Azure Cosmos DB",
+      "text": "DP-300 administers SQL databases; DP-420 designs and operates Azure Cosmos DB, a NoSQL document database for applications. Both run operational databases, so a database administrator broadens to a second kind of database with it, but the product and its data model are different, so little carries over directly."
+    },
+    {
+      "pair": "DP-300 → DP-700",
+      "from": "azure-database-administrator-associate",
+      "to": "fabric-data-engineer-associate",
+      "level": 4,
+      "interest": "data engineering in Microsoft Fabric",
+      "text": "DP-300 runs the SQL databases that are often the source systems of analytics; DP-700 ingests and transforms data from such sources in Microsoft Fabric. It broadens a database administrator toward data engineering, but it is a different job, not a next step."
+    },
+    {
+      "pair": "DP-420 → AI-200",
+      "from": "azure-cosmos-db-developer-specialty",
+      "to": "azure-ai-cloud-developer-associate",
+      "level": 3,
+      "interest": "application infrastructure around Cosmos DB",
+      "text": "AI-200 is related to DP-420 for someone who works with Azure Cosmos DB. Cosmos DB is mainly a database for applications, so the people who run it are often also involved in the infrastructure of those applications, and AI-200 covers that services infrastructure (containers, data stores, messaging and monitoring) next to AI features such as vector search. It is not a natural next step for someone who only wants to stay with data and databases."
+    },
+    {
+      "pair": "DP-420 → AI-500",
+      "from": "azure-cosmos-db-developer-specialty",
+      "to": "multi-agent-ai-solutions-expert",
+      "level": 5,
+      "interest": "Cosmos DB behind agent solutions",
+      "text": "DP-420 administers Azure Cosmos DB, and multi-agent systems do store state, memory and knowledge in databases such as Cosmos DB, so the exam can matter to someone whose agent solutions rely on it. But AI-500 is an AI design exam, not a database one, and it needs the AI-103 certification first, so for most people this is a distant connection."
+    },
+    {
+      "pair": "DP-420 → DP-800",
+      "from": "azure-cosmos-db-developer-specialty",
+      "to": "developing-ai-enabled-database-solutions",
+      "level": 3,
+      "interest": "SQL database development",
+      "text": "DP-420 and DP-800 are the two databases-for-applications exams of Azure Data: DP-420 on Azure Cosmos DB, DP-800 on Microsoft's SQL platforms, both with AI features such as vector search. They differ mostly because the products differ, so it suits someone whose applications use both a NoSQL and a SQL store."
+    },
+    {
+      "pair": "DP-600 → DP-700",
+      "from": "fabric-analytics-engineer-associate",
+      "to": "fabric-data-engineer-associate",
+      "level": 2,
+      "interest": "data engineering in Microsoft Fabric / analytics in Microsoft Fabric",
+      "text": "DP-600 and DP-700 are the two halves of Microsoft Fabric: DP-600 builds the analytical assets (semantic models, warehouses and lakehouses) and DP-700 does the data engineering underneath them (ingesting, orchestrating and monitoring data). Someone who works in Fabric usually needs both, in either order.",
+      "mutual": true
+    },
+    {
+      "pair": "DP-600 → DP-750",
+      "from": "fabric-analytics-engineer-associate",
+      "to": "implementing-data-engineering-solutions-using-azure-databricks",
+      "level": 5,
+      "interest": "data engineering on Azure Databricks / analytics in Microsoft Fabric",
+      "text": "DP-600 and DP-750 share the same kind of data work but not the platform: DP-600 is analytics engineering on Microsoft Fabric and DP-750 is data engineering on Azure Databricks, so it only suits someone who works with both analytics and Databricks.",
+      "mutual": true
+    },
+    {
+      "pair": "DP-600 → DP-800",
+      "from": "fabric-analytics-engineer-associate",
+      "to": "developing-ai-enabled-database-solutions",
+      "level": 5,
+      "interest": "SQL in Fabric and in the database",
+      "text": "DP-600 queries and transforms data with SQL in Fabric warehouses, while DP-800 is SQL development inside the database (T-SQL code, security, CI/CD and AI features on SQL Server and Azure SQL). The two meet only on SQL itself, so it suits someone who wants to go deeper into SQL after analytics work, not a natural next step."
+    },
+    {
+      "pair": "DP-600 → PL-300",
+      "from": "fabric-analytics-engineer-associate",
+      "to": "data-analyst-associate",
+      "level": 3,
+      "interest": "Power BI reporting / analytics in Microsoft Fabric",
+      "text": "DP-600 builds the semantic models that Power BI reports are built on; PL-300 builds the reports themselves (preparing data, DAX, visuals, dashboards and sharing). The two overlap on semantic models and DAX: an analytics engineer who also wants to build the reports adds PL-300, and a Power BI data analyst goes deeper with DP-600, which adds the warehouses and lakehouses under the models and is a common next step after PL-300.",
+      "mutual": true,
+      "reverseLevel": 2
+    },
+    {
+      "pair": "DP-700 → DP-750",
+      "from": "fabric-data-engineer-associate",
+      "to": "implementing-data-engineering-solutions-using-azure-databricks",
+      "level": 3,
+      "interest": "data engineering on Azure Databricks / data engineering on Microsoft Fabric",
+      "text": "DP-700 and DP-750 are the same job on two platforms: data engineering on Microsoft Fabric (DP-700) and on Azure Databricks (DP-750). Someone heading into data engineering usually starts with one of them, so they are alternatives, but they can also be taken in sequence, in either order, because a data engineer often needs to know both platforms and not just one.",
+      "mutual": true
+    },
+    {
+      "pair": "DP-700 → AI-300",
+      "from": "fabric-data-engineer-associate",
+      "to": "operationalizing-machine-learning-and-generative-ai-solutions",
+      "level": 4,
+      "interest": "AI operations",
+      "text": "DP-700 builds the data pipelines that machine learning and AI depend on; AI-300 runs the infrastructure and lifecycle of the models themselves. It broadens a data engineer toward running AI workloads, but it is a move to another area, not a next step."
+    },
+    {
+      "pair": "DP-700 → DP-800",
+      "from": "fabric-data-engineer-associate",
+      "to": "developing-ai-enabled-database-solutions",
+      "level": 4,
+      "interest": "SQL database development",
+      "text": "DP-700 moves and transforms data in Fabric, warehouses included; DP-800 develops SQL databases from the inside, with T-SQL code, security, CI/CD and AI features, SQL databases in Fabric among them. They meet on SQL and on Fabric, so it broadens a data engineer into database development."
+    },
+    {
+      "pair": "DP-750 → AI-300",
+      "from": "implementing-data-engineering-solutions-using-azure-databricks",
+      "to": "operationalizing-machine-learning-and-generative-ai-solutions",
+      "level": 5,
+      "interest": "AI operations",
+      "text": "DP-750 covers data engineering on Azure Databricks, and AI-300 covers machine learning and generative AI operations on Azure, so it only suits a data engineer who is moving toward running machine learning and AI workloads; it is not a natural next step after DP-750 itself."
+    },
+    {
+      "pair": "DP-800 → AI-200",
+      "from": "developing-ai-enabled-database-solutions",
+      "to": "azure-ai-cloud-developer-associate",
+      "level": 1,
+      "interest": "services infrastructure",
+      "text": "AI-200 is a direct next step from DP-800. DP-800 builds the database side of applications, with the code, security, CI/CD and AI features (embeddings, vector search, RAG) that live in the database, and the people who do that are usually also involved in the infrastructure of the applications it serves. AI-200 covers that services infrastructure (containers, data stores, messaging and monitoring) together with AI features such as vector search, so the two exams meet on the same applications from different sides.",
+      "rank": 2
+    },
+    {
+      "pair": "DP-300 → DP-800",
+      "from": "azure-database-administrator-associate",
+      "to": "developing-ai-enabled-database-solutions",
+      "level": 1,
+      "interest": "SQL database development / Azure SQL administration",
+      "text": "DP-800 is the next recommended step after DP-300, and the two go together in either order. They are two sides of the same SQL platforms (SQL Server, Azure SQL and SQL databases in Microsoft Fabric): DP-300 administers a database from the outside, with deployment, migration, security, monitoring, high availability and backup and restore, while DP-800 works from the inside of the database, designing and writing it with tables and programmability objects, advanced T-SQL, JSON and graph data, CI/CD with SQL Database Projects, and AI features such as embeddings, vector search and RAG. A database administrator who passed DP-300 gets the developer's view of the same databases with DP-800, and a SQL developer from DP-800 gets the operations view with DP-300. The two share security, query performance and automation topics, so one makes the other easier.",
+      "mutual": true,
+      "rank": 1
+    },
+    {
+      "pair": "GH-100 → GH-500",
+      "from": "github-administration",
+      "to": "github-advanced-security",
+      "level": 3,
+      "interest": "GitHub Advanced Security",
+      "text": "GH-100 configures and governs GitHub's security features as part of running an enterprise; GH-500 goes deep into them, from Secret Protection and supply chain security to CodeQL and alert triage. It suits an administrator who looks after the security side of GitHub."
+    },
+    {
+      "pair": "GH-100 → GH-300",
+      "from": "github-administration",
+      "to": "github-copilot",
+      "level": 3,
+      "interest": "Copilot in the enterprise",
+      "text": "GH-300 includes managing Copilot policies and privacy settings for an organization, which is where it meets GH-100's administration of a GitHub Enterprise. An administrator learns what users do with Copilot, and a Copilot user learns the enterprise that governs it.",
+      "mutual": true
+    },
+    {
+      "pair": "GH-100 → GH-600",
+      "from": "github-administration",
+      "to": "agentic-ai-developer",
+      "level": 4,
+      "interest": "governing AI coding agents",
+      "text": "GH-600 sets guardrails, permissions and autonomy levels for AI coding agents, which touches the policies an enterprise administrator sets in GH-100. The two meet only on governance, though: GH-600 is about running agents, GH-100 about running the enterprise.",
+      "mutual": true
+    },
+    {
+      "pair": "GH-200 → GH-500",
+      "from": "github-actions",
+      "to": "github-advanced-security",
+      "level": 3,
+      "interest": "GitHub Advanced Security",
+      "text": "Code Security in GH-500 runs CodeQL through GitHub Actions workflows (or another CI system), with workflow templates, matrix builds and scan frequency, so it is where GH-200's workflow skills are used for security. It suits someone who builds pipelines and wants to secure the code that goes through them."
+    },
+    {
+      "pair": "GH-200 → GH-100",
+      "from": "github-actions",
+      "to": "github-administration",
+      "level": 3,
+      "interest": "Actions at enterprise scale",
+      "text": "GH-100 administers GitHub Actions at enterprise level (runners, secrets, policies), and GH-200 has a part on enterprise-wide governance of Actions. A workflow author learns how Actions is run for the enterprise, and an administrator learns what the workflows do.",
+      "mutual": true
+    },
+    {
+      "pair": "GH-200 → GH-600",
+      "from": "github-actions",
+      "to": "agentic-ai-developer",
+      "level": 3,
+      "interest": "agents in CI/CD",
+      "text": "GH-600 has you invoke agents in CI workflows and give them branch and repository scope, which builds on the workflow skills of GH-200. A workflow author learns to run agents in the pipeline, and an agent operator learns the workflows the agents run in.",
+      "mutual": true
+    },
+    {
+      "pair": "GH-200 → GH-700",
+      "from": "github-actions",
+      "to": "agentic-ai-business-professional",
+      "level": 4,
+      "interest": "agentic workflows for business users",
+      "text": "GH-700 has business users create agentic workflow files with triggers, permissions and outputs, which look like GitHub Actions workflows from the outside. A workflow author would find them familiar, but GH-700 is aimed at business roles, so it is a move across rather than a next step."
+    },
+    {
+      "pair": "GH-300 → GH-600",
+      "from": "github-copilot",
+      "to": "agentic-ai-developer",
+      "level": 2,
+      "interest": "AI coding agents / using Copilot as a developer",
+      "text": "GH-600 is the agentic follow-on to GH-300: GH-300 uses Copilot and its agents as a developer, GH-600 operates, supervises and governs coding agents in the delivery pipeline (tools, MCP servers, memory, evaluation, multi-agent coordination, guardrails). It is the natural step for someone who moves from using agents to running them, and someone who came to GH-600 without GH-300 gets the developer's side of Copilot (the IDE, chat, the command line and prompting) from GH-300.",
+      "mutual": true,
+      "reverseLevel": 3
+    },
+    {
+      "pair": "GH-300 → AZ-401",
+      "from": "github-copilot",
+      "to": "agentic-devops-engineer-expert",
+      "level": 3,
+      "interest": "DevOps with AI",
+      "text": "An active GH-300 certification meets the prerequisite of AZ-401, the Agentic DevOps Engineer Expert exam: pipelines, quality gates, releases and operations with GitHub Copilot and AI agents. Much of AZ-401 is Azure DevOps and Azure, though, so it suits a Copilot user who moves into DevOps."
+    },
+    {
+      "pair": "GH-300 → GH-200",
+      "from": "github-copilot",
+      "to": "github-actions",
+      "level": 3,
+      "interest": "automation and CI/CD / coding with GitHub Copilot",
+      "text": "Copilot helps write GitHub Actions workflows, and GH-200 is where those workflows are written and run properly. A Copilot user learns the automation around the code, and a workflow author learns to use Copilot to write and fix workflows.",
+      "mutual": true
+    },
+    {
+      "pair": "GH-300 → GH-500",
+      "from": "github-copilot",
+      "to": "github-advanced-security",
+      "level": 3,
+      "interest": "GitHub Advanced Security",
+      "text": "GH-500 is about securing code, secrets and dependencies with GitHub Advanced Security, which is worth adding after GitHub Copilot: GH-300 covers what Copilot suggests and its safeguards, and GH-500 covers how the code and its dependencies are scanned and protected."
+    },
+    {
+      "pair": "GH-600 → GH-500",
+      "from": "agentic-ai-developer",
+      "to": "github-advanced-security",
+      "level": 3,
+      "interest": "GitHub Advanced Security",
+      "text": "GH-500 is about securing code, secrets and dependencies with GitHub Advanced Security, which is worth adding after GH-600: AI agents write and change code, and GH-500 covers how the code and its dependencies are scanned, protected and remediated."
+    },
+    {
+      "pair": "MB-230 → AB-100",
+      "from": "d365-functional-consultant-customer-service-v3",
+      "to": "agentic-ai-business-solutions-architect",
+      "level": 1,
+      "interest": "",
+      "text": "AB-100 is the Expert above MB-230, and an active MB-230 certification meets its prerequisite. MB-230 implements Dynamics 365 Customer Service, mostly case management; AB-100 designs agent-based business solutions across Microsoft Copilot, Copilot Studio, Microsoft Foundry, Dynamics 365 and the Power Platform, so it is the architect step for a Customer Service consultant who moves into agents.",
+      "unreviewed": true
+    },
+    {
+      "pair": "MB-310 → AB-100",
+      "from": "d365-functional-consultant-financials",
+      "to": "agentic-ai-business-solutions-architect",
+      "level": 1,
+      "interest": "",
+      "text": "AB-100 is the Expert above MB-310, and an active MB-310 certification meets its prerequisite. MB-310 configures Dynamics 365 Finance, from the general ledger to fixed assets; AB-100 designs agent-based business solutions across Microsoft Copilot, Copilot Studio, Microsoft Foundry, Dynamics 365 and the Power Platform, so it is the architect step for a Finance consultant who moves into agents.",
+      "unreviewed": true
+    },
+    {
+      "pair": "MB-310 → AB-330",
+      "from": "d365-functional-consultant-financials",
+      "to": "supply-chain-management-ai-consultant-associate",
+      "level": 3,
+      "interest": "supply chain / the finance side",
+      "text": "MB-310 configures Dynamics 365 Finance and AB-330 implements Dynamics 365 Supply Chain Management. Both are finance and operations apps, and supply chain processes (procure to pay, order to cash) post into finance, so a consultant on either side gains from knowing the other.",
+      "unreviewed": true,
+      "mutual": true
+    },
+    {
+      "pair": "MB-310 → AB-410",
+      "from": "d365-functional-consultant-financials",
+      "to": "intelligent-applications-builder-associate",
+      "level": 4,
+      "interest": "low-code apps and automation",
+      "text": "MB-310 configures Dynamics 365 Finance, and AB-410 builds low-code apps and automation on the Power Platform, which is often used to extend Dynamics 365 processes. It broadens a Finance consultant toward building, but it is a different job.",
+      "unreviewed": true
+    },
+    {
+      "pair": "MB-500 → AB-100",
+      "from": "d365-finance-and-operations-apps-developer-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "level": 1,
+      "interest": "",
+      "text": "AB-100 is the Expert above MB-500, and an active MB-500 certification meets its prerequisite. MB-500 extends the finance and operations apps with X++; AB-100 designs agent-based business solutions across Microsoft Copilot, Copilot Studio, Microsoft Foundry, Dynamics 365 and the Power Platform, so it is the architect step for a finance and operations developer.",
+      "unreviewed": true
+    },
+    {
+      "pair": "MB-500 → AB-330",
+      "from": "d365-finance-and-operations-apps-developer-associate",
+      "to": "supply-chain-management-ai-consultant-associate",
+      "level": 3,
+      "interest": "the functional side of Supply Chain Management / developing supply chain extensions",
+      "text": "MB-500 writes X++ for the finance and operations apps, and AB-330 implements one of them, Dynamics 365 Supply Chain Management. It is the same product from the developer side and the functional side: a developer who knows the functional side of what they extend works better with consultants, and a supply chain consultant who wants to build extensions goes to MB-500.",
+      "unreviewed": true,
+      "mutual": true
+    },
+    {
+      "pair": "MB-500 → MB-310",
+      "from": "d365-finance-and-operations-apps-developer-associate",
+      "to": "d365-functional-consultant-financials",
+      "level": 3,
+      "interest": "the functional side of Finance / developing Finance extensions",
+      "text": "MB-500 writes X++ for the finance and operations apps, and MB-310 configures one of them, Dynamics 365 Finance. It is the same product from the developer side and the functional side: a developer who knows the functional side of what they extend works better with consultants, and a Finance consultant who wants to build extensions goes to MB-500.",
+      "unreviewed": true,
+      "mutual": true
+    },
+    {
+      "pair": "MB-800 → AB-100",
+      "from": "d365-business-central-functional-consultant-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "level": 1,
+      "interest": "",
+      "text": "AB-100 is the Expert above MB-800, and an active MB-800 certification meets its prerequisite. MB-800 implements Dynamics 365 Business Central for small and mid-sized organizations; AB-100 designs agent-based business solutions across Microsoft Copilot, Copilot Studio, Microsoft Foundry, Dynamics 365 and the Power Platform, so it is the architect step for a Business Central consultant.",
+      "unreviewed": true
+    },
+    {
+      "pair": "MB-800 → AB-410",
+      "from": "d365-business-central-functional-consultant-associate",
+      "to": "intelligent-applications-builder-associate",
+      "level": 4,
+      "interest": "low-code apps and automation",
+      "text": "MB-800 implements Business Central, and AB-410 builds low-code apps and automation on the Power Platform, which Business Central connects to. It broadens a Business Central consultant toward building around the product, but it is a different job.",
+      "unreviewed": true
+    },
+    {
+      "pair": "MB-800 → MB-820",
+      "from": "d365-business-central-functional-consultant-associate",
+      "to": "d365-business-central-developer-associate",
+      "level": 3,
+      "interest": "Business Central development / the functional side of Business Central",
+      "text": "MB-800 implements Business Central for a customer and MB-820 extends it with AL code. It is the same product from the functional side and the developer side, so it suits a Business Central consultant who wants to build extensions, or a developer who wants to know the functional side.",
+      "unreviewed": true,
+      "mutual": true
+    },
+    {
+      "pair": "MB-820 → AB-100",
+      "from": "d365-business-central-developer-associate",
+      "to": "agentic-ai-business-solutions-architect",
+      "level": 1,
+      "interest": "",
+      "text": "AB-100 is the Expert above MB-820, and an active MB-820 certification meets its prerequisite. MB-820 writes AL extensions for Business Central; AB-100 designs agent-based business solutions across Microsoft Copilot, Copilot Studio, Microsoft Foundry, Dynamics 365 and the Power Platform, so it is the architect step for a Business Central developer.",
+      "unreviewed": true
+    },
+    {
+      "pair": "MB-820 → AB-400",
+      "from": "d365-business-central-developer-associate",
+      "to": "power-platform-developer-associate",
+      "level": 4,
+      "interest": "pro-code development",
+      "text": "MB-820 extends Business Central with AL, and AB-400 extends the Power Platform with code (plug-ins, connectors, APIs). Both are developer exams for Microsoft business applications, but the languages and platforms differ, so it broadens a Business Central developer rather than building on MB-820.",
+      "unreviewed": true
+    },
+    {
+      "pair": "MD-102 → AZ-140",
+      "from": "modern-desktop",
+      "to": "azure-virtual-desktop-specialty",
+      "level": 3,
+      "interest": "virtual desktops / managing endpoints with Intune",
+      "text": "MD-102 and AZ-140 both deliver Windows desktops and apps to users. MD-102 is the endpoint administrator exam: managing devices and client applications in a Microsoft 365 tenant with Intune, Autopilot and Windows 365, and securing them. AZ-140 is Azure Virtual Desktop, and its guide has you configure user settings with Intune policies or Group Policy and manage Microsoft 365 Apps, OneDrive and Teams on session hosts. An endpoint administrator who works with virtual or cloud desktops goes deeper with AZ-140; a virtual desktop administrator who also manages the devices people connect from adds MD-102.",
+      "mutual": true
+    },
+    {
+      "pair": "MD-102 → SC-300",
+      "from": "modern-desktop",
+      "to": "identity-and-access-administrator",
+      "level": 3,
+      "interest": "identity for devices",
+      "text": "MD-102 has a part in Microsoft Entra territory (choosing a device join type, joining and registering devices to Entra ID, device groups, Conditional Access policies that require a compliance status or protect apps, Windows LAPS), and SC-300 is the exam where Entra identity and access is the whole subject. An endpoint administrator goes deeper into identity, and an identity administrator gains from knowing how devices are joined and kept compliant.",
+      "mutual": true
+    },
+    {
+      "pair": "MS-700 → MS-721",
+      "from": "m365-teams-administrator-associate",
+      "to": "m365-collaboration-communications-systems-engineer",
+      "level": 2,
+      "interest": "Teams Phone and Rooms / the rest of Teams administration",
+      "text": "MS-700 is the recommended first step before MS-721. MS-721 is the specialist step after MS-700: Teams Phone, meetings and Rooms build on Teams administration, and MS-700 already has some of the same ground (phone numbers, calling policies, auto-attendants and call queues, meeting policies, Teams Rooms accounts) at the administrator level. MS-721 is niche, so it suits someone who works with Teams voice, meeting rooms and devices. A voice or rooms engineer can also go the other way, to MS-700, to learn the rest of Teams administration: governance, external collaboration, apps and monitoring.",
+      "mutual": true,
+      "reverseLevel": 1
+    },
+    {
+      "pair": "MS-700 → SC-300",
+      "from": "m365-teams-administrator-associate",
+      "to": "identity-and-access-administrator",
+      "level": 4,
+      "interest": "identity and access",
+      "text": "Teams depends on Microsoft Entra for guest access and external collaboration, but MS-700 only uses those settings for Teams; SC-300 is identity and access as the whole subject. It broadens a Teams administrator toward identity, but it is not a next step."
+    },
+    {
+      "pair": "MS-700 → SC-401",
+      "from": "m365-teams-administrator-associate",
+      "to": "information-security-administrator",
+      "level": 5,
+      "interest": "protecting Teams and Microsoft 365 data",
+      "text": "MS-700 has a small part on security and compliance for Teams (specifying DLP policies, sensitivity labels, retention policies, Information Barriers, and when to use Communication Compliance and Insider Risk Management), and SC-401 is the exam where those Microsoft Purview policies are configured and run. A Teams administrator who wants to go deeper into Purview can take it, but it builds on only that small part of MS-700."
+    },
+    {
+      "pair": "PL-300 → DP-700",
+      "from": "data-analyst-associate",
+      "to": "fabric-data-engineer-associate",
+      "level": 4,
+      "interest": "data engineering in Microsoft Fabric",
+      "text": "PL-300 builds Power BI reports on data that someone has prepared; DP-700 is that preparation at scale, ingesting and transforming data in Microsoft Fabric, where Power BI also lives. It broadens a data analyst into data engineering, but it is a different job."
+    },
+    {
+      "pair": "SC-200 → SC-100",
+      "from": "security-operations-analyst",
+      "to": "cybersecurity-architect-expert",
+      "level": 1,
+      "interest": "",
+      "text": "SC-100 is the Expert exam of the Security area, and an active SC-200 certification meets its prerequisite. SC-200 builds and runs the SOC systems; SC-100 designs security across identity, security operations, infrastructure, applications and data, so its security operations part is ground you already know."
+    },
+    {
+      "pair": "SC-200 → SC-300",
+      "from": "security-operations-analyst",
+      "to": "identity-and-access-administrator",
+      "level": 3,
+      "interest": "identity and the SOC",
+      "text": "Most attacks go through identities, and SC-200 uses Microsoft Entra ID and Defender for Identity when it investigates compromised identities, while SC-300 is the exam where Entra itself is configured and governed. Someone who engineers the SOC systems gains from knowing identity, and an identity administrator gains from knowing how identity threats are detected and handled.",
+      "mutual": true
+    },
+    {
+      "pair": "SC-200 → SC-401",
+      "from": "security-operations-analyst",
+      "to": "information-security-administrator",
+      "level": 3,
+      "interest": "data security and the SOC",
+      "text": "SC-200 uses Microsoft Purview in its investigations (Purview Audit, eDiscovery content search, entities flagged by Purview), while SC-401 is the Microsoft Purview data security exam, where the protections are set up. The SOC investigates the incidents that those protections raise, so someone in either role gains from knowing the other.",
+      "mutual": true
+    },
+    {
+      "pair": "SC-200 → SC-500",
+      "from": "security-operations-analyst",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "level": 3,
+      "interest": "Sentinel and Defender for Cloud",
+      "text": "SC-200 and SC-500 overlap in places. Both cover collecting data into Microsoft Sentinel (data connectors, syslog and Common Event Format, Windows Security events with data collection rules and Windows Event Forwarding, custom log tables, automation rules and playbooks, retention) and both work with Microsoft Defender for Cloud. SC-500 uses Sentinel to collect data from Azure resources and secures those resources, while SC-200 goes on into detections, incident response and threat hunting. Whichever you take first, AZ-104 comes before SC-500.",
+      "mutual": true
+    },
+    {
+      "pair": "SC-300 → SC-100",
+      "from": "identity-and-access-administrator",
+      "to": "cybersecurity-architect-expert",
+      "level": 1,
+      "interest": "",
+      "text": "SC-100 is the Expert exam of the Security area, and an active SC-300 certification meets its prerequisite. SC-300 is identity and access with Microsoft Entra; SC-100 designs Zero Trust security across identity, devices, data, applications and infrastructure, and identity is the part it starts from."
+    },
+    {
+      "pair": "SC-300 → SC-401",
+      "from": "identity-and-access-administrator",
+      "to": "information-security-administrator",
+      "level": 3,
+      "interest": "protecting data as well as access / protecting access as well as data",
+      "text": "SC-300 protects access with Microsoft Entra, and SC-401 protects the data itself with Microsoft Purview (sensitivity labels, data loss prevention, retention, insider risk). Both work in the same Microsoft 365 tenant, so someone in either role gains from knowing the other.",
+      "mutual": true
+    },
+    {
+      "pair": "SC-300 → SC-500",
+      "from": "identity-and-access-administrator",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "level": 3,
+      "interest": "identity and Azure security",
+      "text": "SC-500 has a part on Microsoft Entra (Privileged Identity Management, Conditional Access, authentication methods, identity for applications, OAuth consent and managed identities) plus Azure Key Vault and Azure RBAC, and SC-300 is the exam where Entra is the whole subject. An identity administrator goes on to securing the Azure resources identities are used on, and a security engineer goes deeper into identity. Whichever you take first, AZ-104 comes before SC-500.",
+      "mutual": true
+    },
+    {
+      "pair": "SC-500 → SC-100",
+      "from": "cloud-and-ai-security-engineer-associate",
+      "to": "cybersecurity-architect-expert",
+      "level": 1,
+      "interest": "",
+      "text": "SC-100 is the Expert exam of the Security area, and an active SC-500 certification meets its prerequisite. SC-500 implements security controls across Azure, hybrid and AI workloads; SC-100 designs security across all of them, so the infrastructure and AI parts of SC-100 are ground you already know."
+    },
+    {
+      "pair": "AZ-700 → SC-500",
+      "from": "azure-network-engineer-associate",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "level": 3,
+      "interest": "securing Azure networking",
+      "text": "AZ-700 covers Azure networking: Azure Firewall, Private Link, Virtual WAN, Bastion and Network Watcher. SC-500 covers securing those same services, and it is the middle step between AZ-700 and the Cybersecurity Architect (SC-100), though it secures compute and storage as well as the network.",
+      "after": ["AZ-104"],
+      "caution": "firm",
+      "advice": "SC-500 is about securing Azure resources, and it is hard to secure something you do not understand, so Azure administration comes first. Going straight to SC-500 is possible, but not recommended."
+    },
+    {
+      "pair": "AI-500 → AB-100",
+      "from": "multi-agent-ai-solutions-expert",
+      "to": "agentic-ai-business-solutions-architect",
+      "level": 3,
+      "interest": "agentic business solutions",
+      "text": "AI-500 and AB-100 are the two Expert exams about agents: AI-500 builds multi-agent systems on Azure, AB-100 designs agent solutions across Microsoft Copilot, Copilot Studio, Dynamics 365 and the Power Platform. The AI-103 certification that AI-500 needs also meets the prerequisite of AB-100, so it is a move across to the business applications side without a new prerequisite."
+    },
+    {
+      "pair": "AZ-305 → AZ-401",
+      "from": "azure-solutions-architect",
+      "to": "agentic-devops-engineer-expert",
+      "level": 3,
+      "interest": "agentic DevOps",
+      "text": "AZ-305 designs Azure infrastructure; AZ-401 designs and builds the pipelines and operations that deliver software onto it, with GitHub Copilot and AI agents. The AZ-104 certification that AZ-305 needs also meets the prerequisite of AZ-401, so it is a second Expert without a new prerequisite, for an architect who moves into DevOps."
+    },
+    {
+      "pair": "AZ-401 → AI-200",
+      "from": "agentic-devops-engineer-expert",
+      "to": "azure-ai-cloud-developer-associate",
+      "level": 3,
+      "interest": "running application services",
+      "text": "AZ-401 is about agentic DevOps. AI-200 is about deploying and operating application services on Azure Kubernetes Service, App Service and Container Apps, so it suits someone who delivers those applications through a DevOps pipeline."
+    },
+    {
+      "pair": "SC-100 → AZ-305",
+      "from": "cybersecurity-architect-expert",
+      "to": "azure-solutions-architect",
+      "level": 3,
+      "interest": "designing Azure solutions",
+      "text": "SC-100 and AZ-305 are the two architect exams for Azure: SC-100 designs security across identity, security operations, infrastructure, applications and data, and AZ-305 designs Azure solutions for identity, governance, data, business continuity and infrastructure, with security as one of the requirements. Both are design exams, so it suits a security architect who designs for Azure and wants to broaden to the rest of Azure architecture."
+    },
+    {
+      "pair": "SC-100 → AZ-104",
+      "from": "cybersecurity-architect-expert",
+      "to": "azure-administrator",
+      "level": 5,
+      "interest": "Azure administration",
+      "text": "SC-100 is a security Expert exam and AZ-104 an Associate exam in Azure infrastructure, so this is a very distant connection. The only tie is that a security architect designs for the Azure resources that an administrator runs, and AZ-104 is also what SC-500, one of SC-100's prerequisites, builds on."
+    },
+    {
+      "pair": "AB-730 → AB-731",
+      "from": "ai-business-professional",
+      "to": "ai-transformation-leader",
+      "level": 3,
+      "interest": "AI adoption / using Copilot at work",
+      "text": "AB-730 and AB-731 are the two non-technical exams of AI Business, with nothing to build or configure: AB-730 is for people who use Copilot and agents in their daily work, and AB-731 is about understanding generative AI and how to adopt it properly in an organization. Someone who wants to understand AI adoption goes to AB-731, and someone who wants to know what using Copilot well involves goes to AB-730.",
+      "mutual": true
+    },
+    {
+      "pair": "AB-730 → AB-900",
+      "from": "ai-business-professional",
+      "to": "copilot-and-agent-administration-fundamentals",
+      "level": 3,
+      "interest": "administering Copilot",
+      "text": "AB-730 uses Microsoft Copilot as a business user; AB-900 is the fundamentals of administering Microsoft 365, Copilot and agents. It suits a Copilot user who moves into looking after Copilot for others, a step from using it to administering it."
+    },
+    {
+      "pair": "AB-730 → PL-900",
+      "from": "ai-business-professional",
+      "to": "power-platform-fundamentals",
+      "level": 5,
+      "interest": "low-code apps and automation",
+      "text": "AB-730 uses Copilot and agents in daily work; PL-900 describes the Power Platform, where business users build apps, flows and agents themselves. It only suits a Copilot user who wants to start building, and it is a move across to another area, not a next step."
+    },
+    {
+      "pair": "AB-731 → AB-900",
+      "from": "ai-transformation-leader",
+      "to": "copilot-and-agent-administration-fundamentals",
+      "level": 4,
+      "interest": "administering Copilot and agents",
+      "text": "AB-731 is about understanding generative AI and adopting it in an organization; AB-900 is the fundamentals of administering Microsoft 365, Copilot and agents. It suits someone leading adoption who wants to know what administering Copilot involves, but it is a move across to administration, not a next step."
+    },
+    {
+      "pair": "GH-700 → GH-300",
+      "from": "agentic-ai-business-professional",
+      "to": "github-copilot",
+      "level": 1,
+      "interest": "",
+      "text": "GH-300 is the step after GH-700: GH-700 uses Copilot and agentic workflows for business work, and GH-300 uses Copilot as a developer, in the IDE, in chat and in the command line. GH-700 sits between GH-900 and GH-300 in difficulty, so GH-300 is the next one up."
+    },
+    {
+      "pair": "MO-110 → MO-210",
+      "from": "mos-word-associate-m365-apps",
+      "to": "mos-excel-associate-m365-apps",
+      "level": 3,
+      "interest": "another Office app",
+      "text": "Word (MO-110) and Excel (MO-210) are two of the three Associate exams for Microsoft 365 Apps. Neither has to come first: take the one your work needs, then the other, to move toward the full Associate certification.",
+      "mutual": true
+    },
+    {
+      "pair": "MO-110 → MO-310",
+      "from": "mos-word-associate-m365-apps",
+      "to": "mos-powerpoint-associate-m365-apps",
+      "level": 3,
+      "interest": "another Office app",
+      "text": "Word (MO-110) and PowerPoint (MO-310) are two of the three Associate exams for Microsoft 365 Apps. Neither has to come first: take the one your work needs, then the other, to move toward the full Associate certification.",
+      "mutual": true
+    },
+    {
+      "pair": "MO-110/MO-210/MO-310 → MO-111",
+      "from": "microsoft-office-specialist-associate-m365-apps",
+      "to": "mos-word-expert-m365-apps",
+      "level": 2,
+      "interest": "",
+      "text": "With the Associate certification, the Word Expert exam (MO-111) is one of the two that earn Microsoft Office Specialist: Expert (Microsoft 365 Apps). It covers what sits behind a Word document: styles, templates, building blocks, indexes, fields, macros and mail merge."
+    },
+    {
+      "pair": "MO-110/MO-210/MO-310 → MO-211",
+      "from": "microsoft-office-specialist-associate-m365-apps",
+      "to": "mos-excel-expert-m365-apps",
+      "level": 2,
+      "interest": "",
+      "text": "With the Associate certification, the Excel Expert exam (MO-211) is one of the two that earn Microsoft Office Specialist: Expert (Microsoft 365 Apps). It covers advanced Excel: lookups, what-if analysis, data validation, PivotTables and PivotCharts, and simple macros."
+    },
+    {
+      "pair": "MO-110 → MO-110/MO-210/MO-310",
+      "from": "mos-word-associate-m365-apps",
+      "to": "microsoft-office-specialist-associate-m365-apps",
+      "level": 2,
+      "interest": "",
+      "text": "MO-110 is one of the three exams of Microsoft Office Specialist: Associate (Microsoft 365 Apps). With the Word certification in hand, the Excel (MO-210) and PowerPoint (MO-310) exams complete the combined certification."
+    },
+    {
+      "pair": "MO-210 → MO-110/MO-210/MO-310",
+      "from": "mos-excel-associate-m365-apps",
+      "to": "microsoft-office-specialist-associate-m365-apps",
+      "level": 2,
+      "interest": "",
+      "text": "MO-210 is one of the three exams of Microsoft Office Specialist: Associate (Microsoft 365 Apps). With the Excel certification in hand, the Word (MO-110) and PowerPoint (MO-310) exams complete the combined certification."
+    },
+    {
+      "pair": "MO-310 → MO-110/MO-210/MO-310",
+      "from": "mos-powerpoint-associate-m365-apps",
+      "to": "microsoft-office-specialist-associate-m365-apps",
+      "level": 1,
+      "interest": "",
+      "text": "MO-310 is one of the three exams of Microsoft Office Specialist: Associate (Microsoft 365 Apps). PowerPoint has no Expert exam, so after MO-310 the next step is to complete the combined certification with the Word (MO-110) and Excel (MO-210) exams."
+    },
+    {
+      "pair": "MO-111 → MO-211",
+      "from": "mos-word-expert-m365-apps",
+      "to": "mos-excel-expert-m365-apps",
+      "level": 2,
+      "interest": "the other Expert app",
+      "text": "MO-111 (Word Expert) and MO-211 (Excel Expert) are the two exams that earn Microsoft Office Specialist: Expert (Microsoft 365 Apps), on top of the Associate certification. Neither has to come first.",
+      "mutual": true,
+      "after": []
+    },
+    {
+      "pair": "MO-110 → MO-111",
+      "from": "mos-word-associate-m365-apps",
+      "to": "mos-word-expert-m365-apps",
+      "level": 2,
+      "interest": "",
+      "text": "The usual order is Word Associate (MO-110) first, then Word Expert (MO-111), since the Expert exam covers the advanced features on top of the Associate exam's skills. The Word Expert certification has no prerequisite certification, so taking the exams the other way round is possible.",
+      "mutual": true,
+      "after": []
+    },
+    {
+      "pair": "MO-111 → MO-210",
+      "from": "mos-word-expert-m365-apps",
+      "to": "mos-excel-associate-m365-apps",
+      "level": 2,
+      "interest": "",
+      "text": "MO-111 earns the Expert certification only together with the Associate certification, and that needs the Excel Associate exam (MO-210) as well as the Word and PowerPoint ones. So MO-210 is not only broadening: it is part of the way to the Expert."
+    },
+    {
+      "pair": "MO-111 → MO-310",
+      "from": "mos-word-expert-m365-apps",
+      "to": "mos-powerpoint-associate-m365-apps",
+      "level": 2,
+      "interest": "",
+      "text": "MO-111 earns the Expert certification only together with the Associate certification, and that needs the PowerPoint exam (MO-310) as well as the Word and Excel ones. So MO-310 is not only broadening: it is part of the way to the Expert."
+    },
+    {
+      "pair": "MO-111/MO-211 → MO-111",
+      "from": "microsoft-office-specialist-expert-m365-apps",
+      "to": "mos-word-expert-m365-apps",
+      "level": 2,
+      "interest": "",
+      "text": "The Word Expert exam (MO-111) is one of the two exams that, on top of the Associate certification, earn Microsoft Office Specialist: Expert (Microsoft 365 Apps)."
+    },
+    {
+      "pair": "MO-111/MO-211 → MO-211",
+      "from": "microsoft-office-specialist-expert-m365-apps",
+      "to": "mos-excel-expert-m365-apps",
+      "level": 2,
+      "interest": "",
+      "text": "The Excel Expert exam (MO-211) is one of the two exams that, on top of the Associate certification, earn Microsoft Office Specialist: Expert (Microsoft 365 Apps)."
+    },
+    {
+      "pair": "MO-111/MO-211 → MO-110",
+      "from": "microsoft-office-specialist-expert-m365-apps",
+      "to": "mos-word-associate-m365-apps",
+      "level": 2,
+      "interest": "",
+      "text": "The Expert certification needs the Associate certification, and the Associate certification needs the Word Associate exam (MO-110) with the Excel and PowerPoint ones, so MO-110 is part of the way to the Expert."
+    },
+    {
+      "pair": "MO-111/MO-211 → MO-210",
+      "from": "microsoft-office-specialist-expert-m365-apps",
+      "to": "mos-excel-associate-m365-apps",
+      "level": 2,
+      "interest": "",
+      "text": "The Expert certification needs the Associate certification, and the Associate certification needs the Excel Associate exam (MO-210) with the Word and PowerPoint ones, so MO-210 is part of the way to the Expert."
+    },
+    {
+      "pair": "MO-111/MO-211 → MO-310",
+      "from": "microsoft-office-specialist-expert-m365-apps",
+      "to": "mos-powerpoint-associate-m365-apps",
+      "level": 2,
+      "interest": "",
+      "text": "The Expert certification needs the Associate certification, and the Associate certification needs the PowerPoint exam (MO-310) with the Word and Excel ones, so MO-310 is part of the way to the Expert even though PowerPoint has no Expert exam."
+    },
+    {
+      "pair": "MO-210 → MO-310",
+      "from": "mos-excel-associate-m365-apps",
+      "to": "mos-powerpoint-associate-m365-apps",
+      "level": 3,
+      "interest": "another Office app",
+      "text": "Excel (MO-210) and PowerPoint (MO-310) are two of the three Associate exams for Microsoft 365 Apps. Neither has to come first: take the one your work needs, then the other, to move toward the full Associate certification.",
+      "mutual": true
+    },
+    {
+      "pair": "MO-211 → MO-110",
+      "from": "mos-excel-expert-m365-apps",
+      "to": "mos-word-associate-m365-apps",
+      "level": 2,
+      "interest": "",
+      "text": "MO-211 earns the Expert certification only together with the Associate certification, and that needs the Word Associate exam (MO-110) as well as the Excel and PowerPoint ones. So MO-110 is not only broadening: it is part of the way to the Expert."
+    },
+    {
+      "pair": "MO-210 → MO-211",
+      "from": "mos-excel-associate-m365-apps",
+      "to": "mos-excel-expert-m365-apps",
+      "level": 2,
+      "interest": "",
+      "text": "The usual order is Excel Associate (MO-210) first, then Excel Expert (MO-211), since the Expert exam covers the advanced features on top of the Associate exam's skills. The Excel Expert certification has no prerequisite certification, so taking the exams the other way round is possible.",
+      "mutual": true,
+      "after": []
+    },
+    {
+      "pair": "MO-211 → MO-310",
+      "from": "mos-excel-expert-m365-apps",
+      "to": "mos-powerpoint-associate-m365-apps",
+      "level": 2,
+      "interest": "",
+      "text": "MO-211 earns the Expert certification only together with the Associate certification, and that needs the PowerPoint exam (MO-310) as well as the Word and Excel ones. So MO-310 is not only broadening: it is part of the way to the Expert."
+    },
+    {
+      "pair": "AZ-104 → AZ-400",
+      "from": "azure-administrator",
+      "to": "devops-engineer",
+      "level": 5,
+      "interest": "",
+      "text": "AZ-400 is the DevOps Engineer Expert exam, and an active AZ-104 certification meets its prerequisite, but it retires on February 1, 2027 and AZ-401 replaces it, so take AZ-401 instead."
+    },
+    {
+      "pair": "AZ-900 → SC-900",
+      "from": "azure-fundamentals",
+      "to": "security-compliance-and-identity-fundamentals",
+      "level": 3,
+      "interest": "security",
+      "text": "Want to take SC-900 while already planning AZ-900? Take it after AZ-900: to secure a product you generally need to understand it, so the Azure basics make SC-900 a little easier. SC-900 is a simple exam, so taking it straight away is fine too."
+    },
+    {
+      "pair": "AI-200 → SC-500",
+      "from": "azure-ai-cloud-developer-associate",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "level": 3,
+      "interest": "securing cloud apps",
+      "text": "AI-200 has you deploy and run application services on Azure Kubernetes Service, App Service, Container Apps and Functions, and its guide covers Key Vault. SC-500 is about protecting systems and data across cloud and hybrid environments with security controls, so it suits someone who wants to secure the services that applications run on.",
+      "after": ["AZ-104"],
+      "caution": "firm",
+      "advice": "SC-500 is about securing Azure resources, and it is hard to secure something you do not understand, so Azure administration comes first. Going straight to SC-500 is possible, but not recommended."
+    },
+    {
+      "pair": "DP-300 → SC-500",
+      "from": "azure-database-administrator-associate",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "level": 5,
+      "interest": "securing data platforms",
+      "text": "DP-300 covers Azure SQL Database, SQL Managed Instance and SQL Server on virtual machines, and SC-500 covers securing those same services as part of cloud and hybrid environments. But securing cloud and hybrid environments is usually the work of a security team, not the database administrator, so it only suits a database administrator who also wants to protect the databases they run and moves toward security.",
+      "after": ["AZ-104"],
+      "caution": "firm",
+      "advice": "SC-500 is about securing Azure resources, and it is hard to secure something you do not understand, so Azure administration comes first. Going straight to SC-500 is possible, but not recommended."
+    },
+    {
+      "pair": "AZ-120 → SC-500",
+      "from": "azure-for-sap-workloads-specialty",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "level": 4,
+      "interest": "securing SAP workloads",
+      "text": "AZ-120 is about running SAP on Azure, on virtual machines with Azure Backup, Azure Policy and Azure Storage. SC-500 covers securing those same Azure services, so it suits someone who wants to protect an SAP landscape.",
+      "after": ["AZ-104"],
+      "caution": "firm",
+      "advice": "SC-500 is about securing Azure resources, and it is hard to secure something you do not understand, so Azure administration comes first. Going straight to SC-500 is possible, but not recommended."
+    },
+    {
+      "pair": "AZ-140 → SC-500",
+      "from": "azure-virtual-desktop-specialty",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "level": 5,
+      "interest": "securing virtual desktops",
+      "text": "AZ-140 covers Azure Virtual Desktop, which runs on virtual machines with Azure Bastion, Azure Firewall and Private Link, and SC-500 covers securing those same services. But Azure Virtual Desktop is usually a specific role in an organization, and security is handled elsewhere, by a security team, so it only suits a virtual desktop administrator who also wants to protect the environment.",
+      "after": ["AZ-104"],
+      "caution": "firm",
+      "advice": "SC-500 is about securing Azure resources, and it is hard to secure something you do not understand, so Azure administration comes first. Going straight to SC-500 is possible, but not recommended."
+    },
+    {
+      "pair": "AI-500 → SC-500",
+      "from": "multi-agent-ai-solutions-expert",
+      "to": "cloud-and-ai-security-engineer-associate",
+      "level": 5,
+      "interest": "securing AI apps",
+      "text": "AI-500 and SC-500 both cover Foundry, Azure API Management, Azure Functions and Key Vault. AI-500 is about designing and building multi-agent AI systems on those services, and SC-500 is about securing them, so it suits someone who builds AI solutions and wants to protect them. Going from an Expert exam to an Associate one is a step sideways rather than up.",
+      "after": ["AZ-104"],
+      "caution": "firm",
+      "advice": "SC-500 is about securing Azure resources, and it is hard to secure something you do not understand, so Azure administration comes first. Going straight to SC-500 is possible, but not recommended."
+    },
+    {
+      "pair": "MD-102 → SC-200",
+      "from": "modern-desktop",
+      "to": "security-operations-analyst",
+      "level": 3,
+      "interest": "endpoint security operations",
+      "text": "MD-102 is about managing devices with Microsoft Intune, including Microsoft Defender for Endpoint. SC-200 is about engineering and running the SOC systems (Microsoft Defender XDR, Defender for Endpoint, Microsoft Sentinel, Security Copilot and KQL), so it suits an endpoint administrator who wants to work on the security side. The other way round, someone who configures Defender for Endpoint in a SOC (device groups, policies, attack surface reduction rules) gains from knowing how devices are managed with Intune.",
+      "mutual": true
+    },
+    {
+      "pair": "AZ-802 → MD-102",
+      "from": "windows-server-hybrid-administrator",
+      "to": "modern-desktop",
+      "level": 3,
+      "interest": "Windows administration on servers and endpoints",
+      "text": "AZ-802 covers Windows Server administration and MD-102 covers Windows endpoints, and both use Group Policy, BitLocker, Windows LAPS and PowerShell. If you administer Windows servers, MD-102 extends the same skills to the devices in a cloud-managed tenant."
+    },
+    {
+      "pair": "AZ-140 → SC-300",
+      "from": "azure-virtual-desktop-specialty",
+      "to": "identity-and-access-administrator",
+      "level": 5,
+      "interest": "identity for virtual desktops",
+      "text": "AZ-140 has you manage Azure Virtual Desktop with Active Directory Domain Services and Microsoft Entra Conditional Access, and SC-300 is about designing and operating identity and access with Microsoft Entra. But Azure Virtual Desktop is usually a specific role in an organization, and identity is handled elsewhere, by an identity team, so it only suits a virtual desktop administrator who wants to go deeper into the identity side."
+    },
+    {
+      "pair": "AB-650 → SC-200",
+      "from": "ai-services-administrator-associate",
+      "to": "security-operations-analyst",
+      "level": 3,
+      "interest": "securing Microsoft 365 / administering the Microsoft 365 tenant",
+      "text": "AB-650 covers configuring, securing and governing Microsoft 365 tenants and their AI services. SC-200 covers the SOC systems that watch those tenants (Microsoft Defender XDR, Defender for Office 365, Microsoft Purview and Sentinel), which both guides mention. A Microsoft 365 administrator learns how the tenant is monitored and defended, and someone who engineers the SOC systems learns what is being protected.",
+      "mutual": true
+    },
+    {
+      "pair": "AB-900 → SC-900",
+      "from": "copilot-and-agent-administration-fundamentals",
+      "to": "security-compliance-and-identity-fundamentals",
+      "level": 3,
+      "interest": "securing Copilot / administering Copilot",
+      "text": "AB-900 covers Microsoft 365 Copilot and agent administration. SC-900 teaches the security, compliance and identity basics behind it, and both guides mention Microsoft Purview, Privileged Identity Management, Defender XDR and Compliance Manager. It suits someone who administers Copilot and wants to understand how it is protected. The recommended order is AB-900 first, then SC-900; taken the other way round, AB-900 is a little easier after SC-900 because the two share topics.",
+      "mutual": true
+    },
+    {
+      "pair": "AZ-401 → GH-500",
+      "from": "agentic-devops-engineer-expert",
+      "to": "github-advanced-security",
+      "level": 3,
+      "interest": "DevSecOps",
+      "text": "AZ-401 is about adding AI assistance to DevOps so software is delivered continuously. GH-500 is about using GitHub Advanced Security to secure code, secrets and dependencies, the security side of a delivery pipeline. AZ-400, the exam AZ-401 replaces, covered the same GitHub products: GitHub Actions, GitHub Advanced Security, CodeQL and Dependabot."
+    },
+    {
+      "pair": "AB-900 → AB-620",
+      "from": "copilot-and-agent-administration-fundamentals",
+      "to": "ai-agent-builder-associate",
+      "level": 5,
+      "interest": "building agents",
+      "text": "AB-620 (Designing and Building Integrated AI Solutions in Copilot Studio) is a stretch from AB-900, but the two work towards the same goal: AB-900 has you administer Copilot and agents (assign licenses, create an agent, set up access and approval, monitor agents), while AB-620 has you design and build the agents themselves in Copilot Studio. It suits someone who administers agents and wants to build them."
+    },
+    {
+      "pair": "AZ-104 → AI-200",
+      "from": "azure-administrator",
+      "to": "azure-ai-cloud-developer-associate",
+      "level": 3,
+      "interest": "services infrastructure / core Azure infrastructure",
+      "text": "AZ-104 and AI-200 are very similar exams: the foundations are the same for both, and they differ mainly in which products are the focus. AZ-104 centres on core Azure infrastructure (virtual machines, virtual networks, storage, identity and governance), AI-200 on the services infrastructure behind Azure applications (Azure Kubernetes Service, App Service, Container Apps and Functions, plus Key Vault and monitoring). An administrator moves from core infrastructure to the services applications run on, and someone who runs those services learns the core infrastructure under them, which is also what AZ-305, SC-500 and the other Azure infrastructure exams build on.",
+      "mutual": true,
+      "reverseLevel": 2
+    },
+    {
+      "pair": "AZ-802 → AZ-700",
+      "from": "windows-server-hybrid-administrator",
+      "to": "azure-network-engineer-associate",
+      "level": 3,
+      "interest": "hybrid networking",
+      "text": "AZ-802 includes on-premises and hybrid networking (DNS integrated with AD DS, hybrid name resolution, DHCP) and the network configuration of Windows Server VMs in Azure, but only as one part of a Windows Server exam. AZ-700 goes much deeper into Azure networking: virtual networks, VPN and ExpressRoute connectivity, load balancing, Private Link and network security. It suits a Windows Server administrator who works on hybrid connectivity and wants to specialize in networking."
+    },
+    {
+      "pair": "AZ-140 → AZ-700",
+      "from": "azure-virtual-desktop-specialty",
+      "to": "azure-network-engineer-associate",
+      "level": 3,
+      "interest": "networking for virtual desktops",
+      "text": "AZ-140 has a large networking part: network capacity and speed, the network configuration of session hosts, RDP Shortpath, RDP Multipath and QoS, Private Link and troubleshooting connectivity. AZ-700 is Azure networking in depth, so it suits a virtual desktop administrator who wants to specialize in the network that desktops depend on. Virtual desktop performance depends on the network, so the two share foundations, even though AZ-140 only covers the networking that virtual desktops need."
+    },
+    {
+      "pair": "AZ-120 → AZ-700",
+      "from": "azure-for-sap-workloads-specialty",
+      "to": "azure-network-engineer-associate",
+      "level": 3,
+      "interest": "networking for SAP",
+      "text": "AZ-120 has a lot of SAP-specific networking: networking designed around latency requirements, proximity placement groups, Accelerated Networking, ExpressRoute for hybrid connectivity, DNS, network security and RISE with SAP networking. AZ-700 goes deep on the same Azure networking services, so it suits an SAP architect who wants to specialize in the network the SAP landscape depends on."
+    },
+    {
+      "pair": "AZ-120 → AZ-305",
+      "from": "azure-for-sap-workloads-specialty",
+      "to": "azure-solutions-architect",
+      "level": 5,
+      "interest": "general Azure architecture",
+      "text": "AZ-120 is the most design-heavy exam of Azure infrastructure, and AZ-305 is the architect step: designing identity, governance, data, business continuity and infrastructure solutions across Azure. The two share the design skills, but AZ-305 is general Azure architecture and AZ-120 is one workload, SAP. The AZ-305 certification needs an active AZ-104, which AZ-120 does not meet, so it is only a step up once AZ-104 is in hand."
+    },
+    {
+      "pair": "AZ-104 → SC-300",
+      "from": "azure-administrator",
+      "to": "identity-and-access-administrator",
+      "level": 3,
+      "interest": "identity in Azure / Azure administration",
+      "text": "AZ-104 has a fairly large identity part: its first part, Manage Azure identities and governance, is 20-25% of the exam, with users and groups, licenses in Microsoft Entra ID and access assignments. SC-300 is the exam where identity and access is the whole subject, so it suits an Azure administrator who wants to go deeper into identity. An identity administrator who is interested in Azure gets the Azure resources that identities are used on (role assignments, managed identities, storage, compute and networking) from AZ-104, which is also the route to SC-500 and AZ-305.",
+      "mutual": true
+    }
+  ]
+}

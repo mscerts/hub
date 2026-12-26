@@ -78,6 +78,13 @@ export function cardsFor({ docs, archive, blog }, now = new Date()) {
     [["Archive", "/certs/archive/"], allExams],
   );
   add(
+    "/certs/mega-diagram/",
+    "Mega Diagram",
+    "MSFTHub",
+    ["ph:graph", ...azure.slice(1)],
+    [["View page", "/certs/mega-diagram/"], allExams],
+  );
+  add(
     "/contact/",
     "Contact Us",
     "MSFTHub",

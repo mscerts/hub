@@ -1,5 +1,11 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -51,6 +57,38 @@ test("verifyBuiltHtmlAnchorsAndAssets catches missing #fragment ids and missing 
     assert.equal(errors.length, 2);
     assert.match(errors.join("\n"), /missing id="#wrong-anchor"/);
     assert.match(errors.join("\n"), /social\.png.*does not exist in dist/);
+  } finally {
+    rmSync(dist, { recursive: true, force: true });
+  }
+});
+
+test("a link to a view of the mega diagram is read by the diagram's own rules", async () => {
+  const links = (hrefs) =>
+    `<!DOCTYPE html><html><body><main>${hrefs.map((href) => `<a href="${href}">x</a>`).join("")}</main></body></html>`;
+  const diagram = readFileSync(
+    new URL("../../tools/mega-diagram/mega-diagram.html", import.meta.url),
+    "utf8",
+  );
+  const dist = makeScratchDist({
+    "certs/mega-diagram/index.html": diagram,
+    "good/index.html": links(
+      ["open=azure-administrator", "open=AZ-104", "area=security&amp;full"].map(
+        (view) => `/certs/mega-diagram/#${view}`,
+      ),
+    ),
+    "bad/index.html": links([
+      "/certs/mega-diagram/#open=AZ-999",
+      "/certs/mega-diagram/#nowhere",
+    ]),
+    "empty/index.html": links(["#open=AZ-104"]),
+  });
+  try {
+    const { errors } = await verifyBuiltHtmlAnchorsAndAssets(dist);
+    assert.deepEqual(errors.sort(), [
+      '/bad/: link "/certs/mega-diagram/#nowhere" to the mega diagram changes nothing',
+      '/bad/: link "/certs/mega-diagram/#open=AZ-999" to the mega diagram names AZ-999',
+      '/empty/: anchor link "#open=AZ-104" targets missing id="#open=AZ-104" on "/empty/"',
+    ]);
   } finally {
     rmSync(dist, { recursive: true, force: true });
   }

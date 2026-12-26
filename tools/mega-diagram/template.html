@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mega Diagram: every Microsoft certification on the hub and how they connect</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0a0f1d; --panel: #111830; --panel2: #162040; --line: #26335c; --text: #e6ebff; --muted: #93a0c9; --edge: #5b6fb8; --link: #8db8ff;
+    --fundamentals: #34d399; --associate: #60a5fa; --expert: #c084fc; --specialty: #fb923c; --business: #2dd4bf;
+    --prereq: #fbbf24; --next: #4f9dff; --later: #a78bfa; --replace: #f87171; --topic: #2dd4bf;
+    --bar: 86px; /* the height of the bar (script) */
+    --left: 0px; --right: 0px; /* how much of the window the open panels take (script) */
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, "Segoe UI", sans-serif; overflow: hidden; overflow: clip; }
+  button, input, select { font: inherit; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .muted { color: var(--muted); }
+
+  /* ── the bar: search, filters and help, and under them what is shown now ── */
+  #bar { position: fixed; z-index: 6; inset: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 8px 14px; background: rgba(10,15,29,.96); border-bottom: 1px solid var(--line); }
+  .home { display: flex; flex: none; align-items: center; border-radius: 6px; } .home svg { display: block; width: auto; height: 27px; } .home .mark { display: none; }
+  #bar h1 { margin: 0 8px 0 2px; padding-left: 14px; border-left: 1px solid var(--line); font-size: 15px; line-height: 24px; white-space: nowrap; }
+  .also { display: flex; gap: 18px; margin-left: auto; padding-right: 4px; } .also a { color: var(--muted); font-size: 13px; text-decoration: none; white-space: nowrap; } .also a:hover { color: #fff; text-decoration: underline; }
+  #search { display: flex; flex: 1 1 260px; max-width: 620px; align-items: center; gap: 8px; }
+  #q { flex: 1 1 160px; min-width: 0; height: 34px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; }
+  #found { color: var(--muted); white-space: nowrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; cursor: pointer; white-space: nowrap; }
+  .btn:hover { border-color: var(--edge); }
+  .btn.main { background: #2563eb; border-color: #3b82f6; color: #fff; font-weight: 650; }
+  .btn.main:hover { background: #1d4fd0; }
+  .btn[aria-expanded="true"] { background: #22305f; border-color: var(--edge); }
+  .btn b { min-width: 18px; padding: 0 5px; border-radius: 999px; background: #fff; color: #0a0f1d; font-size: 11px; line-height: 18px; text-align: center; }
+  #strip { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-height: 26px; }
+  #count { white-space: nowrap; } #count b { font-weight: 700; }
+  #built { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
+  #chips { display: contents; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; max-width: 420px; padding: 0 6px 0 10px; border-radius: 999px; border: 1px solid #3b5bb5; background: #17244b; color: var(--text); cursor: pointer; }
+  .chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip::after { content: "×"; flex: none; width: 16px; font-size: 16px; line-height: 1; text-align: center; color: var(--muted); }
+  .chip:hover { border-color: #fff; } .chip:hover::after { color: #fff; }
+  .plain { background: none; border: 0; padding: 4px 6px; color: var(--link); cursor: pointer; white-space: nowrap; border-radius: 6px; }
+  .plain:hover { text-decoration: underline; }
+
+  /* ── the diagram ── */
+  #stage { position: fixed; inset: 0; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; overflow: hidden; overflow: clip; }
+  #stage.drag, #stage.drag * { cursor: grabbing; }
+  svg#poster { width: 100%; height: 100%; display: block; }
+  .band { fill: #0e1530; } .band.alt { fill: #0b1228; }
+  .rowline { stroke: #1b2750; stroke-width: 1; }
+  /* the names of the areas and types: always readable, and still there when their own place is out of the window. The
+     name of an area leads to it. */
+  #heads { position: absolute; z-index: 1; inset: 0; pointer-events: none; overflow: hidden; overflow: clip; }
+  .head { position: absolute; left: 0; top: 0; border: 0; background: none; color: inherit; font-weight: 700; line-height: 1.12; text-align: center; padding: 2px 6px; border-radius: 7px; will-change: transform; }
+  button.head { pointer-events: auto; cursor: pointer; } button.head:hover { background: #22305f; }
+  .head.up { padding: 6px 2px; line-height: 1.2; } .head.up span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+  .head.type { text-align: right; } .head.type small { display: block; font-weight: 400; color: var(--muted); font-size: .62em; line-height: 1.25; margin-top: 3px; }
+  .head.away { background: rgba(17,24,48,.94); box-shadow: 0 0 0 1px var(--line); }
+  .head.away small { display: none; }
+  .node { cursor: pointer; }
+  .node rect.body { fill: #151e3a; stroke-width: 1.6; }
+  .node:hover rect.body, .node.sel rect.body { fill: #1d2950; stroke-width: 2.6; }
+  .node.retired { opacity: .78; } .node.retired rect.body { stroke-dasharray: 5 4; }
+  .node.dim { opacity: .42; } .node.retired.dim { opacity: .34; } .node.match rect.body { stroke: #fff; stroke-width: 3; }
+  [data-zoom="near"] .node.dim { opacity: 1; } [data-zoom="near"] .node.retired.dim { opacity: .78; } /* close enough to read: nothing fades under your eyes */
+  .node.faded, [data-zoom="near"] .node.faded { opacity: .3; } /* what the search does not find */
+  .node:has(.c-name:focus-visible) rect.body { stroke: #fff; stroke-width: 5; }
+  .node foreignObject { overflow: hidden; }
+  .card { box-sizing: border-box; width: 100%; padding: 16px 18px 14px 24px; color: var(--text); font: 13px/1.4 system-ui, "Segoe UI", sans-serif; display: flex; flex-direction: column; gap: 7px; }
+  .card a { color: var(--link); text-decoration: none; } .card a:hover { text-decoration: underline; }
+  .c-name { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; font: 750 20px/1.2 system-ui, "Segoe UI", sans-serif; word-spacing: .3em; cursor: pointer; outline: none; } .c-name > span { word-spacing: 0; }
+  .c-codes { font: 400 18px system-ui, "Segoe UI", sans-serif; color: #aebbe6; } .c-codes b { font: inherit; white-space: nowrap; } .c-codes b:not(:last-child)::after { content: ","; } [data-zoom] .c-alone { display: none; } [data-zoom="far"] .c-alone { display: block; }
+  /* From far away a tile is its exam codes, from nearer by its name, and close up the whole card. Each is as large as
+     the tile has room for (sizeNames). */
+  :is([data-zoom="far"], [data-zoom="mid"]) .card { padding: 0; } :is([data-zoom="far"], [data-zoom="mid"]) .card > :not(.c-name) { display: none; }
+  :is([data-zoom="far"], [data-zoom="mid"]) .c-name { display: flex; flex-direction: column; justify-content: center; width: 100%; height: 100%; padding: 6px 10px 6px 18px; overflow: hidden; line-height: 1.12; }
+  [data-zoom="far"] .c-title { display: none; } :is([data-zoom="far"], [data-zoom="mid"]) .c-codes b::after { content: none !important; }
+  [data-zoom="far"] .c-codes { display: block; color: #fff; font-size: var(--far, 60px); font-weight: 750; line-height: 1.06; text-align: center; } [data-zoom="far"] .c-codes b { display: block; white-space: nowrap; }
+  [data-zoom="mid"] .c-name { padding-left: 24px; gap: 4px; font-size: var(--mid, 28px); } [data-zoom="mid"] .c-codes:not(.c-alone) { display: flex; flex-wrap: wrap; gap: 0 .6em; font-size: .8em; line-height: 1.15; }
+  .c-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .c-dep { color: var(--muted); font-size: 12px; font-style: italic; }
+  .c-chip { padding: 1px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 800; color: #0a0f1d; }
+  .c-exams { color: #aebbe6; font-size: 12px; } .c-exam b { color: var(--text); }
+  .c-about { color: #d6def8; font-size: 13.5px; line-height: 1.45; }
+  .c-pills { display: flex; flex-direction: column; gap: 4px; }
+  .c-pill { align-self: flex-start; padding: 2px 8px; border-radius: 7px; border: 1px solid var(--edge); font-size: 11.5px; font-weight: 650; background: #0e1630; }
+  .c-pill.core { border-color: #a78bfa; color: #ddd6fe; background: rgba(139,92,246,.2); }
+  .c-pill.cross, .tag.cross { border-color: #2dd4bf; color: #99f6e4; background: rgba(45,212,191,.16); font-weight: 650; }
+  .c-pill.retiring { color: #fca5a5; border-color: #f87171; } .c-pill.beta { color: #67e8f9; border-color: #22d3ee; } .c-pill.change { color: #fcd34d; border-color: #fbbf24; }
+  .c-rel { border-top: 1px solid var(--line); padding-top: 6px; font-size: 12px; color: #c6d0f2; }
+  .c-rel b { color: var(--text); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }
+  .c-rel ul { margin: 3px 0 0; padding-left: 16px; } .c-rel li { margin: 1px 0; }
+  .c-more { font-size: 12.5px; color: #aebbe6; }
+  .c-more summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--text); }
+  .c-more .c-rule { margin: 5px 0 3px; color: var(--muted); }
+  .c-more ul { margin: 2px 0 0; padding-left: 18px; } .c-more li { margin: 2px 0; }
+  .c-foot { color: #7f8db8; font-size: 11px; margin-top: auto; }
+  .edge { fill: none; transition: opacity .12s; }
+  .edge.dim { opacity: .04 !important; }
+  .edge.hot { opacity: 1 !important; }
+  .hit { fill: none; stroke: transparent; stroke-width: var(--hit, 26); cursor: help; }
+  #empty { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(440px, calc(100vw - 32px)); max-height: calc(100% - var(--bar) - 40px); overflow-y: auto; margin-top: calc(var(--bar) / 2); padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; cursor: default; }
+  #empty h2 { margin: 0 0 6px; font-size: 16px; } #empty p { margin: 0 0 10px; }
+  #empty .btn { display: flex; width: 100%; justify-content: flex-start; margin: 6px 0; padding: 7px 12px; text-align: left; white-space: normal; }
+  /* what the lines on the diagram mean and the zoom, at its foot */
+  #foot { position: fixed; z-index: 4; left: var(--left); right: var(--right); bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding: 0 12px 12px; pointer-events: none; transition: left .18s, right .18s; }
+  #foot > * { pointer-events: auto; border: 1px solid var(--line); border-radius: 10px; background: rgba(17,24,48,.96); }
+  #legend { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; min-height: 36px; padding: 3px 6px; font-size: 12px; } #legend span { padding: 0 7px; }
+  #legend > * { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; white-space: nowrap; } #legend svg { width: 28px; height: 10px; }
+  #legend [data-type] { padding: 0 7px; border: 0; border-radius: 7px; background: none; color: var(--text); cursor: pointer; } #legend [data-type]:hover { background: #22305f; }
+  #legend [data-type][aria-pressed="false"] { color: #7f8db8; text-decoration: line-through; } #legend [data-type][aria-pressed="false"] svg { opacity: .35; } #legend [data-type][aria-pressed="mixed"] svg { opacity: .6; }
+  #zoom { display: flex; flex: none; margin-left: auto; overflow: hidden; }
+  #zoom button { min-width: 40px; height: 34px; padding: 0 10px; background: none; border: 0; border-left: 1px solid var(--line); color: var(--text); font-size: 17px; cursor: pointer; }
+  #zoom button:first-child { border-left: 0; } #zoom #fit { font-size: 13px; } #zoom button:hover { background: #22305f; } #zoom button:focus-visible { outline-offset: -3px; }
+
+  /* ── what a line says ── */
+  #tip { position: fixed; z-index: 9; pointer-events: none; width: max-content; max-width: min(400px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow-y: auto; background: #0c1330; border: 1px solid #3b4d8f; border-radius: 10px; padding: 9px 12px; display: none; box-shadow: 0 10px 40px #000a; }
+  #tip > b { display: block; margin-bottom: 3px; } #tip small { color: var(--muted); }
+  #tip p, #tip ul { margin: 5px 0 0; } #tip ul { padding: 0; list-style: none; } #tip .t-text { font-weight: 600; font-size: 13.5px; }
+  #tip.pinned { pointer-events: auto; border-color: #fff; padding-right: 40px; }
+  #tip .t-links { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 8px 0 2px -6px; }
+
+  /* ── the filters ── */
+  .side { position: fixed; z-index: 7; top: var(--bar); bottom: 0; background: var(--panel); visibility: hidden; transition: transform .18s, visibility .18s; }
+  .side.open { visibility: visible; transition: transform .18s; } /* visible at once: what is hidden cannot take the focus */
+  #filters { left: 0; width: 330px; max-width: 100vw; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+  #filters:not(.open) { transform: translateX(-100%); } #panel:not(.open) { transform: translateX(100%); }
+  .f-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 6px 16px; border-bottom: 1px solid var(--line); }
+  .f-head h2 { margin: 0; font-size: 15px; }
+  .f-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 24px; }
+  .f-foot { display: none; }
+  .f-body h3 { margin: 16px 0 6px; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .f-group { border-top: 1px solid var(--line); }
+  .f-group > summary { display: flex; align-items: center; gap: 8px; padding: 8px 0; cursor: pointer; list-style: none; }
+  .f-group > summary::-webkit-details-marker { display: none; }
+  .f-group > summary::before { content: "▸"; width: 10px; color: var(--muted); } .f-group[open] > summary::before { content: "▾"; }
+  .f-title { font-weight: 650; }
+  .f-now { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; }
+  .f-now.on { color: #fff; font-weight: 650; }
+  .f-in { padding: 0 0 12px 18px; }
+  .f-hint { margin: 0 0 6px; color: var(--muted); font-size: 12px; }
+  .f-tools { display: flex; gap: 2px; margin: -4px 0 2px -6px; } .f-tools .plain { font-size: 12px; padding: 2px 6px; }
+  .f-find { width: 100%; height: 30px; margin: 0 0 6px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 0 8px; }
+  .f-list.long { max-height: 264px; overflow-y: auto; overscroll-behavior: contain; margin-right: -6px; padding-right: 6px; }
+  .f-list h4 { margin: 8px 0 2px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .f-row { position: relative; display: flex; align-items: center; min-height: 26px; }
+  .f-row label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
+  .f-row input[type="checkbox"] { flex: none; width: 15px; height: 15px; margin: 0; accent-color: #3b82f6; cursor: pointer; }
+  .f-row svg { flex: none; width: 28px; height: 10px; }
+  .f-name { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.3; } .f-name small { display: block; color: var(--muted); font-size: 11.5px; }
+  .f-n { flex: none; min-width: 22px; text-align: right; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .f-row.nil .f-name, .f-row.nil .f-n { color: #7a87b4; }
+  .f-only { position: absolute; right: 28px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel2); color: var(--link); font-size: 12px; cursor: pointer; opacity: 0; }
+  .f-row:hover .f-only, .f-only:focus-visible { opacity: 1; }
+  .f-pages { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; margin: 2px 0 4px 23px; color: var(--muted); font-size: 12px; } .f-pages input { flex: 1 1 120px; min-width: 0; accent-color: var(--topic); }
+  .f-seg { display: flex; margin: 8px 0 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; padding: 0; min-width: 0; }
+  .f-seg legend { float: left; width: 100%; padding: 0 0 4px; color: var(--muted); font-size: 12px; }
+  .f-seg label { flex: 1; position: relative; text-align: center; cursor: pointer; border-left: 1px solid var(--line); }
+  .f-seg label:first-of-type { border-left: 0; }
+  .f-seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .f-seg span { display: block; padding: 5px 2px; } .f-seg input:checked + span { background: #2563eb; color: #fff; font-weight: 650; }
+  .f-seg input:focus-visible + span { outline: 2px solid #fff; outline-offset: -3px; } .f-seg input:disabled + span { opacity: .5; }
+  .f-label { display: block; margin: 8px 0 0; color: var(--muted); font-size: 12px; } .f-label + .f-seg { margin-top: 3px; }
+  #focusOn { width: 100%; height: 32px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 0 6px; }
+
+  /* ── the details of a certification: a text to read, with a way on in every line ── */
+  #panel { right: 0; width: clamp(420px, 40vw, 640px); max-width: 100vw; border-left: 1px solid var(--line); display: flex; flex-direction: column; }
+  .d-bar { display: flex; align-items: center; min-height: 46px; padding: 4px 8px 4px 24px; border-bottom: 1px solid var(--line); }
+  #dWhere { flex: 0 1 auto; min-width: 5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; font-size: 14px; font-weight: 700; } #dWhere span { position: absolute; clip-path: inset(50%); }
+  #dPart { flex: 0 1 auto; min-width: 7em; max-width: 60%; height: 34px; margin: 0 auto 0 10px; padding: 0 4px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--muted); font: inherit; text-overflow: ellipsis; cursor: pointer; field-sizing: content; } #dPart:hover { border-color: var(--line); color: #fff; } #dPart option { background: var(--panel2); color: var(--text); }
+  #detail { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px 36px; outline: none; color: #dde4fa; font-size: 15.5px; line-height: 1.65; overflow-wrap: break-word; }
+  #detail h2 { margin: 0 0 4px; color: #fff; font-size: 25px; line-height: 1.2; } #detail :is(h2, h3) { outline: none; }
+  .d-kind { margin: 0 0 12px !important; color: var(--muted); font-size: 14px; line-height: 1.4; }
+  #detail h3 { margin: 34px 0 8px; padding-top: 18px; border-top: 1px solid var(--line); color: #fff; font-size: 19px; line-height: 1.3; }
+  #detail :is(h4, h5) { margin: 20px 0 2px; color: #fff; font-size: 15.5px; line-height: 1.4; }
+  #detail p { margin: 0 0 14px; } #detail small, #detail .muted { font-size: 13.5px; }
+  #detail a { color: var(--link); text-decoration: none; } #detail a:hover { text-decoration: underline; } #detail :is(p, .d-list) a { text-decoration: underline 1px #8db8ff80; text-underline-offset: .2em; } #detail :is(p, .d-list) a:hover { text-decoration-color: currentColor; }
+  .d-exams { margin: 0 0 12px; padding: 0; list-style: none; } .d-exams li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 3px 0; } .d-exams b { color: #fff; }
+  .d-note { margin: 0 0 8px !important; padding: 7px 12px; border-left: 3px solid var(--edge); border-radius: 0 8px 8px 0; background: #0e1630; font-size: 14.5px; line-height: 1.5; }
+  .d-note.change { border-color: #fbbf24; } .d-note.beta { border-color: #22d3ee; } .d-note.retiring, .d-note.retired { border-color: #f87171; } .d-note.core { border-color: #a78bfa; } .d-note.cross { border-color: #2dd4bf; }
+  #detailTools { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 20px; font-size: 13px; line-height: 1.45; } #detailTools .btn { min-height: 32px; }
+  #detailTools .btn[aria-pressed="true"] { background: #2563eb; border-color: #3b82f6; color: #fff; }
+  .d-lead { font-size: 16.5px; }
+  .d-weight { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; color: var(--muted); font-size: 13.5px; }
+  .d-weight i { flex: none; width: 96px; height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--next) var(--w), #26335c var(--w)); }
+  .d-list { margin: 0 0 14px; padding-left: 20px; } .d-list li { margin: 7px 0; } .d-list li::first-letter { text-transform: uppercase; } .d-list b { display: block; color: #fff; font-weight: 600; } .d-weight + p::first-letter { text-transform: uppercase; }
+  .d-rel { margin: 0 0 16px; } #detail .d-rel p { margin: 3px 0 0; } .d-rel .d-say { color: var(--muted); font-size: 13.5px; line-height: 1.5; } .d-rel .first { color: #fcd34d; } .d-rel .ending { color: #fca5a5; }
+  #detail .d-level { margin: 26px 0 12px; padding: 6px 12px; border-radius: 8px; background: #0e1630; font-size: 14px; } .d-level small { margin-left: 8px; color: var(--muted); font-weight: 400; }
+  .d-short { margin: 0 0 14px; padding: 0; list-style: none; } .d-short li { padding: 4px 0; }
+  .d-walk { display: flex; gap: 12px; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .d-walk a { flex: 1 1 0; min-width: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: #0e1630; line-height: 1.35; } #detail .d-walk a:hover { border-color: var(--edge); text-decoration: none; }
+  .d-walk small { display: block; color: var(--muted); } .d-walk .on { text-align: right; }
+  #detail details { margin: 8px 0; border: 1px solid var(--line); border-radius: 10px; background: #0e1630; font-size: 14px; line-height: 1.5; }
+  #detail details > summary { cursor: pointer; padding: 8px 12px; font-weight: 650; } #detail details > div { padding: 2px 14px 10px; } #detail details details { background: #0b1228; } #detail details p { margin: 8px 0; }
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 6px 0 14px; line-height: 1.5; }
+  .tag { padding: 1px 9px; border-radius: 999px; border: 1px solid var(--line); background: #0e1630; font-size: 12.5px; color: #c6d0f2; }
+  .tag.prod { border-color: #2f5d8f; background: #0f2540; color: #bcdcff; } .tag.tech { border-color: #4a4f6b; background: #14172a; color: #aeb4d4; } .tag .cnt { margin-left: 2px; opacity: .7; }
+  .st { display: inline-block; padding: 0 7px; border-radius: 4px; font-size: 11px; line-height: 18px; font-weight: 800; color: #0a0f1d; vertical-align: 1px; }
+  ul.tight { margin: 4px 0; padding-left: 18px; } ul.tight li { margin: 1px 0; }
+  .code { font-family: ui-monospace, Consolas, monospace; font-size: .86em; white-space: nowrap; } .nb { white-space: nowrap; }
+  .x { flex: none; width: 36px; height: 36px; background: none; border: 0; border-radius: 8px; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+  .x:hover { color: #fff; background: #22305f; } .x:disabled { opacity: .3; background: none; cursor: default; }
+  #tip .x { position: absolute; top: 3px; right: 3px; }
+
+  /* ── the notice at the bottom ── */
+  #toast { position: fixed; z-index: 10; left: 50%; bottom: 18px; transform: translateX(-50%); max-width: calc(100vw - 24px); padding: 9px 14px; border-radius: 10px; background: #fff; color: #0a0f1d; font-weight: 600; box-shadow: 0 10px 40px #000a; }
+  #toast:empty { display: none; }
+
+  /* ── the two windows over the diagram: the help (help.html) and the message at the start (welcome.html) ── */
+  dialog { width: min(520px, calc(100vw - 32px)); max-height: none; padding: 0; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 80px #000c; }
+  dialog::backdrop { background: rgba(4,7,16,.72); }
+  .w-in { display: flex; flex-direction: column; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); } .w-text { overflow-y: auto; padding: 22px 24px 0; } /* a long text scrolls, the buttons stay */
+  dialog h2 { margin: 0 34px 10px 0; font-size: 20px; line-height: 1.25; } dialog p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.55; } dialog a { color: var(--link); }
+  dialog .x { position: absolute; top: 12px; right: 12px; background: var(--panel); }
+  .w-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 24px 18px; }
+  .w-foot label { display: flex; align-items: center; gap: 8px; color: var(--muted); cursor: pointer; } .w-foot input { width: 16px; height: 16px; margin: 0; accent-color: #3b82f6; }
+  #help .w-text { padding-bottom: 12px; } #help dl { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 8px 18px; margin: 14px 0; font-size: 14.5px; line-height: 1.5; } #help dt { font-weight: 650; } #help dd { margin: 0; color: #cdd6f4; }
+
+  @media (hover: none) { .f-only { opacity: 1; } }
+  @media (max-width: 760px) {
+    #bar { padding: 8px 10px; gap: 6px 8px; } #bar h1, #built, .home .logo { display: none; } .home .mark { display: block; height: 30px; }
+    #search { flex: 1 1 0; min-width: 0; gap: 6px; } #q { font-size: 16px; height: 40px; } #bar > .btn { min-height: 40px; }
+    #strip { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -10px; padding: 0 10px; } #strip::-webkit-scrollbar { display: none; } #strip > * { flex: none; }
+    .chip { min-height: 32px; max-width: 250px; flex: none; } #strip .plain { min-height: 32px; }
+    #foot { padding: 0 10px 10px; } #legend { display: none; } #zoom button { min-width: 46px; height: 42px; }
+    /* the filters take the whole window, with the way back to the diagram at the bottom */
+    #filters { top: 0; width: 100vw; border-right: 0; font-size: 15px; }
+    .f-body { padding-bottom: 32px; } .f-row { min-height: 40px; } .f-row label { padding: 8px 0; } .f-row input[type="checkbox"] { width: 20px; height: 20px; }
+    .f-only { min-height: 32px; padding: 0 12px; right: 34px; } .f-name small, .f-now, .f-hint, .f-n { font-size: 13px; } .f-group > summary { padding: 12px 0; }
+    .f-tools .plain { font-size: 14px; min-height: 36px; padding: 0 8px; } .f-find, #focusOn { height: 40px; font-size: 16px; } .f-seg span { padding: 10px 2px; }
+    .f-foot { display: flex; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--panel); } .f-foot .btn { min-height: 44px; } .f-foot .main { flex: 1; }
+    /* so do the details: a page to read, with the way back in its corner */
+    .x { width: 44px; height: 44px; } #panel { top: 0; width: 100vw; border-left: 0; } .d-bar { padding: 4px 6px 4px 18px; } #detail { padding: 18px 18px 40px; font-size: 16px; } #detailTools .btn { min-height: 40px; } #dPart { height: 44px; font-size: 16px; }
+  }
+  @media (max-width: 1240px) { .also { display: none; } }
+  @media (max-width: 480px) { #help dl { display: block; } #help dd { margin: 0 0 6px; } } /* each name above its text */
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<noscript><p style="padding: 24px; font-size: 16px">This diagram needs JavaScript.</p></noscript>
+<header id="bar">
+  <a class="home" href="https://msfthub.com/" aria-label="msfthub.com, the start page"><!--__LOGO__--></a>
+  <h1>Mega Diagram</h1>
+  <div id="search" role="search">
+    <input id="q" type="search" placeholder="Search: AZ-104, Copilot, Developer…" aria-label="Search the certifications" title="Enter goes to the next match, Shift+Enter to the one before" autocomplete="off" spellcheck="false" />
+    <span id="found" role="status"></span>
+    <button type="button" class="btn" id="keepFound" hidden>Show only these</button>
+  </div>
+  <button type="button" class="btn main" id="filtersBtn" aria-expanded="false" aria-controls="filters">Filters <b id="filtersN" hidden></b></button>
+  <button type="button" class="btn" id="helpBtn" aria-haspopup="dialog">Help</button>
+  <nav class="also" aria-label="Also on msfthub.com"><a href="https://msfthub.com/certs/guide/roadmap/">Certification Roadmap</a><a href="https://msfthub.com/certs/guide/certification-poster/">Certification Poster</a></nav>
+  <div id="strip">
+    <span id="count" role="status"></span>
+    <span id="chips"></span>
+    <button type="button" class="plain" id="reset" hidden>Reset</button>
+    <button type="button" class="plain" id="copy" title="A link that opens the diagram with these filters">Copy link</button>
+    <span id="built"></span>
+  </div>
+</header>
+<aside id="filters" class="side" aria-label="Filters">
+  <div class="f-head"><h2>Filters</h2><button type="button" class="x" id="filtersX" aria-label="Close the filters">×</button></div>
+  <div class="f-body">
+    <h3>Which certifications</h3>
+    <div id="tileGroups"></div>
+    <details class="f-group" id="focusGroup">
+      <summary><span class="f-title">Around one certification</span><span class="f-now"></span></summary>
+      <div class="f-in">
+        <p class="f-hint">Shows one certification and what its lines connect it with.</p>
+        <select id="focusOn" aria-label="The certification to look around"><option value="">None, show them all</option></select>
+        <span class="f-label" id="stepsLabel">How many steps away</span>
+        <div class="f-seg" role="radiogroup" aria-labelledby="stepsLabel"><label><input type="radio" name="steps" value="1" /><span>1</span></label><label><input type="radio" name="steps" value="2" /><span>2</span></label><label><input type="radio" name="steps" value="3" /><span>3</span></label><label><input type="radio" name="steps" value="all" /><span>All</span></label></div>
+      </div>
+    </details>
+    <h3>Which lines</h3>
+    <div id="lineGroups"></div>
+    <h3>How much detail</h3>
+    <div id="detailGroup"></div>
+  </div>
+  <div class="f-foot"><button type="button" class="btn" id="resetSheet">Reset</button><button type="button" class="btn main" id="showSheet"></button></div>
+</aside>
+<main id="stage" data-zoom="near"><div id="heads"></div><svg id="poster" xmlns="http://www.w3.org/2000/svg"></svg><section id="empty" aria-label="Nothing to show" hidden></section></main>
+<aside id="panel" class="side" aria-label="Details">
+  <div class="d-bar"><span id="dWhere" aria-live="polite"></span><select id="dPart" aria-label="Go to a part of the details"></select><button type="button" class="x" id="dBack" aria-label="The certification before">‹</button><button type="button" class="x" id="dOn" aria-label="The next certification">›</button><button type="button" class="x" id="close" aria-label="Close the details">×</button></div>
+  <div id="detail" tabindex="-1"></div>
+</aside>
+<footer id="foot"><div id="legend"></div><div id="zoom" role="group" aria-label="Zoom"><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="fit" title="Bring everything into view">Fit</button></div></footer>
+<div id="tip"></div>
+<div id="toast" role="status"></div>
+<dialog id="help" aria-labelledby="helpTitle"><div class="w-in"><div class="w-text"><!--__HELP__--></div><button type="button" class="x" aria-label="Close" autofocus>×</button></div></dialog>
+<dialog id="welcome" aria-labelledby="welcomeTitle"><div class="w-in"><div class="w-text"><!--__WELCOME__--></div><button type="button" class="x" aria-label="Close">×</button><div class="w-foot"><label><input type="checkbox" id="welcomeSkip" /> Don't show this again</label><button type="button" class="btn main" autofocus>Close</button></div></div></dialog>
+
+<script>
+const MODEL = /*__MODEL__*/null;
+</script>
+<script>
+// The rules of the filters, the address and the places: view.mjs.
+const VIEW = /*__VIEW__*/null;
+// How the long descriptions are laid out: read.mjs.
+const READ = /*__READ__*/null;
+</script>
+<script>
+(() => {
+const M = MODEL;
+const { readable } = READ;
+const { LINE_KINDS, PAGES, TILE_WIDTH, activeFilters, byHand, countsOf, find, fromAddress, indexModel, placeTiles, routeLines, shortName, shownBy, startView, toAddress, without, withoutPrerequisites } = VIEW;
+const HUB = /*__HUB__*/ ""; // where the hub's pages are: nothing on the hub's own page (page.mjs)
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const make = (html) => { const box = document.createElement("div"); box.innerHTML = html; return box.firstElementChild; };
+// What the browser keeps from one visit to the next. It can refuse (private windows), and then nothing is kept.
+const kept = (key) => { try { return localStorage.getItem(`megaDiagram.${key}`); } catch { return null; } };
+const keep = (key, value) => { try { localStorage.setItem(`megaDiagram.${key}`, value); } catch {} };
+
+const byId = new Map(M.nodes.map((n) => [n.id, n]));
+const index = indexModel(M);
+const known = new Map(index.nodes.map((n) => [n.id, n]));
+// What the visitor wants to see (view.mjs), what that leaves, and where it is on the diagram. Full mode, a part of the
+// filters, shows everything the hub knows about the exams, including what the default view leaves out because it
+// bloats the diagram: whatever is taken off the default view for that reason is moved behind it, not deleted.
+let filters = startView();
+let shown = { ids: new Set(), lines: [] };
+let placed = null;
+const state = { q: "", sel: null, hover: null, only: kept("onlySelected") === "1" };
+
+// A connection can say what is recommended first. It stays a connection (you can go straight there), it is just advised against.
+const longDate = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+// The advice of each way of a line (adviceFwd from -> to, adviceBack the way back of a two-way line) is worked out in
+// build-model.mjs by the roadmap's own code (relationSteps), so the two never disagree. A retiring target only forward.
+const adviceOf = (e, fwd = true) => (fwd ? e.adviceFwd : e.adviceBack) ?? null;
+// More than three alternatives are no advice any more: the details of the certification list them.
+const EXPERT_RULE = `${M.rules.expert.text} ${M.rules.expert.exception}`;
+const adviceLine = (e, fwd = true) => {
+  if (fwd && e.retiring) return M.rules.retiring.text.replace("{date}", longDate(e.retiring.date)).replace("{replacement}", e.retiring.replacement ?? "its replacement");
+  const { text = "", names = "" } = adviceOf(e, fwd) ?? {};
+  return names.split(" or ").length > 3 ? text.replace(names, "one of its prerequisite certifications") : text;
+};
+// The interest of each way: "A / B" is A forward and B on the way back (interestFor in src/utils/cert-relations.mjs).
+const interestOf = (e, fwd = true) => (fwd ? e.interestFwd : e.interestBack) ?? "";
+const nodeOfExam = new Map();
+for (const n of M.nodes) for (const c of [...n.exams, ...n.earlierExams]) if (!nodeOfExam.has(c) || n.kind === "cert") nodeOfExam.set(c, n.id);
+const TIER_COLOR = { fundamentals: "var(--fundamentals)", associate: "var(--associate)", expert: "var(--expert)", specialty: "var(--specialty)", business: "var(--business)" };
+const STATUS_COLOR = { BETA: "#22d3ee", NEW: "#4ade80", RETIRING: "#f87171", RETIRED: "#9aa4c4", "AT RISK": "#fbbf24", UPCOMING: "#fbbf24" };
+const levelName = (e, lv = e.level) => (lv ? "Level " + lv + " · " + (M.levels?.[lv]?.name ?? "") : "");
+const EDGE = {
+  prereq: { name: "Prerequisite certification", color: "#fbbf24", w: 2.2, dash: "", op: .9, arrow: true },
+  next: { name: "Direct next step", color: "#4f9dff", w: 1.7, dash: "", op: .62, arrow: true },
+  later: { name: "Related (if interested)", color: "#a78bfa", w: 1.4, dash: "6 4", op: .45, arrow: true },
+  replace: { name: "Replacement", color: "#f87171", w: 2, dash: "2 4", op: .9, arrow: true },
+  topic: { name: "Shared Learn content", color: "#2dd4bf", w: 1.2, dash: "", op: .3, arrow: false },
+};
+// Levels 1 and 2 are drawn as direct next steps, 3 to 5 as related.
+const typeOf = (kind) => (/^\d$/.test(kind) ? (kind <= "2" ? "next" : "later") : kind);
+const sampleLine = (kind, extra = {}) => { const e = { ...EDGE[typeOf(kind)], ...extra }; return `<svg viewBox="0 0 28 10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" stroke="${e.color}" stroke-width="${e.thick ?? 2.4}" stroke-dasharray="${e.dash}" stroke-linecap="round"/></svg>`; };
+
+// A step with a warning is dotted: amber where another exam has to come first, in its own color where that is only better, red where the target retires.
+const DOTTED = { first: { color: "#fbbf24", dash: "1 5", thick: 3 }, soft: { dash: "1 5", thick: 3 }, ending: { color: "#f87171", dash: "1 5", thick: 3 } };
+
+const wrap = (text, max, lines = 2) => {
+  const words = String(text).split(/\s+/); const out = []; let cur = "";
+  for (const w of words) { if ((cur + " " + w).trim().length > max && cur) { out.push(cur); cur = w; } else cur = (cur + " " + w).trim(); }
+  out.push(cur);
+  if (out.length > lines) { const keep = out.slice(0, lines); keep[lines - 1] = keep[lines - 1].replace(/.{1,3}$/, "") + "…"; return keep; }
+  return out;
+};
+const nodeStatus = (n) => {
+  const list = [];
+  if (n.retired) list.push("RETIRED");
+  for (const code of n.exams) { const s = M.exams[code]?.status?.text; if (s && !list.includes(s) && !(n.retired && s === "RETIRED")) list.push(s); }
+  if (n.beta && !list.includes("BETA")) list.push("BETA");
+  return list.slice(0, 2);
+};
+
+const plainName = (n) => n.name.replace(/^Microsoft Certified: /, "");
+const areaOf = (n) => M.columns.find((c) => c.id === n.col)?.name ?? n.col, typeName = (n) => M.rows.find((r) => r.id === n.row)?.name ?? n.row;
+/** A link out of the diagram. The pages of the hub open in the same tab when the diagram is one of them. */
+const link = (href, text, look = "") => { const own = href?.startsWith("/"); return href ? `<a${look && ` class="${look}"`} href="${esc(own ? HUB + href : href)}"${own && !HUB ? "" : ` target="_blank" rel="noreferrer"`}>${esc(text)}</a>` : esc(text); };
+
+// ── the card of a certification: what a tile of the poster's plan says, and more ──────────────
+const exName = (code) => M.exams[code]?.name ?? "";
+const exLink = (code) => link(M.exams[code]?.href, code);
+/** The name of a tile is a button, and all that is left of the card from further away. */
+const nameHTML = (n) => {
+  const name = plainName(n), codes = n.exams.length > 3 ? [...n.exams.slice(0, 3), `+${n.exams.length - 3}`] : n.exams, same = name === codes.join(", ");
+  return `<button type="button" class="c-name" aria-label="${esc([name, ...(same ? [] : codes)].join(", "))}"><span class="c-title">${esc(name)}</span> <span class="c-codes${same ? " c-alone" : ""}">${codes.map((code) => `<b>${esc(code)}</b>`).join(" ")}</span></button>`;
+};
+// A card says what a tile of the poster's plan says, no more: the certification and its exams, one
+// paragraph (what it is about, then how it ties to the steps that lead to it) and the exam badges.
+const cardHTML = (n, full) => {
+  const color = TIER_COLOR[n.row];
+  const pills = (n.badges ?? [])
+    .map((b) => (b.href ? link(b.href, `${b.code}: ${b.text}`, `c-pill ${b.kind}`) : `<span class="c-pill ${esc(b.kind)}">${esc(b.code)}: ${esc(b.text)}</span>`))
+    .join("");
+  // The dropdown of the plan's tiles: closed, it opens in place to the rule and each accepted certification.
+  const more = n.prereqList?.length
+    ? `<details class="c-more"${full ? " open" : ""}><summary>Certification prerequisites</summary><p class="c-rule">${esc(n.prereqRule)}</p><ul>${n.prereqList
+        .map((p) => `<li>${esc(p.name)} (${p.codes.map(exLink).join(", ")})</li>`)
+        .join("")}</ul></details>`
+    : "";
+  // Full mode adds what the plan's tiles leave out: status chips, each exam by name, what this is a
+  // prerequisite for, how it ties to the steps around it, earlier exams, roles and products.
+  let top = "", exams = "", dep = "", rel = "", foot = "";
+  if (full) {
+    const chips = [...nodeStatus(n), ...(n.partner?.length ? ["PARTNER"] : [])]
+      .map((s) => `<span class="c-chip" style="background:${s === "PARTNER" ? "#7dd3fc" : STATUS_COLOR[s] ?? "#9aa4c4"}">${esc(s)}</span>`)
+      .join("");
+    top = chips ? `<div class="c-chips">${chips}</div>` : "";
+    exams = `<div class="c-exams">${n.exams.map((code) => `<div class="c-exam"><b>${exLink(code)}</b> ${esc(exName(code))}</div>`).join("")}</div>`;
+    const deps = n.qualifiesToward.map((slug) => byId.get(slug)).filter(Boolean).map((t) => t.exams.join("/") || t.name);
+    dep = deps.length ? `<div class="c-dep">A prerequisite for ${esc(andList([...new Set(deps)]))}.</div>` : "";
+    const stepEdges = (e) => e.type === "next" || e.type === "later";
+    const follows = [...new Set(M.edges.filter((e) => stepEdges(e) && e.to === n.id && e.context).sort((a, b) => (a.level ?? 9) - (b.level ?? 9)).map((e) => e.context))];
+    const leads = M.edges.filter((e) => stepEdges(e) && e.from === n.id).sort((a, b) => (a.level ?? 9) - (b.level ?? 9) || (a.rank ?? 999) - (b.rank ?? 999)).map((e) => byId.get(e.to)).filter((t) => t && (n.retired || !t.retired)).map((t) => t.exams.join("/") || t.name);
+    rel =
+      (follows.length ? `<div class="c-rel"><b>Comes after</b><ul>${follows.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>` : "") +
+      (leads.length ? `<div class="c-rel"><b>Leads to</b> ${esc([...new Set(leads)].join(" · "))}</div>` : "");
+    const meta = [...(n.roles ?? []), ...(n.products ?? [])];
+    foot =
+      (n.earlierExams?.length ? `<div class="c-foot">Earlier exams: ${esc(n.earlierExams.join(", "))}</div>` : "") +
+      (meta.length ? `<div class="c-foot">${esc(meta.join(" · "))}</div>` : "");
+  }
+  return (
+    `<div class="card" style="--tier:${color}">` +
+    nameHTML(n) +
+    top +
+    exams +
+    (n.about ? `<div class="c-about">${esc(n.about)}</div>` : "") +
+    dep +
+    more +
+    (pills || n.core || n.cross ? `<div class="c-pills">${n.core ? `<span class="c-pill core" title="${esc(n.core.text)}">Core of the area</span>` : ""}${n.cross ? `<span class="c-pill cross" title="${esc(n.cross.text)}">Useful for almost every exam</span>` : ""}${pills}</div>` : "") +
+    rel +
+    foot +
+    `</div>`
+  );
+};
+
+// ── the drawing: the areas behind, the lines, the tiles ───────────────────────────────────────
+const stage = $("#stage"), svg = $("#poster"), heads = $("#heads");
+const NS = "http://www.w3.org/2000/svg";
+const mk = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) if (v !== null) e.setAttribute(k, v); parent?.appendChild(e); return e; };
+const defs = mk("defs", {}, svg);
+for (const [id, e] of Object.entries(EDGE)) {
+  const m = mk("marker", { id: `ar-${id}`, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 24, markerHeight: 24, orient: "auto", markerUnits: "userSpaceOnUse" }, defs);
+  mk("path", { d: "M0,0 L10,5 L0,10 z", fill: e.color }, m);
+}
+const world = mk("g", {}, svg);
+const gBands = mk("g", {}, world), gEdges = mk("g", {}, world), gNodes = mk("g", {}, world);
+
+// The tiles, in the order they are read: area by area. That is also the order of the Tab key.
+const orderIn = (group, id) => index.values[group].findIndex((v) => v.id === id);
+const nodeEls = new Map();
+const cardHeight = new Map();
+for (const id of index.order) {
+  const n = byId.get(id), color = TIER_COLOR[n.row];
+  const g = mk("g", { class: `node${n.retired ? " retired" : ""}`, "data-id": id }, gNodes);
+  const body = mk("rect", { class: "body", width: TILE_WIDTH, rx: 18, style: `stroke:${color}` }, g);
+  const stripe = mk("rect", { x: 0, y: 16, width: 8, rx: 4, style: `fill:${color}` }, g);
+  const holder = mk("foreignObject", { x: 0, y: 0, width: TILE_WIDTH }, g);
+  nodeEls.set(id, { g, body, stripe, holder });
+  holder.addEventListener("click", (ev) => { if (ev.target.closest("a, summary")) ev.stopPropagation(); });
+  // Opening the prerequisites grows the tile over the ones below it, and brings it to the front: the others are put
+  // behind it, because an element that is moved itself loses the focus.
+  holder.addEventListener("toggle", () => { sizeTile(id); if (holder.querySelector("details[open]")) while (g.nextSibling) gNodes.insertBefore(g.nextSibling, g); }, true);
+  g.addEventListener("pointerenter", (ev) => { state.hover = id; refresh(); tellTile(id, ev); });
+  g.addEventListener("pointermove", (ev) => { if (pinned === null && tip.style.display === "block") moveTip(ev); });
+  g.addEventListener("pointerleave", () => { state.hover = null; refresh(); if (pinned === null) tip.style.display = "none"; });
+  g.addEventListener("click", (ev) => { ev.stopPropagation(); select(id, { byKey: !ev.detail }); });
+}
+/** Fills every tile with its card. All of them are measured in one go, at the width they have on the diagram. */
+function drawCards() {
+  const measure = make(`<div style="position:fixed;left:-9999px;top:0;width:${TILE_WIDTH}px;visibility:hidden">${index.order.map((id) => cardHTML(byId.get(id), filters.full)).join("")}</div>`);
+  document.body.append(measure);
+  const cards = [...measure.children];
+  cards.forEach((card, i) => cardHeight.set(index.order[i], card.offsetHeight + 2));
+  cards.forEach((card, i) => Object.assign(nodeEls.get(index.order[i]), { sized: 0 }).holder.replaceChildren(card));
+  measure.remove();
+}
+const SIZES = { far: [96, 90, 84, 78, 72, 66, 60, 54, 48, 42, 36, 30, 24], mid: [34, 32, 30, 28, 26, 24, 22, 20, 18] };
+/** The largest type a tile has room for: its exam codes from far away, its name from nearer by. Codes of one length look alike. */
+function sizeNames() {
+  const todo = [...placed.tiles].filter(([id, { h }]) => nodeEls.get(id).sized !== h);
+  if (!todo.length) return;
+  for (const [level, sizes] of Object.entries(SIZES)) {
+    const box = make(`<div data-zoom="${level}" style="position:fixed;left:-9999px;top:0;visibility:hidden">${todo.map(([id, { w, h }]) => `<div class="card" style="width:${w}px;height:${h}px">${nameHTML(byId.get(id))}</div>`).join("")}</div>`);
+    document.body.append(box);
+    const found = new Map();
+    let left = [...box.children].map((card, i) => ({ id: todo[i][0], name: card.firstElementChild }));
+    for (const size of sizes) {
+      box.style.setProperty(`--${level}`, `${size}px`);
+      const tight = left.filter(({ name }) => size !== sizes.at(-1) && (name.scrollHeight > name.clientHeight || name.scrollWidth > name.clientWidth));
+      for (const one of left) if (!tight.includes(one)) found.set(one.id, size);
+      left = tight;
+    }
+    box.remove();
+    const many = (id) => byId.get(id).exams.length, least = new Map();
+    if (level === "far") for (const [id, size] of found) least.set(many(id), Math.min(size, least.get(many(id)) ?? size));
+    for (const [id, size] of found) nodeEls.get(id).holder.firstElementChild.style.setProperty(`--${level}`, `${least.get(many(id)) ?? size}px`);
+  }
+  for (const [id, { h }] of todo) nodeEls.get(id).sized = h;
+}
+/** A tile is as high as its place, or as its card when the prerequisites are open. */
+function sizeTile(id) {
+  const place = placed.tiles.get(id), { body, stripe, holder } = nodeEls.get(id), card = holder.firstElementChild;
+  if (!place) return;
+  card.style.height = "auto";
+  const h = card.querySelector("details[open]") ? Math.max(place.h, card.offsetHeight) : place.h;
+  for (const el of [body, holder]) el.setAttribute("height", h);
+  stripe.setAttribute("height", h - 32);
+  card.style.height = `${h}px`;
+}
+
+const lineEls = [];
+const drawnFirst = ["topic", "later", "next", "prereq", "replace"];
+for (const { i } of [...index.lines].sort((a, b) => drawnFirst.indexOf(M.edges[a.i].type) - drawnFirst.indexOf(M.edges[b.i].type))) {
+  const g = mk("g", { class: "edge" }, gEdges);
+  const path = mk("path", { fill: "none", "stroke-linecap": "round" }, g), hit = mk("path", { class: "hit" }, g);
+  lineEls[i] = { g, path, hit };
+  hit.addEventListener("pointerenter", (ev) => { g.classList.add("hot"); if (!pinned) tell(i, ev); });
+  hit.addEventListener("pointermove", (ev) => { if (!pinned) moveTip(ev); });
+  hit.addEventListener("pointerleave", () => { if (!pinned) tip.style.display = "none"; refresh(); });
+  hit.addEventListener("click", (ev) => { ev.stopPropagation(); pinned = null; tell(i, ev, true); refresh(); });
+}
+/** How a line looks, read the way it is shown: a two-way line of which the filters leave only the way back turns round. */
+function lookOf(edge, way) {
+  const fwd = way.from === edge.from, type = typeOf(way.kind), look = EDGE[type], advice = adviceOf(edge, fwd), ending = fwd && edge.retiring;
+  return {
+    type,
+    stroke: ending ? "#f87171" : advice?.firm ? "#fbbf24" : look.color,
+    "stroke-dasharray": ending || advice ? "1 9" : look.dash,
+    "stroke-width": type === "topic" ? 1.8 + Math.min(7, (edge.weight ?? 6) / 24) : look.w * 2.2,
+    opacity: look.op,
+    "marker-end": look.arrow ? `url(#ar-${type})` : null,
+  };
+}
+/** Draws the lines shown now. */
+function drawLines() {
+  for (const { g } of lineEls) g.style.display = "none";
+  for (const { line, way, d } of routeLines(shown.lines, placed.tiles)) {
+    const { g, path, hit } = lineEls[line.i], { type, ...look } = lookOf(M.edges[line.i], way);
+    g.style.display = ""; g.dataset.type = type;
+    path.setAttribute("d", d); hit.setAttribute("d", d);
+    for (const [key, value] of Object.entries(look)) if (value === null) path.removeAttribute(key); else path.setAttribute(key, value);
+  }
+}
+
+/** Puts the tiles in their places. A visitor who has zoomed in keeps the tile they look at; otherwise it all comes into view. */
+function arrange(jump) {
+  const stay = placed && !inView() && !jump ? nearest() : null;
+  const at = stay && onScreen(stay);
+  placed = placeTiles(index, shown.ids, (id) => cardHeight.get(id), room());
+  gBands.replaceChildren(); heads.replaceChildren();
+  placed.areas.forEach((area, i) => {
+    mk("rect", { x: area.x, y: 50, width: area.width, height: bottomOf() - 50, rx: 28, class: i % 2 ? "band alt" : "band" }, gBands);
+    heads.append(Object.assign(make(`<button type="button" class="head" title="Go to ${esc(area.name)}"><span>${esc(area.name)}</span></button>`), { area }));
+  });
+  for (const type of placed.types) {
+    const y = type.y - 85;
+    mk("line", { x1: 20, x2: placed.width - 10, y1: y, y2: y, class: "rowline" }, gBands);
+    const { tagline } = M.rows.find((r) => r.id === type.id);
+    heads.append(Object.assign(make(`<div class="head type" style="color:${TIER_COLOR[type.id]}">${esc(type.name)}<small>${wrap(tagline, 22, 6).map(esc).join("<br />")}</small></div>`), { row: type }));
+  }
+  for (const [id, { g }] of nodeEls) {
+    const tile = placed.tiles.get(id);
+    g.style.display = tile ? "" : "none";
+    if (!tile) continue;
+    g.setAttribute("transform", `translate(${tile.x},${tile.y})`);
+    sizeTile(id);
+  }
+  sizeNames();
+  headSize = 0;
+  if (!at || !placed.tiles.has(stay)) return begin();
+  const tile = placed.tiles.get(stay);
+  camera.x = at.x - tile.x * camera.k; camera.y = at.y - tile.y * camera.k;
+  apply();
+}
+
+// ── pan and zoom ──────────────────────────────────────────────────────────────────────────────
+const bar = $("#bar"), foot = $("#foot"), filterSide = $("#filters"), panel = $("#panel"), detail = $("#detail");
+let camera = { x: 0, y: 0, k: 1 };
+// Everything is in view, and it stays so when the window, the bar or a panel changes its size: true when that was done
+// beside the open details, false without them, null once the visitor has moved. Opening the details leaves it as it is.
+let fitted = null;
+const inView = () => fitted !== null && fitted === isOpen(panel);
+let headSize = 0, zoomed = 0; // the zoom the names of the areas and types were measured at, and the one the lines and links are set for
+const ROOMY = 900; // from this width on a panel stands beside the diagram, below it it lies on top
+const phone = () => innerWidth <= 760;
+const isOpen = (side) => side.classList.contains("open");
+/** The part of the window that is left for the diagram. */
+function room() {
+  const beside = innerWidth >= ROOMY, top = bar.offsetHeight;
+  const left = beside && isOpen(filterSide) ? filterSide.offsetWidth : 0, right = beside && isOpen(panel) ? panel.offsetWidth : 0;
+  document.documentElement.style.setProperty("--left", `${left}px`); document.documentElement.style.setProperty("--right", `${right}px`);
+  const bottom = innerHeight - foot.offsetHeight;
+  return { left, top, right: innerWidth - right, bottom, w: innerWidth - left - right, h: bottom - top };
+}
+let free = room();
+const bottomOf = () => placed.height - 140; // the areas end a little under the last tile
+const ZOOM = { mid: .3, near: .66 }; // from where on a tile shows its name, and its whole card
+function apply() {
+  world.setAttribute("transform", `translate(${camera.x},${camera.y}) scale(${camera.k})`);
+  if (camera.k !== zoomed) {
+    zoomed = camera.k; gEdges.style.setProperty("--hit", Math.max(26, 14 / zoomed));
+    const level = zoomed < ZOOM.mid ? "far" : zoomed < ZOOM.near ? "mid" : "near";
+    if (stage.dataset.zoom !== level) { stage.dataset.zoom = level; for (const [id, { holder }] of nodeEls) if (holder.querySelector("details[open]")) sizeTile(id); }
+  }
+  if (camera.k !== headSize) sizeHeads();
+  placeHeads();
+}
+/** Brings everything into view, with room for the names of the areas above it and of the types beside it. */
+function fit() {
+  fitted = isOpen(panel);
+  if (!placed.tiles.size) return apply();
+  const x = placed.areas[0].x, w = placed.width - 60 - x, y = 112, h = bottomOf() - y, edge = 16;
+  const names = phone() ? { w: 0, least: 0 } : { w: 250, least: 96 };
+  const scale = (titles) => Math.min(1, (free.w - edge - names.least) / w, (free.w - edge) / (w + names.w), (free.h - edge - titles) / h, (free.h - edge) / (h + 66));
+  camera.k = scale(46); sizeHeads(); // the names are as high as this makes them
+  const titles = Math.max(0, ...[...heads.children].map((el) => (el.area && !el.hidden ? el.h : 0))) + 6;
+  const k = camera.k = Math.min(camera.k, scale(titles)), side = Math.max(names.least, names.w * k), top = Math.max(titles, 66 * k);
+  camera.x = free.left + (free.w - side - w * k) / 2 + side - x * k;
+  camera.y = free.top + (free.h - top - h * k) / 2 + top - y * k;
+  apply();
+}
+/**
+ * Opens the diagram: everything in view. Where that is too small to read an exam code, on a phone or next to the
+ * details, it opens around the certification the details are about, or else with the first area.
+ */
+function begin() {
+  fit();
+  if (!placed.tiles.size || camera.k >= .1) return;
+  if (isOpen(panel) && placed.tiles.has(state.sel)) centerOn(state.sel, .5); else toArea(placed.areas[0]);
+}
+/** Goes to an area: as wide as the window, from its first tile on, or all of it where its names can be read then. */
+function toArea(area) {
+  const tiles = [...placed.tiles].filter(([id]) => known.get(id).area === area.id).map(([, tile]) => tile);
+  const top = Math.min(...tiles.map(({ y }) => y)), bottom = Math.max(...tiles.map(({ y, h }) => y + h));
+  const names = phone() ? 0 : 110, head = phone() ? 78 : 52, wide = Math.min(phone() ? .5 : .85, (free.w - names - (phone() ? 4 : 24)) / area.width), whole = (free.h - head - 16) / (bottom - top);
+  const k = camera.k = whole >= Math.min(wide, ZOOM.mid) ? Math.min(wide, whole) : wide;
+  camera.x = free.left + names + (free.w - names - area.width * k) / 2 - area.x * k;
+  camera.y = free.top + head + (k < wide ? 0 : Math.max(0, (free.h - head - 16 - (bottom - top) * k) / 2)) - top * k;
+  fitted = null; unpin(); apply();
+}
+heads.addEventListener("click", (ev) => { const head = ev.target.closest("button"); if (head) toArea(head.area); });
+function zoomAt(f, cx, cy) { const k = Math.max(.02, Math.min(4, camera.k * f)); camera.x = cx - ((cx - camera.x) / camera.k) * k; camera.y = cy - ((cy - camera.y) / camera.k) * k; camera.k = k; fitted = null; unpin(); apply(); }
+const zoomMiddle = (f) => zoomAt(f, free.left + free.w / 2, free.top + free.h / 2);
+function pan(dx, dy) { camera.x += dx; camera.y += dy; fitted = null; unpin(); apply(); }
+/** Where a tile is in the window. */
+function onScreen(id) { const t = placed.tiles.get(id); return t && { x: camera.x + t.x * camera.k, y: camera.y + t.y * camera.k, w: t.w * camera.k, h: t.h * camera.k }; }
+function centerOn(id, least = .85) {
+  const t = placed.tiles.get(id); if (!t) return;
+  const k = camera.k = Math.max(camera.k, least);
+  camera.x = free.left + free.w / 2 - (t.x + t.w / 2) * k; camera.y = free.top + free.h / 2 - (t.y + t.h / 2) * k;
+  fitted = null; apply();
+}
+/** Moves the diagram just enough to bring a tile out from under a panel or the edge of the window. */
+function reveal(id) {
+  const t = onScreen(id); if (!t) return;
+  const by = (from, size, least, most) => (size > most - least || from < least ? least - from : Math.min(0, most - from - size));
+  const dx = by(t.x, t.w, free.left + 16, free.right - 16), dy = by(t.y, t.h, free.top + 48, free.bottom - 12);
+  if (!dx && !dy) return;
+  camera.x += dx; camera.y += dy; apply();
+}
+/** The tile that keeps its place when the others move: the selected one, or the one nearest to the middle, if you see one. */
+function nearest() {
+  const away = (id) => { const t = onScreen(id); return { x: t.x + t.w / 2 - free.left - free.w / 2, y: t.y + t.h / 2 - free.top - free.h / 2 }; };
+  const far = (id) => { const { x, y } = away(id); return Math.hypot(x, y); };
+  const seen = [...placed.tiles.keys()].filter((id) => { const { x, y } = away(id); return shown.ids.has(id) && Math.abs(x) < free.w / 2 && Math.abs(y) < free.h / 2; });
+  return seen.includes(state.sel) ? state.sel : (seen.sort((a, b) => far(a) - far(b))[0] ?? null);
+}
+// The names of the areas stand over their columns and those of the types beside their rows, never too small to read.
+// Where their place is out of the window they stay at its edge for as long as something of theirs is in it.
+function sizeHeads() {
+  headSize = camera.k;
+  const all = [...heads.children], areas = all.filter((el) => el.area), wide = (el) => el.area.width * camera.k + 12;
+  for (const el of all) {
+    const least = phone() ? 11 : 12;
+    el.style.fontSize = `${Math.min(34, Math.max(least, (el.area ? 32 : 30) * camera.k))}px`;
+    el.style.maxWidth = el.area ? `${wide(el)}px` : `${Math.max(96, 236 * camera.k)}px`;
+    el.classList.remove("up");
+    el.hidden = el.row ? phone() && camera.k < .28 : wide(el) < 26;
+    if (el.row) $("small", el).hidden = phone() || camera.k < .3;
+  }
+  if (areas.some((el) => el.scrollWidth > wide(el) + 1)) for (const el of areas) { el.classList.add("up"); el.style.maxWidth = ""; }
+  for (const el of all) Object.assign(el, { w: el.offsetWidth, h: el.offsetHeight });
+}
+function placeHeads() {
+  const { x, y, k } = camera, bottom = y + (placed ? bottomOf() : 0) * k;
+  let strip = 0; // the height of the names that stay at the top
+  const put = (el, left, top, away, seen) => {
+    el.style.visibility = seen ? "" : "hidden";
+    el.classList.toggle("away", away);
+    el.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
+  };
+  for (const el of heads.children) {
+    if (!el.area || el.hidden) continue;
+    const from = x + el.area.x * k, to = from + el.area.width * k;
+    const middle = (Math.max(from, free.left) + Math.min(to, free.right)) / 2;
+    const left = Math.min(Math.max(middle - el.w / 2, Math.min(from, (from + to - el.w) / 2)), Math.max(to - el.w, (from + to - el.w) / 2));
+    const own = y + 112 * k - el.h, top = Math.max(own, free.top + 5), away = own < free.top + 5;
+    if (away) strip = Math.max(strip, el.h + 6);
+    put(el, left, top, away, to > free.left && from < free.right && bottom > top + el.h + 20);
+  }
+  for (const el of heads.children) {
+    if (!el.row || el.hidden) continue;
+    const from = y + el.row.y * k, to = from + el.row.height * k, first = placed.areas[0].x;
+    const own = phone() ? x + first * k + 8 : x + (first - 14) * k - el.w, left = Math.max(own, free.left + 6);
+    const start = phone() ? from + 36 * k - el.h : from + 4, least = free.top + strip + 8;
+    const top = Math.max(start, Math.min(least, to - el.h - 4)), away = own < free.left + 6 || start < least;
+    put(el, left, top, away, to - el.h - 4 > free.top + strip && from < innerHeight);
+  }
+}
+
+// A notch of a wheel is one step; a touchpad sends many small moves (a pinch with ctrlKey), a sideways one is no zoom.
+const onEmpty = (ev) => !!ev.target.closest("#empty"); // the message there scrolls and is clicked as usual
+stage.addEventListener("wheel", (ev) => { if (onEmpty(ev)) return; ev.preventDefault(); const dy = ev.deltaY * (ev.deltaMode ? 33 : 1) * (ev.ctrlKey ? 10 : 1); if (dy) zoomAt(1.12 ** (-Math.max(-100, Math.min(100, dy)) / 100), ev.clientX, ev.clientY); }, { passive: false });
+stage.addEventListener("selectstart", (ev) => { if (!onEmpty(ev)) ev.preventDefault(); });
+// One pointer moves the diagram, from a tile as well (a press that does not move still opens the tile); two fingers zoom it.
+const down = new Map();
+let from = null, moved = false;
+const grip = () => { const [a, b = a] = [...down.values()]; return a && { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) }; };
+const letGo = (ev) => { if (!down.delete(ev.pointerId)) return; from = grip(); if (!down.size) stage.classList.remove("drag"); };
+stage.addEventListener("pointerdown", (ev) => { if (ev.button || onEmpty(ev)) return; if (!down.size) moved = false; down.set(ev.pointerId, { x: ev.clientX, y: ev.clientY }); from = grip(); });
+stage.addEventListener("pointermove", (ev) => {
+  if (!down.has(ev.pointerId)) return;
+  if (ev.pointerType === "mouse" && !ev.buttons) return letGo(ev); // released outside the window
+  down.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+  const to = grip();
+  if (!moved && Math.abs(to.x - from.x) + Math.abs(to.y - from.y) + Math.abs(to.d - from.d) <= 3) return;
+  moved = true; stage.classList.add("drag"); stage.setPointerCapture(ev.pointerId);
+  pan(to.x - from.x, to.y - from.y);
+  if (to.d && from.d) zoomAt(to.d / from.d, to.x, to.y);
+  from = to;
+});
+stage.addEventListener("pointerup", letGo);
+stage.addEventListener("pointercancel", letGo);
+stage.addEventListener("click", (ev) => { if (!moved || onEmpty(ev)) return; moved = false; ev.stopPropagation(); ev.preventDefault(); }, true);
+stage.addEventListener("click", (ev) => { if (ev.target.closest(".head, #empty")) return; if (pinned === null) select(null); else unpin(); });
+$("#fit").onclick = fit; $("#zin").onclick = () => zoomMiddle(1.3); $("#zout").onclick = () => zoomMiddle(1 / 1.3);
+function onSize() {
+  document.documentElement.style.setProperty("--bar", `${bar.offsetHeight}px`);
+  free = room();
+  if (!placed) return;
+  headSize = 0;
+  if (inView()) fit(); else apply();
+}
+/** Opens or closes a panel. Where both leave no room for the diagram, the one opened last stays. */
+function setSide(side, on) {
+  const other = side === panel ? filterSide : panel;
+  if (on && isOpen(other) && (innerWidth < ROOMY || innerWidth - filterSide.offsetWidth - panel.offsetWidth < 340)) { other.classList.remove("open"); if (other === panel) remember(); }
+  side.classList.toggle("open", on);
+  $("#filtersBtn").setAttribute("aria-expanded", isOpen(filterSide));
+  for (const el of [bar, stage, foot]) el.inert = phone() && (isOpen(filterSide) || isOpen(panel)); // on a phone each of them covers the window
+  free = room();
+  // Opening the details never moves the diagram away from under the pointer: the tile is brought into view (reveal).
+  if (placed && (inView() || (fitted && !isOpen(panel)))) fit(); else if (placed) placeHeads();
+}
+
+// ── what a line says: next to the pointer, or left open by a click or a tap ───────────────────
+const tip = $("#tip");
+let pinned = null; // the line whose text stays open
+const lineHTML = (e) => {
+  const short = (id) => shortName(known.get(id)), note = (text, color) => `<p style="color:${color}">${esc(text)}</p>`;
+  // a two-way line has two sides, each with its own level, interest and advice
+  const ways = !e.level ? [] : [true, ...(e.mutual ? [false] : [])].map((fwd) => ({ fwd, from: short(fwd ? e.from : e.to), to: short(fwd ? e.to : e.from), level: fwd ? e.level : (e.reverseLevel ?? e.level) }));
+  const title = `<b>${esc(byId.get(e.from).name)} ${e.type === "topic" ? "and" : "→"} ${esc(byId.get(e.to).name)}</b>`;
+  const kind = [EDGE[e.type].name, e.mutual ? "two-way" : "", e.levelSeed || e.unreviewed ? "not checked yet" : "", e.via, e.weight ? `${e.weight} shared pages` : ""].filter(Boolean).join(" · ");
+  const levels = e.retiring ? "" : ways.map(({ fwd, from, to, level }) => `<li>${ways.length > 1 ? `${esc(from)} → ${esc(to)}: ` : ""}<b>${esc(levelName(e, level))}</b>${interestOf(e, fwd) ? `, interest: ${esc(interestOf(e, fwd))}` : ""}</li>`).join("");
+  const advice = ways.map(({ fwd, from, to }) => adviceLine(e, fwd) && note((ways.length > 1 ? `${from} → ${to}: ` : "") + adviceLine(e, fwd), fwd && e.retiring ? "#fca5a5" : "#fcd34d")).filter(Boolean).join("");
+  return `${title}<small>${esc(kind)}</small>` +
+    (e.context ? `<p class="t-text">${esc(e.context)}</p>` : "") + (levels ? `<ul>${levels}</ul>` : "") + advice +
+    (e.review ? note(`To review: ${e.review}.`, "#fcd34d") : "") +
+    [...new Set(e.labels)].map((l) => `<p>${esc(l)}</p>`).join("") + [...new Set(e.summaries)].map((t) => `<p class="muted">${esc(t.replace(/:\s*$/, "."))}</p>`).join("");
+};
+function tell(i, ev, pin = false) {
+  const e = M.edges[i];
+  tip.innerHTML = lineHTML(e) + (pin ? `<div class="t-links">${[e.from, e.to].map((id) => `<button type="button" class="plain" data-goto="${esc(id)}">Open ${esc(shortName(known.get(id)))}</button>`).join("")}</div><button type="button" class="x" aria-label="Close">×</button>` : "");
+  pinned = pin ? i : null;
+  tip.classList.toggle("pinned", pin);
+  tip.style.display = "block"; tip.scrollTop = 0; moveTip(ev);
+}
+/** What a tile stands for, next to the pointer, as long as the tile itself is too small to say it. */
+function tellTile(id, ev) {
+  if (ev.pointerType !== "mouse" || pinned !== null || down.size || stage.dataset.zoom === "near") return;
+  const n = byId.get(id);
+  tip.innerHTML = `<b>${esc(plainName(n))}</b><small>${esc([n.exams.join(", "), areaOf(n), typeName(n)].join(" · "))}</small>${n.about ? `<p>${esc(n.about)}</p>` : ""}`;
+  tip.classList.remove("pinned"); tip.style.display = "block"; tip.scrollTop = 0; moveTip(ev);
+}
+function unpin() { const was = pinned; pinned = null; tip.style.display = "none"; if (was !== null) refresh(); return was !== null; }
+// Below the pointer, above it where there is no room, and always inside the window.
+function moveTip(ev) {
+  const w = tip.offsetWidth, h = tip.offsetHeight, below = ev.clientY + 14, above = ev.clientY - 14 - h;
+  const top = below + h + 8 <= innerHeight ? below : above >= 8 ? above : innerHeight - h - 8;
+  tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, ev.clientX + 14)) + "px";
+  tip.style.top = Math.max(8, top) + "px";
+}
+tip.addEventListener("click", (ev) => { const id = ev.target.closest("[data-goto]")?.dataset.goto; if (id) select(id); else if (ev.target.closest(".x")) unpin(); });
+
+// ── what stands out: the selected or hovered tile with its lines, and what the search finds ───
+let matches = [], elsewhere = []; // the search's certifications on the diagram, and the ones the filters leave out
+function refresh() {
+  // "Only the selected certification's lines": while a tile is selected every other line is hidden, and hovering another tile changes nothing.
+  const sel = shown.ids.has(state.sel) ? state.sel : null, only = state.only && !!sel;
+  const focus = only ? sel : (state.hover ?? sel), near = new Set([focus]), found = new Set(matches.map((n) => n.id));
+  let count = 0;
+  for (const { i, from, to } of shown.lines) {
+    const own = from === focus || to === focus, hide = only && !own, { classList, style } = lineEls[i].g;
+    style.display = hide ? "none" : "";
+    if (!hide) count++;
+    if (own) { near.add(from); near.add(to); }
+    classList.toggle("dim", !!focus && !own && i !== pinned);
+    classList.toggle("hot", (!!focus && own) || i === pinned);
+  }
+  for (const id of shown.ids) {
+    const { classList } = nodeEls.get(id).g;
+    classList.toggle("sel", id === sel);
+    classList.toggle("dim", !!focus && !near.has(id));
+    classList.toggle("faded", !!state.q.trim() && !found.has(id));
+    classList.toggle("match", found.has(id));
+  }
+  drawCount(only ? { sel, count } : { count });
+}
+const number = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+function drawCount({ sel, count }) {
+  const all = index.nodes.length, some = shown.ids.size, exams = new Set(index.nodes.filter((n) => shown.ids.has(n.id)).flatMap((n) => n.exams)).size;
+  const lines = sel ? `${number(count, "line")} of ${esc(shortName(known.get(sel)))}` : number(count, "line");
+  const html = `<b>${some === all ? "" : `${some} of `}${number(all, "certification")}</b> · ${phone() ? "" : `${number(exams, "exam")} · `}${lines}`;
+  if ($("#count").innerHTML !== html) $("#count").innerHTML = html;
+}
+
+// ── search ────────────────────────────────────────────────────────────────────────────────────
+const q = $("#q"), keepFound = $("#keepFound");
+let current = -1; // the match Enter went to last
+function search() {
+  const text = state.q.trim(), all = find(index, text);
+  matches = all.filter((n) => shown.ids.has(n.id)); elsewhere = all.filter((n) => !shown.ids.has(n.id));
+  $("#found").textContent = !text ? "" : !all.length ? "No match" : [matches.length || !elsewhere.length ? number(matches.length, "match", "matches") : "", elsewhere.length ? `${elsewhere.length} hidden` : ""].filter(Boolean).join(", ");
+  keepFound.hidden = !all.length || (matches.length === shown.ids.size && matches.length > 0);
+  keepFound.textContent = matches.length ? (matches.length === 1 ? "Show only this" : "Show only these") : elsewhere.length === 1 ? "Show it" : "Show them";
+}
+q.addEventListener("input", () => { state.q = q.value; current = -1; search(); refresh(); });
+q.addEventListener("keydown", (ev) => {
+  if (ev.key !== "Enter" || !state.q.trim()) return;
+  if (!matches.length) { if (elsewhere.length) select(elsewhere[0].id); return; }
+  current = (current + (ev.shiftKey ? -1 : 1) + matches.length) % matches.length;
+  select(matches[current].id); centerOn(matches[current].id);
+  if (matchMedia("(hover: none)").matches) q.blur(); // the keyboard would cover what was found
+});
+/** The matches on their own: the words become a filter, next to the others, or in their place where they hide every match. */
+keepFound.onclick = () => {
+  const text = state.q.trim(), next = matches.length ? { ...filters, words: `${filters.words} ${text}`.trim() } : { ...startView(filters.full), words: text };
+  q.value = state.q = ""; current = -1;
+  show(next, { jump: true }); q.focus();
+};
+
+// ── the filters ───────────────────────────────────────────────────────────────────────────────
+/** Shows another view: the diagram, the panel, the filters in words and the address, where a jump is one step to go back to. */
+function show(next, { jump = false, start = false, quiet = false } = {}) {
+  const before = { ids: shown.ids, full: filters.full };
+  filters = next; shown = shownBy(index, filters);
+  if (start || filters.full !== before.full) drawCards();
+  if (start || filters.full !== before.full || before.ids.size !== shown.ids.size || [...shown.ids].some((id) => !before.ids.has(id))) arrange(jump);
+  state.hover = null; if (pinned !== null) unpin();
+  drawLines(); drawEmpty(); drawChips(); search(); refresh();
+  if (isOpen(filterSide)) drawFilters();
+  if (isOpen(panel) && state.sel) { if (filters.full !== before.full) drawDetails(); else drawDetailTools(); }
+  if (!start && !quiet) remember(jump);
+}
+const flip = (set, id, on) => { const next = new Set(set); if (on) next.add(id); else next.delete(id); return next; };
+const ticks = (key, off) => show({ ...filters, off: { ...filters.off, [key]: off } });
+const picks = (key, any) => show({ ...filters, any: { ...filters.any, [key]: any } });
+const updates = []; // the parts of the panel, each drawn again when the filters change: (counts, names of the filters in use)
+function drawFilters() { const counts = countsOf(index, filters), used = new Set(activeFilters(index, filters).map(({ key }) => key)); for (const update of updates) update(counts, used); }
+
+/** A row with a box to tick: a value of a filter, or a switch. */
+function choice({ name, note, sample = "", change, only }) {
+  const row = make(`<div class="f-row"><label><input type="checkbox" />${sample}<span class="f-name">${esc(name)}${note ? `<small>${esc(note)}</small>` : ""}</span><span class="f-n"></span></label></div>`);
+  const box = $("input", row), n = $(".f-n", row);
+  box.addEventListener("change", () => change(box.checked));
+  if (only) { const button = make(`<button type="button" class="f-only" aria-label="Only ${esc(name)}">only</button>`); button.onclick = only; row.append(button); }
+  return { row, set(on, count) { box.checked = on; n.textContent = count ?? ""; row.classList.toggle("nil", count === 0); } };
+}
+/**
+ * A group of the panel that opens and closes: its title with what is chosen now, and a row for each value. A long
+ * list gets a field to find a value in; until something is typed it shows its first ones and what is chosen.
+ */
+function group(parent, { title, open, hint, find, first = Infinity, items, heading, tools = [], now, state: stateOf }) {
+  const el = make(`<details class="f-group"${open ? " open" : ""}><summary><span class="f-title">${esc(title)}</span><span class="f-now"></span></summary><div class="f-in">${hint ? `<p class="f-hint">${esc(hint)}</p>` : ""}${find ? `<input type="text" class="f-find" placeholder="${esc(find)}" aria-label="${esc(find)}" autocomplete="off" spellcheck="false" />` : ""}<div class="f-tools"></div><div class="f-list${find ? " long" : ""}"></div></div></details>`);
+  const list = $(".f-list", el), field = $(".f-find", el), rows = [];
+  let all = false;
+  for (const { name, run, spare } of tools) { const button = make(`<button type="button" class="plain">${name}</button>`); button.onclick = run; button.spare = spare; $(".f-tools", el).append(button); }
+  let last = null;
+  for (const item of items) {
+    if (heading && heading(item) !== last) { last = heading(item); rows.push({ title: list.appendChild(make(`<h4>${esc(last)}</h4>`)) }); }
+    const row = choice(item); list.append(row.row); rows.push({ ...row, item });
+  }
+  const none = list.appendChild(make(`<p class="f-hint" hidden>Nothing found.</p>`));
+  const more = list.appendChild(make(`<button type="button" class="plain" hidden></button>`));
+  more.onclick = () => { all = true; sift(); };
+  function sift() {
+    const words = (field?.value ?? "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let seen = 0, left = 0, header = null;
+    for (const row of rows) {
+      if (row.title) { header = row.title; header.hidden = true; continue; }
+      const fits = words.every((word) => row.item.name.toLowerCase().includes(word)), chosen = !words.length && !heading && $("input", row.row).checked;
+      const hide = !chosen && (!fits || (!all && seen >= first));
+      if (fits && hide) left++;
+      row.row.hidden = hide;
+      if (!hide) { seen++; if (header) header.hidden = false; }
+    }
+    none.hidden = seen > 0; more.hidden = !left; more.textContent = `Show ${left} more`;
+  }
+  field?.addEventListener("input", () => { all = false; sift(); });
+  parent.append(el);
+  updates.push((counts, used) => {
+    for (const { set, item } of rows) if (set) set(...stateOf(item.id, counts));
+    const { text, on } = now(counts, used); $(".f-now", el).textContent = text; $(".f-now", el).classList.toggle("on", on);
+    for (const button of $(".f-tools", el).children) if (button.spare) { if (!on && button === document.activeElement) (field ?? $("summary", el)).focus(); button.hidden = !on; }
+    if (field) sift();
+  });
+  return el;
+}
+/** A group in which every value is ticked at the start: what loses its tick leaves the diagram. */
+function tickedGroup(parent, key, options) {
+  const values = index.values[key], ids = values.map(({ id }) => id);
+  return group(parent, {
+    ...options,
+    tools: [{ name: "All", run: () => ticks(key, new Set()) }, { name: "None", run: () => ticks(key, new Set(ids)) }],
+    items: values.map(({ id, name }) => ({ id, name, ...options.row?.(id, name), change: (on) => ticks(key, flip(filters.off[key], id, !on)), only: () => ticks(key, new Set(ids.filter((other) => other !== id))) })),
+    state: (id, counts) => [!filters.off[key].has(id), counts[key].get(id)],
+    now: (counts, used) => { const on = values.filter(({ id }) => !filters.off[key].has(id)); return { on: used.has(key), text: on.length === values.length ? "all" : on.length === 1 ? on[0].name : on.length ? `${on.length} of ${values.length}` : "none" }; },
+  });
+}
+/** A group in which nothing is ticked at the start, and that asks for one of the ticked values once something is. */
+function pickedGroup(parent, key, options) {
+  return group(parent, {
+    ...options,
+    tools: [{ name: "Clear", run: () => picks(key, new Set()), spare: true }],
+    items: index.values[key].map(({ id, name }) => ({ id, name, change: (on) => picks(key, flip(filters.any[key], id, on)) })),
+    state: (id, counts) => [filters.any[key].has(id), counts[key].get(id)],
+    now: () => { const on = [...filters.any[key]]; return { on: on.length > 0, text: on.length > 1 ? `${on.length} chosen` : (on[0] ?? "any") }; },
+  });
+}
+/** A switch on its own. */
+function toggle(parent, { name, note, change, state: stateOf }) {
+  const row = choice({ name, note, change });
+  parent.append(row.row);
+  updates.push((counts) => row.set(...stateOf(counts)));
+}
+
+// Around one certification.
+const focusOn = $("#focusOn");
+let steps = 1;
+const titled = ({ name, exams }) => (exams.length && exams.length < 4 ? `${exams.join(", ")} · ${name}` : name);
+for (const area of index.values.area) focusOn.append(make(`<optgroup label="${esc(area.name)}">${index.nodes.filter((n) => n.area === area.id).map((n) => `<option value="${esc(n.id)}">${esc(titled(n))}</option>`).join("")}</optgroup>`));
+const focusAt = (id) => show({ ...filters, focus: id ? { id, steps } : null, hide: flip(filters.hide, id, false) }, { jump: true });
+focusOn.onchange = () => focusAt(focusOn.value);
+for (const input of document.querySelectorAll("#focusGroup input")) input.onchange = () => { steps = input.value === "all" ? Infinity : +input.value; if (filters.focus) focusAt(filters.focus.id); };
+updates.push(() => {
+  const { focus } = filters; if (focus) ({ steps } = focus);
+  focusOn.value = focus?.id ?? "";
+  for (const input of document.querySelectorAll("#focusGroup input")) { input.disabled = !focus; input.checked = String(steps).replace("Infinity", "all") === input.value; }
+  const now = $("#focusGroup .f-now"); now.textContent = focus ? shortName(known.get(focus.id)) : "off"; now.classList.toggle("on", !!focus);
+});
+
+const tileGroups = $("#tileGroups"), lineGroups = $("#lineGroups");
+tickedGroup(tileGroups, "area", { title: "Area", open: true });
+tickedGroup(tileGroups, "type", { title: "Type", open: true });
+tickedGroup(tileGroups, "status", { title: "Status", open: true });
+pickedGroup(tileGroups, "topic", { title: "Product or technology", find: "Find a product or technology", first: 30, hint: "What the exams are about, from Microsoft Learn and their study guides." });
+pickedGroup(tileGroups, "role", { title: "Job role", find: "Find a job role" });
+group(tileGroups, {
+  title: "One by one", find: "Find a certification", hint: "Your ticks here win over every other filter.",
+  tools: [{ name: "Undo my ticks", run: () => show(without(filters, "hand")), spare: true }],
+  heading: ({ area }) => area,
+  items: index.values.area.flatMap((area) => index.nodes.filter((n) => n.area === area.id).map((n) => ({ id: n.id, name: titled(n), area: area.name, change: (on) => show(byHand(index, filters, n.id, on)) }))),
+  state: (id) => [shown.ids.has(id)],
+  now: () => { const n = filters.add.size + filters.hide.size; return { on: n > 0, text: n ? `${n} by hand` : `${shown.ids.size} shown` }; },
+});
+
+const kinds = tickedGroup(lineGroups, "kind", {
+  title: "Kinds of line", open: true,
+  row: (id, name) => (M.levels[id] ? { name: `Level ${id}: ${name}`, note: M.levels[id].short } : { name, note: { replace: "What takes a certification's place", prereq: "What an Expert certification requires", topic: "Courses that use the same Learn pages" }[id] }),
+});
+[...kinds.querySelectorAll(".f-row label")].forEach((label, i) => $("input", label).after(make(sampleLine(LINE_KINDS[i]))));
+const pages = make(`<label class="f-pages"><span>At least <b></b> shared pages</span><input type="range" min="${PAGES.least}" max="${PAGES.most}" /></label>`);
+$(".f-list", kinds).append(pages);
+$("input", pages).addEventListener("input", (ev) => show({ ...filters, pages: +ev.target.value }));
+updates.push(() => { pages.hidden = filters.off.kind.has("topic"); $("input", pages).value = filters.pages; $("b", pages).textContent = filters.pages; });
+toggle(lineGroups, { name: "Only the selected certification's lines", note: "With nothing selected, all lines show", change: (on) => { state.only = on; keep("onlySelected", on ? "1" : "0"); refresh(); }, state: () => [state.only] });
+toggle($("#detailGroup"), { name: "Full mode", note: "Everything the hub knows, on the cards and in the details, and the prerequisite lines", change: (on) => { const off = flip(filters.off.kind, "prereq", !on); show({ ...filters, full: on, off: { ...filters.off, kind: off } }); }, state: () => [filters.full] });
+
+// ── what is shown, in words: the count, a chip to take off each filter, and what to do when nothing is left ──
+const reset = () => { const next = startView(filters.full); show(next, { jump: true }); };
+function drawChips() {
+  const active = activeFilters(index, filters), n = $("#filtersN");
+  $("#chips").innerHTML = active.map(({ key, text }) => `<button type="button" class="chip" data-off="${key}" title="${esc(text)}" aria-label="Take off this filter: ${esc(text)}"><span>${esc(text)}</span></button>`).join("");
+  n.textContent = active.length; n.hidden = !active.length;
+  $("#filtersBtn").setAttribute("aria-label", active.length ? `Filters, ${active.length} in use` : "Filters");
+  $("#reset").hidden = $("#resetSheet").hidden = !active.length;
+  drawLegend();
+  $("#showSheet").textContent = shown.ids.size ? `Show ${number(shown.ids.size, "certification")}` : "Nothing left to show";
+}
+// The legend at the foot of the diagram is also the quickest way to switch the lines of one look off and on.
+const legend = $("#legend"), kindsOf = (type) => LINE_KINDS.filter((kind) => typeOf(kind) === type);
+for (const [type, { name }] of Object.entries(EDGE).sort(([a], [b]) => orderIn("kind", kindsOf(a)[0]) - orderIn("kind", kindsOf(b)[0]))) {
+  const button = make(`<button type="button" data-type="${type}">${sampleLine(kindsOf(type)[0], type === "topic" ? { thick: 5 } : {})}${esc(name)}</button>`);
+  button.onclick = () => { const on = button.getAttribute("aria-pressed") !== "true"; ticks("kind", kindsOf(type).reduce((off, kind) => flip(off, kind, !on), filters.off.kind)); };
+  legend.append(button);
+}
+legend.append(make(`<span>${sampleLine("1", DOTTED.first)}Take another exam first</span>`));
+function drawLegend() {
+  for (const button of legend.querySelectorAll("[data-type]")) { const off = kindsOf(button.dataset.type).map((kind) => filters.off.kind.has(kind)); button.setAttribute("aria-pressed", off.every(Boolean) ? "false" : off.some(Boolean) ? "mixed" : "true"); }
+  $("span", legend).hidden = !shown.lines.some(({ i, ways: [way] }) => { const { [`stroke-dasharray`]: dash, stroke } = lookOf(M.edges[i], way); return dash === "1 9" && stroke !== "#f87171"; });
+}
+$("#chips").addEventListener("click", (ev) => {
+  const chip = ev.target.closest(".chip"); if (!chip) return;
+  const at = [...$("#chips").children].indexOf(chip);
+  show(without(filters, chip.dataset.off));
+  ($("#chips").children[at] ?? $("#chips").lastElementChild ?? $("#filtersBtn")).focus(); // the pressed one is gone
+});
+$("#reset").onclick = () => { reset(); $("#filtersBtn").focus(); };
+$("#resetSheet").onclick = reset;
+function drawEmpty() {
+  const box = $("#empty"); box.hidden = shown.ids.size > 0;
+  if (box.hidden) return;
+  const ways = activeFilters(index, filters).map(({ key, text }) => ({ key, text, n: shownBy(index, without(filters, key)).ids.size })).filter(({ n }) => n > 0);
+  box.innerHTML = `<h2>No certification fits these filters</h2><p>${ways.length ? "Take one of them off, or start again:" : "Together they leave nothing. Start again, or change them in the panel."}</p>${ways.map(({ key, text, n }) => `<button type="button" class="btn" data-off="${key}">Without “${esc(text)}”: ${number(n, "certification")}</button>`).join("")}<button type="button" class="btn main" data-off="">Reset all filters</button>`;
+}
+$("#empty").addEventListener("click", (ev) => { const button = ev.target.closest("[data-off]"); if (!button) return; if (button.dataset.off) show(without(filters, button.dataset.off)); else reset(); $("#filtersBtn").focus(); });
+
+function openFilters(open, { byKey = false } = {}) {
+  if (open) drawFilters();
+  setSide(filterSide, open);
+  keep("filters", open ? "open" : "closed");
+  if (open && (byKey || phone())) $("#filtersX").focus({ preventScroll: true });
+  if (!open && filterSide.contains(document.activeElement)) $("#filtersBtn").focus();
+}
+$("#filtersBtn").onclick = (ev) => openFilters(!isOpen(filterSide), { byKey: !ev.detail });
+$("#filtersX").onclick = $("#showSheet").onclick = () => { openFilters(false); $("#filtersBtn").focus(); };
+
+// ── the address: a link opens the diagram the way it was, and Back takes a step back ──────────
+let wait = 0, pending = null;
+const addressNow = () => { const text = toAddress(index, filters, isOpen(panel) ? state.sel : null); return location.pathname + location.search + (text ? `#${text}` : ""); };
+// A page inside another one may not be allowed to do this, and Safari allows it a hundred times in half a minute.
+const write = (address, data = history.state, push = false) => { try { history[push ? "pushState" : "replaceState"](push ? { ...data, step: Math.random() } : data, "", address); } catch {} here = history.state?.step; };
+let here = history.state?.step; // the step of the browser's history you are on
+// How far the details of each step were read. After a reload, or on the way back from another page, the tab still knows.
+const read = new Map(), placeIn = (id) => `${here} ${id}`;
+try { for (const [step, top] of JSON.parse(sessionStorage.getItem("megaDiagram.read") ?? "[]")) read.set(step, top); } catch {}
+const keepPlace = () => { if (isOpen(panel)) read.set(placeIn(state.sel), detail.scrollTop); };
+addEventListener("pagehide", () => { flush(); keepPlace(); try { sessionStorage.setItem("megaDiagram.read", JSON.stringify([...read])); } catch {} });
+function flush() { clearTimeout(wait); if (pending !== null) write(pending); pending = null; }
+/** Keeps the address in step: a moment after a change, or at once as a step of its own, which Back takes back. */
+function remember(step = false) {
+  if (step) { flush(); write(addressNow(), { above: location.pathname + location.search + location.hash }, true); }
+  else { clearTimeout(wait); pending = addressNow(); wait = setTimeout(flush, 250); }
+}
+/** The details are put away. Where the step before is the diagram as it is now, that is the one to be on. */
+function leave() { if (history.state?.above !== addressNow()) return remember(); clearTimeout(wait); pending = null; history.back(); }
+/** Shows a view and the details that belong to it. The panel comes first: the tiles are placed for the room it leaves. */
+function visit(view, id, { start = false, scroll = 0 } = {}) {
+  const was = state.sel, had = panel.contains(document.activeElement), same = id === was && isOpen(panel);
+  state.sel = id;
+  if (id && !same) drawDetails();
+  setSide(panel, !!id);
+  show(view, { start, jump: true, quiet: true });
+  if (id && !same) { detail.scrollTop = scroll; if (had || phone()) $("h2", detail).focus({ preventScroll: true }); }
+  if (id) reveal(id); else if (had) focusTile(was);
+}
+function readAddress({ start = false } = {}) {
+  const { view, open, unknown } = fromAddress(index, location.hash), scroll = read.get(placeIn(open)) ?? 0;
+  clearTimeout(wait); pending = null;
+  if (start || toAddress(index, view) !== toAddress(index, filters)) visit(view, open, { start, scroll });
+  else if (open !== (isOpen(panel) ? state.sel : null)) select(open, { quiet: true, scroll });
+  if (unknown.length) say(`Not on this diagram: ${unknown.join(", ")}`);
+}
+$("#copy").onclick = async () => {
+  remember(); flush(); const link = location.href;
+  try { await navigator.clipboard.writeText(link); }
+  catch {
+    const field = make(`<textarea readonly style="position:fixed;opacity:0"></textarea>`); field.value = link; document.body.append(field); field.select();
+    const copied = document.execCommand("copy"); field.remove(); $("#copy").focus();
+    if (!copied) return say(`Copy the address of this page: ${link}`);
+  }
+  say("Link copied. It opens the diagram the way you see it now.");
+};
+let hush = 0;
+function say(text) { clearTimeout(hush); $("#toast").textContent = text; hush = setTimeout(() => { $("#toast").textContent = ""; }, 6000); }
+
+// ── the details of a certification: everything there is to read about it ──────────────────────
+/**
+ * Selects a certification and opens its details, also one that is not on the diagram. The × only puts the details
+ * away: the tile stays selected, so with "Only the selected certification's lines" on you keep looking at the diagram
+ * around that one tile. Esc, or a click on empty space, clears the selection. Opening the details is a step that Back
+ * takes back, and so is a link followed in them (step); from tile to tile it is not.
+ */
+function select(id, { byKey = false, quiet = false, step = false, scroll = 0 } = {}) {
+  const had = panel.contains(document.activeElement), was = state.sel, away = !isOpen(panel);
+  if (id && id === was && !away) return reveal(id);
+  if (id && !quiet && (step || away)) keepPlace();
+  state.sel = id; pinned = null; tip.style.display = "none";
+  if (id) {
+    drawDetails(); setSide(panel, true); detail.scrollTop = scroll; reveal(id);
+    if (byKey || had || phone()) $("h2", detail).focus({ preventScroll: true });
+  } else { setSide(panel, false); if (had) focusTile(was); }
+  refresh();
+  if (quiet) return;
+  if (id) remember(step || away); else if (!away) leave();
+}
+const focusTile = (id) => (shown.ids.has(id) ? $(".c-name", nodeEls.get(id).g) : $("#filtersBtn")).focus({ preventScroll: true });
+$("#close").onclick = () => { setSide(panel, false); focusTile(state.sel); leave(); };
+/** The certifications before and after one, in reading order, among those on the diagram. */
+function beside(id) {
+  const at = index.order.indexOf(id), on = (list) => list.find((one) => shown.ids.has(one));
+  return [on(index.order.slice(0, at).reverse()), on(index.order.slice(at + 1))];
+}
+[$("#dBack"), $("#dOn")].forEach((button, i) => { button.onclick = () => { select(beside(state.sel)[i]); (button.disabled ? $("h2", detail) : button).focus({ preventScroll: true }); }; });
+function drawDetails() {
+  const n = byId.get(state.sel);
+  detail.innerHTML = renderNode(n); drawDetailTools();
+  $("#dWhere").innerHTML = `${esc(n.exams.join(", "))}<span>, ${esc(plainName(n))}</span>`;
+  parts = [...detail.querySelectorAll("h2, h3")];
+  for (const part of parts) part.tabIndex = -1;
+  dPart.replaceChildren(...parts.map((part, i) => new Option(i ? part.textContent : "Overview", i)));
+}
+/** The part you are reading is the one named in the bar, and the way to any other. */
+let parts = [];
+const dPart = $("#dPart"), readTo = (part) => { if (part === parts[0]) detail.scrollTop = 0; else part.scrollIntoView(); };
+dPart.onchange = () => { const part = parts[dPart.value]; readTo(part); part.focus({ preventScroll: true }); };
+detail.addEventListener("scroll", () => {
+  const top = detail.getBoundingClientRect().top + 90, at = detail.scrollTop + detail.clientHeight >= detail.scrollHeight - 2 && detail.scrollTop > 0 ? parts.length - 1 : parts.findLastIndex((part) => part.getBoundingClientRect().top <= top);
+  dPart.value = Math.max(0, at);
+}, { passive: true });
+/** The parts of the details that depend on the filters: the buttons, and what comes before and after. */
+function drawDetailTools() {
+  const id = state.sel, on = shown.ids.has(id), focused = filters.focus?.id === id, [back, next] = beside(id);
+  $("#detailTools").innerHTML = (on ? "" : `<p class="d-note">Not on the diagram now: your filters leave it out.</p><button type="button" class="btn" data-do="show">Show it on the diagram</button>`) +
+    `<button type="button" class="btn" data-do="focus" aria-pressed="${focused}" title="Show only this certification and what its lines connect it with">Focus on this</button>` + (on ? `<button type="button" class="btn" data-do="hide">Hide from the diagram</button>` : "");
+  $("#dBack").disabled = !back; $("#dOn").disabled = !next;
+  $("#detailWalk").innerHTML = [[back, "Before it", ""], [next, "Next", "on"]].map(([to, say, look]) => (to ? `<a class="${look}" ${goto(to)}><small>${say}</small>${esc(nameWithCodes(to))}</a>` : "")).join("");
+}
+detail.addEventListener("click", (ev) => {
+  const link = ev.target.closest("[data-goto]"), action = ev.target.closest("[data-do]")?.dataset.do, id = state.sel;
+  if (link && (ev.ctrlKey || ev.metaKey || ev.shiftKey)) return; // a tab or window of its own
+  if (link) { ev.preventDefault(); select(link.dataset.goto, { step: true }); }
+  if (!action || !id) return; // Back has cleared the selection while the panel still slides away
+  if (action === "focus") focusAt(filters.focus?.id === id ? null : id); else show(byHand(index, filters, id, action === "show"));
+  if (action === "show") reveal(id);
+  $(`[data-do="${{ show: "hide", hide: "show" }[action] ?? action}"]`, detail)?.focus(); // the pressed one may be gone
+});
+
+const andList = (items, word = "and") => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} ${word} ${items.at(-1)}`);
+const statusTag = (t, since) => `<span class="st" style="background:${STATUS_COLOR[t] ?? "#9aa4c4"}">${esc(M.statusNames?.[t.replace(" ", "_")] ?? t)}${since ? " · " + esc(since) : ""}</span>`;
+const goto = (id) => `href="#${esc(toAddress(index, startView(), id))}" data-goto="${esc(id)}"`;
+const nameWithCodes = (id) => { const n = byId.get(id), name = plainName(n); return n.exams.length && !n.exams.includes(name) ? `${name} (${n.exams.join(", ")})` : name; };
+const certLink = (id) => `<a ${goto(id)}>${esc(nameWithCodes(id)).replace(/\b[A-Z]{2}-\d{3}\b/g, `<span class="nb">$&</span>`)}</a>`;
+const examChip = (code) => { const id = nodeOfExam.get(code); return id && id !== state.sel ? `<a class="nb" ${goto(id)}>${esc(code)}</a>` : `<span class="nb">${esc(code)}</span>`; };
+/** A text with every exam it names as the way to its details, unless they are the ones that are open. */
+const rich = (text) => esc(text).replace(/\b[A-Z]{2}-\d{3}\b/g, examChip);
+const fmtDate = (d) => d ? esc(String(d).slice(0, 10)) : "";
+const linesOf = new Map(M.nodes.map((n) => [n.id, []]));
+for (const e of M.edges) { linesOf.get(e.from)?.push(e); linesOf.get(e.to)?.push(e); }
+
+/** An exam in one line: its name, its status and the hub's page with its study materials, which has everything else. */
+function examLine(code, n, more = "") {
+  const { name, status, href, archived } = M.exams[code] ?? {};
+  return `<li><b>${esc(code)}</b>${name && name !== plainName(n) ? `<span>${esc(name)}</span>` : ""}${status ? statusTag(status.text) : ""}${href ? link(href, archived ? "Archived study materials" : "Study materials") : ""}${more}</li>`;
+}
+/** What to know before reading on: retirement, replacement, beta, a new study guide, and a place of its own in the area. */
+function notesOf(n, around) {
+  const out = [], note = (kind, html) => out.push(`<p class="d-note ${kind}">${html}</p>`), day = n.retirementDate ?? n.schedule?.date;
+  const by = andList(around.filter((e) => e.type === "replace" && e.from === n.id).map((e) => certLink(e.to))), instead = by ? ` Replaced by ${by}.` : "";
+  if (n.retired) note("retired", `Retired${day ? ` on ${longDate(day)}` : ""}.${instead}`);
+  else if (n.schedule) note("retiring", `${n.schedule.over ? "Retired" : "Retires"} on ${longDate(day)}.${instead}`);
+  for (const { kind, code, text, href } of n.badges ?? []) {
+    const { start, announcement = "" } = M.exams[code]?.beta ?? {}, exam = n.exams.length > 1 ? `${esc(code)}: ` : "";
+    if (kind === "beta") note(kind, `${exam}${esc(text)}.${start ? ` The beta began on ${longDate(start)}.` : ""}${announcement.startsWith("https:") ? ` ${link(announcement, "Microsoft's announcement")}` : ""}`);
+    if (kind === "change") note(kind, `${exam}${esc(text)}. ${link(href, "See the changes")}`);
+  }
+  if (n.note) note("", `<b>How to earn it.</b> ${rich(n.note)}`);
+  return out.join("");
+}
+/** The long description (descriptions.json), laid out to be read, or the short sentence of the tile where there is none. */
+function textOf(n) {
+  const { about, audience, intro, parts, more } = readable(n.description || n.about || ""), roles = n.roles ?? [];
+  const list = (texts) => texts.map((text) => `<p>${rich(text)}</p>`).join("");
+  let h = about.map((text, i) => `<p${i ? "" : ` class="d-lead"`}>${rich(text)}</p>`).join("");
+  if (n.core) h += `<p class="d-note core"><b>Core of the area.</b> ${rich(n.core.text)}</p>`;
+  if (n.cross) h += `<p class="d-note cross"><b>Useful for almost every exam.</b> ${rich(n.cross.text)}</p>`;
+  h += (audience.length ? `<h3>Who it is for</h3>${list(audience)}` : "") + (roles.length ? `<p class="muted">Job ${roles.length > 1 ? "roles" : "role"} on Microsoft Learn: ${esc(roles.join(", "))}</p>` : "");
+  if (parts.length) h += `<h3>What it covers</h3>${list(intro ? [intro] : [])}`;
+  for (const { name, weight, note, text, groups } of parts) {
+    const [least, most = least] = (weight.match(/\d+/g) ?? [0]).map(Number);
+    h += `<h4>${esc(name)}</h4><div class="d-weight" style="--w:${(least + most) / 2}%"><i></i>${esc([weight && `${weight} of the exam`, note].filter(Boolean).join(", "))}</div>`;
+    h += groups ? `<ul class="d-list">${groups.map((group) => `<li>${group.name && `<b>${esc(group.name)}</b>`}${rich(group.detail)}</li>`).join("")}</ul>` : `<p>${rich(text)}</p>`;
+  }
+  if (more.length) h += `<h3>Good to know</h3>${list(more)}`;
+  return h;
+}
+/** A line from the side of one of its ends: the certification at the other end and why the two are connected. */
+function relation({ id, edge, level, fwd = true }, named = false) {
+  const interest = interestOf(edge, fwd), advice = adviceLine(edge, fwd).replace(` ${EXPERT_RULE}`, ""), status = nodeStatus(byId.get(id)).filter((s) => s !== "NEW").map((s) => ` ${statusTag(s)}`).join("");
+  const facts = [named && level && levelName(edge, level), interest && `Interest: ${interest}`, edge.mutual && "Works both ways", (edge.levelSeed || edge.unreviewed) && "Not checked yet"].filter(Boolean);
+  const heading = named ? "h4" : "h5"; // the next steps stand under the headings of their levels
+  return `<div class="d-rel"><${heading}>${certLink(id)}${status}</${heading}>${facts.length ? `<p class="d-say">${esc(facts.join(" · "))}</p>` : ""}${edge.context ? `<p>${rich(edge.context)}</p>` : ""}${advice ? `<p class="${edge.retiring && fwd ? "ending" : "first"}">${rich(advice)}</p>` : ""}</div>`;
+}
+const byLevel = (a, b) => a.level - b.level || (a.edge.rank ?? 999) - (b.edge.rank ?? 999);
+function renderNode(n) {
+  const around = linesOf.get(n.id), of = (...types) => around.filter((e) => types.includes(e.type)), part = (title, html) => `<h3>${title}</h3>${html}`;
+  const other = (e) => (e.from === n.id ? e.to : e.from), codes = [...n.exams, ...n.earlierExams];
+  const learn = n.learnUrl ? link(n.learnUrl, "Microsoft Learn") : "", single = n.exams.length === 1;
+  let h = `<h2>${esc(plainName(n))}</h2><p class="d-kind">${esc(areaOf(n))} · ${esc(typeName(n))}</p><ul class="d-exams">${n.exams.map((code) => examLine(code, n, single ? learn : "")).join("")}${learn && !single ? `<li>${learn}</li>` : ""}</ul>`;
+  h += notesOf(n, around);
+  const before = of("replace").filter((e) => e.to === n.id).map((e) => certLink(e.from)), earlier = n.earlierExams.map((code) => link(M.exams[code]?.href, code));
+  if (before.length || earlier.length) h += `<p class="muted">${[before.length && `Replaces ${andList(before)}.`, earlier.length && `Earlier ${earlier.length > 1 ? "exams" : "exam"}: ${andList(earlier)}.`].filter(Boolean).join(" ")}</p>`;
+  h += `<div id="detailTools"></div>` + textOf(n);
+
+  const needs = n.prereqList ?? [], toward = n.qualifiesToward.filter((slug) => byId.has(slug)).map((slug) => certLink(slug));
+  const none = withoutPrerequisites(n), needed = needs.length ? `<p>${esc(n.prereqRule)}</p><ul class="d-short">${needs.map((p) => `<li>${byId.has(p.slug) ? certLink(p.slug) : `${esc(p.name)} (${p.codes.map(examChip).join(", ")})`}</li>`).join("")}</ul>${n.row === "expert" ? `<p class="muted">${esc(EXPERT_RULE)}</p>` : ""}` : none && `<p>${none}</p>`;
+  if (needed || toward.length) h += part("Prerequisites", needed + (toward.length ? `<p>It counts toward ${andList(toward)}.</p>` : ""));
+
+  const steps = of("next", "later").filter((e) => e.from === n.id || e.mutual).map((e) => { const fwd = e.from === n.id; return { id: other(e), edge: e, fwd, level: fwd ? e.level : (e.reverseLevel ?? e.level) }; }).sort(byLevel);
+  h += part("Next steps", [1, 2, 3, 4, 5].map((level) => { const some = steps.filter((step) => step.level === level); return some.length ? `<h4 class="d-level">${esc(M.levels[level].name)} <small>${esc(M.levels[level].short)}</small></h4>${some.map((step) => relation(step)).join("")}` : ""; }).join("") || `<p>${n.retired ? "None: it is retired." : "None: nothing usually comes after it."}</p>`);
+  const from = of("next", "later").filter((e) => e.to === n.id && !e.mutual).map((e) => ({ id: e.from, edge: e, level: e.level })).sort(byLevel);
+  if (from.length) h += part("Comes after", from.map((step) => relation(step, true)).join(""));
+
+  const shared = of("topic").sort((a, b) => b.weight - a.weight);
+  if (shared.length) h += part("Shared study material", `<p>The Study Guide Courses of these certifications pick some of the same Microsoft Learn pages.</p><ul class="d-short">${shared.map((e) => `<li>${certLink(other(e))} <span class="muted">${number(e.weight, "page")} in common</span></li>`).join("")}</ul>`);
+
+  const { products = [], technologies = [] } = n.productPills ?? {}, pills = (list, look) => `<div class="tags">${list.map((p) => `<span class="tag ${look}">${esc(p.name)}${p.n > 1 ? ` <span class="cnt">${p.n}</span>` : ""}</span>`).join("")}</div>`;
+  if (products.length || technologies.length) h += part("Products and technologies", `<p>What the study guide names, and how often where it is more than once.</p>${products.length ? pills(products, "prod") : ""}${technologies.length ? pills(technologies, "tech") : ""}`);
+  if (n.partner?.length) h += part("Partner designations", `<p>It counts toward these designations of the Microsoft AI Cloud Partner Program.</p><ul class="d-short">${n.partner.map((p) => `<li>${esc(p.designation)}${p.required ? ` <span class="muted">required</span>` : ""}</li>`).join("")}</ul>`);
+  if (filters.full) h += part("Everything on the hub", `<p class="muted">${esc([typeName(n), ...(n.levels ?? []), ...(n.products ?? [])].join(" · "))}</p>${codes.map(renderExamFull).join("")}`);
+  return h + `<nav class="d-walk" id="detailWalk" aria-label="Read on"></nav>`;
+}
+function renderExamFull(code) {
+  const e = M.exams[code]; if (!e) return `<div class="muted">No hub page for ${esc(code)}.</div>`;
+  const bits = [];
+  const f = e.flags ?? {};
+  const have = [["Study guide", f.studyGuide], ["Changes page", f.changesCard], ["Study Guide Course", f.courseCard || e.course?.page], ["Exam labs", f.examLabs], ["Practice assessment", f.practiceAssessment], ["MeasureUp", f.measureUp], ["YouTube course", f.youtubeCourse || e.playlist], ["Instructor-led", f.instructorLed]];
+  const resTags = have.map(([n, ok]) => `<span class="tag" style="${ok ? "color:#86efac" : "opacity:.45"}">${ok ? "✓" : "✗"} ${n}</span>`).join("");
+  let h = `<details><summary><span class="code">${esc(code)}</span> ${esc(e.name ?? "")}${e.status ? " " + statusTag(e.status.text, e.status.since) : ""}</summary><div>`;
+  h += `<div class="tags">${e.href ? link(e.href, "Hub page") : ""}${e.href ? " · " : ""}${e.flags?.changesCard ? link(`/certs/changelog/${code.toLowerCase()}/`, "Study Guide Changes") + " · " : ""}${e.course?.page ? link(`/certs/courses/${code.toLowerCase()}/`, "Study Guide Course") + " · " : ""}${e.lab ? link(`/certs/labs/${e.area}/${code.toLowerCase()}/`, "Labs page") : ""}</div>`;
+  if (e.description) h += `<p class="muted">${esc(e.description)}</p>`;
+  h += `<div class="tags">${resTags}</div>`;
+  if (e.retirement) h += `<p>${statusTag(e.status?.text === "RETIRED" ? "RETIRED" : "RETIRING")} Retirement: <b>${fmtDate(e.retirement.date)}</b>${e.retirement.replacement ? `, replaced by ${examChip(e.retirement.replacement)}` : ""}</p>`;
+  if (e.replacement) h += `<p>Replaced by ${examChip(e.replacement)}.</p>`;
+  if (e.replaces?.length) h += `<p>Replaces ${e.replaces.map(examChip).join(", ")}.</p>`;
+  if (e.beta) h += `<p>${statusTag("BETA")} Beta started <b>${fmtDate(e.beta.start)}</b>${e.beta.flaggedGA ? " · Learn now lists it as generally available" : ""}${e.beta.announcement && e.beta.announcement !== "pending" && e.beta.announcement !== "unannounced" ? ` · ${link(e.beta.announcement, "announcement")}` : e.beta.announcement ? ` · announcement: ${esc(e.beta.announcement)}` : ""}</p>`;
+  if (e.learn) h += `<p class="muted">On Microsoft Learn since ${fmtDate(e.learn.firstSeen)}, last seen ${fmtDate(e.learn.lastSeen)}${e.learn.products?.length ? ` · ${esc(e.learn.products.join(", "))}` : ""}</p>`;
+  if (e.learnCourse) h += `<p>Learn course: ${link(e.learnCourse.url, `${e.learnCourse.number}: ${e.learnCourse.title}`)}</p>`;
+  if (e.announcements?.length) h += `<p>${e.announcements.map((a, i, all) => link(a, `Microsoft's announcement${all.length > 1 ? ` ${i + 1}` : ""}`)).join(", ")}</p>`;
+  if (e.missing?.length) h += `<p class="muted">The hub page has no card for: ${e.missing.map(esc).join(", ")}.</p>`;
+  if (e.guide) {
+    h += `<details><summary>Study guide · ${e.guide.asOf ? `as of ${esc(e.guide.asOf)}` : "no date stated"} · ${e.guide.versions.length} version${e.guide.versions.length === 1 ? "" : "s"} recorded${e.guide.learn?.lastChanged ? " · changed on Learn " + esc(e.guide.learn.lastChanged) : ""}</summary><div>`;
+    if (e.guide.audience?.length) h += e.guide.audience.map((l) => `<p class="muted">${esc(l)}</p>`).join("");
+    if (e.guide.skills?.length) h += `<b>Skills at a glance</b><ul class="tight">${e.guide.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
+    h += `<div class="muted">Versions: ${e.guide.versions.map((v) => `v${v.n} (${esc(v.asOf ?? "no date")}${v.mistake ? ", an older guide that Microsoft's page showed for a while" : ""})`).join(", ")}</div></div></details>`;
+  }
+  if (e.course) {
+    h += `<details><summary>Study Guide Course · ${e.course.picks} picked pages${e.course.upcoming ? " · an upcoming version is prepared" : ""}</summary><div><ul class="tight">${e.course.domains.map((d) => `<li>${esc(d.title)}${d.weight ? ` <span class="muted">(${d.weight.min}–${d.weight.max}%)</span>` : ""}</li>`).join("")}</ul><div class="muted">${e.course.guideAsOf ? `Guide as of ${esc(e.course.guideAsOf)}` : "Its guide states no date"}</div></div></details>`;
+  }
+  if (e.lab) h += `<details><summary>Labs · ${e.lab.tabs.map((t) => `${esc(t.label)} ${t.count}`).join(" · ")}</summary><div>${e.lab.appliedSkills.length ? `<b>Applied Skills</b><ul class="tight">${e.lab.appliedSkills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : '<span class="muted">No Applied Skills linked.</span>'}</div></details>`;
+  if (e.measureUp?.length) h += `<details><summary>MeasureUp · ${e.measureUp.length} product${e.measureUp.length === 1 ? "" : "s"}</summary><div><ul class="tight">${e.measureUp.map((p) => `<li>${link(p.url, p.name)}</li>`).join("")}</ul></div></details>`;
+  if (e.playlist || e.savillVideos?.length) h += `<details><summary>Videos</summary><div>${e.playlist ? `<p>${link(e.playlist, "Microsoft Learn YouTube course playlist")}</p>` : ""}<ul class="tight">${(e.savillVideos ?? []).map((v) => `<li>${link(v.url, v.title)} <span class="muted">${esc(v.published ?? "")}</span></li>`).join("")}</ul></div></details>`;
+  if (e.resources?.length) h += `<details><summary>All resource cards on the hub page · ${e.resources.reduce((s, t) => s + t.cards.length, 0)}</summary><div>${e.resources.map((t) => `<b>${esc(t.label)}</b><ul class="tight">${t.cards.map((c) => `<li>${link(c.href, c.title)}</li>`).join("")}</ul>`).join("")}</div></details>`;
+  return h + "</div></details>";
+}
+// ── the two windows over the diagram: the help, and the message at the start ──────────────────
+const help = $("#help"), welcome = $("#welcome");
+for (const win of [help, welcome]) {
+  for (const button of win.querySelectorAll(".x, .btn")) button.onclick = () => win.close();
+  let beside = false; // a click next to the window closes it, but not one that began inside, such as while marking text
+  win.addEventListener("pointerdown", (ev) => { beside = ev.target === win; });
+  win.addEventListener("click", (ev) => { if (beside && ev.target === win) win.close(); });
+}
+function openWindow(win) {
+  win.showModal();
+  const text = $(".w-text", win); text.scrollTop = 0;
+  if (text.scrollHeight > text.clientHeight) text.tabIndex = 0; else text.removeAttribute("tabindex"); // the keyboard can scroll it
+}
+$("#helpBtn").onclick = () => openWindow(help);
+// The message (welcome.html) opens every time, until the visitor has had enough of it. A new text opens again.
+const message = [...welcome.textContent.replace(/\s+/g, " ")].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) | 0, 7).toString(36);
+$("#welcomeSkip").onchange = (ev) => keep("welcome", ev.target.checked ? message : "");
+
+// ── the keyboard ──────────────────────────────────────────────────────────────────────────────
+addEventListener("keydown", (ev) => {
+  if (help.open || welcome.open || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  const at = document.activeElement, typing = at?.matches('input:not([type="checkbox"]), select, textarea');
+  if (ev.key === "Escape") { // one thing at a time
+    if (unpin()) return;
+    if (at === q && q.value) { ev.preventDefault(); q.value = state.q = ""; current = -1; search(); return refresh(); }
+    if (filterSide.contains(at)) { ev.preventDefault(); return openFilters(false); }
+    if (state.sel) select(null);
+    return;
+  }
+  if (typing) return;
+  const on = { "/": () => q.focus(), f: () => openFilters(!isOpen(filterSide), { byKey: true }), "?": () => openWindow(help), 0: fit, "+": () => zoomMiddle(1.3), "=": () => zoomMiddle(1.3), "-": () => zoomMiddle(1 / 1.3), ArrowLeft: () => pan(80, 0), ArrowRight: () => pan(-80, 0), ArrowUp: () => pan(0, 80), ArrowDown: () => pan(0, -80) }[ev.key.length > 1 ? ev.key : ev.key.toLowerCase()];
+  if (!on || (ev.key.startsWith("Arrow") && (at?.closest(".side") || at?.type === "radio"))) return;
+  ev.preventDefault(); on();
+});
+// A tile that gets the focus from the keyboard comes into view with its lines. (The listeners sit on the HTML element
+// around the drawing: Chrome stops the Tab key at an SVG element that listens for the focus.)
+stage.addEventListener("focusin", (ev) => { const id = ev.target.closest(".node")?.dataset.id; if (!id || !ev.target.matches(":focus-visible")) return; state.hover = id; refresh(); reveal(id); });
+stage.addEventListener("focusout", (ev) => { if (ev.target.closest(".node")) { state.hover = null; refresh(); } });
+
+// ── the start ─────────────────────────────────────────────────────────────────────────────────
+$("#built").textContent = `Data of ${longDate(M.generatedAt.slice(0, 10))}`;
+if (kept("filters") === "open" && innerWidth >= ROOMY) setSide(filterSide, true);
+readAddress({ start: true });
+if (isOpen(filterSide)) drawFilters();
+onSize();
+const sizes = new ResizeObserver(onSize); sizes.observe(bar); sizes.observe(foot);
+addEventListener("resize", onSize);
+addEventListener("popstate", () => {
+  keepPlace();
+  here = history.state?.step;
+  help.close(); welcome.close(); // the message may link to a view
+  readAddress();
+});
+if (kept("welcome") !== message) openWindow(welcome);
+})();
+</script>
+</body>
+</html>

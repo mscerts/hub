@@ -30,10 +30,20 @@ import {
 } from "../../src/utils/measureup-bundles.mjs";
 import { retirementNotice } from "../../src/utils/retirement-notice.mjs";
 import { searchNames } from "../../src/utils/search-names.mjs";
+import {
+  describeExam,
+  readRoadmap,
+  roadmapOutline,
+} from "../../src/utils/cert-roadmap.mjs";
+import { loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
+import { certNextSteps, posterColumn } from "../../src/utils/cert-poster.mjs";
+import { examNextSteps } from "../../src/utils/cert-relations.mjs";
+import { certPosterOverlay } from "../../src/data_files/cert-poster-overlay.mjs";
 import type {
   BlogPost,
   ContentBundle,
   DocPage,
+  MapCertification,
   ResourceLink,
 } from "../src/types.ts";
 
@@ -266,6 +276,11 @@ export function expandRetirementBanner(
   );
 }
 
+/** The name of a badge of the site: "AT RISK" -> "At risk". */
+function statusName(badge: string): string | undefined {
+  return (examStatusNames as Record<string, string>)[badge.replace(" ", "_")];
+}
+
 /**
  * The title and the description of a <Dropdown> are attributes, which the clean-up below removes with the tag:
  * keep them as a heading and a paragraph above the text of the dropdown.
@@ -308,9 +323,7 @@ export function examLifecycle(
   const badge = Object.values(statuses).find((exams) => exams[examCode])?.[
     examCode
   ];
-  const status =
-    badge &&
-    (examStatusNames as Record<string, string>)[badge.text.replace(" ", "_")];
+  const status = badge && statusName(badge.text);
   const retirement = retiringExams.find((exam) => exam.code === examCode);
   return {
     ...(status ? { status } : {}),
@@ -382,6 +395,37 @@ function examCodeOfSlug(slug: string): string | undefined {
     ?.toUpperCase();
 }
 
+/**
+ * What the roadmap's list says in place of what comes after each exam. Written out for every exam it would be two
+ * thirds of an answer of 75,000 tokens, and a tool of this server answers it for one certification at a time.
+ */
+export const WHAT_COMES_AFTER =
+  "msfthub_get_certification_path answers this for one certification at a time: pass its exam code, and it lists what comes next, the most recommended first, with the reasons and what to take first.";
+
+/** The certification roadmap component is a decision tree in a data file: the body gets it as a nested list. */
+export function expandCertRoadmap(src: string): string {
+  if (!/<CertRoadmap\b[^>]*\/>/.test(src)) return src;
+  type Item = { text: string; href?: string; children?: Item[] };
+  const lines = (items: Item[], depth: number): string[] =>
+    items.flatMap((item) => [
+      `${"  ".repeat(depth)}- ${item.href ? `[${item.text}](${item.href})` : item.text}`,
+      ...lines(item.children ?? [], depth + 1),
+    ]);
+  const roadmap = readRoadmap(REPO_ROOT);
+  return src.replace(/<CertRoadmap\b([^>]*)\/>/g, (_tag, attrs: string) =>
+    lines(
+      roadmapOutline(
+        roadmap,
+        (code: string) => describeExam(code, REPO_ROOT),
+        /(?:^|\s)start="([^"]*)"/.exec(attrs)?.[1] ?? roadmap.start,
+        REPO_ROOT,
+        WHAT_COMES_AFTER,
+      ),
+      0,
+    ).join("\n"),
+  );
+}
+
 export function extractLinks(
   rawSrc: string,
   todayIso = new Date().toISOString().slice(0, 10),
@@ -418,13 +462,15 @@ export function cleanDocBody(
   examCode?: string,
 ): string {
   return (
-    expandDropdown(
-      expandRetirementBanner(
-        expandMeasureUpCard(
-          unwrapActiveCourseVersion(stripComments(rawSrc), todayIso),
-          examCode,
+    expandCertRoadmap(
+      expandDropdown(
+        expandRetirementBanner(
+          expandMeasureUpCard(
+            unwrapActiveCourseVersion(stripComments(rawSrc), todayIso),
+            examCode,
+          ),
+          todayIso,
         ),
-        todayIso,
       ),
     )
       // Imports are MDX implementation detail, not useful content.
@@ -570,6 +616,78 @@ export function buildBlog(): BlogPost[] {
   });
 }
 
+// ─── Certification Poster ───────────────────────────────────────────────────────
+
+/**
+ * The certifications of the Certification Poster page (src/utils/cert-poster.mjs), with their prerequisites,
+ * what they count toward and the Certification Roadmap's next steps (certNextSteps), so an assistant
+ * can answer "what does this need, and what comes after it?" the way the poster does.
+ */
+export function buildCertifications(root = REPO_ROOT): MapCertification[] {
+  const { certifications } = loadCertPoster(root);
+  const relations = JSON.parse(
+    fs.readFileSync(
+      path.join(root, "src/data_files/cert-relations.json"),
+      "utf8",
+    ),
+  );
+  const next = certNextSteps(
+    certifications,
+    examNextSteps(relations, certifications),
+  );
+  const site = (href: string) =>
+    href.startsWith("/") ? `https://msfthub.com${href}` : href;
+  return certifications.map((cert) => ({
+    slug: cert.slug,
+    title: cert.title,
+    name: cert.name,
+    area: cert.area,
+    column: posterColumn(cert, certPosterOverlay),
+    tier: cert.tier,
+    retired: Boolean(cert.retired),
+    ...(cert.learnUrl ? { learnUrl: cert.learnUrl } : {}),
+    roles: cert.roles ?? [],
+    exams: cert.exams.map((exam) => ({
+      code: exam.code,
+      name: exam.name,
+      url: site(exam.href),
+      // the names of examLifecycle, so that every tool says the same about an exam
+      ...(exam.status ? { status: statusName(exam.status) } : {}),
+      ...(exam.retirementDate ? { retirementDate: exam.retirementDate } : {}),
+      ...(exam.replacementCode ? { replacedBy: exam.replacementCode } : {}),
+    })),
+    prerequisites: [
+      ...new Set(
+        cert.prerequisiteCertifications?.length
+          ? cert.prerequisiteCertifications
+          : cert.prerequisites.flatMap((item) => item.certifications),
+      ),
+    ],
+    prerequisitesAll: Boolean(cert.prerequisiteCertifications?.length),
+    qualifiesToward: cert.qualifiesToward ?? [],
+    replacedBy: cert.replacedBy ?? [],
+    partnerDesignations: cert.partner ?? [],
+    nextSteps: (next[cert.slug] ?? []).map((group) => ({
+      label: group.label,
+      ...(group.level ? { level: group.level } : {}),
+      ...(group.summary ? { summary: group.summary } : {}),
+      certifications: group.slugs,
+      ...(group.notes ? { notes: group.notes } : {}),
+      ...(group.interests ? { interests: group.interests } : {}),
+      ...(group.firsts
+        ? {
+            takeFirst: Object.fromEntries(
+              Object.entries(group.firsts).map(([slug, first]) => [
+                slug,
+                first.text,
+              ]),
+            ),
+          }
+        : {}),
+    })),
+  }));
+}
+
 // ─── Main ────────────────────────────────────────────────────────────────────
 
 if (
@@ -579,6 +697,7 @@ if (
   const bundle: ContentBundle = {
     docs: buildDocs(),
     blog: buildBlog(),
+    certifications: buildCertifications(),
     generatedAt: new Date().toISOString(),
     contentTrust: "untrusted",
   };
@@ -592,6 +711,6 @@ if (
 
   console.log(`✓ content-bundle.json written (${sizeKb} KB)`);
   console.log(
-    `  ${docCount} docs | ${blogCount} blog posts | ${totalLinks} total links`,
+    `  ${docCount} docs | ${blogCount} blog posts | ${totalLinks} total links | ${bundle.certifications?.length ?? 0} certifications`,
   );
 }

@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import test, { after } from "node:test";
+import { after } from "node:test";
 import { pathToFileURL } from "node:url";
 import {
   DEFAULT_IDLE_WAIT_MINUTES,
@@ -53,6 +53,10 @@ import {
   syncWaitPlan,
   toFindings,
 } from "../../scripts/learn-url-check.mjs";
+import { concurrentTests } from "./helpers/concurrent-tests.mjs";
+
+// Independent end-to-end tests, run side by side (see the helper).
+const { test, register } = concurrentTests("Learn URL check");
 
 // stand-in for learnsync's canonicalPath (the real one is covered in learnsync)
 const canonical = (raw) => {
@@ -127,6 +131,8 @@ test("every tracker a script writes is skipped by the repo scan, the hand-edited
     "watched-sources",
     "watched-channels",
     "lab-repos-ignore",
+    "cert-roadmap",
+    "cert-relations",
   ]);
   const named = new Set();
   const scriptsDir = resolve(import.meta.dirname, "../../scripts");
@@ -4218,3 +4224,5 @@ test("--publish with no plan says so and publishes nothing; a plan of another ve
   assert.match(wrong.error, /has version 99, this script reads version 1/);
   assert.deepEqual(wrong.ghCommands, []);
 });
+
+register();

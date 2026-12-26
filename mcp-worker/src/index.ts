@@ -8,6 +8,7 @@ import {
   RequestBodyTooLargeError,
 } from "./security.ts";
 import { examTools } from "./tools/exams.ts";
+import { certificationTools } from "./tools/certifications.ts";
 import {
   voucherTools,
   guideTools,
@@ -22,7 +23,9 @@ import type { ContentBundle } from "./types.ts";
 import BUNDLE from "../content-bundle.json";
 
 if (BUNDLE.contentTrust !== "untrusted") {
-  throw new Error("Content bundle is missing its untrusted-data classification");
+  throw new Error(
+    "Content bundle is missing its untrusted-data classification",
+  );
 }
 const bundle = BUNDLE as ContentBundle;
 
@@ -34,6 +37,7 @@ const tools: RegisteredTool[] = [
   ...labTools(bundle),
   ...courseTools(bundle),
   ...blogTools(bundle),
+  ...certificationTools(bundle),
 ];
 
 const KNOWN_RPC_METHODS = new Set([
@@ -75,7 +79,7 @@ app.get("/", (c) =>
       mcp: "/mcp",
     },
     note: "Configure MCP clients to use the /mcp endpoint.",
-  })
+  }),
 );
 
 // ── Health check ─────────────────────────────────────────────────────────────
@@ -247,8 +251,7 @@ app.post("/mcp", async (c) => {
       typeof (params as Record<string, unknown>)["name"] === "string" &&
       tools.some(
         (tool) =>
-          tool.definition.name ===
-          (params as Record<string, unknown>)["name"],
+          tool.definition.name === (params as Record<string, unknown>)["name"],
       )
     ) {
       toolName = (params as Record<string, unknown>)["name"] as string;
@@ -264,7 +267,8 @@ app.post("/mcp", async (c) => {
             rpcMethod: context.method,
             ...(context.toolName ? { toolName: context.toolName } : {}),
             errorName: error instanceof Error ? error.name : "UnknownError",
-            errorMessage: error instanceof Error ? error.message : String(error),
+            errorMessage:
+              error instanceof Error ? error.message : String(error),
           });
         },
       }),

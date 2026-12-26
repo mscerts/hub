@@ -15,10 +15,14 @@ const encodedTitle = encodeURIComponent(
   Astro.props.title ?? "Microsoft Certification Hub",
 );
 // A course page can hold two versions of the course while a study guide change is upcoming (docs/course-next.md);
-// its Markdown copy is the course in force, so that is what an assistant is pointed at.
-const promptUrl = currentPath.startsWith("/certs/courses/")
-  ? new URL(`${currentPath}.md`, Astro.url).href
-  : currentUrl;
+// its Markdown copy is the course in force, so that is what an assistant is pointed at. The copies of the roadmap and
+// the poster say as text what their pages draw.
+const promptUrl =
+  currentPath.startsWith("/certs/courses/") ||
+  currentPath === "/certs/guide/roadmap" ||
+  currentPath === "/certs/guide/certification-poster"
+    ? new URL(`${currentPath}.md`, Astro.url).href
+    : currentUrl;
 const prompt = encodeURIComponent(`Help me understand this page: ${promptUrl}`);
 
 const aiActions: Action[] = [
@@ -122,7 +126,7 @@ const shareActions: Action[] = [
     type="button"
     data-bookmark-page-btn
     aria-pressed="false"
-    class="inline-flex h-8 items-center gap-x-1.5 rounded-md border border-gray-700 bg-gray-800 px-3 text-xs font-semibold text-gray-100 transition hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 aria-pressed:border-blue-500 aria-pressed:bg-blue-950 aria-pressed:text-blue-200"
+    class="inline-flex h-9 items-center gap-x-1.5 rounded-md border border-gray-700 bg-gray-800 px-3 text-xs font-semibold text-gray-100 transition hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 aria-pressed:border-blue-500 aria-pressed:bg-blue-950 aria-pressed:text-blue-200 md:h-8"
   >
     <Icon name="ph:bookmark-simple-fill" class="size-3.5" aria-hidden="true" />
     <span data-bookmark-page-label>Save</span>

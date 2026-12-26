@@ -58,6 +58,12 @@ test("exam titles lead with the code and Discord only links existing resources",
   );
 });
 
+test("the pages that are no docs entry have their card too", () => {
+  const cards = catalog([]);
+  for (const path of ["/", "/certs/", "/news/", "/certs/mega-diagram/"])
+    assert.ok(cards.get(path)?.links.length, path);
+});
+
 test("product icons distinguish platforms and related pages", () => {
   const docs = [
     "security/sc-200",

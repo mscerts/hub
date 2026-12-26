@@ -19,7 +19,7 @@ const LIFECYCLE_HELP =
   "At risk, Retiring or Retired; an exam without it is generally available. " +
   "'retirementDate' and 'replacedBy' come with an exam that retires or has retired. ";
 
-const LIST_HELP =
+export const LIST_HELP =
   LIFECYCLE_HELP +
   "'skillsChangeOn' is the day from which an exam measures other skills; msfthub_get_exam says what changes.";
 

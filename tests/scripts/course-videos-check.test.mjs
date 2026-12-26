@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import test, { after } from "node:test";
+import { after } from "node:test";
 import {
   akamsCode,
   cardCovers,
@@ -44,6 +44,10 @@ import {
   makeScratchRemote,
   runBash,
 } from "./helpers/git-remote.mjs";
+import { concurrentTests } from "./helpers/concurrent-tests.mjs";
+
+// Independent end-to-end tests, run side by side (see the helper).
+const { test, register } = concurrentTests("course videos monitor");
 
 const root = resolve(import.meta.dirname, "../..");
 const script = join(root, "scripts/course-videos-check.mjs");
@@ -1714,3 +1718,5 @@ test(
     assert.ok(!(await remote.files()).includes("stray.txt"));
   },
 );
+
+register();

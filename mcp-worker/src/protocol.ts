@@ -129,6 +129,9 @@ function validateToolArguments(
     if (schema["type"] === "string" && typeof value !== "string") {
       return `Argument '${name}' must be a string`;
     }
+    if (schema["type"] === "boolean" && typeof value !== "boolean") {
+      return `Argument '${name}' must be true or false`;
+    }
 
     const allowed = schema["enum"];
     if (

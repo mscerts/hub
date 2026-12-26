@@ -144,7 +144,8 @@ export function checkContentLink({
 
 export function expectedPrepareTier(code, examName) {
   // The Microsoft Office Specialist exams are business-user certifications ("Role: Business User" on Learn).
-  if (["AB-730", "AB-731", "GH-700"].includes(code) || code.startsWith("MO-"))
+  // GH-700 is not one: like every GitHub role-based exam it is Specialty on the poster, so Role-based.
+  if (["AB-730", "AB-731"].includes(code) || code.startsWith("MO-"))
     return "business";
   if (
     examName.includes("Fundamentals") ||
