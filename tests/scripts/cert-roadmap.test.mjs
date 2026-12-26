@@ -610,6 +610,42 @@ test("the short copy of the roadmap leaves out what comes after an exam, and not
   assert.ok(!full.includes(instead));
 });
 
+test("the Markdown copy writes what comes after an exam once and points to it everywhere else", () => {
+  const texts = (items) =>
+    items.flatMap((item) => [item.text, ...texts(item.children ?? [])]);
+  const count = (list) => {
+    const times = new Map();
+    for (const text of list) times.set(text, (times.get(text) ?? 0) + 1);
+    return times;
+  };
+  // a two-way relationship has one text for both ways, so it may stand under both of its exams
+  const steps = count(
+    Object.values(fullRoadmap.nextSteps).flatMap((entry) =>
+      [entry, ...(entry.after ?? [])].flatMap((stage) =>
+        stage.steps.map((step) => step.text),
+      ),
+    ),
+  );
+  const outline = roadmapOutline(fullRoadmap);
+  const copy = count(texts(outline));
+  for (const [text, times] of steps)
+    assert.ok((copy.get(text) ?? 0) <= times, `more than once: ${text}`);
+  const pointers = [...copy.keys()].flatMap(
+    (text) =>
+      /^\(next steps after \S+ are listed under "(.+)"\)$/.exec(text)?.[1] ??
+      [],
+  );
+  assert.ok(pointers.length > 20);
+  for (const title of pointers)
+    assert.ok([...copy.keys()].some((text) => text.startsWith(`${title}: `)));
+  // a branch without the question about held certifications has nothing to point to: the steps stand there
+  const branch = texts(
+    roadmapOutline(fullRoadmap, undefined, "security-focus"),
+  );
+  assert.ok(branch.some((text) => steps.has(text)));
+  assert.ok(!branch.some((text) => text.includes("are listed under")));
+});
+
 test("a roadmap that starts at a later step reaches only its own branch", () => {
   const azure = reachableIds(roadmap, "azure-focus");
   assert.ok(azure.has("azure-focus") && azure.has("r-azure-admin"));

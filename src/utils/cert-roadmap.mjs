@@ -775,7 +775,11 @@ export function roadmapOutline(
       }
       const tab = role === "start" && !after ? nextByCode.get(code) : undefined;
       if (tab) {
-        if (writtenNext.has(code)) {
+        if (heldResults.has(code)) {
+          children.push({
+            text: `(next steps after ${code} are listed under "${heldResults.get(code)}")`,
+          });
+        } else if (writtenNext.has(code)) {
           children.push({
             text: `(next steps after ${code} are listed above)`,
           });
@@ -842,6 +846,15 @@ export function roadmapOutline(
       }
     }
   }
+  // What comes after an exam is written once: under the answer of whoever holds it ("After AZ-104"), when this copy
+  // has that question, otherwise under the first result that recommends the exam.
+  const heldResults = new Map();
+  for (const id of minDepth.keys())
+    if (!roadmap.steps[id].one)
+      for (const { next } of roadmap.steps[id].answers) {
+        const { heldExam, title } = roadmap.results[next] ?? {};
+        if (heldExam) heldResults.set(heldExam, title);
+      }
   const written = new Set();
   // The short route asks the plan's questions again, so it is described rather than written out: what it does
   // and the exam each "I am not sure" leads to.
