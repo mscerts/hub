@@ -108,12 +108,14 @@ test("Microsoft Learn links retain the monochrome Windows icon rather than the h
   );
 });
 
-test("Microsoft's course recording short links show the YouTube icon, other aka.ms links keep their own", () => {
+test("Microsoft's short links to course recordings and exam prep videos show the YouTube icon, other aka.ms links keep their own", () => {
   const host = (href) => iconHostname(new URL(href));
   for (const href of [
     "https://aka.ms/AZ-104onYouTube",
     "https://aka.ms/AI-3016onYouTube/",
     "http://aka.ms/sc-401onyoutube",
+    "https://aka.ms/AB730-ExamPrep",
+    "https://aka.ms/dp700-examprep/",
   ]) {
     assert.equal(host(href), "www.youtube.com", href);
     assert.equal(linkSourceIcon(href), "simple-icons:youtube", href);
@@ -121,6 +123,8 @@ test("Microsoft's course recording short links show the YouTube icon, other aka.
   for (const href of [
     "https://aka.ms/azure-free",
     "https://aka.ms/AZ-104onYouTube/more",
+    "https://aka.ms/AB730-ExamPrep/more",
+    "https://aka.ms/ExamPrep",
     "https://example.com/AZ-104onYouTube",
   ]) {
     assert.equal(host(href), new URL(href).hostname, href);

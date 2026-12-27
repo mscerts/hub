@@ -18,7 +18,8 @@
  * What it does every run (the workflow token is enough, nothing from Learn):
  *   1. Extracts every github.com/<owner>/<repo>, <owner>.github.io/<repo> and
  *      raw.githubusercontent.com/<owner>/<repo> reference from the content pages
- *      (src/content/docs, MDX and HTML comments stripped, line numbers kept).
+ *      (src/content/docs, and src/content/archive with the pages of retired
+ *      exams; MDX and HTML comments stripped, line numbers kept).
  *      Owners that are Microsoft-owned (see MICROSOFT_OWNERS) or the hub's own
  *      organisation get every check below; any other owner is third-party and
  *      is only checked for gone / archived.
@@ -94,6 +95,8 @@
  *
  * Env overrides (defaults shown):
  *   DOCS_DIR             src/content/docs
+ *   ARCHIVE_DIR          src/content/archive  (the archived pages: their links are
+ *                        checked too; exam codes and MIN_REFERENCES come from DOCS_DIR alone)
  *   TRACKER_FILE         src/data_files/lab-repos.json
  *   IGNORE_FILE          src/data_files/lab-repos-ignore.json
  *   RETIRING_EXAMS_FILE  src/data_files/retiring-exams.json (source of replacement exam codes; optional)
@@ -142,8 +145,9 @@ function resolveFromRoot(path) {
   return isAbsolute(path) ? path : join(root, path);
 }
 
-// How paths are written in the issue, whatever DOCS_DIR is.
+// How paths are written in the issue, whatever DOCS_DIR and ARCHIVE_DIR are.
 const DISPLAY_DOCS_DIR = "src/content/docs";
+const DISPLAY_ARCHIVE_DIR = "src/content/archive";
 
 export const ISSUE_TITLE = "Lab repos: linked repositories need attention";
 export const ISSUE_LABEL = "enhancement";
@@ -213,6 +217,7 @@ export function loadConfig(env = process.env, overrides = {}) {
 
   return {
     docsDir: resolveFromRoot(env.DOCS_DIR ?? "src/content/docs"),
+    archiveDir: resolveFromRoot(env.ARCHIVE_DIR ?? "src/content/archive"),
     trackerFile: resolveFromRoot(
       env.TRACKER_FILE ?? "src/data_files/lab-repos.json",
     ),
@@ -481,12 +486,24 @@ export function listContentFiles(dir) {
  * Map<lowercase owner/repo, { key, owner, repo, display, exactCase, ownerClass,
  * vias:Set, locations:[{ file, line, url }] }>. `display` keeps the casing of a
  * github.com link when there is one (the GitHub API ignores case anyway).
+ *
+ * The archived pages of retired exams are read too when `archiveDir` is given:
+ * their labs stay useful, and Microsoft deletes the repositories of retired
+ * courses first. `liveCount` is the number of repositories a live page links, so
+ * that the archive cannot hide an empty scan of the live pages.
  */
-export function extractReferences(docsDir) {
+export function extractReferences(docsDir, archiveDir = "") {
   const refs = new Map();
-  const files = listContentFiles(docsDir);
-  for (const file of files) {
-    const rel = `${DISPLAY_DOCS_DIR}/${relative(docsDir, file).split(sep).join("/")}`;
+  const pagesOf = (dir, shown) =>
+    listContentFiles(dir).map((file) => ({
+      file,
+      rel: `${shown}/${relative(dir, file).split(sep).join("/")}`,
+    }));
+  const files = [
+    ...pagesOf(docsDir, DISPLAY_DOCS_DIR),
+    ...(archiveDir ? pagesOf(archiveDir, DISPLAY_ARCHIVE_DIR) : []),
+  ];
+  for (const { file, rel } of files) {
     const text = stripComments(readFileSync(file, "utf8").replace(/^﻿/, ""));
     for (const { url, line } of extractUrls(text)) {
       const parsed = parseRepoUrl(url);
@@ -516,7 +533,18 @@ export function extractReferences(docsDir) {
       ref.locations.push({ file: rel, line, url });
     }
   }
-  return { refs, fileCount: files.length };
+  return {
+    refs,
+    fileCount: files.length,
+    liveCount: [...refs.values()].filter((ref) => !onlyArchived(ref)).length,
+  };
+}
+
+/** Whether only archived pages of retired exams link the repository. */
+export function onlyArchived(ref) {
+  return ref.locations.every((loc) =>
+    loc.file.startsWith(`${DISPLAY_ARCHIVE_DIR}/`),
+  );
 }
 
 /** The owners found, with their class and number of distinct repositories. */
@@ -1556,6 +1584,18 @@ const TODO_TEXT = {
     "Open the README. If the labs moved or the course retires, switch to the successor before the repository is archived or removed; a retiring exam's page may keep its resources (AGENTS.md).",
 };
 
+// A retired exam gets no newer labs: its page keeps the ones it has as long as
+// they can be read, and then links a copy, if there is one.
+const ARCHIVED_PAGE_TODO =
+  'Only the archived page of a retired exam links it. When a copy of the repository is prepared (`AGENTS.md`, "Lab Pages", and the reasons in `lab-repos-ignore.json` name them), point the cards at the copy. Without one, keep the cards while the labs can still be read (with an ignore entry) and remove them once they cannot.';
+
+function todoCell(kind, ref) {
+  // a new name is only an address to update, whatever the page
+  return ref && kind !== "renamed" && onlyArchived(ref)
+    ? ARCHIVED_PAGE_TODO
+    : TODO_TEXT[kind];
+}
+
 /**
  * The issue body.
  * @param ctx { cfg, today, stats, linkedFindings, newFindings, refs, hubExams,
@@ -1585,7 +1625,7 @@ export function buildReport(ctx) {
   const out = [
     `## Lab repos: ${today}`,
     "",
-    `The daily lab repo check (\`scripts/lab-repos-check.mjs\`) looked at the ${refs.size} GitHub repositories the content pages link ` +
+    `The daily lab repo check (\`scripts/lab-repos-check.mjs\`) looked at the ${refs.size} GitHub repositories the content pages link, the archived pages of retired exams included ` +
       `(${microsoft} Microsoft-owned or hub-owned, checked in full; ${third} third-party, checked for gone and archived only) ` +
       `and at the ${orgCount} public repositories of ${cfg.discoveryOrgs.join(", ")} for new labs of the hub's exams. ` +
       "A repository whose GitHub Pages site still answers HTTP 200 can be archived, renamed or replaced, which no link checker sees. " +
@@ -1617,7 +1657,7 @@ export function buildReport(ctx) {
         group.find((f) => (f.detail?.successors ?? []).length > 0) ?? group[0];
       out.push(
         `| ${repoLink(group[0].repo)} | ${group.map(problemCell).join("<br><br>")} | ${linkedFrom(ref)} | ` +
-          `${successorCell(withSuccessor, refs)} | ${TODO_TEXT[group[0].kind]} |`,
+          `${successorCell(withSuccessor, refs)} | ${todoCell(group[0].kind, ref)} |`,
       );
     }
     if (repoRows.length > MAX_ROWS) {
@@ -1918,10 +1958,13 @@ export async function run(cfg) {
       `No exam page (<area>/<CODE>.mdx) was found under ${cfg.docsDir}; the docs folder probably moved, so no hub exam code is known.`,
     );
   }
-  const { refs, fileCount } = extractReferences(cfg.docsDir);
-  if (refs.size < cfg.minReferences) {
+  const { refs, fileCount, liveCount } = extractReferences(
+    cfg.docsDir,
+    cfg.archiveDir,
+  );
+  if (liveCount < cfg.minReferences) {
     throw new CheckError(
-      `Only ${refs.size} GitHub repositories were found in ${fileCount} content pages under ${DISPLAY_DOCS_DIR} ` +
+      `Only ${liveCount} GitHub repositories were found in the content pages under ${DISPLAY_DOCS_DIR} ` +
         `(at least ${cfg.minReferences} are expected); the folder or the link format probably changed, so nothing was checked.`,
     );
   }

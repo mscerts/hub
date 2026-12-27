@@ -24,11 +24,15 @@ const platforms: [string, string][] = [
 
 /**
  * The host whose icon a link shows. Microsoft's short links to its course
- * recordings (https://aka.ms/AZ-104onYouTube) are YouTube playlists to a reader,
- * so they show the YouTube icon; every other link shows its own host's.
+ * recordings (https://aka.ms/AZ-104onYouTube) and to its exam prep videos
+ * (https://aka.ms/AB730-ExamPrep) are YouTube to a reader, so they show the
+ * YouTube icon; every other link shows its own host's.
  */
 export function iconHostname(url: URL): string {
-  if (url.hostname === "aka.ms" && /onyoutube\/?$/i.test(url.pathname)) {
+  if (
+    url.hostname === "aka.ms" &&
+    /(?:onyoutube|-examprep)\/?$/i.test(url.pathname)
+  ) {
     return "www.youtube.com";
   }
   return url.hostname;

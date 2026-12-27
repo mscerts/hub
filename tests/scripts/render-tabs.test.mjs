@@ -122,6 +122,37 @@ test("outer tab preparation does not relabel or re-ID nested groups", () => {
   assert.match(outer.html, /id="outer-panel-0"/);
 });
 
+test("Microsoft's course recordings, readiness zone and exam prep videos share the Microsoft Learn filter", () => {
+  for (const [title, href, format] of [
+    [
+      "Microsoft Learn AZ-104 Course on YouTube",
+      "https://aka.ms/AZ-104onYouTube",
+      "Course,Video",
+    ],
+    [
+      "Microsoft Learn Exam Readiness Zone",
+      "https://learn.microsoft.com/shows/exam-readiness-zone/x",
+      "Video",
+    ],
+    [
+      "Microsoft Learn Exam Prep Videos",
+      "https://aka.ms/AB730-ExamPrep",
+      "Video",
+    ],
+  ]) {
+    assert.deepEqual(
+      examResource("Videos", title, href),
+      {
+        source: "Microsoft",
+        provider: "Microsoft Learn",
+        format,
+        access: "Free",
+      },
+      title,
+    );
+  }
+});
+
 test("non-panel content is preserved and labels cannot inject HTML", () => {
   const result = renderTabPanels(
     '<!-- note --><p>Before</p><div data-docs-tabs-content data-docs-tab-label="&lt;script&gt;alert(1)&lt;/script&gt;">Body</div>',
