@@ -47,7 +47,7 @@ export function examResource(group, title, href) {
   const source = internal ? "MSFTHub" : official ? "Microsoft" : "Third-party";
   let provider = internal ? "MSFTHub" : (providers.get(host) ?? host);
   if (/Microsoft Ninja/i.test(title)) provider = "Microsoft Ninja";
-  else if (/Microsoft Learn .*on YouTube/i.test(title))
+  else if (/Microsoft Learn (?:.*on YouTube|Exam Prep Videos)/i.test(title))
     provider = "Microsoft Learn";
   else if (/John Savill/i.test(title)) provider = "John Savill";
   else if (host === "aka.ms") provider = "Microsoft";

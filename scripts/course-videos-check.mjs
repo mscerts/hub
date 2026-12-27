@@ -46,6 +46,13 @@
  *      SC-5006), suggests the exam pages it could go on, with the evidence
  *      (scripts/course-placement.mjs, docs/course-placement.md). Another courtesy:
  *      when it fails, the issue is written without it.
+ *   7. Asks aka.ms in the same way for Microsoft's exam prep videos of every exam
+ *      with a hub page: https://aka.ms/<CODE without its hyphen>-ExamPrep, the link
+ *      "Exam <CODE> prep videos" of the exam's Learn page. A new one is reported
+ *      with the card to add, unless the page already has the videos (the same
+ *      link or video, or the older card "Microsoft Learn Exam Readiness Zone").
+ *      They are kept in the baseline under `examPrep`; a baseline without it
+ *      records them silently.
  *
  * Failsafes (extraction_failed, nothing written):
  *   - the catalog is unreachable or malformed, or lists fewer than MIN_CATALOG courses;
@@ -54,6 +61,7 @@
  *     blocking, an HTTP 429 or 5xx is never evidence of a missing recording);
  *   - more than MAX_NEW_PCT of the baseline is new at once, or more than
  *     MAX_GONE_PCT of it stopped resolving at once. FORCE_BASELINE=1 accepts that.
+ * The last three hold for the course videos and for the exam prep videos.
  * The Learn page is a second opinion only: a page that cannot be read or parsed is
  * a warning, and the job summary says how complete the page is.
  *
@@ -86,7 +94,7 @@
  *   TODAY               YYYY-MM-DD (tests)
  *
  * Writes GITHUB_OUTPUT keys: changes_found, baseline_updated, extraction_failed,
- * issue_title, new_courses, hub_findings.
+ * issue_title, new_courses, new_prep_videos, hub_findings.
  */
 
 import {
@@ -132,6 +140,13 @@ const DOCS_PREFIX = "src/content/docs";
 const CONTROL_CODE = "ZZ-0000";
 const CODE_RE = /^[A-Z]{1,4}-\d{3,4}$/;
 const PLAYLIST_ID_RE = /^[A-Za-z0-9_-]{10,64}$/;
+const VIDEO_ID_RE = /^[A-Za-z0-9_-]{11}$/;
+// The cards that hold Microsoft's exam prep videos: today's name and the older one.
+const PREP_TITLE = "Microsoft Learn Exam Prep Videos";
+const PREP_TITLES = new Set([
+  PREP_TITLE,
+  "Microsoft Learn Exam Readiness Zone",
+]);
 const YOUTUBE_HOSTS = new Set([
   "youtube.com",
   "www.youtube.com",
@@ -315,8 +330,57 @@ export function playlistOfUrl(raw) {
   return PLAYLIST_ID_RE.test(list) ? list : "";
 }
 
+/** The video id of a YouTube address (watch, live or youtu.be), or "". */
+export function videoOfUrl(raw) {
+  let url;
+  try {
+    url = new URL(String(raw ?? "").trim());
+  } catch {
+    return "";
+  }
+  const host = url.hostname.toLowerCase();
+  if (!YOUTUBE_HOSTS.has(host)) return "";
+  const id =
+    host === "youtu.be"
+      ? url.pathname.slice(1)
+      : (url.searchParams.get("v") ??
+        /^\/(?:live|embed|shorts)\/([^/]+)/.exec(url.pathname)?.[1] ??
+        "");
+  return VIDEO_ID_RE.test(id) ? id : "";
+}
+
+/** CODE of https://aka.ms/<CODE without its hyphen>-ExamPrep, or "". */
+export function prepCode(href) {
+  const match =
+    /^https?:\/\/aka\.ms\/([A-Za-z]{1,4})(\d{3,4})-ExamPrep\/?(?:[?#].*)?$/i.exec(
+      String(href ?? "").trim(),
+    );
+  return match ? `${match[1]}-${match[2]}`.toUpperCase() : "";
+}
+
+/**
+ * The two kinds of short links Microsoft makes for an exam: `name` is the part
+ * behind aka.ms/, `holds` what a working link leads to (and the field of its
+ * baseline entry), `read` takes that from the address it redirects to, `what`
+ * is the word for it in the messages.
+ */
+export const COURSE_LINK = {
+  name: (code) => `${code}onYouTube`,
+  holds: "playlist",
+  read: playlistOfUrl,
+  what: "course videos",
+};
+export const PREP_LINK = {
+  name: (code) => `${code.replace("-", "")}-ExamPrep`,
+  holds: "video",
+  read: videoOfUrl,
+  what: "exam prep videos",
+};
+
 /** The card a code gets: the short link the hub prefers over the playlist. */
-export const shortLink = (code) => `https://aka.ms/${code}onYouTube`;
+export const shortLink = (code) => `https://aka.ms/${COURSE_LINK.name(code)}`;
+/** The short link to the exam prep videos of an exam. */
+export const prepLink = (code) => `https://aka.ms/${PREP_LINK.name(code)}`;
 
 // ---------------------------------------------------------------------------
 // The hub's own cards
@@ -411,7 +475,8 @@ function walkFiles(dir, accept, out = []) {
 /**
  * The cards of the docs that can be a course video: a short link
  * (aka.ms/<CODE>onYouTube) or a link to a YouTube playlist. Each carries its
- * file (as the issue names it) and line.
+ * file (as the issue names it) and line. A card with the short link of an exam's
+ * prep videos is listed too, with that code as `prep`.
  */
 export function scanHubCards(docsDir) {
   const cards = [];
@@ -420,9 +485,16 @@ export function scanHubCards(docsDir) {
     const rel = `${DOCS_PREFIX}/${relative(docsDir, file).split("\\").join("/")}`;
     for (const card of findLinkCards(text)) {
       const code = akamsCode(card.href);
+      const prep = prepCode(card.href);
       const playlist = code ? "" : playlistOfUrl(card.href);
-      if (!code && !playlist) continue;
-      cards.push({ ...card, file: rel, code, playlist });
+      if (!code && !prep && !playlist) continue;
+      cards.push({
+        ...card,
+        file: rel,
+        code,
+        playlist,
+        ...(prep ? { prep } : {}),
+      });
     }
   }
   return cards;
@@ -439,6 +511,20 @@ export function cardCovers(card, code, playlist, courses = {}) {
   if (!playlist) return false;
   if (card.playlist === playlist) return true;
   return Boolean(card.code && courses[card.code]?.playlist === playlist);
+}
+
+/**
+ * Whether an exam page already has Microsoft's prep videos: their short link, the
+ * same video, or the card of the Exam Readiness Zone, the older name of the same
+ * kind of videos.
+ */
+export function hasPrepCard(text, code, video) {
+  return findLinkCards(stripComments(text)).some(
+    (card) =>
+      prepCode(card.href) === code ||
+      videoOfUrl(card.href) === video ||
+      PREP_TITLES.has(card.title),
+  );
 }
 
 /** Exam code -> hub page path, from docs/<area>/<CODE>.mdx. */
@@ -572,12 +658,13 @@ export async function fetchLearnPage(cfg, checkDeadline = () => {}) {
 // aka.ms
 // ---------------------------------------------------------------------------
 /**
- * What an aka.ms answer says. playlist: it redirects to a YouTube playlist;
- * youtube-other: to YouTube but not a playlist; none: anywhere else (aka.ms
+ * What an aka.ms answer says. playlist: it redirects to a YouTube playlist
+ * (video: to a video, for the short link of an exam's prep videos);
+ * youtube-other: to YouTube but not to that; none: anywhere else (aka.ms
  * sends an unknown name to a Bing page) or a plain not found; unverified: the
  * answer proves nothing (429, 5xx, a redirect without a place to go).
  */
-export function classifyRedirect(status, location, base) {
+export function classifyRedirect(status, location, base, kind = COURSE_LINK) {
   if (status >= 300 && status < 400) {
     if (!location) return { state: "unverified", reason: `HTTP ${status}` };
     let url;
@@ -589,9 +676,9 @@ export function classifyRedirect(status, location, base) {
     if (!YOUTUBE_HOSTS.has(url.hostname.toLowerCase())) {
       return { state: "none" };
     }
-    const playlist = playlistOfUrl(url.href);
-    return playlist
-      ? { state: "playlist", playlist }
+    const found = kind.read(url.href);
+    return found
+      ? { state: kind.holds, [kind.holds]: found }
       : { state: "youtube-other", location: url.href };
   }
   if (status === 404 || status === 410 || (status >= 200 && status < 300)) {
@@ -600,9 +687,14 @@ export function classifyRedirect(status, location, base) {
   return { state: "unverified", reason: `HTTP ${status}` };
 }
 
-/** One GET of https://aka.ms/<code>onYouTube; the redirect is read, not followed. */
-export async function probeCode(cfg, code, checkDeadline = () => {}) {
-  const url = `${cfg.akamsOrigin}/${code}onYouTube`;
+/** One GET of a code's short link; the redirect is read, not followed. */
+export async function probeCode(
+  cfg,
+  code,
+  checkDeadline = () => {},
+  kind = COURSE_LINK,
+) {
+  const url = `${cfg.akamsOrigin}/${kind.name(code)}`;
   let reason = "no attempt was made";
   for (let attempt = 1; attempt <= cfg.fetchAttempts; attempt++) {
     checkDeadline();
@@ -624,6 +716,7 @@ export async function probeCode(cfg, code, checkDeadline = () => {}) {
         response.status,
         response.headers.get("location"),
         url,
+        kind,
       );
       if (outcome.state !== "unverified") return outcome;
       reason = outcome.reason;
@@ -631,7 +724,7 @@ export async function probeCode(cfg, code, checkDeadline = () => {}) {
       reason = error?.message ?? String(error);
     }
     console.error(
-      `WARNING: aka.ms/${code}onYouTube attempt ${attempt} failed (${reason}).`,
+      `WARNING: aka.ms/${kind.name(code)} attempt ${attempt} failed (${reason}).`,
     );
     if (attempt < cfg.fetchAttempts) {
       await sleep(
@@ -648,28 +741,35 @@ export async function probeCode(cfg, code, checkDeadline = () => {}) {
 }
 
 /** Every code, one request at a time: Map code -> outcome of probeCode. */
-export async function probeCodes(cfg, codes, checkDeadline = () => {}) {
+export async function probeCodes(
+  cfg,
+  codes,
+  checkDeadline = () => {},
+  kind = COURSE_LINK,
+) {
   const probes = new Map();
   let first = true;
   for (const code of codes) {
     if (!first) await sleep(cfg.fetchDelayMs);
     first = false;
-    probes.set(code, await probeCode(cfg, code, checkDeadline));
+    probes.set(code, await probeCode(cfg, code, checkDeadline, kind));
   }
   return probes;
 }
 
+/** `fetchTitle` for a playlist. */
+export function fetchPlaylistTitle(cfg, playlist) {
+  return fetchTitle(cfg, `https://www.youtube.com/playlist?list=${playlist}`);
+}
+
 /**
- * The title YouTube's oEmbed endpoint gives a playlist. { state: "ok", title }
- * when it answers, "unreadable" when YouTube refuses it (a private, deleted or
- * embedding-disabled playlist), "unverified" for anything else. Never throws.
+ * The title YouTube's oEmbed endpoint gives a playlist or a video. { state: "ok",
+ * title } when it answers, "unreadable" when YouTube refuses it (private, deleted
+ * or not to be embedded), "unverified" for anything else. Never throws.
  */
-export async function fetchPlaylistTitle(cfg, playlist) {
+export async function fetchTitle(cfg, address) {
   const target = new URL(cfg.oembedUrl);
-  target.searchParams.set(
-    "url",
-    `https://www.youtube.com/playlist?list=${playlist}`,
-  );
+  target.searchParams.set("url", address);
   target.searchParams.set("format", "json");
   try {
     stats.requests++;
@@ -780,24 +880,43 @@ function loadBaseline(cfg) {
       ...(entry.missing ? { missing: true } : {}),
     };
   }
+  // a baseline from before the prep videos were watched has no such part
+  let examPrep = null;
+  if (plain(parsed.examPrep)) {
+    examPrep = {};
+    for (const [code, entry] of Object.entries(parsed.examPrep)) {
+      if (!CODE_RE.test(code) || !VIDEO_ID_RE.test(entry?.video ?? "")) {
+        throw new ExtractionError(
+          `Corrupt course videos baseline at ${rel} (the exam prep entry "${code}" has no valid video). The baseline was not modified.`,
+        );
+      }
+      examPrep[code] = {
+        video: entry.video,
+        since: String(entry.since ?? ""),
+        ...(entry.missed ? { missed: Number(entry.missed) } : {}),
+      };
+    }
+  }
   return {
     exists: Object.keys(courses).length > 0,
     courses,
+    examPrep,
     staleHubCards: plain(parsed.staleHubCards) ? parsed.staleHubCards : {},
   };
 }
 
 /** The part of the baseline that decides whether it needs rewriting. */
-function baselineContent(courses, staleHubCards) {
+function baselineContent(courses, staleHubCards, examPrep) {
   return JSON.stringify({
     courses: sortedObject(courses),
+    examPrep: examPrep ? sortedObject(examPrep) : null,
     staleHubCards: hasEntries(staleHubCards)
       ? sortedObject(staleHubCards)
       : null,
   });
 }
 
-function baselineText(courses, staleHubCards) {
+function baselineText(courses, staleHubCards, examPrep) {
   const body = {
     lastChecked: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
     totalCourses: Object.keys(courses).length,
@@ -805,6 +924,7 @@ function baselineText(courses, staleHubCards) {
   if (hasEntries(staleHubCards))
     body.staleHubCards = sortedObject(staleHubCards);
   body.courses = sortedObject(courses);
+  body.examPrep = sortedObject(examPrep);
   return JSON.stringify(body, null, 2) + "\n";
 }
 
@@ -818,8 +938,10 @@ function baselineText(courses, staleHubCards) {
  *            (the first run only marks it `missed`: aka.ms hiccups happen)
  *   pending  first "no recording" answer for a baseline code
  *   carried  not confirmed either way (the request failed): kept as it was
+ * With `kind` PREP_LINK the entries hold a `video` in place of the `playlist`.
  */
-export function diffCourses(previous, probes, today) {
+export function diffCourses(previous, probes, today, kind = COURSE_LINK) {
+  const held = kind.holds;
   const next = {};
   const added = [];
   const changed = [];
@@ -829,18 +951,18 @@ export function diffCourses(previous, probes, today) {
   for (const [code, probe] of probes) {
     if (code === CONTROL_CODE) continue;
     const before = previous[code];
-    if (probe.state === "playlist") {
-      if (!before) added.push({ code, playlist: probe.playlist });
-      else if (before.playlist !== probe.playlist) {
+    if (probe.state === held) {
+      if (!before) added.push({ code, [held]: probe[held] });
+      else if (before[held] !== probe[held]) {
         changed.push({
           code,
-          from: before.playlist,
-          to: probe.playlist,
+          from: before[held],
+          to: probe[held],
         });
       }
-      const same = before?.playlist === probe.playlist;
+      const same = before?.[held] === probe[held];
       next[code] = {
-        playlist: probe.playlist,
+        [held]: probe[held],
         since: same ? before.since : today,
         // a playlist YouTube said does not exist stays marked until it does
         ...(same && before.missing ? { missing: true } : {}),
@@ -850,10 +972,10 @@ export function diffCourses(previous, probes, today) {
         next[code] = before;
         carried.push(code);
       } else if ((before.missed ?? 0) >= 1) {
-        gone.push({ code, playlist: before.playlist });
+        gone.push({ code, [held]: before[held] });
       } else {
         next[code] = { ...before, missed: 1 };
-        pending.push({ code, playlist: before.playlist });
+        pending.push({ code, [held]: before[held] });
       }
     }
   }
@@ -891,8 +1013,17 @@ export function diffCourses(previous, probes, today) {
  * `courses` is the baseline of this run (code -> { playlist, missed? }), `previous`
  * the one of the last run: a playlist that was the answer last time still belongs
  * to its code, which is how a card with the OLD playlist is recognised.
+ *
+ * The cards with the short link of an exam's prep videos (`kind` PREP_LINK, their
+ * exam as `code`) can only be `broken`.
  */
-export function evaluateHubCards(cards, courses, previous, probes) {
+export function evaluateHubCards(
+  cards,
+  courses,
+  previous,
+  probes,
+  kind = COURSE_LINK,
+) {
   const reverse = new Map();
   for (const [code, entry] of Object.entries(previous)) {
     reverse.set(entry.playlist, code);
@@ -915,7 +1046,7 @@ export function evaluateHubCards(cards, courses, previous, probes) {
           card,
           code: card.code,
           problem: "broken",
-          detail: `aka.ms/${card.code}onYouTube does not resolve to a YouTube playlist`,
+          detail: `aka.ms/${kind.name(card.code)} does not resolve to a YouTube ${kind.holds}`,
         });
       }
       continue;
@@ -1004,16 +1135,19 @@ function limitRows(rows) {
   ];
 }
 
-export function buildIssueTitle({ added, fresh }) {
+export function buildIssueTitle({ added, prep = [], fresh }) {
   const parts = [];
-  if (added.length > 0) {
-    const codes = added.map((entry) => entry.code).sort(byCodePoint);
+  const news = (entries, what) => {
+    if (entries.length === 0) return;
+    const codes = entries.map((entry) => entry.code).sort(byCodePoint);
     const shown = codes.slice(0, 4);
     const rest = codes.length - shown.length;
     parts.push(
-      `${plural(added.length, "new course video")} (${shown.join(", ")}${rest > 0 ? `, +${rest} more` : ""})`,
+      `${plural(entries.length, what)} (${shown.join(", ")}${rest > 0 ? `, +${rest} more` : ""})`,
     );
-  }
+  };
+  news(added, "new course video");
+  news(prep, "new exam prep video");
   if (fresh.length > 0) {
     parts.push(plural(fresh.length, "card to review", "cards to review"));
   }
@@ -1029,6 +1163,11 @@ const PROBLEM_TEXT = {
 /** The card to add for a new course, in the repo's own wording. */
 function suggestedCard(code) {
   return `<LinkCard title="Microsoft Learn ${code} Course on YouTube" href="${shortLink(code)}" target="_blank"/>`;
+}
+
+/** The card to add for the prep videos of an exam. */
+function suggestedPrepCard(code) {
+  return `<LinkCard title="${PREP_TITLE}" href="${prepLink(code)}" target="_blank" description="Microsoft's experts give tips and strategies for preparing for this exam."/>`;
 }
 
 /**
@@ -1083,7 +1222,8 @@ export async function suggestPlacements(
  * `view` is everything the text needs: cfg, the diff, the fresh hub findings
  * and how many were known, `details` (code -> { catalogTitle, pageText,
  * playlistTitle }), `placements` (code -> placeCourse result, optional),
- * `examPages` and `hubCards`.
+ * `examPages`, `hubCards` and `prepFresh` (the new prep videos that need a card:
+ * [{ code, title }], optional).
  */
 export function buildReport(view) {
   const {
@@ -1095,6 +1235,7 @@ export function buildReport(view) {
     examPages,
     hubCards,
     placements = new Map(),
+    prepFresh = [],
   } = view;
   const suggestionsCell = (code) => {
     const result = placements.get(code);
@@ -1151,6 +1292,29 @@ export function buildReport(view) {
     }
   }
 
+  if (prepFresh.length > 0) {
+    lines.push(
+      `### New exam prep videos (${prepFresh.length})`,
+      "",
+      "Microsoft's experts prepare for the exam in these videos (the link \"Exam `<CODE>` prep videos\" on the exam's Learn page), and the exam page has no card for them yet.",
+      "",
+      "| Exam | Title on YouTube | Hub exam page | Short link |",
+      "|------|------------------|---------------|------------|",
+      ...limitRows(
+        prepFresh.map(
+          ({ code, title }) =>
+            `| ${code} | ${title ? safeText(title) : "—"} | \`${examPages.get(code)}\` | [${prepLink(code).replace("https://", "")}](${prepLink(code)}) |`,
+        ),
+      ),
+      "",
+      "Card to add (Videos tab, after the last Microsoft card of the `CardGrid`):",
+      "",
+    );
+    for (const { code } of prepFresh) {
+      lines.push("```mdx", suggestedPrepCard(code), "```", "");
+    }
+  }
+
   if (diff.changed.length > 0) {
     lines.push(
       `### Short links that now point at another playlist (${diff.changed.length}, informational)`,
@@ -1173,7 +1337,7 @@ export function buildReport(view) {
     lines.push(
       `### Exam page cards to review (${hubFresh.length})`,
       "",
-      "These cards in `src/content/docs` link a Microsoft Learn course video in a way that does not follow the short link. Each is reported once; a fixed card drops out of the baseline by itself.",
+      "These cards in `src/content/docs` link a Microsoft Learn course video in a way that does not follow the short link, or a short link that stopped working. Each is reported once; a fixed card drops out of the baseline by itself.",
       "",
       "| Card | Problem | Used in | Suggestion |",
       "|------|---------|---------|------------|",
@@ -1184,7 +1348,9 @@ export function buildReport(view) {
         `\`${finding.card.file}:${finding.card.line}\` | ${
           finding.suggestion
             ? `Use \`${finding.suggestion}\``
-            : "Find the current playlist on the Microsoft Learn YouTube channel, or remove the card"
+            : finding.card.prep
+              ? "Look for the videos on the exam's Learn page, or remove the card"
+              : "Find the current playlist on the Microsoft Learn YouTube channel, or remove the card"
         } |`,
     );
     lines.push(...limitRows(rows), "");
@@ -1224,12 +1390,18 @@ export function buildReport(view) {
         "A course without a hub exam page needs no action until that page exists.",
     );
   }
+  if (prepFresh.length > 0) {
+    lines.push(
+      `${step++}. For each new exam prep video, open the short link and check that it is about this exam. Then add the card to the page named in the table. ` +
+        'When the link opens a series, the description says so ("..., in three parts.").',
+    );
+  }
   if (hubFresh.length > 0) {
     lines.push(
       `${step++}. For each card to review, change the \`href\` to the suggested short link (or, for a short link that does not resolve, find the current playlist and ask whether the card should stay).`,
     );
   }
-  if (diff.added.length > 0 || hubFresh.length > 0) {
+  if (diff.added.length > 0 || prepFresh.length > 0 || hubFresh.length > 0) {
     lines.push(
       `${step++}. Run \`node scripts/audit-missing-resources.mjs\` if a card was added, then \`pnpm build\`.`,
     );
@@ -1268,9 +1440,109 @@ function handleFailure(cfg, error) {
     extraction_failed: true,
     issue_title: "",
     new_courses: 0,
+    new_prep_videos: 0,
     hub_findings: 0,
   });
   process.exit(1);
+}
+
+/** Stops the run when what aka.ms said about one kind of short links proves nothing. Returns the codes it could not ask. */
+function refuseUntrusted(cfg, probes, kind) {
+  const control = probes.get(CONTROL_CODE);
+  if (control.state === kind.holds) {
+    throw new ExtractionError(
+      `aka.ms answers the control code ${kind.name(CONTROL_CODE)}, which cannot exist, with a YouTube ${kind.holds} (${control[kind.holds]}); it would resolve every course. Nothing was written.`,
+    );
+  }
+  const unverified = [...probes.entries()].filter(
+    ([, probe]) => probe.state === "unverified",
+  );
+  const unverifiedPct = (unverified.length * 100) / probes.size;
+  if (unverifiedPct > cfg.maxUnverifiedPct) {
+    throw new ExtractionError(
+      `${unverified.length} of ${probes.size} requests to aka.ms failed (${Math.round(unverifiedPct)}%, threshold ${cfg.maxUnverifiedPct}%; for example ${kind.name(unverified[0][0])}: ${unverified[0][1].reason}). ` +
+        "aka.ms is unreachable or blocking requests. Nothing was written.",
+    );
+  }
+  return unverified.map(([code, probe]) => ({
+    name: kind.name(code),
+    reason: probe.reason,
+  }));
+}
+
+/** Stops the run when far more is new or gone at once than news can explain. */
+function refuseMassChange(cfg, diff, baseSize, kind) {
+  if (baseSize < PCT_MIN_BASE) return;
+  const newPct = (diff.added.length * 100) / baseSize;
+  if (newPct > cfg.maxNewPct) {
+    throw new ExtractionError(
+      `${diff.added.length} ${kind.what} are new at once (${Math.round(newPct)}% of the ${baseSize} in the baseline, threshold ${cfg.maxNewPct}%), ` +
+        "which looks like aka.ms or the course codes changed, not like news. Nothing was written. If the change is real, run the workflow with force_baseline enabled.",
+    );
+  }
+  const gonePct = ((diff.gone.length + diff.pending.length) * 100) / baseSize;
+  if (gonePct > cfg.maxGonePct) {
+    throw new ExtractionError(
+      `${diff.gone.length + diff.pending.length} of the ${baseSize} ${kind.what} in the baseline stopped resolving at once (${Math.round(gonePct)}%, threshold ${cfg.maxGonePct}%), ` +
+        "which looks like aka.ms or the short link scheme changed. Nothing was written. If the change is real, run the workflow with force_baseline enabled.",
+    );
+  }
+}
+
+/**
+ * Microsoft's exam prep videos: which exams have a short link that leads to a
+ * video, what changed since the baseline (`previous`, null when it has none yet:
+ * then everything is recorded silently), and the new videos whose exam page has
+ * no card for them. A video that YouTube does not know (a mistyped link on
+ * Microsoft's side) is not recorded, so the next run asks for it again.
+ */
+async function checkPrepVideos(cfg, world) {
+  const { examPages, cards, previous, silent, checkDeadline } = world;
+  const known = previous ?? {};
+  const codes = [
+    ...new Set([
+      ...examPages.keys(),
+      ...cards.map((card) => card.code),
+      ...Object.keys(known),
+    ]),
+  ].sort(byCodePoint);
+  const probes = await probeCodes(
+    cfg,
+    [CONTROL_CODE, ...codes],
+    checkDeadline,
+    PREP_LINK,
+  );
+  const unverified = refuseUntrusted(cfg, probes, PREP_LINK);
+  const diff = diffCourses(known, probes, cfg.today, PREP_LINK);
+  const quiet = silent || previous === null;
+  const fresh = [];
+  if (!quiet) {
+    refuseMassChange(cfg, diff, Object.keys(known).length, PREP_LINK);
+    for (const { code, video } of diff.added) {
+      await sleep(cfg.fetchDelayMs);
+      const info = await fetchTitle(
+        cfg,
+        `https://www.youtube.com/watch?v=${video}`,
+      );
+      if ([400, 404].includes(info.status)) {
+        delete diff.next[code];
+        warnLoud(
+          `aka.ms/${PREP_LINK.name(code)} leads to the video ${video}, which YouTube does not know; it is not reported until it does.`,
+          { title: ANNOTATION_TITLE },
+        );
+        continue;
+      }
+      const page = examPages.get(code);
+      if (!page) continue;
+      const text = readFileSync(
+        join(cfg.docsDir, page.slice(DOCS_PREFIX.length + 1)),
+        "utf8",
+      );
+      if (hasPrepCard(text, code, video)) continue;
+      fresh.push({ code, title: info.state === "ok" ? info.title : "" });
+    }
+  }
+  return { probes, diff, fresh, quiet, unverified, asked: codes.length };
 }
 
 export async function main(cfg) {
@@ -1289,7 +1561,11 @@ export async function main(cfg) {
   const catalog = await fetchCatalog(cfg, checkDeadline);
   const page = await fetchLearnPage(cfg, checkDeadline);
   const examPages = findExamPages(cfg.docsDir);
-  const hubCards = scanHubCards(cfg.docsDir);
+  const allCards = scanHubCards(cfg.docsDir);
+  const hubCards = allCards.filter((card) => !card.prep);
+  const prepCards = allCards
+    .filter((card) => card.prep)
+    .map((card) => ({ ...card, code: card.prep }));
 
   const candidates = new Set(
     [
@@ -1308,44 +1584,38 @@ export async function main(cfg) {
   const probes = await probeCodes(cfg, [CONTROL_CODE, ...codes], checkDeadline);
 
   // Failsafes on what aka.ms said.
-  const control = probes.get(CONTROL_CODE);
-  if (control.state === "playlist") {
-    throw new ExtractionError(
-      `aka.ms answers the control code ${CONTROL_CODE}onYouTube, which cannot exist, with a YouTube playlist (${control.playlist}); it would resolve every course. Nothing was written.`,
-    );
-  }
-  const unverified = [...probes.entries()].filter(
-    ([, probe]) => probe.state === "unverified",
-  );
-  const unverifiedPct = (unverified.length * 100) / probes.size;
-  if (unverifiedPct > cfg.maxUnverifiedPct) {
-    throw new ExtractionError(
-      `${unverified.length} of ${probes.size} requests to aka.ms failed (${Math.round(unverifiedPct)}%, threshold ${cfg.maxUnverifiedPct}%; for example ${unverified[0][0]}: ${unverified[0][1].reason}). ` +
-        "aka.ms is unreachable or blocking requests. Nothing was written.",
+  const unverified = refuseUntrusted(cfg, probes, COURSE_LINK);
+  const diff = diffCourses(baseline.courses, probes, cfg.today);
+  if (!silent) {
+    refuseMassChange(
+      cfg,
+      diff,
+      Object.keys(baseline.courses).length,
+      COURSE_LINK,
     );
   }
 
-  const diff = diffCourses(baseline.courses, probes, cfg.today);
-  const baseSize = Object.keys(baseline.courses).length;
-  if (!silent && baseSize >= PCT_MIN_BASE) {
-    const newPct = (diff.added.length * 100) / baseSize;
-    if (newPct > cfg.maxNewPct) {
-      throw new ExtractionError(
-        `${diff.added.length} course videos are new at once (${Math.round(newPct)}% of the ${baseSize} in the baseline, threshold ${cfg.maxNewPct}%), ` +
-          "which looks like aka.ms or the course codes changed, not like news. Nothing was written. If the change is real, run the workflow with force_baseline enabled.",
-      );
-    }
-    const gonePct = ((diff.gone.length + diff.pending.length) * 100) / baseSize;
-    if (gonePct > cfg.maxGonePct) {
-      throw new ExtractionError(
-        `${diff.gone.length + diff.pending.length} of the ${baseSize} course videos in the baseline stopped resolving at once (${Math.round(gonePct)}%, threshold ${cfg.maxGonePct}%), ` +
-          "which looks like aka.ms or the short link scheme changed. Nothing was written. If the change is real, run the workflow with force_baseline enabled.",
-      );
-    }
-  }
+  // The same for the prep videos of the exams with a page.
+  const prep = await checkPrepVideos(cfg, {
+    examPages,
+    cards: prepCards,
+    previous: baseline.examPrep ?? null,
+    silent,
+    checkDeadline,
+  });
+  unverified.push(...prep.unverified);
 
   // The hub's own cards against what aka.ms says now.
   const hub = evaluateHubCards(hubCards, diff.next, baseline.courses, probes);
+  const prepHub = evaluateHubCards(
+    prepCards,
+    prep.diff.next,
+    {},
+    prep.probes,
+    PREP_LINK,
+  );
+  hub.findings.push(...prepHub.findings);
+  hub.skipped.push(...prepHub.skipped);
   const hubDiff = diffHubState(
     baseline.exists ? baseline.staleHubCards : undefined,
     hub.findings,
@@ -1435,10 +1705,15 @@ export async function main(cfg) {
 
   // Decide.
   const changesFound =
-    !silent && (diff.added.length > 0 || hubFresh.length > 0);
-  const nextContent = baselineContent(diff.next, hubDiff.next);
+    !silent &&
+    (diff.added.length > 0 || prep.fresh.length > 0 || hubFresh.length > 0);
+  const nextContent = baselineContent(diff.next, hubDiff.next, prep.diff.next);
   const previousContent = baseline.exists
-    ? baselineContent(baseline.courses, baseline.staleHubCards)
+    ? baselineContent(
+        baseline.courses,
+        baseline.staleHubCards,
+        baseline.examPrep,
+      )
     : null;
   const baselineChanged = nextContent !== previousContent;
   const resolving = Object.keys(diff.next).filter(
@@ -1447,7 +1722,11 @@ export async function main(cfg) {
 
   let issueTitle = "";
   if (changesFound) {
-    issueTitle = buildIssueTitle({ added: diff.added, fresh: hubFresh });
+    issueTitle = buildIssueTitle({
+      added: diff.added,
+      prep: prep.fresh,
+      fresh: hubFresh,
+    });
     writeFileSync(
       cfg.reportFile,
       buildReport({
@@ -1457,6 +1736,7 @@ export async function main(cfg) {
         hubKnown: hubDiff.known,
         details,
         placements,
+        prepFresh: prep.fresh,
         courses: diff.next,
         examPages,
         hubCards,
@@ -1469,7 +1749,7 @@ export async function main(cfg) {
   if (baselineChanged) {
     writeFileSync(
       cfg.baselineFile,
-      baselineText(diff.next, hubDiff.next),
+      baselineText(diff.next, hubDiff.next, prep.diff.next),
       "utf8",
     );
   }
@@ -1496,6 +1776,22 @@ export async function main(cfg) {
       `Did not resolve this run (confirmed by the next): ${entry.code}`,
     );
   }
+  for (const entry of prep.diff.added.filter(
+    ({ code }) => prep.diff.next[code],
+  )) {
+    const card = prep.fresh.some(({ code }) => code === entry.code);
+    console.log(
+      `New exam prep video: ${entry.code} (${entry.video})${card ? "" : prep.quiet ? ", recorded silently" : ", no card needed"}`,
+    );
+  }
+  for (const entry of prep.diff.changed) {
+    console.log(
+      `Exam prep video changed: ${entry.code} (${entry.from} -> ${entry.to})`,
+    );
+  }
+  for (const entry of [...prep.diff.gone, ...prep.diff.pending]) {
+    console.log(`Exam prep video did not resolve: ${entry.code}`);
+  }
   for (const finding of hub.findings) {
     console.log(
       `Hub card ${finding.problem}: ${finding.card.file}:${finding.card.line} (${finding.detail})`,
@@ -1504,7 +1800,7 @@ export async function main(cfg) {
   if (unverified.length > 0) {
     const shown = unverified
       .slice(0, 5)
-      .map(([code, probe]) => `${code} (${probe.reason})`)
+      .map(({ name, reason }) => `${name} (${reason})`)
       .join("; ");
     warnLoud(
       `${plural(unverified.length, "short link")} not confirmed this run, so left as they were: ${shown}` +
@@ -1521,7 +1817,7 @@ export async function main(cfg) {
   }
   console.log(
     changesFound
-      ? `Found ${diff.added.length} new course videos and ${hubFresh.length} cards to review!`
+      ? `Found ${diff.added.length} new course videos, ${prep.fresh.length} new exam prep videos and ${hubFresh.length} cards to review!`
       : "No alert.",
   );
   console.log(baselineChanged ? "Baseline updated" : "Baseline unchanged");
@@ -1529,8 +1825,9 @@ export async function main(cfg) {
 
   // How complete is the Learn page: the second opinion this run was asked for.
   const summary = [
-    `- Asked aka.ms for ${codes.length} course codes: ${resolving} resolve to a playlist, ${unverified.length} could not be confirmed.`,
+    `- Asked aka.ms for ${codes.length} course codes: ${resolving} resolve to a playlist, ${unverified.length - prep.unverified.length} could not be confirmed.`,
     `- New: ${diff.added.length}${silent && diff.added.length > 0 ? " (accepted silently)" : ""}. Playlist changed: ${diff.changed.length}. Stopped resolving: ${diff.gone.length} (${diff.pending.length} waiting for a second run).`,
+    `- Exam prep videos: asked for ${prep.asked} exams, ${Object.keys(prep.diff.next).length} have them, ${prep.unverified.length} could not be confirmed. New and without a card: ${prep.fresh.length}.`,
     `- Hub cards: ${hubCards.length} link a short link or a YouTube playlist, ${hub.findings.length} to review (${hubDiff.known} already reported).`,
     `- Baseline ${baselineChanged ? "updated" : "unchanged"}.`,
   ];
@@ -1568,6 +1865,7 @@ export async function main(cfg) {
     extraction_failed: false,
     issue_title: issueTitle,
     new_courses: silent ? 0 : diff.added.length,
+    new_prep_videos: prep.fresh.length,
     hub_findings: hubFresh.length,
   });
   console.log("=== Done ===");

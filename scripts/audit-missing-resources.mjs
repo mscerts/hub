@@ -57,7 +57,12 @@ const RESOURCE_TYPES = [
   {
     key: "MS Learn Exam Readiness Zone",
     test: ({ titles }) =>
-      titles.some((t) => t === "Microsoft Learn Exam Readiness Zone"),
+      // the second is the name of the same kind of videos today
+      titles.some(
+        (t) =>
+          t === "Microsoft Learn Exam Readiness Zone" ||
+          t === "Microsoft Learn Exam Prep Videos",
+      ),
   },
   {
     key: "Exam Labs",
