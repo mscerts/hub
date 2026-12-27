@@ -35,7 +35,8 @@ const products = {
   "MO-210": ["microsoft-365/excel", "#107C41", "#60e4a0"],
   "MO-310": ["microsoft-365/powerpoint", "#D83B01", "#ffab88"],
 };
-products["MO-211"] = products["MO-210"];
+for (const code of ["MO-211", "MO-220", "MO-230", "MO-240"])
+  products[code] = products["MO-210"];
 const news = ["ph:newspaper", "#F7630C", "#ffb57f"];
 const voucher = ["ph:ticket", "#107C41", "#50e6ba"];
 const allExams = ["Browse exams", "/certs/"];
