@@ -92,6 +92,7 @@ export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_list_certifications",
+        title: "List Microsoft certifications",
         description:
           "List the Microsoft certifications on msfthub's Certification Poster, with their tier " +
           "and exams. Filter by tier, by words of the name or by an exam code; retired ones are left " +
@@ -142,6 +143,7 @@ export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_get_certification_path",
+        title: "Prerequisites and next steps of a certification",
         description:
           "Get a Microsoft certification's place on msfthub's Certification Poster: its exams and their " +
           "status, the certifications it needs first, the Expert certifications it counts toward, its " +

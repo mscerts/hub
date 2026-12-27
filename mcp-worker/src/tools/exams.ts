@@ -86,6 +86,7 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_list_exams",
+        title: "List Microsoft exams",
         description:
           "List Microsoft certification exam study pages on msfthub. " +
           "Filter by category to narrow results. " +
@@ -115,6 +116,7 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_get_exam",
+        title: "Study materials of an exam",
         description:
           "Get all study resources for a specific Microsoft certification exam, " +
           "grouped by resource type (free courses, videos, practice tests, paid, misc). " +
@@ -176,6 +178,7 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_search_exams",
+        title: "Search Microsoft exams",
         description:
           "Search Microsoft certification exam pages by keywords, in any order: products, roles, topics or exam codes. " +
           "Searches the exam codes, official exam names, certification names, descriptions and the titles of the study resources. " +

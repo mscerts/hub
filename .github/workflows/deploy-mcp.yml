@@ -3,7 +3,6 @@ name: Deploy MCP Worker
 on:
   push:
     # Everything the server's content is built from (tests/scripts/workflows.test.mjs checks the list).
-    # A monitor's own commit starts no workflow: what it changed is deployed with the next push that does.
     paths:
       - "mcp-worker/**"
       - "src/content/**"
@@ -27,6 +26,22 @@ on:
       - ".github/workflows/deploy-mcp.yml"
     branches:
       - main
+  # A push made with a workflow's own token starts no workflow, so the bots that
+  # commit a file from the list above are named here
+  # (tests/scripts/workflows.test.mjs keeps the two lists complete).
+  workflow_run:
+    workflows:
+      - Archive Retired Exams
+      - Data Days Watch
+      - MeasureUp Monitor
+      - New Exam Monitor
+      - Retiring Exam Monitor
+    types: [completed]
+    branches: [main]
+  schedule:
+    # Shortly after midnight UTC: which version of a course is the current one,
+    # an exam's badge and its retirement notice depend on the day.
+    - cron: "15 0 * * *"
   workflow_dispatch:
 
 permissions:
@@ -44,7 +59,11 @@ jobs:
       run:
         working-directory: mcp-worker
     steps:
+      # Always the newest main: a run may have waited behind another one, and the
+      # commit that started it may be older than what a bot pushed since.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
 
       - name: Install pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1

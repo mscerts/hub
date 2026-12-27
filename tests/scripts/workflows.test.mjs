@@ -1130,6 +1130,25 @@ test("RSS Publish runs daily at 12:00 UTC and cannot publish to staging", () => 
   );
 });
 
+const deployMcp = () => read(join(workflowDir, "deploy-mcp.yml"));
+
+/** Whether a push that changes this file deploys the MCP server again. */
+function deployFilter() {
+  const paths = deployMcp()
+    .match(/^    paths:\n((?:      - .*\n)+)/m)[1]
+    .trim()
+    .split("\n")
+    .map((line) => scalar(line.replace(/^\s*- /, "")));
+  return (file) =>
+    paths.some((path) =>
+      new RegExp(
+        `^${path
+          .replace(/[.+^${}()|[\]\\]/g, "\\$&")
+          .replace(/\*\*|\*/g, (star) => (star === "**" ? ".*" : "[^/]*"))}$`,
+      ).test(file),
+    );
+}
+
 test("the MCP server is deployed again when a file changes that its content is made from", () => {
   // the program that writes the server's content, everything it imports, and the data files they read by name
   const files = new Set();
@@ -1146,19 +1165,7 @@ test("the MCP server is deployed again when a file changes that its content is m
   };
   const posix = (file) => file.replaceAll("\\", "/");
   follow("mcp-worker/scripts/bundle.ts");
-  const paths = read(join(workflowDir, "deploy-mcp.yml"))
-    .match(/^    paths:\n((?:      - .*\n)+)/m)[1]
-    .trim()
-    .split("\n")
-    .map((line) => scalar(line.replace(/^\s*- /, "")));
-  const matches = (file) =>
-    paths.some((path) =>
-      new RegExp(
-        `^${path
-          .replace(/[.+^${}()|[\]\\]/g, "\\$&")
-          .replace(/\*\*|\*/g, (star) => (star === "**" ? ".*" : "[^/]*"))}$`,
-      ).test(file),
-    );
+  const matches = deployFilter();
   const made = [...files].map(posix);
   for (const name of [
     "src/data_files/cert-relations.json",
@@ -1179,6 +1186,48 @@ test("the MCP server is deployed again when a file changes that its content is m
     "src/data_files/courses/AZ-104.json",
   ])
     assert.ok(matches(folder), folder);
+});
+
+test("the MCP server is deployed again after every bot that commits a file its content is made from, and once a day", () => {
+  // A push made with GITHUB_TOKEN starts no workflow, so the path filter never
+  // sees a bot's commit: a paused voucher stayed on the server for 30 hours once.
+  const matches = deployFilter();
+  // A folder that a bot adds ("git add src/content") counts through one file in it.
+  const inside = (path) =>
+    /\.\w+$/.test(path)
+      ? [path]
+      : readdirSync(join(root, path), { recursive: true }).map(
+          (file) => `${path}/${String(file).replaceAll("\\", "/")}`,
+        );
+  const bots = pushing
+    .filter((workflow) =>
+      [...workflow.code.matchAll(/^\s*git add (.+)$/gm)]
+        .flatMap(([, files]) => files.trim().split(/\s+/))
+        .flatMap(inside)
+        .some(matches),
+    )
+    .map((workflow) => scalar(workflow.code.match(/^name: (.+)$/m)[1]));
+  assert.ok(bots.includes("Data Days Watch"), bots.join(", "));
+  const code = codeOf(deployMcp());
+  const [, named] = code.match(
+    /^ {2}workflow_run:\n {4}workflows:\n((?: {6}- .*\n)+)/m,
+  );
+  assert.deepEqual(
+    named
+      .trim()
+      .split("\n")
+      .map((line) => scalar(line.replace(/^\s*- /, ""))),
+    bots.sort(),
+    "name exactly these bots under workflow_run in deploy-mcp.yml",
+  );
+  assert.match(
+    code,
+    /^ {4}types: \[completed\]\n {4}branches: \[main\]$/m,
+    "after a run on main, whatever its result: a bot commits before a later step can fail",
+  );
+  assert.match(code, /^ {4}- cron: "15 0 \* \* \*"$/m);
+  // whatever started the run, it deploys the newest main
+  assert.match(code, /uses: actions\/checkout@.*\n {8}with:\n {10}ref: main$/m);
 });
 
 test("Dependabot keeps the pinned actions current, in one pull request", async () => {

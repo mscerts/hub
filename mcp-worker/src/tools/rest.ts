@@ -95,6 +95,7 @@ export function voucherTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_list_vouchers",
+        title: "List exam vouchers and discounts",
         description:
           "List active discounted Microsoft exam voucher programs on msfthub. " +
           "Includes free and discounted exam voucher opportunities.",
@@ -118,6 +119,7 @@ export function voucherTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_get_voucher",
+        title: "Details of an exam voucher",
         description:
           "Get full details and links for a specific active exam voucher program. " +
           "Use slug from msfthub_list_vouchers, e.g. 'studentdiscount', 'betaexams'.",
@@ -167,6 +169,7 @@ export function guideTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_list_guides",
+        title: "List certification guides",
         description:
           "List all certification program and exam preparation guide pages on msfthub. " +
           "Covers the certification roadmap, scheduling exams, certification dashboard, renewal, student opportunities, and how to prepare.",
@@ -188,6 +191,7 @@ export function guideTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_get_guide",
+        title: "Read a certification guide",
         description:
           "Get content and links from a specific certification or preparation guide page. " +
           "Use slug from msfthub_list_guides, e.g. 'schedulingexam', 'certificationrenewal', 'role-based'.",
@@ -234,6 +238,7 @@ export function labTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_get_exam_labs",
+        title: "Hands-on labs of an exam",
         description:
           "Get lab exercise resources for a specific Microsoft certification exam. " +
           "Returns links to Applied Skills, Microsoft Learn labs, and GitHub hands-on exercises.",
@@ -293,6 +298,7 @@ export function courseTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_list_courses",
+        title: "List study guide courses",
         description:
           "List structured Study Guide Courses on msfthub. " +
           "Each course maps official study guide skills task-by-task to Microsoft Learn modules and documentation.",
@@ -330,6 +336,7 @@ export function courseTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_get_course",
+        title: "Study guide course of an exam",
         description:
           "Get the structured Study Guide Course for a Microsoft certification exam, " +
           "including task-by-task learning modules and documentation links. " +
@@ -374,6 +381,7 @@ export function blogTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_list_blog_posts",
+        title: "List blog posts",
         description:
           "List all msfthub blog posts covering Microsoft certification news, " +
           "site updates, new voucher offers, and announcements.",
@@ -399,6 +407,7 @@ export function blogTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_get_blog_post",
+        title: "Read a blog post",
         description:
           "Get the full content and metadata of a specific msfthub blog post. " +
           "Use slug from msfthub_list_blog_posts.",
