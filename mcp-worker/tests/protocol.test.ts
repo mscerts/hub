@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import {
   handleMcpRequest,
+  READ_ONLY_TOOL,
   type RegisteredTool,
   UNTRUSTED_CONTENT_END,
   UNTRUSTED_CONTENT_START,
@@ -11,6 +12,7 @@ const tools: RegisteredTool[] = [
   {
     definition: {
       name: "search",
+      title: "Search",
       description: "Search content",
       inputSchema: {
         type: "object",
@@ -28,6 +30,7 @@ const tools: RegisteredTool[] = [
   {
     definition: {
       name: "fail",
+      title: "Fail",
       description: "Fail during execution",
       inputSchema: { type: "object", properties: {} },
     },
@@ -153,17 +156,50 @@ describe("MCP methods", () => {
     );
   });
 
+  test("tells a client that connects what the server is", async () => {
+    const request = {
+      jsonrpc: "2.0",
+      id: 1,
+      method: "initialize",
+      params: {
+        protocolVersion: "2025-03-26",
+        capabilities: {},
+        clientInfo: { name: "test-client", version: "1.0.0" },
+      },
+    };
+    const result = async (options = {}) =>
+      (await responsePayload(await handleMcpRequest(request, tools, options)))[
+        "result"
+      ] as Record<string, unknown>;
+    assert.equal(
+      (await result({ instructions: "What this is." }))["instructions"],
+      "What this is.",
+    );
+    assert.ok(!("instructions" in (await result())));
+  });
+
   test("lists registered tools", async () => {
     const response = await handleMcpRequest(
       { jsonrpc: "2.0", id: 1, method: "tools/list" },
       tools,
     );
     const payload = await responsePayload(response);
-    const result = payload["result"] as { tools: { name: string }[] };
+    const result = payload["result"] as {
+      tools: { name: string; title: string; annotations: unknown }[];
+    };
     assert.deepEqual(
       result.tools.map((tool) => tool.name),
       ["search", "fail"],
     );
+    // the name for people, in the place of the newer protocol and in that of 2025-03-26
+    assert.deepEqual(
+      result.tools.map((tool) => tool.title),
+      ["Search", "Fail"],
+    );
+    assert.deepEqual(result.tools[0]?.annotations, {
+      title: "Search",
+      ...READ_ONLY_TOOL,
+    });
   });
 
   test("validates tool names and arguments", async () => {
