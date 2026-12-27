@@ -76,9 +76,9 @@
  *     exams) or it already has a page in
  *     src/content/docs/<area>/<CODE>.mdx. A prefix that is neither mapped to a
  *     hub area (AREA_BY_PREFIX) nor ignored is a NEW exam family: it is alerted
- *     with a note to map or ignore the prefix, never silenced. New MOS
- *     certifications and certifications whose exams are all in ignored families
- *     are tracked without an alert.
+ *     with a note to map or ignore the prefix, never silenced. New
+ *     certifications whose exams are all in ignored families (an Office 2019
+ *     one, say) are tracked without an alert.
  *   - The beta status is only stated when a source positively knows it (exam
  *     card, standalone listing item, exam page title, beta callout, a beta
  *     certification with a single exam). Otherwise the report says "unknown".
@@ -362,7 +362,10 @@ import { readSkillsOutline, skillsOutlineLink } from "./lib/skills-outline.mjs";
 import { listOpenIssues, makeGh, readIssueBody } from "./lib/gh.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 import { readExamName } from "../src/utils/exam-name.mjs";
-import { OUTLINE_PREFIXES } from "../src/utils/guide-changes/codes.mjs";
+import {
+  OUTLINE_PREFIXES,
+  UNREAD_OUTLINES,
+} from "../src/utils/guide-changes/codes.mjs";
 import {
   VERSION_TITLE_THRESHOLD,
   changeKind,
@@ -1198,9 +1201,10 @@ export function parseCertificationPage(html) {
   // beta certification whose scheduling is not open yet has no scheduling link,
   // learn_exam meta or exam card, but its callout reads "Learn more about the
   // beta exam GH-700" and its resources have an "Exam GH-700 study guide" card
-  // (GH-700 on 2026-10-14). Only for such a page: where an exam is listed, a
-  // code in a callout may belong to another exam (a replacement, say) and stays
-  // ignored unless the page lists it too.
+  // (GH-700 on 2026-10-14). The certification of a single Office exam only has
+  // an "Exam MO-220 skills outline" card. Only for such a page: where an exam is
+  // listed, a code in a callout may belong to another exam (a replacement, say)
+  // and stays ignored unless the page lists it too.
   if (exams.size === 0) {
     const named = new RegExp(
       `\\b(?:beta|new|upcoming)\\s+exam\\s+(${CODE_SOURCE})(?![\\w-])`,
@@ -1219,7 +1223,10 @@ export function parseCertificationPage(html) {
         continue;
       }
       const match = stripTags(anchor[2]).match(
-        new RegExp(`^Exam\\s+(${CODE_SOURCE})\\s+study guide$`, "i"),
+        new RegExp(
+          `^Exam\\s+(${CODE_SOURCE})\\s+(?:study guide|skills outline)$`,
+          "i",
+        ),
       );
       const code = match ? validCode(match[1]) : null;
       if (code) addExam(code);
@@ -1724,9 +1731,9 @@ export function trackerContent(tracker) {
  * Splits the new records into alerts and silent entries. An exam is silent
  * when its family is ignored (IGNORED_PREFIXES) or it already has a hub page;
  * everything else is alerted, including a prefix that is neither mapped to a
- * hub area nor ignored (a new exam family). A certification is silent when it
- * is a MOS certification or all its exams are in ignored families; one that
- * lists no exam yet, or any other exam, is alerted.
+ * hub area nor ignored (a new exam family). A certification is silent when all
+ * its exams are in ignored families (an Office 2019 one, say); one that lists no
+ * exam yet, or any other exam, is alerted.
  */
 export function selectAlerts({ newExamCodes, newCertSlugs, scan, hubPage }) {
   const alertExams = [];
@@ -1746,9 +1753,7 @@ export function selectAlerts({ newExamCodes, newCertSlugs, scan, hubPage }) {
   for (const slug of newCertSlugs) {
     const cert = scan.certs.get(slug);
     const codes = [...cert.exams];
-    if (cert.types.includes("mos")) {
-      silentCerts.push({ slug, reason: "MOS certification" });
-    } else if (codes.length > 0 && codes.every(isIgnoredCode)) {
+    if (codes.length > 0 && codes.every(isIgnoredCode)) {
       silentCerts.push({ slug, reason: "exams outside the hub areas" });
     } else {
       alertCerts.push(slug);
@@ -2687,25 +2692,36 @@ async function readStudyGuide(cfg, code, ifModifiedSince, deadline) {
 /**
  * The exams of OUTLINE_PREFIXES that have a hub page and no study guide in the
  * sitemap: their Learn exam page (it redirects to the certification page for
- * some) links the skills outline, which then counts as the exam's guide. An
+ * some) links the skills outline, which then counts as the exam's guide. A newer
+ * exam has no page of its own (404), so the certification that is earned with it
+ * alone is read instead. An outline that the reader does not know
+ * (UNREAD_OUTLINES) is not looked for. An
  * outline has no sitemap date (""), like a guide whose sitemap entry has no
  * <lastmod>: the conditional request on the PDF's Last-Modified decides whether
  * it is read in full. A page that cannot be read, or
  * that links no outline, leaves the exam out for this run (its record stays as
  * it was) and says so in the log.
  */
-async function findSkillsOutlines(cfg, sitemap, deadline) {
+async function findSkillsOutlines(cfg, sitemap, scan, deadline) {
   const found = [];
   for (const code of listHubCodes(cfg)) {
     if (!OUTLINE_PREFIXES.has(code.split("-")[0]) || sitemap.guides.has(code))
       continue;
+    if (UNREAD_OUTLINES.has(code)) continue;
     if (deadline.expired()) break;
-    await sleep(cfg.fetchDelayMs);
-    const page = await fetchText(
-      cfg,
-      `${cfg.baseUrl}/en-us/credentials/certifications/exams/${code.toLowerCase()}/`,
-      deadline,
+    const read = async (path) => {
+      await sleep(cfg.fetchDelayMs);
+      return fetchText(
+        cfg,
+        `${cfg.baseUrl}/en-us/credentials/certifications/${path}/`,
+        deadline,
+      );
+    };
+    let page = await read(`exams/${code.toLowerCase()}`);
+    const own = [...(scan.exams.get(code)?.certs.keys() ?? [])].find(
+      (slug) => scan.certs.get(slug)?.exams.size === 1,
     );
+    if (page.status === 404 && own) page = await read(own);
     if (!page.ok) {
       console.log(
         `${code}: the exam page could not be read (${describeFailure(page)}); its skills outline is not checked this run.`,
@@ -5692,9 +5708,8 @@ async function main(cfg) {
     const forceHint =
       "Set FORCE_BASELINE=1 to record them silently if they are real: run the workflow manually with " +
       "`force_baseline` enabled, or run the script locally with that variable and commit the tracker.";
-    // Only the exams that would be alerted count: Office and legacy families
-    // (MO-*, 70-*) come in bunches and are tracked silently, like an exam that
-    // already has a hub page.
+    // Only the exams that would be alerted count: legacy families (70-*) come in
+    // bunches and are tracked silently, like an exam that already has a hub page.
     const pct = (alertExams.length * 100) / Math.max(knownExams.size, 1);
     if (alertExams.length > cfg.maxNewExams || pct > cfg.maxNewPct) {
       throw new ExtractionError(
@@ -5705,7 +5720,7 @@ async function main(cfg) {
       );
     }
     // Renamed slugs look like a flood of new certifications although no exam is
-    // new. MOS certifications come in bunches and are silent anyway.
+    // new. MOS certifications come in bunches, one for each app of an Office version.
     const countedCerts = newCertSlugs.filter(
       (slug) => !scan.certs.get(slug).types.includes("mos"),
     );
@@ -5726,7 +5741,7 @@ async function main(cfg) {
   let guideRun = null;
   if (sitemap) {
     try {
-      await findSkillsOutlines(cfg, sitemap, guideDeadline);
+      await findSkillsOutlines(cfg, sitemap, scan, guideDeadline);
       guideRun = await checkStudyGuides(cfg, {
         sitemap,
         previous,
@@ -5781,8 +5796,7 @@ async function main(cfg) {
       );
     }
     console.log(
-      `${scan.noExamPages.length} of ${pages.size} certification pages list no exam ` +
-        "(the mos-* and educator certifications normally list none).",
+      `${scan.noExamPages.length} of ${pages.size} certification pages list no exam.`,
     );
     writeStepSummary(cfg, {
       label,

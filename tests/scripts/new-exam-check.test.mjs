@@ -392,6 +392,25 @@ test("a page with several exams lists them all, with and without a card name", (
   );
 });
 
+test("the certification of a single Office exam names it only in the card of its skills outline", () => {
+  const html = fixture("cert-mos-single-exam.html"); // MO-220, December 2026
+  const codes = (page) =>
+    parseCertificationPage(page).exams.map((exam) => exam.code);
+  assert.deepEqual(codes(html), ["MO-220"]);
+  // No name, page or beta status is made up from it.
+  const [exam] = parseCertificationPage(html).exams;
+  assert.equal(exam.name, "");
+  assert.equal(exam.examPage, false);
+  assert.equal(exam.betaKnown, false);
+  // Where the page lists its exam, a card that names another one is no evidence.
+  assert.deepEqual(
+    codes(
+      html.replace("</main>", "<a href='?examUid=exam.MO-210'>x</a></main>"),
+    ),
+    ["MO-210"],
+  );
+});
+
 test("an exam card without a name still yields its exam, from its text or its link", () => {
   const page = parseCertificationPage(
     '<meta name="uid" content="certification.x" />' +
@@ -1012,7 +1031,7 @@ test("a failed exam page probe is no evidence: the exam-page tags of the last re
   assert.deepEqual(rows(evidence(new Map(), [])["AB-7"]), ["check:beta:AB-7"]);
 });
 
-test("a new exam family is alerted, while Office and legacy families and empty MOS certifications stay silent", () => {
+test("new exam families, new Office exams and certifications without an exam are alerted, Office 2019 and legacy ones stay silent", () => {
   const cert = (exams, types = ["certification"]) => ({
     exams: new Set(exams),
     types,
@@ -1023,27 +1042,41 @@ test("a new exam family is alerted, while Office and legacy families and empty M
       ["family", cert(["CP-100"])],
       ["mixed", cert(["MO-100", "CP-101"])],
       ["office", cert(["MO-100", "77-200"])],
+      ["mos-2019", cert(["MO-100"], ["certification", "mos"])],
+      ["mos-new", cert(["MO-951"], ["certification", "mos"])],
     ]),
   };
   const result = selectAlerts({
-    newExamCodes: ["CP-100", "98-366", "CP-101", "70-740", "MO-100"],
-    newCertSlugs: ["mos-empty", "family", "mixed", "office"],
+    newExamCodes: ["CP-100", "98-366", "CP-101", "70-740", "MO-100", "MO-951"],
+    newCertSlugs: [
+      "mos-empty",
+      "family",
+      "mixed",
+      "office",
+      "mos-2019",
+      "mos-new",
+    ],
     scan,
     hubPage: () => false,
   });
-  assert.deepEqual(result.alertExams, ["CP-100", "CP-101"]);
+  assert.deepEqual(result.alertExams, ["CP-100", "CP-101", "MO-951"]);
   assert.deepEqual(
     result.silentExams.map((entry) => entry.code),
     ["98-366", "70-740", "MO-100"],
   );
-  assert.deepEqual(result.alertCerts, ["family", "mixed"]);
+  assert.deepEqual(result.alertCerts, [
+    "mos-empty",
+    "family",
+    "mixed",
+    "mos-new",
+  ]);
   assert.deepEqual(
     result.silentCerts.map((entry) => entry.slug),
-    ["mos-empty", "office"],
+    ["office", "mos-2019"],
   );
 });
 
-test("alert selection skips hub pages, other families and MOS certifications", () => {
+test("alert selection skips hub pages, other families and the Office 2019 certifications", () => {
   const cert = (exams, types = ["certification"]) => ({
     exams: new Set(exams),
     types,
@@ -3430,13 +3463,16 @@ function certHtml(c) {
         `<a href="/en-us/credentials/certifications/schedule-through-pearson-vue?examUid=exam.${e.code}&amp;examUrl=https://learn.microsoft.com/credentials/certifications" data-exam-provider-link="">Schedule exam</a>`,
     )
     .join("\n");
+  const outline = c.outline
+    ? `<a class="card-title" href="${c.outline}" data-linktype="external">Exam ${c.outlineCode} skills outline</a>`
+    : "";
   const callout = c.announcement
     ? `<div class="IMPORTANT"><p>Important</p><p><a href="${c.announcement}" data-linktype="external">Learn more about the beta exam ${c.exams[0].code}</a></p></div>`
     : "";
   return (
     `<!DOCTYPE html><html><head><title>${c.title}${c.beta ? " (beta)" : ""} - Certifications | Microsoft Learn</title>` +
     `<meta name="uid" content="certification.${c.slug}" /><meta name="schema" content="Certification" />${metas}</head>` +
-    `<body><main><h1>${c.title}</h1>${callout}${cards}${schedule}</main></body></html>`
+    `<body><main><h1>${c.title}</h1>${callout}${cards}${schedule}${outline}</main></body></html>`
   );
 }
 
@@ -4669,7 +4705,7 @@ test("a flood of new certifications without new exams is a structure change, but
     assert.equal(forced.outputs.baseline_updated, "true");
     assert.equal((await readTracker(box)).certifications.length, 17);
 
-    // Office certifications arrive in bunches (most list no exam) and are silent anyway.
+    // Office certifications arrive in bunches, one for each app: they are news, not a structure change.
     for (let i = 0; i < 6; i++) {
       world.certs.push(
         cert(`mos-new-${i}`, [], { layout: "none", types: ["mos"] }),
@@ -4677,8 +4713,8 @@ test("a flood of new certifications without new exams is a structure change, but
     }
     const office = await runMonitor(box, learn);
     assert.equal(office.code, 0, office.stderr);
-    assert.equal(office.outputs.changes_found, "false");
-    assert.equal(office.outputs.baseline_updated, "true");
+    assert.equal(office.outputs.changes_found, "true");
+    assert.match(await readFile(box.report, "utf8"), /mos-new-5/);
   } finally {
     await learn.close();
   }
@@ -10392,6 +10428,58 @@ test("a MOS exam page's skills outline is read like a study guide: recorded sile
       JSON.parse(await readFile(historyFile, "utf8")).versions.length,
       2,
     );
+  } finally {
+    await learn.close();
+  }
+});
+
+test("a new Office certification is reported with the exam its outline names, and the outline is read from there once the hub has a page", async () => {
+  const { world, learn, box } = await guideBaselined();
+  world.routes = {
+    "/files/MO-951_OD.pdf": (request, response) => {
+      response.setHeader("content-type", "application/pdf");
+      response.end(outlinePdf(outlineLines("MO-951")));
+    },
+  };
+  const office = (slug, code) =>
+    cert(slug, [], {
+      layout: "none",
+      types: ["mos"],
+      outline: `/files/${code}_OD.pdf`,
+      outlineCode: code,
+    });
+  world.certs.push(office("mos-word-2099", "MO-951"));
+  world.certs.push(office("mos-excel-2019-again", "MO-200"));
+  try {
+    const first = await runMonitor(box, learn);
+    assert.equal(first.code, 0, first.stderr);
+    assert.equal(first.outputs.changes_found, "true");
+    const report = await readFile(box.report, "utf8");
+    assert.match(report, /MO-951/);
+    assert.match(report, /mos-word-2099/);
+    assert.doesNotMatch(report, /MO-200|mos-excel-2019-again/);
+    const { certifications, exams } = await readTracker(box);
+    assert.deepEqual(
+      certifications.find((c) => c.slug === "mos-word-2099").exams,
+      ["MO-951"],
+    );
+    assert.ok(exams.some((e) => e.code === "MO-200"));
+
+    // Learn has no page for the exam itself (404), so its certification leads to the outline.
+    await mkdir(join(box.docs, "office"), { recursive: true });
+    await writeFile(join(box.docs, "office", "MO-951.mdx"), "---\n---\n");
+    const second = await runMonitor(box, learn, { TODAY: "2026-10-10" });
+    assert.equal(second.code, 0, second.stderr);
+    assert.match(second.stdout, /Skills outlines found for MO-951\./);
+    assert.ok(
+      await exists(join(box.dir, "study-guide-history", "MO-951.json")),
+    );
+
+    // An outline in a layout that the reader does not know is not looked for.
+    await writeFile(join(box.docs, "office", "MO-220.mdx"), "---\n---\n");
+    const third = await runMonitor(box, learn, { TODAY: "2026-10-11" });
+    assert.equal(third.code, 0, third.stderr);
+    assert.doesNotMatch(third.stdout, /MO-220: |unparsable: .*MO-220/);
   } finally {
     await learn.close();
   }

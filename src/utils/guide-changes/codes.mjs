@@ -15,5 +15,10 @@ export function examCodeOfEntry(id) {
 // (scripts/lib/skills-outline.mjs) and the change page links it.
 export const OUTLINE_PREFIXES = new Set(["MO"]);
 
+// Exams whose outline the monitor cannot read: the Excel exams for a job have Certiport's own layout, two columns
+// with skill groups that have no weight. Their pages link the outline, but nothing records its versions, so they
+// have no Study Guide Changes page and no card for one (docs/study-guide-changes.md, "Skills outlines").
+export const UNREAD_OUTLINES = new Set(["MO-220", "MO-230", "MO-240"]);
+
 /** The address of an exam's Study Guide Changes page. */
 export const changePath = (code) => `/certs/changelog/${code.toLowerCase()}/`;

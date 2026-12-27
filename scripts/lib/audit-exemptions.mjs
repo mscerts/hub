@@ -19,6 +19,12 @@ export const EXEMPT = Object.freeze({
       "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
     "MO-211":
       "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
+    "MO-220":
+      "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-27)",
+    "MO-230":
+      "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-27)",
+    "MO-240":
+      "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-27)",
     "MO-310":
       "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
   }),
@@ -57,6 +63,12 @@ export const EXEMPT = Object.freeze({
       "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
     "MO-211":
       "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
+    "MO-220":
+      "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-27)",
+    "MO-230":
+      "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-27)",
+    "MO-240":
+      "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-27)",
     "MO-310":
       "Microsoft Office Specialist exam: the skills are practised in the Office app itself and Microsoft publishes no labs for it, so the office area has no lab pages by design (checked 2026-12-10)",
   }),
