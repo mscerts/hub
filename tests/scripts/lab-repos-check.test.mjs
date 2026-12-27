@@ -48,6 +48,7 @@ import {
   newRepoFinding,
   nextLink,
   normalizeTracker,
+  onlyArchived,
   ownerClass,
   parseRepoUrl,
   repoLink,
@@ -255,14 +256,19 @@ test("comments are removed but the line numbers stay true", () => {
 async function makeDocs(files) {
   const dir = await tempDir();
   const docsDir = join(dir, "docs");
+  const archiveDir = join(dir, "archive");
   for (const [rel, content] of Object.entries(files)) {
-    const file = join(docsDir, rel);
+    // "archive:labs/azure/az-800.mdx" is a page of the archive
+    const file = rel.startsWith("archive:")
+      ? join(archiveDir, rel.slice("archive:".length))
+      : join(docsDir, rel);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, content);
   }
   return {
     dir,
     docsDir,
+    archiveDir,
     trackerFile: join(dir, "tracker.json"),
     ignoreFile: join(dir, "ignore.json"),
     reportFile: join(dir, "report.md"),
@@ -351,6 +357,52 @@ test("owners are classified: Microsoft-owned, the hub's own, or third-party", ()
     assert.equal(ownerClass(owner), "third-party", owner);
   }
   assert.ok(MICROSOFT_OWNERS.has("microsoftlearning"));
+});
+
+test("the archived pages of retired exams are read too, under their own path", async () => {
+  const docs = await makeDocs({
+    "labs/azure/az-802.mdx": page("https://github.com/MicrosoftLearning/Both"),
+    "archive:labs/azure/az-800.mdx": page(
+      "https://microsoftlearning.github.io/AZ-800-Old/Instructions/a.html",
+      "https://github.com/MicrosoftLearning/both",
+    ),
+  });
+  const { refs, fileCount, liveCount } = extractReferences(
+    docs.docsDir,
+    docs.archiveDir,
+  );
+  assert.equal(fileCount, 2);
+  assert.equal(liveCount, 1, "only a live page counts for the failsafe");
+  const old = refs.get("microsoftlearning/az-800-old");
+  assert.deepEqual(
+    old.locations.map((l) => [l.file, l.line]),
+    [["src/content/archive/labs/azure/az-800.mdx", 4]],
+  );
+  assert.equal(onlyArchived(old), true);
+  assert.equal(onlyArchived(refs.get("microsoftlearning/both")), false);
+  assert.equal(extractReferences(docs.docsDir).refs.size, 1);
+});
+
+test("every lab repository that only the archive links is checked", () => {
+  const { refs, fileCount, liveCount } = extractReferences(
+    join(root, "src", "content", "docs"),
+    join(root, "src", "content", "archive"),
+  );
+  const live = extractReferences(join(root, "src", "content", "docs"));
+  assert.equal(liveCount, live.refs.size);
+  assert.ok(fileCount > live.fileCount, "the archive has pages");
+  for (const key of [
+    "microsoftlearning/az-800-administering-windows-server-hybrid-core-infrastructure",
+    "microsoftlearning/az-801-configuring-windows-server-hybrid-advanced-services",
+  ]) {
+    // or the fork its cards are switched to one day
+    const ref =
+      refs.get(key) ??
+      refs.get(key.replace("microsoftlearning", "teriaavibes"));
+    assert.ok(ref && onlyArchived(ref), key);
+    for (const loc of ref.locations)
+      assert.ok(existsSync(join(root, loc.file)), loc.file);
+  }
 });
 
 test("the real content yields a plausible reference set", () => {
@@ -1551,6 +1603,28 @@ test("the report names the repository, what is wrong, where it is linked and wha
   assert.ok(!/@everyone/.test(report), "description is neutralised");
 });
 
+test("a repository that only an archived page links gets advice of its own", () => {
+  const ctx = reportCtx();
+  const ref = ctx.refs.get("microsoftlearning/az400-x");
+  const advice =
+    /Only the archived page of a retired exam links it.*point the cards at the copy/;
+  assert.doesNotMatch(buildReport(ctx), advice);
+  // one live page is enough for the usual advice
+  ref.locations[0].file = "src/content/archive/labs/azure/az-400.mdx";
+  assert.doesNotMatch(buildReport(ctx), advice);
+  for (const loc of ref.locations)
+    loc.file = "src/content/archive/labs/azure/az-400.mdx";
+  const report = buildReport(ctx);
+  assert.match(report, advice);
+  assert.ok(report.includes("`src/content/archive/labs/azure/az-400.mdx:12`"));
+  // a new name is an address to update, on an archived page too
+  ctx.linkedFindings[0].kind = "renamed";
+  ctx.linkedFindings[0].detail = { renamedTo: "MicrosoftLearning/New" };
+  const renamed = buildReport(ctx);
+  assert.doesNotMatch(renamed, advice);
+  assert.match(renamed, /Replace the old name in every link listed/);
+});
+
 test("the report keeps hostile text inert and stays inside the size limit", () => {
   const ctx = reportCtx();
   ctx.linkedFindings[0].detail.hint =
@@ -1935,6 +2009,7 @@ async function world(extraFiles = {}, serverState = {}) {
   const env = {
     GH_TOKEN: "test-token",
     DOCS_DIR: docs.docsDir,
+    ARCHIVE_DIR: docs.archiveDir,
     TRACKER_FILE: docs.trackerFile,
     IGNORE_FILE: docs.ignoreFile,
     // a file that does not exist: the tests must not depend on the real retiring exams
@@ -2235,6 +2310,41 @@ test("force_baseline accepts a flood of new repositories silently", async () => 
     readFileSync(env.REPORT_FILE, "utf8"),
     /AZ400-OLD/,
     "the linked problems are still reported",
+  );
+});
+
+test("a lab repository that Microsoft deletes is reported when only an archived page links it", async () => {
+  const { github, env } = await world({
+    "archive:labs/azure/az-800.mdx": page(
+      "https://github.com/MicrosoftLearning/AZ-800-Old/blob/master/a.md",
+      "https://github.com/MicrosoftLearning/AZ-800-Old/blob/master/b.md",
+    ),
+  });
+  github.repos["MicrosoftLearning/AZ-800-Old"] = {
+    body: repoBody("MicrosoftLearning/AZ-800-Old"),
+    readme: README_PLAIN,
+  };
+  const before = await run(cfgOf(env));
+  assert.deepEqual(
+    before.linkedFindings.map((f) => f.key),
+    ["microsoftlearning/az400-old"],
+  );
+  assert.ok(
+    ![...before.watched.keys()].includes("AZ-800"),
+    "a retired exam's code is not looked for in new repositories",
+  );
+  delete github.repos["MicrosoftLearning/AZ-800-Old"];
+  const later = await run(cfgOf(env));
+  const gone = later.linkedFindings.find((f) => f.kind === "gone");
+  assert.equal(gone.key, "microsoftlearning/az-800-old");
+  assert.match(
+    later.report,
+    /`src\/content\/archive\/labs\/azure\/az-800\.mdx:4` \(2 links\)/,
+  );
+  // the archive cannot hide that the live pages were not found
+  await assert.rejects(
+    run(cfgOf({ ...env, MIN_REFERENCES: "4" })),
+    /Only 3 GitHub repositories were found/,
   );
 });
 
