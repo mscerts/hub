@@ -770,6 +770,73 @@ test("a temporary assignment is reported when the retirement date has passed or 
   assert.match(view.temporary[0].why, /AZ-401 has its own course now/);
 });
 
+test("the decision about a temporary assignment holds in the runs after it", () => {
+  const courses = [course("AZ-400T00")];
+  const pagesOf = (file) => byKey(file).get("az-400t00").pages;
+  const replacement = (file) => pagesOf(file).find((p) => p.page === "AZ-401");
+  const review = (file, today) => {
+    const { replacements, temporary } = checkHub({
+      file,
+      hubPages,
+      cards: [],
+      retiring,
+      today,
+    });
+    return [replacements.length, temporary.length];
+  };
+  const confirmed = () => {
+    const { file } = sync(emptyFile(), courses);
+    replacement(file).state = "confirmed";
+    return file;
+  };
+  const late = { today: "2027-02-03" };
+
+  // kept as it is until the maintainer decides, reported every week
+  const due = sync(confirmed(), courses, late).file;
+  assert.deepEqual(replacement(due), {
+    page: "AZ-401",
+    state: "confirmed",
+    origin: "replacement",
+    temporary: { for: "AZ-400" },
+  });
+  assert.deepEqual(review(due, "2027-02-03"), [0, 1]);
+
+  // removed after the old exam retired: it does not come back
+  const removed = structuredClone(due);
+  byKey(removed).get("az-400t00").pages = pagesOf(removed).filter(
+    (p) => p.page !== "AZ-401",
+  );
+  const after = sync(removed, courses, { today: "2027-02-10" }).file;
+  assert.equal(replacement(after), undefined);
+  assert.deepEqual(review(after, "2027-02-10"), [0, 0]);
+
+  // removed because the new exam has a course of its own: the same, also while the old exam can be taken
+  const both = [...courses, course("AZ-401T00")];
+  const gone = sync(emptyFile(), both).file;
+  assert.equal(replacement(gone), undefined);
+  assert.deepEqual(review(gone, "2026-12-01"), [0, 0]);
+
+  // kept for good: `temporary` stays away, and nothing is reported
+  const good = structuredClone(due);
+  delete replacement(good).temporary;
+  replacement(good).note = "still the best course";
+  const later = sync(good, both, { today: "2027-02-10" }).file;
+  assert.deepEqual(replacement(later), {
+    page: "AZ-401",
+    state: "confirmed",
+    origin: "replacement",
+    note: "still the best course",
+  });
+  assert.deepEqual(review(later, "2027-02-10"), [0, 0]);
+
+  // rejected: it stays rejected
+  const never = structuredClone(due);
+  replacement(never).state = "rejected";
+  const still = sync(never, courses, { today: "2026-12-01" }).file;
+  assert.equal(replacement(still).state, "rejected");
+  assert.deepEqual(review(still, "2026-12-01"), [0, 0]);
+});
+
 test("a retiring Applied Skill built on a tracked course is reported", () => {
   const modulesOf = () => new Set(["/m/1"]);
   const { file } = sync(emptyFile(), [course("MS-4018")], {
