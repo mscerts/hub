@@ -670,6 +670,31 @@ test("a change that moves nothing but the date shows no banner", () => {
   assert.equal(state.banner, null);
 });
 
+test("a guide that Microsoft publishes after its own date counts from that date, not from the day we saw it", () => {
+  // MB-820: the skills of November 20, 2026 were on Microsoft's page on December 9
+  for (const before of ["2025-06-10", null]) {
+    const history = historyOf(
+      [before, domains(), "2026-10-20"],
+      ["2026-11-20", TOPICS(), "2026-12-09"],
+    );
+    const state = versionState(history, at("2026-12-10"));
+    assert.deepEqual(state.change.effective, {
+      date: "2026-11-20",
+      basis: "effective",
+    });
+    assert.equal(state.banner.kind, "recent");
+    assert.equal(state.banner.daysAgo, 20);
+    // the 30 days count from that date too
+    assert.ok(versionState(history, at("2026-12-19")).banner);
+    assert.equal(versionState(history, at("2026-12-20")).banner, null);
+    const page = buildChangePage(history, { now: at("2026-12-28") });
+    assert.match(
+      plain(tab(page, "Changes").note),
+      /The new version took effect on November 20, 2026\./,
+    );
+  }
+});
+
 test("an undated version takes the day we first saw it", () => {
   const history = historyOf(
     [null, domains(), "2026-10-01"],

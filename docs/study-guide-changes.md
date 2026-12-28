@@ -120,7 +120,7 @@ The state of a history on a day (`versionState`):
 | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | moved the day (the same skills, another date)                | the change is upcoming for the new day; the banner, the Changes tab and the News entry say which day was announced first                                                                                    |
 | announced other skills instead                               | the change is the one from the version in force to the newest; the banner and the Changes tab say that the skills announced before were replaced                                                            |
-| took it back (the new version counts from the day we saw it) | with the old skills: no banner, the Changes tab says that the announced version was taken back, and the News page has a notice, because it had announced the change; with other skills: a change of its own |
+| took it back                                                 | with the old skills: no banner, the Changes tab says that the announced version was taken back, and the News page has a notice, because it had announced the change; with other skills: a change of its own |
 
 Until 2026-12-25 such a version became the current one as soon as its old date passed. The course pages have their part in this, see [course-next.md](course-next.md#when-microsoft-moves-the-day-or-takes-the-change-back).
 
@@ -176,7 +176,7 @@ When Microsoft changes a guide of a pair, the tab shows the stale notice and fal
 
 ### Dates
 
-The date of a change is the date the new version states. For an undated version, or one whose date had passed when it appeared, it is the day the monitor first saw it, and the page then says "We saw the study guide change on `<date>`"; only after an older guide shown by mistake is it the stated date, because the day we saw it is just the day Microsoft's page was right again (MB-310: August 18, 2026, seen on December 7). A date in the future reads "takes effect on `<date>`", or "in `<month>`" when the guide names only the month.
+The date of a change is the date the new version states, also when Microsoft published the guide after that day (MB-820: the skills of November 20, 2026 were on its page on December 9) or showed an older one by mistake in between (MB-310: August 18, 2026, seen on December 7): somebody who sat the exam in between was tested on the new skills. The 30 days of the banner and the News page count from that date too, so a change that Microsoft publishes a month late has neither; the change page and the monitor's issue have it. For an undated version, or one whose date is not later than the date of the version it replaced, the date is the day the monitor first saw it, and the page then says "We saw the study guide change on `<date>`". A date in the future reads "takes effect on `<date>`", or "in `<month>`" when the guide names only the month.
 
 ### The banner and the 30-day window
 
