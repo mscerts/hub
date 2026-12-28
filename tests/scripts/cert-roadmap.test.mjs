@@ -1558,6 +1558,11 @@ test("a result that leads to one certification has the name Microsoft Learn give
   }
   assert.ok(named > 40, `${named} results`);
 
+  // an exam has the name of the certification it earns by itself, not of one that takes several exams
+  for (const { exams, title } of loadCertPoster(root).certifications)
+    if (exams.length === 1 && exams[0].status !== "RETIRED")
+      assert.equal(titles.get(exams[0].code), title);
+
   // the last exam to start with gives the name, an own title wins, and a result nothing names is reported
   const exams = (...codes) =>
     codes.map((code) => ({
@@ -2711,6 +2716,13 @@ test("the first question chooses between one certification and a learning plan",
 
 test("the short route asks for one answer at a time and always ends in one certification, or the list of Office exams", () => {
   const live = new Set(examCodesOf(roadmap));
+  const officeAssociates = loadCertPoster(root)
+    .certifications.filter(
+      ({ area, tier, exams }) =>
+        area === "office" && tier !== "expert" && exams.length === 1,
+    )
+    .map(({ exams }) => exams[0].code)
+    .sort();
   const paths = [];
   const walk = (id, depth) => {
     const step = fullRoadmap.steps[id];
@@ -2729,8 +2741,11 @@ test("the short route asks for one answer at a time and always ends in one certi
     if (result.list) {
       // the Office apps: their Associate exams to choose from, and no other list
       assert.equal(id, "r-one-office");
-      assert.ok(result.exams.length > 1);
-      assert.ok(result.exams.every((exam) => exam.code.startsWith("MO-")));
+      assert.deepEqual(
+        result.exams.map((exam) => exam.code).sort(),
+        officeAssociates,
+        "oneCertification.lists in cert-roadmap.json names every Office exam below the Expert level",
+      );
       for (const exam of result.exams) assert.ok(live.has(exam.code));
       assert.equal(result.next.to, "business-focus");
       return;

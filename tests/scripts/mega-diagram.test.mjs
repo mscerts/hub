@@ -56,6 +56,26 @@ test("the committed diagram is built from its parts", () => {
     new Script(code);
 });
 
+test("the app of an Office exam is on the diagram, also when no study guide of it is recorded", () => {
+  const { examProducts } = JSON.parse(read("tools/mega-diagram/products.json"));
+  const office = today.nodes.filter(
+    ({ exams }) => exams.length === 1 && exams[0].startsWith("MO-"),
+  );
+  assert.ok(office.length > 5);
+  for (const { id, exams, productPills } of office) {
+    const apps = examProducts[exams[0]];
+    assert.ok(
+      apps,
+      `${exams[0]}: name its app under examProducts in products.json`,
+    );
+    assert.deepEqual(
+      productPills.products.map(({ name }) => name).sort(),
+      [...apps].sort(),
+      id,
+    );
+  }
+});
+
 test("the committed diagram shows every relationship as the file has it", () => {
   const shown = new Map(
     model.edges
@@ -528,6 +548,24 @@ test("a long description is laid out as its parts say", () => {
   assert.equal(parts[1].groups, null);
   assert.equal(parts[1].text, "oil, dust and rust.");
   assert.deepEqual(more, ["Then nothing. It is dated May 1, 2026."]);
+});
+
+test("a part of an outline without weights has only its number of skills", () => {
+  const { intro, parts, more } = readable(
+    "AA-1 is new (12 skills). The outline lists two parts. " +
+      "Running them (5 skills, the most of any part): starting (keys) and moving (wheels). " +
+      "Looking after them (1 skill): oil. It has no weights.",
+  );
+  assert.equal(intro, "The outline lists two parts.");
+  assert.deepEqual(
+    parts.map(({ name, weight, note }) => [name, weight, note]),
+    [
+      ["Running them", "", "5 skills, the most of any part"],
+      ["Looking after them", "", "1 skill"],
+    ],
+  );
+  assert.equal(parts[0].groups.length, 2);
+  assert.deepEqual(more, ["It has no weights."]);
 });
 
 test("a list never makes one name of several topics", () => {

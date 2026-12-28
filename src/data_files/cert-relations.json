@@ -1307,7 +1307,7 @@
       "to": "mos-excel-associate-m365-apps",
       "level": 3,
       "interest": "another Office app",
-      "text": "Word (MO-110) and Excel (MO-210) are two of the three Associate exams for Microsoft 365 Apps. Neither has to come first: take the one your work needs, then the other, to move toward the full Associate certification.",
+      "text": "Word (MO-110) and Excel (MO-210) are two of the three exams that earn the combined Associate certification for Microsoft 365 Apps. Neither has to come first: take the one your work needs, then the other.",
       "mutual": true
     },
     {
@@ -1316,7 +1316,7 @@
       "to": "mos-powerpoint-associate-m365-apps",
       "level": 3,
       "interest": "another Office app",
-      "text": "Word (MO-110) and PowerPoint (MO-310) are two of the three Associate exams for Microsoft 365 Apps. Neither has to come first: take the one your work needs, then the other, to move toward the full Associate certification.",
+      "text": "Word (MO-110) and PowerPoint (MO-310) are two of the three exams that earn the combined Associate certification for Microsoft 365 Apps. Neither has to come first: take the one your work needs, then the other.",
       "mutual": true
     },
     {
@@ -1441,7 +1441,7 @@
       "to": "mos-powerpoint-associate-m365-apps",
       "level": 3,
       "interest": "another Office app",
-      "text": "Excel (MO-210) and PowerPoint (MO-310) are two of the three Associate exams for Microsoft 365 Apps. Neither has to come first: take the one your work needs, then the other, to move toward the full Associate certification.",
+      "text": "Excel (MO-210) and PowerPoint (MO-310) are two of the three exams that earn the combined Associate certification for Microsoft 365 Apps. Neither has to come first: take the one your work needs, then the other.",
       "mutual": true
     },
     {
@@ -1469,6 +1469,90 @@
       "level": 2,
       "interest": "",
       "text": "MO-211 earns the Expert certification only together with the Associate certification, and that needs the PowerPoint exam (MO-310) as well as the Word and Excel ones. So MO-310 is not only broadening: it is part of the way to the Expert."
+    },
+    {
+      "pair": "MO-210 → MO-220",
+      "from": "mos-excel-associate-m365-apps",
+      "to": "mos-excel-for-accounting-associate",
+      "level": 3,
+      "interest": "Excel for accounting / the combined Word, Excel and PowerPoint certification",
+      "text": "MO-210 tests Excel itself and is the usual start for someone new to it. MO-220 tests Excel on accounting work, such as trial balances, financial statements, bank reconciliations and payroll, and expects you to know the accounting. Only MO-210 counts toward the combined Associate certification.",
+      "mutual": true
+    },
+    {
+      "pair": "MO-210 → MO-230",
+      "from": "mos-excel-associate-m365-apps",
+      "to": "mos-excel-for-business-finance-associate",
+      "level": 3,
+      "interest": "Excel for business finance / the combined Word, Excel and PowerPoint certification",
+      "text": "MO-210 tests Excel itself and is the usual start for someone new to it. MO-230 tests Excel on business finance, such as variances, ratios, loans, investments and forecasts, and expects you to know the finance. Only MO-210 counts toward the combined Associate certification.",
+      "mutual": true
+    },
+    {
+      "pair": "MO-210 → MO-240",
+      "from": "mos-excel-associate-m365-apps",
+      "to": "mos-excel-for-operational-management-associate",
+      "level": 3,
+      "interest": "Excel for operational management / the combined Word, Excel and PowerPoint certification",
+      "text": "MO-210 tests Excel itself and is the usual start for someone new to it. MO-240 tests Excel on running operations, such as planning, supply chain, budgets, workforce and dashboards, and expects you to know that work. Only MO-210 counts toward the combined Associate certification.",
+      "mutual": true
+    },
+    {
+      "pair": "MO-211 → MO-220",
+      "from": "mos-excel-expert-m365-apps",
+      "to": "mos-excel-for-accounting-associate",
+      "level": 3,
+      "reverseLevel": 2,
+      "interest": "Excel for accounting / advanced Excel",
+      "text": "MO-220 already uses some of the Excel features that Microsoft tests in MO-211 and not in MO-210, such as lookup functions, data validation and PivotTables, but on accounting work. MO-211 goes further into Excel itself: nested functions, what-if analysis, advanced charts and simple macros. Neither needs another certification first.",
+      "mutual": true
+    },
+    {
+      "pair": "MO-211 → MO-230",
+      "from": "mos-excel-expert-m365-apps",
+      "to": "mos-excel-for-business-finance-associate",
+      "level": 3,
+      "reverseLevel": 2,
+      "interest": "Excel for business finance / advanced Excel",
+      "text": "MO-230 already uses some of the Excel features that Microsoft tests in MO-211 and not in MO-210, such as what-if analysis, data validation and the tools that check formulas, but on business finance. MO-211 goes further into Excel itself: lookups, nested functions, PivotTables, advanced charts and simple macros. Neither needs another certification first.",
+      "mutual": true
+    },
+    {
+      "pair": "MO-211 → MO-240",
+      "from": "mos-excel-expert-m365-apps",
+      "to": "mos-excel-for-operational-management-associate",
+      "level": 3,
+      "reverseLevel": 2,
+      "interest": "Excel for operational management / advanced Excel",
+      "text": "MO-240 already uses some of the Excel features that Microsoft tests in MO-211 and not in MO-210, such as Goal Seek, data validation, PivotTables and PivotCharts, but on running operations. MO-211 goes further into Excel itself: lookups, nested functions, advanced charts and simple macros. Neither needs another certification first.",
+      "mutual": true
+    },
+    {
+      "pair": "MO-220 → MO-230",
+      "from": "mos-excel-for-accounting-associate",
+      "to": "mos-excel-for-business-finance-associate",
+      "level": 3,
+      "interest": "Excel for business finance / Excel for accounting",
+      "text": "Accounting and business finance are close: both exams prepare data in the same way and include financial ratios, loan amortization schedules and dashboards. MO-220 goes on to the routine work of accounting (bank reconciliations, receivables and payables, payroll, depreciation), MO-230 to variances, investments and forecasts. Neither has to come first.",
+      "mutual": true
+    },
+    {
+      "pair": "MO-220 → MO-240",
+      "from": "mos-excel-for-accounting-associate",
+      "to": "mos-excel-for-operational-management-associate",
+      "level": 4,
+      "interest": "Excel for operational management / Excel for accounting",
+      "text": "Both exams prepare and check data in the same way and include PivotTables and dashboards, but for different work: MO-220 for accounting, MO-240 for schedules, supply chain, budgets and workforce. The second one is worth it if your job covers both.",
+      "mutual": true
+    },
+    {
+      "pair": "MO-230 → MO-240",
+      "from": "mos-excel-for-business-finance-associate",
+      "to": "mos-excel-for-operational-management-associate",
+      "level": 4,
+      "interest": "Excel for operational management / Excel for business finance",
+      "text": "Both exams prepare and check data in the same way and include budget variances, a Forecast Sheet, What-If Analysis and dashboards. MO-230 uses them on financial statements, loans and investments, MO-240 on schedules, supply chain and workforce. The second one is worth it if your job covers both.",
+      "mutual": true
     },
     {
       "pair": "AZ-104 → AZ-400",

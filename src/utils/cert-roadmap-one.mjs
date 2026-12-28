@@ -1,9 +1,10 @@
 // The short route of the Certification Roadmap: one answer per question, ending in exactly one certification to
-// take next (the Office apps list their three Associate exams instead). Nothing of it is written twice. Its questions are single-choice copies of the learning plan's
-// questions, its results are picked from the plan's results, and for someone who holds a certification both come
-// from the relationships (cert-relations.json, as `nextSteps`). What cannot be derived is in the
-// `oneCertification` block of src/data_files/cert-roadmap.json: the first question, the wording of a question
-// that asks for one answer, what "I am not sure" leads to, and which exam to take when a result has several.
+// take next (the Office apps list their Associate exams instead). Nothing of it is written twice. Its questions
+// are single-choice copies of the learning plan's questions, its results are picked from the plan's results, and
+// for someone who holds a certification both come from the relationships (cert-relations.json, as `nextSteps`).
+// What cannot be derived is in the `oneCertification` block of src/data_files/cert-roadmap.json: the first
+// question, the wording of a question that asks for one answer, what "I am not sure" leads to, and which exam to
+// take when a result has several.
 
 export const UNSURE_LABEL = "I am not sure yet";
 
@@ -11,8 +12,14 @@ export const UNSURE_LABEL = "I am not sure yet";
 export const oneStepId = (id) => `one-${id}`;
 
 const capitalised = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+/** "Azure Administrator Associate", "Word Expert": a certification's name without the program and the Office edition. */
 const shortTitle = (title) =>
-  title.replace(/^(Microsoft(?: 365)?|GitHub) Certified: /, "");
+  title
+    .replace(
+      /^(?:(?:Microsoft(?: 365)?|GitHub) Certified|Microsoft Office Specialist): /,
+      "",
+    )
+    .replace(/ \(Microsoft 365 Apps\)$/, "");
 
 /**
  * What can come next for the holder of a certification, the most recommended first: each step of its `nextSteps`

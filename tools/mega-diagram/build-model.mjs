@@ -1092,8 +1092,16 @@ export const unknownNames = { likely: [], broad: [] };
   const unmatchedCounts = new Map();
   const broad = new Map(); // capitalised phrases without a family prefix or acronym: phrase -> Set(exam codes)
   for (const [code, ls] of guides) {
+    const own = vocab.examProducts?.[code];
     if (!ls) {
-      perExam.set(code, null);
+      // no recorded guide to count in (MO-220): only what products.json says the exam is about
+      perExam.set(
+        code,
+        own && {
+          products: new Map(own.map((name) => [name, 1])),
+          technologies: new Map(),
+        },
+      );
       continue;
     }
     const found = { products: new Map(), technologies: new Map() };
@@ -1116,7 +1124,6 @@ export const unknownNames = { likely: [], broad: [] };
     }
     // The Microsoft Office Specialist guides name the app only in passing ("Import Word document
     // outlines" in the PowerPoint guide), so products.json lists the app each exam is about instead.
-    const own = vocab.examProducts?.[code];
     if (own) {
       const skills = ls.filter((l) => l.startsWith("- ")).length;
       found.products = new Map(own.map((name) => [name, skills]));

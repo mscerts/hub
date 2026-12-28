@@ -131,20 +131,9 @@ export function readRelations(root = process.cwd()) {
 export function readRoadmap(root = process.cwd()) {
   const { oneCertification, ...plan } = readPlanFile(root);
   return withOneCertification(planOf(plan, root), oneCertification, {
-    titles: oneTitles(plan, root),
+    titles: certificationTitles(root),
     experts: new Set(Object.keys(activePrerequisitesMap(root))),
   });
-}
-
-/** The certification an exam earns; an Office Specialist exam goes by its own name (Learn groups them). */
-function oneTitles(plan, root) {
-  const titles = certificationTitles(root);
-  for (const step of Object.values(plan.steps))
-    for (const { next } of step.answers) {
-      const code = /^r-next-(mo-.+)$/.exec(next)?.[1]?.toUpperCase();
-      if (code) titles.set(code, examNameOf(readExamPage(code, root)));
-    }
-  return titles;
 }
 
 /**
@@ -560,16 +549,24 @@ function readExamPage(code, root) {
 }
 
 /**
- * The certification each exam earns, as Microsoft Learn titles it: exam code -> the title of the first
- * certification of `learn-exams.json` (New Exam Monitor) that lists the exam.
+ * The certification each exam earns, as Microsoft Learn names it: of the certifications of `learn-exams.json` (New Exam
+ * Monitor) that list the exam, the one with the fewest exams, so that MO-110 has the name of its own certification and
+ * not of the combined one it counts toward too.
  * @returns {Map<string, string>}
  */
 export function certificationTitles(root = process.cwd()) {
   const titles = new Map();
-  for (const cert of readData(root, "learn-exams.json", {}).certifications ??
-    [])
-    for (const code of cert.exams ?? [])
-      if (cert.title && !titles.has(code)) titles.set(code, cert.title);
+  const certifications = (
+    readData(root, "learn-exams.json", {}).certifications ?? []
+  ).map(({ slug, title, exams }) => ({
+    title,
+    exams: certPosterOverlay.exams?.[slug] ?? exams ?? [],
+  }));
+  for (const { title, exams } of certifications.sort(
+    (a, b) => a.exams.length - b.exams.length,
+  ))
+    for (const code of exams)
+      if (title && !titles.has(code)) titles.set(code, title);
   return titles;
 }
 

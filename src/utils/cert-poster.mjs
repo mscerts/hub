@@ -839,15 +839,17 @@ export function posterColumn(cert, overlay = {}) {
   ).id;
 }
 
-// The family of a certification in its cell: its exam prefix (AZ, DP, MB), its hub area for
-// Microsoft 365, whose MD and MS certifications belong together, and the level for the Office
-// Specialist certifications, which are all in one cell: Associate, then Expert.
-const familyOf = (cert) =>
-  cert.area === "microsoft365"
-    ? cert.area
-    : cert.area === "office"
-      ? `office-${cert.tier}`
-      : cert.exams[0].code.split("-")[0];
+// The family of a certification in its cell: its exam prefix (AZ, DP, MB), or its hub area for
+// Microsoft 365, whose MD and MS certifications belong together. The Office Specialist certifications
+// are all in one cell: a family for each level of the combined ones (Associate, then Expert), and one
+// for those that count toward neither (Excel for accounting).
+const familyOf = (cert) => {
+  if (cert.area === "microsoft365") return cert.area;
+  if (cert.area !== "office") return cert.exams[0].code.split("-")[0];
+  const collected =
+    cert.qualifiesToward?.length || cert.prerequisiteCertifications?.length;
+  return collected ? `office-${cert.tier}` : "office";
+};
 
 /**
  * The tiles of one cell in the order of the poster: families of the same exam prefix (AZ, DP, MB)

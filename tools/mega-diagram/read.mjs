@@ -87,9 +87,10 @@ function groups(text) {
   return read.filter(({ name }) => name).length < 2 ? null : read;
 }
 
-// "Implementing and managing storage (15-20%, 12 skills): …": a part of the exam, its weight and a note.
+// "Implementing and managing storage (15-20%, 12 skills): …": a part of the exam, its weight and a note. An outline
+// without weights gives only the note: "Preparing a trial balance (5 skills): …".
 const PART =
-  /(?<=^|[.!?)] )([A-Z](?:[^.:()]|\([^()%]*\)|\.(?=\S)|:(?= [a-z])){2,200}) \(([^()]*\d%[^()]*)\): /g;
+  /(?<=^|[.!?)] )([A-Z](?:[^.:()]|\([^()%]*\)|\.(?=\S)|:(?= [a-z])){2,200}) \(([^()]*\d%[^()]*|\d+ skills?\b[^()]*)\): /g;
 const AUDIENCE = /^(?:The|Its) audience\b/;
 const WEIGHT = /^(?:about )?(\d+(?:[-–]\d+)?%)(?:, )?(.*)$/;
 

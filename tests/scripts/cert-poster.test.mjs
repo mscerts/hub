@@ -527,6 +527,25 @@ test("a cell keeps exam families together, with each Expert after its prerequisi
   );
 });
 
+test("an Office certification that counts toward no combined one stands apart from those that do", () => {
+  const office = (code, rest) => tile(code, { area: "office", ...rest });
+  const families = orderCell([
+    office("MO-220"),
+    office("MO-111", { tier: "expert", qualifiesToward: ["both-experts"] }),
+    office("MO-210", { qualifiesToward: ["both"] }),
+    office("MO-110", { qualifiesToward: ["both"] }),
+    office("MO-110", {
+      slug: "both",
+      exams: [{ code: "MO-110" }, { code: "MO-210" }],
+      prerequisiteCertifications: ["mo-110", "mo-210"],
+    }),
+  ]);
+  assert.deepEqual(
+    families.map((family) => family.map((cert) => cert.slug)),
+    [["mo-110", "mo-210", "both"], ["mo-111"], ["mo-220"]],
+  );
+});
+
 test("families are packed into stacks without splitting one when a little more height avoids it", () => {
   const codes = (stacks) =>
     stacks.map((stack) => stack.map((cert) => cert.exams[0].code));
@@ -870,7 +889,7 @@ test("every exam page's How to Prepare card matches the poster row of its exam",
 
 // --- Certification prerequisites that share exams (overlay prerequisiteCertifications) -----------------------
 
-test("the combined MOS certifications are earned by collecting the single ones, and come last in their stacks", () => {
+test("the combined MOS certifications are earned by collecting the single ones, and each comes last in its level", () => {
   const { certifications, problems } = realMap();
   assert.deepEqual(problems, []);
   const bySlug = new Map(certifications.map((cert) => [cert.slug, cert]));
@@ -888,21 +907,28 @@ test("the combined MOS certifications are earned by collecting the single ones, 
   const expert = "microsoft-office-specialist-expert-m365-apps";
   assert.ok(bySlug.get(expert).prerequisiteCertifications.includes(associate));
   const poster = buildPoster(certifications, certPosterOverlay);
-  assert.deepEqual(
-    poster.cells["business|office"].map((stack) =>
-      stack.map((cert) => cert.slug),
-    ),
-    [
-      [
-        "mos-word-associate-m365-apps",
-        "mos-excel-associate-m365-apps",
-        "mos-powerpoint-associate-m365-apps",
-        associate,
-      ],
-      ["mos-word-expert-m365-apps", "mos-excel-expert-m365-apps", expert],
-    ],
-    "each level of the Office Specialist certifications is a stack, the combined certification at its bottom",
+  const stacks = poster.cells["business|office"].map((stack) =>
+    stack.map((cert) => cert.slug),
   );
+  const level = (slug) => [
+    ...certPosterOverlay.prerequisiteCertifications[slug].filter(
+      (part) => part !== associate,
+    ),
+    slug,
+  ];
+  const levels = [level(associate), level(expert)];
+  assert.deepEqual(
+    stacks.flat().slice(0, levels.flat().length),
+    levels.flat(),
+    "the Associate level, then the Expert level, and what counts toward neither (Excel for accounting) after them",
+  );
+  for (const slugs of levels)
+    assert.ok(
+      stacks.some((stack) => slugs.every((slug) => stack.includes(slug))),
+      `${slugs.at(-1)}: its level is torn apart`,
+    );
+  for (const slug of stacks.flat().slice(levels.flat().length))
+    assert.deepEqual(bySlug.get(slug).qualifiesToward, [], slug);
 });
 
 test("a certification prerequisite that names a certification the poster does not have is a problem", () => {

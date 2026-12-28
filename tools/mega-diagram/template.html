@@ -1193,7 +1193,7 @@ function textOf(n) {
   if (parts.length) h += `<h3>What it covers</h3>${list(intro ? [intro] : [])}`;
   for (const { name, weight, note, text, groups } of parts) {
     const [least, most = least] = (weight.match(/\d+/g) ?? [0]).map(Number);
-    h += `<h4>${esc(name)}</h4><div class="d-weight" style="--w:${(least + most) / 2}%"><i></i>${esc([weight && `${weight} of the exam`, note].filter(Boolean).join(", "))}</div>`;
+    h += `<h4>${esc(name)}</h4><div class="d-weight">${weight && `<i style="--w:${(least + most) / 2}%"></i>`}${esc([weight && `${weight} of the exam`, note].filter(Boolean).join(", "))}</div>`;
     h += groups ? `<ul class="d-list">${groups.map((group) => `<li>${group.name && `<b>${esc(group.name)}</b>`}${rich(group.detail)}</li>`).join("")}</ul>` : `<p>${rich(text)}</p>`;
   }
   if (more.length) h += `<h3>Good to know</h3>${list(more)}`;

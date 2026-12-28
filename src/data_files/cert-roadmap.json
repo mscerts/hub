@@ -138,10 +138,15 @@
       "business-focus": {
         "id": "r-one-office",
         "label": "I want to certify my Word, Excel or PowerPoint skills",
-        "replaces": ["r-office-word", "r-office-excel", "r-office-powerpoint"],
+        "replaces": [
+          "r-office-word",
+          "r-office-excel",
+          "r-office-excel-job",
+          "r-office-powerpoint"
+        ],
         "title": "Microsoft Office Specialist: Associate exams",
-        "summary": "Pick the app you use: MO-110 for Word, MO-210 for Excel or MO-310 for PowerPoint. Each exam earns a certification of its own, and none of them has to come first. The exams are performance-based: you complete projects in the live app, and Certiport delivers them.",
-        "exams": ["MO-110", "MO-210", "MO-310"],
+        "summary": "Pick the app you use: MO-110 for Word, MO-210 for Excel or MO-310 for PowerPoint. For Excel in one kind of job, take MO-220 (accounting), MO-230 (business finance) or MO-240 (operational management). Each exam earns a certification of its own, and none of them has to come first. The exams are performance-based: you complete projects in the live app, and Certiport delivers them.",
+        "exams": ["MO-110", "MO-210", "MO-310", "MO-220", "MO-230", "MO-240"],
         "next": "Build a learning plan with the Expert exams"
       }
     }
@@ -263,6 +268,10 @@
         {
           "label": "I want to certify my Excel skills",
           "next": "r-office-excel"
+        },
+        {
+          "label": "I use Excel for accounting, finance or operations",
+          "next": "r-office-excel-job"
         },
         {
           "label": "I want to certify my PowerPoint skills",
@@ -919,6 +928,18 @@
         {
           "label": "MO-211 (Excel Expert)",
           "next": "r-next-mo-211"
+        },
+        {
+          "label": "MO-220 (Excel for Accounting Associate)",
+          "next": "r-next-mo-220"
+        },
+        {
+          "label": "MO-230 (Excel for Business Finance Associate)",
+          "next": "r-next-mo-230"
+        },
+        {
+          "label": "MO-240 (Excel for Operational Management Associate)",
+          "next": "r-next-mo-240"
         },
         {
           "label": "MO-310 (PowerPoint Associate)",
@@ -1752,8 +1773,25 @@
         }
       ]
     },
+    "r-office-excel-job": {
+      "title": "Microsoft Office Specialist: Excel for accounting, finance or operations",
+      "summary": "Microsoft Office Specialist exams are performance-based: you complete projects in the live app, and Certiport delivers them. These three test Excel on the work of one kind of job, so they expect you to know that work too: MO-220 covers accounting (trial balances, financial statements, bank reconciliations, payroll and depreciation), MO-230 business finance (variances, loans, investments and forecasts) and MO-240 operational management (planning, supply chain, budgets, workforce and dashboards). They are offered in English only and do not count toward the combined Associate certification.",
+      "exams": [
+        {
+          "code": "MO-220",
+          "role": "start"
+        },
+        {
+          "code": "MO-230",
+          "role": "start"
+        },
+        {
+          "code": "MO-240",
+          "role": "start"
+        }
+      ]
+    },
     "r-office-powerpoint": {
-      "title": "Microsoft Office Specialist: PowerPoint Associate (Microsoft 365 Apps)",
       "summary": "Microsoft Office Specialist exams are performance-based: you complete projects in the live app, and Certiport delivers them. MO-310 covers creating and managing presentations, inserting and formatting shapes and slides, creating slide content, and applying transitions and animations.",
       "exams": [
         {

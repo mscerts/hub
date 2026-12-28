@@ -4,16 +4,12 @@
 // tests/scripts/cert-poster.test.mjs fails for a slug or an exam code here that
 // does not exist. Checked against Microsoft Learn on 2026-12-10.
 export const certPosterOverlay = Object.freeze({
-  // The exams of a certification, replacing what the tracker lists. The MOS
-  // certification pages have no Pearson VUE link, so the monitor finds no exam
-  // on most of them; the combined certifications list only the exams the hub
-  // covers (the Office 2019 ones are named in their note).
+  // The exams of a certification, replacing what the tracker lists: only for the two
+  // Office Specialist certifications earned by collecting others, whose Learn pages the
+  // monitor reads as one exam each. They list only the exams the hub covers (the Office
+  // 2019 ones are named in their note), and not the Excel exams for a job (MO-220, MO-230
+  // and MO-240), which Learn does not count toward them (checked 2026-12-27).
   exams: Object.freeze({
-    "mos-word-associate-m365-apps": ["MO-110"],
-    "mos-word-expert-m365-apps": ["MO-111"],
-    "mos-excel-associate-m365-apps": ["MO-210"],
-    "mos-excel-expert-m365-apps": ["MO-211"],
-    "mos-powerpoint-associate-m365-apps": ["MO-310"],
     "microsoft-office-specialist-associate-m365-apps": [
       "MO-110",
       "MO-210",
@@ -119,7 +115,7 @@ export const certPosterOverlay = Object.freeze({
   // How a certification is earned when it is not "pass every exam listed".
   notes: Object.freeze({
     "microsoft-office-specialist-associate-m365-apps":
-      "Pass three exams in different programs, at least one of them a Microsoft 365 Apps exam. The Office 2019 exams MO-100, MO-200, MO-300 and MO-400 count too.",
+      "Pass three exams in different programs, at least one of them a Microsoft 365 Apps exam. The Office 2019 exams MO-100, MO-200, MO-300 and MO-400 count too; the Excel exams for a job (MO-220, MO-230 and MO-240) do not.",
     "microsoft-office-specialist-expert-m365-apps":
       "Earn the Microsoft Office Specialist: Associate (Microsoft 365 Apps) certification, then pass two Expert exams in different programs, at least one of them a Microsoft 365 Apps exam. The Office 2019 exams MO-101 and MO-201 count too.",
   }),
@@ -281,6 +277,15 @@ export const certPosterOverlay = Object.freeze({
     // MO-211
     "mos-excel-expert-m365-apps":
       "the expert-level Excel exam, on workbook options, managing and formatting data, advanced formulas and macros, and advanced charts and tables",
+    // MO-220
+    "mos-excel-for-accounting-associate":
+      "for people who do accounting in Excel, on preparing data, trial balances, financial statements and their ratios, and routine work such as bank reconciliations, payroll and depreciation",
+    // MO-230
+    "mos-excel-for-business-finance-associate":
+      "for people who do business finance in Excel, on analyzing variances, ratios, loans and investments, and on creating forecasts, projections and cash budgets",
+    // MO-240
+    "mos-excel-for-operational-management-associate":
+      "for people who run operations with Excel, on cleaning data, planning and tracking work, managing supply chain, budgets and workforce, and reporting with PivotTables and dashboards",
     // MO-310
     "mos-powerpoint-associate-m365-apps":
       "for business users, on PowerPoint skills: presentations and slides, text, shapes and images, tables, charts and media, transitions and animations",
