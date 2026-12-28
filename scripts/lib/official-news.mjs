@@ -35,12 +35,7 @@ export function officialVideos(feeds, day, exams) {
         .replace(/\u2014/g, ": ")
         .trim();
       const date = published?.slice(0, 10);
-      if (
-        !validDay(date) ||
-        date > day ||
-        Date.parse(day) - Date.parse(date) > 30 * 86400000
-      )
-        continue;
+      if (!validDay(date) || date > day || !recent(date, day)) continue;
       const codes = name.toUpperCase().match(/\b[A-Z]{2}-\d{3}\b/g) ?? [];
       if (
         !codes.some((code) => exams.has(code)) &&
@@ -68,8 +63,19 @@ export function officialVideos(feeds, day, exams) {
   return videos;
 }
 
+/** Whether a day lies at most 30 days before `day`: older things are no news any more. */
+const recent = (date, day) =>
+  Date.parse(day) - Date.parse(date) <= 30 * 86400000;
+
+/** The address of an exam's page on the hub. */
+const examPage = (code) =>
+  `/certs/${AREA_BY_PREFIX[code.split("-")[0]]}/${code.toLowerCase()}/`;
+
 // A publication date here is the day the hub reports a verified change.
 // Trackers without release dates must never imply a Microsoft launch date.
+// `before` (with the `day` of the last comparison) and `after` are the trackers
+// of two commits; `assessmentCards` are the exams whose own page links a
+// practice assessment in that commit.
 export function discoveries(before, after, day, exams) {
   const items = [];
   const add = (id, title, url, category = "Resources") => {
@@ -112,27 +118,24 @@ export function discoveries(before, after, day, exams) {
         "Certification news",
       );
   }
-  for (const { code, state, url, assessmentId } of after.content
-    .practiceAssessments) {
+  // A practice assessment is news once our exam page links it: it can be on AI
+  // Skills Navigator, behind a sign-in, or carry the address of another
+  // certification, so a person checks it first. Only an exam that was waiting
+  // for one counts, not a page added with an assessment that has long existed.
+  for (const { code } of before.content.practiceAssessments) {
     if (
       !exams.has(code) ||
-      state !== "link" ||
-      !assessmentId ||
-      before.content.practiceAssessments.some(
-        (p) => p.code === code && p.state === "link",
-      )
+      before.assessmentCards.has(code) ||
+      !after.assessmentCards.has(code)
     )
       continue;
-    if (
-      !url?.includes(`/exams/${code.toLowerCase()}/practice/assessment?`) ||
-      new URL(url).searchParams.get("assessmentId") !== String(assessmentId)
-    )
-      continue;
-    add(
-      `assessment:${code}:${assessmentId}`,
-      `${code} practice assessment available on Microsoft Learn`,
-      url,
-    );
+    items.push({
+      id: `assessment:${code}`,
+      date: day,
+      title: `Exam ${code}: the free practice assessment is available`,
+      url: examPage(code),
+      category: "Resources",
+    });
   }
   for (const course of after.courses.courses) {
     const { code, title, url, kind, state } = course;
@@ -154,15 +157,14 @@ export function discoveries(before, after, day, exams) {
         (!validDay(current.availableOn) || current.availableOn > day))
     )
       continue;
-    const old = availability(before);
-    if (
-      old &&
-      (!old.availableOn || old.availableOn <= before.day) &&
-      before.courses.courses.some(
-        (c) => c.key === course.key && c.state === "active",
-      )
-    )
-      continue;
+    // New is what Microsoft has just added to its catalog, or a course whose
+    // announced day has come since the last comparison. The course of an older
+    // exam is not: the hub only begins to watch it with a page for the exam.
+    const known = before.courses.courses.some((c) => c.key === course.key);
+    const watched = before.content.courses.find((c) => c.code === code);
+    const added = !known || (!watched && recent(course.firstSeen, day));
+    const opened = watched?.availableOn > before.day;
+    if (!added && !opened) continue;
     add(
       `course:${course.key}`,
       `${code} course available: ${title}`,
@@ -187,7 +189,7 @@ export function discoveries(before, after, day, exams) {
       id: `retirement:${code}:${end}`,
       date: day,
       title: `Exam ${code} retires on ${longDay(end)}`,
-      url: `/certs/${area}/${code.toLowerCase()}/`,
+      url: examPage(code),
       category: "Exams",
     });
   }

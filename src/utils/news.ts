@@ -2,14 +2,16 @@
 // public item of the hub as plain `NewsItem`s: blog posts, exam lifecycle
 // and study guide changes, voucher updates, resource digests and external
 // publications. Deterministic: descending pubDate with a GUID tie-break, no
-// future dates, and every item carries a real, past date.
+// future dates, and every item carries a real, past date. An item stays for
+// good: the study guide changes come from the recorded versions, and the
+// daily publisher records what a badge or a voucher page no longer says later.
 import { getCollection } from "astro:content";
 import { SITE } from "@data/constants";
 import { examStatuses } from "@data/exam-status.mjs";
 import betaExams from "@data/beta-exams.json";
 import retiringExams from "@data/retiring-exams.json";
 import rssPublications from "@data/rss-publications.json";
-import { guideChangeFor } from "@utils/guide-change.mjs";
+import { guideChangeLog } from "@utils/guide-change.mjs";
 import {
   buildRssXml,
   credentialEvents,
@@ -61,7 +63,7 @@ async function collectNews(
     .filter(({ data }) => data.draft !== true)
     .map(({ id }) => id);
   const examNames = Object.fromEntries(
-    docs
+    [...archive, ...docs]
       .filter(
         ({ id, data }) =>
           data.draft !== true &&
@@ -81,13 +83,22 @@ async function collectNews(
       statuses: examStatuses,
       betaExams: betaExams.exams,
       retiringExams: retiringExams.exams,
+      recorded: rssPublications.exams,
       docsIds,
       archiveIds,
       names: examNames,
       now,
     }),
-    ...guideChangeEvents({ guideChange: guideChangeFor, docsIds, now }),
-    ...voucherEvents(vouchers, now),
+    ...guideChangeEvents({
+      changeLog: guideChangeLog,
+      docsIds,
+      archiveIds,
+      now,
+    }),
+    ...voucherEvents(vouchers, now, {
+      recorded: rssPublications.offers,
+      archiveIds,
+    }),
     ...publicationDigestEvents(rssPublications.digests, now),
     ...credentialEvents(rssPublications.notices, now, retiringExams.exams),
     ...publicationArticleEvents(rssPublications.articles, now),

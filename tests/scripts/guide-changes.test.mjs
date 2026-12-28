@@ -33,6 +33,7 @@ import {
   wordDiff,
 } from "../../src/utils/guide-changes/render.mjs";
 import {
+  changeLog,
   changeSize,
   daysBetween,
   dayBefore,
@@ -1048,6 +1049,112 @@ test("the skills in force without a date, in place of an announced version, take
   assert.equal(state.banner, null);
 });
 
+/** The entries of a history's log on a day, without the texts: `[kind, date, seen]`. */
+const logOn = (history, day) =>
+  changeLog(history, at(day)).map(({ kind, date, seen }) => [kind, date, seen]);
+
+test("the change log keeps every change of a guide, and the announcement of one whose day has come", () => {
+  const history = historyOf(
+    [null, domains(), "2026-10-15"],
+    [null, TOPICS(), "2026-11-02"], // no date: the day we saw it
+    ["2026-11-20", PLUS_ONE(), "2026-12-09"], // published after its day
+    ["2027-01-11", REWRITTEN(), "2026-12-20"],
+  );
+  const changes = [
+    ["changed", "2026-11-02", undefined],
+    ["changed", "2026-11-20", undefined],
+  ];
+  const announced = ["announced", "2027-01-11", "2026-12-20"];
+  assert.deepEqual(logOn(history, "2026-12-26"), [...changes, announced]);
+  assert.deepEqual(logOn(history, "2028-01-01"), [
+    ...changes,
+    announced,
+    ["changed", "2027-01-11", undefined],
+  ]);
+  // each entry has the summary of its own change
+  const log = changeLog(history, at("2028-01-01"));
+  assert.equal(new Set(log.map(({ summary }) => summary)).size, 3);
+  assert.equal(log[2].summary, log[3].summary);
+  assert.ok(log.every((entry) => !("dateNote" in entry)));
+  assert.deepEqual(changeLog(emptyHistory("GH-900")), []);
+  assert.deepEqual(
+    logOn(historyOf([null, domains(), "2026-10-15"]), "2026-12-01"),
+    [],
+  );
+});
+
+test("the change log leaves out what never counted: a moved day, a version taken back, a mistake of the page", () => {
+  // moved to another day: only the new day, with the old one named
+  const moved = announcedThen("2027-02-15", TOPICS(), "2027-01-05");
+  assert.deepEqual(logOn(moved, "2027-01-06"), [
+    ["announced", "2027-02-15", "2027-01-05"],
+  ]);
+  assert.match(changeLog(moved, at("2027-03-01"))[0].dateNote, /then moved it/);
+  assert.deepEqual(logOn(moved, "2027-03-01"), [
+    ["announced", "2027-02-15", "2027-01-05"],
+    ["changed", "2027-02-15", undefined],
+  ]);
+  // taken back: a notice, also when other versions have followed
+  const back = announcedThen("2026-10-14", domains(), "2026-12-28");
+  const withdrawn = ["withdrawn", "2027-01-11", "2026-12-28"];
+  assert.deepEqual(logOn(back, "2027-01-20"), [withdrawn]);
+  const followed = recordVersion(
+    back,
+    guide({ asOf: "2027-05-03", domains: REWRITTEN() }),
+    "2027-04-01",
+  ).history;
+  assert.deepEqual(logOn(followed, "2027-06-01"), [
+    withdrawn,
+    ["announced", "2027-05-03", "2027-04-01"],
+    ["changed", "2027-05-03", undefined],
+  ]);
+  // the announced version again, after an older guide in its place
+  const again = historyOf(
+    ["2026-10-14", domains(), "2026-10-15"],
+    ["2027-01-11", TOPICS(), "2026-11-20"],
+    ["2026-03-11", OLDER(), "2026-12-05"],
+    ["2027-01-11", TOPICS(), "2026-12-28"],
+  );
+  assert.deepEqual(logOn(again, "2027-02-01"), [
+    ["announced", "2027-01-11", "2026-11-20"],
+    ["changed", "2027-01-11", undefined],
+  ]);
+  // known only from the Internet Archive: a change long over when the hub first recorded the
+  // guide is no news, one of the weeks before is (MB-820), and so is one still ahead (MB-500)
+  const imported = (asOf) => {
+    const history = historyOf(
+      ["2026-07-01", domains(), "2026-07-20"],
+      [asOf, TOPICS(), "2026-12-09"],
+    );
+    history.versions[0].archived =
+      "https://web.archive.org/web/2026/https://x/";
+    return logOn(history, "2026-12-20").map(([kind]) => kind);
+  };
+  assert.deepEqual(imported("2026-08-14"), []);
+  assert.deepEqual(imported("2026-11-20"), ["changed"]);
+  assert.deepEqual(imported("2026-12-18"), ["announced", "changed"]);
+  // an older guide shown for a while, and a step back that nothing has followed
+  const older = ["2026-10-19", TOPICS(), "2026-10-15"];
+  assert.deepEqual(
+    logOn(
+      historyOf(
+        older,
+        [null, OLDER(), "2026-11-02"],
+        ["2026-10-19", TOPICS(), "2026-12-09"],
+      ),
+      "2026-12-20",
+    ),
+    [],
+  );
+  assert.deepEqual(
+    logOn(
+      historyOf(older, ["2026-03-11", domains(), "2026-11-02"]),
+      "2026-12-20",
+    ),
+    [],
+  );
+});
+
 test("the recorded guides of autumn 2026: what the page showed by mistake changed no exam", () => {
   const recorded = (code) => {
     const history = JSON.parse(
@@ -1079,6 +1186,17 @@ test("the recorded guides of autumn 2026: what the page showed by mistake change
   assert.deepEqual([dp800.current.n, dp800.upcoming.n], [1, 3]);
   assert.equal(dp800.kind, "none");
   for (const code of ["MB-310", "DP-800"]) assert.equal(on(code).banner, null);
+  // what the News page tells of them
+  const log = (code) => logOn(recorded(code), "2026-12-25");
+  for (const code of ["AZ-104", "DP-600", "DP-700", "DP-800"])
+    assert.deepEqual(log(code), [], code);
+  assert.deepEqual(log("MB-310"), [["changed", "2026-08-18", undefined]]);
+  assert.deepEqual(log("DP-750"), [["announced", "2027-01-14", "2026-12-16"]]);
+  assert.deepEqual(log("AB-100"), [
+    ["announced", "2026-11-16", "2026-10-22"],
+    ["changed", "2026-11-16", undefined],
+    ["announced", "2027-01-11", "2026-12-11"],
+  ]);
 });
 
 test("Microsoft's own 'prior to' section is the previous version only when none was recorded", () => {

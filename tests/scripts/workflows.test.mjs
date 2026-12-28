@@ -1112,13 +1112,22 @@ test("CI runs on pull requests, on pushes to main and by hand", () => {
   assert.match(ci.code, /^ {2}workflow_dispatch:$/m);
 });
 
-test("RSS Publish runs daily at 12:00 UTC and cannot publish to staging", () => {
+test("RSS Publish runs after the video check and daily at 20:50 UTC, and cannot publish to staging", () => {
   const rss = workflows.find((workflow) => workflow.name === "rss-publish.yml");
   assert.ok(rss, "no rss-publish.yml");
   assert.match(
     rss.code,
-    /^\s*- cron: "0 12 \* \* \*"$/m,
-    "RSS Publish must run every day at 12:00 UTC (no other pusher starts at that slot)",
+    /^\s*- cron: "50 20 \* \* \*"$/m,
+    "RSS Publish must run every day at 20:50 UTC (no other pusher starts at that slot)",
+  );
+  // An exam video is published the day it was found, however late GitHub starts the check.
+  const videos = workflows.find(({ name }) => name === "channel-watch.yml");
+  const [, name] = videos.code.match(/^name: (.+)$/m);
+  assert.ok(
+    rss.code.includes(
+      `  workflow_run:\n    workflows:\n      - ${name}\n    types: [completed]\n    branches: [main]\n`,
+    ),
+    `RSS Publish must also run after ${name}`,
   );
   // A manual workflow_dispatch from a branch (staging) must not commit and push
   // the tracker from code main has not seen: the job itself is guarded.
