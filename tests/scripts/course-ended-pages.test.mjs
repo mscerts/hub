@@ -1,0 +1,275 @@
+// Tests of the weekly check for course pages that Microsoft marks as ended (docs/monitors/course-ended-pages.md).
+// Fully offline: small course files, a small catalog and an in-memory `gh`.
+import assert from "node:assert/strict";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test, { after } from "node:test";
+import { fileURLToPath } from "node:url";
+import {
+  ISSUE_LABEL,
+  ISSUE_TITLE,
+  endedPages,
+  main,
+  pagesOfCourses,
+  reportOf,
+} from "../../scripts/course-ended-pages.mjs";
+
+const temp = mkdtempSync(join(tmpdir(), "course-ended-"));
+after(() => rmSync(temp, { recursive: true, force: true }));
+let made = 0;
+
+const docs = (path) => ({ target: { kind: "docs", path }, title: "Stored" });
+const course = (basics, picks) => ({
+  domains: [
+    {
+      title: "Domain",
+      groups: [
+        {
+          title: "Manage groups",
+          foundations: basics.map(docs),
+          tasks: [
+            { key: "domain/group/task", text: "Do it", picks: picks.map(docs) },
+          ],
+        },
+      ],
+    },
+  ],
+});
+const LEARN = "https://learn.microsoft.com";
+const page = (path, title) => ({ url: `${LEARN}${path}`, title });
+
+/** A folder of course files and a learnsync checkout with this catalog. */
+function world(files, catalog) {
+  const root = join(temp, String(++made));
+  const courses = join(root, "courses");
+  mkdirSync(courses, { recursive: true });
+  mkdirSync(join(root, "data"));
+  for (const [name, value] of Object.entries(files))
+    writeFileSync(join(courses, `${name}.json`), JSON.stringify(value));
+  const setCatalog = (list) =>
+    writeFileSync(
+      join(root, "data", "docs-catalog.json"),
+      JSON.stringify(list),
+    );
+  setCatalog(catalog);
+  const issues = [];
+  const calls = [];
+  const gh = (args, input) => {
+    calls.push(args.slice(0, 2).join(" "));
+    const issue = issues.find((i) => String(i.number) === args[2]);
+    switch (args.slice(0, 2).join(" ")) {
+      case "issue list":
+        return JSON.stringify(issues.filter((i) => i.open));
+      case "issue view":
+        return JSON.stringify({ body: issue.body });
+      case "issue create":
+        issues.push({
+          number: issues.length + 1,
+          title: args[args.indexOf("--title") + 1],
+          label: args[args.indexOf("--label") + 1],
+          body: input,
+          open: true,
+          comments: [],
+        });
+        return `https://github.com/x/y/issues/${issues.length}`;
+      case "issue edit":
+        issue.body = input;
+        return "";
+      case "issue comment":
+        issue.comments.push(input);
+        return "";
+      case "issue close":
+        issue.open = false;
+        return "";
+      case "label list":
+        return "[]";
+      default:
+        return "";
+    }
+  };
+  const run = async (env = {}, deps = {}) => {
+    const lines = [];
+    const code = await main(
+      {
+        COURSES_DIR: courses,
+        LEARNSYNC_DIR: root,
+        MIN_PAGES: "1",
+        TODAY: "2026-12-29",
+        CREATE_ISSUES: "1",
+        ERROR_FILE: join(root, "error.md"),
+        GITHUB_OUTPUT: join(root, "output"),
+        RETRY_DELAY_MS: "0",
+        ...env,
+      },
+      { gh, log: (line) => lines.push(line), ...deps },
+    );
+    return { code, out: lines.join("\n") };
+  };
+  return { root, courses, issues, calls, run, setCatalog };
+}
+
+test("the pages of a course are its basics and its tasks, of the course in force and the next one", () => {
+  const { courses } = world(
+    {
+      "SC-300": course(["/a"], ["/b"]),
+      "SC-300.next": course([], ["/c"]),
+      "SC-300.previous": course([], ["/old"]),
+      "DP-1000": course([], ["/b"]),
+      notes: { domains: [] },
+    },
+    [],
+  );
+  const pages = pagesOfCourses(courses);
+  assert.deepEqual([...pages.keys()].sort(), ["/a", "/b", "/c"]);
+  assert.deepEqual(
+    [...pages.get("/a")],
+    [["SC-300", "Manage groups (basics)"]],
+  );
+  assert.deepEqual(
+    [...pages.get("/b")],
+    [
+      ["DP-1000", "Do it"],
+      ["SC-300", "Do it"],
+    ],
+  );
+});
+
+test("only Microsoft's own mark in the title counts, on a page that a course has", () => {
+  const pages = new Map(
+    ["/z", "/a", "/current", "/legacy-auth"].map((p) => [
+      p,
+      new Map([["SC-300", "Do it"]]),
+    ]),
+  );
+  const ended = endedPages(pages, [
+    page("/z", "Investigate incidents (Legacy) - Microsoft Defender XDR"),
+    page("/a", "Deprecated memberOf preview for groups"),
+    page("/current", "Create a group"),
+    page("/legacy-auth", "Block legacy authentication"),
+    page("/elsewhere", "Something (retired)"),
+    { url: "https://example.com/z", title: "Another site (retired)" },
+  ]);
+  assert.deepEqual(
+    ended.map((e) => e.path),
+    ["/a", "/z"],
+  );
+  assert.deepEqual(ended[0].exams, [["SC-300", "Do it"]]);
+});
+
+test("the report names page, course and skill, and text from Learn stays text", () => {
+  const body = reportOf([
+    {
+      path: "/a",
+      title: "Deprecated | [x](https://evil.example) <b> @someone",
+      exams: [
+        ["MD-102", "Plan groups"],
+        ["SC-300", "Manage groups"],
+      ],
+    },
+  ]);
+  assert.match(body, /^Microsoft's title of a page on our courses says/);
+  assert.match(
+    body,
+    /\]\(https:\/\/learn\.microsoft\.com\/a\) \| MD-102 \| Plan groups \|/,
+  );
+  assert.match(body, /\| SC-300 \| Manage groups \|/);
+  assert.doesNotMatch(body, /<b>|@someone|\]\(https:\/\/evil/);
+  assert.match(body, /course-add\.mjs <CODE> --drop/);
+});
+
+test("one issue: created, left alone, rewritten when the list changes, closed when it is empty", async () => {
+  const w = world({ "SC-300": course([], ["/a", "/b"]) }, [
+    page("/a", "A (legacy)"),
+    page("/b", "B"),
+  ]);
+  assert.match((await w.run()).out, /created the issue/);
+  assert.equal(w.issues.length, 1);
+  assert.equal(w.issues[0].title, ISSUE_TITLE);
+  assert.equal(w.issues[0].label, ISSUE_LABEL);
+  assert.match((await w.run()).out, /says so already/);
+  assert.deepEqual(w.issues[0].comments, []);
+
+  w.setCatalog([page("/a", "A (legacy)"), page("/b", "B (retired)")]);
+  assert.match((await w.run()).out, /rewrote the issue/);
+  assert.equal(w.issues.length, 1);
+  assert.match(w.issues[0].body, /2 pages on our courses/);
+  assert.match(w.issues[0].comments[0], /2 pages now/);
+
+  w.setCatalog([page("/a", "A"), page("/b", "B")]);
+  assert.match((await w.run()).out, /closed the issue/);
+  assert.equal(w.issues[0].open, false);
+  assert.match((await w.run()).out, /no issue is open/);
+  assert.match(
+    readFileSync(join(w.root, "output"), "utf8"),
+    /check_failed=false/,
+  );
+  assert.ok(!existsSync(join(w.root, "error.md")));
+});
+
+test("a dry run and a run by hand print the list and touch no issue", async () => {
+  const w = world({ "SC-300": course([], ["/a"]) }, [page("/a", "A (legacy)")]);
+  for (const env of [{ DRY_RUN: "1" }, { CREATE_ISSUES: "" }]) {
+    const { code, out } = await w.run(env);
+    assert.equal(code, 0);
+    assert.match(out, /1 that Microsoft marks as ended/);
+    assert.match(out, /\/a \| A \(legacy\) \| SC-300/);
+  }
+  assert.deepEqual(w.calls, []);
+});
+
+test("a catalog that is too small or cannot be read stops the run and leaves the issue alone", async () => {
+  const w = world({ "SC-300": course([], ["/a"]) }, [page("/a", "A")]);
+  const small = await w.run({ MIN_PAGES: "2" });
+  assert.equal(small.code, 1);
+  assert.match(
+    readFileSync(join(w.root, "error.md"), "utf8"),
+    /has 1 pages, expected at least 2/,
+  );
+  assert.match(
+    readFileSync(join(w.root, "output"), "utf8"),
+    /check_failed=true/,
+  );
+
+  let asked = 0;
+  const down = await w.run(
+    { LEARNSYNC_DIR: "" },
+    {
+      fetchImpl: async () => {
+        asked += 1;
+        return { ok: false, status: 503 };
+      },
+    },
+  );
+  assert.equal(down.code, 1);
+  assert.equal(asked, 3);
+  assert.match(down.out, /docs-catalog\.json: HTTP 503/);
+  assert.deepEqual(w.calls, []);
+
+  const up = await w.run(
+    { LEARNSYNC_DIR: "" },
+    {
+      fetchImpl: async () => ({
+        ok: true,
+        json: async () => [page("/a", "A")],
+      }),
+    },
+  );
+  assert.equal(up.code, 0);
+});
+
+test("the courses of this repository can be read, and no stored title has the mark", () => {
+  const dir = fileURLToPath(
+    new URL("../../src/data_files/courses", import.meta.url),
+  );
+  const pages = pagesOfCourses(dir);
+  assert.ok(pages.size > 5000, `${pages.size} pages`);
+  assert.ok(pages.has("/entra/identity/users/groups-dynamic-rule-advanced"));
+});

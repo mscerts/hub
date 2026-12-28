@@ -5090,6 +5090,30 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Available Microsoft Defender SmartScreen settings"
+    },
+    {
+      "task": "secure-windows-server-infrastructure/secure-windows-server-operating-system/configure-and-manage-defender-for-servers",
+      "target": "/azure/defender-for-cloud/prepare-deprecation-log-analytics-mma-agent",
+      "decision": "reject",
+      "reason": "The Log Analytics agent retired in November 2024.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "secure-windows-server-infrastructure/secure-windows-server-operating-system/configure-and-manage-defender-for-servers",
+      "target": "/azure/defender-for-cloud/migrate-file-integrity-monitoring",
+      "decision": "reject",
+      "reason": "Only moves rules from the earlier version of file integrity monitoring; the course has the current one.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
+      "target": "/windows-server/manage/windows-admin-center/azure/azure-update-management",
+      "decision": "reject",
+      "reason": "Uses Update Management of Azure Automation, which Azure Update Manager has replaced.",
+      "by": "maintainer",
+      "at": "2026-12-27"
     }
   ],
   "excludedFamilies": []

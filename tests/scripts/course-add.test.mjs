@@ -14,6 +14,7 @@ import { main as gatesMain } from "../../scripts/course-gates.mjs";
 import { entryProblems, main } from "../../scripts/course-add.mjs";
 import {
   addPages,
+  dropPages,
   placeOf,
   sourceOf,
   taskOf,
@@ -389,6 +390,112 @@ test("every course file that has the task gets the page, and the decision list o
   assert.deepEqual(left.store.decisions, []);
 });
 
+test("a dropped page leaves every course file with its pointers and is rejected for its tasks", () => {
+  const { course, guide } = exampleCourse();
+  const keys = keysOf(course);
+  const path = "/azure/github/markdown";
+  // the course in force: a card under one task, a pointer to it under another
+  const { courses, store } = addPages({
+    courses: { current: course, next: clone(course), previous: clone(course) },
+    store: emptyDecisions("GH-900"),
+    entries: [
+      entry(keys[5], path),
+      entry(keys[6], path),
+      entry(keys[4], "/azure/github/forks"),
+    ],
+    today: TODAY,
+  });
+  const before = JSON.stringify([courses, store]);
+  const reason = "Microsoft ended it.";
+  const dropped = dropPages({
+    courses,
+    store,
+    entries: [{ path, reason }],
+    today: TODAY,
+  });
+  assert.equal(JSON.stringify([courses, store]), before, "nothing is changed");
+  assert.deepEqual(dropped.problems, []);
+  for (const name of ["current", "next", "previous"]) {
+    const after = dropped.courses[name];
+    assert.doesNotMatch(
+      JSON.stringify(after.domains),
+      new RegExp(path),
+      `${name} has no card and no pointer`,
+    );
+    assert.deepEqual(
+      after.rejected.filter((r) => r.path === path).map((r) => r.taskKey),
+      [keys[5], keys[6]].sort(),
+    );
+    assert.deepEqual(validateCourse(after, { guide }).errors, []);
+    assert.deepEqual(
+      dropped.results[0].files[name].toSorted(),
+      [keys[5], keys[6]].sort(),
+    );
+  }
+  // the decision list says so, and still says everything else
+  assert.deepEqual(
+    dropped.store.decisions
+      .filter((d) => d.target === path)
+      .map((d) => [d.task, d.decision, d.reason, d.by, d.at])
+      .sort(),
+    [keys[5], keys[6]]
+      .map((task) => [task, "reject", reason, "maintainer", TODAY])
+      .sort(),
+  );
+  assert.equal(
+    dropped.store.decisions.filter((d) => d.target === "/azure/github/forks")
+      .length,
+    1,
+  );
+  assert.deepEqual(validateDecisions(dropped.store, "GH-900"), []);
+  // and the page cannot be added to the task again by accident
+  const again = addPages({
+    courses: dropped.courses,
+    store: dropped.store,
+    entries: [entry(keys[5], path)],
+    today: TODAY,
+  });
+  assert.match(again.problems[0], /reject/);
+});
+
+test("a dropped module takes its signature along, and a dropped basics page is rejected for its skill group", () => {
+  const { course } = exampleCourse();
+  const [module] = [...course.inputs.picked][0];
+  const { courses, problems } = dropPages({
+    courses: { current: course },
+    store: emptyDecisions("GH-900"),
+    entries: [{ path: module, reason: "Gone." }],
+    today: TODAY,
+  });
+  assert.deepEqual(problems, []);
+  assert.ok(!courses.current.inputs.picked.some(([p]) => p === module));
+
+  const group = course.domains[0].groups[0];
+  group.foundations = [
+    pick({
+      target: { kind: "docs", path: "/azure/github/basics" },
+      class: "foundation",
+    }),
+  ];
+  const basics = dropPages({
+    courses: { current: course },
+    store: emptyDecisions("GH-900"),
+    entries: [{ path: "/azure/github/basics", reason: "Ended." }],
+    today: TODAY,
+  });
+  assert.deepEqual(basics.courses.current.domains[0].groups[0].foundations, []);
+  assert.match(basics.store.decisions[0].task, /\/@foundations$/);
+
+  const unknown = dropPages({
+    courses: { current: course },
+    store: emptyDecisions("GH-900"),
+    entries: [{ path: "/azure/nowhere", reason: "Ended." }],
+    today: TODAY,
+  });
+  assert.match(unknown.problems[0], /no course of the exam has this page/);
+  assert.deepEqual(unknown.store.decisions, []);
+});
+
 // ---------------------------------------------------------------------------
 // The command
 // ---------------------------------------------------------------------------
@@ -630,6 +737,60 @@ test("a list of pages is written only when every page is right", async () => {
   assert.equal(readFileSync(w2.data("courses", "GH-900.json"), "utf8"), before);
   // a page that is there twice is read once
   assert.equal(w2.asked.filter((p) => p === "/azure/markdown").length, 1);
+});
+
+test("one list replaces a page: it is dropped everywhere before the other is added", async () => {
+  const w = world({ previous: true });
+  const first = await w.run(
+    ...one(w.keys[5], "/azure/markdown", QUOTE, "--write"),
+  );
+  assert.equal(first.code, 0, first.err);
+  const list = join(w.root, "list.json");
+  writeFileSync(
+    list,
+    JSON.stringify([
+      {
+        task: w.keys[5],
+        page: "/training/modules/markdown",
+        quote: "Write an issue.",
+      },
+      { drop: "/azure/markdown", reason: "Microsoft ended it." },
+    ]),
+  );
+  const { code, out, err } = await w.run("GH-900", "--from", list, "--write");
+  assert.equal(code, 0, err);
+  assert.match(out, /dropped \/azure\/markdown/);
+  for (const file of ["GH-900.json", "GH-900.previous.json"])
+    assert.deepEqual(
+      taskOf(w.read("courses", file), w.keys[5]).picks.map(
+        (p) => p.target.path,
+      ),
+      ["/training/modules/markdown"],
+    );
+  const page = readFileSync(w.page, "utf8");
+  assert.doesNotMatch(page, /Work with Markdown - Azure DevOps/);
+  assert.match(page, /Communicate with Markdown/);
+
+  // one page from the command line, and what is wrong with a call
+  const single = await w.run(
+    "GH-900",
+    "--drop",
+    "/training/modules/markdown",
+    "--reason",
+    "It goes too.",
+    "--write",
+  );
+  assert.equal(single.code, 0, single.err);
+  assert.deepEqual(
+    taskOf(w.read("courses", "GH-900.json"), w.keys[5]).picks,
+    [],
+  );
+  const gone = await w.run("GH-900", "--drop", "/azure/x", "--reason", "Why.");
+  assert.equal(gone.code, 1);
+  assert.match(gone.err, /no course of the exam has this page/);
+  assert.deepEqual(entryProblems({ drop: "/azure/x", reason: " " }), [
+    "a page to drop needs drop (its address) and reason",
+  ]);
 });
 
 test("the counts of the last change follow when only the new course has the task", async () => {

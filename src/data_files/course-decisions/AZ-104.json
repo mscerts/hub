@@ -4312,6 +4312,32 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "monitor-and-maintain-azure-resources/implement-backup-and-recovery/@foundations",
+      "target": "/azure/backup/backup-center-overview",
+      "decision": "reject",
+      "reason": "Backup center was replaced by Resiliency in Azure and is no longer found in the search of the Azure portal.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "implement-and-manage-virtual-networking/configure-and-manage-virtual-networks-in-azure/configure-public-ip-addresses",
+      "target": "/azure/virtual-network/ip-services/public-ip-basic-upgrade-guidance",
+      "decision": "reject",
+      "reason": "Basic public IP addresses retired on September 30, 2025.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "monitor-and-maintain-azure-resources/implement-backup-and-recovery/@foundations",
+      "target": "/azure/resiliency/resiliency-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Resiliency in Azure does: it is where backup and disaster recovery are followed and managed across vaults.",
+      "by": "maintainer",
+      "at": "2026-12-27",
+      "title": "What is Resiliency?"
     }
   ],
   "excludedFamilies": []

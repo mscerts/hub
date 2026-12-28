@@ -11,7 +11,12 @@
     },
     "scopeFingerprint": "62111736addcafcf1ac6138a79b839498f4cf5d7",
     "scope": {
-      "courses": [["SC-500T00", "2026-07-30T20:53:00+00:00"]],
+      "courses": [
+        [
+          "SC-500T00",
+          "2026-07-30T20:53:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/analyze-ai-identity-risks-defender-xdr",
@@ -14996,34 +15001,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/aks/use-kms-etcd-encryption"
-                  },
-                  "title": "Use Key Management Service (KMS) Etcd Encryption in Azure Kubernetes Service (AKS) (legacy)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Learn how to use Key Management Service (KMS) etcd encryption for a public or private key vault with AKS",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/aks/use-kms-v2"
-                  },
-                  "title": "Migrate to Key Management Service (KMS) v2 in Azure Kubernetes Service (AKS) (legacy)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Migrate to Key Management Service (KMS) v2 in Azure Kubernetes Service (AKS) (legacy)",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/aks/use-network-policies-in-the-azure-portal"
                   },
                   "title": "Use Network Policies for Azure Kubernetes Service (AKS) Clusters in the Azure Portal",
@@ -15612,22 +15589,6 @@
                   "source": "P4",
                   "why": "Rotating cluster service principal or Entra app credentials is a credential maintenance step a professional runs on AKS.",
                   "evidence": "Learn how update or rotate the service principal or Microsoft Entra Application credentials",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/aks/update-kms-key-vault"
-                  },
-                  "title": "Update the Key Vault Mode for an Azure Kubernetes Service (AKS) Cluster with KMS Etcd Encryption (legacy)",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Changing the key vault mode of KMS etcd encryption is an operating task on the encryption control, though the page is marked legacy.",
-                  "evidence": "Update the Key Vault Mode for an Azure Kubernetes Service (AKS) Cluster with KMS Etcd Encryption (legacy)",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -25442,6 +25403,12 @@
     },
     {
       "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/implement-and-configure-identity-for-applications-including",
+      "path": "/training/modules/implement-security-controls-kubernetes",
+      "reason": "Belongs under \"Implement and configure security controls for Azure Kubernetes Service (AKS)\", not here.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/implement-and-configure-identity-for-applications-including",
       "path": "/training/modules/secure-hybrid-connectivity-azure",
       "reason": "Covers VPN gateway hardening and Private Access for hybrid connectivity, not identity for applications.",
       "at": "2026-11-04"
@@ -26189,6 +26156,12 @@
       "path": "/entra/id-governance/entitlement-management-access-package-pim-reference",
       "reason": "Entitlement management reference for access packages, a neighbouring identity-governance feature rather than PIM configuration.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/implement-and-configure-privileged-identity-management-pim",
+      "path": "/entra/id-governance/privileged-identity-management",
+      "reason": "A landing page of the Privileged Identity Management documentation.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/implement-and-configure-privileged-identity-management-pim",
@@ -29096,6 +29069,18 @@
     },
     {
       "taskKey": "manage-identity-access-and-governance/secure-secrets-and-keys-by-using-azure-key-vault/deploy-key-vault",
+      "path": "/azure/key-vault/keys",
+      "reason": "A landing page of the Key Vault keys documentation.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "manage-identity-access-and-governance/secure-secrets-and-keys-by-using-azure-key-vault/deploy-key-vault",
+      "path": "/azure/key-vault/keys/how-to-configure-key-rotation",
+      "reason": "Belongs under \"Manage keys, secrets, and certificates\", not here.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "manage-identity-access-and-governance/secure-secrets-and-keys-by-using-azure-key-vault/deploy-key-vault",
       "path": "/azure/key-vault/keys/javascript-developer-guide-backup-delete-restore-key",
       "reason": "JavaScript SDK how-to for developers.",
       "at": "2026-11-04"
@@ -29147,6 +29132,12 @@
       "path": "/azure/key-vault/keys/javascript-developer-guide-sign-verify-key",
       "reason": "JavaScript SDK how-to for developers.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "manage-identity-access-and-governance/secure-secrets-and-keys-by-using-azure-key-vault/deploy-key-vault",
+      "path": "/azure/key-vault/keys/secure-keys",
+      "reason": "Belongs under \"Manage keys, secrets, and certificates\", not here.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "manage-identity-access-and-governance/secure-secrets-and-keys-by-using-azure-key-vault/deploy-key-vault",
@@ -33044,6 +33035,12 @@
     },
     {
       "taskKey": "secure-compute/implement-security-for-application-platform-services/implement-and-configure-security-controls-for-azure-kubernet",
+      "path": "/azure/aks/update-kms-key-vault",
+      "reason": "Microsoft calls it legacy: clusters use KMS data encryption now, which the course has.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "secure-compute/implement-security-for-application-platform-services/implement-and-configure-security-controls-for-azure-kubernet",
       "path": "/azure/aks/upgrade-conceptual",
       "reason": "Dropped in review: developer sample, narrow per-service or operations page, Managed HSM or other product area, preview or licensing page, video episode, or a module for another role.",
       "at": "2026-11-04"
@@ -33083,6 +33080,18 @@
       "path": "/azure/aks/use-flyte",
       "reason": "Data and ML pipelines with Flyte, a different specialty.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "secure-compute/implement-security-for-application-platform-services/implement-and-configure-security-controls-for-azure-kubernet",
+      "path": "/azure/aks/use-kms-etcd-encryption",
+      "reason": "Microsoft calls it legacy: clusters use KMS data encryption now, which the course has.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "secure-compute/implement-security-for-application-platform-services/implement-and-configure-security-controls-for-azure-kubernet",
+      "path": "/azure/aks/use-kms-v2",
+      "reason": "Microsoft calls it legacy: clusters use KMS data encryption now, which the course has.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "secure-compute/implement-security-for-application-platform-services/implement-and-configure-security-controls-for-azure-kubernet",
@@ -38837,36 +38846,6 @@
       "path": "/training/modules/secure-access-entra-agent-identity",
       "reason": "Access for Entra Agent Identity and Conditional Access for agents; a different identity area.",
       "at": "2026-11-04"
-    },
-    {
-      "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/implement-and-configure-privileged-identity-management-pim",
-      "path": "/entra/id-governance/privileged-identity-management",
-      "reason": "A landing page of the Privileged Identity Management documentation.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "manage-identity-access-and-governance/secure-secrets-and-keys-by-using-azure-key-vault/deploy-key-vault",
-      "path": "/azure/key-vault/keys",
-      "reason": "A landing page of the Key Vault keys documentation.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/implement-and-configure-identity-for-applications-including",
-      "path": "/training/modules/implement-security-controls-kubernetes",
-      "reason": "Belongs under \"Implement and configure security controls for Azure Kubernetes Service (AKS)\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "manage-identity-access-and-governance/secure-secrets-and-keys-by-using-azure-key-vault/deploy-key-vault",
-      "path": "/azure/key-vault/keys/how-to-configure-key-rotation",
-      "reason": "Belongs under \"Manage keys, secrets, and certificates\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "manage-identity-access-and-governance/secure-secrets-and-keys-by-using-azure-key-vault/deploy-key-vault",
-      "path": "/azure/key-vault/keys/secure-keys",
-      "reason": "Belongs under \"Manage keys, secrets, and certificates\", not here.",
-      "at": "2026-11-14"
     }
   ]
 }

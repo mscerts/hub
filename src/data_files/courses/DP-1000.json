@@ -388,6 +388,22 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/azure/postgresql/monitor/concepts-adaptive-autovacuum"
+                  },
+                  "title": "Adaptive Autovacuum in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL",
+                  "class": "supporting",
+                  "relation": "deeper",
+                  "source": "P4",
+                  "why": "The server tunes its autovacuum parameters by itself, which replaces the autovacuum part of intelligent tuning.",
+                  "evidence": "Enables automatic tuning of a series of autovacuum settings.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-27"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/azure/postgresql/parameters/how-to-parameters-list-all"
                   },
                   "title": "List all parameters in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL",

@@ -1119,6 +1119,14 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Azure Application Gateway URL-based content routing overview"
+    },
+    {
+      "task": "design-and-implement-core-networking-infrastructure/design-and-implement-name-resolution/design-private-dns-zones",
+      "target": "/azure/dns/private-dns-migration-guide",
+      "decision": "reject",
+      "reason": "Only about zones of the public preview, unsupported since the end of 2019.",
+      "by": "maintainer",
+      "at": "2026-12-27"
     }
   ],
   "excludedFamilies": []

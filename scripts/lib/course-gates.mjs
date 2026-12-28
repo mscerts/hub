@@ -262,7 +262,7 @@ export function gateItem(task, item, ctx) {
       decision: "reject",
       by: "gates",
       via: "classic",
-      reasons: ["classic material: a course leaves it out"],
+      reasons: ["classic or ended material: a course leaves it out"],
     };
 
   // A pick is the class the judge gave.

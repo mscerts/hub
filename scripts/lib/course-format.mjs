@@ -632,7 +632,7 @@ export function validateCourse(
       errors.push(`${task.key}: ${path} is a ${other.page}; ${other.only}`);
     if (isClassic({ title: pick.title, path }))
       errors.push(
-        `${task.key}: ${path} is classic material; a course leaves it out`,
+        `${task.key}: ${path} is classic or ended material; a course leaves it out`,
       );
     const handsOn = handsOnReason({
       kind: pick.target?.kind,

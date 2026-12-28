@@ -5,9 +5,12 @@
  *
  *   node scripts/course-add.mjs <CODE> --task KEY --page PATH --quote TEXT
  *                               [--class supporting --relation NAME --why TEXT] [--write]
+ *   node scripts/course-add.mjs <CODE> --drop PATH --reason TEXT [--write]
  *   node scripts/course-add.mjs <CODE> --from FILE [--write]
  *
- * FILE is a JSON list of { task, page, quote, class?, relation?, why? }. The class is core unless it says otherwise.
+ * FILE is a JSON list of { task, page, quote, class?, relation?, why? } and { drop, reason }. The class is core unless
+ * it says otherwise. A dropped page leaves every course file of the exam and is rejected for the tasks that had it, so
+ * a rebuild does not bring it back; pages are dropped before others are added.
  * Every page is read on its site first: it must exist at that address, and the quote, the sentence that says why the
  * page covers the task, must be on it word for word. Without --write this says what it would do. With --write it:
  *   1. adds the page to every course file of the exam that has the task (the course in force, the upcoming and the
@@ -26,7 +29,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { courseContentChanges } from "../src/utils/guide-changes/course-content.mjs";
 import { main as renderMain } from "./course-file.mjs";
 import { learnsyncDir } from "./course-source.mjs";
-import { addPages } from "./lib/course-add.mjs";
+import { addPages, dropPages } from "./lib/course-add.mjs";
 import {
   CLASSES,
   NEXT_SUFFIX,
@@ -44,6 +47,7 @@ import { readHistory } from "./lib/guide-history.mjs";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const USAGE = `Usage: node scripts/course-add.mjs <CODE> --task KEY --page PATH --quote TEXT [--class supporting --relation NAME --why TEXT] [--write]
+       node scripts/course-add.mjs <CODE> --drop PATH --reason TEXT [--write]
        node scripts/course-add.mjs <CODE> --from FILE [--write]`;
 
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
@@ -61,7 +65,10 @@ function parseArgs(argv) {
       options.write = true;
       continue;
     }
-    const name = /^--(from|task|page|quote|class|relation|why)$/.exec(arg)?.[1];
+    const name =
+      /^--(from|task|page|quote|class|relation|why|drop|reason)$/.exec(
+        arg,
+      )?.[1];
     if (!name) throw new Error(`Unknown option ${arg}`);
     if (rest[i + 1] === undefined) throw new Error(`${arg} needs a value`);
     if (name === "from") options.from = rest[++i];
@@ -71,7 +78,7 @@ function parseArgs(argv) {
     throw new Error("An exam code is required");
   if (Boolean(options.from) === Boolean(Object.keys(one).length))
     throw new Error(
-      "Give either --from FILE or one page (--task, --page, --quote)",
+      "Give either --from FILE or one page (--task, --page, --quote, or --drop, --reason)",
     );
   options.one = one;
   return options;
@@ -79,6 +86,10 @@ function parseArgs(argv) {
 
 /** What is wrong with one line of the list, before anything is read; an empty list when nothing is. */
 export function entryProblems(entry) {
+  if (entry?.drop !== undefined)
+    return present(entry.drop) && present(entry.reason)
+      ? []
+      : ["a page to drop needs drop (its address) and reason"];
   const problems = [];
   for (const field of ["task", "page", "quote"])
     if (!present(entry?.[field])) problems.push(`${field} is missing`);
@@ -157,7 +168,8 @@ export async function main(argv, deps = {}) {
   const data = (...parts) => join(root, "src", "data_files", ...parts);
   const problems = entries.flatMap((entry) =>
     entryProblems(entry).map(
-      (p) => `${entry?.task ?? "?"} | ${entry?.page ?? "?"}: ${p}`,
+      (p) =>
+        `${entry?.task ?? "?"} | ${entry?.page ?? entry?.drop ?? "?"}: ${p}`,
     ),
   );
   const complain = (what) => {
@@ -196,13 +208,23 @@ export async function main(argv, deps = {}) {
     return 2;
   }
 
-  // every page is read on its site: is it there, and does it say what the quote says?
+  const dropped = dropPages({
+    courses,
+    store,
+    entries: entries
+      .filter((e) => e.drop !== undefined)
+      .map((e) => ({ path: e.drop.trim(), reason: e.reason.trim() })),
+    today,
+  });
+  problems.push(...dropped.problems);
+  // every other page is read on its site: is it there, and does it say what the quote says?
+  const wanted = entries.filter((e) => e.drop === undefined);
   const pages = await readPages(
-    entries.map((e) => e.page),
+    wanted.map((e) => e.page),
     { fetchImpl, text: true, ...(wait ? { wait } : {}) },
   );
   const checked = [];
-  for (const entry of entries) {
+  for (const entry of wanted) {
     const { page } = entry;
     const label = `${entry.task} | ${page}`;
     const live = pages.get(page);
@@ -232,8 +254,8 @@ export async function main(argv, deps = {}) {
   if (problems.length) return complain("some pages are not right");
 
   const added = addPages({
-    courses,
-    store,
+    courses: dropped.courses,
+    store: dropped.store,
     entries: checked,
     today,
     links: known.links,
@@ -250,6 +272,12 @@ export async function main(argv, deps = {}) {
   }
   if (problems.length) return complain("the course would not be right");
 
+  for (const { entry, files: tasks } of dropped.results)
+    log(
+      `dropped ${entry.path}\n  ${Object.entries(tasks)
+        .map(([name, keys]) => `${name}: ${keys.join(", ")}`)
+        .join("; ")}`,
+    );
   for (const { entry, files: answers } of added.results)
     log(
       `${entry.task}\n  ${entry.title} (${entry.path})\n  ${Object.entries(

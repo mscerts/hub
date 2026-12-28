@@ -129,6 +129,78 @@ export function addToCourse(course, entry, { today, links } = {}) {
   return { how: "card" };
 }
 
+/**
+ * Takes pages out of a course again, for example because Microsoft ended what they describe (docs/course-gates.md >
+ * "Pages added by hand"). `entries` is [{ path, reason }]; `courses`, `store` and `today` as in addPages. A page
+ * leaves every course file of the exam with its pointers, and is rejected for each task that had it, so that a rebuild
+ * does not bring it back. Returns { courses, store, results: [{ entry, files: { <name>: [task keys] } }], problems }.
+ */
+export function dropPages({ courses, store, entries, today }) {
+  const files = Object.fromEntries(
+    Object.entries(courses)
+      .filter(([, course]) => course)
+      .map(([name, course]) => [name, clone(course)]),
+  );
+  const list = clone(store);
+  const results = [];
+  const problems = [];
+  for (const entry of entries) {
+    const { path, reason } = entry;
+    const done = {};
+    for (const [name, course] of Object.entries(files)) {
+      const keys = new Set();
+      for (const { task, pick } of eachPick(course))
+        if (pick?.target?.path === path) keys.add(task.key);
+      for (const domain of course.domains)
+        for (const group of domain.groups) {
+          if (group.foundations)
+            group.foundations = group.foundations.filter(
+              (p) => p.target.path !== path,
+            );
+          for (const task of group.tasks) {
+            task.picks = task.picks.filter((p) => p.target.path !== path);
+            for (const field of ["overlaps", "docOverlaps"]) {
+              const left = task[field]?.filter((o) => o.path !== path);
+              if (!left || left.length === task[field].length) continue;
+              keys.add(task.key);
+              if (left.length) task[field] = left;
+              else delete task[field];
+            }
+          }
+        }
+      if (course.inputs?.picked)
+        course.inputs.picked = course.inputs.picked.filter(
+          ([module]) => module !== path,
+        );
+      if (!keys.size) continue;
+      done[name] = [...keys];
+      course.rejected = [
+        ...(course.rejected ?? []),
+        ...done[name].map((taskKey) => ({ taskKey, path, reason, at: today })),
+      ].sort((a, b) => byText(a.taskKey, b.taskKey) || byText(a.path, b.path));
+    }
+    if (!Object.keys(done).length)
+      problems.push(`${path}: no course of the exam has this page`);
+    const tasks = new Set([
+      ...(done.current ?? []),
+      ...(done.next ?? []),
+      ...list.decisions.filter((d) => d.target === path).map((d) => d.task),
+    ]);
+    list.decisions = list.decisions.filter((d) => d.target !== path);
+    for (const task of tasks)
+      list.decisions.push({
+        task,
+        target: path,
+        decision: "reject",
+        reason,
+        by: "maintainer",
+        at: today,
+      });
+    results.push({ entry, files: done });
+  }
+  return { courses: files, store: list, results, problems };
+}
+
 /** Remembers in the decision list that a page belongs to a task; `pinned` also fixes that it is shown there. */
 function remember(store, entry, { today, pinned }) {
   const known = store.decisions.find(

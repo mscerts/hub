@@ -1521,6 +1521,18 @@
       "by": "maintainer",
       "at": "2026-12-23",
       "title": "CREATE POLICY - PostgreSQL documentation"
+    },
+    {
+      "task": "develop-postgresql-applications/configure-postgresql-environment/specify-configurations-for-postgresql-parameters-and-paramet",
+      "target": "/azure/postgresql/monitor/concepts-adaptive-autovacuum",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "deeper",
+      "reason": "Enables automatic tuning of a series of autovacuum settings.",
+      "by": "maintainer",
+      "at": "2026-12-27",
+      "pinned": true,
+      "title": "Adaptive Autovacuum in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL"
     }
   ],
   "excludedFamilies": []
