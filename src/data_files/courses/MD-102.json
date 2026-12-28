@@ -681,22 +681,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/devices/troubleshoot-hybrid-join-windows-legacy"
-                  },
-                  "title": "Troubleshoot legacy Microsoft Entra hybrid joined devices",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Fixes hybrid join on down-level devices; a legacy scenario.",
-                  "evidence": "Troubleshoot legacy Microsoft Entra hybrid joined devices",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/devices/troubleshoot-primary-refresh-token"
                   },
                   "title": "Troubleshoot primary refresh token issues on Windows devices",
@@ -999,22 +983,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/users/groups-dynamic-rule-member-of"
-                  },
-                  "title": "Configure dynamic membership groups with the memberOf operator in the Entra Admin Center (preview)",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "A preview rule operator for nested group membership, deeper than the exam asks.",
-                  "evidence": "Configure dynamic membership groups with the memberOf operator in the Entra Admin Center (preview)",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/users/groups-dynamic-membership-powershell-samples"
                   },
                   "title": "PowerShell samples for dynamic membership processing",
@@ -1058,6 +1026,22 @@
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/entra/identity/users/groups-dynamic-rule-advanced"
+                  },
+                  "title": "Use MemberOf Next and Transitive Reports To in dynamic membership groups (preview) - Microsoft Entra ID",
+                  "class": "supporting",
+                  "relation": "deeper",
+                  "source": "P4",
+                  "why": "A preview that builds a dynamic group from the members of other groups, deeper than the exam asks.",
+                  "evidence": "It populates a dynamic membership group or dynamic administrative unit with the members of other groups that you choose.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-27"
                   }
                 }
               ],
@@ -13109,6 +13093,12 @@
     },
     {
       "taskKey": "prepare-infrastructure-for-devices/add-devices-to-microsoft-entra-id/join-devices-to-microsoft-entra-id",
+      "path": "/entra/identity/devices/troubleshoot-hybrid-join-windows-legacy",
+      "reason": "Only about Windows versions that are out of support.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "prepare-infrastructure-for-devices/add-devices-to-microsoft-entra-id/join-devices-to-microsoft-entra-id",
       "path": "/entra/identity/devices/troubleshoot-intermittent-status-account-disabled",
       "reason": "Dropped in review: other-role or other-exam page, niche device or platform, narrow troubleshooting, or generic overview.",
       "at": "2026-11-04"
@@ -13202,6 +13192,12 @@
       "path": "/entra/identity/users/directory-overview-user-model",
       "reason": "Dropped in review: other-role or other-exam page, niche device or platform, narrow troubleshooting, or generic overview.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "prepare-infrastructure-for-devices/add-devices-to-microsoft-entra-id/plan-and-implement-groups-for-devices-in-microsoft-entra-id",
+      "path": "/entra/identity/users/groups-dynamic-rule-member-of",
+      "reason": "The memberOf preview ended on November 3, 2026.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "prepare-infrastructure-for-devices/add-devices-to-microsoft-entra-id/register-devices-to-microsoft-entra-id",

@@ -4506,6 +4506,52 @@
       "reason": "Individual incoming web service signal covered by Web Service Telemetry overview.",
       "by": "maintainer",
       "at": "2026-12-09"
+    },
+    {
+      "task": "develop-objects-by-using-al/develop-codeunits/create-installation-and-upgrade-codeunits",
+      "target": "/dynamics365/business-central/dev-itpro/developer/devenv-methodtype-property-upgrade-codeunits",
+      "decision": "reject",
+      "reason": "Describes the function types of C/AL upgrade codeunits, which AL extensions do not have.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "develop-user-experiences-and-logic-by-using-al/customize-the-ui-experience-and-implement-onboarding-techniq/use-and-create-views",
+      "target": "/dynamics365/business-central/dev-itpro/developer/devenv-views-legacy",
+      "decision": "reject",
+      "reason": "Legacy views were removed in version 24 of Business Central.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "develop-objects-by-using-al/create-and-manage-entitlement-and-permission-set-objects/create-and-extend-permission-sets",
+      "target": "/dynamics365/business-central/dev-itpro/upgrade/deprecated-features-user-groups",
+      "decision": "reject",
+      "reason": "User groups are deprecated; security groups and permission sets take their place.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "develop-objects-by-using-al/develop-codeunits/create-installation-and-upgrade-codeunits",
+      "target": "/dynamics365/business-central/dev-itpro/developer/devenv-upgrading-extensions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "In this phase, you add code to upgrade data from the previous extension version.",
+      "by": "maintainer",
+      "at": "2026-12-27",
+      "title": "Upgrading Extensions in Business Central - Business Central"
+    },
+    {
+      "task": "install-develop-and-deploy-for-business-central/create-debug-and-deploy-an-extension/deploy-an-extension",
+      "target": "/dynamics365/business-central/dev-itpro/developer/devenv-upgrading-extensions",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Deploying a new version of an extension runs its upgrade code, which the developer writes using version checks and upgrade tags.",
+      "by": "maintainer",
+      "at": "2026-12-27",
+      "pinned": true,
+      "title": "Upgrading Extensions in Business Central - Business Central"
     }
   ],
   "excludedFamilies": []

@@ -4070,6 +4070,30 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "secure-compute/implement-security-for-application-platform-services/implement-and-configure-security-controls-for-azure-kubernet",
+      "target": "/azure/aks/use-kms-etcd-encryption",
+      "decision": "reject",
+      "reason": "Microsoft calls it legacy: clusters use KMS data encryption now, which the course has.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "secure-compute/implement-security-for-application-platform-services/implement-and-configure-security-controls-for-azure-kubernet",
+      "target": "/azure/aks/use-kms-v2",
+      "decision": "reject",
+      "reason": "Microsoft calls it legacy: clusters use KMS data encryption now, which the course has.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "secure-compute/implement-security-for-application-platform-services/implement-and-configure-security-controls-for-azure-kubernet",
+      "target": "/azure/aks/update-kms-key-vault",
+      "decision": "reject",
+      "reason": "Microsoft calls it legacy: clusters use KMS data encryption now, which the course has.",
+      "by": "maintainer",
+      "at": "2026-12-27"
     }
   ],
   "excludedFamilies": []

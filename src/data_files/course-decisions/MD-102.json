@@ -1394,6 +1394,34 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Device Actions - Wipe, Lock, Locate, and More - Microsoft Intune"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/add-devices-to-microsoft-entra-id/plan-and-implement-groups-for-devices-in-microsoft-entra-id",
+      "target": "/entra/identity/users/groups-dynamic-rule-member-of",
+      "decision": "reject",
+      "reason": "The memberOf preview ended on November 3, 2026.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/add-devices-to-microsoft-entra-id/join-devices-to-microsoft-entra-id",
+      "target": "/entra/identity/devices/troubleshoot-hybrid-join-windows-legacy",
+      "decision": "reject",
+      "reason": "Only about Windows versions that are out of support.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/add-devices-to-microsoft-entra-id/plan-and-implement-groups-for-devices-in-microsoft-entra-id",
+      "target": "/entra/identity/users/groups-dynamic-rule-advanced",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "deeper",
+      "reason": "It populates a dynamic membership group or dynamic administrative unit with the members of other groups that you choose.",
+      "by": "maintainer",
+      "at": "2026-12-27",
+      "pinned": true,
+      "title": "Use MemberOf Next and Transitive Reports To in dynamic membership groups (preview) - Microsoft Entra ID"
     }
   ],
   "excludedFamilies": []

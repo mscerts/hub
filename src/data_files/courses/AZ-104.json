@@ -11,7 +11,12 @@
     },
     "scopeFingerprint": "e0efbbf7a61493936d3d1457dbf39dcda4167bee",
     "scope": {
-      "courses": [["AZ-104T00", "2024-06-18T18:19:00+00:00"]],
+      "courses": [
+        [
+          "AZ-104T00",
+          "2024-06-18T18:19:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/allow-users-reset-their-password",
@@ -14206,22 +14211,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/virtual-network/ip-services/public-ip-basic-upgrade-guidance"
-                  },
-                  "title": "Upgrade Basic Public IP Address to Standard SKU in Azure",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Guidance for the Basic SKU retirement, which an administrator has to act on for existing public IPs.",
-                  "evidence": "Upgrade Basic Public IP Address to Standard SKU in Azure",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-15"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/virtual-network/ip-services/public-ip-upgrade"
                   },
                   "title": "Upgrade a public IP address",
@@ -18760,21 +18749,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/backup/backup-center-overview"
-              },
-              "title": "Backup center overview and transition to Resiliency",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains Backup center and Resiliency capabilities for managing Azure Backup and Site Recovery at scale.",
-              "evidence": "Learn about Backup center capabilities for Azure Backup and Azure Site Recovery",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-15"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/azure/backup/blob-backup-overview"
               },
               "title": "Overview of Azure Blobs backup - Azure Backup",
@@ -18800,6 +18774,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-15"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/resiliency/resiliency-overview"
+              },
+              "title": "What is Resiliency?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Resiliency in Azure does: it is where backup and disaster recovery are followed and managed across vaults.",
+              "evidence": "manage backup and disaster recovery operations at scale",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-27"
               }
             },
             {
@@ -37825,6 +37814,12 @@
     },
     {
       "taskKey": "implement-and-manage-virtual-networking/configure-and-manage-virtual-networks-in-azure/configure-public-ip-addresses",
+      "path": "/azure/virtual-network/ip-services/public-ip-basic-upgrade-guidance",
+      "reason": "Basic public IP addresses retired on September 30, 2025.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "implement-and-manage-virtual-networking/configure-and-manage-virtual-networks-in-azure/configure-public-ip-addresses",
       "path": "/azure/virtual-network/ip-services/public-ip-upgrade-availability-set",
       "reason": "Dropped in review: another role or product, deeper than the exam needs, or a reference page.",
       "at": "2026-11-15"
@@ -46018,6 +46013,12 @@
       "path": "/azure/backup/backup-azure-database-postgresql-overview",
       "reason": "PostgreSQL backup is a database workload outside this administrator group's conceptual base.",
       "at": "2026-11-15"
+    },
+    {
+      "taskKey": "monitor-and-maintain-azure-resources/implement-backup-and-recovery/@foundations",
+      "path": "/azure/backup/backup-center-overview",
+      "reason": "Backup center was replaced by Resiliency in Azure and is no longer found in the search of the Azure portal.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "monitor-and-maintain-azure-resources/implement-backup-and-recovery/@foundations",

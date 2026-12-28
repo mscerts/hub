@@ -2328,20 +2328,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/dms/known-issues-troubleshooting-dms"
-                  },
-                  "title": "Common Issues - Azure Database Migration Service",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "troubleshoot common known issues/errors associated with using Azure Database Migration Service(classic)",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/dms/known-issues-troubleshooting-dms-source-connectivity"
                   },
                   "title": "Issues Connecting Source Databases - Azure Database Migration Service",
@@ -18476,6 +18462,12 @@
       "path": "/azure/dms/known-issues-mongo-cosmos-db",
       "reason": "MongoDB to Azure Cosmos DB issues, a different product area from Azure SQL.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "plan-and-implement-data-platform-resources/plan-and-implement-a-migration-strategy/troubleshoot-a-migration",
+      "path": "/azure/dms/known-issues-troubleshooting-dms",
+      "reason": "About Database Migration Service (classic), which retired for SQL Server on March 15, 2026.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "plan-and-implement-data-platform-resources/plan-and-implement-a-migration-strategy/troubleshoot-a-migration",

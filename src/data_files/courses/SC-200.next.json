@@ -3314,20 +3314,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/sentinel/investigate-cases"
-                  },
-                  "title": "Investigate Incidents with Microsoft Sentinel (legacy)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "to review, assign, and investigate security incidents",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/sentinel/incident-investigation"
                   },
                   "title": "Microsoft Sentinel incident investigation in the Azure portal",
@@ -3337,6 +3323,34 @@
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/sentinel/investigate-incidents"
+                  },
+                  "title": "Investigate Microsoft Sentinel Incidents in Depth in the Azure Portal",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Microsoft Sentinel gives you a complete, full-featured case management platform in the Azure portal for investigating security incidents.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-27"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/manage-incident-cases"
+                  },
+                  "title": "Manage incident cases in the Microsoft Defender portal - Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use incident cases to track incident ownership, severity, status, classification, tasks, comments, activity history, custom fields, and resolution details.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-27"
                   }
                 }
               ],
@@ -4114,20 +4128,6 @@
                   "class": "core",
                   "source": "P4",
                   "evidence": "The hunting graph provides visualization capabilities in advanced hunting by rendering threat scenarios as interactive graphs.",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-12-22"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/defender-xdr/investigate-incidents"
-                  },
-                  "title": "Investigate incidents in the Microsoft Defender portal (Legacy) - Microsoft Defender XDR",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "During an incident investigation, analysts can see the current impact of a breach and the possible future impact in one consolidated graph.",
                   "decision": {
                     "by": "maintainer",
                     "at": "2026-12-22"
@@ -5532,6 +5532,12 @@
       "path": "/training/modules/perform-threat-hunting-sentinel-with-notebooks",
       "reason": "Belongs under \"Hunt for threats by using Notebooks, including connection to the Sentinel MCP Server\", not here.",
       "at": "2026-11-14"
+    },
+    {
+      "taskKey": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/create-hunting-graphs-including-blast-radius",
+      "path": "/defender-xdr/investigate-incidents",
+      "reason": "Microsoft calls it legacy: incident cases are the recommended way to manage incidents in the Defender portal.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/create-hunting-graphs-including-blast-radius",
@@ -7182,6 +7188,12 @@
       "path": "/training/modules/m365-threat-remediate",
       "reason": "Covers Defender for Office 365 threats only; it does not teach remediating threats identified by Microsoft Purview.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-xdr/manage-security-incidents-by-using-case-management",
+      "path": "/azure/sentinel/investigate-cases",
+      "reason": "Microsoft calls it legacy: it describes the older incident page of Microsoft Sentinel.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-xdr/manage-security-incidents-by-using-case-management",

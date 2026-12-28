@@ -2976,20 +2976,13 @@
                     "by": "auto",
                     "at": "2026-12-09"
                   }
-                },
+                }
+              ],
+              "docOverlaps": [
                 {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/business-central/dev-itpro/developer/devenv-methodtype-property-upgrade-codeunits"
-                  },
-                  "title": "MethodType Property (Upgrade Codeunits)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Sets the type of method in an upgrade codeunit.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-12-09"
-                  }
+                  "path": "/dynamics365/business-central/dev-itpro/developer/devenv-upgrading-extensions",
+                  "title": "Upgrading Extensions in Business Central - Business Central",
+                  "shownUnder": "install-develop-and-deploy-for-business-central/create-debug-and-deploy-an-extension/deploy-an-extension"
                 }
               ]
             },
@@ -3203,22 +3196,6 @@
                   "source": "P4",
                   "why": "Developers export permission sets from the client or generate them in VS Code when moving existing sets into their extension.",
                   "evidence": "generate XML in Visual Studio Code",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-12-09"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/business-central/dev-itpro/upgrade/deprecated-features-user-groups"
-                  },
-                  "title": "Migrate from User Groups to Permission Sets or Security Groups",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Extensions that shipped user groups must move to permission sets, and the page gives developers examples for that change.",
-                  "evidence": "provides developers with examples of how they can uptake the change in their extensions",
                   "decision": {
                     "by": "auto",
                     "at": "2026-12-09"
@@ -3840,22 +3817,6 @@
                   "evidence": "add their definitions to AL projects, and package them in Business Central extensions",
                   "decision": {
                     "by": "maintainer",
-                    "at": "2026-12-09"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/business-central/dev-itpro/developer/devenv-views-legacy"
-                  },
-                  "title": "Migrating to modern list views",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "Migration from legacy views gives more depth on how views are defined.",
-                  "evidence": "Explains how to move from legacy views to modern list views in Business Central.",
-                  "decision": {
-                    "by": "auto",
                     "at": "2026-12-09"
                   }
                 },
@@ -7894,6 +7855,12 @@
     },
     {
       "taskKey": "develop-objects-by-using-al/create-and-manage-entitlement-and-permission-set-objects/create-and-extend-permission-sets",
+      "path": "/dynamics365/business-central/dev-itpro/upgrade/deprecated-features-user-groups",
+      "reason": "User groups are deprecated; security groups and permission sets take their place.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "develop-objects-by-using-al/create-and-manage-entitlement-and-permission-set-objects/create-and-extend-permission-sets",
       "path": "/dynamics365/business-central/dev-itpro/upgrade/how-to--import-export-permission-sets-permissions",
       "reason": "Legacy upgrade import/export guide superseded by devenv-export-permission-sets.",
       "at": "2026-12-09"
@@ -8554,6 +8521,12 @@
     },
     {
       "taskKey": "develop-objects-by-using-al/develop-codeunits/create-installation-and-upgrade-codeunits",
+      "path": "/dynamics365/business-central/dev-itpro/developer/devenv-methodtype-property-upgrade-codeunits",
+      "reason": "Describes the function types of C/AL upgrade codeunits, which AL extensions do not have.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "develop-objects-by-using-al/develop-codeunits/create-installation-and-upgrade-codeunits",
       "path": "/dynamics365/business-central/dev-itpro/developer/triggers-auto/codeunit/devenv-oncheckpreconditionspercompany-codeunit-trigger",
       "reason": "Auto-generated 1-line trigger reference stub; covered in devenv-upgrading-extensions.",
       "at": "2026-12-09"
@@ -8899,6 +8872,12 @@
       "path": "/training/modules/set-up-vat-dynamics-365-business-central",
       "reason": "A finance consultant module on VAT posting setup that merely uses the VAT guide; not a developer integration task.",
       "at": "2026-12-09"
+    },
+    {
+      "taskKey": "develop-user-experiences-and-logic-by-using-al/customize-the-ui-experience-and-implement-onboarding-techniq/use-and-create-views",
+      "path": "/dynamics365/business-central/dev-itpro/developer/devenv-views-legacy",
+      "reason": "Legacy views were removed in version 24 of Business Central.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "develop-user-experiences-and-logic-by-using-al/customize-the-ui-experience-and-implement-onboarding-techniq/use-and-create-views",

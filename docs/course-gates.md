@@ -19,7 +19,7 @@ Applied in this order; the first that fits decides.
 1. **The maintainer already decided it** (same task and page): the decision stands, as an `accept` with its class and relation or a `reject`. The one exception is a page that is no longer a current Learn page, which is rejected whatever was decided. An accept stands even when the page is **not among the candidates** (see "Pages added by hand" below).
 2. **An excluded sub-product:** a documentation page whose family (`/entra/id-governance`) the maintainer excluded is rejected.
 3. **Not a current Learn page** (with `--urls`: learnsync's validator says it moved, was removed or is a landing page) is rejected. A page of another site (GitHub Docs, the PostgreSQL manual) is not asked for: the validator knows Learn only, and the step that found the page has read it.
-3a. **Classic material** (`scripts/lib/course-classic.mjs`: the word "classic" in the title or an address segment) is rejected and nobody is asked: a course leaves it out.
+3a. **Classic or ended material** (`scripts/lib/course-classic.mjs`: the word "classic" in the title or an address segment, or a title that Microsoft marks as legacy, deprecated or retired) is rejected and nobody is asked: a course leaves it out.
 3b. **Hands-on material** (`scripts/lib/course-handson.mjs`: an exercise, a simulation, a guided or challenge project, a tutorial, a quickstart) is not in the course, so there is nothing to decide for it and the maintainer is not asked (maintainer, 2026-10-20: 4 of 60 sampled queue items were exercises or tutorials that belong on the lab page). A page the judge **picked** is accepted, whatever its confidence and flags (they are kept in `warnings`), and the builder sends it to the lab page; one the judge **rejected**, or whose quote is not in the evidence, is rejected. The decision's `via` is `hands-on`.
 4. **The judge rejected it with `high` or `medium` confidence** is a rejection. When the judge flagged it `other-role`, `other-sub-product` or `licensing-tier`, the decision carries `remember: true`: an out-of-scope page worth remembering in the course file's rejected list.
 5. **The judge rejected it but is not sure** (`confidence: low`) is **never dismissed: it is queued** ("the judge rejected it but is not sure"), because the maintainer is the final judge of every page the AI is unsure about (rule of 2026-10-19). It has no proposed class (`proposal: { "verdict": "reject" }`); to accept it, the maintainer gives a `class` (and a `relation` for `supporting`) and a `note`, which becomes the pick's reason and evidence in the course ([course-build.md](course-build.md)). To reject it, nothing more is needed.
@@ -95,17 +95,20 @@ A course that was edited by hand (a page added, moved to another task, a pointer
 | Add to, or move into, a skill group's fundamentals | The same, with the pseudo-task key `<group>/@foundations` and the class `foundation`. |
 | Say that a module shown under one task also covers another (the pointer note) | An `accept` for the other task, class `core`, **not** pinned, and a pinned `accept` where the module is shown. The builder writes the note when the other task has no module of its own. |
 | Follow a page that Learn moved | An `accept` for the new address and a `reject` for the old one, so that the old address is not added back. |
+| Take a page out | A `reject` for every task that has it. |
 
-**`scripts/course-add.mjs` does the first and the fourth row for you** (2026-12-25; the pure half is `scripts/lib/course-add.mjs`, the page reader `scripts/lib/course-page.mjs`):
+**`scripts/course-add.mjs` does the first, the fourth and the last row for you** (2026-12-25; the pure half is `scripts/lib/course-add.mjs`, the page reader `scripts/lib/course-page.mjs`):
 
 ```bash
 node scripts/course-add.mjs AZ-104 --task "<task key>" --page /azure/storage/common/storage-redundancy --quote "a sentence of the page" [--write]
-node scripts/course-add.mjs AZ-104 --from pages.json [--write]     # a JSON list of { task, page, quote }
+node scripts/course-add.mjs AZ-104 --drop /azure/backup/backup-center-overview --reason "why it goes" [--write]
+node scripts/course-add.mjs AZ-104 --from pages.json [--write]     # a JSON list of { task, page, quote } and { drop, reason }
 ```
 
 - It reads every page on its site first, one at a time. The page must exist at exactly that address, and the quote, the sentence that shows why the page covers the task, must be on it word for word. A `supporting` page also needs `relation` and `why`.
 - The page goes into **every course file of the exam that has the task**: the course in force, the upcoming and the previous one. A page added to only one of them would be marked as a difference between the two versions, though the study guide never changed there. When a course shows the page under another task already, the task gets a pointer instead of a second card.
 - It writes the decisions of the table above, counts again what the course gained and lost at its last change (`src/data_files/course-changes.json`) and renders the page of the course.
+- A dropped page leaves every course file of the exam, the previous one too, with the pointers to it. It is rejected for each task that had it, so a rebuild does not bring it back. A list drops its pages before it adds others, so one list can replace a page.
 - To find a page for a skill that has none, `node scripts/course-search.mjs <CODE> --gaps --print` lists the best matches with the sentence that fits ([course-search.md](course-search.md)).
 - Without `--write` it only says what it would do. Nothing is written when one page is not right, when a changed course file would not be valid, or when the maintainer rejected the page for that task (change the decision first).
 

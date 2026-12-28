@@ -12,7 +12,12 @@
     },
     "scopeFingerprint": "85b04590e4b33f19d354d7b0fc2440a7c005636a",
     "scope": {
-      "courses": [["SC-200T00", "2026-07-06T20:03:00+00:00"]],
+      "courses": [
+        [
+          "SC-200T00",
+          "2026-07-06T20:03:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/analyze-data-in-sentinel",
@@ -3310,20 +3315,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/sentinel/investigate-cases"
-                  },
-                  "title": "Investigate Incidents with Microsoft Sentinel (legacy)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "to review, assign, and investigate security incidents",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/sentinel/incident-investigation"
                   },
                   "title": "Microsoft Sentinel incident investigation in the Azure portal",
@@ -3333,6 +3324,34 @@
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/sentinel/investigate-incidents"
+                  },
+                  "title": "Investigate Microsoft Sentinel Incidents in Depth in the Azure Portal",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Microsoft Sentinel gives you a complete, full-featured case management platform in the Azure portal for investigating security incidents.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-27"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/manage-incident-cases"
+                  },
+                  "title": "Manage incident cases in the Microsoft Defender portal - Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use incident cases to track incident ownership, severity, status, classification, tasks, comments, activity history, custom fields, and resolution details.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-27"
                   }
                 }
               ],
@@ -4110,20 +4129,6 @@
                   "class": "core",
                   "source": "P4",
                   "evidence": "The hunting graph provides visualization capabilities in advanced hunting by rendering threat scenarios as interactive graphs.",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-12-22"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/defender-xdr/investigate-incidents"
-                  },
-                  "title": "Investigate incidents in the Microsoft Defender portal (Legacy) - Microsoft Defender XDR",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "During an incident investigation, analysts can see the current impact of a breach and the possible future impact in one consolidated graph.",
                   "decision": {
                     "by": "maintainer",
                     "at": "2026-12-22"
@@ -5159,6 +5164,12 @@
     },
     {
       "taskKey": "manage-a-security-operations-environment/configure-the-microsoft-sentinel-siem-and-platform/create-and-configure-microsoft-sentinel-workbooks",
+      "path": "/azure/sentinel/migration-convert-dashboards",
+      "reason": "Specific to migrating dashboards from another SIEM, not to creating workbooks.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "manage-a-security-operations-environment/configure-the-microsoft-sentinel-siem-and-platform/create-and-configure-microsoft-sentinel-workbooks",
       "path": "/azure/sentinel/sap/sap-audit-controls-workbook",
       "reason": "A built-in workbook for the SAP solution, a different product area.",
       "at": "2026-11-04"
@@ -5339,6 +5350,12 @@
     },
     {
       "taskKey": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/@foundations",
+      "path": "/training/modules/defender-office-365-introduction",
+      "reason": "Belongs under the fundamentals of \"Respond to alerts and incidents in Microsoft Defender XDR\", not here.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/@foundations",
       "path": "/training/modules/describe-security-management-capabilities-of-azure",
       "reason": "Covers Defender for Cloud posture management and DevOps security, a different product area from threat detection with Defender XDR.",
       "at": "2026-11-04"
@@ -5510,6 +5527,18 @@
       "path": "/defender-endpoint/web-protection-overview",
       "reason": "Web protection feature in Defender for Endpoint; hunting queries are only mentioned in passing.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/create-advanced-hunting-queries",
+      "path": "/training/modules/perform-threat-hunting-sentinel-with-notebooks",
+      "reason": "Belongs under \"Hunt for threats by using Notebooks, including connection to the Sentinel MCP Server\", not here.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/create-hunting-graphs-including-blast-radius",
+      "path": "/defender-xdr/investigate-incidents",
+      "reason": "Microsoft calls it legacy: incident cases are the recommended way to manage incidents in the Defender portal.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/create-hunting-graphs-including-blast-radius",
@@ -6353,6 +6382,12 @@
     },
     {
       "taskKey": "respond-to-security-incidents/investigate-microsoft-365-activities-to-identify-threats/investigate-threats-by-using-microsoft-purview-audit",
+      "path": "/defender-xdr/dlp-investigate-alerts-defender",
+      "reason": "Belongs under \"Investigate and remediate threats or compromised entities identified by Microsoft Purview\", not here.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "respond-to-security-incidents/investigate-microsoft-365-activities-to-identify-threats/investigate-threats-by-using-microsoft-purview-audit",
       "path": "/defender-xdr/irm-investigate-alerts-defender",
       "reason": "Investigates insider risk threats in the Defender portal, which is outside the Purview Audit task.",
       "at": "2026-11-04"
@@ -7157,6 +7192,12 @@
     },
     {
       "taskKey": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-xdr/manage-security-incidents-by-using-case-management",
+      "path": "/azure/sentinel/investigate-cases",
+      "reason": "Microsoft calls it legacy: it describes the older incident page of Microsoft Sentinel.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-xdr/manage-security-incidents-by-using-case-management",
       "path": "/defender-xdr/dlp-investigate-alerts-defender",
       "reason": "Investigates Purview data loss prevention alerts, a different product area from incident case management.",
       "at": "2026-11-04"
@@ -7196,30 +7237,6 @@
       "path": "/training/modules/secure-k-12-school-it-practices-systems-microsoft-tools",
       "reason": "Written for K-12 school IT administrators, a different specialty from the security operations analyst task.",
       "at": "2026-11-04"
-    },
-    {
-      "taskKey": "manage-a-security-operations-environment/configure-the-microsoft-sentinel-siem-and-platform/create-and-configure-microsoft-sentinel-workbooks",
-      "path": "/azure/sentinel/migration-convert-dashboards",
-      "reason": "Specific to migrating dashboards from another SIEM, not to creating workbooks.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/@foundations",
-      "path": "/training/modules/defender-office-365-introduction",
-      "reason": "Belongs under the fundamentals of \"Respond to alerts and incidents in Microsoft Defender XDR\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/create-advanced-hunting-queries",
-      "path": "/training/modules/perform-threat-hunting-sentinel-with-notebooks",
-      "reason": "Belongs under \"Hunt for threats by using Notebooks, including connection to the Sentinel MCP Server\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "respond-to-security-incidents/investigate-microsoft-365-activities-to-identify-threats/investigate-threats-by-using-microsoft-purview-audit",
-      "path": "/defender-xdr/dlp-investigate-alerts-defender",
-      "reason": "Belongs under \"Investigate and remediate threats or compromised entities identified by Microsoft Purview\", not here.",
-      "at": "2026-11-14"
     }
   ]
 }

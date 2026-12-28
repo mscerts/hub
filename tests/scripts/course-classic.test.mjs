@@ -41,6 +41,29 @@ test("a page is classic when its title has the word, or an address segment does"
   );
 });
 
+test("a page that Microsoft marks as ended in its title is left out as well", () => {
+  for (const title of [
+    "Migrate to KMS v2 in Azure Kubernetes Service (AKS) (legacy) - Azure Kubernetes Service",
+    "Investigate incidents in the Microsoft Defender portal (Legacy) - Microsoft Defender XDR",
+    "Connect an app [Deprecated]",
+    "Azure Blueprints ( retired )",
+    "Deprecated memberOf preview for dynamic membership groups - Microsoft Entra ID",
+    "[Retired] Update Management overview",
+    "Retired: Azure Automation",
+  ])
+    assert.equal(isClassic({ title }), true, title);
+  // the word alone says nothing: these are what an administrator does today
+  for (const title of [
+    "Block legacy authentication with Conditional Access",
+    "Migrate from legacy KMS to KMS data encryption",
+    "Sign-ins using legacy authentication workbook",
+    "Models that are being retired in Microsoft Foundry",
+    "SQL Server, Deprecated Features object",
+    "Find features (preview)",
+  ])
+    assert.equal(isClassic({ title }), false, title);
+});
+
 test("a word that only contains classic, or a page without the word, is not classic", () => {
   assert.equal(isClassic({ title: "Classical music for builders" }), false);
   assert.equal(
@@ -160,6 +183,6 @@ test("a course file cannot hold a classic page", () => {
   );
   assert.match(
     validateCourse(course, { guide }).errors.join("|"),
-    /\/azure\/github\/classic-branches is classic material; a course leaves it out/,
+    /\/azure\/github\/classic-branches is classic or ended material; a course leaves it out/,
   );
 });

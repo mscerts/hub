@@ -14794,22 +14794,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/defender-for-cloud/migrate-file-integrity-monitoring"
-                  },
-                  "title": "Migrate File Integrity Monitoring from MMA or AMA to Defender for Endpoint",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Migrating a Defender for Servers Plan 2 feature to the newer agent is an operating step of the plan.",
-                  "evidence": "Migrate File Integrity Monitoring in Defender for Servers Plan 2 from the Microsoft Monitoring Agent or Azure Monitor Agent",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/defender-for-cloud/plan-defender-for-servers"
                   },
                   "title": "Plan a Defender for Servers deployment",
@@ -15170,22 +15154,6 @@
                   "source": "P4",
                   "why": "Enabling Defender for Cloud with PowerShell is one way a server administrator onboards machines before Defender for Servers can protect them.",
                   "evidence": "This document walks you through the process of enabling Microsoft Defender for Cloud with PowerShell cmdlets.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/defender-for-cloud/prepare-deprecation-log-analytics-mma-agent"
-                  },
-                  "title": "Prepare for retirement of the Log Analytics agent",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Servers managed by Defender for Servers depend on the Log Analytics agent, so an administrator must plan its retirement; the page is a retirement notice.",
-                  "evidence": "Understand the retirement of the Log Analytics (MMA) agent in Microsoft Defender for Cloud and review the planned changes to affected Defender plans and features.",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-05"
@@ -19924,22 +19892,6 @@
                   "source": "P4",
                   "why": "Planning a WSUS deployment comes before the WSUS work that the troubleshooting depends on.",
                   "evidence": "Plan Your WSUS Deployment",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/windows-server/manage/windows-admin-center/azure/azure-update-management"
-                  },
-                  "title": "Use Windows Admin Center to manage operating system updates with Azure Update Management",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Setting up Azure Update Management from Windows Admin Center is a neighbouring step of managing server updates.",
-                  "evidence": "Use Windows Admin Center to manage operating system updates with Azure Update Management",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-05"
@@ -44401,6 +44353,12 @@
     },
     {
       "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
+      "path": "/troubleshoot/windows-client/installing-updates-features-roles/automatic-updates-cannot-download-updates-event-16",
+      "reason": "A troubleshooting article for one event ID on Windows client.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
       "path": "/troubleshoot/windows-client/installing-updates-features-roles/command-line-switches-deploy-update-packages",
       "reason": "Neighbouring task, other product, generic or legacy page; not a teaching step for this task.",
       "at": "2026-11-05"
@@ -44422,6 +44380,12 @@
       "path": "/troubleshoot/windows-client/installing-updates-features-roles/error-0x8007000e-0x800705aa-insufficient-virtual-memory",
       "reason": "Dropped on review: single KB, client, legacy, other-product or niche page.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
+      "path": "/troubleshoot/windows-client/installing-updates-features-roles/error-0x8024402c-installing-update-feature-on-demand",
+      "reason": "A troubleshooting article for one error code on Windows client.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
@@ -46942,6 +46906,12 @@
       "path": "/windows-server/manage/system-insights/adding-and-developing-capabilities",
       "reason": "Developing System Insights capabilities for developers; not Windows Update.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
+      "path": "/windows-server/manage/windows-admin-center/azure/azure-update-management",
+      "reason": "Uses Update Management of Azure Automation, which Azure Update Manager has replaced.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
@@ -49597,6 +49567,12 @@
     },
     {
       "taskKey": "secure-windows-server-infrastructure/secure-windows-server-operating-system/configure-and-manage-defender-for-servers",
+      "path": "/azure/defender-for-cloud/migrate-file-integrity-monitoring",
+      "reason": "Only moves rules from the earlier version of file integrity monitoring; the course has the current one.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "secure-windows-server-infrastructure/secure-windows-server-operating-system/configure-and-manage-defender-for-servers",
       "path": "/azure/defender-for-cloud/on-demand-malware-scanning",
       "reason": "Defender for Storage, a different plan.",
       "at": "2026-11-05"
@@ -49672,6 +49648,12 @@
       "path": "/azure/defender-for-cloud/posture-for-serverless-containers",
       "reason": "Serverless containers, a different area.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "secure-windows-server-infrastructure/secure-windows-server-operating-system/configure-and-manage-defender-for-servers",
+      "path": "/azure/defender-for-cloud/prepare-deprecation-log-analytics-mma-agent",
+      "reason": "The Log Analytics agent retired in November 2024.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "secure-windows-server-infrastructure/secure-windows-server-operating-system/configure-and-manage-defender-for-servers",
@@ -49936,18 +49918,6 @@
       "path": "/azure/osconfig/server2025machineconfigdoc",
       "reason": "Neighbouring task, other product, generic or legacy page; not a teaching step for this task.",
       "at": "2026-11-05"
-    },
-    {
-      "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
-      "path": "/troubleshoot/windows-client/installing-updates-features-roles/automatic-updates-cannot-download-updates-event-16",
-      "reason": "A troubleshooting article for one event ID on Windows client.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
-      "path": "/troubleshoot/windows-client/installing-updates-features-roles/error-0x8024402c-installing-update-feature-on-demand",
-      "reason": "A troubleshooting article for one error code on Windows client.",
-      "at": "2026-11-14"
     }
   ]
 }

@@ -1302,15 +1302,42 @@
       "title": "Hunting graph in Microsoft Defender advanced hunting"
     },
     {
+      "task": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-xdr/manage-security-incidents-by-using-case-management",
+      "target": "/azure/sentinel/investigate-cases",
+      "decision": "reject",
+      "reason": "Microsoft calls it legacy: it describes the older incident page of Microsoft Sentinel.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
       "task": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/create-hunting-graphs-including-blast-radius",
       "target": "/defender-xdr/investigate-incidents",
+      "decision": "reject",
+      "reason": "Microsoft calls it legacy: incident cases are the recommended way to manage incidents in the Defender portal.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-xdr/manage-security-incidents-by-using-case-management",
+      "target": "/azure/sentinel/investigate-incidents",
       "decision": "accept",
       "class": "core",
-      "reason": "The page that explains the blast radius graph in full: what it shows, how to open it and its limits.",
+      "reason": "Microsoft Sentinel gives you a complete, full-featured case management platform in the Azure portal for investigating security incidents.",
       "by": "maintainer",
-      "at": "2026-12-22",
+      "at": "2026-12-27",
       "pinned": true,
-      "title": "Investigate incidents in the Microsoft Defender portal (Legacy) - Microsoft Defender XDR"
+      "title": "Investigate Microsoft Sentinel Incidents in Depth in the Azure Portal"
+    },
+    {
+      "task": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-xdr/manage-security-incidents-by-using-case-management",
+      "target": "/defender-xdr/manage-incident-cases",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use incident cases to track incident ownership, severity, status, classification, tasks, comments, activity history, custom fields, and resolution details.",
+      "by": "maintainer",
+      "at": "2026-12-27",
+      "pinned": true,
+      "title": "Manage incident cases in the Microsoft Defender portal - Microsoft Defender XDR"
     }
   ],
   "excludedFamilies": []

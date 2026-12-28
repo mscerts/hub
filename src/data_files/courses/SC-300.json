@@ -1580,20 +1580,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/users/groups-dynamic-rule-member-of"
-                  },
-                  "title": "Configure dynamic membership groups with the memberOf operator in the Entra Admin Center (preview)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Learn how to create a dynamic membership group that can contain members of other groups in Microsoft Entra ID.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/users/groups-lifecycle"
                   },
                   "title": "Set expiration for Microsoft 365 groups",
@@ -1687,6 +1673,20 @@
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/entra/identity/users/groups-dynamic-rule-advanced"
+                  },
+                  "title": "Use MemberOf Next and Transitive Reports To in dynamic membership groups (preview) - Microsoft Entra ID",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "It populates a dynamic membership group or dynamic administrative unit with the members of other groups that you choose.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-27"
                   }
                 },
                 {
@@ -2431,22 +2431,6 @@
                   "source": "P4",
                   "why": "Troubleshooting hybrid joined devices is the fixing step a professional meets after setting up hybrid join.",
                   "evidence": "This article helps you troubleshoot Microsoft Entra hybrid joined Windows 10 and Windows Server 2016 devices.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/entra/identity/devices/troubleshoot-hybrid-join-windows-legacy"
-                  },
-                  "title": "Troubleshoot legacy Microsoft Entra hybrid joined devices",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Troubleshooting legacy hybrid joined devices is the fixing step a professional meets after setting up hybrid join.",
-                  "evidence": "Troubleshooting Microsoft Entra hybrid joined down-level devices.",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -16186,6 +16170,12 @@
     },
     {
       "taskKey": "implement-and-manage-user-identities/configure-and-manage-a-microsoft-entra-tenant/configure-and-manage-domains-in-microsoft-entra-id-and-micro",
+      "path": "/entra/identity/users",
+      "reason": "A landing page of the users, groups, licenses and domains documentation.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/configure-and-manage-a-microsoft-entra-tenant/configure-and-manage-domains-in-microsoft-entra-id-and-micro",
       "path": "/entra/identity/users/licensing-service-plan-reference",
       "reason": "A licensing identifier reference, not domain configuration.",
       "at": "2026-11-04"
@@ -16441,6 +16431,12 @@
       "path": "/entra/identity/users/scripts/powershell-resume-specific-critical-dynamic-membership",
       "reason": "Not part of this task; the page fits a different task, product area or exam, or is a generic overview or sample.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/@foundations",
+      "path": "/entra/fundamentals/bulk-operations",
+      "reason": "Belongs under \"Automate bulk operations by using the Microsoft Entra admin center and PowerShell\", not here.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/@foundations",
@@ -16867,6 +16863,24 @@
       "path": "/entra/identity/hybrid/cloud-sync/gmsa-cloud-sync",
       "reason": "A group managed service account for the Cloud Sync agent is an on-premises hybrid setup topic.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-groups",
+      "path": "/entra/identity/users/groups-bulk-download",
+      "reason": "Belongs under \"Automate bulk operations by using the Microsoft Entra admin center and PowerShell\", not here.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-groups",
+      "path": "/entra/identity/users/groups-bulk-download-members",
+      "reason": "Belongs under \"Automate bulk operations by using the Microsoft Entra admin center and PowerShell\", not here.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-groups",
+      "path": "/entra/identity/users/groups-dynamic-rule-member-of",
+      "reason": "The memberOf preview ended on November 3, 2026.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-groups",
@@ -17455,6 +17469,12 @@
       "path": "/entra/external-id/user-flow-customize-language",
       "reason": "Language customization of External ID user flows is a developer topic.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-users",
+      "path": "/entra/fundamentals/bulk-operations-service-limitations",
+      "reason": "Belongs under \"Automate bulk operations by using the Microsoft Entra admin center and PowerShell\", not here.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-users",
@@ -18403,6 +18423,12 @@
       "path": "/entra/identity/devices/troubleshoot-device-registration-tool-linux",
       "reason": "Dropped in review: another exam's scope (Microsoft 365 admin, devices, Lifecycle Workflows, user SOA), narrow reference or sample, vendor coexistence, preview or licensing page.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/manage-device-join-and-device-registration-in-microsoft-entr",
+      "path": "/entra/identity/devices/troubleshoot-hybrid-join-windows-legacy",
+      "reason": "Only about Windows versions that are out of support.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/manage-device-join-and-device-registration-in-microsoft-entr",
@@ -22897,6 +22923,12 @@
       "path": "/entra/identity/conditional-access/policy-risk-based-insider-block",
       "reason": "Uses Microsoft Purview adaptive protection signals, a different product area.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-conditional-access/create-a-conditional-access-policy-from-a-template",
+      "path": "/entra/identity/conditional-access/terms-of-use",
+      "reason": "Belongs under \"Implement and manage terms of use (ToU)\", not here.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-conditional-access/create-a-conditional-access-policy-from-a-template",
@@ -29668,6 +29700,12 @@
     },
     {
       "taskKey": "plan-and-implement-workload-identities/plan-and-implement-identities-for-applications-and-azure-wor/create-managed-identities",
+      "path": "/entra/identity/managed-identities-azure-resources",
+      "reason": "A landing page of the managed identities documentation.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "plan-and-implement-workload-identities/plan-and-implement-identities-for-applications-and-azure-wor/create-managed-identities",
       "path": "/entra/identity/managed-identities-azure-resources/how-to-use-vm-sdk",
       "reason": "Code samples for calling Azure SDKs from a VM with a managed identity; this is developer usage, not creating identities.",
       "at": "2026-11-04"
@@ -30433,48 +30471,6 @@
       "path": "/training/modules/design-solutions-identity-access-management",
       "reason": "An architect-level design module (SC-100) on identity solutions, written for a different job role.",
       "at": "2026-11-04"
-    },
-    {
-      "taskKey": "implement-and-manage-user-identities/configure-and-manage-a-microsoft-entra-tenant/configure-and-manage-domains-in-microsoft-entra-id-and-micro",
-      "path": "/entra/identity/users",
-      "reason": "A landing page of the users, groups, licenses and domains documentation.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "plan-and-implement-workload-identities/plan-and-implement-identities-for-applications-and-azure-wor/create-managed-identities",
-      "path": "/entra/identity/managed-identities-azure-resources",
-      "reason": "A landing page of the managed identities documentation.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/@foundations",
-      "path": "/entra/fundamentals/bulk-operations",
-      "reason": "Belongs under \"Automate bulk operations by using the Microsoft Entra admin center and PowerShell\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-users",
-      "path": "/entra/fundamentals/bulk-operations-service-limitations",
-      "reason": "Belongs under \"Automate bulk operations by using the Microsoft Entra admin center and PowerShell\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-groups",
-      "path": "/entra/identity/users/groups-bulk-download",
-      "reason": "Belongs under \"Automate bulk operations by using the Microsoft Entra admin center and PowerShell\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-groups",
-      "path": "/entra/identity/users/groups-bulk-download-members",
-      "reason": "Belongs under \"Automate bulk operations by using the Microsoft Entra admin center and PowerShell\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-conditional-access/create-a-conditional-access-policy-from-a-template",
-      "path": "/entra/identity/conditional-access/terms-of-use",
-      "reason": "Belongs under \"Implement and manage terms of use (ToU)\", not here.",
-      "at": "2026-11-14"
     }
   ]
 }

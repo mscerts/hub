@@ -800,6 +800,17 @@ const WORKFLOWS = [
     ],
   },
   {
+    file: "course-ended-pages.yml",
+    issues: [
+      {
+        title: "Course Ended Pages Failed",
+        raiseWhen: "failure() && steps.check.outputs.check_failed == 'true'",
+        clearWhen: "steps.check.outputs.check_failed == 'false'",
+        errorFile: "/tmp/course-ended-pages-error.md",
+      },
+    ],
+  },
+  {
     file: "course-videos-monitor.yml",
     issues: [
       {
