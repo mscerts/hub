@@ -173,6 +173,8 @@ function setUpPoster(root: HTMLElement) {
     // 1 "Next step" to 5 "Stretch or too early" (src/data_files/cert-relations.json)
     level?: number;
     summary?: string;
+    // The summary for one certification and the one for several (stageLead in cert-roadmap-nav.mjs).
+    leads?: string[];
     direct: boolean;
     slugs: string[];
     // Why each certification of the stage follows, by slug: the relationship's own text.
@@ -848,10 +850,10 @@ function setUpPoster(root: HTMLElement) {
               const first = firstText(group, slug);
               if (first) {
                 const strong = document.createElement("strong");
-                strong.textContent = first;
+                strong.append(...withCodes(first));
                 why.append(strong, " ");
               }
-              why.append(note);
+              why.append(...withCodes(note));
               item.append(why);
             }
             return item;

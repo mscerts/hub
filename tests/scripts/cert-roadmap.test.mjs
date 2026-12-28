@@ -2480,6 +2480,19 @@ test("core exams build per-exam next-step tabs without repeating exams already o
     }
   }
 
+  // the sentence that introduces a level is worded for the exams that are left under it ("The exam to take next:"
+  // over one, "The exams to take next, ..." over several)
+  const leadsOf = new Map(
+    Object.values(readRelations(root).levels).map(({ name, lead }) => [
+      name,
+      [lead.one, lead.plural],
+    ]),
+  );
+  const worded = ({ label, summary, exams }) =>
+    !summary ||
+    !leadsOf.has(label) ||
+    summary === leadsOf.get(label)[exams.length > 1 ? 1 : 0];
+
   // every result panel's next-step tabs have at least one exam in their first stage (no dangling empty stage),
   // and a panel for the holder of a certification shows nothing that holder has
   for (const [id, res] of Object.entries(roadmap.results)) {
@@ -2516,6 +2529,11 @@ test("core exams build per-exam next-step tabs without repeating exams already o
         t.exams.length > 0,
         `${id} -> nextSteps tab ${t.code} has an empty primary exams list`,
       );
+      for (const stage of [t, ...(t.after ?? [])])
+        assert.ok(
+          worded(stage),
+          `${id}: the tab of ${t.code} says "${stage.summary}" over ${stage.exams.length}`,
+        );
       for (const code of [
         ...t.exams,
         ...(t.after ?? []).flatMap((group) => group.exams),
@@ -2540,11 +2558,17 @@ test("core exams build per-exam next-step tabs without repeating exams already o
           );
     }
     // a stage of the panel shows every exam its text is about, unless a prerequisite section above has the card
-    const staged = resultStages(
+    const shownStages = resultStages(
       res,
       roadmap.nextSteps,
       new Set(pgroups.flatMap((g) => g.exams)),
-    ).flatMap((stage) => stage.exams);
+    );
+    for (const stage of shownStages)
+      assert.ok(
+        worded(stage),
+        `${id} says "${stage.summary}" over ${stage.exams.length}`,
+      );
+    const staged = shownStages.flatMap((stage) => stage.exams);
     for (const exam of res.exams)
       assert.ok(
         staged.includes(exam.code) || onPanel.has(exam.code),

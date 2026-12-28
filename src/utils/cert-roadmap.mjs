@@ -14,6 +14,7 @@ import {
   buildNextStepTabs,
   buildPrerequisiteGroups,
   heldWithImplied,
+  stageLead,
   stepNotes,
 } from "./cert-roadmap-nav.mjs";
 import { UNSURE_LABEL, withOneCertification } from "./cert-roadmap-one.mjs";
@@ -35,8 +36,8 @@ import { UNSURE_LABEL, withOneCertification } from "./cert-roadmap-one.mjs";
  * @typedef {{ code: string, role: "start" | "optional", level?: number }} RoadmapExam
  * @typedef {{ title: string, summary: string, single?: boolean, list?: boolean, heldExam?: string, exams: RoadmapExam[], ordered?: boolean, next?: { label: string, to: string }, link?: { label: string, href: string } }} RoadmapResult
  * @typedef {{ exam: string, text: string, interest?: string, first?: { exams: string[], any: boolean, firm: boolean, text: string } }} RoadmapStepNote
- * @typedef {{ label: string, level?: number, summary?: string, exams: string[], steps?: RoadmapStepNote[] }} RoadmapNextStage
- * @typedef {{ label?: string, level?: number, summary: string, exams: string[], steps?: RoadmapStepNote[], after?: RoadmapNextStage[], to?: { label: string, step: string } }} RoadmapExamNext
+ * @typedef {{ label: string, level?: number, summary?: string, leads?: string[], exams: string[], steps?: RoadmapStepNote[] }} RoadmapNextStage
+ * @typedef {{ label?: string, level?: number, summary: string, leads?: string[], exams: string[], steps?: RoadmapStepNote[], after?: RoadmapNextStage[], to?: { label: string, step: string } }} RoadmapExamNext
  * @typedef {{ text: string, href?: string, children?: OutlineItem[] }} OutlineItem
  * @typedef {{ start: string, planStart?: string, steps: Record<string, RoadmapStep>, results: Record<string, RoadmapResult>, nextSteps?: Record<string, RoadmapExamNext> }} Roadmap
  */
@@ -250,12 +251,13 @@ export function resultStages(result, nextSteps = {}, hidden = new Set()) {
       },
       ...(entry.after ?? []).flatMap((stage) => {
         const exams = stage.exams.filter((code) => !hidden.has(code));
+        const summary = stageLead(stage, exams.length);
         return exams.length > 0
           ? [
               {
                 role: "optional",
                 label: stage.label,
-                ...(stage.summary ? { summary: stage.summary } : {}),
+                ...(summary ? { summary } : {}),
                 exams,
               },
             ]

@@ -6,8 +6,8 @@
 /**
  * @typedef {"fundamentals" | "business" | "associate" | "expert" | "specialty" | "role-based"} ExamTier
  * @typedef {Record<string, ExamTier>} ExamTiers the tier of every exam of the roadmap (src/utils/cert-roadmap.mjs, examTiers)
- * @typedef {{ label: string, summary?: string, exams: string[] }} NextStage
- * @typedef {{ label?: string, summary: string, exams: string[], after?: NextStage[], to?: { label: string, step: string } }} NextEntry
+ * @typedef {{ label: string, summary?: string, leads?: string[], exams: string[] }} NextStage
+ * @typedef {{ label?: string, summary: string, leads?: string[], exams: string[], after?: NextStage[], to?: { label: string, step: string } }} NextEntry
  * @typedef {Record<string, NextEntry>} NextSteps what comes after each exam (the `nextSteps` of the data file)
  * @typedef {Record<string, { certTitle?: string, kind: "exam" | "certification", hubExams: string[], otherNote?: string, single?: boolean }>} Prerequisites what each Expert certification asks for (src/utils/cert-roadmap.mjs, activePrerequisitesMap)
  */
@@ -682,6 +682,17 @@ export function stepNotes(nextStepsMap, from, codes, held = []) {
 }
 
 /**
+ * The sentence that introduces a stage of next steps when `count` of its exams are shown. A stage built from the
+ * relationships has one for a single exam and one for several (`leads`): a panel leaves out the exams that the
+ * visitor holds or already sees, and the certification poster puts the stages of several certifications together.
+ * @param {{ summary?: string, leads?: string[] }} stage
+ * @param {number} count
+ * @returns {string | undefined}
+ */
+export const stageLead = ({ summary, leads }, count) =>
+  leads?.[count > 1 ? 1 : 0] ?? summary;
+
+/**
  * The per-exam "Next steps" tabs under the core exams of a single or combined result: for each core exam its
  * entry of `nextSteps`, without the exams already on the screen and without a fundamentals exam the visitor has
  * outgrown. An Expert exam gets no tab: what its holders take next is for the held-certification planner.
@@ -713,7 +724,7 @@ export function buildNextStepTabs(
     const exams = (entry.exams ?? []).filter(offered);
     const after = (entry.after ?? []).flatMap((group) => {
       const groupExams = (group.exams ?? []).filter(offered);
-      const groupSummary = forVisitor(group.summary);
+      const groupSummary = forVisitor(stageLead(group, groupExams.length));
       return groupExams.length > 0
         ? [
             {
@@ -742,7 +753,7 @@ export function buildNextStepTabs(
       entry.label || after.length > 0
         ? (entry.label ?? "Role-based exams")
         : undefined;
-    const summary = forVisitor(entry.summary);
+    const summary = forVisitor(stageLead(entry, exams.length));
     tabs.push({
       code,
       ...(stageLabel ? { label: stageLabel } : {}),

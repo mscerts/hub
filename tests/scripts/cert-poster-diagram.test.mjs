@@ -22,6 +22,7 @@ import {
 import {
   foldStages,
   listedSteps,
+  outgrownFundamentals,
   planPath,
   sectionKey,
 } from "../../src/utils/cert-poster-plan.mjs";
@@ -433,6 +434,44 @@ test("a next step only stays hidden behind a box while something else is there t
     const { open, boxes } = stepsOf(forest);
     if (boxes.length) check(open.length > 0, () => nameOf(input));
   }
+});
+
+test("the list names a next step once in a section, where its strongest relationship puts it, with that text", () => {
+  for (const { input, sections } of forests)
+    for (const { sources, stages } of sections) {
+      const about = () => `${nameOf(input)}: after ${sources.join(" + ")}`;
+      const slugs = stages.flatMap((stage) => stage.slugs);
+      check(new Set(slugs).size === slugs.length, about);
+      check(
+        stages.every(({ level }, at) => !at || stages[at - 1].level < level),
+        about,
+      );
+      const groups = sources
+        .filter(
+          (slug) => !outgrownFundamentals(certs, nextSteps, input.held, slug),
+        )
+        .flatMap((slug) => nextSteps[slug] ?? []);
+      for (const { level, summary, leads, notes, ...stage } of stages) {
+        // the sentence that introduces a stage is worded for the certifications under it
+        check(
+          !leads || summary === leads[stage.slugs.length > 1 ? 1 : 0],
+          about,
+        );
+        for (const slug of stage.slugs) {
+          const ways = groups.filter((group) => group.slugs.includes(slug));
+          const strongest = Math.min(...ways.map((group) => group.level));
+          check(level === strongest, about);
+          check(
+            Boolean(notes[slug]) &&
+              ways.some(
+                (group) =>
+                  group.level === level && group.notes[slug] === notes[slug],
+              ),
+            about,
+          );
+        }
+      }
+    }
 });
 
 test("the poster marks the next steps the panel shows, and all of them once every box is open", () => {

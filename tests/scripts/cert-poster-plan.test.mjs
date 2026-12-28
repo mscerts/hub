@@ -22,6 +22,7 @@ import {
   chipState,
   foldStages,
   listedSteps,
+  mergeStages,
   sectionKey,
   cleanDate,
   dateToKeep,
@@ -1087,6 +1088,99 @@ test("certifications on one path stack their next steps, each stage once", () =>
       ["Adjacent", ["net"], undefined],
     ],
   );
+});
+
+test("the stages of a path become one list: each certification once, at its strongest level, with that text", () => {
+  const leads = ["The exam to take next:", "The exams to take next, in order:"];
+  const stage = (level, notes, extra = {}) => ({
+    label: `L${level}`,
+    level,
+    direct: level <= 2,
+    slugs: Object.keys(notes),
+    notes,
+    ...extra,
+  });
+  const first = { exams: ["XX-104"], any: false, firm: false, text: "Wait." };
+  const stages = [
+    // after the first certification of the path
+    stage(1, { admin: "fun to admin" }, { leads, summary: leads[0] }),
+    stage(
+      3,
+      { net: "fun to net", data: "fun to data", ops: "fun to ops" },
+      { interests: { net: "networks", ops: "tools" }, firsts: { net: first } },
+    ),
+    stage(5, { arch: "fun to arch" }, { firsts: { arch: first } }),
+    // after the next one
+    stage(1, { arch: "admin to arch" }, { leads, summary: leads[0] }),
+    stage(2, { net: "admin to net" }, { summary: "Strong:" }),
+    stage(3, { data: "admin to data" }),
+  ];
+  const before = structuredClone(stages);
+  assert.deepEqual(mergeStages(stages), [
+    {
+      label: "L1",
+      level: 1,
+      direct: true,
+      slugs: ["admin", "arch"],
+      notes: { admin: "fun to admin", arch: "admin to arch" },
+      leads,
+      summary: leads[1],
+    },
+    {
+      label: "L2",
+      level: 2,
+      direct: true,
+      slugs: ["net"],
+      notes: { net: "admin to net" },
+      summary: "Strong:",
+    },
+    // of two equal relationships, the one with the certification that is further on the path
+    {
+      label: "L3",
+      level: 3,
+      direct: false,
+      slugs: ["ops", "data"],
+      notes: { ops: "fun to ops", data: "admin to data" },
+      interests: { ops: "tools" },
+    },
+  ]);
+  assert.deepEqual(stages, before, "the page's data stays as it is");
+});
+
+test("after AZ-900 and AZ-104, AZ-305 is the next step and not also too early", () => {
+  const certs = new Map(
+    sampleCertifications.map((cert) => [
+      cert.slug,
+      {
+        slug: cert.slug,
+        tier: cert.tier,
+        exams: cert.exams.map((exam) => exam.code),
+        prerequisites: cert.prerequisites.flatMap(
+          (item) => item.certifications,
+        ),
+        retired: Boolean(cert.retired),
+        column: posterColumn(cert, certPosterOverlay),
+      },
+    ]),
+  );
+  const { sections } = planPath({
+    certs,
+    nextSteps: sampleNextSteps,
+    plan: new Set(["azure-administrator"]),
+    held: new Set(["azure-fundamentals"]),
+  });
+  assert.equal(sections.length, 1);
+  const [{ stages }] = sections;
+  const named = (stage) =>
+    stage.slugs.map((slug) => certs.get(slug).exams.join("+"));
+  assert.deepEqual(named(stages[0]), ["AZ-104", "AZ-305"]);
+  const [ofAdmin] = sampleNextSteps["azure-administrator"];
+  assert.equal(
+    stages[0].notes["azure-solutions-architect"],
+    ofAdmin.notes["azure-solutions-architect"],
+  );
+  assert.equal(stages[0].summary, stages[0].leads[1]);
+  assert.ok(!stages.slice(1).flatMap(named).includes("AZ-305"));
 });
 
 test("a planned Expert the plan already leads to gets only the plan's own arrow", () => {

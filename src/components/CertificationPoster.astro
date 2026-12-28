@@ -3061,11 +3061,14 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     flex-direction: column;
     gap: 0.6rem;
   }
+  /* The label of a next step with its Show and + beside it, and why it follows on a line of its own below. A
+     label that is too long for a phone breaks, so that its + never drops under it. */
   .cert-next-groups :global(ul.has-notes > li) {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, auto) auto auto 1fr;
   }
   .cert-next-groups :global(.cert-next-why) {
-    flex-basis: 100%;
+    grid-column: 1 / -1;
     max-width: 48rem;
     margin: 0.25rem 0 0;
     font-size: 0.75rem;
@@ -3317,7 +3320,9 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   .cert-plan-vouchers :global(.cert-plan-voucher-meta) {
     opacity: 0.75;
   }
+  /* Show stands between the label and the +, so only the + has the rounded end. */
   .cert-next-groups :global(.cert-next-show) {
+    border-radius: 0;
     font-size: 0.75rem;
   }
   .cert-plan-reset {

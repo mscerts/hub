@@ -4,7 +4,7 @@
 // Pure: the page's script builds the model below from the tiles and calls these; the tests call them
 // directly (tests/scripts/cert-poster-plan.test.mjs).
 
-import { FOLD_LEVEL } from "./cert-roadmap-nav.mjs";
+import { FOLD_LEVEL, stageLead } from "./cert-roadmap-nav.mjs";
 import { firstDayOf, isMonth } from "./guide-change-date.mjs";
 
 /**
@@ -29,6 +29,7 @@ import { firstDayOf, isMonth } from "./guide-change-date.mjs";
  * @property {string} label
  * @property {number} [level] 1 "Next step" to 5 "Stretch or too early" (src/data_files/cert-relations.json)
  * @property {string} [summary]
+ * @property {string[]} [leads] the summary for one certification and the one for several (stageLead)
  * @property {boolean} direct
  * @property {string[]} slugs
  * @property {Record<string, string>} [notes] why each certification of the stage follows, by slug
@@ -145,6 +146,64 @@ export function certsForExams(codes, certs) {
   return slugs;
 }
 
+// How strongly a stage recommends its certifications, 1 the strongest: its level, or without one whether they
+// are direct steps.
+const strengthOf = (group) => group.level ?? (group.direct ? 1 : FOLD_LEVEL);
+
+/**
+ * The stages of several certifications on one path, or of the exams of a combined certification, as one list.
+ * Stages of the same name are put together, the strongest first. Each certification is in it once: in the
+ * strongest stage that names it (of equals, the last), with the text of that relationship. A stage is introduced
+ * by the sentence of the last one that added to it, worded for the number of its certifications.
+ * @param {NextGroup[]} groups the stages, those of the earliest certification or exam first
+ * @returns {NextGroup[]}
+ */
+export function mergeStages(groups) {
+  /** @type {Map<string, NextGroup>} */
+  const strongest = new Map();
+  for (const group of groups)
+    for (const slug of group.slugs) {
+      const known = strongest.get(slug);
+      if (!known || strengthOf(group) <= strengthOf(known))
+        strongest.set(slug, group);
+    }
+  /** @type {NextGroup[]} */
+  const merged = [];
+  for (const group of groups) {
+    const slugs = group.slugs.filter((slug) => strongest.get(slug) === group);
+    if (!slugs.length) continue;
+    let stage = merged.find(({ label }) => label === group.label);
+    if (!stage) {
+      const { notes, interests, firsts, mentioned, ...rest } = group;
+      stage = { ...rest, slugs: [] };
+      merged.push(stage);
+    }
+    stage.slugs.push(...slugs);
+    for (const texts of /** @type {const} */ ([
+      "notes",
+      "interests",
+      "firsts",
+    ])) {
+      const own = Object.entries(group[texts] ?? {}).filter(([slug]) =>
+        slugs.includes(slug),
+      );
+      if (own.length)
+        Object.assign((stage[texts] ??= {}), Object.fromEntries(own));
+    }
+    if (group.mentioned)
+      stage.mentioned = [
+        ...new Set([...(stage.mentioned ?? []), ...group.mentioned]),
+      ];
+    const summary = stageLead(
+      { summary: group.summary, leads: group.leads },
+      stage.slugs.length,
+    );
+    if (summary) stage.summary = summary;
+    stage.direct ||= group.direct;
+  }
+  return merged.sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
+}
+
 /**
  * The path of a plan: the certifications that usually come next (suggested), the arrows from what the
  * visitor holds, through the plan, to them, and the panel's sections (the next steps under each
@@ -205,8 +264,7 @@ export function planPath({
   //
   // Certifications on one path stack into one section: a certification that is a direct next step of
   // an earlier one (AZ-104 after AZ-900, AZ-305 after AZ-104) joins its section ("After AZ-900 +
-  // AZ-104"), and stages of the same name are combined, each certification once, with the
-  // explanation of the latest certification on the path.
+  // AZ-104"), with the stages of all of them as one list (mergeStages).
   const open = (slug) => !inPlan(slug) && certs.has(slug);
   const directOf = (slug) =>
     (nextSteps[slug] ?? [])
@@ -221,27 +279,11 @@ export function planPath({
     else stacks.push([seed]);
   }
   for (const sources of stacks) {
-    const merged = [];
-    for (const source of sources)
-      for (const group of outgrown(source) ? [] : (nextSteps[source] ?? [])) {
-        const same = merged.find((stage) => stage.label === group.label);
-        if (!same) {
-          merged.push({
-            ...group,
-            slugs: [...group.slugs],
-            ...(group.mentioned ? { mentioned: [...group.mentioned] } : {}),
-          });
-          continue;
-        }
-        same.slugs = [...new Set([...same.slugs, ...group.slugs])];
-        if (group.mentioned)
-          same.mentioned = [
-            ...new Set([...(same.mentioned ?? []), ...group.mentioned]),
-          ];
-        if (group.summary) same.summary = group.summary;
-        same.direct = same.direct || group.direct;
-      }
-    const stages = merged.filter((group) => group.slugs.some(open));
+    const stages = mergeStages(
+      sources.flatMap((source) =>
+        outgrown(source) ? [] : (nextSteps[source] ?? []),
+      ),
+    ).filter((group) => group.slugs.some(open));
     if (stages.length) sections.push({ source: sources[0], sources, stages });
   }
   // The path climbs level by level: a suggested certification passes it on through its own next exams,

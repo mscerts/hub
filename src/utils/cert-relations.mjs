@@ -184,8 +184,9 @@ export function levelLead(levels, level, count) {
  * The Certification Roadmap's `nextSteps` (by exam code) built from the relationships: each exam stands
  * for its most specific live certification (the one with the fewest exams), and the exams of that
  * certification's steps are grouped by level, the most recommended level first. A stage keeps the level,
- * the level's name as its label, a lead sentence as its summary and the text of each step (`steps`, with
- * `first` when something should be taken before it).
+ * the level's name as its label, a lead sentence as its summary (and as `leads` the sentence for one exam and
+ * the one for several, because a page may show fewer or more of them: stageLead in cert-roadmap-nav.mjs) and
+ * the text of each step (`steps`, with `first` when something should be taken before it).
  * @param {{ levels?: Record<string, { name: string, lead?: { one: string, plural?: string } }>, relations?: object[] }} file
  * @param {{ slug: string, retired?: boolean, exams: { code: string }[] }[]} certifications
  * @param {Record<string, { label: string, step: string }>} [buttons] a button to a question of the roadmap, by exam code
@@ -212,10 +213,12 @@ export function examNextSteps(file, certifications, buttons = {}) {
         .map((step) => ({ ...step, exam: stepExam(bySlug.get(step.slug)) }))
         .filter((step) => step.exam && step.exam !== code);
       if (!own.length) continue;
+      const leads = [1, 2].map((count) => levelLead(file.levels, level, count));
       stages.push({
         label: file.levels?.[level]?.name ?? `Level ${level}`,
         level,
         summary: levelLead(file.levels, level, own.length),
+        ...(leads[0] === leads[1] ? {} : { leads }),
         exams: own.map((step) => step.exam),
         steps: own.map((step) => ({
           exam: step.exam,
