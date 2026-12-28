@@ -466,6 +466,25 @@ export function foldForest(forest, { sections, opened = new Set() }) {
 }
 
 /**
+ * The next steps that the diagram shows, which are the ones the poster marks while the diagram is open: not
+ * those behind a "More options" box the visitor has not opened (listedSteps in cert-poster-plan.mjs is the
+ * same for the list).
+ * @param {DiagramNode[]} forest the trees as the page draws them (foldForest)
+ * @returns {Set<string>}
+ */
+export function drawnSteps(forest) {
+  /** @param {DiagramNode} node @returns {string[]} */
+  const visit = (node) => [
+    ...[...node.steps, ...node.before, ...unfolded(node)].flatMap((step) => [
+      ...step.needs,
+      step.slug,
+    ]),
+    ...node.next.flatMap(visit),
+  ];
+  return new Set(forest.flatMap(visit));
+}
+
+/**
  * What each certification of the plan is a prerequisite of, of the ones a line of the diagram joins it to.
  * @param {DiagramNode[]} forest
  * @param {Map<string, PlanCert>} certs

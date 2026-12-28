@@ -155,8 +155,18 @@ export function certsForExams(codes, certs) {
  * @param {Set<string>} input.plan
  * @param {Set<string>} input.held
  * @param {(slug: string) => boolean} [input.shown] whether a certification is on the poster now
+ * @param {(slug: string) => boolean} [input.marked] whether the poster marks a next step (every one, unless
+ *   the panel keeps it behind a closed "More options" box): the others stay in the sections, but they are not
+ *   among the suggestions and no arrow leads to them or through them
  */
-export function planPath({ certs, nextSteps, plan, held, shown = () => true }) {
+export function planPath({
+  certs,
+  nextSteps,
+  plan,
+  held,
+  shown = () => true,
+  marked = () => true,
+}) {
   const sections = [];
   const suggested = new Set();
   const inPlan = (slug) => plan.has(slug) || held.has(slug);
@@ -179,6 +189,7 @@ export function planPath({ certs, nextSteps, plan, held, shown = () => true }) {
     for (const group of outgrown(seed) ? [] : (nextSteps[seed] ?? []))
       for (const slug of group.slugs) {
         if (slug === seed || !visible(slug)) continue;
+        if (!inPlan(slug) && !marked(slug)) continue;
         candidates.push({
           from: seed,
           to: slug,
@@ -369,6 +380,28 @@ export function foldStages(stages) {
   const more = stages.filter(folds);
   const count = new Set(more.flatMap((stage) => stage.slugs)).size;
   return { open: stages.filter((stage) => !folds(stage)), more, count };
+}
+
+/** The name of a section of the panel's list, under which the page remembers its opened "More options". */
+export const sectionKey = ({ sources }) => sources.join("+");
+
+/**
+ * The next steps the panel's list shows, which are the ones the poster marks while the list is open: every
+ * certification that has a button in it, except behind a "More options" box the visitor has not opened
+ * (drawnSteps in cert-poster-diagram.mjs is the same for the diagram).
+ * @param {{ sources: string[], stages: NextGroup[] }[]} sections the sections of the list (planPath)
+ * @param {Set<string>} [opened] the sections whose box the visitor opened, by sectionKey
+ * @returns {Set<string>}
+ */
+export function listedSteps(sections, opened = new Set()) {
+  return new Set(
+    sections
+      .flatMap((section) => {
+        const { open, more } = foldStages(section.stages);
+        return opened.has(sectionKey(section)) ? [...open, ...more] : open;
+      })
+      .flatMap((stage) => [...stage.slugs, ...(stage.mentioned ?? [])]),
+  );
 }
 
 /**

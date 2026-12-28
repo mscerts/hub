@@ -21,6 +21,8 @@ import {
   certsForExams,
   chipState,
   foldStages,
+  listedSteps,
+  sectionKey,
   cleanDate,
   dateToKeep,
   cleanOrder,
@@ -1331,6 +1333,73 @@ test("a section's stages from level 3 on fold into More options, unless nothing 
   assert.equal(open.more.length, 0);
   assert.equal(open.open.length, 2);
   assert.equal(open.count, 0);
+});
+
+test("the list shows the weaker next steps of a section once its box is open", () => {
+  const stage = (level, slugs, mentioned) => ({
+    label: `L${level}`,
+    level,
+    direct: level <= 2,
+    slugs,
+    ...(mentioned ? { mentioned } : {}),
+  });
+  const sections = [
+    {
+      sources: ["fun", "admin"],
+      // An open stage has a button for the prerequisite its explanation names, too.
+      stages: [stage(1, ["arch"], ["sec"]), stage(3, ["net"]), stage(5, ["x"])],
+    },
+    // Nothing below level 3, so it has no box.
+    { sources: ["word"], stages: [stage(3, ["excel"])] },
+  ];
+  const listed = (...opened) => [...listedSteps(sections, new Set(opened))];
+  assert.deepEqual(listed(), ["arch", "sec", "excel"]);
+  assert.deepEqual(listed(sectionKey(sections[0])), [
+    "arch",
+    "sec",
+    "net",
+    "x",
+    "excel",
+  ]);
+  assert.deepEqual(listed("admin"), listed());
+});
+
+test("a next step the poster does not mark has no arrow, and stays in the panel", () => {
+  const input = {
+    certs: model(),
+    nextSteps,
+    plan: new Set(["admin"]),
+    held: new Set(["fun"]),
+  };
+  const whole = planPath(input);
+  assert.deepEqual([...whole.suggested].sort(), ["arch", "net"]);
+  const path = planPath({ ...input, marked: (slug) => slug !== "net" });
+  assert.deepEqual([...path.suggested], ["arch"]);
+  assert.deepEqual(path.sections, whole.sections);
+  assert.deepEqual(
+    path.edges,
+    whole.edges.filter((edge) => edge.to !== "net"),
+  );
+  // What the visitor holds and plans is on the path whatever is marked.
+  const plan = planPath({ ...input, marked: () => false });
+  assert.deepEqual(plan.edges, [{ from: "fun", to: "admin", next: false }]);
+  // No arrow runs through it either.
+  const climb = {
+    ...input,
+    nextSteps: {
+      fun: [{ label: "x", direct: true, slugs: ["admin", "arch"] }],
+      admin: [{ label: "x", direct: true, slugs: ["arch"] }],
+    },
+    plan: new Set(["fun"]),
+    held: new Set(),
+  };
+  const arrows = (marked) =>
+    planPath({ ...climb, marked }).edges.map(({ from, to }) => `${from}>${to}`);
+  assert.ok(arrows().includes("admin>arch"));
+  assert.deepEqual(
+    arrows((slug) => slug !== "admin"),
+    ["fun>arch"],
+  );
 });
 
 test("the Download menu says why there are no next steps to include", () => {

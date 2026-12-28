@@ -14,11 +14,17 @@ import {
   diagramOutline,
   diagramPlaces,
   diagramRoutes,
+  drawnSteps,
   foldForest,
   outlineLines,
   planForest,
 } from "../../src/utils/cert-poster-diagram.mjs";
-import { foldStages, planPath } from "../../src/utils/cert-poster-plan.mjs";
+import {
+  foldStages,
+  listedSteps,
+  planPath,
+  sectionKey,
+} from "../../src/utils/cert-poster-plan.mjs";
 import { certNextSteps, posterColumn } from "../../src/utils/cert-poster.mjs";
 import { readRoadmap } from "../../src/utils/cert-roadmap.mjs";
 import {
@@ -429,6 +435,41 @@ test("a next step only stays hidden behind a box while something else is there t
   }
 });
 
+test("the poster marks the next steps the panel shows, and all of them once every box is open", () => {
+  for (const { input, forest, sections } of forests) {
+    const about = () => nameOf(input);
+    const pathWith = (shown) =>
+      planPath({
+        certs,
+        nextSteps,
+        ...input,
+        marked: (slug) => shown.has(slug),
+      });
+    const whole = planPath({ certs, nextSteps, ...input });
+    for (const shown of [
+      drawnSteps(foldForest(forest, { sections })),
+      listedSteps(sections),
+    ]) {
+      const { suggested, edges } = pathWith(shown);
+      assert.deepEqual(
+        [...suggested],
+        [...whole.suggested].filter((slug) => shown.has(slug)),
+        nameOf(input),
+      );
+      // Every arrow joins what is planned, held or marked.
+      const drawnTo = new Set([...input.plan, ...input.held, ...suggested]);
+      for (const { from, to } of edges)
+        check(drawnTo.has(from) && drawnTo.has(to), about);
+    }
+    const opened = new Set(nodesOf(forest).map(({ node }) => node.slug));
+    for (const shown of [
+      drawnSteps(foldForest(forest, { sections, opened })),
+      listedSteps(sections, new Set(sections.map(sectionKey))),
+    ])
+      assert.deepEqual(pathWith(shown), whole, nameOf(input));
+  }
+});
+
 test("an opened box shows its next steps right after it, and moves nothing before it", () => {
   for (const { input, forest, sections } of forests.filter(
     (_, index) => index % 5 === 0,
@@ -498,6 +539,39 @@ test("AZ-104 shows its strongest next steps and folds the others", () => {
       .slice(5)
       .map(({ slug }) => slug),
     azure.more.steps.map(({ slug }) => slug),
+  );
+});
+
+test("with AZ-900 earned and AZ-104 planned the poster marks four next steps until a box is open", () => {
+  const input = planOf([slugOf("AZ-104")], [slugOf("AZ-900")]);
+  const path = (shown) =>
+    planPath({
+      certs: tiles,
+      nextSteps: sampleNextSteps,
+      ...input,
+      ...(shown ? { marked: (slug) => shown.has(slug) } : {}),
+    });
+  const marked = (shown) => [...path(shown).suggested].map(named).sort();
+  const { sections } = path();
+  const forest = draw(["AZ-104"], ["AZ-900"]);
+  const four = ["AI-200", "AZ-305", "AZ-401", "SC-500"];
+  assert.deepEqual(marked(listedSteps(sections)), four);
+  assert.deepEqual(marked(drawnSteps(foldForest(forest, { sections }))), four);
+  const all = marked();
+  assert.ok(all.length > 8);
+  // Each certification has a box of its own in the diagram, and the list one for both.
+  const withBox = (...codes) =>
+    marked(
+      drawnSteps(
+        foldForest(forest, { sections, opened: new Set(codes.map(slugOf)) }),
+      ),
+    );
+  assert.ok(withBox("AZ-104").length > 4);
+  assert.ok(!withBox("AZ-104").includes("SC-900"));
+  assert.deepEqual(withBox("AZ-104", "AZ-900"), all);
+  assert.deepEqual(
+    marked(listedSteps(sections, new Set(sections.map(sectionKey)))),
+    all,
   );
 });
 

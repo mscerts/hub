@@ -14,6 +14,7 @@ import {
   emptyNote,
   linkNotice,
   foldStages,
+  listedSteps,
   orderWarnings,
   planProgress,
   pngScales,
@@ -27,6 +28,7 @@ import {
   planToParams,
   roundedPath,
   routePoints,
+  sectionKey,
   vouchersForPlan,
   emptyNextStepsText,
   searchRank,
@@ -34,6 +36,7 @@ import {
 } from "@utils/cert-poster-plan.mjs";
 import {
   dependentsOf,
+  drawnSteps,
   foldForest,
   planForest,
 } from "@utils/cert-poster-diagram.mjs";
@@ -408,8 +411,9 @@ function setUpPoster(root: HTMLElement) {
   // The path of the plan and its next steps (planPath in cert-poster-plan.mjs), with what is on the
   // poster now.
   // Two switches: "Show my path" draws the arrows from what the visitor holds through the plan,
-  // "Show next steps" outlines what usually comes next, with its arrows and the panel's list.
-  const pathOf = () => {
+  // "Show next steps" outlines what usually comes next, with its arrows and the panel's list. `marked`
+  // says which of the next steps the poster marks (see markSteps).
+  const pathOf = (marked?: (slug: string) => boolean) => {
     const showPath = pathShown();
     const showSteps = stepsShown();
     if (!showPath && !showSteps)
@@ -442,6 +446,7 @@ function setUpPoster(root: HTMLElement) {
       plan: draft.plan,
       held: draft.held,
       shown: onPoster,
+      marked,
     });
     return {
       sections: showSteps ? path.sections : [],
@@ -769,8 +774,10 @@ function setUpPoster(root: HTMLElement) {
       codes: codesText,
     },
   );
-  // Draws the diagram of the plan as it is now (set by renderDraft).
+  // Draws the diagram of the plan as it is now, and marks the next steps on the poster and in the phone's
+  // list (both set by renderDraft).
   let showTree = () => {};
+  let markSteps = () => {};
   // On while the exams of the plan are drawn anew (see keepDate).
   let redrawing = false;
   const renderDraft = () => {
@@ -778,13 +785,6 @@ function setUpPoster(root: HTMLElement) {
       draft.plan.has(tile.dataset.slug ?? ""),
     );
     const path = pathOf();
-    for (const element of [...tiles, ...listItems])
-      element.classList.toggle(
-        "is-suggested",
-        path.suggested.has(element.dataset.slug ?? ""),
-      );
-    pathEdges = path.edges;
-    schedulePath();
     const nextBlock =
       draftPanel.querySelector<HTMLElement>("[data-draft-next]")!;
     nextBlock.hidden = path.sections.length === 0;
@@ -889,7 +889,7 @@ function setUpPoster(root: HTMLElement) {
         const { open, more, count } = foldStages(section.stages);
         block.append(...open.map(renderStage));
         if (more.length) {
-          const key = section.sources.join("+");
+          const key = sectionKey(section);
           const box = document.createElement("details");
           box.className = "cert-next-more";
           box.dataset.draftNextMore = key;
@@ -897,6 +897,7 @@ function setUpPoster(root: HTMLElement) {
           box.addEventListener("toggle", () => {
             if (box.open) openMore.add(key);
             else openMore.delete(key);
+            markSteps();
           });
           const summary = document.createElement("summary");
           summary.className = "cert-next-label";
@@ -917,16 +918,34 @@ function setUpPoster(root: HTMLElement) {
           held: draft.held,
           shown: onPoster,
         });
+    let trees: ReturnType<typeof foldForest> = [];
     showTree = () => {
-      const trees = foldForest(forest, {
+      trees = foldForest(forest, {
         sections: path.sections,
         opened: openBranches,
       });
       dependents = dependentsOf(trees, certs);
       diagram.show(trees);
     };
+    // The poster marks the next steps the panel shows, so the weaker ones get their outline and arrows
+    // while their "More options" box is open.
+    markSteps = () => {
+      const inPanel =
+        nextView === "diagram"
+          ? drawnSteps(trees)
+          : listedSteps(path.sections, openMore);
+      const { suggested, edges } = pathOf((slug) => inPanel.has(slug));
+      for (const element of [...tiles, ...listItems])
+        element.classList.toggle(
+          "is-suggested",
+          suggested.has(element.dataset.slug ?? ""),
+        );
+      pathEdges = edges;
+      schedulePath();
+    };
     showTree();
     applyNextView();
+    markSteps();
     draftPanel.hidden = !editing && isEmpty(draft);
     poster.classList.toggle(
       "has-plan-focus",
@@ -1318,6 +1337,7 @@ function setUpPoster(root: HTMLElement) {
       nextView = view.dataset.nextView === "list" ? "list" : "diagram";
       storeText(NEXT_VIEW_STORE, nextView);
       applyNextView();
+      markSteps();
       return;
     }
   });
@@ -2219,6 +2239,7 @@ function setUpPoster(root: HTMLElement) {
     const opens = !openBranches.delete(slug);
     if (opens) openBranches.add(slug);
     showTree();
+    markSteps();
     const box = find();
     if (!box || !before) return;
     box.focus({ preventScroll: true });
