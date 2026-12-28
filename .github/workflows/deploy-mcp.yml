@@ -5,10 +5,8 @@ on:
     # Everything the server's content is built from (tests/scripts/workflows.test.mjs checks the list).
     paths:
       - "mcp-worker/**"
+      - "astro.config.mjs"
       - "src/content/**"
-      - "scripts/lib/areas.mjs"
-      - "scripts/lib/course-*.mjs"
-      - "scripts/lib/guide-*.mjs"
       - "src/data_files/cert-*"
       - "src/data_files/courses/**"
       - "src/data_files/exam-status.mjs"
@@ -19,6 +17,9 @@ on:
       - "src/data_files/retiring-exams.json"
       - "src/data_files/study-guide-history/**"
       - "src/utils/**"
+      - "scripts/lib/areas.mjs"
+      - "scripts/lib/course-*.mjs"
+      - "scripts/lib/guide-*.mjs"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"

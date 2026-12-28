@@ -21,6 +21,7 @@ import {
   pagesOfCourses,
   reportOf,
 } from "../../scripts/course-ended-pages.mjs";
+import { fakeIssues } from "./helpers/issues.mjs";
 
 const temp = mkdtempSync(join(tmpdir(), "course-ended-"));
 after(() => rmSync(temp, { recursive: true, force: true }));
@@ -60,41 +61,7 @@ function world(files, catalog) {
       JSON.stringify(list),
     );
   setCatalog(catalog);
-  const issues = [];
-  const calls = [];
-  const gh = (args, input) => {
-    calls.push(args.slice(0, 2).join(" "));
-    const issue = issues.find((i) => String(i.number) === args[2]);
-    switch (args.slice(0, 2).join(" ")) {
-      case "issue list":
-        return JSON.stringify(issues.filter((i) => i.open));
-      case "issue view":
-        return JSON.stringify({ body: issue.body });
-      case "issue create":
-        issues.push({
-          number: issues.length + 1,
-          title: args[args.indexOf("--title") + 1],
-          label: args[args.indexOf("--label") + 1],
-          body: input,
-          open: true,
-          comments: [],
-        });
-        return `https://github.com/x/y/issues/${issues.length}`;
-      case "issue edit":
-        issue.body = input;
-        return "";
-      case "issue comment":
-        issue.comments.push(input);
-        return "";
-      case "issue close":
-        issue.open = false;
-        return "";
-      case "label list":
-        return "[]";
-      default:
-        return "";
-    }
-  };
+  const { gh, issues, calls } = fakeIssues();
   const run = async (env = {}, deps = {}) => {
     const lines = [];
     const code = await main(

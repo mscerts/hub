@@ -302,10 +302,14 @@ function mergePage(pages, incoming) {
  * The pages an exam course is assigned to by the rule:
  *   its exam's page, when the hub has one (origin exam, confirmed);
  *   the page of the exam that replaces its exam while that exam retires (origin replacement, temporary, proposed
- *   until the maintainer confirms it).
- * `hubPages` is a Map exam code -> { file, archived }; `retiring` the entries of retiring-exams.json.
+ *   until the maintainer confirms it): not once the exam has retired or the new one has a course of its own.
+ * `hubPages` is a Map exam code -> { file, archived }; `retiring` the entries of retiring-exams.json; `ownCourse` the
+ * exams that have a course; `today` YYYY-MM-DD.
  */
-export function examPages(entry, { hubPages, retiring }) {
+export function examPages(
+  entry,
+  { hubPages, retiring, ownCourse = new Set(), today },
+) {
   const exam = entry.examPage || entry.exam;
   const pages = [];
   if (exam && hubPages.has(exam))
@@ -313,6 +317,7 @@ export function examPages(entry, { hubPages, retiring }) {
   for (const r of retiring ?? []) {
     if (r.code !== exam || !r.replacementCode) continue;
     if (!hubPages.has(r.replacementCode)) continue;
+    if (r.retirementDate < today || ownCourse.has(r.replacementCode)) continue;
     pages.push({
       page: r.replacementCode,
       state: "proposed",
@@ -419,6 +424,14 @@ export function syncCourses({
     ),
   ];
 
+  // the exams that have a course of their own in the catalog
+  const ownCourse = new Set();
+  for (const course of courses) {
+    const { kind, exam } = catalogFields(course, { examCodes });
+    if (kind === "exam")
+      ownCourse.add(prev.get(keyOfCourse(course))?.examPage || exam);
+  }
+
   for (const course of courses) {
     const key = keyOfCourse(course);
     if (!key || seen.has(key)) continue;
@@ -460,23 +473,18 @@ export function syncCourses({
       : (old?.skills ?? []);
 
     if (entry.kind === "exam") {
-      // the rule: its exam's page, a replacement temporarily; the maintainer's decision on a replacement is kept
-      entry.pages = entry.pages.filter(
-        (p) => p.origin !== "exam" && p.origin !== "replacement",
+      // the rule: its exam's page, a replacement temporarily; what the maintainer decided about a replacement stays as
+      // it is written, also without `temporary` (for good), and an entry they removed once it was due is not proposed again
+      const ruled = examPages(entry, { hubPages, retiring, ownCourse, today });
+      const own = ruled.find((p) => p.origin === "exam")?.page;
+      entry.pages = entry.pages.filter((p) =>
+        p.origin === "replacement"
+          ? p.state !== "proposed" && p.page !== own && hubPages.has(p.page)
+          : p.origin !== "exam",
       );
-      const decided = new Map(
-        (old?.pages ?? [])
-          .filter((p) => p.origin === "replacement")
-          .map((p) => [p.page, p]),
-      );
-      for (const page of examPages(entry, { hubPages, retiring })) {
-        const before = decided.get(page.page);
-        entry.pages.push(
-          before && before.state !== "proposed"
-            ? { ...page, state: before.state }
-            : page,
-        );
-      }
+      for (const page of ruled)
+        if (!entry.pages.some((p) => p.page === page.page))
+          entry.pages.push(page);
       entry.state = hasConfirmed(entry) ? "active" : "no-page";
       delete entry.review;
     } else {
@@ -855,7 +863,7 @@ export function buildReport({
     lines.push(
       `### Temporary assignments to review (${view.temporary.length})`,
       "",
-      "A course of a retiring exam sits on the page of its replacement, and it is time to look at that. Remove the card and the page entry when it is no longer wanted, or make it permanent by deleting `temporary`.",
+      "A course of a retiring exam sits on the page of its replacement, and it is time to look at that. Remove the card and the page entry when it is no longer wanted: it is not proposed again. To keep it for good, delete `temporary` from the entry.",
       "",
       ...table(
         ["Course", "Page", "Why now"],

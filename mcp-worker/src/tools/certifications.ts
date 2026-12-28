@@ -1,12 +1,13 @@
-import type { RegisteredTool, ToolResult } from "../protocol.ts";
+import type { RegisteredTool } from "../protocol.ts";
 import { skillsChangeOn } from "../skills-change.ts";
 import type { ContentBundle, MapCertification } from "../types.ts";
 import { LIST_HELP } from "./exams.ts";
+import { aboutFormerExam, docUrl, json, notFound } from "./shared.ts";
 
 // The hub's Certification Poster (https://msfthub.com/certs/guide/certification-poster/) as tools: every
 // certification the hub covers, what it needs, what it counts toward and what usually comes next.
 
-const MAP_URL = "https://msfthub.com/certs/guide/certification-poster/";
+const MAP_URL = docUrl("guide/certification-poster");
 const TIERS = [
   "fundamentals",
   "associate",
@@ -15,13 +16,9 @@ const TIERS = [
   "expert",
 ] as const;
 
-function json(data: unknown): ToolResult {
-  return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
-}
-
-function notFound(msg: string): ToolResult {
-  return { content: [{ type: "text", text: msg }], isError: true };
-}
+/** A question without the word "exam" in front of a code: "Exam AZ-104" -> "AZ-104". */
+const withoutExam = (query: string): string =>
+  query.trim().replace(/^exam\s+/i, "");
 
 /**
  * The certifications a question can mean: the one with that slug, exam code ("AZ-104", "az104", "Exam AZ-104") or
@@ -39,7 +36,7 @@ export function matchCertifications(
       Number(a.retired) - Number(b.retired) || a.exams.length - b.exams.length,
   );
   const bare = (code: string) => code.toLowerCase().replace(/[\s-]/g, "");
-  const code = bare(wanted.replace(/^exam\s+/, ""));
+  const code = bare(withoutExam(wanted));
   const exact =
     live.find((cert) => cert.slug === wanted) ??
     live.find((cert) => cert.exams.some((exam) => bare(exam.code) === code)) ??
@@ -76,7 +73,7 @@ export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
   const bySlug = new Map(certifications.map((cert) => [cert.slug, cert]));
   // an exam of the map names its page, which knows of a coming change of its skills
   const pages = new Map(
-    bundle.docs.map((doc) => [`https://msfthub.com/certs/${doc.slug}/`, doc]),
+    bundle.docs.map((doc) => [docUrl(doc.slug), doc]),
   );
   const withSkillsChange = (exam: MapCertification["exams"][number]) => {
     const page = pages.get(exam.url);
@@ -149,6 +146,7 @@ export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
           "status, the certifications it needs first, the Expert certifications it counts toward, its " +
           "replacement if it is retiring, and what usually comes next (from the Certification Roadmap). " +
           "Pass an exam code ('AZ-104'), a certification name or its slug. " +
+          "For an exam that has retired or was renamed, the answer can be what became of it. " +
           LIST_HELP,
         inputSchema: {
           type: "object",
@@ -163,14 +161,15 @@ export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
         },
       },
       handler({ certification }) {
-        const found = matchCertifications(
-          certifications,
-          String(certification),
-        );
+        const wanted = String(certification);
+        const found = matchCertifications(certifications, wanted);
         const [cert] = found;
         if (!cert)
-          return notFound(
-            `Certification '${certification}' not found. Use msfthub_list_certifications to see them.`,
+          return (
+            aboutFormerExam(bundle, withoutExam(wanted)) ??
+            notFound(
+              `Certification '${wanted}' not found. Use msfthub_list_certifications to see them.`,
+            )
           );
         if (found.length > 1) {
           const names = found
@@ -182,7 +181,7 @@ export function certificationTools(bundle: ContentBundle): RegisteredTool[] {
             .join("; ");
           const more = found.length - NAMED;
           return notFound(
-            `'${certification}' fits several certifications: ${names}${more > 0 ? `; and ${more} more` : ""}. Pass an exam code.`,
+            `'${wanted}' fits several certifications: ${names}${more > 0 ? `; and ${more} more` : ""}. Pass an exam code.`,
           );
         }
         return json({

@@ -22,12 +22,12 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { closeOpenIssues } from "./failure-issue.mjs";
 import { writeOutput } from "./lib/actions.mjs";
 import { isClassic } from "./lib/course-classic.mjs";
 import { eachPick } from "./lib/course-format.mjs";
 import { learnPath } from "./lib/course-scope.mjs";
-import { ensureLabel, listOpenIssues, makeGh } from "./lib/gh.mjs";
+import { makeGh } from "./lib/gh.mjs";
+import { keepListIssue } from "./lib/list-issue.mjs";
 
 export const ISSUE_TITLE = "Courses: pages that Microsoft marks as ended";
 export const ISSUE_LABEL = "courses";
@@ -120,40 +120,6 @@ async function readCatalog({ env, fetchImpl }) {
   }
 }
 
-/** Puts the issue into the state the list asks for. Returns what was done. */
-export function keepIssue({ gh, ended, today }) {
-  const [open] = listOpenIssues(gh, {
-    title: ISSUE_TITLE,
-    label: ISSUE_LABEL,
-    body: true,
-  });
-  if (!ended.length) {
-    if (!open) return "no issue is open";
-    const { failures } = closeOpenIssues({
-      gh,
-      title: ISSUE_TITLE,
-      label: ISSUE_LABEL,
-      comment: `No course has a page that Microsoft marks as ended (checked on ${today}).`,
-    });
-    if (failures.length) throw new Error(failures.join("; "));
-    return "closed the issue";
-  }
-  const body = reportOf(ended);
-  if (!open) {
-    ensureLabel(gh, ISSUE_LABEL, LABEL_LOOK);
-    const about = ["--title", ISSUE_TITLE, "--label", ISSUE_LABEL];
-    gh(["issue", "create", ...about, "--body-file", "-"], body);
-    return "created the issue";
-  }
-  if (open.body?.trim() === body.trim()) return "the issue says so already";
-  gh(["issue", "edit", String(open.number), "--body-file", "-"], body);
-  gh(
-    ["issue", "comment", String(open.number), "--body-file", "-"],
-    `The list changed on ${today}: it has ${ended.length} ${ended.length === 1 ? "page" : "pages"} now.`,
-  );
-  return "rewrote the issue";
-}
-
 export async function main(env = process.env, deps = {}) {
   const { fetchImpl = globalThis.fetch, log = console.log } = deps;
   const output = (failed) =>
@@ -178,7 +144,16 @@ export async function main(env = process.env, deps = {}) {
     if (env.CREATE_ISSUES === "1" && env.DRY_RUN !== "1") {
       const gh = deps.gh ?? makeGh({ ghCliScript: env.GH_CLI_SCRIPT });
       const today = env.TODAY || new Date().toISOString().slice(0, 10);
-      log(`Issue: ${keepIssue({ gh, ended, today })}.`);
+      const done = keepListIssue({
+        gh,
+        title: ISSUE_TITLE,
+        label: ISSUE_LABEL,
+        look: LABEL_LOOK,
+        body: ended.length ? reportOf(ended) : "",
+        changed: `The list changed on ${today}: it has ${ended.length} ${ended.length === 1 ? "page" : "pages"} now.`,
+        empty: `No course has a page that Microsoft marks as ended (checked on ${today}).`,
+      });
+      log(`Issue: ${done}.`);
     }
     output(false);
     return 0;

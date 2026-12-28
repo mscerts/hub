@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { examCode, title = "Related certifications" } = Astro.props;
-const { requirement, items } = relatedCertifications(examCode.toUpperCase(), {
+const { intro, items } = relatedCertifications(examCode.toUpperCase(), {
   requirements: certificationRequirements,
   external: externalPrerequisites,
   entries: [
@@ -31,14 +31,7 @@ const { requirement, items } = relatedCertifications(examCode.toUpperCase(), {
     description="Official certification requirements that involve this exam."
     icon="ph:certificate"
   >
-    <p>
-      These requirements apply to earning the Expert certification, not to
-      taking its exam.
-      {requirement &&
-        (requirement.prerequisites.length > 1
-          ? ` You must ${requirement.kind === "exam" ? "pass at least one of the following exams" : "earn at least one of the following certifications"}.`
-          : " You must earn the following certification.")}
-    </p>
+    <p>{intro}</p>
     <CardGrid>
       {items.map((item) => (
         <LinkCard

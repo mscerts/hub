@@ -1162,16 +1162,23 @@ test("the MCP server is deployed again when a file changes that its content is m
     for (const [, name] of source.matchAll(/["/]([\w-]+\.json)"/g))
       if (existsSync(join(root, "src", "data_files", name)))
         files.add(`src/data_files/${name}`);
+    for (const [, name] of source.matchAll(/\(REPO_ROOT, "([\w.-]+\.\w+)"\)/g))
+      files.add(name);
   };
   const posix = (file) => file.replaceAll("\\", "/");
   follow("mcp-worker/scripts/bundle.ts");
   const matches = deployFilter();
   const made = [...files].map(posix);
   for (const name of [
+    "astro.config.mjs",
     "src/data_files/cert-relations.json",
-    "src/data_files/retiring-exams.json",
+    "src/data_files/learn-exams.json",
     "src/data_files/measureup-products.json",
+    "src/data_files/related-certs.ts",
+    "src/data_files/retirement-schedule.json",
+    "src/data_files/retiring-exams.json",
     "src/utils/guide-changes/state.mjs",
+    "src/utils/markdown/serializeMdx.ts",
     "scripts/lib/course-next.mjs",
   ])
     assert.ok(made.includes(name), `the walk no longer finds ${name}`);
@@ -1182,6 +1189,7 @@ test("the MCP server is deployed again when a file changes that its content is m
   );
   for (const folder of [
     "src/content/docs/azure/AZ-104.mdx",
+    "src/content/archive/azure/AZ-800.mdx",
     "src/data_files/study-guide-history/AZ-104.json",
     "src/data_files/courses/AZ-104.json",
   ])

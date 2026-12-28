@@ -818,6 +818,17 @@ const WORKFLOWS = [
     ],
   },
   {
+    file: "passed-dates.yml",
+    issues: [
+      {
+        title: "Passed Dates Failed",
+        raiseWhen: "failure() && steps.check.outputs.check_failed == 'true'",
+        clearWhen: "steps.check.outputs.check_failed == 'false'",
+        errorFile: "/tmp/passed-dates-error.md",
+      },
+    ],
+  },
+  {
     file: "course-videos-monitor.yml",
     issues: [
       {

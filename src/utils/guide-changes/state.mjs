@@ -481,7 +481,8 @@ export function versionState(history, now = new Date()) {
   const diff = compare(pair.from, pair.to);
   const kind = changeKind(diff);
 
-  // When did the change take effect, and on what footing: a date the guide states, or the day we saw it.
+  // When did the change take effect, and on what footing: the date the guide states, also when Microsoft published
+  // it later than that, or the day we saw it, when the guide states none or goes back to an earlier one.
   let effective = null;
   if (pair.to === upcoming)
     effective = { date: pair.to.asOf, basis: "effective" };
@@ -492,9 +493,8 @@ export function versionState(history, now = new Date()) {
   else if (
     pair.to.asOf &&
     (pair.to.asOf > pair.to.firstSeen ||
-      // after a mistake the day we saw it is only the day Microsoft's page was right again
-      (mistakes.has(versions.indexOf(pair.to) - 1) &&
-        (!pair.from.asOf || isEarlier(pair.from.asOf, pair.to.asOf))))
+      !pair.from.asOf ||
+      isEarlier(pair.from.asOf, pair.to.asOf))
   )
     effective = { date: pair.to.asOf, basis: "effective" };
   else effective = { date: pair.to.firstSeen, basis: "seen" };

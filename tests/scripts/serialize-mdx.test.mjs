@@ -108,7 +108,7 @@ test("a page whose versions differ only in wording is copied whole, with the new
     copy,
     /^#### Describe the purpose and benefits of version control and its history$/m,
   );
-  assert.match(copy, /^### \[Introduction to GitHub\]\(https:/m);
+  assert.match(copy, /^\* \[Introduction to GitHub\]\(https:/m);
   assert.doesNotMatch(
     copy,
     /CourseVersions|course-legend|<h\d|course-mark|Reworded|Was: /,
@@ -149,26 +149,206 @@ test("the Markdown copy of every course page with marks has each task of the cou
   assert.ok(seen > 0, "no course page has marks: this test checks nothing");
 });
 
-test("a page without versions is serialized as before: components are unwrapped, tabs become headings", async () => {
+test("link cards are a list under the heading they belong to, and a tab is one level below what it stands under", async () => {
+  const card = (name, more = "") =>
+    `<LinkCard title="${name}" href="https://example.com/${name}"${more}/>`;
   const copy = await serializeMdx(
     [
-      "import { LinkCard, Tabs, TabItem } from '@components/docs';",
+      "import { CardGrid, LinkCard, Tabs, TabItem } from '@components/docs';",
       "",
-      "## A heading",
+      "### Skill group",
+      "",
+      "#### Skill",
       "",
       "<Tabs>",
       '  <TabItem label="Learning">',
-      '    <LinkCard title="A card" href="https://example.com/a" description="About it"/>',
+      "    <CardGrid>",
+      `      ${card("a", ' description="About it"')}`,
+      `      ${card("b")}`,
+      "    </CardGrid>",
+      "  </TabItem>",
+      '  <TabItem label="Documentation">',
+      "    <CardGrid>",
+      `      ${card("c")}`,
+      "    </CardGrid>",
+      "  </TabItem>",
+      "</Tabs>",
+      "",
+      "#### Next skill",
+      "",
+      "Text.",
+      "",
+    ].join("\n"),
+  );
+  assert.equal(
+    copy,
+    [
+      "### Skill group",
+      "",
+      "#### Skill",
+      "",
+      "##### Learning",
+      "",
+      "* [a](https://example.com/a): About it",
+      "* [b](https://example.com/b)",
+      "",
+      "##### Documentation",
+      "",
+      "* [c](https://example.com/c)",
+      "",
+      "#### Next skill",
+      "",
+      "Text.",
+      "",
+    ].join("\n"),
+  );
+});
+
+test("tabs in a tab are below that tab, and the next tab is on its own level again", async () => {
+  const copy = await serializeMdx(
+    [
+      "import { Card, Tabs, TabItem } from '@components/docs';",
+      "",
+      "<Tabs>",
+      '  <TabItem label="Data">',
+      "    <Tabs>",
+      '      <TabItem label="Enterprise">',
+      "        Four points.",
+      "      </TabItem>",
+      '      <TabItem label="SMB">',
+      "        Eight points.",
+      "      </TabItem>",
+      "    </Tabs>",
+      "  </TabItem>",
+      '  <TabItem label="Security">',
+      '    <Card title="A card in a tab">',
+      "      Twelve points.",
+      "    </Card>",
       "  </TabItem>",
       "</Tabs>",
       "",
     ].join("\n"),
   );
-  assert.match(copy, /^## A heading$/m);
-  assert.match(copy, /^### Learning$/m);
-  assert.match(copy, /^### \[A card\]\(https:\/\/example\.com\/a\)$/m);
-  assert.match(copy, /About it/);
-  assert.doesNotMatch(copy, /<|import/);
+  assert.deepEqual(copy.match(/^#+ .*$/gm), [
+    "### Data",
+    "#### Enterprise",
+    "#### SMB",
+    "### Security",
+    "#### A card in a tab",
+  ]);
+});
+
+test("the related certifications are written out as a list, with what the requirement is", async () => {
+  const entry = (id, examName) => ({ id, data: { title: id, examName } });
+  const docs = [
+    entry("azure/az-305", "Architect"),
+    entry("azure/az-104", "Administrator"),
+    entry("azure/az-400", "DevOps"),
+    entry("azure/az-401", "Agentic DevOps"),
+  ];
+  const archive = [entry("azure/az-204", "Developer")];
+  const page = (code) =>
+    `<Card title="Get Started">\n<RelatedCerts examCode="${code}" />\n</Card>\n`;
+  assert.equal(
+    await serializeMdx(page("AZ-305"), { docs, archive }),
+    [
+      "### Get Started",
+      "",
+      "#### Related certifications",
+      "",
+      "These requirements apply to earning the Expert certification, not to taking its exam. You must earn the following certification.",
+      "",
+      "* Prerequisite: [AZ-104: Administrator](/certs/azure/az-104/)",
+      "",
+    ].join("\n"),
+  );
+  // a retired prerequisite still counts, and its page is in the archive
+  assert.match(
+    await serializeMdx(page("AZ-204"), { docs, archive }),
+    /^\* Qualifies toward: \[AZ-400: DevOps\]\(\/certs\/azure\/az-400\/\)/m,
+  );
+  assert.match(
+    await serializeMdx(page("AZ-400"), { docs, archive }),
+    /^\* Prerequisite: \[AZ-204: Developer\]\(\/certs\/archive\/azure\/az-204\/\) \(retired\)$/m,
+  );
+  // an exam that no requirement names shows nothing, like its page
+  assert.equal(
+    await serializeMdx(page("AZ-900"), { docs, archive }),
+    "### Get Started\n",
+  );
+  await assert.rejects(
+    serializeMdx(page("AZ-305"), { page: "azure/az-305", docs }),
+    /Markdown copy of azure\/az-305 needs the docs and the archive collection for <RelatedCerts>/,
+  );
+});
+
+test("pictures and links that are plain HTML get their Markdown form", async () => {
+  const copy = await serializeMdx(
+    [
+      "Before.",
+      "<br></br>",
+      "",
+      '<img src="/cart.png" alt="The cart" />',
+      "",
+      '<a href="https://example.com/chat"><img alt="Chat" src="https://example.com/badge.svg" /></a>',
+      "",
+      '<div class="grid"><p>In a frame.</p></div>',
+      "",
+      "| A | B |",
+      "| - | - |",
+      "| one<br />two | three |",
+      "",
+    ].join("\n"),
+  );
+  assert.match(copy, /^!\[The cart\]\(\/cart\.png\)$/m);
+  assert.match(copy, /^\[Chat\]\(https:\/\/example\.com\/chat\)$/m);
+  assert.match(copy, /^In a frame\.$/m);
+  assert.match(copy, /one<br \/>two/);
+  assert.equal(copy.match(/</g).length, 1, copy);
+});
+
+test("addresses are copied as they are, and a reader outside the site gets whole ones", async () => {
+  const body = [
+    "See [the exam](/certs/azure/az-104/) and [a video](https://example.com/watch?v=1&list=2&copy=3).",
+    "",
+    '<LinkCard title="Search &amp; find" href="https://example.com/Search?q=AZ-104&avail=Yes"/>',
+    "",
+    '<img src="/cart.png" alt="The cart" />',
+    "",
+  ].join("\n");
+  const copy = await serializeMdx(body);
+  assert.match(copy, /\]\(\/certs\/azure\/az-104\/\)/);
+  assert.match(copy, /\]\(https:\/\/example\.com\/watch\?v=1&list=2&copy=3\)/);
+  assert.match(
+    copy,
+    /\]\(https:\/\/example\.com\/Search\?q=AZ-104&avail=Yes\)/,
+  );
+  const outside = await serializeMdx(body, { site: "https://msfthub.com" });
+  assert.equal(
+    outside,
+    copy
+      .replace("](/certs/", "](https://msfthub.com/certs/")
+      .replace("](/cart.png", "](https://msfthub.com/cart.png"),
+  );
+});
+
+test("a copy is made for the day it is asked for", async () => {
+  const body = page("2027-01-11");
+  const copyOn = (day) => serializeMdx(body, { now: new Date(day) });
+  assert.doesNotMatch(
+    await copyOn("2027-01-10T23:59:00Z"),
+    /A brand new skill/,
+  );
+  assert.match(await copyOn("2027-01-11T00:01:00Z"), /A brand new skill/);
+  const retiring = '<RetirementBanner retireDate="March 1, 2027" />\n';
+  assert.match(
+    await serializeMdx(retiring, { now: new Date("2027-03-01") }),
+    /being retired on March 1, 2027/,
+  );
+  assert.match(
+    await serializeMdx(retiring, { now: new Date("2027-03-02") }),
+    /was retired on March 1, 2027/,
+  );
 });
 
 test("RetirementBanner and MeasureUpCard retain their dates, replacement links and discount info in Markdown", async () => {
@@ -210,7 +390,7 @@ test("RetirementBanner and MeasureUpCard retain their dates, replacement links a
   assert.match(copy, /^### MeasureUp Practice Tests$/m);
   assert.match(
     copy,
-    /^### \[MeasureUp Practice Test\]\(https:\/\/www\.measureup\.com\/az-400\.html#u44\)$/m,
+    /^\* \[MeasureUp Practice Test\]\(https:\/\/www\.measureup\.com\/az-400\.html#u44\)$/m,
   );
   assert.match(copy, /\*\*MSFTHUB\*\*/);
   assert.match(copy, /\*\*Predecessor material:\*\*/);
@@ -237,7 +417,7 @@ test("the text behind a dropdown is in the Markdown copy, under its title", asyn
   );
   assert.match(
     copy,
-    /^### Test center rules\n\nWhat to bring\.\n\n[-*] \*\*Arrive early\.\*\* Or \[lose the fee\]\(https:\/\/example\.com\/fee\)\.$/m,
+    /^#### Test center rules\n\nWhat to bring\.\n\n[-*] \*\*Arrive early\.\*\* Or \[lose the fee\]\(https:\/\/example\.com\/fee\)\.$/m,
   );
   assert.doesNotMatch(copy, /<|import|ph:building/);
 });
@@ -254,6 +434,10 @@ test("real docs pages serialize cleanly without leaking JSX components or raw ::
         rel.endsWith(".mdx") &&
         readFileSync(join(root, rel), "utf8").includes("<RetirementBanner"),
     );
+  const collections = {
+    docs: docsCollection("docs"),
+    archive: docsCollection("archive"),
+  };
   for (const rel of [
     "src/content/docs/prepare/studymaterials.mdx",
     "src/content/docs/guide/schedulingexam.mdx",
@@ -266,7 +450,7 @@ test("real docs pages serialize cleanly without leaking JSX components or raw ::
       /^---[\s\S]*?---\r?\n/,
       "",
     );
-    const md = await serializeMdx(raw);
+    const md = await serializeMdx(raw, collections);
     const withoutFences = md.replace(/^```[\s\S]*?^```/gm, "");
     assert.doesNotMatch(
       withoutFences,
@@ -348,7 +532,7 @@ test("the lists of the voucher page and the lab page are written out in their co
 test("a box that the page shows above its content stands between the front matter and the text", async () => {
   const entry = { id: "azure/az-104", data: { title: "T" }, body: "Text.\n" };
   assert.equal(
-    await serializeEntry(entry, [], "> Box.\n"),
+    await serializeEntry(entry, { notice: "> Box.\n" }),
     '---\ntitle: "T"\n---\n> Box.\n\nText.\n',
   );
   assert.equal(await serializeEntry(entry), '---\ntitle: "T"\n---\nText.\n');
@@ -379,7 +563,7 @@ test("every page of the site has a copy, and those of the voucher and lab pages 
   assert.ok(docs.length > 150 && archive.length > 20);
   const copies = new Map();
   for (const entry of [...docs, ...archive])
-    copies.set(entry.id, await serializeEntry(entry, docs));
+    copies.set(entry.id, await serializeEntry(entry, { docs, archive }));
 
   const listed = (id) => [
     ...copies.get(id).matchAll(/^\* \[.+?\]\((\/certs\/[^)]+)\)/gm),
