@@ -1,18 +1,15 @@
-import type { RegisteredTool, ToolResult } from "../protocol.ts";
-import { MAX_RESULTS, examSearch } from "../search.ts";
+import type { RegisteredTool } from "../protocol.ts";
+import { MAX_RESULTS, examSearch, wordsOf } from "../search.ts";
 import { skillsChange, skillsChangeOn } from "../skills-change.ts";
 import type { ContentBundle, DocPage } from "../types.ts";
-
-const EXAM_CATEGORIES = [
-  "azure",
-  "aibusiness",
-  "github",
-  "microsoft365",
-  "office",
-  "security",
-  "power",
-  "dynamics",
-] as const;
+import {
+  EXAM_CATEGORIES,
+  aboutFormerExam,
+  docUrl,
+  findPage,
+  json,
+  notFound,
+} from "./shared.ts";
 
 const LIFECYCLE_HELP =
   "'status' says where an exam stands: New, Beta, Upcoming, Potential (Microsoft has not confirmed it), " +
@@ -27,24 +24,6 @@ function isExamCategory(cat: string): boolean {
   return (EXAM_CATEGORIES as readonly string[]).includes(cat);
 }
 
-function canonicalDocUrl(slug: string): string {
-  return `https://msfthub.com/certs/${slug}/`;
-}
-
-function findDoc(docs: DocPage[], slug: string): DocPage | undefined {
-  const lower = slug.trim().toLowerCase();
-  const compact = lower.replace(/[^a-z0-9]/g, "");
-  return docs.find((d) => {
-    const docSlug = d.slug.toLowerCase();
-    const tail = docSlug.split("/").pop() ?? "";
-    return (
-      docSlug === lower ||
-      tail === lower ||
-      (compact.length > 0 && tail.replace(/[^a-z0-9]/g, "") === compact)
-    );
-  });
-}
-
 /** What the exam list and the search say about one exam. */
 function summary(d: DocPage) {
   return {
@@ -56,7 +35,7 @@ function summary(d: DocPage) {
     category: d.category,
     ...lifecycle(d),
     ...skillsChangeOn(d),
-    url: canonicalDocUrl(d.slug),
+    url: docUrl(d.slug),
   };
 }
 
@@ -69,18 +48,9 @@ function lifecycle(d: DocPage) {
   };
 }
 
-function json(data: unknown): ToolResult {
-  return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
-}
-
-function notFound(msg: string): ToolResult {
-  return { content: [{ type: "text", text: msg }], isError: true };
-}
-
 export function examTools(bundle: ContentBundle): RegisteredTool[] {
-  const search = examSearch(
-    bundle.docs.filter((d: DocPage) => isExamCategory(d.category)),
-  );
+  const exams = bundle.docs.filter((d) => isExamCategory(d.category));
+  const search = examSearch(exams);
   return [
     // ── msfthub_list_exams ───────────────────────────────────────────────────
     {
@@ -90,6 +60,7 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
         description:
           "List Microsoft certification exam study pages on msfthub. " +
           "Filter by category to narrow results. " +
+          "An exam that has retired or was renamed is not in the list: msfthub_get_exam says what became of it. " +
           LIST_HELP,
         inputSchema: {
           type: "object",
@@ -104,11 +75,11 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
         },
       },
       handler({ category }) {
-        const exams = bundle.docs
-          .filter((d: DocPage) => isExamCategory(d.category))
-          .filter((d: DocPage) => !category || d.category === category)
-          .map(summary);
-        return json(exams);
+        return json(
+          exams
+            .filter((d) => !category || d.category === category)
+            .map(summary),
+        );
       },
     },
 
@@ -118,9 +89,10 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
         name: "msfthub_get_exam",
         title: "Study materials of an exam",
         description:
-          "Get all study resources for a specific Microsoft certification exam, " +
-          "grouped by resource type (free courses, videos, practice tests, paid, misc). " +
+          "Get all study resources for a specific Microsoft certification exam: " +
+          "'content' is the page as Markdown, with the links under the type they belong to (text, videos, tests, paid, misc). " +
           "Pass the exam code, e.g. 'AZ-900', 'SC-300', 'DP-900'. " +
+          "For an exam that has retired or was renamed, the answer is what became of it and where to read on. " +
           LIFECYCLE_HELP +
           "'skillsChange' says when the skills the exam measures change, or changed in the last 30 days, and what Microsoft changed.",
         inputSchema: {
@@ -135,28 +107,14 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
         },
       },
       handler({ slug }) {
-        const doc = findDoc(
-          bundle.docs.filter((d: DocPage) => isExamCategory(d.category)),
-          String(slug),
-        );
+        const doc = findPage(exams, String(slug));
         if (!doc)
-          return notFound(
-            `Exam '${slug}' not found. Use msfthub_list_exams to see available exams.`,
+          return (
+            aboutFormerExam(bundle, String(slug)) ??
+            notFound(
+              `Exam '${slug}' not found. Use msfthub_list_exams to see available exams.`,
+            )
           );
-
-        const grouped: Record<
-          string,
-          { title: string; href: string; description?: string }[]
-        > = {};
-        for (const link of doc.links) {
-          const tab = link.tab ?? "General";
-          if (!grouped[tab]) grouped[tab] = [];
-          grouped[tab].push({
-            title: link.title,
-            href: link.href,
-            ...(link.description ? { description: link.description } : {}),
-          });
-        }
 
         return json({
           slug: doc.slug,
@@ -167,9 +125,8 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
           category: doc.category,
           ...lifecycle(doc),
           ...skillsChange(doc),
-          url: canonicalDocUrl(doc.slug),
+          url: docUrl(doc.slug),
           content: doc.body,
-          resources: grouped,
         });
       },
     },
@@ -183,6 +140,7 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
           "Search Microsoft certification exam pages by keywords, in any order: products, roles, topics or exam codes. " +
           "Searches the exam codes, official exam names, certification names, descriptions and the titles of the study resources. " +
           `Returns up to ${MAX_RESULTS} exams, the best match first; msfthub_list_exams has all of them. ` +
+          "The code of an exam that has retired or was renamed finds what became of it. " +
           LIST_HELP,
         inputSchema: {
           type: "object",
@@ -202,8 +160,13 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
           return notFound(
             "Give at least one keyword or an exam code. msfthub_list_exams lists every exam.",
           );
-        const matches = search(words).map(summary);
-        return json(matches);
+        const named = new Set(wordsOf(words));
+        const former = bundle.formerExams.filter(({ exam }) =>
+          named.has(exam.toLowerCase()),
+        );
+        return json(
+          [...former, ...search(words).map(summary)].slice(0, MAX_RESULTS),
+        );
       },
     },
   ];

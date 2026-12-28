@@ -5,6 +5,7 @@
  * A word that few exams have ("kubernetes") counts more than one that most have ("azure"). The code of an exam that
  * has no page any more finds the exams that still list its material (AZ-204: AI-200).
  */
+import { linkTitles } from "./markdown.ts";
 import type { DocPage } from "./types.ts";
 
 /** At most this many exams are returned. */
@@ -44,7 +45,7 @@ const POINTS = {
 };
 
 /** The words of a text. An exam code is one word, however it is written: "SC-200", "sc 200" or "sc200". */
-const wordsOf = (text = ""): string[] =>
+export const wordsOf = (text = ""): string[] =>
   [
     ...text
       .toLowerCase()
@@ -92,7 +93,8 @@ function buildIndex(docs: DocPage[]): SearchIndex {
     add(code.split("-"), POINTS.partOfCode);
     add(names, POINTS.name);
     add(wordsOf(doc.description), POINTS.description);
-    for (const { title } of doc.links) add(wordsOf(title), POINTS.resource);
+    for (const title of linkTitles(doc.body))
+      add(wordsOf(title), POINTS.resource);
     return { doc, names: ` ${names.filter(isTelling).join(" ")} ` };
   });
   return { exams, words };

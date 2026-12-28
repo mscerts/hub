@@ -4,14 +4,18 @@ on:
   push:
     paths:
       - "mcp-worker/**"
+      - "astro.config.mjs"
       - "src/content/**"
       - "src/data_files/courses/**"
       - "src/data_files/exam-status.mjs"
       - "src/data_files/learn-exams.json"
       - "src/data_files/measureup-products.json"
+      - "src/data_files/related-certs.ts"
+      - "src/data_files/retirement-schedule.json"
       - "src/data_files/retiring-exams.json"
       - "src/data_files/study-guide-history/**"
       - "src/utils/**"
+      - "scripts/lib/areas.mjs"
       - "scripts/lib/course-*.mjs"
       - "scripts/lib/guide-*.mjs"
       - "package.json"

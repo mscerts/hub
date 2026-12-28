@@ -1,10 +1,3 @@
-export interface ResourceLink {
-  title: string;
-  href: string;
-  description?: string;
-  tab?: string;
-}
-
 /** The banner of a study guide change in words (src/utils/guide-changes/notice.mjs). */
 export interface SkillsChange {
   /** The day the new skills count from (YYYY-MM-DD), or the month (YYYY-MM) when Microsoft names no day. */
@@ -19,6 +12,22 @@ export interface SkillsChange {
   course?: string;
   /** The page that shows what changed, from the root of the site. */
   path: string;
+}
+
+/** A skill group of a course page. */
+export interface CourseGroup {
+  title: string;
+  skills: string[];
+  /** How many modules and documentation pages it links. */
+  resources: number;
+  /** Its text: every link stands under its skill. */
+  content: string;
+}
+
+/** A skill area of a course page: "Implement and manage storage (15–20%)". */
+export interface CourseArea {
+  title: string;
+  groups: CourseGroup[];
 }
 
 export interface DocPage {
@@ -40,8 +49,40 @@ export interface DocPage {
   voucherCategory?: "100%" | "50%" | "Special";
   voucherStarts?: string;
   voucherEnds?: string;
-  links: ResourceLink[];
+  /**
+   * The page as Markdown, made by the program of the site's Markdown copies (src/utils/markdown/serializeMdx.ts): its
+   * links stand under their heading, with whole addresses. A course page: only what stands above its skill areas.
+   */
   body: string;
+  /** Course pages only: the course itself. */
+  areas?: CourseArea[];
+}
+
+/** An exam that has no page of its own any more: it has retired, or goes on under another code. */
+export interface FormerExam {
+  /** The code: "MS-102". */
+  exam: string;
+  description?: string;
+  certification?: string;
+  /** "Retired", or "No longer listed" when Microsoft gives no retirement date. */
+  status: string;
+  retirementDate?: string;
+  replacedBy?: string;
+  /** What our page says about it, in one paragraph. */
+  about: string;
+  /** The archived page, or the page that the old address leads to. */
+  url?: string;
+  /** The archived page with its labs. */
+  labsUrl?: string;
+}
+
+/** An offer that nobody can claim now: it is paused, or it has expired and its page is in the archive. */
+export interface ClosedOffer {
+  slug: string;
+  title: string;
+  status: string;
+  about: string;
+  url: string;
 }
 
 export interface BlogPost {
@@ -58,6 +99,8 @@ export interface BlogPost {
 
 export interface ContentBundle {
   docs: DocPage[];
+  formerExams: FormerExam[];
+  closedOffers: ClosedOffer[];
   blog: BlogPost[];
   generatedAt: string;
   contentTrust: "untrusted";

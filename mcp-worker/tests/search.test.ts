@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { buildDocs, certificationOf } from "../scripts/bundle.ts";
+import { buildPages, certificationOf } from "../scripts/bundle.ts";
 import { examSearch, MAX_RESULTS } from "../src/search.ts";
 import { examTools } from "../src/tools/exams.ts";
 import type { DocPage } from "../src/types.ts";
@@ -27,8 +27,7 @@ const exam = (
   ...(certification ? { certification } : {}),
   description,
   category: slug.split("/")[0] ?? "",
-  links: titles.map((title) => ({ title, href: "https://example.com/" })),
-  body: "",
+  body: titles.map((title) => `* [${title}](https://example.com/)`).join("\n"),
 });
 
 const codeOf = (doc: DocPage) => (doc.slug.split("/")[1] ?? "").toUpperCase();
@@ -100,8 +99,9 @@ describe("examSearch", () => {
   });
 });
 
-describe("the search over the hub's own pages", () => {
-  const docs = buildDocs().filter((doc) => AREAS.has(doc.category));
+describe("the search over the hub's own pages", async () => {
+  const pages = await buildPages();
+  const docs = pages.docs.filter((doc) => AREAS.has(doc.category));
   const search = examSearch(docs);
 
   test("every exam is found by its official name, its certification and its code", () => {
@@ -119,7 +119,7 @@ describe("the search over the hub's own pages", () => {
 
   test("the examples in the tool's description find something, best first and never more than the limit", async () => {
     const tool = examTools({
-      docs,
+      ...pages,
       blog: [],
       generatedAt: "",
       contentTrust: "untrusted",
