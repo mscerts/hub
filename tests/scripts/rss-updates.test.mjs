@@ -7,12 +7,16 @@ import {
   eventGuid,
   eventItemXml,
   examEvents,
+  examFacts,
+  FEED_ITEMS,
   feedLastBuildDate,
   guideChangeEvents,
   isoDay,
   newsItemXml,
   publicationArticleEvents,
   publicationDigestEvents,
+  recordExams,
+  recordOffers,
   sortItems,
   voucherEvents,
 } from "../../src/utils/rss-updates.mjs";
@@ -105,10 +109,10 @@ test("examEvents: a NEW exam is published at its since day", () => {
   assert.match(events[0].description, /Power Platform Developer Associate/);
 });
 
-test("examEvents: an expired, invalid, future or targetless NEW is skipped", () => {
+test("examEvents: a launch stays when the badge has gone from the site; an invalid or future day is skipped", () => {
   const statuses = {
     azure: {
-      "AZ-100": { text: "NEW", variant: "success", since: "2026-01-01" }, // expired (> 90 days)
+      "AZ-800": { text: "NEW", variant: "success", since: "2026-01-01" }, // no badge any more (> 90 days)
       "AZ-101": { text: "NEW", variant: "success" }, // no since
       "AZ-102": { text: "NEW", variant: "success", since: "not-a-date" },
       "AZ-103": { text: "NEW", variant: "success", since: "2027-01-01" }, // future
@@ -121,7 +125,124 @@ test("examEvents: an expired, invalid, future or targetless NEW is skipped", () 
     archiveIds: [...ARCHIVE],
     now: NOW,
   });
-  assert.equal(events.length, 0);
+  assert.deepEqual(
+    events.map((event) => [event.guid, event.link]),
+    [
+      ["urn:msfthub:event:new-exam:az-104:2026-12-01", "/certs/"],
+      ["urn:msfthub:event:new-exam:az-800:2026-01-01", "/certs/azure/az-800/"],
+    ],
+  );
+});
+
+test("examEvents: what the publisher recorded stays when the badge has changed", () => {
+  const recorded = [
+    { type: "new-exam", code: "AB-400", date: "2026-10-16" },
+    { type: "beta-exam", code: "AB-400", date: "2026-07-28" },
+    { type: "new-exam", code: "MS-102", date: "2026-03-01" },
+    { type: "potential-exam", code: "DP-1000", date: "2026-12-20" },
+    { type: "new-exam", code: "AZ-401", date: "2027-01-05" }, // ahead of the clock
+    { type: "something-else", code: "AZ-401", date: "2026-12-01" },
+  ];
+  const events = examEvents({
+    statuses: {
+      aibusiness: {
+        "AB-400": { text: "RETIRING", variant: "danger" },
+      },
+      microsoft365: { "MS-102": { text: "RETIRED", variant: "note" } },
+    },
+    retiringExams: [
+      {
+        code: "MS-102",
+        retirementDate: "2026-11-30",
+        name: "Microsoft 365 Administrator",
+      },
+    ],
+    recorded,
+    docsIds: [...DOCS],
+    archiveIds: [...ARCHIVE],
+    names: { "AB-400": "Power Platform Developer" },
+    now: NOW,
+  });
+  assert.deepEqual(
+    events.map(({ guid, title, link }) => [
+      guid.split("event:")[1],
+      title,
+      link,
+    ]),
+    [
+      [
+        "potential-exam:dp-1000:2026-12-20",
+        "Microsoft is considering a new exam: DP-1000",
+        "/certs/", // the page is gone
+      ],
+      [
+        "retired-exam:ms-102:2026-11-30",
+        "Exam MS-102 has retired",
+        "/certs/archive/microsoft365/ms-102/",
+      ],
+      [
+        "new-exam:ab-400:2026-10-16",
+        "Exam AB-400 is now generally available",
+        "/certs/aibusiness/ab-400/",
+      ],
+      [
+        "beta-exam:ab-400:2026-07-28",
+        "Exam AB-400 is now in beta",
+        "/certs/aibusiness/ab-400/",
+      ],
+      [
+        "new-exam:ms-102:2026-03-01",
+        "Exam MS-102 is now generally available",
+        "/certs/archive/microsoft365/ms-102/",
+      ],
+    ],
+  );
+  assert.equal(
+    events[3].description,
+    "Exam AB-400: Power Platform Developer opened its beta period on July 28, 2026.",
+  );
+  assert.equal(
+    events[4].description,
+    "Exam MS-102: Microsoft 365 Administrator is generally available as of March 1, 2026.",
+  );
+});
+
+test("recordExams: one entry per exam and kind of news, a corrected day replaces the recorded one", () => {
+  const facts = examFacts({
+    statuses: {
+      azure: {
+        "AZ-802": { text: "NEW", since: "2026-09-24" },
+        "AZ-401": { text: "BETA" },
+        "AZ-800": { text: "RETIRED" },
+        "AZ-400": { text: "RETIRING" },
+        "AZ-900": { text: "RETIRED" }, // retires today: over tomorrow
+      },
+    },
+    betaExams: [{ code: "AZ-401", betaStart: "2026-10-14" }],
+    retiringExams: [
+      { code: "AZ-800", retirementDate: "2026-09-30" },
+      { code: "AZ-400", retirementDate: "2027-02-01" },
+      { code: "AZ-900", retirementDate: "2026-12-21" },
+    ],
+    now: NOW,
+  });
+  const today = [
+    { type: "beta-exam", code: "AZ-401", date: "2026-10-14" },
+    { type: "retired-exam", code: "AZ-800", date: "2026-09-30" },
+    { type: "new-exam", code: "AZ-802", date: "2026-09-24" },
+  ];
+  assert.deepEqual(recordExams([], facts), today);
+  assert.deepEqual(recordExams(undefined, facts), today);
+  assert.deepEqual(
+    recordExams(
+      [
+        { type: "new-exam", code: "AZ-802", date: "2026-09-20" }, // corrected since
+        { type: "beta-exam", code: "AZ-802", date: "2026-06-01" }, // no badge any more
+      ],
+      facts,
+    ),
+    [...today, { type: "beta-exam", code: "AZ-802", date: "2026-06-01" }],
+  );
 });
 
 test("examEvents: a retired exam points at its archive page; RETIRING has no event", () => {
@@ -241,91 +362,118 @@ test("examEvents: a POTENTIAL exam is published at the day Microsoft said it, as
     publish("DP-999", "2026-12-20")[0].description,
     "Microsoft said on December 20, 2026 that it is considering Exam DP-999. It is not confirmed.",
   );
-  // without a real past day or a page there is nothing to publish
+  // without a real past day there is nothing to publish
   for (const since of [undefined, "2026-02-31", "2026-12-22"]) {
     assert.deepEqual(publish("DP-1000", since), [], String(since));
   }
-  assert.deepEqual(publish("DP-1001", "2026-12-20"), []);
+  // a page that is gone: the list of all exams
+  assert.equal(publish("DP-1001", "2026-12-20")[0].link, "/certs/");
 });
 
-test("guideChangeEvents: a recent change is published at its effective day with its summary", () => {
-  const events = guideChangeEvents({
-    guideChange: (code) =>
-      code === "AB-400"
-        ? {
-            state: {
-              kind: "recent",
-              daysAgo: 5,
-              effective: "2026-12-16",
-              basis: "effective",
-              summary: "Microsoft added 3 tasks to the study guide.",
-            },
-          }
-        : null,
-    docsIds: [...DOCS],
-    now: NOW,
-  });
-  assert.equal(events.length, 1);
-  assert.equal(
-    events[0].guid,
-    "urn:msfthub:event:guide-change:ab-400:2026-12-16",
-  );
-  assert.equal(events[0].link, "/certs/aibusiness/ab-400/");
-  assert.equal(events[0].pubDate.valueOf(), DAY("2026-12-16").valueOf());
-  assert.equal(
-    events[0].description,
-    "Microsoft added 3 tasks to the study guide.",
-  );
-});
+/** The change log of the given exams, in the shape of guide-changes/state.mjs. */
+const logOf = (logs) => (code) => logs[code] ?? [];
 
-test("guideChangeEvents: the entry of a change links the exam page, not the course or lab page of the exam", () => {
+test("guideChangeEvents: a change is published at its effective day with its summary, for good", () => {
   const events = guideChangeEvents({
-    guideChange: () => ({
-      state: {
-        kind: "recent",
-        effective: "2026-12-16",
-        summary: "Microsoft removed 1 task from the study guide.",
-      },
+    changeLog: logOf({
+      "AB-400": [
+        {
+          kind: "changed",
+          date: "2026-08-18",
+          summary: "Microsoft added 1 task to the study guide.",
+        },
+        {
+          kind: "changed",
+          date: "2026-12-16",
+          summary: "Microsoft added 3 tasks to the study guide.",
+        },
+      ],
     }),
     docsIds: [...DOCS],
     now: NOW,
   });
-  assert.deepEqual(events.map((event) => event.link).sort(), [
+  assert.deepEqual(events, [
+    {
+      guid: "urn:msfthub:event:guide-change:ab-400:2026-08-18",
+      title: "Study guide changes for Exam AB-400",
+      link: "/certs/aibusiness/ab-400/",
+      pubDate: DAY("2026-08-18"),
+      description: "Microsoft added 1 task to the study guide.",
+      category: "Study guides",
+    },
+    {
+      guid: "urn:msfthub:event:guide-change:ab-400:2026-12-16",
+      title: "Study guide changes for Exam AB-400",
+      link: "/certs/aibusiness/ab-400/",
+      pubDate: DAY("2026-12-16"),
+      description: "Microsoft added 3 tasks to the study guide.",
+      category: "Study guides",
+    },
+  ]);
+});
+
+test("guideChangeEvents: the entry of a change links the exam page, not the course or lab page of the exam", () => {
+  const changeLog = () => [
+    {
+      kind: "changed",
+      date: "2026-12-16",
+      summary: "Microsoft removed 1 task from the study guide.",
+    },
+  ];
+  const links = (options) =>
+    guideChangeEvents({ changeLog, now: NOW, ...options })
+      .map((event) => event.link)
+      .sort();
+  assert.deepEqual(links({ docsIds: [...DOCS] }), [
     "/certs/aibusiness/ab-400/",
     "/certs/azure/az-401/",
     "/certs/azure/az-800/",
     "/certs/dynamics/mb-330/",
     "/certs/github/gh-700/",
   ]);
+  // a retired exam: its archived page, also for the notices that link the change page
+  assert.deepEqual(links({ docsIds: [], archiveIds: [...ARCHIVE] }), [
+    "/certs/archive/azure/az-800/",
+    "/certs/archive/microsoft365/ms-102/",
+  ]);
+  const announced = {
+    kind: "announced",
+    date: "2027-01-11",
+    seen: "2026-12-16",
+    summary: "One skill was added.",
+  };
+  assert.deepEqual(
+    ["docsIds", "archiveIds"].map(
+      (ids) =>
+        guideChangeEvents({
+          changeLog: () => [announced],
+          [ids]: ["azure/az-800"],
+          now: NOW,
+        })[0].link,
+    ),
+    ["/certs/changelog/az-800/", "/certs/archive/azure/az-800/"],
+  );
 });
 
 test("guideChangeEvents: a change whose day Microsoft moved says so, and one it took back gets a notice of its own", () => {
-  const now = new Date("2027-01-06T12:00:00Z");
-  const states = {
-    "AB-730": {
-      state: {
-        kind: "upcoming",
-        effective: "2027-02-15",
-        dateNote:
-          "Microsoft first announced this change for January 11, 2027 and then moved it to February 15, 2027.",
-        summary: "Microsoft reworded a few tasks.",
-      },
-      firstSeen: "2027-01-05",
-    },
-    "DP-750": {
-      state: null,
-      withdrawn: { asOf: "2027-01-14", seen: "2027-01-04" },
-    },
-    // seen only tomorrow (a history ahead of the clock): nothing to say yet
-    "DP-800": {
-      state: null,
-      withdrawn: { asOf: "2027-01-14", seen: "2027-01-07" },
-    },
-  };
   const events = guideChangeEvents({
-    guideChange: (code) => states[code],
+    changeLog: logOf({
+      "AB-730": [
+        {
+          kind: "announced",
+          date: "2027-02-15",
+          seen: "2027-01-05",
+          dateNote:
+            "Microsoft first announced this change for January 11, 2027 and then moved it to February 15, 2027.",
+          summary: "Microsoft reworded a few tasks.",
+        },
+      ],
+      "DP-750": [{ kind: "withdrawn", date: "2027-01-14", seen: "2027-01-04" }],
+      // seen only tomorrow (a history ahead of the clock): nothing to say yet
+      "DP-800": [{ kind: "withdrawn", date: "2027-01-14", seen: "2027-01-07" }],
+    }),
     docsIds: ["aibusiness/ab-730", "azure/dp-750", "azure/dp-800"],
-    now,
+    now: new Date("2027-01-06T12:00:00Z"),
   });
   assert.deepEqual(
     events.map((e) => [
@@ -333,6 +481,7 @@ test("guideChangeEvents: a change whose day Microsoft moved says so, and one it 
       e.title,
       e.pubDate.toISOString().slice(0, 10),
       e.description,
+      e.link,
     ]),
     [
       [
@@ -340,64 +489,61 @@ test("guideChangeEvents: a change whose day Microsoft moved says so, and one it 
         "Exam AB-730 study guide changes on February 15, 2027",
         "2027-01-05",
         "Microsoft first announced this change for January 11, 2027 and then moved it to February 15, 2027. Microsoft reworded a few tasks.",
+        "/certs/changelog/ab-730/",
       ],
       [
         "urn:msfthub:event:guide-withdrawn:dp-750:2027-01-14",
         "Exam DP-750 study guide does not change on January 14, 2027",
         "2027-01-04",
         "Microsoft took the announced version back before it took effect. The skills measured are the same as before the announcement.",
+        "/certs/changelog/dp-750/",
       ],
     ],
   );
-  assert.equal(events[1].link, "/certs/changelog/dp-750/");
 });
 
 test("guideChangeEvents: a guide that names only the month is announced for the month, and dated its 1st once it counts", () => {
-  const states = (kind) => ({
-    state: { kind, effective: "2027-03", summary: "One skill was added." },
-    firstSeen: "2026-12-20",
+  const events = guideChangeEvents({
+    changeLog: () => [
+      {
+        kind: "announced",
+        date: "2027-03",
+        seen: "2026-12-20",
+        summary: "One skill was added.",
+      },
+      { kind: "changed", date: "2027-03", summary: "One skill was added." },
+    ],
+    docsIds: ["github/gh-100"],
+    now: new Date("2027-03-05T12:00:00Z"),
   });
-  const events = (kind, now) =>
-    guideChangeEvents({
-      guideChange: () => states(kind),
-      docsIds: ["github/gh-100"],
-      now: new Date(now),
-    }).map((e) => [e.guid, e.title, e.pubDate.toISOString().slice(0, 10)]);
-  assert.deepEqual(events("upcoming", "2026-12-26T12:00:00Z"), [
+  assert.deepEqual(
+    events.map((e) => [e.guid, e.title, e.pubDate.toISOString().slice(0, 10)]),
     [
-      "urn:msfthub:event:guide-preview:gh-100:2027-03",
-      "Exam GH-100 study guide changes in March 2027",
-      "2026-12-20",
+      [
+        "urn:msfthub:event:guide-preview:gh-100:2027-03",
+        "Exam GH-100 study guide changes in March 2027",
+        "2026-12-20",
+      ],
+      [
+        "urn:msfthub:event:guide-change:gh-100:2027-03",
+        "Study guide changes for Exam GH-100",
+        "2027-03-01",
+      ],
     ],
-  ]);
-  assert.deepEqual(events("recent", "2027-03-05T12:00:00Z"), [
-    [
-      "urn:msfthub:event:guide-change:gh-100:2027-03",
-      "Study guide changes for Exam GH-100",
-      "2027-03-01",
-    ],
-  ]);
+  );
 });
 
-test("guideChangeEvents: an upcoming change, a summary-less state and non-exam ids are skipped", () => {
+test("guideChangeEvents: a change without a summary, one dated ahead, and pages that are no exam are skipped", () => {
   const events = guideChangeEvents({
-    guideChange: (code) => {
-      if (code === "AB-400")
-        return {
-          state: {
-            kind: "upcoming",
-            days: 4,
-            effective: "2026-12-25",
-            summary: "Future.",
-          },
-        };
-      if (code === "GH-700")
-        return {
-          state: { kind: "recent", effective: "2026-12-01", summary: "" },
-        };
-      return null;
-    },
-    docsIds: [...DOCS, "vouchers/datadays", "prepare/role-based"],
+    changeLog: logOf({
+      "AB-400": [
+        { kind: "changed", date: "2026-12-25", summary: "Future." },
+        { kind: "announced", date: "2026-12-25", seen: "2026-12-22" },
+      ],
+      "GH-700": [{ kind: "changed", date: "2026-12-01", summary: "" }],
+      DATADAYS: [{ kind: "changed", date: "2026-12-01", summary: "No exam." }],
+    }),
+    docsIds: [...DOCS, "prepare/role-based"],
     now: NOW,
   });
   assert.equal(events.length, 0);
@@ -536,6 +682,120 @@ test("voucherEvents: the last day of an offer and the start day of an upcoming o
   assert.equal(
     events.find((event) => event.guid.includes("starting-today")).title,
     "Voucher: Starting today", // the start day itself is live, so not upcoming
+  );
+});
+
+/** A voucher page with a real `lastUpdated`, as the collection gives it. */
+const voucher = (slug, updated, data = {}) => ({
+  id: `vouchers/${slug}`,
+  data: {
+    title: `The ${slug} offer`,
+    description: "50% off.",
+    voucherCategory: "50%",
+    ...(updated ? { lastUpdated: DAY(updated) } : {}),
+    ...data,
+  },
+});
+
+test("an offer that is over stays on the News page and says so, wherever its page is", () => {
+  const recorded = [
+    { id: "live", date: "2026-10-01", title: "The live offer" }, // its page has a newer day
+    { id: "undated", date: "2026-10-02", title: "The undated offer" }, // its day was taken off
+    { id: "over", date: "2026-10-03", title: "The over offer" },
+    { id: "paused", date: "2026-10-04", title: "The paused offer" },
+    { id: "archived", date: "2026-10-05", title: "The archived offer" },
+    { id: "deleted", date: "2026-10-06", title: "The deleted offer" },
+    // the round before of an offer that is live again
+    { id: "round", date: "2026-08-01", title: "The round offer", ended: true },
+  ];
+  const pages = [
+    voucher("live", "2026-12-01"),
+    voucher("undated"),
+    voucher("over", "2026-10-03", { voucherEnds: DAY("2026-12-19") }),
+    voucher("paused", "2026-10-04", { voucherCategory: undefined }),
+    voucher("round", "2026-12-10"),
+  ];
+  const events = voucherEvents(pages, NOW, {
+    recorded,
+    archiveIds: ["vouchers/archived"],
+  });
+  assert.deepEqual(
+    events
+      .map(({ guid, title, link, description }) => [
+        guid.split("voucher:")[1],
+        title,
+        link,
+        description,
+      ])
+      .sort(),
+    [
+      [
+        "archived:2026-10-05",
+        "Voucher: The archived offer (ended)",
+        "/certs/archive/vouchers/archived/",
+        "This offer has ended.",
+      ],
+      [
+        "deleted:2026-10-06",
+        "Voucher: The deleted offer (ended)",
+        "/certs/vouchers/",
+        "This offer has ended.",
+      ],
+      [
+        "live:2026-12-01",
+        "Voucher: The live offer",
+        "/certs/vouchers/live/",
+        "50% off.",
+      ],
+      [
+        "over:2026-10-03",
+        "Voucher: The over offer (ended)",
+        "/certs/vouchers/over/",
+        "This offer has ended.",
+      ],
+      [
+        "paused:2026-10-04",
+        "Voucher: The paused offer (ended)",
+        "/certs/vouchers/paused/",
+        "This offer has ended.",
+      ],
+      [
+        "round:2026-08-01",
+        "Voucher: The round offer (ended)",
+        "/certs/vouchers/round/",
+        "This offer has ended.",
+      ],
+      [
+        "round:2026-12-10",
+        "Voucher: The round offer",
+        "/certs/vouchers/round/",
+        "50% off.",
+      ],
+    ],
+  );
+  // what the publisher keeps: the live offers of today, and the ones that are over marked for good
+  const kept = recordOffers(recorded, pages, NOW);
+  assert.deepEqual(
+    kept.map(({ id, date, ended }) => [id, date, ended]),
+    [
+      ["round", "2026-12-10", undefined],
+      ["live", "2026-12-01", undefined],
+      ["deleted", "2026-10-06", true],
+      ["archived", "2026-10-05", true],
+      ["paused", "2026-10-04", true],
+      ["over", "2026-10-03", true],
+      ["round", "2026-08-01", true],
+    ],
+  );
+  assert.deepEqual(recordOffers(kept, pages, NOW), kept, "nothing new to keep");
+  // an offer that has not started is not kept until its first day
+  const soon = voucher("soon", "2026-12-20", {
+    voucherStarts: DAY("2027-01-05"),
+  });
+  assert.deepEqual(recordOffers([], [soon], NOW), []);
+  assert.deepEqual(
+    recordOffers([], [soon], new Date("2027-01-05T08:00:00Z")).map((o) => o.id),
+    ["soon"],
   );
 });
 
@@ -797,6 +1057,70 @@ test("publicationDigestEvents: future, invalid and addition-less digests are ski
   assert.equal(events.length, 1);
   assert.equal(events[0].additions.length, 1);
   assert.equal(events[0].additions[0].title, "Kept");
+});
+
+test("publicationDigestEvents: an older digest shows the summary that is left of it", () => {
+  const [event, ...more] = publicationDigestEvents(
+    [
+      {
+        date: "2026-09-06",
+        summary: "21 new resources on the hub, by exam: AZ-104 (21).",
+      },
+      { date: "2026-08-30" },
+    ],
+    NOW,
+  );
+  assert.deepEqual(more, []);
+  assert.equal(event.title, "New resources: September 6, 2026");
+  assert.equal(event.link, "/news/");
+  assert.equal(
+    event.description,
+    "21 new resources on the hub, by exam: AZ-104 (21).",
+  );
+  assert.deepEqual(event.additions, []);
+});
+
+test("credentialEvents: a new practice assessment links our exam page, another internal link is refused", () => {
+  const notice = {
+    id: "assessment:AB-210",
+    date: "2026-10-23",
+    title: "Exam AB-210: the free practice assessment is available",
+    url: "/certs/aibusiness/ab-210/",
+    category: "Resources",
+  };
+  const [event] = credentialEvents([notice], NOW);
+  assert.equal(event.link, "/certs/aibusiness/ab-210/");
+  assert.equal(event.category, "Resources");
+  assert.equal(
+    event.description,
+    "Microsoft has published the free practice assessment for Exam AB-210. The Tests tab of the exam page links it.",
+  );
+  assert.deepEqual(
+    credentialEvents([{ ...notice, id: "course:AB-210:x" }], NOW),
+    [],
+  );
+});
+
+test("buildRssXml: a feed holds the newest entries only", () => {
+  const items = Array.from({ length: FEED_ITEMS + 5 }, (_, i) => ({
+    guid: `urn:msfthub:event:x:${i}`,
+    title: `Entry ${i}`,
+    description: "d",
+    link: "/news/",
+    pubDate: DAY("2026-12-01"),
+    category: "Exams",
+  }));
+  const xml = buildRssXml({
+    siteUrl: "https://msfthub.com",
+    selfHref: "/rss.xml",
+    items,
+    lastBuildDate: DAY("2026-12-01"),
+    title: "t",
+    description: "d",
+  });
+  assert.equal(xml.match(/<item>/g).length, FEED_ITEMS);
+  assert.match(xml, /<title>Entry 0<\/title>/);
+  assert.doesNotMatch(xml, new RegExp(`<title>Entry ${FEED_ITEMS}</title>`));
 });
 
 test("publicationArticleEvents: external title and URL, credited publisher", () => {

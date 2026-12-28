@@ -13,13 +13,17 @@ import {
 } from "../../src/utils/rss-updates.mjs";
 
 const day = "2026-12-21";
-const exams = new Set(["AZ-104"]);
+const exams = new Set(["AZ-104", "AB-210", "MB-500"]);
 const baseline = {
   day,
   skills: { active: [], new: [], retiring: [] },
   courses: { courses: [] },
-  content: { courses: [], practiceAssessments: [] },
+  content: {
+    courses: [],
+    practiceAssessments: [{ code: "AZ-104", state: "unknown" }],
+  },
   retirements: { exams: [] },
+  assessmentCards: new Set(),
 };
 
 test("official video imports are restricted and repeated artifacts collapse", () => {
@@ -71,12 +75,9 @@ test("only changes with evidence generate notices, dated when reported", () => {
     name: "Test skill",
     url: "https://learn.microsoft.com/credentials/applied-skills/test/",
   });
-  after.content.practiceAssessments.push({
-    code,
-    state: "link",
-    assessmentId: "42",
-    url: "https://learn.microsoft.com/credentials/certifications/exams/az-104/practice/assessment?assessmentId=42",
-  });
+  // the record goes once the exam page links the assessment
+  after.content.practiceAssessments = [];
+  after.assessmentCards = new Set([code]);
   after.retirements.exams.push({
     area: "azure",
     code,
@@ -92,7 +93,7 @@ test("only changes with evidence generate notices, dated when reported", () => {
   );
   assert.equal(credentialEvents(notices, new Date("2026-12-20")).length, 0);
   after.content.courses[0].availableOn = "2027-06-01";
-  after.content.practiceAssessments[0].state = "unknown";
+  after.assessmentCards = new Set();
   after.skills.new[0].retirementDate = "2027-01-01";
   const changes = discoveries(baseline, after, day, exams);
   assert.equal(changes.length, 2);
@@ -102,18 +103,99 @@ test("only changes with evidence generate notices, dated when reported", () => {
   );
 });
 
+test("a practice assessment is announced when our exam page links it, wherever Microsoft has it", () => {
+  const before = structuredClone(baseline);
+  // Learn's exam page has linked it for a while (state "link"), or it is on AI Skills Navigator
+  before.content.practiceAssessments = [
+    { code: "AB-210", state: "link", assessmentId: "7", url: "https://x/" },
+    { code: "AZ-104", state: "unknown" },
+    { code: "AZ-999", state: "unknown" }, // no exam page of ours
+  ];
+  const found = (cards, from = before) =>
+    discoveries(
+      from,
+      { ...structuredClone(before), assessmentCards: new Set(cards) },
+      day,
+      exams,
+    );
+  assert.deepEqual(found([]), [], "nobody has checked it yet");
+  assert.deepEqual(found(["AB-210", "AZ-999"]), [
+    {
+      id: "assessment:AB-210",
+      date: day,
+      title: "Exam AB-210: the free practice assessment is available",
+      url: "/certs/aibusiness/ab-210/",
+      category: "Resources",
+    },
+  ]);
+  // the page had the card at the last comparison, or the exam was not waiting for one: a page
+  // added for an older exam (MB-500) comes with an assessment that has long existed
+  const known = { ...before, assessmentCards: new Set(["AB-210"]) };
+  assert.deepEqual(found(["AB-210"], known), []);
+  assert.deepEqual(found(["MB-500"]), []);
+});
+
+test("only a course that Microsoft has just added is new, not one the hub begins to follow", () => {
+  const course = {
+    key: "mb-500t00",
+    code: "MB-500",
+    title: "Develop Finance and Operations Apps with Dynamics 365",
+    url: "/training/courses/mb-500t00",
+    kind: "exam",
+    state: "active",
+    firstSeen: "2026-10-21",
+  };
+  const snapshot = (courses, content) => ({
+    ...structuredClone(baseline),
+    courses: { courses },
+    content: { courses: content, practiceAssessments: [] },
+  });
+  const added = (before, after) =>
+    discoveries(before, after, day, exams).map(({ title }) => title);
+  const now = snapshot([course], [{ code: "MB-500" }]);
+  const title = [`MB-500 course available: ${course.title}`];
+  assert.deepEqual(added(snapshot([], []), now), title, "not in the catalog");
+  assert.deepEqual(added(now, now), []);
+  // In the catalog for months, as the course of an exam without a page; and the two
+  // trackers see the new page on different days, with a comparison in between.
+  const before = [{ ...course, state: "no-page" }, course];
+  for (const old of before)
+    assert.deepEqual(added(snapshot([old], []), now), [], old.state);
+  // the same for a course that is itself new: it is news on the day both know it
+  const fresh = { firstSeen: "2026-12-14" };
+  const both = snapshot([{ ...course, ...fresh }], [{ code: "MB-500" }]);
+  for (const old of before)
+    assert.deepEqual(
+      added(snapshot([{ ...old, ...fresh }], []), both),
+      title,
+      old.state,
+    );
+  // announced for a day that has come since the last comparison (the day before was the last one)
+  const announced = (availableOn) =>
+    snapshot([course], [{ code: "MB-500", availableOn }]);
+  assert.deepEqual(
+    added({ ...announced("2026-12-21"), day: "2026-12-20" }, now),
+    title,
+  );
+  assert.deepEqual(
+    added({ ...announced("2026-12-18"), day: "2026-12-20" }, now),
+    [],
+    "it had opened before",
+  );
+});
+
 test("upcoming guide uses the actual discovery day", () => {
   const events = guideChangeEvents({
     docsIds: ["azure/az-104"],
     now: new Date(day),
-    guideChange: () => ({
-      firstSeen: day,
-      state: {
-        kind: "upcoming",
-        effective: "2027-01-05",
+    changeLog: () => [
+      {
+        kind: "announced",
+        date: "2027-01-05",
+        seen: day,
         summary: "Objectives changed.",
       },
-    }),
+    ],
   });
   assert.equal(events[0].pubDate.toISOString().slice(0, 10), day);
   assert.match(events[0].title, /January 5, 2027/);

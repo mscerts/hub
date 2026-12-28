@@ -3,6 +3,7 @@
 // docs/study-guide-changes.md.
 import {
   firstDayOf,
+  GUIDE_CHANGE_RECENT_DAYS,
   guideChangeWhen,
   isEarlier,
   isMonth,
@@ -400,12 +401,16 @@ export function announcedSentence(announced, to) {
  * - `change.regressed`: the current version is a step back that nothing newer has followed yet (`stepBackFrom`).
  *   It has no banner: it looks like a mistake on the page, and nobody is told that the exam changed.
  * A version that was replaced before its day (`neverCounted`) or that the page showed by mistake (`detours`) is
- * never the current or the previous one.
+ * never the current or the previous one. `mistakes` is passed for the first part of a longer history (`changeLog`),
+ * whose later versions tell what was a mistake.
  */
-export function versionState(history, now = new Date()) {
+export function versionState(
+  history,
+  now = new Date(),
+  mistakes = detours(history.versions),
+) {
   const today = now.toISOString().slice(0, 10);
   const versions = history.versions;
-  const mistakes = detours(versions);
   const future = (v) => v.asOf !== null && v.asOf > today;
   /** The newest version before `end` that counted on some day until today; -1 when there is none. */
   const newestThatCounted = (end) => {
@@ -519,4 +524,62 @@ export function versionState(history, now = new Date()) {
         }
       : null;
   return { ...result, diff, kind, change, banner };
+}
+
+/**
+ * Every change of a guide that the News page tells, oldest first, worked out from the recorded versions, so that
+ * nothing has to be stored and a version that turns out to be a mistake on Microsoft's page goes away by itself:
+ * - `{ kind: "announced", date, seen, summary, dateNote? }`: we saw on the day `seen` that the skills change on a
+ *   later day, `date`; the entry stays when that day has come;
+ * - `{ kind: "changed", date, summary }`: the skills changed on that day (the `effective` date of the banner);
+ * - `{ kind: "withdrawn", date, seen }`: Microsoft announced a change for `date` and took it back before that day;
+ *   the skills stayed the same.
+ * Each version is judged by the state of the history up to it. A version the page showed by mistake, one that was
+ * replaced before its day, a step back that nothing newer followed yet and the same version again say nothing.
+ * Neither does a change that was no news any more when the hub first recorded the guide, and that we only know from
+ * a version of the Internet Archive.
+ */
+export function changeLog(history, now = new Date()) {
+  const { versions } = history;
+  const mistakes = detours(versions);
+  return versions.flatMap((version, index) => {
+    if (mistakes.has(index) || neverCounted(versions, index, mistakes))
+      return [];
+    const seen = version.firstSeen;
+    const upTo = { ...history, versions: versions.slice(0, index + 1) };
+    const entryOn = (day) => {
+      const st = versionState(upTo, day, mistakes);
+      if (st.pair?.to !== version) return null;
+      if (st.kind === "none")
+        return st.announced?.change === "withdrawn"
+          ? { kind: "withdrawn", date: st.announced.asOf, seen }
+          : null;
+      const { effective, regressed } = st.change;
+      const again = firstRecorded(versions, version) !== version;
+      if (!effective || regressed || again) return null;
+      const { date } = effective;
+      if (
+        st.pair.from.archived &&
+        daysBetween(firstDayOf(date), seen) > GUIDE_CHANGE_RECENT_DAYS
+      )
+        return null;
+      const summary = summarise(st.diff, st.kind);
+      if (st.upcoming !== version) return { kind: "changed", date, summary };
+      const dateNote =
+        st.announced && announcedSentence(st.announced, version);
+      return {
+        kind: "announced",
+        date,
+        seen,
+        summary,
+        ...(dateNote ? { dateNote } : {}),
+      };
+    };
+    const ahead = version.asOf !== null && version.asOf > seen;
+    const announced = ahead ? entryOn(new Date(`${seen}T00:00:00Z`)) : null;
+    const today = entryOn(now);
+    return [announced, today?.kind === "announced" ? null : today].filter(
+      Boolean,
+    );
+  });
 }

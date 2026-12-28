@@ -9,7 +9,7 @@ import {
   changedTo,
   courseView,
 } from "./guide-changes/notice.mjs";
-import { versionState } from "./guide-changes/state.mjs";
+import { changeLog, versionState } from "./guide-changes/state.mjs";
 import { GUIDE_CHANGE_RECENT_DAYS } from "./guide-change-date.mjs";
 import { changePath, examCodeOfEntry } from "./guide-changes/codes.mjs";
 import {
@@ -86,20 +86,13 @@ export function guideChangeFor(code, now = new Date()) {
     state,
     courseHref,
     courseLabel,
-    firstSeen: versions.upcoming?.firstSeen,
-    withdrawn: withdrawnChange(versions),
   };
 }
 
-/**
- * The announced change Microsoft took back before its day came, `{ asOf, seen }` (the day it was announced for and
- * the day we saw that it was gone), while the skills measured are the ones of before; else undefined. The News page
- * says so, because it had announced the change.
- */
-function withdrawnChange({ announced, kind, pair }) {
-  return kind === "none" && announced?.change === "withdrawn"
-    ? { asOf: announced.asOf, seen: pair.to.firstSeen }
-    : undefined;
+/** Every change of an exam's study guide for the News page (`changeLog` in state.mjs); empty without a history. */
+export function guideChangeLog(code, now = new Date()) {
+  const history = studyGuideHistory(code);
+  return history ? changeLog(history, now) : [];
 }
 
 /**

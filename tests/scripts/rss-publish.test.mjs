@@ -14,6 +14,7 @@ import {
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, describe, test } from "node:test";
+import { digestSunday, MAX_DIGESTS } from "../../scripts/rss-publish.mjs";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const SCRIPT = join(ROOT, "scripts", "rss-publish.mjs");
@@ -28,6 +29,7 @@ const SUNDAY_MS = Date.UTC(2027, 1, 7); // 2027-02-07, a Sunday
 const dayStr = (offset) =>
   new Date(SUNDAY_MS + offset * DAY_MS).toISOString().slice(0, 10);
 const SUNDAY = dayStr(0);
+const MONDAY = dayStr(1);
 const WEDNESDAY = dayStr(3);
 const SATURDAY = dayStr(-1);
 const FAR_AHEAD = dayStr(10); // after WEDNESDAY: never published
@@ -203,14 +205,42 @@ describe("the tracker and the Sunday digest", () => {
     assert.match(result.summary, /already recorded/);
   });
 
-  test("a non-Sunday day computes no digest and moves no baseline", () => {
+  test("a run that starts after midnight writes Sunday's digest on Monday, once", () => {
+    const f = fixture({ cards: 1 });
+    const late = run(f.repo, { TODAY: MONDAY });
+    assert.equal(late.status, 0, late.stderr);
+    const [digest, ...more] = readTracker(f.publications).digests;
+    assert.deepEqual(more, []);
+    assert.equal(digest.date, MONDAY, "dated the day it was published");
+    assert.equal(readTracker(f.publications).resourceSha, f.next);
+
+    // Sunday's own run had written it: the resources of Monday wait for the next Sunday
+    const g = fixture({ cards: 1 });
+    run(g.repo, { TODAY: SUNDAY });
+    writeFileSync(
+      join(g.repo, "src", "content", "docs", "azure", "AZ-800.mdx"),
+      PAGE(CARD("Monday", "https://example.org/monday")),
+    );
+    sh(g.repo, ["commit", "-qam", "monday"]);
+    const first = readFileSync(g.publications, "utf8");
+    const again = run(g.repo, { TODAY: MONDAY });
+    assert.equal(again.outputs.published, "false");
+    assert.equal(readFileSync(g.publications, "utf8"), first);
+
+    assert.deepEqual(
+      [-1, 0, 1, 2, 6, 7].map((offset) => digestSunday(dayStr(offset))),
+      [null, SUNDAY, SUNDAY, null, null, dayStr(7)],
+    );
+  });
+
+  test("a day in the middle of the week computes no digest and moves no baseline", () => {
     const f = fixture({ cards: 1 });
     const result = run(f.repo, { TODAY: WEDNESDAY });
     assert.equal(result.status, 0, result.stderr);
     const tracker = readTracker(f.publications);
     assert.deepEqual(tracker.digests, []);
     assert.equal(tracker.resourceSha, f.base);
-    assert.match(result.summary, /not a Sunday/);
+    assert.match(result.summary, /neither a Sunday nor the day after/);
   });
 
   test("a Sunday without additions (from equals HEAD) writes nothing", () => {
@@ -226,16 +256,11 @@ describe("the tracker and the Sunday digest", () => {
     assert.match(result.summary, /no new external resources/);
   });
 
-  test("only the last twelve digests are kept", () => {
+  test("every digest is kept, the list of its resources for the last twelve", () => {
     const f = fixture({ cards: 1 });
     run(f.repo, { TODAY: SUNDAY }); // the first digest, of the first Sunday
     // Thirteen more Sundays, each with its own new commit and addition.
-    const sundays = [];
-    for (let i = 0; i < 13; i += 1) {
-      sundays.push(
-        new Date(Date.UTC(2027, 0, 10 + i * 7)).toISOString().slice(0, 10),
-      );
-    }
+    const sundays = Array.from({ length: 13 }, (_, i) => dayStr(7 * (i + 1)));
     for (const [i, day] of sundays.entries()) {
       writeFileSync(
         join(f.repo, "src", "content", "docs", "azure", "AZ-800.mdx"),
@@ -247,11 +272,17 @@ describe("the tracker and the Sunday digest", () => {
       assert.equal(result.status, 0, result.stderr);
     }
     const tracker = readTracker(f.publications);
-    // Fourteen digests were recorded; only the last twelve are kept, so the
-    // first Sunday's digest is gone.
-    assert.equal(tracker.digests.length, 12);
+    // Fourteen digests were recorded; the first two have only their summary left.
+    assert.equal(tracker.digests.length, 14);
     assert.equal(tracker.digests[0].date, sundays[12]);
-    assert.ok(!tracker.digests.some((digest) => digest.date === SUNDAY));
+    assert.deepEqual(
+      tracker.digests.map((digest) => Boolean(digest.additions)),
+      Array.from({ length: 14 }, (_, i) => i < MAX_DIGESTS),
+    );
+    assert.deepEqual(tracker.digests[13], {
+      date: SUNDAY,
+      summary: "New resources on the hub. AZ-800: Resource 1",
+    });
     assert.deepEqual(tracker.digests[0].additions, [
       {
         url: "https://example.org/extra-12",
@@ -489,12 +520,12 @@ describe("the Skills Hub articles", () => {
     }
   });
 
-  test("the articles are deduped by id, newest first, and capped at 30", () => {
+  test("the articles are deduped by id, newest first, and none is dropped later", () => {
     const f = fixture();
     channelFixture(f.repo, [
       {
         ...CRAM,
-        // Newer than every mock post, so the video leads the capped list.
+        // Newer than every mock post, so the video leads the list.
         published: `${dayStr(2)}T08:00:00.000Z`,
       },
     ]);
@@ -514,8 +545,8 @@ describe("the Skills Hub articles", () => {
     const result = run(f.repo, { TODAY: WEDNESDAY });
     assert.equal(result.status, 0, result.stderr);
     const { articles } = readTracker(f.publications);
-    assert.equal(articles.length, 30);
-    assert.equal(new Set(articles.map((article) => article.id)).size, 30);
+    assert.equal(articles.length, 36);
+    assert.equal(new Set(articles.map((article) => article.id)).size, 36);
     // The newest item is the video, then the hub posts, newest first.
     assert.equal(articles[0].id, CRAM.id);
     assert.equal(articles[0].category, "Videos");
@@ -527,6 +558,29 @@ describe("the Skills Hub articles", () => {
             articles[i - 1].id < articles[i].id),
       );
     }
+
+    // The two trackers no longer list the older ones (a video of another
+    // official channel is in neither): what was published stays. A post that
+    // they still list, but not as relevant any more, goes.
+    const tracker = readTracker(f.publications);
+    const official = {
+      id: "abcdefghijk",
+      date: dayStr(-20),
+      title: "Exam prep for AZ-104",
+      url: "https://www.youtube.com/watch?v=abcdefghijk",
+      publisher: "Microsoft Learn",
+      category: "Videos",
+    };
+    tracker.articles.push(official);
+    writeFileSync(f.publications, `${JSON.stringify(tracker, null, 2)}\n`);
+    channelFixture(f.repo, []);
+    postsFixture(f.repo, [posts[0], { ...posts[1], matched: false }]);
+    const later = run(f.repo, { TODAY: WEDNESDAY });
+    assert.equal(later.status, 0, later.stderr);
+    const kept = readTracker(f.publications).articles.map(({ id }) => id);
+    assert.equal(kept.length, 36);
+    assert.ok(kept.includes(CRAM.id) && kept.includes(official.id));
+    assert.ok(kept.includes(posts[34].id) && !kept.includes(posts[1].id));
   });
 
   test("an unchanged article list writes nothing", () => {
@@ -655,7 +709,7 @@ describe("the John Savill videos", () => {
     assert.match(result.summary, /1 dated after today/);
   });
 
-  test("a duplicate video entry is deduped by id before the cap", () => {
+  test("a duplicate video entry is deduped by id", () => {
     const f = fixture();
     postsFixture(f.repo, []);
     channelFixture(f.repo, [
@@ -718,6 +772,213 @@ describe("the John Savill videos", () => {
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /no channels object/);
     assert.equal(readFileSync(f.publications, "utf8"), first);
+  });
+});
+
+describe("what a badge or a voucher page no longer says", () => {
+  /** The badge file and its two trackers in a scratch repo. */
+  function statusFixture(repo, statuses, { beta = [], retiring = [] } = {}) {
+    const data = join(repo, "src/data_files");
+    writeFileSync(
+      join(data, "exam-status.mjs"),
+      `export const examStatuses = ${JSON.stringify(statuses)};\n`,
+    );
+    writeFileSync(
+      join(data, "beta-exams.json"),
+      JSON.stringify({ exams: beta }),
+    );
+    writeFileSync(
+      join(data, "retiring-exams.json"),
+      JSON.stringify({ exams: retiring }),
+    );
+  }
+  const offer = (repo, slug, lines) => {
+    mkdirSync(join(repo, "src/content/docs/vouchers"), { recursive: true });
+    writeFileSync(
+      join(repo, "src/content/docs/vouchers", `${slug}.mdx`),
+      `---\ntitle: The ${slug} offer\n${lines.join("\n")}\n---\n\nText.\n`,
+    );
+  };
+
+  test("launches, betas and retirements are recorded while the badge says so", () => {
+    const f = fixture();
+    statusFixture(
+      f.repo,
+      {
+        azure: { "AZ-401": { text: "BETA" }, "AZ-800": { text: "RETIRING" } },
+        github: { "GH-600": { text: "NEW", since: "2026-09-24" } },
+      },
+      {
+        beta: [{ code: "AZ-401", betaStart: "2026-10-14" }],
+        retiring: [{ code: "AZ-800", retirementDate: SUNDAY }],
+      },
+    );
+    const first = run(f.repo, { TODAY: SUNDAY });
+    assert.equal(first.status, 0, first.stderr);
+    assert.equal(first.outputs.published, "true");
+    const beta = { type: "beta-exam", code: "AZ-401", date: "2026-10-14" };
+    const launch = { type: "new-exam", code: "GH-600", date: "2026-09-24" };
+    assert.deepEqual(readTracker(f.publications).exams, [beta, launch]);
+
+    // the beta is over, the other badge has expired and gone, and one exam has retired
+    statusFixture(
+      f.repo,
+      {
+        azure: {
+          "AZ-401": { text: "NEW", since: SUNDAY },
+          "AZ-800": { text: "RETIRED" },
+        },
+      },
+      { retiring: [{ code: "AZ-800", retirementDate: SUNDAY }] },
+    );
+    const later = run(f.repo, { TODAY: WEDNESDAY });
+    assert.equal(later.status, 0, later.stderr);
+    assert.deepEqual(readTracker(f.publications).exams, [
+      { type: "new-exam", code: "AZ-401", date: SUNDAY },
+      { type: "retired-exam", code: "AZ-800", date: SUNDAY },
+      beta,
+      launch,
+    ]);
+    const again = run(f.repo, { TODAY: WEDNESDAY });
+    assert.equal(again.outputs.published, "false", "nothing new, no commit");
+  });
+
+  test("offers are recorded with their day, and marked when they are over", () => {
+    const f = fixture();
+    offer(f.repo, "round", [
+      'voucherCategory: "100%"',
+      `lastUpdated: ${dayStr(-10)}`,
+      `voucherEnds: ${SUNDAY}`,
+    ]);
+    offer(f.repo, "standing", ['voucherCategory: "50%"']);
+    offer(f.repo, "paused", [`lastUpdated: ${dayStr(-10)}`]);
+    offer(f.repo, "soon", [
+      'voucherCategory: "50%"',
+      `lastUpdated: ${dayStr(-10)}`,
+      `voucherStarts: ${WEDNESDAY}`,
+    ]);
+    assert.equal(run(f.repo, { TODAY: SUNDAY }).status, 0);
+    const round = {
+      id: "round",
+      date: dayStr(-10),
+      title: "The round offer",
+    };
+    assert.deepEqual(readTracker(f.publications).offers, [round]);
+
+    const soon = { id: "soon", date: dayStr(-10), title: "The soon offer" };
+    assert.equal(run(f.repo, { TODAY: WEDNESDAY }).status, 0);
+    assert.deepEqual(readTracker(f.publications).offers, [
+      { ...round, ended: true },
+      soon,
+    ]);
+
+    // the page of the round is deleted, and a new round comes under the same name
+    rmSync(join(f.repo, "src/content/docs/vouchers/round.mdx"));
+    assert.equal(run(f.repo, { TODAY: WEDNESDAY }).outputs.published, "false");
+    offer(f.repo, "round", [
+      'voucherCategory: "100%"',
+      `lastUpdated: ${WEDNESDAY}`,
+    ]);
+    assert.equal(run(f.repo, { TODAY: WEDNESDAY }).status, 0);
+    assert.deepEqual(readTracker(f.publications).offers, [
+      { ...round, date: WEDNESDAY },
+      { ...round, ended: true },
+      soon,
+    ]);
+  });
+});
+
+describe("the credential notices", () => {
+  /** A scratch repo with the Learn trackers and the page of AB-210 committed; its news baseline is that commit. */
+  function newsFixture() {
+    const f = fixture();
+    const write = (name, data) =>
+      writeFileSync(
+        join(f.repo, "src/data_files", `${name}.json`),
+        JSON.stringify(data),
+      );
+    write("applied-skills-cache", { active: [], new: [], retiring: [] });
+    write("learn-courses", { courses: [] });
+    write("retiring-exams", { exams: [] });
+    write("learn-content-watch", {
+      courses: [],
+      practiceAssessments: [{ code: "AB-210", state: "unknown" }],
+    });
+    mkdirSync(join(f.repo, "src/content/docs/aibusiness"));
+    /** Commit the page of AB-210 with the given cards; the commit's sha. */
+    const page = (...cards) => {
+      writeFileSync(
+        join(f.repo, "src/content/docs/aibusiness/AB-210.mdx"),
+        PAGE(...cards),
+      );
+      sh(f.repo, ["add", "src/content", "src/data_files"]);
+      sh(f.repo, ["commit", "-qm", "page"]);
+      return sh(f.repo, ["rev-parse", "HEAD"]).trim();
+    };
+    // the publications tracker stays out of the commits, as in the other tests
+    writeFileSync(
+      join(f.repo, ".gitignore"),
+      "src/data_files/rss-publications.json\n",
+    );
+    const newsSha = page(
+      `{/* ${CARD("Microsoft Learn Practice Assessment", "https://x/")} */}\n`,
+    );
+    const tracker = readTracker(f.publications);
+    writeFileSync(
+      f.publications,
+      JSON.stringify({
+        resourceSha: tracker.resourceSha,
+        newsSha,
+        newsDay: SATURDAY,
+        notices: [],
+        digests: [],
+        articles: [],
+      }),
+    );
+    return { ...f, page, newsSha };
+  }
+
+  test("a practice assessment is announced on the day its card is on the exam page, once", () => {
+    const f = newsFixture();
+    assert.equal(run(f.repo, { TODAY: WEDNESDAY }).outputs.published, "false");
+    const sha = f.page(
+      CARD(
+        "Microsoft Learn Practice Assessment (AI Skills Navigator)",
+        "https://aiskillsnavigator.microsoft.com/assessment/7",
+      ),
+    );
+    const result = run(f.repo, { TODAY: WEDNESDAY });
+    assert.equal(result.status, 0, result.stderr);
+    const tracker = readTracker(f.publications);
+    assert.deepEqual(tracker.notices, [
+      {
+        id: "assessment:AB-210",
+        date: WEDNESDAY,
+        title: "Exam AB-210: the free practice assessment is available",
+        url: "/certs/aibusiness/ab-210/",
+        category: "Resources",
+      },
+    ]);
+    assert.equal(tracker.newsSha, sha);
+    assert.equal(tracker.newsDay, WEDNESDAY);
+    // the card is replaced, with a run in between
+    f.page();
+    run(f.repo, { TODAY: FAR_AHEAD });
+    f.page(CARD("Microsoft Learn Practice Assessment", "https://x/"));
+    run(f.repo, { TODAY: FAR_AHEAD });
+    assert.equal(readTracker(f.publications).notices.length, 1);
+  });
+
+  test("the comparison starts anew with each digest, so it is never much older than a week", () => {
+    const f = newsFixture();
+    const sha = f.page(CARD("New video", "https://example.org/video"));
+    run(f.repo, { TODAY: WEDNESDAY });
+    assert.equal(readTracker(f.publications).newsSha, f.newsSha);
+    run(f.repo, { TODAY: SUNDAY });
+    const tracker = readTracker(f.publications);
+    assert.equal(tracker.digests.length, 1);
+    assert.deepEqual([tracker.newsSha, tracker.newsDay], [sha, SUNDAY]);
+    assert.deepEqual(tracker.notices, []);
   });
 });
 

@@ -1,14 +1,20 @@
-// The dated public events of the RSS feed (src/pages/rss.xml.ts): exam
-// lifecycle changes, study guide changes and voucher updates, published next
-// to the blog posts. Pure and dependency-free: the feed route reads the
-// collections and trackers and passes them in, and the tests
-// (tests/scripts/rss-updates.test.mjs) run offline without a build.
+// The dated public events of the News page and the RSS feeds (src/utils/news.ts):
+// exam lifecycle changes, study guide changes, voucher updates, resource
+// digests, credential notices and publications, next to the blog posts. Pure
+// and dependency-free: the news loader reads the collections and trackers and
+// passes them in, and the tests (tests/scripts/rss-updates.test.mjs) run
+// offline without a build.
 //
 // Every event carries a real, past date (a status `since`, a beta `betaStart`,
 // a retirement date, a guide change's effective/seen day, a voucher's
 // `lastUpdated`); nothing here invents a date or publishes one from the
 // future. GUIDs are stable per event (type + code + day), never per build.
-import { isExamStatusVisible } from "../data_files/exam-status.mjs";
+//
+// An event stays for good. The study guide changes are worked out from the
+// recorded versions. What the badges and the voucher pages say today is gone
+// later (a badge is replaced, an offer ends), so the daily publisher
+// (scripts/rss-publish.mjs) records it in rss-publications.json: `exams`
+// (`recordExams`) and `offers` (`recordOffers`).
 import { firstDayOf } from "./guide-change-date.mjs";
 import { onDate, prettyDate } from "./guide-changes/state.mjs";
 
@@ -50,22 +56,22 @@ const toSet = (ids) => new Set(ids ?? []);
 
 // The eight exam areas (AGENTS.md, Exam Pages). courses/mb-500 and
 // labs/power/pl-900 end in an exam code too, but they are not the exam page.
+// Four digits: a potential exam (DP-1000).
 const EXAM_PAGE_ID =
-  /^(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)\/([a-z]{2,3}-\d{3})$/;
+  /^(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)\/([a-z]{2,3}-\d{3,4})$/;
 
-/** The exam code (uppercased) of the collection id of an exam page such as "azure/az-800", else null. */
-const examCodeOfId = (id) =>
-  EXAM_PAGE_ID.exec(String(id ?? ""))?.[1].toUpperCase() ?? null;
-
-/**
- * Where an exam's event points: its published exam page, else its archived
- * page, else null (an event without a valid target is not published).
- */
-function examLink(code, area, docs, archive) {
-  const id = `${area}/${code.toLowerCase()}`;
-  if (docs.has(id)) return `/certs/${id}/`;
-  if (archive.has(id)) return `/certs/archive/${id}/`;
-  return null;
+/** Where the events of each exam point: code -> its published exam page, else its archived page. */
+function examPages(docsIds, archiveIds) {
+  const pages = new Map();
+  for (const [ids, base] of [
+    [docsIds, "/certs/"],
+    [archiveIds, "/certs/archive/"],
+  ])
+    for (const id of [...toSet(ids)].sort()) {
+      const code = EXAM_PAGE_ID.exec(String(id))?.[1].toUpperCase();
+      if (code && !pages.has(code)) pages.set(code, `${base}${id}/`);
+    }
+  return pages;
 }
 
 /**
@@ -81,241 +87,334 @@ function examLink(code, area, docs, archive) {
  */
 
 /**
- * The exam status events of `statuses` ({ area: { CODE: status } }, the shape
- * of `examStatuses`): NEW exams (at their `since` day, while the badge is
- * live), POTENTIAL exams (at their `since` day, the day Microsoft said it is
- * considering them), BETA exams (at the `betaStart` of their beta-exams.json
- * entry) and RETIRED exams (at their retirement-exams.json retirement date, once
- * it has passed; archived pages included). RETIRING has no event until the date
- * has actually passed. Exams without a published or archived page are skipped.
- * @param {{ statuses: Record<string, Record<string, { text?: string, since?: string }>>, betaExams?: BetaExamEntry[], retiringExams?: RetiringExamEntry[], docsIds?: Iterable<string>, archiveIds?: Iterable<string>, names?: Record<string, string | undefined>, now?: Date }} options
+ * One fact of the life of an exam, as the News page tells it: `type` is
+ * "new-exam", "beta-exam", "potential-exam" or "retired-exam".
+ * @typedef {{ type: string, code: string, date: string }} ExamFact
+ */
+
+/** The entry of an exam in a tracker's `exams` list. */
+const entryOf = (exams, code) =>
+  (exams ?? []).find(
+    (entry) => String(entry?.code ?? "").toUpperCase() === code,
+  );
+
+/**
+ * What the badges say today, as dated facts: NEW exams (at their `since` day,
+ * also after the badge has gone from the site), POTENTIAL exams (at their
+ * `since` day, the day Microsoft said it is considering them), BETA exams (at
+ * the `betaStart` of their beta-exams.json entry) and RETIRED exams (at their
+ * retiring-exams.json date, once that day has passed). RETIRING is no fact
+ * yet, and one without a real day until today is left out.
+ * @param {{ statuses?: Record<string, Record<string, { text?: string, since?: string }>>, betaExams?: BetaExamEntry[], retiringExams?: RetiringExamEntry[], now?: Date }} options
+ * @returns {ExamFact[]}
+ */
+export function examFacts({
+  statuses,
+  betaExams = [],
+  retiringExams = [],
+  now = new Date(),
+}) {
+  const today = utcMidnight(now);
+  return Object.values(statuses ?? {}).flatMap((exams) =>
+    Object.entries(exams ?? {}).flatMap(([key, status]) => {
+      const code = key.toUpperCase();
+      const [type, date] =
+        {
+          NEW: ["new-exam", status?.since],
+          POTENTIAL: ["potential-exam", status?.since],
+          BETA: ["beta-exam", entryOf(betaExams, code)?.betaStart],
+          RETIRED: [
+            "retired-exam",
+            entryOf(retiringExams, code)?.retirementDate,
+          ],
+        }[status?.text] ?? [];
+      const day = isoDay(date);
+      if (day === null || day > today) return [];
+      if (type === "retired-exam" && day === today) return [];
+      return [{ type, code, date }];
+    }),
+  );
+}
+
+const newestFirst = (a, b) =>
+  a.date !== b.date ? (a.date < b.date ? 1 : -1) : a.key < b.key ? -1 : 1;
+
+/**
+ * The recorded facts and today's in one list, newest first: one per exam and
+ * type. Today's replaces the recorded one, so a corrected day does not leave a
+ * second entry behind.
+ * @param {ExamFact[] | undefined} recorded
+ * @param {ExamFact[]} facts
+ * @returns {ExamFact[]}
+ */
+export function recordExams(recorded, facts) {
+  const byKey = new Map();
+  for (const { type, code, date } of [...facts, ...(recorded ?? [])]) {
+    const key = `${code} ${type}`;
+    if (!byKey.has(key)) byKey.set(key, { key, date, fact: { type, code, date } });
+  }
+  return [...byKey.values()].sort(newestFirst).map(({ fact }) => fact);
+}
+
+/**
+ * The exam events: today's facts (`examFacts`) and the ones the publisher
+ * recorded (`recorded`), so an exam's launch, beta and retirement stay on the
+ * News page when its badge has changed. Each links the published exam page,
+ * else the archived one, else the list of all exams (a potential exam whose
+ * page is gone).
+ * @param {{ statuses?: Record<string, Record<string, { text?: string, since?: string }>>, betaExams?: BetaExamEntry[], retiringExams?: RetiringExamEntry[], recorded?: ExamFact[], docsIds?: Iterable<string>, archiveIds?: Iterable<string>, names?: Record<string, string | undefined>, now?: Date }} options
  * @returns {Array<{ guid: string, title: string, link: string, pubDate: Date, description: string, category: string }>}
  */
 export function examEvents({
   statuses,
   betaExams = [],
   retiringExams = [],
+  recorded = [],
   docsIds,
   archiveIds,
   names,
   now = new Date(),
 }) {
-  const docs = toSet(docsIds);
-  const archive = toSet(archiveIds);
   const today = utcMidnight(now);
-  const betaByCode = new Map(
-    (betaExams ?? []).map((entry) => [
-      String(entry?.code ?? "").toUpperCase(),
-      entry,
-    ]),
+  const pages = examPages(docsIds, archiveIds);
+  const facts = recordExams(
+    recorded,
+    examFacts({ statuses, betaExams, retiringExams, now }),
   );
-  const retiringByCode = new Map(
-    (retiringExams ?? []).map((entry) => [
-      String(entry?.code ?? "").toUpperCase(),
-      entry,
-    ]),
-  );
-  const events = new Map();
-  const add = (event) => {
-    if (!events.has(event.guid)) events.set(event.guid, event);
-  };
-
-  for (const [area, exams] of Object.entries(statuses ?? {})) {
-    for (const [code, status] of Object.entries(exams ?? {})) {
-      const upper = code.toUpperCase();
-      const link = examLink(upper, area, docs, archive);
-      if (!link) continue;
-      const text = status?.text;
-      if (text === "NEW") {
-        const since = isoDay(status.since);
-        if (
-          since === null ||
-          since > today ||
-          !isExamStatusVisible(status, now)
-        )
-          continue;
-        const name = names?.[upper];
-        add({
-          guid: eventGuid("new-exam", upper, status.since),
-          title: `Exam ${upper} is now generally available`,
-          link,
-          pubDate: new Date(since),
-          description: name
-            ? `Exam ${upper}: ${name} is generally available as of ${status.since}.`
-            : `Microsoft launched Exam ${upper} as generally available; the hub recorded it as such on ${prettyDate(status.since)}.`,
-          category: "Exams",
-        });
-      } else if (text === "POTENTIAL") {
-        const since = isoDay(status.since);
-        if (since === null || since > today) continue;
-        const name = names?.[upper];
+  return facts.flatMap(({ type, code, date }) => {
+    const day = isoDay(date);
+    if (day === null || day > today) return [];
+    const retiring = entryOf(retiringExams, code);
+    const name =
+      names?.[code] ?? entryOf(betaExams, code)?.name ?? retiring?.name;
+    const exam = `Exam ${code}${name ? `: ${name}` : ""}`;
+    const on = prettyDate(date);
+    const texts = {
+      "new-exam": () => ({
+        title: `Exam ${code} is now generally available`,
+        description: name
+          ? `${exam} is generally available as of ${on}.`
+          : `Microsoft launched ${exam} as generally available; the hub recorded it as such on ${on}.`,
+      }),
+      "potential-exam": () => {
         // Certification exams have three digits: four are the code of the
         // blueprint survey ("Potential Exam Treatment" in AGENTS.md).
-        const doubt = /-\d{4}$/.test(upper)
-          ? `, and ${upper} is probably not the real exam code`
+        const doubt = /-\d{4}$/.test(code)
+          ? `, and ${code} is probably not the real exam code`
           : "";
-        add({
-          guid: eventGuid("potential-exam", upper, status.since),
-          title: `Microsoft is considering a new exam: ${upper}`,
-          link,
-          pubDate: new Date(since),
-          description: `Microsoft said on ${prettyDate(status.since)} that it is considering Exam ${upper}${name ? `: ${name}` : ""}. It is not confirmed${doubt}.`,
-          category: "Exams",
+        return {
+          title: `Microsoft is considering a new exam: ${code}`,
+          description: `Microsoft said on ${on} that it is considering ${exam}. It is not confirmed${doubt}.`,
+        };
+      },
+      "beta-exam": () => ({
+        title: `Exam ${code} is now in beta`,
+        description: `${exam} opened its beta period on ${on}.`,
+      }),
+      "retired-exam": () => ({
+        title: `Exam ${code} has retired`,
+        description: `${exam} retired on ${on}.${retiring?.replacementCode ? ` Its replacement is Exam ${retiring.replacementCode}.` : ""}`,
+      }),
+    }[type]?.();
+    if (!texts) return [];
+    return [
+      {
+        guid: eventGuid(type, code, date),
+        title: texts.title,
+        link: pages.get(code) ?? "/certs/",
+        pubDate: new Date(day),
+        description: texts.description,
+        category: type === "beta-exam" ? "Beta exams" : "Exams",
+      },
+    ];
+  });
+}
+
+/**
+ * The study guide change events of the published and archived exam pages, from
+ * the log of each guide (`changeLog(code, now)`, the shape of `changeLog` in
+ * guide-changes/state.mjs): every change that took effect, at its real
+ * effective day (the date the guide states, or the day the hub saw the change);
+ * every announced one, at the day the hub first saw it, naming the future
+ * effective date separately and saying when Microsoft moved that day
+ * (`dateNote`); and a change Microsoft took back before its day, because the
+ * feed had announced it. A change links the exam page, a notice the change page
+ * (a retired exam has none: its archived page).
+ */
+export function guideChangeEvents({
+  changeLog,
+  docsIds,
+  archiveIds,
+  now = new Date(),
+}) {
+  const today = utcMidnight(now);
+  const events = new Map();
+  for (const [code, page] of examPages(docsIds, archiveIds)) {
+    const changePage = page.startsWith("/certs/archive/")
+      ? page
+      : `/certs/changelog/${code.toLowerCase()}/`;
+    for (const change of changeLog?.(code, now) ?? []) {
+      const { kind, date, seen, summary, dateNote } = change;
+      const day = isoDay(kind === "changed" ? firstDayOf(date) : seen);
+      if (day === null || day > today) continue;
+      const event = {
+        changed: summary && {
+          type: "guide-change",
+          title: `Study guide changes for Exam ${code}`,
+          link: page,
+          description: summary,
+        },
+        announced: summary && {
+          type: "guide-preview",
+          title: `Exam ${code} study guide changes ${onDate(date)}`,
+          link: changePage,
+          description: [dateNote, summary].filter(Boolean).join(" "),
+        },
+        withdrawn: {
+          type: "guide-withdrawn",
+          title: `Exam ${code} study guide does not change ${onDate(date)}`,
+          link: changePage,
+          description:
+            "Microsoft took the announced version back before it took effect. The skills measured are the same as before the announcement.",
+        },
+      }[kind];
+      if (!event) continue;
+      const { type, ...texts } = event;
+      const guid = eventGuid(type, code, date);
+      if (!events.has(guid))
+        events.set(guid, {
+          guid,
+          ...texts,
+          pubDate: new Date(day),
+          category: "Study guides",
         });
-      } else if (text === "BETA") {
-        const entry = betaByCode.get(upper);
-        const start = isoDay(entry?.betaStart);
-        if (!entry || start === null || start > today) continue;
-        add({
-          guid: eventGuid("beta-exam", upper, entry.betaStart),
-          title: `Exam ${upper} is now in beta`,
-          link,
-          pubDate: new Date(start),
-          description: entry.name
-            ? `Exam ${upper}: ${entry.name} opened its beta period on ${prettyDate(entry.betaStart)}.`
-            : `Exam ${upper} opened its beta period on ${prettyDate(entry.betaStart)}.`,
-          category: "Beta exams",
-        });
-      } else if (text === "RETIRED") {
-        const entry = retiringByCode.get(upper);
-        const retired = isoDay(entry?.retirementDate);
-        if (!entry || retired === null || retired >= today) continue;
-        const replacement = entry.replacementCode
-          ? ` Its replacement is Exam ${entry.replacementCode}.`
-          : "";
-        add({
-          guid: eventGuid("retired-exam", upper, entry.retirementDate),
-          title: `Exam ${upper} has retired`,
-          link,
-          pubDate: new Date(retired),
-          description: entry.name
-            ? `Exam ${upper}: ${entry.name} retired on ${prettyDate(entry.retirementDate)}.${replacement}`
-            : `Exam ${upper} retired on ${prettyDate(entry.retirementDate)}.${replacement}`,
-          category: "Exams",
-        });
-      }
     }
   }
   return [...events.values()];
 }
 
-/**
- * The study guide change events of the active exams: every published exam
- * page whose `guideChange` state (the banner state of guide-change.mjs) is
- * recent. The pubDate is the change's real effective day (the date the guide
- * states, or the day the hub saw the change). Upcoming notices use the
- * recorded discovery date and identify the future effective date separately;
- * one whose day Microsoft moved says so (`dateNote`). A change Microsoft took
- * back before its day (`withdrawn`) gets a notice of its own, because the
- * feed had announced it.
- */
-export function guideChangeEvents({ guideChange, docsIds, now = new Date() }) {
-  const docs = toSet(docsIds);
-  const today = utcMidnight(now);
-  const events = new Map();
-  for (const id of [...docs].sort()) {
-    const code = examCodeOfId(id);
-    if (!code) continue;
-    const { state, firstSeen, withdrawn } = guideChange?.(code, now) ?? {};
-    const goneOn = isoDay(withdrawn?.seen);
-    if (goneOn !== null && goneOn <= today) {
-      const guid = eventGuid("guide-withdrawn", code, withdrawn.asOf);
-      events.set(guid, {
-        guid,
-        title: `Exam ${code} study guide does not change ${onDate(withdrawn.asOf)}`,
-        link: `/certs/changelog/${code.toLowerCase()}/`,
-        pubDate: new Date(goneOn),
-        description:
-          "Microsoft took the announced version back before it took effect. The skills measured are the same as before the announcement.",
-        category: "Study guides",
-      });
-    }
-    const effective = state?.effective
-      ? isoDay(firstDayOf(state.effective))
-      : null;
-    const seen = isoDay(firstSeen);
-    if (
-      state?.kind === "upcoming" &&
-      effective > today &&
-      seen !== null &&
-      seen <= today &&
-      state.summary
-    ) {
-      const guid = eventGuid("guide-preview", code, state.effective);
-      events.set(guid, {
-        guid,
-        title: `Exam ${code} study guide changes ${onDate(state.effective)}`,
-        link: `/certs/changelog/${code.toLowerCase()}/`,
-        pubDate: new Date(seen),
-        description: [state.dateNote, state.summary].filter(Boolean).join(" "),
-        category: "Study guides",
-      });
-    }
-    if (
-      state?.kind !== "recent" ||
-      effective === null ||
-      effective > today ||
-      !state.summary
-    )
-      continue;
-    const guid = eventGuid("guide-change", code, state.effective);
-    if (events.has(guid)) continue;
-    events.set(guid, {
-      guid,
-      title: `Study guide changes for Exam ${code}`,
-      link: `/certs/${id}/`,
-      pubDate: new Date(effective),
-      description: state.summary,
-      category: "Study guides",
-    });
-  }
-  return [...events.values()];
+const voucherSlug = (entry) =>
+  String(entry?.id ?? "").replace(/^vouchers\//, "");
+
+/** Whether a voucher page is an offer on `today` (UTC midnight): published, listed and not over (its last day is live). */
+function isOffer(data, today) {
+  if (!data || data.draft === true || !data.voucherCategory) return false;
+  const ends = asUtcDay(data.voucherEnds);
+  return ends === null || ends >= today;
 }
 
 /**
- * The voucher events of the listed, non-draft voucher pages (docs collection
- * entries under `vouchers/`): one at each page's real `lastUpdated` day. A
- * page whose offer has not started yet (`voucherStarts` ahead of today, the
- * start day itself is live) is published as its own upcoming event, and a
- * page whose offer has ended (`voucherEnds` before today, the last day itself
- * is live) is not published. `lastUpdated` counts only when it is a real
- * Date; a boolean or missing one is not an event.
+ * One offer the News page has told about: the slug of its voucher page, the
+ * page's `lastUpdated` day, its title, and `ended` once the offer was over.
+ * @typedef {{ id: string, date: string, title: string, ended?: boolean }} OfferFact
  */
-export function voucherEvents(vouchers, now = new Date()) {
-  const today = utcMidnight(now);
-  const events = new Map();
-  for (const entry of vouchers ?? []) {
-    const data = entry?.data;
-    if (!data || data.draft === true || !data.voucherCategory) continue;
-    const updated = asUtcDay(data.lastUpdated);
-    if (updated === null || updated > today) continue;
-    const ends = asUtcDay(data.voucherEnds);
-    if (ends !== null && ends < today) continue;
+
+/** The offers that voucher pages carry today with a real `lastUpdated` until today; `upcoming` before their first day. */
+function offerFacts(vouchers, today) {
+  return (vouchers ?? []).flatMap((entry) => {
+    const { data } = entry ?? {};
+    const id = voucherSlug(entry);
+    const updated = asUtcDay(data?.lastUpdated);
+    if (!id || !isOffer(data, today) || updated === null || updated > today)
+      return [];
     const starts = asUtcDay(data.voucherStarts);
-    const upcoming = starts !== null && starts > today;
-    const slug = String(entry.id ?? "").replace(/^vouchers\//, "");
-    if (!slug) continue;
-    const dateIso = /** @type {Date} */ (data.lastUpdated)
-      .toISOString()
-      .slice(0, 10);
-    const guid = eventGuid(
-      upcoming ? "voucher-upcoming" : "voucher",
-      slug,
-      dateIso,
-    );
-    if (events.has(guid)) continue;
-    events.set(guid, {
-      guid,
-      title: upcoming
-        ? `Upcoming voucher: ${data.title}`
-        : `Voucher: ${data.title}`,
-      link: `/certs/vouchers/${slug}/`,
-      pubDate: new Date(updated),
-      description: data.description ?? "",
-      category: "Vouchers",
+    return [
+      {
+        id,
+        date: new Date(updated).toISOString().slice(0, 10),
+        title: data.title,
+        description: data.description ?? "",
+        upcoming: starts !== null && starts > today,
+      },
+    ];
+  });
+}
+
+/**
+ * The voucher events: one per offer. A listed, non-draft voucher page (docs
+ * collection entries under `vouchers/`) has one at its real `lastUpdated` day;
+ * a page whose offer has not started yet (`voucherStarts` ahead of today, the
+ * start day itself is live) is published as its own upcoming event, and a
+ * boolean or missing `lastUpdated` is not an event. An offer that is over
+ * (`voucherEnds` before today, or the page is no longer listed) keeps the entry
+ * the publisher recorded (`recorded`), which then says so.
+ * @param {any[]} vouchers
+ * @param {Date} [now]
+ * @param {{ recorded?: OfferFact[], archiveIds?: Iterable<string> }} [options]
+ */
+export function voucherEvents(
+  vouchers,
+  now = new Date(),
+  { recorded = [], archiveIds } = {},
+) {
+  const today = utcMidnight(now);
+  const events = new Map();
+  const add = (type, { id, date }, texts) => {
+    const guid = eventGuid(type, id, date);
+    if (!events.has(guid))
+      events.set(guid, {
+        guid,
+        ...texts,
+        pubDate: new Date(/** @type {number} */ (isoDay(date))),
+        category: "Vouchers",
+      });
+  };
+  for (const offer of offerFacts(vouchers, today))
+    add(offer.upcoming ? "voucher-upcoming" : "voucher", offer, {
+      title: `${offer.upcoming ? "Upcoming voucher" : "Voucher"}: ${offer.title}`,
+      link: `/certs/vouchers/${offer.id}/`,
+      description: offer.description,
+    });
+
+  const pages = new Map(
+    (vouchers ?? []).map((entry) => [voucherSlug(entry), entry?.data]),
+  );
+  const archive = toSet(archiveIds);
+  for (const offer of recorded ?? []) {
+    const day = isoDay(offer.date);
+    const page = pages.get(offer.id);
+    if (day === null || day > today) continue;
+    if (!offer.ended && isOffer(page, today)) continue; // its page tells it
+    add("voucher", offer, {
+      title: `Voucher: ${offer.title} (ended)`,
+      link:
+        page && page.draft !== true
+          ? `/certs/vouchers/${offer.id}/`
+          : archive.has(`vouchers/${offer.id}`)
+            ? `/certs/archive/vouchers/${offer.id}/`
+            : "/certs/vouchers/",
+      description: "This offer has ended.",
     });
   }
   return [...events.values()];
+}
+
+/**
+ * The offers to keep on record, newest first: the live ones of today, one per
+ * page (a new `lastUpdated` replaces the recorded day, and a page whose day was
+ * taken off goes), and the ones that are over, marked `ended` for good, so that
+ * the next round of the same offer is an entry of its own.
+ * @param {OfferFact[] | undefined} recorded
+ * @param {any[]} vouchers
+ * @param {Date} [now]
+ * @returns {OfferFact[]}
+ */
+export function recordOffers(recorded, vouchers, now = new Date()) {
+  const today = utcMidnight(now);
+  const pages = new Map(
+    (vouchers ?? []).map((entry) => [voucherSlug(entry), entry?.data]),
+  );
+  const live = offerFacts(vouchers, today)
+    .filter(({ upcoming }) => !upcoming)
+    .map(({ id, date, title }) => ({ id, date, title }));
+  const over = (recorded ?? [])
+    .filter(({ id, ended }) => ended || !isOffer(pages.get(id), today))
+    .filter(({ id, date }) => !live.some((o) => o.id === id && o.date === date))
+    .map(({ id, date, title }) => ({ id, date, title, ended: true }));
+  return [...live, ...over]
+    .map((offer) => ({ key: offer.id, date: offer.date, offer }))
+    .sort(newestFirst)
+    .map(({ offer }) => offer);
 }
 
 /**
@@ -398,8 +497,12 @@ export function newsItemXml(item) {
     .join("\n");
 }
 
+/** A feed holds the newest entries only; the News page lists them all. */
+export const FEED_ITEMS = 100;
+
 /**
- * The whole RSS channel from news items: `selfHref` is the feed address the
+ * The whole RSS channel from news items (in feed order, the newest FEED_ITEMS
+ * of them are written): `selfHref` is the feed address the
  * reader is on (`/rss.xml` for the legacy endpoint, `/news/rss` for the
  * canonical one), so each endpoint's atom:link names itself. At
  * serialization every item's link is resolved against `siteUrl` (a relative
@@ -433,6 +536,7 @@ export function buildRssXml({
     <lastBuildDate>${lastBuildDate.toUTCString()}</lastBuildDate>
     <atom:link href="${escapeXml(`${siteUrl}${selfHref}`)}" rel="self" type="application/rss+xml" />
 ${(items ?? [])
+  .slice(0, FEED_ITEMS)
   .map((item) => newsItemXml({ ...item, link: resolveLink(item.link) }))
   .join("\n")}
   </channel>
@@ -465,8 +569,9 @@ const examCodeOfPage = (page) =>
  * The text of a resource digest in a feed, where nothing else says which exam a
  * resource is for (the news page shows the codes next to each one): the titles
  * grouped by exam, or for a long digest the number of resources per exam.
+ * `listed` is false for a digest the news page no longer lists one by one.
  */
-function digestSummary(additions) {
+export function digestSummary(additions, { listed = true } = {}) {
   const codesOf = (addition) =>
     [...new Set(addition.pages.map(examCodeOfPage).filter(Boolean))].sort();
   const OTHER = "Other pages";
@@ -482,7 +587,7 @@ function digestSummary(additions) {
         counts.set(code, (counts.get(code) ?? 0) + 1);
     }
     const list = sorted(counts).map(([code, n]) => `${code} (${n})`);
-    return `${additions.length} new resources on the hub, by exam: ${list.join(", ")}. The news page lists them all.`;
+    return `${additions.length} new resources on the hub, by exam: ${list.join(", ")}.${listed ? " The news page lists them all." : ""}`;
   }
   const groups = new Map();
   for (const addition of additions) {
@@ -500,8 +605,10 @@ function digestSummary(additions) {
  * The resource digest events of the publications tracker
  * (src/data_files/rss-publications.json): one per UTC date whose additions
  * are publishable, linking to the digest section of the news page and saying
- * which exams the additions are for. A digest from the future, an
- * invalid date or one without a safe addition is not published.
+ * which exams the additions are for. An older digest has only its `summary`
+ * left (`shortenDigests`) and shows that text. A digest from the future, an
+ * invalid date or one with neither a safe addition nor a summary is not
+ * published.
  */
 export function publicationDigestEvents(digests, now = new Date()) {
   const today = utcMidnight(now);
@@ -509,15 +616,18 @@ export function publicationDigestEvents(digests, now = new Date()) {
   for (const digest of digests ?? []) {
     const day = isoDay(digest?.date);
     const additions = (digest?.additions ?? []).filter(safeAddition);
-    if (day === null || day > today || additions.length === 0) continue;
+    const summary = additions.length
+      ? digestSummary(additions)
+      : digest?.summary;
+    if (day === null || day > today || !summary) continue;
     const guid = eventGuid("resource-digest", "news", digest.date);
     if (events.has(guid)) continue;
     events.set(guid, {
       guid,
       title: `New resources: ${prettyDate(digest.date)}`,
-      link: `/news/#resources-${digest.date}`,
+      link: additions.length ? `/news/#resources-${digest.date}` : "/news/",
       pubDate: new Date(day),
-      description: digestSummary(additions),
+      description: summary,
       category: "Resources",
       additions,
     });
@@ -580,6 +690,8 @@ export function publicationArticleEvents(articles, now = new Date()) {
  * The credential notices of the publications tracker (`discoveries` of
  * scripts/lib/official-news.mjs). `retiringExams` (retiring-exams.json) adds
  * the exam's name and its replacement to the notice of an announced retirement.
+ * A retirement and a practice assessment link our own exam page, everything
+ * else Microsoft Learn.
  */
 export function credentialEvents(
   notices,
@@ -601,16 +713,22 @@ export function credentialEvents(
         : "")
     );
   };
-  return notices.flatMap(({ id, date, title, url, category }) => {
+  const assessment = (id) => {
+    const code = /^assessment:([A-Z]{2,3}-\d{3})$/.exec(id)?.[1];
+    return code
+      ? `Microsoft has published the free practice assessment for Exam ${code}. The Tests tab of the exam page links it.`
+      : null;
+  };
+  return (notices ?? []).flatMap(({ id, date, title, url, category }) => {
     const day = isoDay(date);
-    const internal = /^\/certs\/[a-z0-9]+\/[a-z]{2}-\d{3}\/$/.test(url);
+    const internal = /^\/certs\/[a-z0-9]+\/[a-z]{2,3}-\d{3}\/$/.test(url);
     if (
       day === null ||
       day > today ||
       !id ||
       !title ||
       !(internal
-        ? category === "Exams"
+        ? category === "Exams" || assessment(id)
         : ["Resources", "Certification news"].includes(category) &&
           /^https:\/\/learn\.microsoft\.com\/(?:credentials|training)\/\S+$/.test(
             url,
@@ -625,7 +743,8 @@ export function credentialEvents(
         pubDate: new Date(day),
         category,
         description: internal
-          ? (retirement(id) ??
+          ? (assessment(id) ??
+            retirement(id) ??
             "Check the exam page for retirement details and replacement options.")
           : `Reported by MSFTHub on ${prettyDate(date)}. See Microsoft Learn for details.`,
         publisher: internal ? undefined : "Microsoft Learn",
