@@ -20,6 +20,7 @@ import {
   readHistory,
   recordGuides,
   recordVersion,
+  rereadVersion,
   serializeHistory,
   skillsSections,
   validateHistory,
@@ -355,6 +356,49 @@ test("recordGuides writes only the exams that changed and ignores unusable recor
       readHistory(dir, "DP-700").versions[1].firstSeen,
       "2026-10-22",
     );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a guide that is only read differently now has no new version: the newest one takes over its lines", () => {
+  const text = guide({ asOf: "2026-10-01", domains: domains() });
+  const lines = text.slice(0, -1);
+  const { history } = start(text);
+  const before = structuredClone(history);
+  const { history: after, event } = rereadVersion(history, lines);
+  assert.deepEqual(event, { kind: "reread", n: 1 });
+  assert.deepEqual(history, before, "the input is not modified");
+  // Neither a version nor a correction: nothing that a change page would show.
+  assert.equal(after.versions.length, 1);
+  assert.equal(after.versions[0].corrections, undefined);
+  assert.equal(after.versions[0].firstSeen, "2026-10-01");
+  assert.equal(
+    after.versions[0].lines.length,
+    before.versions[0].lines.length - 1,
+  );
+  assert.doesNotThrow(() => validateHistory(after));
+  assert.equal(rereadVersion(after, lines).event, null);
+
+  // In recordGuides only the exams it is asked for, and only those with a history.
+  const dir = mkdtempSync(join(tmpdir(), "reread-"));
+  try {
+    const guides = (of) =>
+      ["DP-700", "DP-600"].map((code) => ({ code, hash: "h", lines: of }));
+    recordGuides({ dir, guides: guides(text), today: "2026-10-01" });
+    const recorded = recordGuides({
+      dir,
+      guides: [...guides(lines), { code: "AZ-900", hash: "h", lines }],
+      today: "2026-10-05",
+      reread: ["DP-700", "AZ-900"],
+    });
+    assert.deepEqual(recorded.map(({ code, kind }) => [code, kind]).sort(), [
+      ["AZ-900", "first"],
+      ["DP-600", "corrected"],
+      ["DP-700", "reread"],
+    ]);
+    assert.equal(readHistory(dir, "DP-700").versions[0].corrections, undefined);
+    assert.equal(readHistory(dir, "DP-600").versions[0].corrections.length, 1);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
