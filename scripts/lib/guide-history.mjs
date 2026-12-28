@@ -29,6 +29,8 @@
  *   new version.
  * An `asOf` EARLIER than the previous version's is still a new version: the page wins, whatever the
  * dates say (DP-750 and DP-800 went from "October 19, 2026" to "March 11/12, 2026" on 2026-10-29).
+ * A guide that the hub only reads differently now, while Microsoft's page is the same, is no change:
+ * the newest version takes over the lines in place (`rereadVersion`).
  */
 import {
   existsSync,
@@ -160,6 +162,27 @@ export function recordVersion(history, lines, today) {
   const version = newVersion(latest.n + 1, live, prior, today);
   next.versions.push(version);
   return { history: next, event: { kind: "new", n: version.n } };
+}
+
+/**
+ * Take over the lines of a guide that the hub reads differently now although Microsoft did not republish its page:
+ * the newest version was read wrongly before, so it gets the new lines and keeps its number and its day, and History
+ * gets no entry for a change that Microsoft never made. Returns `{ history, event }` like `recordVersion`, with
+ * `kind: "reread"`.
+ */
+export function rereadVersion(history, lines) {
+  const [live, prior] = skillsSections(lines);
+  const latest = history.versions.at(-1);
+  if (!live || !latest || sameLines(latest.lines, live.lines))
+    return { history, event: null };
+  const next = structuredClone(history);
+  const { asOf, lines: fresh, priorOnPage } = newVersion(0, live, prior, "");
+  Object.assign(next.versions.at(-1), {
+    asOf,
+    lines: fresh,
+    ...(priorOnPage ? { priorOnPage } : {}),
+  });
+  return { history: next, event: { kind: "reread", n: latest.n } };
 }
 
 // ---------------------------------------------------------------------------
@@ -344,14 +367,18 @@ export function readAllHistories(dir) {
 
 /**
  * Record the live version of every stored guide (`guides` is `studyGuides` of the tracker) and write
- * the files that changed. Returns `[{ code, kind, n }]` for the exams that changed.
+ * the files that changed. `reread` are the codes of the guides that the hub only reads differently
+ * (`rereadVersion`). Returns `[{ code, kind, n }]` for the exams that changed.
  */
-export function recordGuides({ dir, guides, today }) {
+export function recordGuides({ dir, guides, today, reread = [] }) {
   const events = [];
   for (const guide of guides) {
     if (!guide?.code || !Array.isArray(guide.lines) || !guide.hash) continue;
     const before = readHistory(dir, guide.code);
-    const { history, event } = recordVersion(before, guide.lines, today);
+    const { history, event } =
+      reread.includes(guide.code) && before.versions.length
+        ? rereadVersion(before, guide.lines)
+        : recordVersion(before, guide.lines, today);
     if (!event) continue;
     writeHistory(dir, history);
     events.push({ code: guide.code, ...event });

@@ -12,7 +12,12 @@
     },
     "scopeFingerprint": "1be1627fd83b08f658bf032501ca2d2b4506d2f6",
     "scope": {
-      "courses": [["DP-420T00", "2026-10-14T20:34:00+00:00"]],
+      "courses": [
+        [
+          "DP-420T00",
+          "2026-10-14T20:34:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/analyze-tune-query-performance-azure-cosmos-db-nosql",
@@ -238,6 +243,7 @@
       {
         "lead": "Your responsibilities include",
         "kind": "role",
+        "after": 1,
         "items": [
           {
             "text": "Designing and implementing data models and data distribution"

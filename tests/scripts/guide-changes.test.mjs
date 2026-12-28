@@ -2,7 +2,7 @@
 // what state a history is in on a given day, and the pages built from it (docs/study-guide-changes.md).
 // Offline; the guides are the small fixtures of tests/fixtures/study-guide-changes.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import {
   emptyHistory,
@@ -14,7 +14,9 @@ import {
   REWORD_THRESHOLD,
   align,
   changeKind,
+  compareVersions,
   diffVersions,
+  norm,
   similarity,
   topicOverlap,
   VERSION_TITLE_THRESHOLD,
@@ -2190,7 +2192,9 @@ test("renamed skill groups in the same domain pair in place instead of duplicati
       },
     ],
   });
-  const d = diffVersions(v1, v2);
+  // the pages compare with compareVersions: this rule once held here and not on the pages
+  assert.deepEqual(compareVersions(v1, v2), diffVersions(v1, v2));
+  const d = compareVersions(v1, v2);
   assert.equal(d.stats.added, 0);
   assert.equal(d.stats.removed, 0);
   assert.equal(d.stats.reworded, 4);
@@ -2238,4 +2242,191 @@ test("renamed skill groups in the same domain pair in place instead of duplicati
   );
   assert.equal(cross.domains[0].groups.length, 1);
   assert.equal(cross.domains[0].groups[0].oldTitle, "Maintain pipelines");
+});
+
+/** Two versions of a guide in which skills moved: word for word, reworded a little, and into another domain. */
+const MOVED = () => {
+  const of = (asOf, tools, knowledge, test, weights) =>
+    guide({
+      asOf,
+      domains: [
+        {
+          title: "Extend agents",
+          min: weights[0],
+          max: weights[0] + 5,
+          groups: [
+            { title: "Add tools", tasks: tools },
+            { title: "Connect knowledge sources", tasks: knowledge },
+          ],
+        },
+        {
+          title: "Operate agents",
+          min: weights[1],
+          max: weights[1] + 5,
+          groups: [{ title: "Test and monitor agents", tasks: test }],
+        },
+      ],
+    });
+  return [
+    of(
+      "2026-10-01",
+      ["Configure MCP tools", "Add a prompt", "Call a REST API"],
+      ["Connect to Copilot connectors", "Ground an agent in a website"],
+      ["Create a test set", "Publish an agent to a channel"],
+      [40, 60],
+    ),
+    of(
+      "2026-12-18",
+      ["Add a prompt", "Call a REST API", "Connect to Copilot connectors"],
+      ["Ground an agent in a website", "Configure MCP servers as tools"],
+      ["Create a test set", "Read the analytics of an agent"],
+      [60, 40],
+    ),
+  ];
+};
+
+test("a skill that moved to another group is moved, not removed and added", () => {
+  const diff = compareVersions(...MOVED());
+  assert.deepEqual(
+    [diff.stats.added, diff.stats.removed, diff.stats.moved],
+    [1, 1, 2],
+  );
+  const [tools, knowledge] = diff.domains[0].groups;
+  const out = tools.items.find((i) => i.kind === "moved-out");
+  assert.equal(out.old, "Configure MCP tools");
+  assert.equal(out.to.place, "Connect knowledge sources");
+  const moved = knowledge.items.find((i) => i.kind === "moved-in");
+  assert.equal(moved.old, "Configure MCP tools");
+  assert.equal(moved.new, "Configure MCP servers as tools");
+  assert.equal(moved.from.place, "Add tools");
+  // a moved skill is not new, so it does not make a guide a rewritten one
+  assert.equal(diff.stats.changedShare, 1 / diff.stats.totalNow);
+  assert.equal(changeKind(diff), "topics");
+  assert.equal(
+    summarise(diff, "topics"),
+    "Microsoft updated part of the study guide: it added 1 task, removed 1 task and moved two tasks to another place in the guide. The rest of the guide is largely the same. The share of the exam each area counts for also changed (Extend +20, Operate −20 points).",
+  );
+});
+
+test("a skill that went to another domain names the domain as well, and other skills stay apart", () => {
+  const [before] = MOVED();
+  const after = before.map((line) =>
+    line === "- Create a test set" ? "- Ground an agent in a website" : line,
+  );
+  const at0 = after.indexOf("- Ground an agent in a website");
+  after[at0] = "- Create a test set of questions and answers for every topic";
+  const diff = compareVersions(before, after);
+  const moved = diff.domains[1].groups[0].items.find(
+    (i) => i.kind === "moved-in",
+  );
+  assert.equal(moved.from.place, "Connect knowledge sources (Extend agents)");
+  // "Create a test set" and the long skill share three words: two skills, not one that moved
+  assert.deepEqual(
+    [diff.stats.added, diff.stats.removed, diff.stats.moved],
+    [1, 1, 1],
+  );
+});
+
+test("the change page shows a moved skill in both places, with the counts and the legend to match", () => {
+  const history = {
+    ...emptyHistory("DP-700"),
+    versions: MOVED().map((lines, i) => ({
+      n: i + 1,
+      asOf: ["2026-10-01", "2026-12-18"][i],
+      firstSeen: ["2026-10-01", "2026-12-18"][i],
+      lines,
+    })),
+  };
+  const page = JSON.stringify(
+    buildChangePage(history, { now: at("2026-12-28") }),
+  );
+  assert.match(page, /→ now in Connect knowledge sources</);
+  assert.match(page, /← from Add tools</);
+  assert.match(page, /Skills moved to another group/);
+  assert.match(page, /A skill that moved to another group is struck through/);
+  // nothing moved: neither the row nor the sentence
+  const [first] = history.versions;
+  const reworded = {
+    ...history,
+    versions: [
+      first,
+      {
+        ...history.versions[1],
+        lines: first.lines.map((l) =>
+          l === "- Add a prompt" ? "- Add a prompt to an agent" : l,
+        ),
+      },
+    ],
+  };
+  assert.doesNotMatch(
+    JSON.stringify(buildChangePage(reworded, { now: at("2026-12-28") })),
+    /moved to another group/,
+  );
+});
+
+test("the banner of a rewritten guide says that the weights moved too", () => {
+  const rewritten = domains().map((d, i) => ({
+    ...d,
+    min: i === 0 ? d.min + 20 : i === 1 ? d.min - 20 : d.min,
+    max: i === 0 ? d.max + 20 : i === 1 ? d.max - 20 : d.max,
+    groups: d.groups.map((g, j) => ({
+      ...g,
+      tasks: g.tasks.map((_, k) => `Zeta${i}${j}${k} eta${k} theta${j}`),
+    })),
+  }));
+  const diff = compareVersions(
+    guide({ asOf: "2026-10-01", domains: domains() }),
+    guide({ asOf: "2026-12-18", domains: rewritten }),
+  );
+  assert.equal(changeKind(diff), "rewritten");
+  assert.match(
+    summarise(diff, "rewritten"),
+    /are new or reworded, so expect noticeably different material\. The share of the exam each area counts for also changed \(.+ \+20, .+ −20 points\)\.$/,
+  );
+  const same = compareVersions(
+    guide({ asOf: "2026-10-01", domains: domains() }),
+    guide({
+      asOf: "2026-12-18",
+      domains: rewritten.map((d, i) => ({
+        ...d,
+        min: domains()[i].min,
+        max: domains()[i].max,
+      })),
+    }),
+  );
+  assert.match(
+    summarise(same, "rewritten"),
+    /noticeably different material\.$/,
+  );
+});
+
+test("no recorded guide shows a skill as removed and added word for word", () => {
+  const dir = new URL(
+    "../../src/data_files/study-guide-history/",
+    import.meta.url,
+  );
+  let compared = 0;
+  for (const file of readdirSync(dir)) {
+    const { code, versions } = JSON.parse(
+      readFileSync(new URL(file, dir), "utf8"),
+    );
+    for (let i = 1; i < versions.length; i++) {
+      const diff = compareVersions(versions[i - 1].lines, versions[i].lines);
+      if (!diff.ok) continue;
+      compared += 1;
+      const texts = (kind, side) =>
+        diff.domains.flatMap((d) =>
+          d.groups.flatMap((g) =>
+            g.items.filter((x) => x.kind === kind).map((x) => norm(x[side])),
+          ),
+        );
+      const added = new Set(texts("added", "new"));
+      assert.deepEqual(
+        texts("removed", "old").filter((t) => added.has(t)),
+        [],
+        `${code}, version ${versions[i].n}`,
+      );
+    }
+  }
+  assert.ok(compared > 20, `${compared} comparisons`);
 });

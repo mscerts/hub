@@ -736,6 +736,13 @@ const WORKFLOWS = [
         clearWhen: "steps.check.outputs.guide_check_failed == 'false'",
         errorFile: "/tmp/new-exam-error.md",
       },
+      {
+        title: "New Exam Monitor: study guides not read",
+        raiseWhen: "steps.check.outputs.guides_unread == 'true'",
+        clearWhen: "steps.check.outputs.guides_unread == 'false'",
+        errorFile: "/tmp/new-exam-unread.md",
+        repeat: "--repeat-hours 168",
+      },
     ],
   },
   {

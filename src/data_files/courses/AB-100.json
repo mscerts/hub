@@ -12,7 +12,12 @@
     },
     "scopeFingerprint": "19de6458eae10a6f63a764f6bab29ad31a40724f",
     "scope": {
-      "courses": [["AB-100T00", "2026-07-06T20:03:00+00:00"]],
+      "courses": [
+        [
+          "AB-100T00",
+          "2026-07-06T20:03:00+00:00"
+        ]
+      ],
       "modules": [
         [
           "/training/modules/analyze-monitor-tune-ai-powered-business-solutions",
@@ -364,6 +369,7 @@
       {
         "lead": "Your competencies include",
         "kind": "prerequisite",
+        "after": 1,
         "items": [
           {
             "key": "audience/your-competencies-include/expertise-in-architecting-solutions-that-use-ai-including-ge",
@@ -422,6 +428,7 @@
       {
         "lead": "Your key responsibilities include",
         "kind": "role",
+        "after": 1,
         "items": [
           {
             "text": "Envisioning and defining architecture strategies to integrate AI and agents into business solutions."

@@ -10,8 +10,8 @@ A study guide opens with an **audience profile**: who the exam is for and what a
 
 `parseAudience` in `scripts/lib/course-guide.mjs` (and `parseGuide(...).audience`) reads the section of the stored guide (`## Audience profile`, any heading level) up to the next heading:
 
-- `intro`: the paragraphs before the first list, shown on the page as written.
-- `lists`: every list with the line that leads it. A list is a `prerequisite` list when its lead says what a candidate should be **familiar with**, **know**, **have experience with** and so on (`familiar`, `experience`, `knowledge`, `proficien…`, `background`, `competenc…`, `skilled`, `understanding`, `training in`), and a `role` list otherwise, or when the lead says **responsibilities** or **tasks**. A role list is shown as text; only the items of a prerequisite list are **concepts** with a key (`audience/<lead>/<item>`) and can get resources.
+- `intro`: the paragraphs, shown on the page as written.
+- `lists`: every list with the line that leads it. A list with paragraphs after it has `after`, the number of paragraphs before it, so that the page keeps Microsoft's order (until 2026-12-28 all paragraphs came first). A list is a `prerequisite` list when its lead says what a candidate should be **familiar with**, **know**, **have experience with** and so on (`familiar`, `experience`, `knowledge`, `proficien…`, `background`, `competenc…`, `skilled`, `understanding`, `training in`), and a `role` list otherwise, or when the lead says **responsibilities** or **tasks**. A role list is shown as text; only the items of a prerequisite list are **concepts** with a key (`audience/<lead>/<item>`) and can get resources.
 - A guide that describes the audience in prose only (SC-300: "You should be familiar with Azure, Microsoft 365 services ... and Active Directory Domain Services") has no list and so no concept. 57 of the 57 stored guides have the section; AZ-104 has two prerequisite lists with 9 concepts. Writing the concepts of a prose guide by hand is not built.
 
 ## The commands
@@ -70,9 +70,9 @@ Defaults: the options are `<tmp>/course-audience/<CODE>.audience.json`, the prop
 
 ## In the course file and on the page
 
-`course-build.mjs` reads the decisions (`--audience FILE` for another file) and writes the guide's audience into the course file as `audience: { intro, lists: [{ lead, kind, items: [{ key, text, picks? }] }] }`. It is not part of the tasks: it is not a pick of a task, so "every page appears once" does not apply to it, the rebuild check does not count it among the picks, and a Learn page chosen here that is also a pick of a task is only a **warning** of the validator (the maintainer decided).
+`course-build.mjs` reads the decisions (`--audience FILE` for another file) and writes the guide's audience into the course file as `audience: { intro, lists: [{ lead, kind, after?, items: [{ key, text, picks? }] }] }`. It is not part of the tasks: it is not a pick of a task, so "every page appears once" does not apply to it, the rebuild check does not count it among the picks, and a Learn page chosen here that is also a pick of a task is only a **warning** of the validator (the maintainer decided).
 
-The page opens with `## Audience profile` before the first domain: the guide's paragraphs, then for each list a heading and a card for **each chosen resource** (title = the concept, description = the resource's name, the button goes to the resource; a Learn address gets the tracking parameter, an external one opens as it is), then the concepts without a resource as a plain list. The review copy adds a note counting the concepts nobody has decided yet. The sections of the page that the study guide tree check reads (`course-source.mjs --check`) do not include it.
+The page opens with `## Audience profile` before the first domain: the guide's paragraphs and lists in the guide's order. The line that leads a list is its heading when it is one sentence of at most 80 characters ("You should be familiar with"), else a paragraph with a colon. A list of concepts has a card for **each chosen resource** (title = the concept, description = the resource's name, the button goes to the resource; a Learn address gets the tracking parameter, an external one opens as it is), then the concepts without a resource as a plain list. The review copy adds a note counting the concepts nobody has decided yet. The sections of the page that the study guide tree check reads (`course-source.mjs --check`) do not include it.
 
 ## Keeping it true
 

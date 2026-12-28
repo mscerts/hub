@@ -26,6 +26,8 @@ import {
   buildDriftReport,
   buildIssueTitle,
   buildReport,
+  buildStoppedReport,
+  buildUnreadReport,
   buildScan,
   classifyNotice,
   datedStatements,
@@ -69,6 +71,7 @@ import {
   splitBeta,
   studyGuideUrl,
   summarizeDiff,
+  unreadGuides,
   syncDriftFailureIssue,
   syncDriftIssue,
   trackerContent,
@@ -1995,7 +1998,7 @@ test("guide results: first hashes and date-only moves are silent, a changed hash
     previousGuides,
     selected: new Set(["AZ-901", "AZ-902", "AZ-903", "AZ-904"]),
     results,
-    silent: false,
+    accept: false,
     today: "2026-10-09",
   });
   const byCode = Object.fromEntries(applied.guides.map((g) => [g.code, g]));
@@ -2043,24 +2046,138 @@ test("guide results: first hashes and date-only moves are silent, a changed hash
     [...applied.guides.map((g) => g.code)].sort(),
   );
 
-  // A forced baseline records the same change silently and leaves lastChanged alone.
-  const forced = applyGuideResults({
-    sitemap,
-    previousGuides,
-    selected: new Set(["AZ-902"]),
-    results,
-    silent: true,
-    today: "2026-10-09",
-  });
-  assert.deepEqual(forced.changes, []);
-  assert.deepEqual(forced.rebaselined, ["AZ-902"]);
-  assert.equal(
-    forced.guides.find((g) => g.code === "AZ-902").hash,
-    hashLines(["a", "b"]),
+  // A run that accepts every text (FORCE_GUIDE_BASELINE) reports the same change.
+  const run = (guide, accept) =>
+    applyGuideResults({
+      sitemap,
+      previousGuides,
+      selected: new Set(["AZ-902"]),
+      results: new Map([["AZ-902", guide]]),
+      accept,
+      today: "2026-10-09",
+    });
+  const record = (result) => result.guides.find((g) => g.code === "AZ-902");
+  const forced = run(guideOk(["a", "b"]), true);
+  assert.deepEqual(
+    forced.changes.map((change) => change.code),
+    ["AZ-902"],
   );
+  assert.deepEqual(forced.rebaselined, []);
+  assert.equal(record(forced).lastChanged, "2026-10-09");
+
+  // The page was not republished (its own date is the same), so it is only read differently
+  // now: recorded silently, and lastChanged stays.
+  const reread = run(guideOk(["a", "b"], { updatedAt: "u0" }), true);
+  assert.deepEqual(reread.changes, []);
+  assert.deepEqual(reread.rebaselined, ["AZ-902"]);
+  assert.equal(record(reread).hash, hashLines(["a", "b"]));
+  assert.equal(record(reread).lastChanged, null);
+  // On an ordinary day the page's date is no reason to keep quiet.
   assert.equal(
-    forced.guides.find((g) => g.code === "AZ-902").lastChanged,
-    null,
+    run(guideOk(["a", "b"], { updatedAt: "u0" }), false).changes.length,
+    1,
+  );
+});
+
+test("guide results: a change says whether it is one of the skills or only of the notices and the exam updates", () => {
+  const before = [
+    "## Updates to the exam",
+    "Our exams change.",
+    "## Skills measured",
+    "- Do A",
+  ];
+  const record = (lines) =>
+    guideRecord("AZ-901", { lines, hash: lines && hashLines(["old"]) });
+  const skillsOf = (previous, lines) =>
+    applyGuideResults({
+      sitemap: new Map([["AZ-901", "2026-09-01"]]),
+      previousGuides: new Map([["AZ-901", previous]]),
+      selected: new Set(["AZ-901"]),
+      results: new Map([["AZ-901", guideOk(lines)]]),
+      accept: false,
+      today: "2026-10-09",
+    }).changes.map((change) => change.skills);
+  assert.deepEqual(
+    skillsOf(record(before), ["## Notices", "A tip.", ...before]),
+    [false],
+  );
+  assert.deepEqual(skillsOf(record(before), [...before, "- Do B"]), [true]);
+  // Without the text of before nobody knows: it counts as a change of the skills.
+  assert.deepEqual(
+    skillsOf(
+      { ...record(before), lines: undefined, hash: hashLines(["old"]) },
+      before,
+    ),
+    [true],
+  );
+});
+
+test("guide results: a guide that cannot be read says since when, until it is read again or its exam leaves the hub", () => {
+  const code = "AZ-901";
+  const day = (
+    previous,
+    today,
+    result,
+    { listed = true, covered = true } = {},
+  ) =>
+    applyGuideResults({
+      sitemap: new Map(listed ? [[code, "2026-09-01"]] : []),
+      previousGuides: new Map([[code, previous]]),
+      selected: new Set(listed && covered ? [code] : []),
+      results: new Map(result ? [[code, result]] : []),
+      accept: false,
+      today,
+      covered: () => covered,
+    });
+  const failed = { status: "failed", reason: "status 404" };
+  const [first] = day(guideRecord(code), "2026-10-09", failed).guides;
+  assert.deepEqual(first, { ...guideRecord(code), unreadSince: "2026-10-09" });
+  // The day stays the first one, whatever keeps the guide from being read later.
+  const later = [
+    failed,
+    { status: "unparsed", reason: "not the study guide page of AZ-901" },
+    guideOk(["b"], { missing: ["skills"] }),
+    undefined,
+  ];
+  for (const result of later)
+    assert.deepEqual(day(first, "2026-10-10", result).guides, [first]);
+  const gone = day(first, "2026-10-10", undefined, { listed: false });
+  assert.deepEqual(gone.guides, [first]);
+  assert.deepEqual(gone.notListed, [code]);
+  // Read again, unchanged or not: the day goes.
+  for (const result of [
+    { status: "notModified" },
+    guideOk(["a"]),
+    guideOk(["b"]),
+  ])
+    assert.equal(
+      "unreadSince" in day(first, "2026-10-10", result).guides[0],
+      false,
+    );
+  // A page that moved to the archive takes its exam out of the check.
+  for (const listed of [true, false]) {
+    const left = day(first, "2026-10-10", undefined, {
+      listed,
+      covered: false,
+    });
+    assert.deepEqual(left.guides, [guideRecord(code)]);
+    assert.deepEqual(left.notListed, []);
+  }
+
+  assert.deepEqual(
+    [2, 3, 4].map((days) =>
+      unreadGuides({
+        guides: [first, guideRecord("AZ-902")],
+        reasons: new Map([[code, "status 404"]]),
+        today: "2026-10-12",
+        days,
+      }),
+    ),
+    [
+      [{ code, name: "Some Exam", since: "2026-10-09", reason: "status 404" }],
+      [{ code, name: "Some Exam", since: "2026-10-09", reason: "status 404" }],
+      [],
+    ],
   );
 });
 
@@ -2092,12 +2209,16 @@ test("guide results: a failed or unreadable guide, or one that lost a section, k
       ["AZ-904", guideOk(["x"], { missing: ["skills"] })], // had skills, lost them
       ["AZ-905", guideOk(["y"], { missing: ["skills"] })], // never had them: a plain change
     ]),
-    silent: false,
+    accept: false,
     today: "2026-10-09",
   });
   const byCode = Object.fromEntries(applied.guides.map((g) => [g.code, g]));
   for (const code of ["AZ-901", "AZ-902", "AZ-903", "AZ-904"]) {
-    assert.deepEqual(byCode[code], previous.get(code), code);
+    assert.deepEqual(
+      byCode[code],
+      { ...previous.get(code), unreadSince: "2026-10-09" },
+      code,
+    );
   }
   assert.deepEqual(
     applied.failed.map((f) => [f.code, f.reason]),
@@ -2142,7 +2263,7 @@ test("guide results: 'not modified' keeps the record; a republished page with th
       ["AZ-903", guideOk(["a"], { lastModified: since })],
       ["AZ-904", { status: "notModified" }], // nothing stored to be unmodified against
     ]),
-    silent: false,
+    accept: false,
     today: "2026-10-09",
   });
   const byCode = Object.fromEntries(applied.guides.map((g) => [g.code, g]));
@@ -2162,7 +2283,10 @@ test("guide results: 'not modified' keeps the record; a republished page with th
   assert.equal(byCode["AZ-902"].lastChanged, null);
   assert.equal(byCode["AZ-903"].lastModified, since);
 
-  assert.deepEqual(byCode["AZ-904"], previous.get("AZ-904"));
+  const { lines, ...unread } = previous.get("AZ-904");
+  assert.equal(byCode["AZ-904"].hash, null);
+  assert.equal(byCode["AZ-904"].lastmod, unread.lastmod);
+  assert.equal(byCode["AZ-904"].unreadSince, "2026-10-09");
   assert.deepEqual(applied.failed, [
     { code: "AZ-904", reason: "answered 304 without a stored text" },
   ]);
@@ -2170,13 +2294,13 @@ test("guide results: 'not modified' keeps the record; a republished page with th
 
 test("guide results: a lost section is kept and only reported, until the new text is accepted on purpose", () => {
   const previous = new Map([["AZ-901", guideRecord("AZ-901")]]);
-  const run = (previousGuides, lastmod, lines, silent) =>
+  const run = (previousGuides, lastmod, lines, accept) =>
     applyGuideResults({
       sitemap: new Map([["AZ-901", lastmod]]),
       previousGuides,
       selected: new Set(["AZ-901"]),
       results: new Map([["AZ-901", guideOk(lines, { missing: ["skills"] })]]),
-      silent,
+      accept,
       today: "2026-10-09",
     });
 
@@ -2184,17 +2308,21 @@ test("guide results: a lost section is kept and only reported, until the new tex
   const normal = run(previous, "2026-09-09", ["x"], false);
   assert.deepEqual(normal.degraded, [{ code: "AZ-901", sections: ["skills"] }]);
   assert.deepEqual(normal.changes, []);
-  assert.deepEqual(normal.guides, [previous.get("AZ-901")]);
+  assert.deepEqual(normal.guides, [
+    { ...previous.get("AZ-901"), unreadSince: "2026-10-09" },
+  ]);
 
-  // FORCE_GUIDE_BASELINE accepts it, silently.
+  // FORCE_GUIDE_BASELINE accepts it, as a change of the guide.
   const accepted = run(previous, "2026-09-09", ["x"], true);
   assert.deepEqual(accepted.degraded, []);
-  assert.deepEqual(accepted.changes, []);
-  assert.deepEqual(accepted.rebaselined, ["AZ-901"]);
+  assert.deepEqual(
+    accepted.changes.map((change) => [change.code, change.missing]),
+    [["AZ-901", ["skills"]]],
+  );
   const [record] = accepted.guides;
   assert.equal(record.hash, hashLines(["x"]));
   assert.deepEqual(record.missing, ["skills"]);
-  assert.equal(record.lastChanged, null);
+  assert.equal(record.lastChanged, "2026-10-09");
 
   // It is not a trap: the next real edit is an ordinary change again.
   const next = run(
@@ -2424,7 +2552,7 @@ test("a study guide report quotes the diff and dates as 'from the study guide' a
   assert.match(report, /### Study guides updated \(1\)/);
   assert.match(
     report,
-    /\| AZ-104 Microsoft Azure Administrator \| \[Study guide\]\(https:\/\/learn\.microsoft\.com\/credentials\/certifications\/resources\/study-guides\/az-104\?WT\.mc_id=studentamb_165290\) \| `src\/content\/docs\/azure\/AZ-104\.mdx` \| \+3 \/ -3 \| 2026-03-01 → 2026-03-19 \| 2026-03-01T10:00:00Z → 2026-03-19T18:11:00Z \|/,
+    /\| AZ-104 Microsoft Azure Administrator \| \[Study guide\]\(https:\/\/learn\.microsoft\.com\/credentials\/certifications\/resources\/study-guides\/az-104\?WT\.mc_id=studentamb_165290\) \| `src\/content\/docs\/azure\/AZ-104\.mdx` \| Skills measured \| \+3 \/ -3 \| 2026-03-01 → 2026-03-19 \| 2026-03-01T10:00:00Z → 2026-03-19T18:11:00Z \|/,
   );
   assert.match(
     report,
@@ -2478,13 +2606,13 @@ test("a study guide report quotes the diff and dates as 'from the study guide' a
 });
 
 test("the guide section names its columns, says what its dates are not, and points to the notices", () => {
-  const guides = ["AZ-105", "AZ-104", "SC-300"].map((code) =>
-    reportGuide(code),
+  const guides = ["AZ-105", "AZ-103", "AZ-104", "SC-300"].map((code) =>
+    reportGuide(code, { skills: code !== "AZ-103" }),
   );
   const report = buildReport({
     exams: [],
     certs: [],
-    guides, // out of order on purpose: the report sorts them
+    guides, // out of order on purpose: the report sorts them, changed skills first
     scan: { exams: new Map(), certs: new Map() },
     today: "2026-10-09",
     hubPage: () => true,
@@ -2492,7 +2620,7 @@ test("the guide section names its columns, says what its dates are not, and poin
   const table = report
     .split("\n")
     .filter((line) => line.startsWith("|"))
-    .slice(0, 5);
+    .slice(0, 6);
   const cells = (line) => line.split("|").slice(1, -1);
   assert.deepEqual(
     cells(table[0]).map((header) => header.trim()),
@@ -2500,19 +2628,27 @@ test("the guide section names its columns, says what its dates are not, and poin
       "Exam",
       "Study guide",
       "Hub page",
+      "What changed",
       "Changed lines",
       "Sitemap lastmod",
       "Page updated_at",
     ],
   );
   // The delimiter row has one cell per column, or the table does not render.
-  assert.equal(cells(table[1]).length, 6);
+  assert.equal(cells(table[1]).length, 7);
   assert.ok(cells(table[1]).every((dashes) => /^-+$/.test(dashes)));
   assert.deepEqual(
-    table.slice(2).map((row) => row.match(/^\| (\S+)/)[1]),
-    ["AZ-104", "AZ-105", "SC-300"],
+    table
+      .slice(2)
+      .map((row) => [row.match(/^\| (\S+)/)[1], cells(row)[3].trim()]),
+    [
+      ["AZ-104", "Skills measured"],
+      ["AZ-105", "Skills measured"],
+      ["SC-300", "Skills measured"],
+      ["AZ-103", "Notices or exam updates only"],
+    ],
   );
-  assert.ok(table.slice(2).every((row) => cells(row).length === 6));
+  assert.ok(table.slice(2).every((row) => cells(row).length === 7));
 
   assert.match(
     report,
@@ -2948,7 +3084,7 @@ test("a record without its stored text still reports a changed guide, without a 
     previousGuides: new Map([["AZ-901", legacy]]),
     selected: new Set(["AZ-901"]),
     results: new Map([["AZ-901", guideOk(["a", "b"])]]),
-    silent: false,
+    accept: false,
     today: "2026-10-09",
   });
   assert.equal(applied.changes.length, 1);
@@ -2963,7 +3099,7 @@ test("guide findings come out sorted by code, whatever the order of the sitemap"
     previousGuides: new Map(codes.map((code) => [code, guideRecord(code)])),
     selected: new Set(codes),
     results: new Map(codes.map((code) => [code, guideOk(["a", code])])),
-    silent: false,
+    accept: false,
     today: "2026-10-09",
   });
   const sorted = [...codes].sort();
@@ -2982,7 +3118,7 @@ test("guide findings come out sorted by code, whatever the order of the sitemap"
     ),
     selected: new Set(codes),
     results: new Map(codes.map((code) => [code, { status: "notModified" }])),
-    silent: false,
+    accept: false,
     today: "2026-10-09",
   });
   assert.deepEqual(notModified.unchanged, sorted);
@@ -3191,6 +3327,8 @@ const CONFIG_KEYS = [
   "MAX_GUIDE_CHANGES",
   "MAX_GUIDE_CHANGE_PCT",
   "MAX_GUIDE_FETCH_FAILURES",
+  "UNREAD_GUIDE_DAYS",
+  "UNREAD_FILE",
   "FORCE_BASELINE",
   "FORCE_GUIDE_BASELINE",
   "DRIFT_CHECK",
@@ -3658,6 +3796,7 @@ async function sandbox() {
     tracker: join(dir, "learn-exams.json"),
     report: join(dir, "report.md"),
     error: join(dir, "error.md"),
+    unread: join(dir, "unread.md"),
     output: join(dir, "output"),
     docs: join(dir, "docs"),
   };
@@ -3674,6 +3813,7 @@ async function runMonitor(box, learn, extra = {}) {
     DOCS_DIR: box.docs,
     REPORT_FILE: box.report,
     ERROR_FILE: box.error,
+    UNREAD_FILE: box.unread,
     GITHUB_OUTPUT: box.output,
     MIN_CERTIFICATIONS: "5",
     MIN_STUDY_GUIDES: "3",
@@ -3735,6 +3875,7 @@ test("the first run records a silent baseline and opens no issue", async () => {
       extraction_failed: "false",
       // This sitemap lists no guides, so the guide check did not run.
       guide_check_failed: "skipped",
+      guides_unread: "skipped",
       drift_check_failed: "false",
       drift_issue_failed: "false",
       drift_items: "0",
@@ -4919,6 +5060,14 @@ async function guideWorld({
   return { world, learn, box };
 }
 
+/** One more skill in the first group of a guide: what Microsoft's update of an exam looks like. */
+const moreSkills = ({ groups: [first, ...rest] }) => ({
+  groups: [
+    { ...first, bullets: [...first.bullets, "Do something new"] },
+    ...rest,
+  ],
+});
+
 async function guideBaselined(options, extra) {
   const context = await guideWorld(options);
   const first = await runMonitor(context.box, context.learn, extra);
@@ -4943,6 +5092,7 @@ test("the first run baselines study guides silently: covered ones are hashed, th
       baseline_updated: "true",
       extraction_failed: "false",
       guide_check_failed: "false",
+      guides_unread: "false",
       drift_check_failed: "false",
       drift_issue_failed: "false",
       drift_items: "0",
@@ -5225,6 +5375,7 @@ test("changed guide text is reported once, with the diff, the hub page, both dat
       baseline_updated: "true",
       extraction_failed: "false",
       guide_check_failed: "false",
+      guides_unread: "false",
       drift_check_failed: "false",
       drift_issue_failed: "false",
       drift_items: "0",
@@ -5236,7 +5387,7 @@ test("changed guide text is reported once, with the diff, the hub page, both dat
     assert.match(report, /### Study guides updated \(1\)/);
     assert.match(
       report,
-      /\| AZ-901 Covered AZ-901 \| \[Study guide\]\(https:\/\/learn\.microsoft\.com\/credentials\/certifications\/resources\/study-guides\/az-901\?WT\.mc_id=studentamb_165290\) \| `src\/content\/docs\/azure\/AZ-901\.mdx` \| \+2 \/ -2 \| 2026-09-01 → 2026-09-15 \| 2026-09-01T10:00:00Z → 2026-09-15T08:00:00Z \|/,
+      /\| AZ-901 Covered AZ-901 \| \[Study guide\]\(https:\/\/learn\.microsoft\.com\/credentials\/certifications\/resources\/study-guides\/az-901\?WT\.mc_id=studentamb_165290\) \| `src\/content\/docs\/azure\/AZ-901\.mdx` \| Skills measured \| \+2 \/ -2 \| 2026-09-01 → 2026-09-15 \| 2026-09-01T10:00:00Z → 2026-09-15T08:00:00Z \|/,
     );
     assert.match(report, /^- ## Skills measured as of September 1, 2026$/m);
     assert.match(report, /^\+ ## Skills measured as of October 14, 2026$/m);
@@ -5515,10 +5666,10 @@ test("a hub page created after its guide was tracked gets its first hash silentl
   }
 });
 
-test("a guide that cannot be read keeps its state and is retried; it is never evidence of a change", async () => {
+test("a guide that cannot be read keeps its text and is retried; it is never evidence of a change, and after three days it has an issue", async () => {
   const { world, learn, box } = await guideBaselined();
   try {
-    const before = await readFile(box.tracker);
+    const before = await readTracker(box);
     Object.assign(world.guides["AZ-901"], {
       lastmod: "2026-09-15",
       updates: [...world.guides["AZ-901"].updates, "A new sentence."],
@@ -5532,20 +5683,103 @@ test("a guide that cannot be read keeps its state and is retried; it is never ev
 
     assert.equal(failed.code, 0, failed.stderr);
     assert.equal(failed.outputs.changes_found, "false");
-    assert.equal(failed.outputs.baseline_updated, "false");
-    assert.deepEqual(await readFile(box.tracker), before);
+    // Nothing but the day is new in the tracker, once: it says how long the guide is out of reach.
+    assert.equal(failed.outputs.baseline_updated, "true");
+    const unread = { ...guideOf(before, "AZ-901"), unreadSince: "2026-10-09" };
+    const after = await readTracker(box);
+    assert.deepEqual(guideOf(after, "AZ-901"), unread);
+    assert.deepEqual(guideOf(after, "AZ-902"), guideOf(before, "AZ-902"));
     assert.match(
       failed.stderr,
       /could not read the study guide of AZ-901 \(status 500\); kept its previous state/,
     );
+    assert.equal(failed.outputs.guides_unread, "false");
+
+    for (const [today, expected] of [
+      ["2026-10-11", "false"],
+      ["2026-10-12", "true"],
+    ]) {
+      const still = await runMonitor(box, learn, { TODAY: today });
+      assert.equal(still.outputs.guides_unread, expected, today);
+      assert.equal(still.outputs.baseline_updated, "false", today);
+      assert.equal(await exists(box.unread), expected === "true", today);
+    }
+    const issue = await readFile(box.unread, "utf8");
+    assert.match(
+      issue,
+      /^\*\*A study guide of an exam on the hub has not been read since the day below\.\*\*/,
+    );
+    assert.match(
+      issue,
+      /^\| AZ-901 Covered AZ-901 \| \[Study guide\]\(https:\/\/learn\.microsoft\.com\/credentials\/certifications\/resources\/study-guides\/az-901\?WT\.mc_id=studentamb_165290\) \| October 9, 2026 \| status 500 \|$/m,
+    );
+    assert.match(issue, /closes itself as soon as every guide is read again/);
+    assert.doesNotMatch(issue, INTERNAL_WORDS);
 
     world.guideHooks.clear();
-    const retry = await runMonitor(box, learn);
+    const retry = await runMonitor(box, learn, { TODAY: "2026-10-13" });
     assert.equal(
       retry.outputs.issue_title,
       "Microsoft Learn study guide updated: AZ-901",
     );
     assert.match(await readFile(box.report, "utf8"), /^\+ A new sentence\.$/m);
+    assert.equal(retry.outputs.guides_unread, "false");
+    assert.equal(await exists(box.unread), false);
+    assert.equal(
+      guideOf(await readTracker(box), "AZ-901").unreadSince,
+      undefined,
+    );
+  } finally {
+    await learn.close();
+  }
+});
+
+test("a study guide that drops out of the sitemap, or a sitemap that stays away, has the same issue after three days", async () => {
+  const { world, learn, box } = await guideBaselined();
+  const day = async (today) => {
+    const result = await runMonitor(box, learn, { TODAY: today });
+    assert.equal(result.code, 0, result.stderr);
+    const { baseline_updated, guide_check_failed, guides_unread } =
+      result.outputs;
+    return [baseline_updated, guide_check_failed, guides_unread];
+  };
+  try {
+    const spec = world.guides["AZ-902"];
+    delete world.guides["AZ-902"];
+    assert.deepEqual(await day("2026-10-10"), ["true", "false", "false"]);
+    assert.deepEqual(await day("2026-10-13"), ["false", "false", "true"]);
+    assert.match(
+      await readFile(box.unread, "utf8"),
+      /\| October 10, 2026 \| Learn's sitemap no longer lists it \|/,
+    );
+    // Its page moved to the archive: nobody waits for the guide any more.
+    const page = join(box.docs, "azure", "AZ-902.mdx");
+    const text = await readFile(page);
+    await rm(page);
+    assert.deepEqual(await day("2026-10-14"), ["true", "false", "false"]);
+    await writeFile(page, text);
+    world.guides["AZ-902"] = spec;
+    assert.deepEqual(await day("2026-10-15"), ["false", "false", "false"]);
+
+    // No sitemap: no guide is checked at all, and a guide of its own says nothing.
+    world.indexHook = (_request, response) => {
+      response.statusCode = 503;
+      response.end("down");
+      return true;
+    };
+    assert.deepEqual(await day("2026-10-20"), ["true", "skipped", "skipped"]);
+    assert.equal((await readTracker(box)).guidesUncheckedSince, "2026-10-20");
+    assert.deepEqual(await day("2026-10-22"), ["false", "skipped", "skipped"]);
+    assert.deepEqual(await day("2026-10-23"), ["false", "skipped", "true"]);
+    const issue = await readFile(box.unread, "utf8");
+    assert.match(
+      issue,
+      /^\*\*No study guide has been checked since October 20, 2026:\*\* the sitemap index \/_sitemaps\/sitemapindex\.xml could not be fetched \(status 503\)\. /,
+    );
+    assert.doesNotMatch(issue, INTERNAL_WORDS);
+    world.indexHook = null;
+    assert.deepEqual(await day("2026-10-24"), ["true", "false", "false"]);
+    assert.equal("guidesUncheckedSince" in (await readTracker(box)), false);
   } finally {
     await learn.close();
   }
@@ -5714,7 +5948,7 @@ test("guide_check_failed is true for a tripped failsafe, false for a guide check
     for (const code of covered.slice(0, 4)) {
       Object.assign(world.guides[code], {
         lastmod: "2026-09-20",
-        updates: [...world.guides[code].updates, "Markup changed."],
+        ...moreSkills(world.guides[code]),
       });
     }
     assert.equal(await guideCheck({ TODAY: "2026-10-11" }), "true");
@@ -5740,7 +5974,7 @@ test("guide_check_failed is true for a tripped failsafe, false for a guide check
   });
 });
 
-test("many covered guides changing at once is a markup change: the guide results are discarded and reported, the exam check goes on, and FORCE_GUIDE_BASELINE records the new text", async () => {
+test("many covered guides with other skills at once stop the guide check: its issue names them with what changed, the exam check goes on, and FORCE_GUIDE_BASELINE reports and records them", async () => {
   const covered = Array.from(
     { length: 12 },
     (_, i) => `AZ-9${String(i + 1).padStart(2, "0")}`,
@@ -5750,19 +5984,36 @@ test("many covered guides changing at once is a markup change: the guide results
     uncovered: [],
     guideOnly: [],
   });
+  const versions = async (code) =>
+    JSON.parse(
+      await readFile(
+        join(box.dir, "study-guide-history", `${code}.json`),
+        "utf8",
+      ),
+    ).versions;
   try {
     const before = await readFile(box.tracker);
     const beforeTracker = JSON.parse(before);
-    // Four of twelve (33%) new texts in one run, and a real new exam next to them.
-    for (const code of covered.slice(0, 4)) {
-      Object.assign(world.guides[code], {
-        lastmod: "2026-09-20",
-        updates: [...world.guides[code].updates, "Markup changed."],
-      });
-    }
+    // Four of twelve (33%) with other skills in one run, a fifth with another sentence in its
+    // exam updates, and a real new exam next to them.
+    const published = {
+      lastmod: "2026-09-20",
+      updatedAt: "2026-09-20T10:00:00Z",
+    };
+    for (const code of covered.slice(0, 4))
+      Object.assign(
+        world.guides[code],
+        published,
+        moreSkills(world.guides[code]),
+      );
+    Object.assign(world.guides["AZ-905"], published, {
+      updates: [...world.guides["AZ-905"].updates, "A new sentence."],
+    });
     world.certs.push(cert("azure-new-thing", [exam("AZ-950", "")]));
     world.studyGuides["AZ-950"] = "Designing New Things";
     const newExam = "New Microsoft Learn exam: AZ-950; 1 new certification";
+    const updated =
+      "study guide updated: AZ-901, AZ-902, AZ-903, AZ-904, AZ-905";
     const summary = join(box.dir, "summary.md");
 
     const byPercent = await runMonitor(box, learn, {
@@ -5776,6 +6027,7 @@ test("many covered guides changing at once is a markup change: the guide results
       baseline_updated: "true",
       extraction_failed: "false",
       guide_check_failed: "true",
+      guides_unread: "skipped",
       drift_check_failed: "false",
       drift_issue_failed: "false",
       drift_items: "0",
@@ -5788,15 +6040,20 @@ test("many covered guides changing at once is a markup change: the guide results
     assert.doesNotMatch(stoppedReport, /Study guides updated/);
     const stopped = await readTracker(box);
     assert.ok(stopped.exams.some((exam) => exam.code === "AZ-950"));
-    // ...and every guide record is exactly what it was.
+    // ...and every guide record is exactly what it was, in the history too.
     assert.deepEqual(stopped.studyGuides, beforeTracker.studyGuides);
+    assert.equal((await versions("AZ-901"))[0].corrections, undefined);
 
     const error = await readFile(box.error, "utf8");
     assert.match(
       error,
-      /4 of the 12 covered study guides looked different in one run \(4 changed text, 0 no longer parse, 0 lost a section; 33\.3%/,
+      /^4 of the 12 covered study guides looked different in one run \(4 changed skills, 0 no longer parse, 0 lost a section; 33\.3%/,
     );
     assert.match(error, /MAX_GUIDE_CHANGES 15 \/ MAX_GUIDE_CHANGE_PCT 25%/);
+    assert.match(
+      error,
+      /either a change of the page markup on Microsoft Learn or many real updates at once/,
+    );
     assert.match(error, /study guide results of this run were discarded/);
     assert.match(error, /the exam check ran as usual/);
     assert.match(error, /`force_guide_baseline`/);
@@ -5804,6 +6061,29 @@ test("many covered guides changing at once is a markup change: the guide results
     assert.match(
       error,
       /FORCE_BASELINE does the same, but also records every new exam/,
+    );
+    // Every guide is named, with its changed lines, the ones with other skills first.
+    assert.match(
+      error,
+      /Changed skills: AZ-901, AZ-902, AZ-903, AZ-904\. Changed only in the notices or the exam updates, which does not count: AZ-905\. /,
+    );
+    assert.deepEqual(
+      [
+        ...error.matchAll(
+          /^\| (AZ-\d+) .*? \| ([^|]+) \| \+(\d) \/ -(\d) \|/gm,
+        ),
+      ].map((row) => row.slice(1)),
+      [
+        ...covered
+          .slice(0, 4)
+          .map((code) => [code, "Skills measured", "1", "0"]),
+        ["AZ-905", "Notices or exam updates only", "1", "0"],
+      ],
+    );
+    assert.equal(error.match(/^\+ - Do something new$/gm).length, 4);
+    assert.match(
+      error,
+      /#### AZ-905: Covered AZ-905\n[^#]*\n\+ A new sentence\.\n/,
     );
     assert.doesNotMatch(error, INTERNAL_WORDS);
     // Loud: log, annotation, job summary.
@@ -5841,20 +6121,8 @@ test("many covered guides changing at once is a markup change: the guide results
     assert.equal(byCount.outputs.guide_check_failed, "true");
     assert.equal(byCount.outputs.study_guides_changed, "0");
 
-    // Under both limits it is news, and all four are in one issue.
-    await writeFile(box.tracker, before);
-    const calm = await runMonitor(box, learn, { MAX_GUIDE_CHANGE_PCT: "50" });
-    assert.equal(calm.code, 0, calm.stderr);
-    assert.equal(calm.outputs.guide_check_failed, "false");
-    assert.equal(calm.outputs.study_guides_changed, "4");
-    assert.equal(
-      calm.outputs.issue_title,
-      `${newExam}; study guide updated: AZ-901, AZ-902, AZ-903, AZ-904`,
-    );
-    assert.equal(await exists(box.error), false);
-
-    // The way out: re-read every covered guide in full and record the new text
-    // silently. New exams are still alerted.
+    // The way out: re-read every covered guide in full, whatever the limit, and
+    // report and record what changed like on any other day.
     await writeFile(box.tracker, before);
     world.requests.length = 0;
     const forced = await runMonitor(box, learn, { FORCE_GUIDE_BASELINE: "1" });
@@ -5864,41 +6132,55 @@ test("many covered guides changing at once is a markup change: the guide results
       baseline_updated: "true",
       extraction_failed: "false",
       guide_check_failed: "false",
+      guides_unread: "false",
       drift_check_failed: "false",
       drift_issue_failed: "false",
       drift_items: "0",
-      study_guides_changed: "0",
-      issue_title: newExam,
+      study_guides_changed: "5",
+      issue_title: `${newExam}; ${updated}`,
     });
     assert.deepEqual(guideCodesRequested(world).sort(), covered);
     assert.deepEqual(notModifiedRequests(world), []);
+    assert.match(
+      await readFile(box.report, "utf8"),
+      /### Study guides updated \(5\)/,
+    );
     const tracker = await readTracker(box);
-    for (const code of covered.slice(0, 4)) {
+    for (const code of covered.slice(0, 5)) {
       const guide = guideOf(tracker, code);
       assert.notEqual(guide.hash, guideOf(beforeTracker, code).hash, code);
       assert.equal(guide.lastmod, "2026-09-20");
-      assert.equal(guide.lastChanged, null); // a re-baseline is not a change
+      assert.equal(guide.lastChanged, "2026-10-09");
     }
-    for (const code of covered.slice(4)) {
+    for (const code of covered.slice(5)) {
       assert.deepEqual(guideOf(tracker, code), guideOf(beforeTracker, code));
     }
-    assert.doesNotMatch(
-      await readFile(box.report, "utf8"),
-      /Study guides updated/,
+    // The change pages have the new skills on the day of the run, not days later.
+    assert.deepEqual(
+      (await versions("AZ-901"))[0].corrections.map(({ day }) => day),
+      ["2026-10-09"],
     );
-    const quiet = await runMonitor(box, learn);
+    const quiet = await runMonitor(box, learn, { TODAY: "2026-10-10" });
     assert.equal(quiet.outputs.changes_found, "false");
     assert.equal(quiet.outputs.baseline_updated, "false");
     assert.equal(quiet.outputs.guide_check_failed, "false");
 
-    // FORCE_BASELINE does the same for the guides, but swallows the exam too.
+    // Under both limits nobody has to force anything.
+    await writeFile(box.tracker, before);
+    const calm = await runMonitor(box, learn, { MAX_GUIDE_CHANGE_PCT: "50" });
+    assert.equal(calm.code, 0, calm.stderr);
+    assert.equal(calm.outputs.guide_check_failed, "false");
+    assert.equal(calm.outputs.issue_title, `${newExam}; ${updated}`);
+    assert.equal(await exists(box.error), false);
+
+    // FORCE_BASELINE does the same for the guides, but swallows the exam.
     await writeFile(box.tracker, before);
     const everything = await runMonitor(box, learn, { FORCE_BASELINE: "1" });
     assert.equal(everything.code, 0, everything.stderr);
     assert.equal(everything.outputs.guide_check_failed, "false");
-    assert.equal(everything.outputs.changes_found, "false");
+    assert.equal(everything.outputs.issue_title, `Microsoft Learn ${updated}`);
     assert.equal(everything.outputs.baseline_updated, "true");
-    assert.equal(await exists(box.report), false);
+    assert.doesNotMatch(await readFile(box.report, "utf8"), /AZ-950/);
     const swallowed = await readTracker(box);
     assert.ok(swallowed.exams.some((exam) => exam.code === "AZ-950"));
     assert.equal(
@@ -5908,6 +6190,86 @@ test("many covered guides changing at once is a markup change: the guide results
   } finally {
     await learn.close();
   }
+});
+
+test("a tip that Microsoft adds to many guides at once is news, not a change of the markup: the guides with other skills on the same day are named first", async () => {
+  // October 31, 2026: 14 of 54 guides changed, ten of them only in a new tip. The check stopped,
+  // and nobody was told that the skills of the other four had changed.
+  const covered = Array.from(
+    { length: 12 },
+    (_, i) => `AZ-9${String(i + 1).padStart(2, "0")}`,
+  );
+  const { world, learn, box } = await guideBaselined({
+    covered,
+    uncovered: [],
+    guideOnly: [],
+  });
+  try {
+    for (const code of covered)
+      Object.assign(world.guides[code], {
+        updatedAt: "2026-10-31T10:00:00Z",
+        updates: [...world.guides[code].updates, "A new tip."],
+        ...(["AZ-904", "AZ-909"].includes(code)
+          ? moreSkills(world.guides[code])
+          : {}),
+      });
+    const result = await runMonitor(box, learn, { TODAY: "2026-10-31" });
+    assert.equal(result.code, 0, result.stderr);
+    assert.equal(result.outputs.guide_check_failed, "false");
+    assert.equal(result.outputs.study_guides_changed, "12");
+    assert.match(
+      result.outputs.issue_title,
+      /^Microsoft Learn study guide updated: AZ-904, AZ-909, AZ-901, AZ-902, AZ-903, AZ-905 \+6 more$/,
+    );
+    const rows = [
+      ...(await readFile(box.report, "utf8")).matchAll(
+        /^\| (AZ-\d+) .*? \| (Skills measured|Notices or exam updates only) \|/gm,
+      ),
+    ].map(([, code, what]) => [code, what]);
+    assert.deepEqual(rows.slice(0, 3), [
+      ["AZ-904", "Skills measured"],
+      ["AZ-909", "Skills measured"],
+      ["AZ-901", "Notices or exam updates only"],
+    ]);
+    assert.equal(rows.length, 12);
+  } finally {
+    await learn.close();
+  }
+});
+
+test("the issue of a stopped guide check names every guide and stays under GitHub's size limit", () => {
+  const long = (n) => `- ${"A long skill. ".repeat(18)}${n}`;
+  const changes = Array.from({ length: 40 }, (_, i) => ({
+    code: `AZ-${900 + i}`,
+    name: `Exam ${i}`,
+    skills: i % 2 === 0,
+    missing: [],
+    diff: summarizeDiff(
+      ["## Skills measured"],
+      ["## Skills measured", ...Array.from({ length: 40 }, (_, n) => long(n))],
+    ),
+  }));
+  const report = buildStoppedReport({
+    message: "The check stopped.",
+    changes,
+    unparsed: [
+      { code: "SC-300", reason: "not the study guide page of SC-300" },
+    ],
+    degraded: [{ code: "DP-900", sections: ["updates", "skills"] }],
+  });
+  assert.ok(report.length <= 59000, `${report.length} characters`);
+  assert.match(
+    report,
+    /^The check stopped\.\n\n### No longer parse \(1\)\n\n- SC-300: not the study guide page of SC-300\n/,
+  );
+  assert.match(
+    report,
+    /### Lost a section \(1\)\n\n- DP-900: the "Updates to the exam" and "Skills measured" section is not in the page markup\n/,
+  );
+  assert.match(report, /### Changed text \(40\)/);
+  for (const { code } of changes)
+    assert.ok(report.includes(`| ${code} `), code);
+  assert.match(report, /more changed lines are not shown here/);
 });
 
 test("guide pages that no longer parse, or lost a section, only warn; many of them stop the guide check, and FORCE_GUIDE_BASELINE accepts what can be accepted", async () => {
@@ -5929,9 +6291,15 @@ test("guide pages that no longer parse, or lost a section, only warn; many of th
 
     assert.equal(result.code, 0, result.stderr);
     assert.equal(result.outputs.changes_found, "false");
-    assert.equal(result.outputs.baseline_updated, "false");
     assert.equal(result.outputs.guide_check_failed, "false");
-    assert.deepEqual(await readFile(box.tracker), before);
+    const was = JSON.parse(before);
+    const kept = await readTracker(box);
+    for (const code of ["AZ-901", "AZ-902", "AZ-903"])
+      assert.deepEqual(guideOf(kept, code), {
+        ...guideOf(was, code),
+        unreadSince: "2026-10-09",
+      });
+    await writeFile(box.tracker, before);
     assert.match(
       result.stderr,
       /WARNING: the study guide of AZ-901 could not be parsed \(not the study guide page of AZ-901\); kept its previous state\./,
@@ -5959,7 +6327,7 @@ test("guide pages that no longer parse, or lost a section, only warn; many of th
     assert.equal(flood.outputs.guide_check_failed, "true");
     assert.match(
       await readFile(box.error, "utf8"),
-      /3 of the 4 covered study guides looked different in one run \(0 changed text, 2 no longer parse, 1 lost a section;/,
+      /3 of the 4 covered study guides looked different in one run \(0 changed skills, 2 no longer parse, 1 lost a section;.* No longer parse: AZ-901, AZ-902\. Lost a section: AZ-903\. /,
     );
     assert.deepEqual(await readFile(box.tracker), before);
 
@@ -5973,7 +6341,7 @@ test("guide pages that no longer parse, or lost a section, only warn; many of th
     assert.equal(tight.outputs.guide_check_failed, "true");
     assert.match(
       await readFile(box.error, "utf8"),
-      /2 of the 4 covered study guides looked different in one run \(0 changed text, 2 no longer parse, 0 lost a section;/,
+      /2 of the 4 covered study guides looked different in one run \(0 changed skills, 2 no longer parse, 0 lost a section;/,
     );
     assert.deepEqual(await readFile(box.tracker), before);
 
@@ -5989,9 +6357,8 @@ test("guide pages that no longer parse, or lost a section, only warn; many of th
     assert.equal(forced.outputs.baseline_updated, "true");
     assert.match(forced.stderr, /study guide of AZ-901 could not be parsed/);
     const tracker = await readTracker(box);
-    const was = JSON.parse(before);
-    assert.deepEqual(guideOf(tracker, "AZ-901"), guideOf(was, "AZ-901"));
-    assert.deepEqual(guideOf(tracker, "AZ-902"), guideOf(was, "AZ-902"));
+    assert.equal(guideOf(tracker, "AZ-901").hash, guideOf(was, "AZ-901").hash);
+    assert.equal(guideOf(tracker, "AZ-902").hash, guideOf(was, "AZ-902").hash);
     const accepted = guideOf(tracker, "AZ-903");
     assert.deepEqual(accepted.missing, ["skills"]);
     assert.notEqual(accepted.hash, guideOf(was, "AZ-903").hash);
@@ -6131,9 +6498,11 @@ test("slow guide pages hit the guide deadline: the guides keep their record and 
       result.stderr,
       /not fetched \(deadline or too many failures\)/,
     );
-    // No guide record changed, and each is retried the next day.
+    // The guides keep their text, and each is retried the next day.
     assert.deepEqual(
-      (await readTracker(box)).studyGuides,
+      (await readTracker(box)).studyGuides.map(
+        ({ unreadSince, ...guide }) => guide,
+      ),
       JSON.parse(before).studyGuides,
     );
     world.guideHooks.clear();
@@ -8686,6 +9055,7 @@ test("drift end to end: the first run reports the problems that exist, an unchan
       baseline_updated: "true",
       extraction_failed: "false",
       guide_check_failed: "false",
+      guides_unread: "false",
       drift_check_failed: "false",
       drift_issue_failed: "false",
       drift_items: "1",
@@ -9815,6 +10185,10 @@ test("the issues are labelled and read the files the script writes", () => {
     /^ {6}REPORT_FILE: \/tmp\/new-exam-report\.md$/m,
   );
   assert.match(workflowSource, /^ {6}ERROR_FILE: \/tmp\/new-exam-error\.md$/m);
+  assert.match(
+    workflowSource,
+    /^ {6}UNREAD_FILE: \/tmp\/new-exam-unread\.md$/m,
+  );
   assert.equal(file(STEP_ISSUE), "/tmp/new-exam-report.md");
   assert.equal(file(STEP_GUIDES), "/tmp/new-exam-error.md");
   assert.equal(file(STEP_FAILED), "/tmp/new-exam-error.md");
@@ -10164,8 +10538,8 @@ test("the monitor records every covered study guide in the study guide history, 
     );
     assert.equal((await history("AZ-902")).versions.length, 1);
 
-    // A text accepted silently (FORCE_GUIDE_BASELINE, after the way the text is read changed) is
-    // not a version of the guide: nothing is recorded for it.
+    // A text accepted with FORCE_GUIDE_BASELINE is in the history the same day, and the next run
+    // finds nothing left to record.
     Object.assign(world.guides["AZ-902"], {
       lastmod: "2026-10-13",
       updatedAt: "2026-10-13T10:00:00Z",
@@ -10174,13 +10548,48 @@ test("the monitor records every covered study guide in the study guide history, 
         { title: "Group B (30–35%)", bullets: ["Do B1", "Do B2"] },
       ],
     });
-    const forced = await runMonitor(box, learn, {
-      TODAY: "2026-10-13",
-      FORCE_GUIDE_BASELINE: "1",
-    });
+    const force = (today) =>
+      runMonitor(box, learn, { TODAY: today, FORCE_GUIDE_BASELINE: "1" });
+    const forced = await force("2026-10-13");
     assert.equal(forced.code, 0, forced.stderr);
-    assert.equal((await history("AZ-902")).versions.length, 1);
-    assert.doesNotMatch(forced.stdout, /Study guide history: AZ-902/);
+    assert.match(forced.stdout, /Study guide history: AZ-902 \(corrected\)\./);
+    const [version, ...none] = (await history("AZ-902")).versions;
+    assert.deepEqual(none, []);
+    assert.equal(version.lines.includes("- Do A3"), false);
+    assert.deepEqual(
+      version.corrections.map(({ day }) => day),
+      ["2026-10-13"],
+    );
+    const next = await runMonitor(box, learn, { TODAY: "2026-10-14" });
+    assert.equal(next.outputs.baseline_updated, "false");
+    assert.doesNotMatch(next.stdout, /Study guide history/);
+
+    // A guide the script only reads differently now (here: it missed a skill before) although
+    // Microsoft's page is the same: the newest version takes over the lines, without an entry.
+    const right = await history("AZ-903");
+    const without = (lines) => lines.filter((line) => line !== "- Do B2");
+    const wrong = structuredClone(right);
+    wrong.versions[0].lines = without(wrong.versions[0].lines);
+    assert.notDeepEqual(wrong, right);
+    await writeFile(historyFile("AZ-903"), JSON.stringify(wrong));
+    const misread = await readTracker(box);
+    const guide = guideOf(misread, "AZ-903");
+    guide.lines = without(guide.lines);
+    guide.hash = hashLines(guide.lines);
+    await writeFile(box.tracker, JSON.stringify(misread, null, 2) + "\n");
+    const reread = await force("2026-10-15");
+    assert.match(reread.stdout, /Study guide history: AZ-903 \(reread\)\./);
+    assert.equal(reread.outputs.changes_found, "false");
+    assert.equal(reread.outputs.baseline_updated, "true");
+    assert.deepEqual(await history("AZ-903"), right);
+
+    // The commit step takes the history too: a file that is written without a new tracker is a
+    // reason for it.
+    await rm(historyFile("AZ-904"));
+    const restored = await runMonitor(box, learn, { TODAY: "2026-10-16" });
+    assert.match(restored.stdout, /Study guide history: AZ-904 \(first\)\./);
+    assert.match(restored.stdout, /Tracker unchanged/);
+    assert.equal(restored.outputs.baseline_updated, "true");
   } finally {
     await learn.close();
   }

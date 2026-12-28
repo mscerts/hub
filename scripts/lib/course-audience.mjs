@@ -216,6 +216,7 @@ export function buildAudience(audience, decisions) {
     lists: audience.lists.map((l, index) => ({
       ...(l.lead ? { lead: l.lead } : {}),
       kind: l.kind,
+      ...(l.after === undefined ? {} : { after: l.after }),
       items: l.items.map((text) => {
         if (l.kind !== "prerequisite") return { text };
         const key = keys.get(`${index}|${text}`);
@@ -270,6 +271,7 @@ export function audienceProblems(audience, { guideAudience = null } = {}) {
         a.lists.map((l) => [
           l.kind,
           l.lead ?? null,
+          l.after ?? null,
           l.items.map((i) => i.text ?? i),
         ]),
       ]);

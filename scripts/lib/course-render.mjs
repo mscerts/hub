@@ -178,8 +178,7 @@ function headingIds(course, only) {
   if (course.audience) {
     idOf("Audience profile");
     for (const list of course.audience.lists)
-      if (list.lead || list.kind === "prerequisite")
-        idOf(list.lead ?? "Prerequisites");
+      if (leadHeading(list)) idOf(leadHeading(list));
   }
   for (const domain of course.domains) {
     const groups = domain.groups.filter((g) => shownGroup(g, only));
@@ -255,17 +254,34 @@ function overlapNote(task, shown) {
   return out;
 }
 
+/** The longest line that can head a list of the audience profile; a longer one is a paragraph with a colon. */
+const LEAD_HEADING_MAX = 80;
+
+/** The heading of a list of the audience profile: the line that leads it when it is one short sentence, else null. */
+const leadHeading = ({ lead }) =>
+  lead && lead.length <= LEAD_HEADING_MAX && !/[.!?]\s/.test(lead)
+    ? lead
+    : null;
+
 /**
- * The audience profile: the guide's own words, then a card for each resource the maintainer chose for a concept
- * (the concept is the title, the resource its description), then the concepts that have no resource as a list.
- * A page of Learn gets the tracking parameter; a page of another site is linked as it is.
+ * The audience profile: the guide's own words in the guide's order (a list says after how many paragraphs it comes).
+ * A list whose items are concepts has a card for each resource the maintainer chose for one (the concept is the
+ * title, the resource its description), then the concepts that have no resource as text. A page of Learn gets the
+ * tracking parameter; a page of another site is linked as it is.
  */
 function audienceSection(audience, { review, headings = markdownHeadings }) {
   const out = [headings.h(2, "Audience profile"), ""];
-  for (const paragraph of audience.intro) out.push(plain(paragraph), "");
+  const left = [...audience.intro];
+  const paragraphs = (count) => {
+    for (const text of left.splice(0, count)) out.push(plain(text), "");
+  };
   let open = 0;
   for (const list of audience.lists) {
-    if (list.lead) out.push(headings.h(3, list.lead), "");
+    const written = audience.intro.length - left.length;
+    paragraphs((list.after ?? audience.intro.length) - written);
+    const heading = leadHeading(list);
+    if (heading) out.push(headings.h(3, heading), "");
+    else if (list.lead) out.push(`${plain(list.lead)}:`, "");
     if (list.kind !== "prerequisite") {
       out.push(...list.items.map((i) => `- ${plain(i.text)}`), "");
       continue;
@@ -283,6 +299,7 @@ function audienceSection(audience, { review, headings = markdownHeadings }) {
       open += bare.filter((i) => i.picks === undefined).length;
     }
   }
+  paragraphs(left.length);
   if (review && open > 0)
     out.push(
       ":::caution",
@@ -363,7 +380,7 @@ function headingTexts(course, only) {
   if (course.audience) {
     list.push({ text: "Audience profile" });
     for (const l of course.audience.lists)
-      if (l.lead) list.push({ text: l.lead });
+      if (leadHeading(l)) list.push({ text: leadHeading(l) });
   }
   for (const domain of course.domains) {
     const groups = domain.groups.filter((g) => shownGroup(g, only));

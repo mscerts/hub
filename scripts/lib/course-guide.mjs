@@ -144,12 +144,13 @@ const PREREQUISITE_LEAD =
   /\b(familiar|experience|knowledge|proficien|background|competenc|skilled|understanding|training in)/i;
 
 /**
- * The audience profile section of a study guide as the New Exam Monitor stores it (`lines`): the text before the
- * first list (`intro`) and every list with the line that leads it. A list is a `prerequisite` list when its lead
- * says what the candidate should be familiar with, know or have experience with, else a `role` list (the
- * candidate's responsibilities), which needs no resource. Returns null when the guide has no such section.
- * `{ intro: [text], lists: [{ lead, kind, items: [text] }] }`; a guide that only describes the audience in prose
- * has no list: the maintainer then writes the concepts into the decisions file.
+ * The audience profile section of a study guide as the New Exam Monitor stores it (`lines`): its paragraphs
+ * (`intro`) and every list with the line that leads it. A list is a `prerequisite` list when its lead says what the
+ * candidate should be familiar with, know or have experience with, else a `role` list (the candidate's
+ * responsibilities), which needs no resource. Returns null when the guide has no such section.
+ * `{ intro: [text], lists: [{ lead, kind, items: [text], after? }] }`: `after` is the number of paragraphs that come
+ * before the list, and is left out when all of them do. A guide that only describes the audience in prose has no
+ * list: the maintainer then writes the concepts into the decisions file.
  */
 export function parseAudience(lines) {
   const list = Array.isArray(lines) ? lines.map((l) => String(l ?? "")) : [];
@@ -164,41 +165,44 @@ export function parseAudience(lines) {
   const intro = [];
   const lists = [];
   let current = null;
+  const open = (lead) => {
+    current = { lead, items: [], after: intro.length };
+    lists.push(current);
+  };
+  /** Ends the current list; a line with a colon that no list followed was a paragraph. */
+  const close = () => {
+    if (current && current.items.length === 0) {
+      lists.pop();
+      intro.push(`${current.lead}:`);
+    }
+    current = null;
+  };
   for (const raw of list.slice(at + 1, end)) {
     const line = raw.trim();
     if (!line) continue;
     const bullet = /^[-*]\s+(.*\S)\s*$/.exec(line);
     if (bullet) {
-      if (!current) {
-        current = { lead: null, items: [] };
-        lists.push(current);
-      }
+      if (!current) open(null);
       current.items.push(squish(bullet[1]));
-    } else if (/:\s*$/.test(line)) {
-      current = { lead: squish(line.replace(/:\s*$/, "")), items: [] };
-      lists.push(current);
-    } else {
-      current = null;
-      intro.push(squish(line));
-    }
-  }
-  const kept = [];
-  for (const l of lists) {
-    if (l.items.length === 0) {
-      if (l.lead) intro.push(`${l.lead}:`);
       continue;
     }
-    const lead = l.lead ?? "";
-    kept.push({
-      lead: l.lead,
+    close();
+    if (/:\s*$/.test(line)) open(squish(line.replace(/:\s*$/, "")));
+    else intro.push(squish(line));
+  }
+  close();
+  return {
+    intro,
+    lists: lists.map(({ lead, items, after }) => ({
+      lead,
       kind:
-        !ROLE_LEAD.test(lead) && PREREQUISITE_LEAD.test(lead)
+        !ROLE_LEAD.test(lead ?? "") && PREREQUISITE_LEAD.test(lead ?? "")
           ? "prerequisite"
           : "role",
-      items: l.items,
-    });
-  }
-  return { intro, lists: kept };
+      items,
+      ...(after < intro.length ? { after } : {}),
+    })),
+  };
 }
 
 /**

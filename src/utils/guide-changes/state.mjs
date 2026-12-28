@@ -7,7 +7,7 @@ import {
   isEarlier,
   isMonth,
 } from "../guide-change-date.mjs";
-import { VERSION_TITLE_THRESHOLD, changeKind, diffVersions } from "./diff.mjs";
+import { changeKind, compareVersions } from "./diff.mjs";
 
 const MONTHS = [
   "January",
@@ -131,6 +131,8 @@ function tasksSentence(stats) {
   if (added) did.push(`added ${tasks(added)}`);
   if (removed) did.push(`removed ${tasks(removed)}`);
   if (reworded) did.push(`reworded ${someTasks(reworded)}`);
+  if (moved)
+    did.push(`moved ${someTasks(moved)} to another place in the guide`);
   const share = changed / Math.max(stats.totalBefore, stats.totalNow, 1);
   if (share < SMALL_SHARE)
     return `Microsoft made small changes to the study guide: it ${list(did)}. Most of the guide is the same.`;
@@ -168,8 +170,10 @@ function weightsSentence(diff) {
  * banner, the course page and the change page all show it (docs/study-guide-changes.md). Empty for no change.
  */
 export function summarise(diff, kind) {
-  if (kind === "rewritten")
-    return `Microsoft largely rewrote the study guide: ${diff.stats.added + diff.stats.reworded} of its ${diff.stats.totalNow} tasks are new or reworded, so expect noticeably different material.`;
+  if (kind === "rewritten") {
+    const weights = diff.stats.weightsChanged && weightsSentence(diff);
+    return `Microsoft largely rewrote the study guide: ${diff.stats.added + diff.stats.reworded} of its ${diff.stats.totalNow} tasks are new or reworded, so expect noticeably different material.${weights ? ` The share of the exam each area counts for also changed (${weights}).` : ""}`;
+  }
   if (kind === "weights")
     return `Microsoft changed how much each area counts toward the exam (${weightsSentence(diff)}). The tasks themselves are the same.`;
   if (kind === "topics") {
@@ -200,8 +204,7 @@ export function summarise(diff, kind) {
   return "";
 }
 
-const compare = (a, b) =>
-  diffVersions(a.lines, b.lines, { titleThreshold: VERSION_TITLE_THRESHOLD });
+const compare = (a, b) => compareVersions(a.lines, b.lines);
 
 /** Whether two versions are one: the same date and the same skills, weights and audience profile. */
 const sameVersion = (a, b) =>

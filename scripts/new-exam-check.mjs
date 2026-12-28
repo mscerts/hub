@@ -109,10 +109,19 @@
  *     keeps its previous record too, with no alert: it warns loudly, every run,
  *     until the section is back or FORCE_GUIDE_BASELINE accepts the new text
  *     (the loss may be a broken page rather than a change).
+ *   - A report says of every changed guide whether its "Skills measured" text
+ *     changed or only its notices and exam updates, and lists the former first.
+ *   - A guide that was not read for UNREAD_GUIDE_DAYS (for any of the reasons
+ *     above, or because the sitemap no longer lists it) is no news either, but
+ *     its changes stay unseen: `unreadSince` counts the days, and
+ *     guides_unread=true with the table in UNREAD_FILE has the workflow keep one
+ *     issue until every guide is read again.
  *   - A sitemap problem (index or file unreadable, fewer than MIN_STUDY_GUIDES
  *     guides) skips all study guide logic for the run with a loud warning (log,
  *     workflow annotation, job summary); the exam detection is not affected, and
- *     guide_check_failed=skipped says that no guide was checked.
+ *     guide_check_failed=skipped says that no guide was checked. After
+ *     UNREAD_GUIDE_DAYS without any guide check (`guidesUncheckedSince`) this
+ *     sets guides_unread too.
  *   - The study guide failsafe below never blocks the exam detection either:
  *     it discards the guide results of the run, keeps every guide record as it
  *     was, and reports itself (guide_check_failed=true, ERROR_FILE, log, job
@@ -139,13 +148,20 @@
  * code 0, guide records untouched, no guide alert):
  *   - more than MAX_GUIDE_CHANGES covered study guides (or, with at least 10
  *     tracked, more than MAX_GUIDE_CHANGE_PCT of them) look different in one
- *     run: a changed text hash, a page that no longer parses, or a lost section.
- *     That is a markup or normalization change on Learn, not news. The way out
- *     is FORCE_GUIDE_BASELINE, which re-reads every covered guide in full and
- *     records the new text silently (a lost section is accepted too) without
- *     touching the exam detection. A page that does not parse is never
- *     recorded: a few of them only warn, many of them keep tripping the
- *     failsafe until the parser is fixed.
+ *     run: changed skills, a page that no longer parses, or a lost section. A
+ *     guide whose notices or exam updates alone changed does not count, because
+ *     Microsoft adds the same tip to many guides at once (ten of the 14 guides
+ *     that stopped the check on 2026-10-31). That many are a markup change on
+ *     Learn or many real updates at once, and only a person can tell: ERROR_FILE
+ *     names every guide with its changed lines. The way out is
+ *     FORCE_GUIDE_BASELINE, which re-reads every covered guide in full and
+ *     accepts the new text (a lost section too) whatever the number, without
+ *     touching the exam detection. The accepted guides are reported and recorded
+ *     in the version history like on any other day; only a guide whose page
+ *     Microsoft did not republish (`updatedAt` is the same: the way the text is
+ *     read changed, not the guide) is recorded silently. A page that does not
+ *     parse is never recorded: a few of them only warn, many of them keep
+ *     tripping the failsafe until the parser is fixed.
  *
  * Hub vs Learn drift ("Step 7", see evaluateDrift). Everything above compares
  * Learn with its OWN previous copy; this step compares what Learn says NOW with
@@ -214,8 +230,8 @@
  *     levels, roles, exams, firstSeen, lastSeen }], exams: [{ code, name, beta, betaEvidence,
  *     certifications, products, url, announcements, firstSeen, lastSeen }],
  *     studyGuides: [{ code, name?, headingName?, lastmod, hash, updatedAt,
- *     lastModified?, firstSeen, lastChanged, missing?, lines? }],
- *     certRenames: [{ slug, from, to, firstSeen }] }
+ *     lastModified?, firstSeen, lastChanged, unreadSince?, missing?, lines? }],
+ *     certRenames: [{ slug, from, to, firstSeen }], guidesUncheckedSince? }
  *   The file is only rewritten when something other than lastSynced / lastSeen
  *   changed, so an unchanged Learn never produces a daily diff. `lastSeen` is
  *   refreshed whenever the file is rewritten for another reason: it means
@@ -230,9 +246,12 @@
  *   <meta name="updated_at">, `lastModified` the Last-Modified header of the
  *   page when it was last read (sent back as If-Modified-Since; it moves when
  *   Learn republishes the page, with or without a text change), `lastChanged`
- *   the day the hash last changed (null at baseline), `missing` the sections
- *   not found in the markup ("updates", "skills") and `lines` the normalized
- *   text the hash covers, kept to render the diff. A tracker without
+ *   the day the hash last changed (null at baseline), `unreadSince` the first
+ *   day the guide could not be read (only while it cannot), `missing` the
+ *   sections not found in the markup ("updates", "skills") and `lines` the
+ *   normalized text the hash covers, kept to render the diff.
+ *   `guidesUncheckedSince` is the first day on which no guide was checked at all
+ *   (only while that lasts). A tracker without
  *   `studyGuides` is valid and gets them baselined. `name` is the exam name of
  *   the guide's page title ("Study guide for Exam CODE: name") and `headingName`
  *   the one of the page's own heading, stored only when the two differ (neither
@@ -255,7 +274,10 @@
  *                        docs/study-guide-changes.md)
  *   DOCS_DIR             src/content/docs
  *   REPORT_FILE          <tmpdir>/new-exam-report.md
- *   ERROR_FILE           <tmpdir>/new-exam-error.md
+ *   ERROR_FILE           <tmpdir>/new-exam-error.md (why the run failed, or the
+ *                        guides that stopped the study guide check)
+ *   UNREAD_FILE          <tmpdir>/new-exam-unread.md (the study guides that have
+ *                        not been read for UNREAD_GUIDE_DAYS)
  *   GITHUB_OUTPUT        <tmpdir>/github-output
  *   GITHUB_STEP_SUMMARY  unset (when set, a baseline run appends the exams it
  *                        swallowed silently to it, and a run appends what the
@@ -272,20 +294,23 @@
  *   MAX_NEW_PCT          25
  *   MIN_STUDY_GUIDES     40  (fewer certification guides in the sitemap = the
  *                        sitemap is not trusted, study guide logic is skipped)
- *   MAX_GUIDE_CHANGES    15  (covered guides that look different in one run)
+ *   MAX_GUIDE_CHANGES    15  (covered guides with changed skills, an unparsable
+ *                        page or a lost section in one run)
  *   MAX_GUIDE_CHANGE_PCT 25  (same, as a share of the covered guides)
  *   MAX_GUIDE_FETCH_FAILURES 10 (stop reading guides after this many failures)
+ *   UNREAD_GUIDE_DAYS    3   (days a guide, or every guide, may stay unread
+ *                        before it is worth an issue)
  *   FORCE_BASELINE       unset (1 = skip the MAX_NEW_* failsafes and record
  *                        every new exam and certification silently, e.g. after
  *                        a bulk change; it also does what FORCE_GUIDE_BASELINE
  *                        does; the workflow sets it from its `force_baseline`
  *                        input)
  *   FORCE_GUIDE_BASELINE unset (1 = re-read every covered study guide in full
- *                        and record its new text silently, a lost section
- *                        included, e.g. after a bulk update or a markup change;
- *                        new exams and certifications are still alerted; the
- *                        workflow sets it from its `force_guide_baseline`
- *                        input)
+ *                        and accept its text, a lost section included, however
+ *                        many differ, e.g. after a bulk update or a markup
+ *                        change; the changed guides are reported in the issue,
+ *                        new exams and certifications as usual; the workflow
+ *                        sets it from its `force_guide_baseline` input)
  *   FETCH_DELAY_MS       600  (per worker, between requests; 2 workers)
  *   FETCH_ATTEMPTS       3
  *   RETRY_BASE_MS        3000 (backoff base for 429/5xx/network errors)
@@ -322,10 +347,15 @@
  *
  * Writes GITHUB_OUTPUT keys: changes_found (a new exam, a new certification or
  * a changed study guide to report in the exam issue; the drift issue is kept by
- * the script itself and never sets it), baseline_updated, extraction_failed,
+ * the script itself and never sets it), baseline_updated (the tracker or a file
+ * of the version history was written: there is something to commit),
+ * extraction_failed,
  * guide_check_failed ("true": the study guide failsafe stopped the guide part,
  * the message is in ERROR_FILE; "false": the guide check ran; "skipped": it did
  * not run, because the sitemap could not be read or the run failed first),
+ * guides_unread ("true": a guide, or all of them, have not been read for
+ * UNREAD_GUIDE_DAYS, the table is in UNREAD_FILE; "false": the guide check ran
+ * and none has been out of reach that long; "skipped": this run cannot tell),
  * drift_check_failed (the drift step did not run; the message is in
  * DRIFT_ERROR_FILE and in the "could not run" issue), drift_issue_failed (a `gh`
  * call for the drift issues failed; the exam alert and the commit went ahead),
@@ -356,6 +386,8 @@ import { AREA_BY_PREFIX, UNCOVERED_CODES } from "./lib/areas.mjs";
 import {
   readHistory,
   recordGuides,
+  recordVersion,
+  skillsSections,
   unreadDateOf,
 } from "./lib/guide-history.mjs";
 import { readSkillsOutline, skillsOutlineLink } from "./lib/skills-outline.mjs";
@@ -367,9 +399,8 @@ import {
   UNREAD_OUTLINES,
 } from "../src/utils/guide-changes/codes.mjs";
 import {
-  VERSION_TITLE_THRESHOLD,
   changeKind,
-  diffVersions,
+  compareVersions,
 } from "../src/utils/guide-changes/diff.mjs";
 import {
   STEP_BACK_DAYS,
@@ -414,6 +445,8 @@ const SITEMAP_FILE_RE = /^\/_sitemaps\/credentials_en-us_(\d+)\.xml$/i;
 const GUIDE_PCT_MIN_BASE = 10;
 // Report limits. GitHub rejects an issue body above 65,536 characters.
 const REPORT_MAX_CHARS = 60000;
+// The issue of a stopped guide check: scripts/failure-issue.mjs adds a line and cuts at the same 60,000.
+const STOPPED_MAX_CHARS = REPORT_MAX_CHARS - 1000;
 const DIFF_LINE_MAX_CHARS = 300;
 const DIFF_LIMITS = [
   { perGuide: 30, total: 150 },
@@ -466,6 +499,7 @@ export function loadConfig(env = process.env) {
     docsDir: resolveFromRoot(env.DOCS_DIR ?? "src/content/docs"),
     reportFile: env.REPORT_FILE ?? join(tmpdir(), "new-exam-report.md"),
     errorFile: env.ERROR_FILE ?? join(tmpdir(), "new-exam-error.md"),
+    unreadFile: env.UNREAD_FILE ?? join(tmpdir(), "new-exam-unread.md"),
     githubOutput: env.GITHUB_OUTPUT ?? join(tmpdir(), "github-output"),
     stepSummary: env.GITHUB_STEP_SUMMARY || "",
     minCertifications: num("MIN_CERTIFICATIONS", 50),
@@ -479,6 +513,7 @@ export function loadConfig(env = process.env) {
     maxGuideChanges: num("MAX_GUIDE_CHANGES", 15),
     maxGuideChangePct: num("MAX_GUIDE_CHANGE_PCT", 25),
     maxGuideFetchFailures: num("MAX_GUIDE_FETCH_FAILURES", 10),
+    unreadGuideDays: num("UNREAD_GUIDE_DAYS", 3),
     forceBaseline: env.FORCE_BASELINE === "1",
     forceGuideBaseline: env.FORCE_GUIDE_BASELINE === "1",
     // Hub-vs-Learn drift (see "Step 7").
@@ -587,7 +622,7 @@ function writeGuideSummary(cfg, info) {
     }
     if (applied.rebaselined.length > 0) {
       lines.push(
-        `- Text hash re-recorded silently (FORCE_GUIDE_BASELINE or FORCE_BASELINE) for: ${list(applied.rebaselined)}`,
+        `- Read differently than before although Microsoft did not republish the page, so recorded again without an issue: ${list(applied.rebaselined)}`,
       );
     }
     for (const entry of applied.failed) {
@@ -603,6 +638,11 @@ function writeGuideSummary(cfg, info) {
     for (const entry of applied.degraded) {
       lines.push(
         `- The study guide of \`${entry.code}\` lost its ${entry.sections.join(" and ")} section in the markup; its previous state was kept and no change is reported for it. Check the guide by hand; run the workflow with \`force_guide_baseline\` enabled to accept the new text.`,
+      );
+    }
+    if (applied.notListed.length > 0) {
+      lines.push(
+        `- Not in the sitemap any more, so not read: ${list(applied.notListed)}`,
       );
     }
   }
@@ -1307,6 +1347,10 @@ function normalizeGuide(guide, today) {
     ...(lastModified ? { lastModified } : {}),
     firstSeen: guide.firstSeen ?? today,
     lastChanged: guide.lastChanged ?? null,
+    // Only while the guide of a covered exam cannot be read.
+    ...(typeof guide.unreadSince === "string"
+      ? { unreadSince: guide.unreadSince }
+      : {}),
   };
   const missing = Array.isArray(guide.missing)
     ? sortedStrings(guide.missing.map(String))
@@ -1357,6 +1401,10 @@ function normalizeCertification(cert, today) {
 export function normalizeTracker(parsed, today) {
   return {
     lastSynced: parsed.lastSynced ?? null,
+    // Only while no study guide is checked at all (the sitemap cannot be read).
+    ...(typeof parsed.guidesUncheckedSince === "string"
+      ? { guidesUncheckedSince: parsed.guidesUncheckedSince }
+      : {}),
     certifications: parsed.certifications
       .filter((cert) => typeof cert?.slug === "string")
       .map((cert) => normalizeCertification(cert, today))
@@ -1721,6 +1769,7 @@ export function trackerContent(tracker) {
     exams: tracker.exams.map(({ lastSeen, ...rest }) => rest),
     studyGuides: tracker.studyGuides ?? [],
     certRenames: tracker.certRenames ?? [],
+    guidesUncheckedSince: tracker.guidesUncheckedSince ?? null,
   });
 }
 
@@ -2479,6 +2528,24 @@ export function selectGuidesToFetch({
   return selected.sort((a, b) => byCodePoint(a.code, b.code));
 }
 
+/** The skills measured part of a stored guide as text; the rest is the notices and the "Updates to the exam". */
+const skillsText = (lines) =>
+  (skillsSections(lines)[0]?.lines ?? []).join("\n");
+
+/**
+ * Whether two reads are of the same edition of a page: Learn moves the page's `updated_at` with every text change
+ * (all 92 changes from October 16 to December 23, 2026). A skills outline has only the `Last-Modified` of its PDF.
+ */
+function samePage(before, guide) {
+  const edition = (read) => read.updatedAt || read.lastModified || "";
+  return edition(before) !== "" && edition(before) === edition(guide);
+}
+
+/** The guides whose skills changed first, then those where only the notices or the exam updates did, each by code. */
+const bySkillsFirst = (a, b) =>
+  Number(a.skills === false) - Number(b.skills === false) ||
+  byCodePoint(a.code, b.code);
+
 /**
  * Turns the guide reads into the new study guide records and the findings.
  * `results` maps a code to { status: "ok" | "notModified" | "failed" |
@@ -2486,26 +2553,38 @@ export function selectGuidesToFetch({
  * started. Rules:
  *   - a fetch failure (or a guide never started) keeps the previous record and
  *     is retried next run; it is never evidence of a change;
+ *   - the record of a guide that could not be read says since when
+ *     (`unreadSince`), until it is read again; so does the one of a `covered`
+ *     exam whose guide today's sitemap no longer lists (`notListed`);
  *   - "not modified" (the server confirmed the stored Last-Modified) keeps the
  *     record and mirrors the sitemap date;
  *   - a guide that cannot be parsed, or that lost a section it had before, keeps
  *     its record too and is only reported as a warning (see `degraded`);
  *   - the first hash of a guide is recorded silently; a date that moved with
  *     identical text is recorded silently; a different hash is a change;
- *   - `silent` (a baseline, FORCE_GUIDE_BASELINE) records a different hash
- *     silently instead (`rebaselined`), a lost section included; only a page
- *     that does not parse is never recorded;
- *   - guides missing from today's sitemap stay as they were.
+ *   - `accept` (a baseline, FORCE_GUIDE_BASELINE) takes over every text, a lost
+ *     section included; only a page that does not parse is never recorded. What
+ *     Microsoft changed is a change like any other; a text that differs although
+ *     the page itself was not republished (`samePage`) is only read differently
+ *     by this script and is recorded silently (`rebaselined`);
+ *   - other guides missing from today's sitemap stay as they were.
  */
 export function applyGuideResults({
   sitemap,
   previousGuides,
   selected,
   results,
-  silent,
+  accept,
   today,
+  covered = () => false,
 }) {
   const guides = new Map(previousGuides);
+  const unread = (record) =>
+    normalizeGuide(
+      { ...record, unreadSince: record.unreadSince ?? today },
+      today,
+    );
+  const read = ({ unreadSince, ...record }) => record;
   const out = {
     guides: [],
     changes: [],
@@ -2517,7 +2596,18 @@ export function applyGuideResults({
     failed: [],
     unparsed: [],
     degraded: [],
+    notListed: [],
   };
+
+  for (const [code, record] of previousGuides) {
+    if (sitemap.has(code)) continue;
+    if (covered(code)) {
+      guides.set(code, unread(record));
+      out.notListed.push(code);
+    } else {
+      guides.set(code, read(record));
+    }
+  }
 
   for (const [code, lastmod] of sitemap) {
     const before = previousGuides.get(code);
@@ -2532,13 +2622,13 @@ export function applyGuideResults({
       };
     if (!selected.has(code)) {
       // Not fetched: the record mirrors the sitemap date.
-      guides.set(code, before ? { ...before, lastmod } : stub());
+      guides.set(code, before ? { ...read(before), lastmod } : stub());
       continue;
     }
 
     const result = results.get(code);
     if (result?.status === "notModified" && before?.hash) {
-      guides.set(code, { ...before, lastmod });
+      guides.set(code, { ...read(before), lastmod });
       out.unchanged.push(code);
       continue;
     }
@@ -2547,7 +2637,7 @@ export function applyGuideResults({
       result.status === "failed" ||
       result.status === "notModified"
     ) {
-      guides.set(code, stub());
+      guides.set(code, unread(stub()));
       out.failed.push({
         code,
         reason:
@@ -2558,7 +2648,7 @@ export function applyGuideResults({
       continue;
     }
     if (result.status === "unparsed") {
-      guides.set(code, stub());
+      guides.set(code, unread(stub()));
       out.unparsed.push({ code, reason: result.reason });
       continue;
     }
@@ -2604,7 +2694,7 @@ export function applyGuideResults({
           modifiedTo: record.lastModified ?? "",
         });
       }
-    } else if (silent) {
+    } else if (accept && samePage(before, guide)) {
       guides.set(code, fresh(before.lastChanged));
       out.rebaselined.push(code);
     } else {
@@ -2613,8 +2703,8 @@ export function applyGuideResults({
           !(before.missing ?? []).includes(section) &&
           guide.missing.includes(section),
       );
-      if (lost.length > 0) {
-        guides.set(code, before);
+      if (lost.length > 0 && !accept) {
+        guides.set(code, unread(before));
         out.degraded.push({ code, sections: lost });
       } else {
         guides.set(code, fresh(today));
@@ -2626,6 +2716,9 @@ export function applyGuideResults({
           updatedAtBefore: before.updatedAt,
           updatedAt: guide.updatedAt,
           missing: guide.missing,
+          skills:
+            !Array.isArray(before.lines) ||
+            skillsText(before.lines) !== skillsText(guide.lines),
           diff: Array.isArray(before.lines)
             ? summarizeDiff(before.lines, guide.lines)
             : null,
@@ -2649,6 +2742,7 @@ export function applyGuideResults({
   out.unchanged.sort(byCodePoint);
   out.baselined.sort(byCodePoint);
   out.rebaselined.sort(byCodePoint);
+  out.notListed.sort(byCodePoint);
   return out;
 }
 
@@ -2744,18 +2838,20 @@ async function findSkillsOutlines(cfg, sitemap, scan, deadline) {
 
 /**
  * Reads the covered guides and applies the results. When too many covered
- * guides look different in one run (a changed hash, a page that no longer
+ * guides look different in one run (changed skills, a page that no longer
  * parses or a lost section on more than MAX_GUIDE_CHANGES guides, or on more
- * than MAX_GUIDE_CHANGE_PCT of them) that is a markup or normalization change on
- * Learn, not news: the failsafe discards the study guide results of the run
- * (every guide record stays as it was, nothing is reported for them) and
- * returns its message as `failsafe`. It never throws, so the exam detection is
- * not affected. `silent` (FORCE_GUIDE_BASELINE, FORCE_BASELINE, a baseline)
- * accepts new text and lost sections, so only pages that do not parse count.
+ * than MAX_GUIDE_CHANGE_PCT of them) that may be a change of Learn's markup
+ * instead of news: the failsafe discards the study guide results of the run
+ * (every guide record stays as it was) and returns its message as `failsafe`
+ * and the guides that look different as `stopped`, for its issue. Notices do
+ * not count: Microsoft adds the same tip to many guides at once, which says
+ * nothing about the markup. It never throws, so the exam detection is not
+ * affected. `accept` (FORCE_GUIDE_BASELINE, FORCE_BASELINE, a baseline) takes
+ * new text and lost sections as they are, so only pages that do not parse count.
  */
 async function checkStudyGuides(
   cfg,
-  { sitemap, previous, covered, silent, deadline },
+  { sitemap, previous, covered, accept, deadline },
 ) {
   const previousGuides = new Map(
     previous.studyGuides.map((guide) => [guide.code, guide]),
@@ -2764,7 +2860,7 @@ async function checkStudyGuides(
     sitemap: sitemap.guides,
     previousGuides,
     covered,
-    fetchAll: silent,
+    fetchAll: accept,
   });
 
   const results = new Map();
@@ -2786,41 +2882,49 @@ async function checkStudyGuides(
     previousGuides,
     selected: new Set(selected.map((entry) => entry.code)),
     results,
-    silent,
+    accept,
     today: cfg.today,
+    covered,
   });
 
   const coveredTracked = [...sitemap.guides.keys()].filter(
     (code) => covered(code) && previousGuides.get(code)?.hash,
   ).length;
   const base = Math.max(coveredTracked, selected.length);
+  const skills = accept
+    ? []
+    : applied.changes.filter((change) => change.skills);
   const suspicious =
-    applied.changes.length + applied.unparsed.length + applied.degraded.length;
+    skills.length + applied.unparsed.length + applied.degraded.length;
   const pct = base > 0 ? (suspicious * 100) / base : 0;
-  let failsafe = null;
   if (
     suspicious > cfg.maxGuideChanges ||
     (base >= GUIDE_PCT_MIN_BASE && pct > cfg.maxGuideChangePct)
   ) {
-    const examples = [
-      ...applied.changes.map((change) => change.code),
-      ...applied.unparsed.map((entry) => entry.code),
-      ...applied.degraded.map((entry) => entry.code),
-    ].slice(0, 5);
-    failsafe =
+    const named = (label, entries) =>
+      entries.length
+        ? `${label}: ${entries.map((entry) => entry.code).join(", ")}. `
+        : "";
+    const failsafe =
       `${suspicious} of the ${base} covered study guides looked different in one run ` +
-      `(${applied.changes.length} changed text, ${applied.unparsed.length} no longer parse, ` +
+      `(${skills.length} changed skills, ${applied.unparsed.length} no longer parse, ` +
       `${applied.degraded.length} lost a section; ${pct.toFixed(1)}%, limits MAX_GUIDE_CHANGES ${cfg.maxGuideChanges} / ` +
-      `MAX_GUIDE_CHANGE_PCT ${cfg.maxGuideChangePct}%). That points to a markup or normalization change on ` +
-      "Microsoft Learn, not news. The study guide results of this run were discarded: every study guide record " +
-      "stays as it was and nothing is reported for the guides; the exam check ran as usual. " +
-      `Examples: ${examples.join(", ")}. If the changes are real, run the workflow manually with ` +
+      `MAX_GUIDE_CHANGE_PCT ${cfg.maxGuideChangePct}%). That is either a change of the page markup on Microsoft Learn ` +
+      "or many real updates at once, so somebody has to look at the guides first. The study guide results of this run " +
+      "were discarded: every study guide record stays as it was; the exam check ran as usual. " +
+      named("Changed skills", skills) +
+      named("No longer parse", applied.unparsed) +
+      named("Lost a section", applied.degraded) +
+      named(
+        "Changed only in the notices or the exam updates, which does not count",
+        accept ? [] : applied.changes.filter((change) => !change.skills),
+      ) +
+      "If the changes are real, run the workflow manually with " +
       "`force_guide_baseline` enabled (or run the script locally with FORCE_GUIDE_BASELINE=1 and commit the " +
-      "tracker): it re-reads every covered guide and records the new text silently, a lost section included. " +
+      "tracker and the study guide history): it re-reads every covered guide, accepts the new text, a lost section " +
+      "included, and reports the changes in an issue like on any other day. " +
       "A page that does not parse is never recorded, so many of them keep tripping this check until the parser " +
       "is fixed. FORCE_BASELINE does the same, but also records every new exam and certification silently.";
-  }
-  if (failsafe) {
     return {
       ...applied,
       guides: previous.studyGuides,
@@ -2833,6 +2937,7 @@ async function checkStudyGuides(
       selected,
       results,
       failsafe,
+      stopped: { changes: applied.changes, guides: applied.guides },
     };
   }
 
@@ -3009,9 +3114,7 @@ export function guideStepNote(history, today) {
     );
   if (!mistakes.has(index - 1)) return "";
   const before = versions[versionBefore(versions, index, mistakes)];
-  const diff = diffVersions(before.lines, versions[index].lines, {
-    titleThreshold: VERSION_TITLE_THRESHOLD,
-  });
+  const diff = compareVersions(before.lines, versions[index].lines);
   const kind = changeKind(diff);
   const [period] = detourPeriods(versions, mistakes).slice(-1);
   return (
@@ -3037,9 +3140,9 @@ export function guideDateNote(history, today) {
   );
 }
 
-/** The "Study guides updated" section: table, per guide diff, steps. */
-function buildGuideSection(guides, { perGuide, total }, shortened) {
-  const sorted = [...guides].sort((a, b) => byCodePoint(a.code, b.code));
+/** The table of the changed guides, the ones with changed skills first, and what changed in each of them. */
+function guideTableAndBlocks(guides, { perGuide, total }) {
+  const sorted = [...guides].sort(bySkillsFirst);
   const rows = sorted.map((guide) => {
     const hubPath = hubPagePath(guide.code);
     const lines = guide.diff
@@ -3048,7 +3151,8 @@ function buildGuideSection(guides, { perGuide, total }, shortened) {
     return (
       `| ${guide.code}${guide.name ? ` ${learnCell(guide.name)}` : ""} | ` +
       `[Study guide](${markdownUrl(studyGuideUrl(guide.code))}) | ` +
-      `${hubPath ? `\`${hubPath}\`` : "—"} | ${lines} | ` +
+      `${hubPath ? `\`${hubPath}\`` : "—"} | ` +
+      `${guide.skills === false ? "Notices or exam updates only" : "Skills measured"} | ${lines} | ` +
       `${arrowCell(guide.lastmodBefore, guide.lastmod)} | ` +
       `${arrowCell(guide.updatedAtBefore, guide.updatedAt)} |`
     );
@@ -3121,6 +3225,16 @@ function buildGuideSection(guides, { perGuide, total }, shortened) {
   });
 
   return [
+    "| Exam | Study guide | Hub page | What changed | Changed lines | Sitemap lastmod | Page updated_at |\n" +
+      "|------|-------------|----------|--------------|---------------|-----------------|-----------------|\n" +
+      rows.join("\n"),
+    ...blocks,
+  ];
+}
+
+/** The "Study guides updated" section: table, per guide diff, steps. */
+function buildGuideSection(guides, limits, shortened) {
+  return [
     `### Study guides updated (${guides.length})`,
     'The "Notices" (the warning, note and important boxes of the guide), "Updates to the exam" or "Skills measured" ' +
       "text of the study guide changed for an exam the hub covers. " +
@@ -3130,12 +3244,131 @@ function buildGuideSection(guides, { perGuide, total }, shortened) {
       (shortened
         ? " The diffs are shortened to keep this issue under GitHub's size limit."
         : ""),
-    "| Exam | Study guide | Hub page | Changed lines | Sitemap lastmod | Page updated_at |\n" +
-      "|------|-------------|----------|---------------|-----------------|-----------------|\n" +
-      rows.join("\n"),
-    ...blocks,
+    ...guideTableAndBlocks(guides, limits),
     GUIDE_STEPS,
   ].join("\n\n");
+}
+
+const SECTION_NAMES = {
+  updates: '"Updates to the exam"',
+  skills: '"Skills measured"',
+};
+
+/**
+ * The issue of a stopped guide check: the message of the failsafe, then every guide that looks different with its
+ * changed lines, so that somebody can tell a change of Learn's markup from real updates before accepting them.
+ */
+export function buildStoppedReport({ message, changes, unparsed, degraded }) {
+  const list = (title, entries, line) =>
+    entries.length
+      ? [
+          `### ${title} (${entries.length})`,
+          entries.map((entry) => `- ${entry.code}: ${line(entry)}`).join("\n"),
+        ]
+      : [];
+  let report = "";
+  for (const limits of DIFF_LIMITS) {
+    report =
+      [
+        message,
+        ...list("No longer parse", unparsed, (entry) => safeText(entry.reason)),
+        ...list(
+          "Lost a section",
+          degraded,
+          (entry) =>
+            `the ${entry.sections.map((name) => SECTION_NAMES[name]).join(" and ")} section is not in the page markup`,
+        ),
+        ...(changes.length
+          ? [
+              `### Changed text (${changes.length})`,
+              ...guideTableAndBlocks(changes, limits),
+            ]
+          : []),
+      ].join("\n\n") + "\n";
+    if (report.length <= STOPPED_MAX_CHARS) break;
+  }
+  return report;
+}
+
+/**
+ * The covered study guides that this monitor has not been able to read for `days` days or longer, with what this run
+ * says about each of them (`reasons`, by code): [{ code, name, since, reason }].
+ */
+export function unreadGuides({ guides, reasons, today, days }) {
+  return guides
+    .filter(
+      ({ unreadSince }) =>
+        unreadSince && daysBetween(unreadSince, today) >= days,
+    )
+    .map(({ code, name, unreadSince }) => ({
+      code,
+      name: name ?? "",
+      since: unreadSince,
+      reason: reasons.get(code) ?? "could not be read",
+    }));
+}
+
+/** Why each guide could not be read in this run, by code. */
+function unreadReasons({ failed, unparsed, degraded, notListed }) {
+  const outline = (code) => OUTLINE_PREFIXES.has(code.split("-")[0]);
+  return new Map([
+    ...failed.map(({ code, reason }) => [code, reason]),
+    ...unparsed.map(({ code, reason }) => [
+      code,
+      `could not be parsed: ${reason}`,
+    ]),
+    ...degraded.map(({ code, sections }) => [
+      code,
+      `the ${sections.map((name) => SECTION_NAMES[name]).join(" and ")} section is not in the page markup`,
+    ]),
+    ...notListed.map((code) => [
+      code,
+      outline(code)
+        ? "no skills outline was found on the exam's Learn page"
+        : "Learn's sitemap no longer lists it",
+    ]),
+  ]);
+}
+
+/** The issue about them; `unchecked` ({ since, reason }) when no guide was checked at all. */
+export function buildUnreadReport({ guides, unchecked }) {
+  const parts = unchecked
+    ? [
+        `**No study guide has been checked since ${formatDate(unchecked.since)}:** ${safeText(unchecked.reason)}. ` +
+          "A changed study guide goes unnoticed until the check runs again, and so does a new one. The certification " +
+          "pages are still read, so a new exam that one of them lists is reported.",
+      ]
+    : [
+        `**${guides.length === 1 ? "A study guide of an exam on the hub has" : `${guides.length} study guides of exams on the hub have`} not been read since the day below.** ` +
+          "A change of the skills goes unnoticed until the monitor can read the guide again, and the Study Guide Changes " +
+          "page and the banner keep the last version it read.",
+        "| Exam | Study guide | Not read since | Why |\n|------|-------------|----------------|-----|\n" +
+          guides
+            .map(
+              ({ code, name, since, reason }) =>
+                `| ${code}${name ? ` ${learnCell(name)}` : ""} | [Study guide](${markdownUrl(studyGuideUrl(code))}) | ` +
+                `${formatDate(since)} | ${learnCell(reason)} |`,
+            )
+            .join("\n"),
+      ];
+  return (
+    [
+      ...parts,
+      "### What to do\n\n" +
+        (unchecked
+          ? "1. Open `https://learn.microsoft.com/_sitemaps/sitemapindex.xml`. When Learn has moved the sitemap or lists the " +
+            "study guides differently, adapt `fetchStudyGuideSitemap` in `scripts/new-exam-check.mjs`.\n"
+          : "1. Open the study guide. When Microsoft moved it, the exam page needs the new address too; when Microsoft " +
+            'retired the exam, follow "Retiring exam tracker" in `docs/monitors/beta-and-retiring-exams.md` (an archived page ' +
+            "is not checked any more).\n" +
+            "2. When the guide looks fine, the monitor cannot read its layout: adapt `parseStudyGuide` in " +
+            "`scripts/new-exam-check.mjs` (an Office exam's outline: `scripts/lib/skills-outline.mjs`). When only a section " +
+            "is gone for good, run the workflow with `force_guide_baseline` enabled, which accepts the new text.\n") +
+        "\nThis issue closes itself as soon as " +
+        (unchecked ? "the check runs again." : "every guide is read again."),
+      'See the "New Exam Monitor" runbook (`docs/monitors/new-exam-monitor.md`) for the full process.',
+    ].join("\n\n") + "\n"
+  );
 }
 
 /**
@@ -5480,6 +5713,7 @@ function handleFailure(cfg, error) {
     baseline_updated: false,
     extraction_failed: true,
     guide_check_failed: "skipped",
+    guides_unread: "skipped",
     drift_check_failed: false,
     drift_issue_failed: false,
     drift_items: 0,
@@ -5495,6 +5729,7 @@ async function main(cfg) {
   // Never publish a stale report or error.
   rmSync(cfg.reportFile, { force: true });
   rmSync(cfg.errorFile, { force: true });
+  rmSync(cfg.unreadFile, { force: true });
   rmSync(cfg.driftReportFile, { force: true });
   rmSync(cfg.driftErrorFile, { force: true });
 
@@ -5502,10 +5737,10 @@ async function main(cfg) {
   const isBaseline =
     previous.exams.length === 0 && previous.certifications.length === 0;
   const silent = isBaseline || cfg.forceBaseline;
-  // Study guides are recorded silently (and a lost section accepted) in a
-  // baseline, with FORCE_BASELINE, and with FORCE_GUIDE_BASELINE, which leaves
-  // the exam alerts alone.
-  const guideSilent = silent || cfg.forceGuideBaseline;
+  // Every study guide text is accepted (a lost section included) in a baseline,
+  // with FORCE_BASELINE, and with FORCE_GUIDE_BASELINE, which leaves the exam
+  // alerts alone.
+  const guideAccept = silent || cfg.forceGuideBaseline;
   // One budget for the listing and the certification pages: a degraded Learn
   // must end in a failure issue well before the workflow's own timeout.
   const runDeadline = makeDeadline(cfg.deadlineMs);
@@ -5746,7 +5981,7 @@ async function main(cfg) {
         sitemap,
         previous,
         covered: hubPage,
-        silent: guideSilent,
+        accept: guideAccept,
         deadline: guideDeadline,
       });
     } catch (error) {
@@ -5754,10 +5989,38 @@ async function main(cfg) {
       warnLoud(`Study guides were not checked this run: ${guideSkipped}.`);
     }
   }
+  // What the recorded versions of a guide say about its change, for the issue.
+  const withNote = (guide, history) => ({
+    ...guide,
+    note: [guideDateNote, guideStepNote]
+      .map((note) => note(history, cfg.today))
+      .filter(Boolean)
+      .join("\n\n"),
+  });
   if (guideRun?.failsafe) {
     warnLoud(`The study guide check stopped: ${guideRun.failsafe}`);
+    // Nothing of this run is recorded, so the new versions are only looked at.
+    const { changes, guides } = guideRun.stopped;
+    const found = new Map(guides.map((guide) => [guide.code, guide.lines]));
     try {
-      writeFileSync(cfg.errorFile, `${guideRun.failsafe}\n`);
+      writeFileSync(
+        cfg.errorFile,
+        buildStoppedReport({
+          message: guideRun.failsafe,
+          changes: changes.map((guide) =>
+            withNote(
+              guide,
+              recordVersion(
+                readHistory(cfg.guideHistoryDir, guide.code),
+                found.get(guide.code),
+                cfg.today,
+              ).history,
+            ),
+          ),
+          unparsed: guideRun.unparsed,
+          degraded: guideRun.degraded,
+        }),
+      );
     } catch {
       /* the warning above already carries the message */
     }
@@ -5859,8 +6122,13 @@ async function main(cfg) {
     }
   }
 
+  // Since when no study guide is checked at all; the first check that runs ends it.
+  const uncheckedSince = guideRun
+    ? null
+    : (previous.guidesUncheckedSince ?? cfg.today);
   next = {
     lastSynced: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
+    ...(uncheckedSince ? { guidesUncheckedSince: uncheckedSince } : {}),
     certifications: next.certifications,
     exams: next.exams,
     studyGuides: guideRun ? guideRun.guides : previous.studyGuides,
@@ -5884,16 +6152,15 @@ async function main(cfg) {
   }
 
   // The version history behind the Study Guide Changes pages: the live version of every stored
-  // guide, recorded on the day the run saw it. Skipped with the guide check itself. A guide whose
-  // hash was re-recorded silently (FORCE_GUIDE_BASELINE / FORCE_BASELINE, after a change in how the
-  // text is normalized) is left out: its lines changed in form, not in content, and recording them
-  // would show a version that never existed (docs/study-guide-changes.md).
+  // guide, recorded on the day the run saw it. Skipped with the guide check itself. A guide that is
+  // only read differently now (`rebaselined`) has no new version: the newest one takes over its lines.
+  let recorded = [];
   if (guideRun) {
-    const silent = new Set(guideRun.rebaselined);
-    const recorded = recordGuides({
+    recorded = recordGuides({
       dir: cfg.guideHistoryDir,
-      guides: guideRun.guides.filter((guide) => !silent.has(guide.code)),
+      guides: guideRun.guides,
       today: cfg.today,
+      reread: guideRun.rebaselined,
     });
     if (recorded.length)
       console.log(
@@ -5921,14 +6188,12 @@ async function main(cfg) {
     };
   });
   const alertedCerts = alerting.certs.map((slug) => nextCerts.get(slug));
-  // A silent run, a skipped check and a tripped failsafe have no changes.
-  const alertedGuides = (guideRun ? guideRun.changes : []).map((guide) => {
-    const history = readHistory(cfg.guideHistoryDir, guide.code);
-    const notes = [guideDateNote, guideStepNote].map((note) =>
-      note(history, cfg.today),
-    );
-    return { ...guide, note: notes.filter(Boolean).join("\n\n") };
-  });
+  // A baseline, a skipped check and a tripped failsafe have no changes.
+  const alertedGuides = (guideRun ? guideRun.changes : [])
+    .map((guide) =>
+      withNote(guide, readHistory(cfg.guideHistoryDir, guide.code)),
+    )
+    .sort(bySkillsFirst);
   const changesFound =
     alertedExams.length > 0 ||
     alertedCerts.length > 0 ||
@@ -5955,6 +6220,32 @@ async function main(cfg) {
       }),
       "utf8",
     );
+  }
+
+  // Guides that have not been read for days, each or all of them, have an issue
+  // of their own. "skipped": this run says nothing about them.
+  let guidesUnread = "skipped";
+  const unchecked =
+    uncheckedSince &&
+    daysBetween(uncheckedSince, cfg.today) >= cfg.unreadGuideDays
+      ? { since: uncheckedSince, reason: guideSkipped }
+      : null;
+  if (unchecked || (guideRun && !guideRun.failsafe)) {
+    const unread = guideRun
+      ? unreadGuides({
+          guides: next.studyGuides,
+          reasons: unreadReasons(guideRun),
+          today: cfg.today,
+          days: cfg.unreadGuideDays,
+        })
+      : [];
+    guidesUnread = String(Boolean(unchecked) || unread.length > 0);
+    if (guidesUnread === "true")
+      writeFileSync(
+        cfg.unreadFile,
+        buildUnreadReport({ guides: unread, unchecked }),
+        "utf8",
+      );
   }
 
   reportStudyGuides(cfg, {
@@ -6015,9 +6306,11 @@ async function main(cfg) {
   const guideCheck = guideRun ? String(Boolean(guideRun.failsafe)) : "skipped";
   writeOutput(cfg.githubOutput, {
     changes_found: changesFound,
-    baseline_updated: changed,
+    // The commit step takes the tracker and the history: either is a reason.
+    baseline_updated: changed || recorded.length > 0,
     extraction_failed: false,
     guide_check_failed: guideCheck,
+    guides_unread: guidesUnread,
     drift_check_failed: Boolean(drift.failure),
     // A `gh` call for the drift issues failed: the exam alert and the tracker
     // commit still go ahead, and the workflow fails at its last step.
@@ -6124,6 +6417,14 @@ function reportStudyGuides(
       `the study guide of ${entry.code} lost its ${entry.sections.join(" and ")} section in the markup; kept its previous state. ` +
         "No change is reported for it until the section is back or FORCE_GUIDE_BASELINE=1 accepts the new text; check the guide by hand.",
     );
+  }
+
+  const notListed = new Set(guideRun.notListed);
+  for (const { code, unreadSince } of tracked) {
+    if (unreadSince && notListed.has(code))
+      warnLoud(
+        `the study guide of ${code} is not in the sitemap any more (not read since ${unreadSince}); kept its previous state.`,
+      );
   }
 
   writeGuideSummary(cfg, {

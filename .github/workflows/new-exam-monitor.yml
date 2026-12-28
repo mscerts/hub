@@ -9,11 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       force_baseline:
-        description: "Record every new exam and certification silently (no issue), skip the too-many-new failsafes, and also re-read every covered study guide and record its text silently, for example after Microsoft Learn renamed many pages at once"
+        description: "Record every new exam and certification silently (no issue), skip the too-many-new failsafes, and also re-read every covered study guide and accept its text, for example after Microsoft Learn renamed many pages at once"
         type: boolean
         default: false
       force_guide_baseline:
-        description: "Re-read every covered study guide in full and record its text silently (a lost section included) after the study guide failsafe stopped the guide check, for example after Microsoft Learn changed many guides or their markup at once; new exams and certifications are still reported"
+        description: "Re-read every covered study guide in full and accept its text (a lost section included) after the study guide failsafe stopped the guide check, for example after Microsoft Learn changed many guides or their markup at once; the changed guides are reported in one issue, and new exams and certifications are still reported"
         type: boolean
         default: false
       force_drift:
@@ -37,6 +37,7 @@ jobs:
     env:
       REPORT_FILE: /tmp/new-exam-report.md
       ERROR_FILE: /tmp/new-exam-error.md
+      UNREAD_FILE: /tmp/new-exam-unread.md
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -105,8 +106,9 @@ jobs:
 
       # The study guide failsafe stops only the guide part of a run: the exam
       # check and its issue above ran as usual and the run succeeded. This issue
-      # tells the maintainers that no guide is being checked until they run the
-      # workflow with force_guide_baseline. It is ONE issue with a stable title: a
+      # lists the guides that look different, with their changed lines, and tells
+      # the maintainers that nothing is recorded until they run the workflow with
+      # force_guide_baseline. It is ONE issue with a stable title: a
       # comment for every further day the check stays stopped (no new issue per
       # run), closed by the first run whose guide check works again.
       # guide_check_failed has three values: 'true' (the failsafe stopped the guide
@@ -127,6 +129,26 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           node scripts/failure-issue.mjs clear --title "New Exam Monitor: study guide check stopped" --label bug --comment "The study guide check ran normally again. Closing this issue."
+
+      # A guide that cannot be read keeps its last text, and one missed day means
+      # nothing. From the third day on (UNREAD_GUIDE_DAYS) somebody has to look:
+      # ONE issue for all such guides, or for a sitemap that stays away, with a
+      # comment at most once a week and closed once every guide is read again.
+      # guides_unread has the same three values as guide_check_failed; 'skipped'
+      # means that this run says nothing about the guides.
+      - name: Create issue if study guides have not been read for days
+        if: steps.check.outputs.guides_unread == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/failure-issue.mjs raise --title "New Exam Monitor: study guides not read" --label bug --file /tmp/new-exam-unread.md --repeat-hours 168
+
+      - name: Close the issue once every study guide is read again
+        if: steps.check.outputs.guides_unread == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/failure-issue.mjs clear --title "New Exam Monitor: study guides not read" --label bug --comment "Every study guide was read again. Closing this issue."
 
       # One issue for a failing check, a comment for every further failed run,
       # closed by the next healthy run (the same pattern as the monitors that look

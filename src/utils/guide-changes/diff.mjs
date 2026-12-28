@@ -282,6 +282,65 @@ function pairMoves(domains, threshold, stats, edges, groupMap) {
   }
 }
 
+/**
+ * Word overlap from which a skill that one group lost and another group got is the same skill, moved. Higher than
+ * REWORD_THRESHOLD: inside one group the place already speaks for a pair, across groups only the words do.
+ */
+export const MOVED_TASK_THRESHOLD = 0.8;
+
+/**
+ * The skills that Microsoft moved to another group between two versions of one guide, word for word or nearly so.
+ * Group by group such a skill reads as removed in one place and added in another, although the exam asks for the same.
+ * Pairs one to one, the closest first: the old side becomes `moved-out` (`to`), the new one `moved-in` (`old`,
+ * `from`), each with the `place` to name, and `stats.moved` counts the pair in place of a removed and an added skill.
+ */
+function pairMovedTasks(domains, stats) {
+  const left = { removed: [], added: [] };
+  for (const domain of domains)
+    for (const group of domain.groups)
+      for (const item of group.items)
+        left[item.kind]?.push({ item, domain, group });
+  const candidates = [];
+  left.removed.forEach((from, i) =>
+    left.added.forEach((to, j) => {
+      const score = similarity(from.item.old, to.item.new);
+      if (score >= MOVED_TASK_THRESHOLD) candidates.push([score, i, j]);
+    }),
+  );
+  candidates.sort((x, y) => y[0] - x[0]);
+  const [usedOld, usedNew] = [new Set(), new Set()];
+  for (const [, i, j] of candidates) {
+    if (usedOld.has(i) || usedNew.has(j)) continue;
+    usedOld.add(i);
+    usedNew.add(j);
+    const from = left.removed[i];
+    const to = left.added[j];
+    const place = (group, domain) =>
+      from.domain === to.domain ? group : `${group} (${domain})`;
+    const source = {
+      domain: oldTitleOf(from.domain),
+      group: oldTitleOf(from.group),
+    };
+    const target = { domain: to.domain.title, group: to.group.title };
+    Object.assign(from.item, {
+      kind: "moved-out",
+      to: {
+        ...target,
+        text: to.item.new,
+        place: place(target.group, target.domain),
+      },
+    });
+    Object.assign(to.item, {
+      kind: "moved-in",
+      old: from.item.old,
+      from: { ...source, place: place(source.group, source.domain) },
+    });
+    stats.removed--;
+    stats.added--;
+    stats.moved++;
+  }
+}
+
 /** The key of an allowed move: from an old domain to a new one. */
 export const moveEdge = (oldDomain, newDomain) => `${oldDomain} ${newDomain}`;
 
@@ -488,6 +547,9 @@ function alignGroupTasks(oldGroup, newGroup) {
  *   groups: [{ status, title, items: [{ kind, old?, new? }] }] }`, `status` being `same`, `added` or
  *   `removed`; groups and domains are matched by exact title, or, with `options.titleThreshold` below 1
  *   (the comparison of two different exams), by similar title: `oldTitle` is then set when the title differs.
+ * - `options.sameExam`: the two are versions of one guide (compareVersions). A skill group that got a new heading is
+ *   then recognised by its skills, and a skill that moved to another group is `moved-out` there and `moved-in` here
+ *   (pairMovedTasks). It is not new, so `changedShare` leaves it out.
  * - `options.pairDomains` (a Map of old to new domain title) replaces the pairing of domains by title with a
  *   hand-made one (the comparison of two different exams, compare.mjs).
  * - with `options.moveThreshold` below 1, the skills left over as removed or added are matched across domains
@@ -511,6 +573,7 @@ export function diffVersions(
     pairDomains = null,
     moveEdges = null,
     groupMap = null,
+    sameExam = !pairDomains && titleThreshold >= 1,
   } = {},
 ) {
   const prev = parseGuide(prevLines);
@@ -572,7 +635,6 @@ export function diffVersions(
         weights.old.max !== weights.new.max)
     )
       stats.weightsChanged = true;
-    const sameExam = !pairDomains && titleThreshold >= 1;
     const groups = (
       oldDomain && newDomain
         ? alignDomainGroups(
@@ -623,13 +685,26 @@ export function diffVersions(
   stats.covered = 0;
   if (moveThreshold < 1)
     pairMoves(domains, moveThreshold, stats, moveEdges, groupMap);
+  else if (sameExam) pairMovedTasks(domains, stats);
   stats.totalNow = taskCount(cur);
   stats.totalBefore = taskCount(prev);
   stats.changedShare = stats.totalNow
-    ? (stats.added + stats.reworded + stats.moved) / stats.totalNow
+    ? (stats.added + stats.reworded + (sameExam ? 0 : stats.moved)) /
+      stats.totalNow
     : 0;
   return { ok: true, stats, domains, audience, prev, cur, prevLines, curLines };
 }
+
+/**
+ * Compare two versions of ONE exam's guide (their stored lines). Every page, banner and issue about a new version
+ * uses this and no options of its own: when the rule for renamed groups came, one caller already passed a title
+ * threshold, and that switched the rule off for all pages without a failing test (2026-12-28).
+ */
+export const compareVersions = (prevLines, curLines) =>
+  diffVersions(prevLines, curLines, {
+    titleThreshold: VERSION_TITLE_THRESHOLD,
+    sameExam: true,
+  });
 
 /**
  * How big the change between two versions is: `none` (nothing but, maybe, the date), `weights`
