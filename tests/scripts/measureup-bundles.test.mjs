@@ -268,7 +268,7 @@ test("the Markdown copy of an exam page lists its bundles below the MSFTHUB disc
   assert.match(copy, /Discounted bundles with other exams:/);
   assert.match(
     copy,
-    /### \[MeasureUp Bundle: Azure Administrator \(AZ-900 \+ AZ-104\)\]\(https:\/\/www\.measureup\.com\/bundle-azure-administrator\.html#u44\)/,
+    /^\* \[MeasureUp Bundle: Azure Administrator \(AZ-900 \+ AZ-104\)\]\(https:\/\/www\.measureup\.com\/bundle-azure-administrator\.html#u44\)$/m,
   );
   assert.ok(
     copy.indexOf("MeasureUp Practice Test") <
@@ -394,11 +394,11 @@ test("the Markdown copy of a bare MeasureUp card lists the products of the basel
   });
   assert.match(
     copy,
-    /### \[MeasureUp Assessment\]\(https:\/\/www\.measureup\.com\/assessment-az-900-microsoft-azure-fundamentals\.html#u44\)/,
+    /^\* \[MeasureUp Assessment\]\(https:\/\/www\.measureup\.com\/assessment-az-900-microsoft-azure-fundamentals\.html#u44\)$/m,
   );
   assert.match(
     copy,
-    /### \[MeasureUp Practice Test\]\(https:\/\/www\.measureup\.com\/microsoft-practice-test-az-900\.html#u44\)/,
+    /^\* \[MeasureUp Practice Test\]\(https:\/\/www\.measureup\.com\/microsoft-practice-test-az-900\.html#u44\)$/m,
   );
   assert.match(copy, /MeasureUp Subscriptions/);
   assert.doesNotMatch(copy, /certkit/i);

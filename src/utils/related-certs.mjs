@@ -1,6 +1,7 @@
-// What the "Related certifications" dropdown of an exam page shows (src/components/RelatedCerts.astro), worked out from
-// the requirements recorded in src/data_files/related-certs.ts. Plain data in, plain data out, so that
-// tests/scripts/related-certs.test.mjs can check every exam page without a build.
+// What the "Related certifications" dropdown of an exam page shows (src/components/RelatedCerts.astro) and what the
+// page's Markdown copy says in its place (src/utils/markdown/serializeMdx.ts), worked out from the requirements recorded
+// in src/data_files/related-certs.ts. Plain data in, plain data out, so that tests/scripts/related-certs.test.mjs can
+// check every exam page without a build.
 import { EXAM_AREAS } from "../../scripts/lib/areas.mjs";
 
 /**
@@ -28,9 +29,28 @@ export function examPage(entries, code) {
 }
 
 /**
- * The requirement of the Expert certification that `code` leads to (undefined for every other exam), and one item for
- * each certification that counts: the prerequisites of that Expert certification, then the Expert certifications that
- * `code` is a prerequisite of.
+ * What stands above the certifications: what the requirements are for and, on the page of an Expert exam, whether one
+ * of several is enough.
+ *
+ * @param {Requirement | undefined} requirement
+ */
+function introOf(requirement) {
+  const scope =
+    "These requirements apply to earning the Expert certification, not to taking its exam.";
+  if (!requirement) return scope;
+  if (requirement.prerequisites.length === 1)
+    return `${scope} You must earn the following certification.`;
+  return `${scope} You must ${
+    requirement.kind === "exam"
+      ? "pass at least one of the following exams"
+      : "earn at least one of the following certifications"
+  }.`;
+}
+
+/**
+ * The requirement of the Expert certification that `code` leads to (undefined for every other exam), the sentences
+ * above the list, and one item for each certification that counts: the prerequisites of that Expert certification, then
+ * the Expert certifications that `code` is a prerequisite of.
  *
  * Nobody can earn an Expert certification any more once its exam is retired, so nothing qualifies toward it. A retired
  * prerequisite stays and says so, because it still counts for people who hold it.
@@ -86,8 +106,6 @@ export function relatedCertifications(
     };
   });
 
-  return {
-    requirement: requirements.find((item) => item.expert === code),
-    items,
-  };
+  const requirement = requirements.find((item) => item.expert === code);
+  return { requirement, intro: introOf(requirement), items };
 }
