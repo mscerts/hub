@@ -367,9 +367,8 @@ import {
   UNREAD_OUTLINES,
 } from "../src/utils/guide-changes/codes.mjs";
 import {
-  VERSION_TITLE_THRESHOLD,
   changeKind,
-  diffVersions,
+  compareVersions,
 } from "../src/utils/guide-changes/diff.mjs";
 import {
   STEP_BACK_DAYS,
@@ -2968,9 +2967,7 @@ export function guideStepNote(history, today) {
     );
   if (!mistakes.has(index - 1)) return "";
   const before = versions[versionBefore(versions, index, mistakes)];
-  const diff = diffVersions(before.lines, versions[index].lines, {
-    titleThreshold: VERSION_TITLE_THRESHOLD,
-  });
+  const diff = compareVersions(before.lines, versions[index].lines);
   const kind = changeKind(diff);
   const [period] = detourPeriods(versions, mistakes).slice(-1);
   return (

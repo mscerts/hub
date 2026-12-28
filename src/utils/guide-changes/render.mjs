@@ -8,7 +8,7 @@ import {
   audienceLines,
   diffVersions,
   changeKind,
-  VERSION_TITLE_THRESHOLD,
+  compareVersions,
   entryKind,
 } from "./diff.mjs";
 import {
@@ -158,13 +158,14 @@ function reviewedEntryHtml(entry, links) {
  */
 function entryHtml(entry, strip = (s) => s, links = plainLinks) {
   if (entry.review) return reviewedEntryHtml(entry, links);
-  // A skill that moved to another domain (a comparison of two exams): in place, with where it went or came from.
+  // A skill that moved to another domain (a comparison of two exams) or to another group (two versions of one guide,
+  // which name the `place`): in place, with where it went or came from.
   if (entry.kind === "moved-in")
-    return `${wordDiff(strip(entry.old), strip(entry.new))} <span class="${MOVED_TAG}">← from ${links.old(entry.from.domain)}${entry.alsoFrom ? ` and ${entry.alsoFrom} more skill${entry.alsoFrom === 1 ? "" : "s"} of the old guide` : ""}</span>`;
+    return `${wordDiff(strip(entry.old), strip(entry.new))} <span class="${MOVED_TAG}">← from ${entry.from.place ? esc(entry.from.place) : links.old(entry.from.domain)}${entry.alsoFrom ? ` and ${entry.alsoFrom} more skill${entry.alsoFrom === 1 ? "" : "s"} of the old guide` : ""}</span>`;
   if (entry.kind === "covered")
     return `<span class="text-muted-foreground">${esc(strip(entry.old))}</span> <span class="${MOVED_TAG}">→ covered at a higher level by ${links.group(entry.to.group)}</span>`;
   if (entry.kind === "moved-out")
-    return `${del(strip(entry.old))} <span class="${MOVED_TAG}">→ now in ${links.new(entry.to.domain)}</span>`;
+    return `${del(strip(entry.old))} <span class="${MOVED_TAG}">→ now in ${entry.to.place ? esc(entry.to.place) : links.new(entry.to.domain)}</span>`;
   const kind = entryKind(entry);
   if (kind === "same") return esc(strip(entry.new));
   if (kind === "reworded") return wordDiff(strip(entry.old), strip(entry.new));
@@ -294,7 +295,8 @@ function diffSkills(diff, compare = null) {
   return { glance, body };
 }
 
-const LEGEND = `${ins("Green underlined")} text was added or reworded. ${del("Red strikethrough")} text was removed or replaced. Everything else is unchanged. This is the whole study guide, so you can see each change in place.`;
+const legend = ({ moved }) =>
+  `${ins("Green underlined")} text was added or reworded. ${del("Red strikethrough")} text was removed or replaced.${moved ? " A skill that moved to another group is struck through in its old place, which says where it is now." : ""} Everything else is unchanged. This is the whole study guide, so you can see each change in place.`;
 
 function diffDoc(diff, titleLines, { audienceOpen, title, compare = null }) {
   const { glance, body } = diffSkills(diff, compare);
@@ -414,7 +416,12 @@ function countsTable(diff, { matching = false, to = "" } = {}) {
         ],
         ["Skills reworded", strong(stats.reworded)],
         ...(stats.moved
-          ? [["Skills moved to another domain", strong(stats.moved)]]
+          ? [
+              [
+                `Skills moved to another ${matching ? "domain" : "group"}`,
+                strong(stats.moved),
+              ],
+            ]
           : []),
       ];
   return table(
@@ -490,12 +497,12 @@ function changeBody(diff, kind, { upcomingOn = null } = {}) {
   if (kind === "rewritten") {
     const { stats } = diff;
     return {
-      html: `<p><strong>This guide was largely rewritten:</strong> ${stats.added + stats.reworded} of ${stats.totalNow} skills are new or reworded (${stats.added} added, ${stats.reworded} reworded, ${stats.removed} removed). Start with the domains below. The <strong>Current</strong> and <strong>Previous</strong> tabs hold the full versions.</p>${h("what-changed-at-a-glance", "What changed at a glance")}${countsTable(diff)}${h("domains", "Domains")}${domainSummary(diff)}${dropdown("Show every change", `<p>${LEGEND}</p>${diffDoc(diff, diff.curLines, { audienceOpen: false })}`)}`,
+      html: `<p><strong>This guide was largely rewritten:</strong> ${stats.added + stats.reworded} of ${stats.totalNow} skills are new or reworded (${stats.added} added, ${stats.reworded} reworded, ${stats.removed} removed${stats.moved ? `, ${stats.moved} moved` : ""}). Start with the domains below. The <strong>Current</strong> and <strong>Previous</strong> tabs hold the full versions.</p>${h("what-changed-at-a-glance", "What changed at a glance")}${countsTable(diff)}${h("domains", "Domains")}${domainSummary(diff)}${dropdown("Show every change", `<p>${legend(stats)}</p>${diffDoc(diff, diff.curLines, { audienceOpen: false })}`)}`,
       headings,
     };
   }
   return {
-    html: `<p>${LEGEND}</p>${h("what-changed-at-a-glance", "What changed at a glance")}${countsTable(diff)}${h("skills-measured", "Skills measured")}${diffDoc(diff, diff.curLines, { audienceOpen: diff.audience.changed })}`,
+    html: `<p>${legend(diff.stats)}</p>${h("what-changed-at-a-glance", "What changed at a glance")}${countsTable(diff)}${h("skills-measured", "Skills measured")}${diffDoc(diff, diff.curLines, { audienceOpen: diff.audience.changed })}`,
     headings,
   };
 }
@@ -531,9 +538,7 @@ function historyEntries(history) {
   const versions = history.versions;
   const mistakes = detours(versions);
   const describe = (before, after) => {
-    const diff = diffVersions(before, after, {
-      titleThreshold: VERSION_TITLE_THRESHOLD,
-    });
+    const diff = compareVersions(before, after);
     const kind = changeKind(diff);
     return { diff, kind, summary: summarise(diff, kind) };
   };
