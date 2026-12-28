@@ -38,6 +38,7 @@ import {
   examStatuses,
 } from "../../src/data_files/exam-status.mjs";
 import {
+  BETA_EXAM_NOTE,
   CERTIFICATION_POSTER_HREF,
   EXAM_TIER_NAMES,
   activePrerequisitesMap,
@@ -571,6 +572,40 @@ test("the Markdown copy lists the roadmap as nested lists with links to the exam
     assert.ok(copy.includes(steps[0].text));
   }
   assert.equal(roadmapOutline(roadmap).length, 1);
+});
+
+test("a beta exam's card says where beta exams can't be taken, with the countries of the exam pages", () => {
+  // the beta tip that every beta exam page opens with
+  const [, countries] = readFileSync(
+    join(root, "scripts/new-exam.mjs"),
+    "utf8",
+  ).match(/If you are in (.+?), you \[can't take beta exams\]/);
+  assert.ok(
+    BETA_EXAM_NOTE.includes(countries),
+    `the exam pages name ${countries}, the roadmap's cards say "${BETA_EXAM_NOTE}"`,
+  );
+  const card = readFileSync(
+    join(root, "src/components/CertRoadmapExamCard.astro"),
+    "utf8",
+  );
+  assert.match(
+    card,
+    /\{exam\.status === "BETA" && \(\s*<span class="exam-card-note">\{BETA_EXAM_NOTE\}<\/span>\s*\)\}/,
+  );
+  // the text copies say it once, and only when they name a beta exam
+  const notes = (describe) =>
+    roadmapOutline(roadmap, describe).filter(({ text }) =>
+      text.includes(BETA_EXAM_NOTE),
+    ).length;
+  assert.equal(
+    notes(() => "Some exam (beta)"),
+    1,
+  );
+  assert.equal(
+    notes(() => "Some exam (new)"),
+    0,
+  );
+  assert.equal(notes(), 0);
 });
 
 test("the short copy of the roadmap leaves out what comes after an exam, and nothing else", () => {

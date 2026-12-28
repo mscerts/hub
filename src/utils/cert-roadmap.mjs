@@ -711,8 +711,10 @@ export function roadmapOutline(
   const prereqMap = activePrerequisitesMap(root);
   const tiers = examTiers(examCodesOf(roadmap), root);
   const writtenNext = new Set();
+  let hasBeta = false;
   const examLine = (code, prefix = "") => {
     const detail = describe(code);
+    hasBeta ||= detail.endsWith(`(${ROADMAP_STATUS_WORDS.BETA})`);
     return {
       text: `${prefix}${code}${detail ? `: ${detail}` : ""}`,
       href: examHref(code),
@@ -901,7 +903,10 @@ export function roadmapOutline(
       ],
     };
   };
-  return [step(start, 0)];
+  const outline = [step(start, 0)];
+  return hasBeta
+    ? [...outline, { text: `Exams marked (beta): ${BETA_EXAM_NOTE}` }]
+    : outline;
 }
 
 /** Status labels appended in text/Markdown outlines and surfaced on roadmap cards. */
@@ -909,6 +914,13 @@ export const ROADMAP_STATUS_WORDS = {
   BETA: "beta",
   NEW: "new",
 };
+
+/**
+ * What the card of a beta exam says under its name: the countries Microsoft offers no beta exams in, which are
+ * the ones the beta tip of the exam pages names. The text copies say it once.
+ */
+export const BETA_EXAM_NOTE =
+  "Not available in China, India, Pakistan or Türkiye while in beta.";
 
 /** Flat map of visible exam statuses keyed by exam code (`{ text, variant }`). */
 export function activeRoadmapStatuses(today = new Date()) {

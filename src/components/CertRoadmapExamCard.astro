@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import { BETA_EXAM_NOTE } from "../utils/cert-roadmap.mjs";
 
 // One exam of the certification roadmap (src/components/CertRoadmap.astro): the code with its status and
 // study-guide pills, the exam name, and what the hub has for it. The wizard's script clones these cards into
@@ -74,6 +75,9 @@ function statusPillClass(status: string): string {
         )}
         {exam.hasLabs && <span class="exam-card-chip">Labs available</span>}
       </span>
+      {exam.status === "BETA" && (
+        <span class="exam-card-note">{BETA_EXAM_NOTE}</span>
+      )}
     </span>
   </span>
   <span class="exam-card-caret" aria-hidden="true"></span>
@@ -133,6 +137,9 @@ function statusPillClass(status: string): string {
   }
   .exam-card-chip {
     @apply border-border bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-[0.68rem] font-medium;
+  }
+  .exam-card-note {
+    @apply text-muted-foreground mt-2 block text-xs leading-normal;
   }
   .roadmap-option-chevron,
   .exam-card-caret {
