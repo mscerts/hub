@@ -6,15 +6,15 @@ on:
 
 permissions:
   contents: read
+  checks: read
 
-concurrency:
-  group: indexnow-${{ github.ref }}
-  cancel-in-progress: false
-
+# No concurrency group: a run waits for its deployment, and GitHub drops the run
+# that waits in a group when a third one starts. Its pages would never be submitted.
 jobs:
   submit:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # Longer than the 40 minutes of scripts/wait-for-deployment.mjs.
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -108,6 +108,19 @@ jobs:
           echo "urls=$JSON_URLS" >> "$GITHUB_OUTPUT"
           echo "URLs to submit ($URL_COUNT):"
           cat "$URLS_FILE"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        if: steps.changes.outputs.skip != 'true'
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      - name: Wait until the pages are live
+        if: steps.changes.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ github.event.after }}
+        run: node scripts/wait-for-deployment.mjs --commit "$COMMIT"
 
       - name: Submit to IndexNow
         if: steps.changes.outputs.skip != 'true'
