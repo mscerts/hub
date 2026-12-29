@@ -93,22 +93,26 @@ A course that was edited by hand (a page added, moved to another task, a pointer
 | --- | --- |
 | Add a page to a task | An `accept` for that task with `class` (and `relation` for `supporting`), a `reason`, `pinned: true`, and `title` for a documentation page. |
 | Move a page to another task | A `reject` for the task it leaves (so that it cannot come back there) and a pinned `accept` for the task it goes to. |
-| Add to, or move into, a skill group's fundamentals | The same, with the pseudo-task key `<group>/@foundations` and the class `foundation`. |
+| Add to a skill group's fundamentals | The first row, with the pseudo-task key `<group>/@foundations` and the class `foundation`. |
+| Move a page of the fundamentals to the skill group it introduces | A pinned `accept` for the pseudo-task key of that group, class `foundation`, with a `reason` that says what the page gives the group. No `reject`: the page may well introduce the other group too, and it is shown once. |
 | Say that a module shown under one task also covers another (the pointer note) | An `accept` for the other task, class `core`, **not** pinned, and a pinned `accept` where the module is shown. The builder writes the note when the other task has no module of its own. |
 | Follow a page that Learn moved | An `accept` for the new address and a `reject` for the old one, so that the old address is not added back. |
 | Take a page out | A `reject` for every task that has it. |
 
-**`scripts/course-add.mjs` does the first, the fourth and the last row for you** (2026-12-25; the pure half is `scripts/lib/course-add.mjs`, the page reader `scripts/lib/course-page.mjs`):
+**`scripts/course-add.mjs` does the first two rows, the pointer note, the move of an introduction and the last row for you** (2026-12-25, moves since 2026-12-29; the pure half is `scripts/lib/course-add.mjs`, the page reader `scripts/lib/course-page.mjs`):
 
 ```bash
 node scripts/course-add.mjs AZ-104 --task "<task key>" --page /azure/storage/common/storage-redundancy --quote "a sentence of the page" [--write]
 node scripts/course-add.mjs AZ-104 --drop /azure/backup/backup-center-overview --reason "why it goes" [--write]
+node scripts/course-add.mjs AZ-104 --task "<skill group key>/@foundations" --page /azure/dns/dns-overview --quote "the sentence that says it" --why "what it teaches the group" [--write]
+node scripts/course-add.mjs AZ-104 --move /azure/dns/dns-overview --to "<skill group key>" --why "what it gives that group" [--write]
 node scripts/course-add.mjs AZ-104 --leave-out /training/modules/x --reason "the study guide has no skill on it" [--write]
-node scripts/course-add.mjs AZ-104 --from pages.json [--write]     # a JSON list of { task, page, quote }, { drop, reason } and { leaveOut, reason }
+node scripts/course-add.mjs AZ-104 --from pages.json [--write]     # a JSON list of { task, page, quote }, { drop, reason }, { move, to, why } and { leaveOut, reason }
+node scripts/course-add.mjs AZ-104 --fundamentals                  # the skill groups with their keys, tasks and introductions
 ```
 
 - It reads every page on its site first, one at a time. The page must exist at exactly that address, and the quote, the sentence that shows why the page covers the task, must be on it word for word. A `supporting` page also needs `relation` and `why`.
-- The page goes into **every course file of the exam that has the task**: the course in force, the upcoming and the previous one. A page added to only one of them would be marked as a difference between the two versions, though the study guide never changed there. When a course shows the page under another task already, the task gets a pointer instead of a second card.
+- The page goes into **every course file of the exam that has the task**: the course in force, the upcoming and the previous one. A page added to only one of them would be marked as a difference between the two versions, though the study guide never changed there. When a course shows the page under another task already, the task gets a pointer instead of a second card. An introduction that moves does so in every version that has it among its fundamentals; the log says "stays with" for a version that shows it under a task.
 - It writes the decisions of the table above, counts again what the course gained and lost at its last change (`src/data_files/course-changes.json`) and renders the page of the course.
 - A dropped page leaves every course file of the exam, the previous one too, with the pointers to it. It is rejected for each task that had it, so a rebuild does not bring it back. A list drops its pages before it adds others, so one list can replace a page.
 - To find a page for a skill that has none, `node scripts/course-search.mjs <CODE> --gaps --print` lists the best matches with the sentence that fits ([course-search.md](course-search.md)).

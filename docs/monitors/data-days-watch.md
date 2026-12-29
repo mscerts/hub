@@ -25,7 +25,7 @@ ONE GitHub issue per run (`enhancement`, no assignee) titled `Data Days: short l
 
 `scripts/pause-data-days.mjs` follows the "Paused offers" convention of `AGENTS.md > Voucher Pages`. On the first UTC day after `voucherEnds` of `datadays.mdx` (the end day itself is still live) it:
 
-- removes `voucherCategory`, `voucherEnds`, `voucherStarts`, `reviewBy` and `linkedExam` from the frontmatter (a page without `voucherCategory` is not on the voucher index, the landing page or the Voucher Review Monitor), replaces the description and sets `lastUpdated` to the day;
+- removes `voucherCategory`, `voucherEnds`, `voucherStarts`, `reviewBy` and `linkedExam` from the frontmatter (a page without `voucherCategory` is not on the voucher index, the landing page or the Voucher Review Monitor), replaces the description, adds "(Ended)" to the title (a search result shows only that) and sets `lastUpdated` to the day;
 - puts a `:::caution` under the imports: "This offer has ended. Data Days voucher requests closed on <date>, and no new round is announced yet. ..." ;
 - removes the buttons and cards that link the closed request forms (`CLOSED_HREFS`: `https://aka.ms/dd/cert100` and `https://aka.ms/dd/cert50`) and a `CardGrid` that this leaves empty.
 
@@ -34,7 +34,7 @@ The rest of the page stays as the record of the round. The sidebar entry leaves 
 ## Starting a new round
 
 1. Open the new pages in a browser (the schedule post, the Get Certified post, both request forms and their terms) and read the offer: exams, discounts, request deadline, the "take your exam by" dates, countries, how vouchers are sent.
-2. Edit `datadays.mdx`: restore `voucherCategory` (`"100%"`, as the best offer), set `voucherEnds` to the last day to request (never an event date), set `lastUpdated`, remove the "This offer has ended" caution, put the two request buttons and the request cards back (the closed `aka.ms/dd/cert100` and `aka.ms/dd/cert50` links are the right ones if Microsoft reused them), and rewrite the offers table, the steps, the terms and the schedule. The sidebar entry and the voucher index card return by themselves. `voucherStarts` (and an `UPCOMING` badge) is for an announced round that has not begun.
+2. Edit `datadays.mdx`: restore `voucherCategory` (`"100%"`, as the best offer), set `voucherEnds` to the last day to request (never an event date), set `lastUpdated`, remove the "This offer has ended" caution and the "(Ended)" of the title, put the two request buttons and the request cards back (the closed `aka.ms/dd/cert100` and `aka.ms/dd/cert50` links are the right ones if Microsoft reused them), and rewrite the offers table, the steps, the terms and the schedule. The sidebar entry and the voucher index card return by themselves. `voucherStarts` (and an `UPCOMING` badge) is for an announced round that has not begun.
 3. Check `LINKS` against the links the page uses (the test says which one is missing). A new short link goes into `LINKS`; its first read is recorded silently.
 
 ## Failsafes

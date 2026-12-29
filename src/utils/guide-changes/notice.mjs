@@ -41,11 +41,12 @@ export function courseView(to, { course, next, previous }) {
 
 /**
  * The words of a banner (`versionState(...).banner`) without its count of days: `before` for a reader before the
- * day (or month) `date`, `after` from that day on, `summary` what Microsoft changed. `firstDay` and `lastDay` are
- * the days from which `after` holds and until which the site tells of the change.
+ * day (or month) `date`, `after` from that day on, `summary` what Microsoft changed, `reworded` the old and new
+ * words of the tasks when only a few were reworded. `firstDay` and `lastDay` are the days from which `after` holds
+ * and until which the site tells of the change.
  */
 export function changeWords(banner) {
-  const { effective: date, basis, dateNote, summary } = banner;
+  const { effective: date, basis, dateNote, summary, reworded } = banner;
   const firstDay = firstDayOf(date);
   const sentence = (kind) =>
     guideChangeSentence(
@@ -65,6 +66,7 @@ export function changeWords(banner) {
     before: [sentence("upcoming"), dateNote].filter(Boolean).join(" "),
     after: sentence("recent"),
     summary,
+    ...(reworded ? { reworded } : {}),
   };
 }
 
@@ -80,6 +82,9 @@ export function changeMarkdown(change) {
   return [
     `**${changeName(state.size)} · ${upcoming ? "UPCOMING" : "RECENT"}:**`,
     `${upcoming ? words.before : words.after} ${words.summary}`,
+    words.reworded
+      ?.map((task) => `* "${task.old}" is now "${task.new}"`)
+      .join("\n> "),
     textNote,
     `[See what changed](${href})`,
     courseHref && `[${courseLabel}](${courseHref})`,

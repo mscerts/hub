@@ -15,6 +15,7 @@ import { join, resolve } from "node:path";
 import test, { after } from "node:test";
 import {
   CLOSED_HREFS,
+  ENDED,
   PAUSED_DESCRIPTION,
   decide,
   longDate,
@@ -148,7 +149,7 @@ test("a pause rewrites the frontmatter, adds the caution, drops the closed reque
     "linkedExam",
   ])
     assert.doesNotMatch(frontmatter, new RegExp(`^${field}:`, "m"));
-  assert.match(frontmatter, /^title: Data Days$/m);
+  assert.match(frontmatter, /^title: Data Days \(Ended\)$/m);
   assert.ok(frontmatter.includes(`description: "${PAUSED_DESCRIPTION}"`));
   assert.match(frontmatter, /^lastUpdated: 2026-12-11$/m);
   assert.equal(frontmatter.match(/^lastUpdated:/gm).length, 1);
@@ -180,6 +181,27 @@ test("a pause rewrites the frontmatter, adds the caution, drops the closed reque
   assert.equal(paused.match(/<CardGrid>/g).length, 1);
   assert.equal(paused.match(/<\/CardGrid>/g).length, 1);
   assert.ok(!/\n{3,}/.test(paused), "no run of blank lines");
+});
+
+test("the title says once that the offer has ended, also a quoted one", () => {
+  const title = (line) =>
+    /^title:.*$/m.exec(
+      pausePage(FIXTURE.replace("title: Data Days", line), {
+        today: "2026-12-11",
+        ends: "2026-12-10",
+      }),
+    )[0];
+  assert.equal(
+    title('title: "Data Days: AI @ Work"'),
+    'title: "Data Days: AI @ Work (Ended)"',
+  );
+  assert.equal(title("title: 'Data Days'  "), "title: 'Data Days (Ended)'  ");
+  assert.equal(title("title: Data Days (Ended)"), "title: Data Days (Ended)");
+});
+
+test("the real page's title says that the offer has ended while it is paused, and only then", () => {
+  const title = /^title:.*$/m.exec(realPage)[0];
+  assert.equal(title.includes(ENDED), !readOffer(realPage).listed, title);
 });
 
 test("a paused page is not paused again", () => {

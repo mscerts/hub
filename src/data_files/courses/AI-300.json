@@ -100,10 +100,6 @@
         "df88e810c626c7ad5e6850038b3e94fe9c82246d"
       ],
       [
-        "/training/modules/apply-responsible-ai-principles",
-        "2985559c8521043b88a1ef94ce4faa73ef3eb16e"
-      ],
-      [
         "/training/modules/describe-azure-identity-access-security",
         "6d80f2c68fe39e086092b5ba54cbf9f8d504aa18"
       ],
@@ -293,6 +289,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/design-machine-learning-model-training-solution"
+              },
+              "title": "Get started with machine learning in Azure",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces machine learning in Azure, the main subject of the exam.",
+              "evidence": "Get started with machine learning in Azure",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/introduction-development-operations-principles-for-machine-learn"
               },
               "title": "Introduction to DevOps principles for machine learning",
@@ -318,6 +329,21 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/machine-learning/overview-what-is-azure-machine-learning"
+              },
+              "title": "What is Azure Machine Learning?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Azure Machine Learning is, the main product of the exam.",
+              "evidence": "Train and deploy models, and manage MLOps",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -2299,66 +2325,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/fundamentals-generative-ai"
-              },
-              "title": "Introduction to generative AI and agents",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces large language models, prompts and AI agents, the generative AI concepts this group builds on.",
-              "evidence": "Large language models (LLMs)",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-generative-ai-explore-basics"
-              },
-              "title": "Introduction to generative AI - Exploring the basics",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces what generative AI and large language models are, the concepts the group assumes.",
-              "evidence": "What are large language models (LLMs)?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/foundry/concepts/foundry-models-overview"
-              },
-              "title": "Microsoft Foundry Models overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces the Foundry Models catalog and how models are deployed, a conceptual base for managing models.",
-              "evidence": "Discover and deploy AI models with Microsoft Foundry Models",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/apply-responsible-ai-principles"
-              },
-              "title": "Apply responsible AI principles in learning environments",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches Microsoft's responsible AI principles such as fairness, reliability, privacy and transparency, which the evaluation task applies.",
-              "evidence": "Consider the fairness principle",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/introduction-to-microsofts-responsible-ai-approach"
               },
               "title": "Introduction to Microsoft's Responsible AI Approach",
@@ -2651,21 +2617,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/design-machine-learning-model-training-solution"
-              },
-              "title": "Get started with machine learning in Azure",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Introduces the machine learning workflow of defining a problem, preparing data, training and integrating a model, the base the deployment tasks assume.",
-              "evidence": "Get started with machine learning in Azure",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/azure/machine-learning/concept-online-deployment-model-specification"
               },
@@ -2676,21 +2627,6 @@
               "evidence": "Specify the model to use in an Azure Machine Learning online endpoint's deployment.",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/machine-learning/foundry-models-overview"
-              },
-              "title": "Explore Microsoft Foundry Models in Azure Machine Learning",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces Microsoft Foundry Models and the model catalog that deployments draw from.",
-              "evidence": "introduces Microsoft Foundry Models and the model catalog in Azure Machine Learning",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-04"
               }
             },
@@ -2792,21 +2728,6 @@
               "source": "P4",
               "why": "Explains collecting inference data from deployed models, the data that production monitoring analyses.",
               "evidence": "Collect inference data from models deployed on Azure Machine Learning",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/machine-learning/overview-what-is-azure-machine-learning"
-              },
-              "title": "What is Azure Machine Learning?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces Azure Machine Learning and the MLOps lifecycle that the group's monitoring tasks sit within.",
-              "evidence": "Train and deploy models, and manage MLOps",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -2924,6 +2845,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/intro-generative-ai-explore-basics"
+              },
+              "title": "Introduction to generative AI - Exploring the basics",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces generative AI, before this group sets up Microsoft Foundry for it.",
+              "evidence": "What are large language models (LLMs)?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/implement-manage-enforcement-cloud-governance-policies"
               },
               "title": "Implement and manage enforcement of cloud governance policies",
@@ -2949,6 +2885,36 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-15"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/fundamentals-generative-ai"
+              },
+              "title": "Introduction to generative AI and agents",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces generative AI and agents, before this group sets up Microsoft Foundry for them.",
+              "evidence": "Large language models (LLMs)",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/machine-learning/prompt-flow/concept-llmops-maturity"
+              },
+              "title": "Advance your maturity level for GenAIOps",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the maturity levels of running generative AI, the frame of the platform that this group sets up.",
+              "evidence": "Learn about the different stages of Generative Artificial Intelligence Operations (GenAIOps)",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -3340,17 +3306,62 @@
           "foundations": [
             {
               "target": {
-                "kind": "docs",
-                "path": "/azure/foundry/foundry-models/concepts/deployment-types-gov"
+                "kind": "module",
+                "path": "/training/modules/explore-foundation-models-in-model-catalog"
               },
-              "title": "Understand deployment types in Microsoft Foundry Models in Azure Government",
+              "title": "Understand the Transformer architecture and explore large language models in Azure Machine Learning",
               "class": "foundation",
               "source": "P4",
-              "why": "Explains the Foundry Models deployment types (Standard, DataZone, ProvisionedManaged) that the group's deployment tasks choose between.",
-              "evidence": "Compare Microsoft Foundry deployment types including Standard, DataZone, and ProvisionedManaged",
+              "why": "Explains the transformer architecture and large language models, the base for selecting a model.",
+              "evidence": "explore large language models in Azure Machine Learning",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/foundry/concepts/foundry-models-overview"
+              },
+              "title": "Microsoft Foundry Models overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Overview of the models in Microsoft Foundry, which this group deploys.",
+              "evidence": "Discover and deploy AI models with Microsoft Foundry Models",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/machine-learning/foundry-models-overview"
+              },
+              "title": "Explore Microsoft Foundry Models in Azure Machine Learning",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explores the Foundry models in the model catalog, from which this group selects.",
+              "evidence": "introduces Microsoft Foundry Models and the model catalog in Azure Machine Learning",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/foundry/foundry-models/concepts/deployment-types"
+              },
+              "title": "Understanding deployment types in Microsoft Foundry Models",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the deployment types of the models in Microsoft Foundry, between which the group chooses.",
+              "evidence": "When you deploy a model in Microsoft Foundry, you choose a deployment type that determines:",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -3509,21 +3520,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-foundation-models-in-model-catalog"
-              },
-              "title": "Understand the Transformer architecture and explore large language models in Azure Machine Learning",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains transformer architecture and large language models, the model concepts behind prompts.",
-              "evidence": "explore large language models in Azure Machine Learning",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/azure/machine-learning/prompt-flow/concept-flows"
               },
@@ -3532,21 +3528,6 @@
               "source": "P4",
               "why": "Explains what a flow is in prompt flow, the workflow in which the group's prompts are managed.",
               "evidence": "serves as an executable workflow that streamlines the development of your LLM-based AI application",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/machine-learning/prompt-flow/concept-llmops-maturity"
-              },
-              "title": "Advance your maturity level for GenAIOps",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the stages of GenAIOps, the operations concept behind the group's infrastructure.",
-              "evidence": "Learn about the different stages of Generative Artificial Intelligence Operations (GenAIOps)",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -3758,21 +3739,6 @@
         {
           "title": "Configure evaluation and validation for generative AI applications and agents",
           "foundations": [
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/rag-fundamentals"
-              },
-              "title": "Introduction to retrieval-augmented generation concepts",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Teaches retrieval-augmented generation and how to evaluate a RAG solution, the concepts behind the group's quality metrics.",
-              "evidence": "Evaluate a RAG solution",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
             {
               "target": {
                 "kind": "docs",
@@ -4022,6 +3988,23 @@
       "groups": [
         {
           "title": "Optimize retrieval-augmented generation (RAG) performance and accuracy",
+          "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/rag-fundamentals"
+              },
+              "title": "Introduction to retrieval-augmented generation concepts",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces retrieval-augmented generation, which this group optimizes.",
+              "evidence": "Evaluate a RAG solution",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            }
+          ],
           "tasks": [
             {
               "key": "optimize-generative-ai-systems-and-model-performance/optimize-retrieval-augmented-generation-rag-performance-and/optimize-retrieval-performance-by-tuning-similarity-threshol",
@@ -4206,6 +4189,12 @@
     }
   ],
   "rejected": [
+    {
+      "taskKey": "design-and-implement-a-genaiops-infrastructure/deploy-and-manage-foundation-models-for-production-workloads/@foundations",
+      "path": "/azure/foundry/foundry-models/concepts/deployment-types-gov",
+      "reason": "About Azure Government. The page on the deployment types for all other customers takes its place.",
+      "at": "2026-12-29"
+    },
     {
       "taskKey": "design-and-implement-a-genaiops-infrastructure/deploy-and-manage-foundation-models-for-production-workloads/configure-provisioned-throughput-units-for-high-volume-workl",
       "path": "/azure/azure-sql/virtual-machines/windows/storage-configuration-premium-ssd-v2",
@@ -5165,6 +5154,12 @@
       "path": "/azure/machine-learning/how-to-customize-compute-instance",
       "reason": "Not part of this task; the page fits a neighbouring task.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "design-and-implement-an-mlops-infrastructure/create-and-manage-assets-in-a-machine-learning-workspace/create-and-manage-environments",
+      "path": "/azure/machine-learning/how-to-setup-mlops-github-azure-ml",
+      "reason": "Belongs under \"Automate resource provisioning by using GitHub Actions workflows\", not here.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "design-and-implement-an-mlops-infrastructure/create-and-manage-assets-in-a-machine-learning-workspace/create-and-manage-environments",
@@ -9506,6 +9501,12 @@
     },
     {
       "taskKey": "implement-generative-ai-quality-assurance-and-observability/configure-evaluation-and-validation-for-generative-ai-applic/@foundations",
+      "path": "/microsoft-365/copilot/extensibility/work-iq/a2a/overview",
+      "reason": "Agent-to-agent communication through Work IQ is outside evaluation concepts.",
+      "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-generative-ai-quality-assurance-and-observability/configure-evaluation-and-validation-for-generative-ai-applic/@foundations",
       "path": "/plugins/evaluation-overview",
       "reason": "Dropped in review: generic introduction, deeper detail than the exam needs, neighbouring-task or other-role page.",
       "at": "2026-11-04"
@@ -9514,12 +9515,6 @@
       "taskKey": "implement-generative-ai-quality-assurance-and-observability/configure-evaluation-and-validation-for-generative-ai-applic/@foundations",
       "path": "/plugins/evaluations-cli-overview",
       "reason": "A CLI for Microsoft 365 Copilot agent testing is a tool in another product area.",
-      "at": "2026-11-04"
-    },
-    {
-      "taskKey": "implement-generative-ai-quality-assurance-and-observability/configure-evaluation-and-validation-for-generative-ai-applic/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/work-iq/a2a/overview",
-      "reason": "Agent-to-agent communication through Work IQ is outside evaluation concepts.",
       "at": "2026-11-04"
     },
     {
@@ -9650,18 +9645,6 @@
     },
     {
       "taskKey": "implement-generative-ai-quality-assurance-and-observability/implement-observability-for-generative-ai-applications-and-a/@foundations",
-      "path": "/plugins/agent-builder",
-      "reason": "Agent Builder builds declarative agents for Microsoft 365 Copilot, a different product area.",
-      "at": "2026-11-04"
-    },
-    {
-      "taskKey": "implement-generative-ai-quality-assurance-and-observability/implement-observability-for-generative-ai-applications-and-a/@foundations",
-      "path": "/plugins/evaluations-cli-overview",
-      "reason": "A CLI for evaluating Microsoft 365 Copilot agents is a tool in another product area.",
-      "at": "2026-11-04"
-    },
-    {
-      "taskKey": "implement-generative-ai-quality-assurance-and-observability/implement-observability-for-generative-ai-applications-and-a/@foundations",
       "path": "/microsoft-365/copilot/extensibility/work-iq/a2a/overview",
       "reason": "Agent-to-agent communication through Work IQ is outside observability concepts.",
       "at": "2026-11-04"
@@ -9670,6 +9653,18 @@
       "taskKey": "implement-generative-ai-quality-assurance-and-observability/implement-observability-for-generative-ai-applications-and-a/@foundations",
       "path": "/microsoft-365/copilot/researcher-agent",
       "reason": "Researcher Agent is a Microsoft 365 Copilot feature, outside the observability group.",
+      "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-generative-ai-quality-assurance-and-observability/implement-observability-for-generative-ai-applications-and-a/@foundations",
+      "path": "/plugins/agent-builder",
+      "reason": "Agent Builder builds declarative agents for Microsoft 365 Copilot, a different product area.",
+      "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-generative-ai-quality-assurance-and-observability/implement-observability-for-generative-ai-applications-and-a/@foundations",
+      "path": "/plugins/evaluations-cli-overview",
+      "reason": "A CLI for evaluating Microsoft 365 Copilot agents is a tool in another product area.",
       "at": "2026-11-04"
     },
     {
@@ -9977,6 +9972,12 @@
       "path": "/training/modules/ai-agent-cost-structure",
       "reason": "Cost drivers of AI agents are a business planning topic, not model registration.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-machine-learning-model-lifecycle-and-operations/implement-model-registration-and-versioning/@foundations",
+      "path": "/training/modules/apply-responsible-ai-principles",
+      "reason": "A module for schools about responsible AI in classrooms, not for engineers.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "implement-machine-learning-model-lifecycle-and-operations/implement-model-registration-and-versioning/@foundations",
@@ -10757,12 +10758,6 @@
       "path": "/azure/horizondb/ai/hybrid-search",
       "reason": "Other product area than Azure Machine Learning.",
       "at": "2026-11-04"
-    },
-    {
-      "taskKey": "design-and-implement-an-mlops-infrastructure/create-and-manage-assets-in-a-machine-learning-workspace/create-and-manage-environments",
-      "path": "/azure/machine-learning/how-to-setup-mlops-github-azure-ml",
-      "reason": "Belongs under \"Automate resource provisioning by using GitHub Actions workflows\", not here.",
-      "at": "2026-11-14"
     }
   ]
 }

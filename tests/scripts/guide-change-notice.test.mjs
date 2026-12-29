@@ -74,6 +74,19 @@ test("the box of a Markdown copy has the banner's words and links, and no count 
       "",
     ].join("\n"),
   );
+  // a change of a few reworded tasks names them
+  const reworded = [
+    {
+      old: "Implement device-enforced restrictions",
+      new: "Implement app-enforced restrictions",
+    },
+    { old: "Plan RISE", new: "Plan RISE with SAP" },
+  ];
+  assert.deepEqual(changeWords({ ...banner, reworded }).reworded, reworded);
+  assert.match(
+    changeMarkdown({ state: { ...banner, reworded }, href }),
+    /made small changes\.\n>\n> \* "Implement device-enforced restrictions" is now "Implement app-enforced restrictions"\n> \* "Plan RISE" is now "Plan RISE with SAP"\n>\n> \[See what changed\]/,
+  );
   const course = changeMarkdown({
     state: { ...banner, kind: "recent", daysAgo: 3, size: null },
     href,

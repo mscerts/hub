@@ -303,6 +303,94 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "set-up-and-configure-an-azure-databricks-environment/create-and-organize-objects-in-unity-catalog/@foundations",
+      "target": "/azure/databricks/catalogs",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains catalogs, which this group creates and organizes.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What are catalogs in Azure Databricks? - Azure Databricks"
+    },
+    {
+      "task": "set-up-and-configure-an-azure-databricks-environment/create-and-organize-objects-in-unity-catalog/@foundations",
+      "target": "/azure/databricks/volumes",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains volumes, which this group creates and organizes.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What are Unity Catalog volumes? - Azure Databricks"
+    },
+    {
+      "task": "set-up-and-configure-an-azure-databricks-environment/create-and-organize-objects-in-unity-catalog/@foundations",
+      "target": "/azure/databricks/data-governance/unity-catalog",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Unity Catalog is, in which this group creates objects.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Unity Catalog? - Azure Databricks"
+    },
+    {
+      "task": "deploy-and-maintain-data-pipelines-and-workloads/design-and-implement-data-pipelines/@foundations",
+      "target": "/azure/databricks/ldp/concepts/pipeline-mode",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains triggered and continuous pipelines, between which this group decides.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Triggered vs. continuous pipeline mode - Azure Databricks"
+    },
+    {
+      "task": "set-up-and-configure-an-azure-databricks-environment/select-and-configure-compute-in-a-workspace/@foundations",
+      "target": "/azure/databricks/introduction",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Azure Databricks is, the product of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Azure Databricks? - Azure Databricks"
+    },
+    {
+      "task": "deploy-and-maintain-data-pipelines-and-workloads/design-and-implement-data-pipelines/@foundations",
+      "target": "/azure/databricks/ldp/concepts/pipelines",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what pipelines are, which this group designs.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What are pipelines? - Azure Databricks"
+    },
+    {
+      "task": "prepare-and-process-data/design-and-implement-data-modeling-in-unity-catalog/@foundations",
+      "target": "/azure/databricks/delta",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Delta Lake is, the format behind the tables that this group models.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Delta Lake in Azure Databricks? - Azure Databricks"
+    },
+    {
+      "task": "prepare-and-process-data/design-and-implement-data-modeling-in-unity-catalog/@foundations",
+      "target": "/azure/databricks/lakehouse/acid",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what the ACID guarantees of Delta tables mean, for the tables that this group models.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What are ACID guarantees on Azure Databricks? - Azure Databricks"
     }
   ],
   "excludedFamilies": [],

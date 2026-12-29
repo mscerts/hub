@@ -11,24 +11,6 @@
       "at": "2026-11-05"
     },
     {
-      "task": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/@foundations",
-      "target": "/training/modules/apply-responsible-ai-principles",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-05"
-    },
-    {
-      "task": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/@foundations",
-      "target": "/training/modules/understand-ai-literacy-framework",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-05"
-    },
-    {
       "task": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/ensure-that-ai-solutions-meet-responsible-ai-standards-inclu",
       "target": "/training/modules/aaai-scale-responsible-ai-governance-multi-agent",
       "decision": "reject",
@@ -571,6 +553,30 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Apply responsible AI principles - Microsoft Copilot Studio"
+    },
+    {
+      "task": "identify-the-business-value-of-generative-ai-solutions/identify-benefits-and-capabilities-of-generative-ai-solution/@foundations",
+      "target": "/training/modules/introduction-development-operations-principles-for-machine-learn",
+      "decision": "reject",
+      "reason": "A module for machine learning engineers about DevOps for models. The exam is for business leaders, and the skill on the lifecycle has a page of its own.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/@foundations",
+      "target": "/training/modules/understand-ai-literacy-framework",
+      "decision": "reject",
+      "reason": "A module for schools about AI literacy, not for business leaders.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/@foundations",
+      "target": "/training/modules/apply-responsible-ai-principles",
+      "decision": "reject",
+      "reason": "A module for schools about responsible AI in classrooms, not for business leaders.",
+      "by": "maintainer",
+      "at": "2026-12-29"
     }
   ],
   "excludedFamilies": []

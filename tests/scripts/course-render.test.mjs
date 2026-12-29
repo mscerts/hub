@@ -511,6 +511,145 @@ test("in a tab the core picks come before the supporting ones, whatever the orde
   assert.ok(page.indexOf("Core page") < page.indexOf("Supporting page"));
 });
 
+/** The first task of the example course with `core` core and `supporting` supporting pages of the documentation. */
+function longTask(core, supporting) {
+  const { course } = exampleCourse();
+  const page = (kind, n, extra = {}) =>
+    pick({
+      target: { kind: "docs", path: `/azure/long/${kind}-${n}` },
+      title: `${kind} page ${n}`,
+      source: "P2",
+      via: "/training/modules/intro-to-github",
+      ...extra,
+    });
+  const task = course.domains[0].groups[0].tasks[0];
+  task.picks = [
+    ...Array.from({ length: core }, (_, i) => page("Core", i + 1)),
+    ...Array.from({ length: supporting }, (_, i) =>
+      page("Supporting", i + 1, {
+        class: "supporting",
+        relation: "operate",
+        why: "Runs what the task sets up.",
+        evidence: "q",
+      }),
+    ),
+  ];
+  return { course, task };
+}
+/** The titles of the cards of the long task: those in view, those behind "More pages", and what the button says. */
+function cardsOf(page) {
+  const [, before, button = "", after = ""] = page.match(
+    /((?:Core|Supporting) page 1"[\s\S]*?)(?:<Dropdown title="([^"]+)"([\s\S]*?)<\/Dropdown>[\s\S]*?)?<\/TabItem>/,
+  );
+  const titles = (text) => text.match(/(?:Core|Supporting) page \d+(?=")/g);
+  return { seen: titles(before) ?? [], button, folded: titles(after) ?? [] };
+}
+
+test("a task with more than 20 pages shows its core ones and keeps the supporting ones behind a button that counts them", () => {
+  const page = renderCourse(longTask(6, 15).course);
+  const { seen, button, folded } = cardsOf(page);
+  assert.deepEqual(
+    seen,
+    [1, 2, 3, 4, 5, 6].map((n) => `Core page ${n}`),
+  );
+  assert.equal(button, "More pages (15)");
+  assert.equal(folded.length, 15);
+  assert.equal(folded[0], "Supporting page 1");
+  assert.match(
+    page,
+    /^import \{ LinkCard, CardGrid, Dropdown, Tabs, TabItem \} from '@components\/docs';$/m,
+  );
+  // the button is in the tab of the pages it holds, after them, and the tab ends there
+  assert.match(
+    page,
+    / {4}<\/CardGrid>\n {4}<Dropdown title="More pages \(15\)" description="Related steps and deeper details\. Read the pages above first\." icon="ph:books">\n {6}<CardGrid>\n {8}<LinkCard title="Supporting page 1"/,
+  );
+  assert.match(
+    page,
+    / {6}<\/CardGrid>\n {4}<\/Dropdown>\n {2}<\/TabItem>\n<\/Tabs>/,
+  );
+});
+
+test("a task with 20 pages, or with only three supporting ones, shows them all", () => {
+  for (const [core, supporting] of [
+    [5, 15],
+    [30, 3],
+  ]) {
+    const page = renderCourse(longTask(core, supporting).course);
+    assert.equal(cardsOf(page).seen.length, core + supporting);
+    assert.doesNotMatch(page, /Dropdown/);
+  }
+});
+
+test("a long tab without a core page shows its first four pages", () => {
+  const { seen, button } = cardsOf(renderCourse(longTask(0, 25).course));
+  assert.deepEqual(
+    seen,
+    [1, 2, 3, 4].map((n) => `Supporting page ${n}`),
+  );
+  assert.equal(button, "More pages (21)");
+});
+
+test("what the page points to or counts is never behind the button: the page of another task's note, a marked card", () => {
+  const { course, task } = longTask(6, 20);
+  course.domains[0].groups[0].tasks[1].docOverlaps = [
+    {
+      path: "/azure/long/Supporting-9",
+      title: "Supporting page 9",
+      shownUnder: task.key,
+    },
+  ];
+  const review = {
+    picks: [
+      {
+        task: task.key,
+        path: "/azure/long/Supporting-12",
+        reasons: ["not sure"],
+        why: "It may be too much.",
+      },
+    ],
+  };
+  const { seen, button, folded } = cardsOf(renderCourse(course, { review }));
+  assert.deepEqual(seen.slice(6), ["Supporting page 9", "Supporting page 12"]);
+  assert.equal(button, "More pages (18)");
+  assert.equal(folded.length, 18);
+});
+
+test("the opening note says truthfully how many skill groups open with fundamentals", () => {
+  const note = (share) => {
+    const { course } = exampleCourse();
+    const groups = course.domains.flatMap((d) => d.groups);
+    const count = share(groups.length);
+    for (const [i, group] of groups.entries())
+      if (i < count)
+        group.foundations = [
+          pick({
+            target: { kind: "docs", path: `/azure/idea-${i}` },
+            class: "foundation",
+            why: "It explains the idea.",
+            evidence: "q",
+          }),
+        ];
+    return renderCourse(course).match(/^:::note\n([^\n]*)$/m)[1];
+  };
+  assert.match(
+    note((all) => all),
+    / Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks\./,
+  );
+  assert.match(
+    note((all) => all - 1),
+    / Most skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks\./,
+  );
+  assert.match(
+    note(() => 1),
+    / Some skill groups open with their fundamentals, /,
+  );
+  assert.doesNotMatch(
+    note(() => 0),
+    /fundamentals/,
+  );
+});
+
 test("a preview renders only the skill groups whose title contains the text, numbers its marks from 1 and says so", () => {
   const { course } = exampleCourse();
   const groups = course.domains.flatMap((d) => d.groups.map((g) => g.title));

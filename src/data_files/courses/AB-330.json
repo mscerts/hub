@@ -218,21 +218,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-core-capabilities-supply-chain-management"
-              },
-              "title": "Describe core capabilities of Dynamics 365 Supply Chain Management",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces products, product masters, dimensions, variants and item model groups before the group's tasks configure them.",
-              "evidence": "Describe products and product masters",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-14"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/dynamics365/supply-chain/engineering-change-management/product-engineering-overview"
               },
@@ -259,6 +244,21 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-core-capabilities-supply-chain-management"
+              },
+              "title": "Describe core capabilities of Dynamics 365 Supply Chain Management",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces products, product masters, dimensions, variants and item model groups before the group's tasks configure them.",
+              "evidence": "Describe products and product masters",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-14"
               }
             }
           ],
@@ -2619,23 +2619,6 @@
         },
         {
           "title": "Maintain inventory levels",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/supply-chain/inventory/quality-management-processes"
-              },
-              "title": "Quality and nonconformance management overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces the quality and nonconformance management concepts behind inventory blocking and quality orders.",
-              "evidence": "Learn about the quality and nonconformance management features in Microsoft Dynamics 365 Supply Chain Management",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "implement-the-inventory-to-deliver-process/maintain-inventory-levels/configure-and-process-consignment-inventory",
@@ -3220,6 +3203,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/supply-chain/inventory/quality-management-processes"
+              },
+              "title": "Quality and nonconformance management overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Overview of quality and nonconformance management, which this group sets up.",
+              "evidence": "Learn about the quality and nonconformance management features in Microsoft Dynamics 365 Supply Chain Management",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],

@@ -304,6 +304,11 @@ export async function verifyExamSearchNames(distDir, docsDir) {
       const html = await readFile(join(distDir, route, "index.html"), "utf8");
       const title = html.match(/data-pagefind-meta="title:([^"]*)"/)?.[1];
       checked++;
+      const code = file.slice(0, -4);
+      if (!html.includes(`data-pagefind-meta="exam:${code}"`))
+        errors.push(
+          `/${route}/: the search doesn't get the exam code ${code}, so other pages can stand above it`,
+        );
       if (!title || !decodeAttribute(title).endsWith(`: ${examName}`))
         errors.push(
           `/${route}/: the search doesn't get the exam name "${examName}" (it gets ${title ? `"${decodeAttribute(title)}"` : "none"})`,
@@ -314,6 +319,33 @@ export async function verifyExamSearchNames(distDir, docsDir) {
           `/${route}/: the page's title "${shown}" doesn't say the exam name "${examName}"`,
         );
     }
+  }
+  return { checked, errors };
+}
+
+/**
+ * A page of the archive is marked as a record for the site's search (DocsShell.astro), which then lists it after the
+ * pages that still count (src/utils/search-ranking.ts). Until December 29, 2026 the expired beta vouchers of an exam
+ * stood above its own page. Outside the archive only a paused offer has the mark.
+ */
+export async function verifyPastPages(distDir) {
+  const errors = [];
+  let checked = 0;
+  for (const file of await walkHtmlFiles(join(distDir, "certs"))) {
+    const html = await readFile(file, "utf8");
+    if (!html.includes("data-pagefind-body")) continue;
+    const route = relative(distDir, file).replaceAll("\\", "/");
+    const past = html.includes('data-pagefind-filter="past:yes"');
+    if (past) checked++;
+    if (route === "certs/archive/index.html") continue;
+    if (route.startsWith("certs/archive/") && !past)
+      errors.push(
+        `/${route}: an archived page without the mark for the search`,
+      );
+    if (!/^certs\/(archive|vouchers)\//.test(route) && past)
+      errors.push(
+        `/${route}: marked as a record for the search, but it is not archived`,
+      );
   }
   return { checked, errors };
 }
@@ -494,6 +526,9 @@ export async function verifyPublicRoutes(
   const names = await verifyExamSearchNames(distDir, docsDir);
   assert.deepEqual(names.errors, []);
   assert.ok(names.checked > 0, "no exam page with an official exam name");
+  const past = await verifyPastPages(distDir);
+  assert.deepEqual(past.errors, []);
+  assert.ok(past.checked > 0, "no page is marked as a record for the search");
   const { certifications } = JSON.parse(
     await readFile(
       new URL("../src/data_files/learn-exams.json", import.meta.url),

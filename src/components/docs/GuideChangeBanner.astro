@@ -9,6 +9,7 @@ import {
   guideChangeSentence,
   isMonth,
 } from "@utils/guide-change-date.mjs";
+import { wordDiff } from "@utils/guide-changes/render.mjs";
 import { prettyDate } from "@utils/guide-changes/state.mjs";
 
 interface Props {
@@ -20,6 +21,8 @@ interface Props {
   basis?: "effective" | "seen";
   dateNote?: string;
   summary: string;
+  /** The reworded tasks, when the change is only a few of them (src/utils/guide-changes/state.mjs rewordedTasks). */
+  reworded?: { old: string; new: string }[];
   /** How big the change is (src/utils/guide-changes/state.mjs changeSize): the colour and the first words of the banner. */
   size?: "minor" | "moderate" | "major";
   /** The change page; left out on the change page itself. */
@@ -42,6 +45,7 @@ const {
   basis = "effective",
   dateNote,
   summary,
+  reworded = [],
   size,
   href,
   note,
@@ -50,7 +54,7 @@ const {
   courseLabel,
 } = Astro.props;
 
-// Grey for a change a reader can ignore, amber for part of the guide, red for a rewrite. Only colours of the theme in
+// Grey for a small change, amber for part of the guide, red for a rewrite. Only colours of the theme in
 // global.css exist: it drops Tailwind's own palette (tests/scripts/theme-colors.test.mjs).
 const TONES = {
   minor: {
@@ -100,6 +104,21 @@ const when = guideChangeSentence(
     <span data-guide-change-when>{when}</span>
     {dateNote ? ` ${dateNote}` : ""}
     <span class="mt-1 block">{summary}</span>
+  </span>
+  {
+    /* the change page (no href) has the whole list below the banner */
+    href && reworded.length > 0 && (
+      <ul class="my-2 list-disc space-y-1 ps-5" data-guide-change-reworded>
+        {reworded.map((task) => (
+          <li>
+            <span aria-hidden="true" set:html={wordDiff(task.old, task.new)} />
+            <span class="sr-only">{`"${task.old}" is now "${task.new}"`}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <span>
     {
       note && (
         <span

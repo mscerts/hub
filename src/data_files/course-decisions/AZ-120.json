@@ -2049,16 +2049,6 @@
       "title": "Monitor the health of your backups using Azure Backup Metrics (preview)"
     },
     {
-      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/@foundations",
-      "target": "/azure/storage/blobs/versioning-overview",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Blob Versioning in Azure Storage - Azure Storage"
-    },
-    {
       "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/configure-azure-monitor-for-sap-solutions",
       "target": "/azure/sap/monitor/data-reference",
       "decision": "accept",
@@ -3940,6 +3930,68 @@
       "at": "2026-12-27",
       "pinned": true,
       "title": "What is Resiliency?"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/@foundations",
+      "target": "/azure/storage/blobs/versioning-overview",
+      "decision": "reject",
+      "reason": "About versions of blobs in a storage account. The skills of the group are the monitoring and the backup of SAP systems.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "design-and-implement-high-availability-and-disaster-recovery/design-and-implement-a-disaster-recovery-solution-for-sap-on/@foundations",
+      "target": "/azure/sap/workloads/disaster-recovery-overview-guide",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what disaster recovery means for an SAP workload, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Disaster Recovery overview and infrastructure guidelines for SAP workload"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/@foundations",
+      "target": "/azure/storage/files/storage-files-planning",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what to plan for an Azure Files deployment, one of the storage options of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Plan an Azure Files deployment"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/@foundations",
+      "target": "/training/modules/explore-monitoring-requirements-of-azure-for-sap-workloads",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what has to be monitored in an SAP landscape, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-compute-solution-for-sap-workloads/@foundations",
+      "target": "/azure/virtual-machines/sizes/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of the sizes of virtual machines, from which this group chooses.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Virtual machine sizes overview - Azure Virtual Machines"
+    },
+    {
+      "task": "design-and-implement-high-availability-and-disaster-recovery/design-and-implement-a-high-availability-solution-for-sap-on/@foundations",
+      "target": "/azure/load-balancer/components",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the parts of a load balancer, which every highly available SAP system on Azure needs.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Azure Load Balancer Components Overview"
     }
   ],
   "excludedFamilies": []

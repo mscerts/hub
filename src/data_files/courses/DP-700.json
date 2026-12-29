@@ -143,10 +143,6 @@
         "4cf2169ef7e13e523752b7ce3c4cbe786f9bbda4"
       ],
       [
-        "/training/modules/explore-fundamentals-data-visualization",
-        "3186d49c20a4e33901b5ee8eddc1982430c086fd"
-      ],
-      [
         "/training/modules/explore-fundamentals-stream-processing",
         "8dafa0ed1ddcf1315db3f154b841e469dbe245cf"
       ],
@@ -223,6 +219,21 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/fabric/fundamentals/microsoft-fabric-overview"
+              },
+              "title": "What is Microsoft Fabric",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Microsoft Fabric is, the product of the exam.",
+              "evidence": "Microsoft Fabric is an all-in-one analytics solution",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/fabric/fundamentals/fabric-terminology"
               },
               "title": "Microsoft Fabric Terminology",
@@ -230,6 +241,21 @@
               "source": "P4",
               "why": "Defines the terms used across Microsoft Fabric, the vocabulary the group's tasks use.",
               "evidence": "Learn the definitions of terms used in Microsoft Fabric",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-end-analytics-use-microsoft-fabric"
+              },
+              "title": "Introduction to end-to-end analytics using Microsoft Fabric",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces Fabric as an end-to-end platform, its data team roles and how to enable it, the base for workspace settings.",
+              "evidence": "Enable and use Microsoft Fabric",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -292,97 +318,6 @@
               "evidence": "Learn about sharing Spark sessions using high concurrency mode",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/get-started-lakehouses"
-              },
-              "title": "Get started with lakehouses in Microsoft Fabric",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Explains lakehouse features and storage on OneLake, the concept behind OneLake workspace settings.",
-              "evidence": "Describe lakehouse features and capabilities",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/fabric/onelake/security/data-access-control-model"
-              },
-              "title": "OneLake security roles, permissions, and scopes",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/secure-data-access-in-fabric",
-              "why": "Explains OneLake roles, permissions and scopes, the OneLake security concept behind OneLake workspace settings.",
-              "evidence": "how OneLake secures data with role-based access control",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/secure-data-access-in-fabric"
-              },
-              "title": "Secure data access in Microsoft Fabric",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Teaches the Fabric security model of workspace and item permissions that the workspace settings build on.",
-              "evidence": "Understand the Fabric security model",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-end-analytics-use-microsoft-fabric"
-              },
-              "title": "Introduction to end-to-end analytics using Microsoft Fabric",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Introduces Fabric as an end-to-end platform, its data team roles and how to enable it, the base for workspace settings.",
-              "evidence": "Enable and use Microsoft Fabric",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/use-data-factory-pipelines-fabric"
-              },
-              "title": "Orchestrate processes and data movement with Microsoft Fabric",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Teaches what Fabric pipelines are and how they orchestrate data movement, the concept behind data workflow settings.",
-              "evidence": "Understand pipelines",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/use-dataflow-gen-2-fabric"
-              },
-              "title": "Ingest Data with Dataflows Gen2 in Microsoft Fabric",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Explains Dataflows Gen2 as a data workflow item, the concept behind data workflow settings; unsure how far the group needs it.",
-              "evidence": "Understand Dataflows Gen2 in Microsoft Fabric",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-04"
               }
             }
@@ -559,21 +494,6 @@
               "evidence": "Understand how to use variable libraries in the context of lifecycle management",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/fabric/data-engineering/lakehouse-overview"
-              },
-              "title": "What is a lakehouse?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what a lakehouse is and how it combines lake storage with warehouse querying, a base concept the lakehouse Git tasks rely on.",
-              "evidence": "A lakehouse in Microsoft Fabric combines data lake scalability with data warehouse querying",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-04"
               }
             },
@@ -1027,6 +947,37 @@
                 "by": "auto",
                 "at": "2026-11-04"
               }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/secure-data-access-in-fabric"
+              },
+              "title": "Secure data access in Microsoft Fabric",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains how data access is secured in Microsoft Fabric, the subject of this group.",
+              "evidence": "Understand the Fabric security model",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/fabric/onelake/security/data-access-control-model"
+              },
+              "title": "OneLake security roles, permissions, and scopes",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/secure-data-access-in-fabric",
+              "why": "Explains the roles and permissions of OneLake security, which this group configures.",
+              "evidence": "how OneLake secures data with role-based access control",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
             }
           ],
           "tasks": [
@@ -1423,6 +1374,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/use-data-factory-pipelines-fabric"
+              },
+              "title": "Orchestrate processes and data movement with Microsoft Fabric",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces pipelines, with which this group orchestrates processes.",
+              "evidence": "Understand pipelines",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/examine-components-of-modern-data-warehouse"
               },
               "title": "Explore fundamentals of large-scale analytics",
@@ -1447,21 +1413,6 @@
               "evidence": "activities, triggers, control flow",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-fundamentals-stream-processing"
-              },
-              "title": "Explore fundamentals of real-time analytics",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains batch and stream processing, the concept behind choosing between scheduled and event-based runs; depth is uncertain.",
-              "evidence": "Understand batch and stream processing",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-04"
               }
             }
@@ -1575,6 +1526,21 @@
         {
           "title": "Design and implement loading patterns",
           "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-medallion-architecture"
+              },
+              "title": "Organize a Fabric lakehouse using medallion architecture design",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains the medallion architecture, the frame of the loading patterns in this group.",
+              "evidence": "Describe medallion architecture",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
             {
               "target": {
                 "kind": "module",
@@ -1765,6 +1731,53 @@
         },
         {
           "title": "Ingest and transform batch data",
+          "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/get-started-lakehouses"
+              },
+              "title": "Get started with lakehouses in Microsoft Fabric",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces lakehouses, into which this group loads batch data.",
+              "evidence": "Describe lakehouse features and capabilities",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/use-dataflow-gen-2-fabric"
+              },
+              "title": "Ingest Data with Dataflows Gen2 in Microsoft Fabric",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces Dataflows Gen2, one of the ways to ingest batch data in this group.",
+              "evidence": "Understand Dataflows Gen2 in Microsoft Fabric",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/fabric/data-engineering/lakehouse-overview"
+              },
+              "title": "What is a lakehouse?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what a lakehouse is, into which this group loads batch data.",
+              "evidence": "A lakehouse in Microsoft Fabric combines data lake scalability with data warehouse querying",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            }
+          ],
           "tasks": [
             {
               "key": "ingest-and-transform-data/ingest-and-transform-batch-data/choose-an-appropriate-data-store",
@@ -3760,6 +3773,21 @@
             },
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/explore-fundamentals-stream-processing"
+              },
+              "title": "Explore fundamentals of real-time analytics",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Explains the basics of real-time analytics, the base of the streaming data in this group.",
+              "evidence": "Understand batch and stream processing",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/fabric/real-time-intelligence/event-streams/schema-aware-eventstreams-overview"
               },
@@ -4590,16 +4618,17 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/fabric/fundamentals/microsoft-fabric-overview"
+                "path": "/fabric/fundamentals/workspace-monitoring-overview"
               },
-              "title": "What is Microsoft Fabric",
+              "title": "Workspace Monitoring Overview - Microsoft Fabric",
               "class": "foundation",
-              "source": "P4",
-              "why": "Introduces what Microsoft Fabric is, the platform whose items are monitored.",
-              "evidence": "Microsoft Fabric is an all-in-one analytics solution",
+              "source": "P2",
+              "via": "/training/modules/monitor-fabric-items",
+              "why": "Explains workspace monitoring, with which this group watches Fabric items.",
+              "evidence": "collects logs and metrics for analyzing the usage, health, and performance",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -4629,21 +4658,6 @@
               "evidence": "solutions and methods to monitor query activity in your Fabric warehouse",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-fundamentals-data-visualization"
-              },
-              "title": "Explore fundamentals of data visualization",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Teaches data modeling concepts behind semantic models, the items whose refresh is monitored.",
-              "evidence": "Describe core concepts of data modeling",
-              "decision": {
-                "by": "auto",
                 "at": "2026-11-04"
               }
             },
@@ -5821,37 +5835,6 @@
         {
           "title": "Optimize performance",
           "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/fabric/fundamentals/workspace-monitoring-overview"
-              },
-              "title": "Workspace Monitoring Overview - Microsoft Fabric",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/monitor-fabric-items",
-              "why": "Explains what workspace monitoring collects, the concept behind monitoring performance.",
-              "evidence": "collects logs and metrics for analyzing the usage, health, and performance",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-medallion-architecture"
-              },
-              "title": "Organize a Fabric lakehouse using medallion architecture design",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Explains medallion layering, the design concept behind lakehouse tables.",
-              "evidence": "Describe medallion architecture",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
             {
               "target": {
                 "kind": "docs",
@@ -7637,6 +7620,12 @@
       "path": "/training/modules/explore-data-for-data-science-microsoft-fabric",
       "reason": "Hands-on notebook data exploration for data scientists, a different role.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "monitor-and-optimize-an-analytics-solution/monitor-fabric-items/@foundations",
+      "path": "/training/modules/explore-fundamentals-data-visualization",
+      "reason": "About charts and reports in Power BI. The skills of the group are the monitoring of Fabric items.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "monitor-and-optimize-an-analytics-solution/monitor-fabric-items/@foundations",

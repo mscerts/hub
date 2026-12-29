@@ -5,16 +5,25 @@
  *
  *   node scripts/course-add.mjs <CODE> --task KEY --page PATH --quote TEXT
  *                               [--class supporting --relation NAME --why TEXT] [--write]
+ *   node scripts/course-add.mjs <CODE> --task GROUP/@foundations --page PATH --quote TEXT --why TEXT [--write]
  *   node scripts/course-add.mjs <CODE> --drop PATH --reason TEXT [--write]
+ *   node scripts/course-add.mjs <CODE> --move PATH --to GROUP --why TEXT [--write]
  *   node scripts/course-add.mjs <CODE> --leave-out PATH --reason TEXT [--write]
  *   node scripts/course-add.mjs <CODE> --from FILE [--write]
+ *   node scripts/course-add.mjs <CODE> --fundamentals
  *
- * FILE is a JSON list of { task, page, quote, class?, relation?, why? }, { drop, reason } and { leaveOut, reason }. The
- * class is core unless it says otherwise. A dropped page leaves every course file of the exam and is rejected for the
- * tasks that had it, so a rebuild does not bring it back; pages are dropped before others are added. A module that is
- * left out belongs to Microsoft's own course for the exam but fits none of its skills: the decision list says why.
- * Every page is read on its site first: it must exist at that address, and the quote, the sentence that says why the
- * page covers the task, must be on it word for word. Without --write this says what it would do. With --write it:
+ * FILE is a JSON list of { task, page, quote, class?, relation?, why? }, { drop, reason }, { move, to, why } and
+ * { leaveOut, reason }. The class is core unless it says otherwise; the task `<domain>/<group>/@foundations` puts a
+ * page among the fundamentals of that skill group, and `why` says what it teaches. A dropped page leaves every course
+ * file of the exam and is rejected for the tasks that had it, so a rebuild does not bring it back; pages are dropped
+ * before others are moved, and moved before others are added. A page that is moved stands among the fundamentals of a
+ * skill group and belongs to those of another (`to`, its key: `<domain>/<group>`); `why` says what it gives that group.
+ * A module that is left out belongs to Microsoft's own course for the exam but fits none of its skills: the decision
+ * list says why.
+ * --fundamentals lists the skill groups of the course in force with their keys, tasks and introductions.
+ * Every page that is added is read on its site first: it must exist at that address, and the quote, the sentence that
+ * says why the page covers the task, must be on it word for word. Without --write this says what it would do. With
+ * --write it:
  *   1. adds the page to every course file of the exam that has the task (the course in force, the upcoming and the
  *      previous one): a card, or a pointer when the course shows the page under another task already,
  *   2. remembers it in the decision list (src/data_files/course-decisions/<CODE>.json), so a rebuild keeps it,
@@ -31,7 +40,13 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { courseContentChanges } from "../src/utils/guide-changes/course-content.mjs";
 import { main as renderMain } from "./course-file.mjs";
 import { learnsyncDir } from "./course-source.mjs";
-import { addPages, dropPages, leaveOut } from "./lib/course-add.mjs";
+import {
+  addPages,
+  dropPages,
+  foundationsSheet,
+  leaveOut,
+  movePages,
+} from "./lib/course-add.mjs";
 import {
   CLASSES,
   NEXT_SUFFIX,
@@ -40,6 +55,7 @@ import {
   kindOfPath,
   validateCourse,
 } from "./lib/course-format.mjs";
+import { isFoundationKey } from "./lib/course-foundations.mjs";
 import { emptyDecisions, validateDecisions } from "./lib/course-gates.mjs";
 import { findQuote } from "./lib/course-judge.mjs";
 import { readPages } from "./lib/course-page.mjs";
@@ -49,9 +65,12 @@ import { readHistory } from "./lib/guide-history.mjs";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const USAGE = `Usage: node scripts/course-add.mjs <CODE> --task KEY --page PATH --quote TEXT [--class supporting --relation NAME --why TEXT] [--write]
+       node scripts/course-add.mjs <CODE> --task GROUP/@foundations --page PATH --quote TEXT --why TEXT [--write]
        node scripts/course-add.mjs <CODE> --drop PATH --reason TEXT [--write]
+       node scripts/course-add.mjs <CODE> --move PATH --to GROUP --why TEXT [--write]
        node scripts/course-add.mjs <CODE> --leave-out PATH --reason TEXT [--write]
-       node scripts/course-add.mjs <CODE> --from FILE [--write]`;
+       node scripts/course-add.mjs <CODE> --from FILE [--write]
+       node scripts/course-add.mjs <CODE> --fundamentals`;
 
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
 const writeJson = (file, value) =>
@@ -68,8 +87,12 @@ function parseArgs(argv) {
       options.write = true;
       continue;
     }
+    if (arg === "--fundamentals") {
+      options.fundamentals = true;
+      continue;
+    }
     const name =
-      /^--(from|task|page|quote|class|relation|why|drop|leave-out|reason)$/.exec(
+      /^--(from|task|page|quote|class|relation|why|drop|move|to|leave-out|reason)$/.exec(
         arg,
       )?.[1];
     if (!name) throw new Error(`Unknown option ${arg}`);
@@ -79,9 +102,13 @@ function parseArgs(argv) {
   }
   if (!/^[A-Z]{2,3}-\d{3,4}$/.test(options.code ?? ""))
     throw new Error("An exam code is required");
-  if (Boolean(options.from) === Boolean(Object.keys(one).length))
+  const work = [options.from, Object.keys(one).length].filter(Boolean).length;
+  if (options.fundamentals) {
+    if (work || options.write)
+      throw new Error("--fundamentals only lists: it takes nothing else");
+  } else if (work !== 1)
     throw new Error(
-      "Give either --from FILE or one page (--task, --page, --quote, or --drop or --leave-out with --reason)",
+      "Give either --from FILE or one page (--task, --page, --quote, or --move, --to, --why, or --drop or --leave-out with --reason)",
     );
   options.one = one;
   return options;
@@ -93,6 +120,12 @@ export function entryProblems(entry) {
     return present(entry.drop) && present(entry.reason)
       ? []
       : ["a page to drop needs drop (its address) and reason"];
+  if (entry?.move !== undefined)
+    return present(entry.move) && present(entry.to) && present(entry.why)
+      ? []
+      : [
+          "a page to move needs move (its address), to (the key of a skill group) and why (what it gives that group)",
+        ];
   if (entry?.leaveOut !== undefined)
     return present(entry.leaveOut) && present(entry.reason)
       ? []
@@ -100,6 +133,13 @@ export function entryProblems(entry) {
   const problems = [];
   for (const field of ["task", "page", "quote"])
     if (!present(entry?.[field])) problems.push(`${field} is missing`);
+  if (present(entry?.task) && isFoundationKey(entry.task)) {
+    if (!present(entry.why))
+      problems.push("an introduction needs a why: what it teaches the group");
+    if (entry.class !== undefined || entry.relation !== undefined)
+      problems.push("an introduction has no class and no relation");
+    return problems;
+  }
   const cls = entry?.class ?? "core";
   if (!CLASSES.includes(cls))
     problems.push(`class must be ${CLASSES.join(" or ")}`);
@@ -163,6 +203,11 @@ export async function main(argv, deps = {}) {
   let entries;
   try {
     options = parseArgs(argv);
+    if (options.fundamentals) {
+      const file = join(root, "src/data_files/courses", `${options.code}.json`);
+      foundationsSheet(readJson(file)).forEach((line) => log(line));
+      return 0;
+    }
     entries = options.from ? readJson(resolve(options.from)) : [options.one];
     if (!Array.isArray(entries) || !entries.length)
       throw new Error(`${options.from} is not a list of pages`);
@@ -176,7 +221,7 @@ export async function main(argv, deps = {}) {
   const problems = entries.flatMap((entry) =>
     entryProblems(entry).map(
       (p) =>
-        `${entry?.task ?? "?"} | ${entry?.page ?? entry?.drop ?? entry?.leaveOut ?? "?"}: ${p}`,
+        `${entry?.task ?? "?"} | ${entry?.page ?? entry?.drop ?? entry?.move ?? entry?.leaveOut ?? "?"}: ${p}`,
     ),
   );
   const complain = (what) => {
@@ -223,10 +268,22 @@ export async function main(argv, deps = {}) {
       .map((e) => ({ path: e.drop.trim(), reason: e.reason.trim() })),
     today,
   });
-  problems.push(...dropped.problems);
-  // every other page is read on its site: is it there, and does it say what the quote says?
-  const wanted = entries.filter(
-    (e) => e.drop === undefined && e.leaveOut === undefined,
+  const moved = movePages({
+    courses: dropped.courses,
+    store: dropped.store,
+    entries: entries
+      .filter((e) => e.move !== undefined)
+      .map((e) => ({
+        path: e.move.trim(),
+        to: e.to.trim(),
+        why: e.why.trim(),
+      })),
+    today,
+  });
+  problems.push(...dropped.problems, ...moved.problems);
+  // every page to add is read on its site: is it there, and does it say what the quote says?
+  const wanted = entries.filter((e) =>
+    ["drop", "move", "leaveOut"].every((field) => e[field] === undefined),
   );
   const pages = await readPages(
     wanted.map((e) => e.page),
@@ -263,8 +320,8 @@ export async function main(argv, deps = {}) {
   if (problems.length) return complain("some pages are not right");
 
   const added = addPages({
-    courses: dropped.courses,
-    store: dropped.store,
+    courses: moved.courses,
+    store: moved.store,
     entries: checked,
     today,
     links: known.links,
@@ -297,6 +354,18 @@ export async function main(argv, deps = {}) {
     log(
       `dropped ${entry.path}\n  ${Object.entries(tasks)
         .map(([name, keys]) => `${name}: ${keys.join(", ")}`)
+        .join("; ")}`,
+    );
+  for (const { entry, files: answers } of moved.results)
+    log(
+      `moved ${entry.path}\n  ${Object.entries(answers)
+        .map(([name, { how, from, to }]) =>
+          how === "moved"
+            ? `${name}: ${from} -> ${to}`
+            : how === "there"
+              ? `${name}: stands there already`
+              : `${name}: stays with ${from}`,
+        )
         .join("; ")}`,
     );
   for (const { entry, files: answers } of added.results)

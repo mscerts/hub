@@ -318,22 +318,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/container-registry"
-              },
-              "title": "Azure Container Registry documentation",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/store-manage-containers-azure-container-registry",
-              "why": "Introduces Azure Container Registry as a private registry service for container images and artifacts.",
-              "evidence": "Learn about Azure's private registry service to host Docker container images and related artifacts",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/azure/container-registry/container-registry-security-overview"
               },
               "title": "Security overview for Azure Container Registry - Azure Container Registry",
@@ -359,6 +343,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/container-registry/container-registry-intro"
+              },
+              "title": "Introduction to Azure Container Registry",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces Azure Container Registry, in which this group builds and stores images.",
+              "evidence": "Get basic information about the Azure service that provides cloud-based, managed container registries.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -1241,21 +1240,6 @@
               "evidence": "Learn how Azure Functions works with autoscaling rules in Azure Container Apps.",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/container-registry/container-registry-intro"
-              },
-              "title": "Introduction to Azure Container Registry",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces Azure Container Registry, where the images the group deploys are stored.",
-              "evidence": "Get basic information about the Azure service that provides cloud-based, managed container registries.",
-              "decision": {
-                "by": "auto",
                 "at": "2026-11-04"
               }
             },
@@ -2661,6 +2645,21 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/azure/azure-functions/functions-overview"
+              },
+              "title": "Azure Functions Overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "The overview explains what Azure Functions is and how it runs serverless apps, the base concept of the whole group.",
+              "evidence": "Azure Functions Overview",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/azure/azure-functions/functions-triggers-bindings"
               },
               "title": "Triggers and Bindings in Azure Functions",
@@ -2918,21 +2917,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/azure-functions"
-              },
-              "title": "Azure Functions documentation",
-              "class": "foundation",
-              "source": "P4",
-              "why": "The landing page explains what Azure Functions is: a managed serverless platform for event-driven and scheduled compute.",
-              "evidence": "Azure Functions documentation",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/azure/azure-functions/concept-file-access-options"
               },
               "title": "Choose a file access strategy for Azure Functions",
@@ -3048,21 +3032,6 @@
               "evidence": "Azure OpenAI extension for Azure Functions",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/azure-functions/functions-overview"
-              },
-              "title": "Azure Functions Overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "The overview explains what Azure Functions is and how it runs serverless apps, the base concept of the whole group.",
-              "evidence": "Azure Functions Overview",
-              "decision": {
-                "by": "auto",
                 "at": "2026-11-04"
               }
             },
@@ -4306,21 +4275,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/key-vault/certificates"
-              },
-              "title": "Azure Key Vault documentation - Certificates",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains certificates as built on keys and secrets with automated renewal, a concept that frames the Key Vault object types.",
-              "evidence": "certificates, which are built on top of keys and secrets",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/azure/key-vault/general/key-vault-recovery"
               },
               "title": "Azure Key Vault recovery overview",
@@ -4459,6 +4413,21 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/azure/azure-monitor/fundamentals/overview"
+              },
+              "title": "Azure Monitor overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Gives the overview of Azure Monitor and the monitoring strategy for Azure services and applications, the base concept for the group.",
+              "evidence": "Overview of Microsoft services and functionalities that contribute to a complete monitoring strategy",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/azure/azure-monitor/alerts/alerts-overview"
               },
               "title": "Overview of Azure Monitor alerts",
@@ -4482,21 +4451,6 @@
               "source": "P4",
               "why": "Explains distributed traces and how Trace Analytics helps investigate them, the concept behind the tracing task.",
               "evidence": "search, analyze, and investigate distributed traces",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/azure-monitor/fundamentals/overview"
-              },
-              "title": "Azure Monitor overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Gives the overview of Azure Monitor and the monitoring strategy for Azure services and applications, the base concept for the group.",
-              "evidence": "Overview of Microsoft services and functionalities that contribute to a complete monitoring strategy",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -4667,6 +4621,12 @@
       "path": "/azure/architecture/web-apps/guides/security/secure-single-page-application-authorization",
       "reason": "It covers API Management protection of tokens in single-page apps, a security architecture outside Functions fundamentals.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "connect-to-and-consume-azure-services/develop-and-implement-azure-functions/@foundations",
+      "path": "/azure/azure-functions",
+      "reason": "The home page of the Azure Functions documentation, a list of links. The overview of Azure Functions is in the group.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "connect-to-and-consume-azure-services/develop-and-implement-azure-functions/@foundations",
@@ -5900,6 +5860,12 @@
     },
     {
       "taskKey": "develop-containerized-solutions-on-azure/implement-container-application-hosting/@foundations",
+      "path": "/azure/container-registry",
+      "reason": "The home page of the Azure Container Registry documentation, a list of links. The introduction to Azure Container Registry stands in the group now.",
+      "at": "2026-12-29"
+    },
+    {
+      "taskKey": "develop-containerized-solutions-on-azure/implement-container-application-hosting/@foundations",
       "path": "/azure/container-registry/container-registry-image-tag-version",
       "reason": "Narrow, procedural or specialised page; not needed as a foundation for this exam.",
       "at": "2026-11-04"
@@ -6545,6 +6511,12 @@
       "path": "/azure/event-grid/partner-events-overview-for-partners",
       "reason": "Event Grid partner events for system owners are another product area and audience.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "secure-monitor-troubleshoot-azure-solutions/implement-secure-azure-solutions/@foundations",
+      "path": "/azure/key-vault/certificates",
+      "reason": "The home page of the documentation about certificates. The skills of the group are about secrets and configuration.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "secure-monitor-troubleshoot-azure-solutions/implement-secure-azure-solutions/@foundations",

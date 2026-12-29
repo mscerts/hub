@@ -5114,6 +5114,122 @@
       "reason": "Uses Update Management of Azure Automation, which Azure Update Manager has replaced.",
       "by": "maintainer",
       "at": "2026-12-27"
+    },
+    {
+      "task": "monitor-and-troubleshoot-windows-server-environments/monitor-by-using-windows-server-tools-and-azure-services/@foundations",
+      "target": "/azure/azure-monitor",
+      "decision": "reject",
+      "reason": "The home page of the Azure Monitor documentation, a list of links. The overview of Azure Monitor takes its place.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "manage-virtual-machines/manage-windows-server-vms-in-azure/@foundations",
+      "target": "/training/modules/intro-to-azure-virtual-machines",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces virtual machines in Azure, which this group manages.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "deploy-and-manage-ad-ds/deploy-and-manage-ad-ds-domain-controllers/@foundations",
+      "target": "/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/active-directory-domain-services-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the main parts of Active Directory Domain Services, the subject of the first skill group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Overview of Active Directory Domain Services"
+    },
+    {
+      "task": "deploy-and-manage-ad-ds/create-and-manage-ad-ds-security-principals/@foundations",
+      "target": "/windows-server/identity/ad-ds/manage/understand-security-principals",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what security principals are, which this group creates and manages.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Security Principals"
+    },
+    {
+      "task": "deploy-and-manage-ad-ds/manage-windows-server-by-using-domain-based-group-policies/@foundations",
+      "target": "/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Group Policy is, which this group implements.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Group Policy overview for Windows Server"
+    },
+    {
+      "task": "manage-windows-server-instances-and-workloads-in-a-hybrid-en/configure-remote-management-for-windows-server-instances-in/@foundations",
+      "target": "/windows-server/manage/windows-admin-center/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Windows Admin Center is, with which this group manages servers remotely.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Windows Admin Center overview"
+    },
+    {
+      "task": "manage-windows-server-instances-and-workloads-in-a-hybrid-en/configure-remote-management-for-windows-server-instances-in/@foundations",
+      "target": "/training/modules/manage-single-multiple-computers-use-windows-powershell-remoting",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Teaches remote management with Windows PowerShell, which this group configures.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "implement-and-manage-an-on-premises-and-hybrid-networking-in/manage-ip-addressing-in-on-premises-and-hybrid-scenarios/@foundations",
+      "target": "/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how DHCP hands out addresses, the base of the address management in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "DHCP (Dynamic Host Configuration Protocol) Basics"
+    },
+    {
+      "task": "manage-storage-and-file-services/configure-and-manage-windows-server-file-shares/@foundations",
+      "target": "/windows-server/storage/nfs/nfs-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of the Network File System, one of the ways to share files in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Network File System (NFS) Overview in Windows Server"
+    },
+    {
+      "task": "deploy-and-manage-ad-ds/deploy-and-manage-ad-ds-domain-controllers/@foundations",
+      "target": "/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of Active Directory Domain Services, the subject of the first skill group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Active Directory Domain Services overview"
+    },
+    {
+      "task": "monitor-and-troubleshoot-windows-server-environments/monitor-by-using-windows-server-tools-and-azure-services/@foundations",
+      "target": "/azure/azure-monitor/fundamentals/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Azure Monitor is, with which this group monitors servers.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Azure Monitor overview"
     }
   ],
   "excludedFamilies": [],

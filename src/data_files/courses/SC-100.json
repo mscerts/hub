@@ -517,141 +517,6 @@
                 "by": "auto",
                 "at": "2026-11-04"
               }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-threat-protection-with-microsoft-365-defender"
-              },
-              "title": "Describe threat protection with Microsoft Defender XDR",
-              "class": "foundation",
-              "source": "P3",
-              "why": "The module teaches the services of Microsoft Defender XDR that protect devices, identities and data against ransomware-style threats.",
-              "evidence": "Describe Microsoft Defender XDR services",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-microsoft-365-threat-protection"
-              },
-              "title": "Introduction to Microsoft Defender XDR threat protection",
-              "class": "foundation",
-              "source": "P3",
-              "why": "The module explains what Defender XDR does in a security operations centre and how threat protection works, the concepts behind the group.",
-              "evidence": "Understand Microsoft Defender XDR in a Security Operations Center (SOC)",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/defender-introduction"
-              },
-              "title": "Introduction to Microsoft Defender XDR",
-              "class": "foundation",
-              "source": "P4",
-              "why": "The module explains what Microsoft Defender XDR is and where its threat information comes from, a concept behind the group.",
-              "evidence": "What is Microsoft Defender XDR?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/just-in-time-access"
-              },
-              "title": "Explore just-in-time virtual machine access",
-              "class": "foundation",
-              "source": "P4",
-              "why": "The module explains just-in-time VM access as a way to limit privileged access, a concept relevant to ransomware mitigation.",
-              "evidence": "Understand just-in-time virtual machine access",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/understand-security-operations-centers-manage-cybersecurity"
-              },
-              "title": "Understand security operations centers (SOCs) to manage cybersecurity",
-              "class": "foundation",
-              "source": "P4",
-              "why": "The module explains what a security operations centre is, why it matters and what roles it has, the concepts behind the group.",
-              "evidence": "What is a SOC?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/tm-introduction-to-threat-modeling"
-              },
-              "title": "Introduction to threat modeling",
-              "class": "foundation",
-              "source": "P4",
-              "why": "The module teaches the phases of threat modeling, the concept behind identifying and prioritizing threats to business-critical assets.",
-              "evidence": "Threat Modeling Phases",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/design-solutions-security-operations"
-              },
-              "title": "Design solutions for security operations",
-              "class": "foundation",
-              "source": "P1",
-              "why": "The module explains what security operations does and how detection and response support ransomware resiliency.",
-              "evidence": "Describe the function of Security operations (SecOps)",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/design-solutions-secure-organization-data"
-              },
-              "title": "Design solutions for securing an organization's data",
-              "class": "foundation",
-              "source": "P1",
-              "why": "The module teaches data security design principles and frameworks, the concept behind protecting data in resiliency work.",
-              "evidence": "Data security design principles and frameworks",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-security-management-capabilities-of-azure"
-              },
-              "title": "Describe the security management capabilities in Azure",
-              "class": "foundation",
-              "source": "P3",
-              "why": "The module teaches cloud security posture management and how security recommendations improve posture, a concept behind the security update tasks.",
-              "evidence": "Describe Cloud security posture management",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
             }
           ],
           "tasks": [
@@ -979,21 +844,6 @@
                 "by": "auto",
                 "at": "2026-11-04"
               }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/design-solutions-align-cloud-adoption-framework-well-architected-framework"
-              },
-              "title": "Design security solutions that align with the Cloud Adoption Framework (CAF) and Well-Architected Framework (WAF)",
-              "class": "foundation",
-              "source": "P1",
-              "why": "The module teaches the Cloud Adoption Framework and the Well-Architected Framework security pillar, the framework concepts the group builds on.",
-              "evidence": "Understand the Well-Architected Framework security pillar",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
             }
           ],
           "tasks": [
@@ -1195,6 +1045,21 @@
         {
           "title": "Design solutions that align with the Microsoft Cloud Adoption Framework for Azure (CAF) and the Azure Well-Architected Framework",
           "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/design-solutions-align-cloud-adoption-framework-well-architected-framework"
+              },
+              "title": "Design security solutions that align with the Cloud Adoption Framework (CAF) and Well-Architected Framework (WAF)",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Teaches designs that follow the Cloud Adoption Framework and the Well-Architected Framework, the subject of this group.",
+              "evidence": "Understand the Well-Architected Framework security pillar",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
             {
               "target": {
                 "kind": "docs",
@@ -1727,6 +1592,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/design-solutions-security-operations"
+              },
+              "title": "Design solutions for security operations",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Teaches the design of security operations, the subject of this group.",
+              "evidence": "Describe the function of Security operations (SecOps)",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/describe-security-capabilities-of-azure-sentinel"
               },
               "title": "Describe security capabilities of Microsoft Sentinel",
@@ -1772,6 +1652,36 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/describe-threat-protection-with-microsoft-365-defender"
+              },
+              "title": "Describe threat protection with Microsoft Defender XDR",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Describes threat protection with Microsoft Defender XDR, a base of the security operations in this group.",
+              "evidence": "Describe Microsoft Defender XDR services",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-microsoft-365-threat-protection"
+              },
+              "title": "Introduction to Microsoft Defender XDR threat protection",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces threat protection with Microsoft Defender XDR, a base of the security operations in this group.",
+              "evidence": "Understand Microsoft Defender XDR in a Security Operations Center (SOC)",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/explore-tools-technologies-microsoft-security"
               },
               "title": "Explore SOC tools and technologies with Microsoft Security",
@@ -1782,6 +1692,36 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/defender-introduction"
+              },
+              "title": "Introduction to Microsoft Defender XDR",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces Microsoft Defender XDR, a base of the security operations in this group.",
+              "evidence": "What is Microsoft Defender XDR?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/understand-security-operations-centers-manage-cybersecurity"
+              },
+              "title": "Understand security operations centers (SOCs) to manage cybersecurity",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what a security operations center does, the subject of this group.",
+              "evidence": "What is a SOC?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -2045,6 +1985,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-identity-principles-concepts"
+              },
+              "title": "Describe identity concepts",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Teaches authentication, authorization, identity providers and federation, the base concepts of the group.",
+              "evidence": "Define identity as the primary security perimeter",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/entra/identity/conditional-access/concept-continuous-access-evaluation"
               },
@@ -2069,21 +2024,6 @@
               "source": "P3",
               "why": "Teaches identity and access management concepts such as Entra ID, B2B, conditional access and identity protection before designing them.",
               "evidence": "Design for identity and access management (IAM)",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-identity-principles-concepts"
-              },
-              "title": "Describe identity concepts",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Teaches authentication, authorization, identity providers and federation, the base concepts of the group.",
-              "evidence": "Define identity as the primary security perimeter",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -3069,6 +3009,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/just-in-time-access"
+              },
+              "title": "Explore just-in-time virtual machine access",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains just-in-time access to virtual machines, a way to secure privileged access.",
+              "evidence": "Understand just-in-time virtual machine access",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/azure/defender-for-cloud/just-in-time-access-overview"
               },
@@ -3981,21 +3936,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/manage-cloud-security-posture-management"
-              },
-              "title": "Manage your cloud security posture management​",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Teaches cloud security posture management concepts, including measuring and enforcing regulatory compliance.",
-              "evidence": "Measure and enforce regulatory compliance",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/azure/defender-for-cloud/concept-regulatory-compliance-standards"
               },
@@ -4157,6 +4097,36 @@
         {
           "title": "Design solutions for security posture management in hybrid and multicloud environments",
           "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-security-management-capabilities-of-azure"
+              },
+              "title": "Describe the security management capabilities in Azure",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Describes the tools for managing the security of Azure, the base of the security posture in this group.",
+              "evidence": "Describe Cloud security posture management",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/manage-cloud-security-posture-management"
+              },
+              "title": "Manage your cloud security posture management​",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Explains how the security posture of a cloud is managed, the subject of this group.",
+              "evidence": "Measure and enforce regulatory compliance",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
             {
               "target": {
                 "kind": "docs",
@@ -5231,6 +5201,37 @@
         {
           "title": "Specify requirements for securing server and client endpoints",
           "foundations": [
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/intune/fundamentals/what-is-intune"
+              },
+              "title": "What is Microsoft Intune?",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/design-solutions-secure-microsoft-365",
+              "why": "Explains what Microsoft Intune is, with which the endpoints of this group are secured.",
+              "evidence": "Microsoft Intune is a cloud-based endpoint management service that secures and manages devices and apps",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/intune/device-security/microsoft-defender/overview"
+              },
+              "title": "Integrate Microsoft Defender for Endpoint with Intune for Device Compliance",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how Defender for Endpoint and Intune check devices together, a base of securing endpoints.",
+              "evidence": "as a Mobile Threat Defense (MTD) solution to enforce device compliance",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
             {
               "target": {
                 "kind": "docs",
@@ -6725,37 +6726,6 @@
                 "by": "auto",
                 "at": "2026-11-04"
               }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/intune/fundamentals/what-is-intune"
-              },
-              "title": "What is Microsoft Intune?",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/design-solutions-secure-microsoft-365",
-              "why": "Introduces Microsoft Intune as the cloud endpoint management service that the group's device management task builds on.",
-              "evidence": "Microsoft Intune is a cloud-based endpoint management service that secures and manages devices and apps",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/intune/device-security/microsoft-defender/overview"
-              },
-              "title": "Integrate Microsoft Defender for Endpoint with Intune for Device Compliance",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces Defender for Endpoint as a mobile threat defense partner for Intune device compliance, a concept the device management task uses; low confidence.",
-              "evidence": "as a Mobile Threat Defense (MTD) solution to enforce device compliance",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
             }
           ],
           "tasks": [
@@ -7277,6 +7247,21 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/tm-introduction-to-threat-modeling"
+              },
+              "title": "Introduction to threat modeling",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces threat modeling, with which the security of applications is designed.",
+              "evidence": "Threat Modeling Phases",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -8938,6 +8923,21 @@
         {
           "title": "Design solutions for securing an organization's data",
           "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/design-solutions-secure-organization-data"
+              },
+              "title": "Design solutions for securing an organization's data",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Teaches how the data of an organization is secured, the subject of this group.",
+              "evidence": "Data security design principles and frameworks",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
             {
               "target": {
                 "kind": "docs",

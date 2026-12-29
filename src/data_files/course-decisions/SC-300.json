@@ -3175,6 +3175,166 @@
       "at": "2026-12-27",
       "pinned": true,
       "title": "Use MemberOf Next and Transitive Reports To in dynamic membership groups (preview) - Microsoft Entra ID"
+    },
+    {
+      "task": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-conditional-access/implement-device-enforced-restrictions",
+      "target": "/sharepoint/control-access-from-unmanaged-devices",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "you can block or limit access to SharePoint and OneDrive content from unmanaged devices",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Control access from unmanaged devices - SharePoint in Microsoft 365"
+    },
+    {
+      "task": "implement-authentication-and-access-management/implement-global-secure-access/@foundations",
+      "target": "/entra/global-secure-access",
+      "decision": "reject",
+      "reason": "The home page of the Global Secure Access documentation, a list of links. The overview of Global Secure Access is in the group.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "plan-and-automate-identity-governance/plan-and-implement-privileged-access/@foundations",
+      "target": "/entra/id-governance/privileged-identity-management",
+      "decision": "reject",
+      "reason": "The home page of the Privileged Identity Management documentation, a list of links. The page on what it is stands in the group.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/@foundations",
+      "target": "/entra/identity/hybrid/whatis-hybrid-identity",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what hybrid identity is, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is hybrid identity with Microsoft Entra ID?"
+    },
+    {
+      "task": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/@foundations",
+      "target": "/entra/identity/authentication/overview-authentication",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of the authentication methods of Microsoft Entra ID, which this group plans.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Microsoft Entra authentication overview"
+    },
+    {
+      "task": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/@foundations",
+      "target": "/entra/identity/authentication/concept-authentication-passkeys-fido2",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains passkeys, one of the authentication methods of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Passkeys (FIDO2) authentication method in Microsoft Entra ID"
+    },
+    {
+      "task": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/@foundations",
+      "target": "/entra/identity/authentication/concept-authentication-authenticator-app",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains Microsoft Authenticator, one of the authentication methods of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Microsoft Authenticator authentication method"
+    },
+    {
+      "task": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/@foundations",
+      "target": "/entra/identity/authentication/concept-authentication-default-enablement",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how authentication methods are protected against attacks, for the methods of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Protecting authentication methods in Microsoft Entra ID"
+    },
+    {
+      "task": "plan-and-implement-workload-identities/plan-implement-and-monitor-the-integration-of-enterprise-app/@foundations",
+      "target": "/entra/identity/app-provisioning/how-provisioning-works",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how accounts are created in applications by themselves, a part of integrating enterprise applications.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Understand how Application Provisioning in Microsoft Entra ID"
+    },
+    {
+      "task": "plan-and-implement-workload-identities/plan-implement-and-monitor-the-integration-of-enterprise-app/@foundations",
+      "target": "/entra/identity/enterprise-apps/understand-microsoft-sso-model",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains single sign-on to applications, the base of integrating enterprise applications.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Understand Microsoft's SSO model"
+    },
+    {
+      "task": "plan-and-implement-workload-identities/plan-implement-and-monitor-the-integration-of-enterprise-app/@foundations",
+      "target": "/entra/identity/enterprise-apps/what-is-application-management",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what managing an application means, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is application management?"
+    },
+    {
+      "task": "plan-and-implement-workload-identities/plan-implement-and-monitor-the-integration-of-enterprise-app/@foundations",
+      "target": "/entra/identity/enterprise-apps/overview-application-gallery",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the application gallery, from which this group integrates SaaS apps.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Overview of the Microsoft Entra application gallery"
+    },
+    {
+      "task": "plan-and-automate-identity-governance/monitor-identity-activity-by-using-logs-workbooks-and-report/@foundations",
+      "target": "/entra/identity/monitoring-health/overview-monitoring-health",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains monitoring and health in Microsoft Entra ID, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Microsoft Entra monitoring and health?"
+    },
+    {
+      "task": "implement-and-manage-user-identities/implement-and-manage-identities-for-external-users-and-tenan/@foundations",
+      "target": "/entra/external-id/redemption-experience",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how a guest accepts an invitation, a base of the external identities in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Microsoft Entra B2B collaboration invitation redemption"
+    },
+    {
+      "task": "implement-and-manage-user-identities/implement-and-manage-identities-for-external-users-and-tenan/@foundations",
+      "target": "/entra/external-id/what-is-b2b",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains B2B collaboration, the base of the external identities in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Microsoft Entra B2B collaboration?"
     }
   ],
   "excludedFamilies": []

@@ -283,16 +283,6 @@
     },
     {
       "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/@foundations",
-      "target": "/azure/cosmos-db/synapse-link",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Analytics with Azure Synapse Link - Azure Cosmos DB"
-    },
-    {
-      "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/@foundations",
       "target": "/training/modules/data-analytics-microsoft",
       "decision": "reject",
       "reason": "Neighbouring-task or generic page; not needed as a foundation for this exam.",
@@ -561,6 +551,47 @@
       "reason": "Also covers this task; the module is shown once, under \"Optimize query performance\".",
       "by": "maintainer",
       "at": "2026-11-15"
+    },
+    {
+      "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/@foundations",
+      "target": "/azure/cosmos-db/synapse-link",
+      "decision": "reject",
+      "reason": "Azure Synapse Link for Cosmos DB is no longer supported for new projects, and Microsoft's own page says not to use it.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "secure-optimize-and-deploy-database-solutions/optimize-and-remediate-database-performance/@foundations",
+      "target": "/azure/cosmos-db/index-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how Azure Cosmos DB indexes data, the base of the tuning in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Overview of Indexing - Azure Cosmos DB"
+    },
+    {
+      "task": "design-and-develop-database-solutions/evaluate-resource-models-and-sdk-solutions/@foundations",
+      "target": "/azure/cosmos-db/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Azure Cosmos DB is, the product of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Unified AI Database - Azure Cosmos DB"
+    },
+    {
+      "task": "design-and-develop-database-solutions/evaluate-resource-models-and-sdk-solutions/@foundations",
+      "target": "/azure/cosmos-db/serverless",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains serverless accounts, one of the resource models that this group evaluates.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Serverless Consumption-Based Account Type - Azure Cosmos DB"
     }
   ],
   "excludedFamilies": []

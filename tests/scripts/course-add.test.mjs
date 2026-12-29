@@ -15,7 +15,9 @@ import { entryProblems, main } from "../../scripts/course-add.mjs";
 import {
   addPages,
   dropPages,
+  foundationsSheet,
   leaveOut,
+  movePages,
   placeOf,
   sourceOf,
   taskOf,
@@ -484,7 +486,9 @@ test("a dropped module takes its signature along, and a dropped basics page is r
     entries: [{ path: "/azure/github/basics", reason: "Ended." }],
     today: TODAY,
   });
-  assert.deepEqual(basics.courses.current.domains[0].groups[0].foundations, []);
+  assert.ok(
+    !Object.hasOwn(basics.courses.current.domains[0].groups[0], "foundations"),
+  );
   assert.match(basics.store.decisions[0].task, /\/@foundations$/);
 
   const unknown = dropPages({
@@ -495,6 +499,352 @@ test("a dropped module takes its signature along, and a dropped basics page is r
   });
   assert.match(unknown.problems[0], /no course of the exam has this page/);
   assert.deepEqual(unknown.store.decisions, []);
+});
+
+// ---- a page of the fundamentals moves to the skill group it introduces
+const groupKeyOf = (key) => key.split("/").slice(0, 2).join("/");
+const groupsOf = (course) => course.domains.flatMap((d) => d.groups);
+const basic = (path, extra = {}) =>
+  pick({
+    target: { kind: path.startsWith("/training/") ? "module" : "docs", path },
+    title: `Title of ${path}`,
+    class: "foundation",
+    source: path.startsWith("/training/") ? "P1" : "P4",
+    why: "A concept.",
+    evidence: "A sentence of the page.",
+    ...extra,
+  });
+/** The example course with fundamentals in its first two skill groups, and the keys of these groups. */
+function withBasics(first, second) {
+  const { course, guide } = exampleCourse();
+  const [one, two] = groupsOf(course);
+  Object.assign(one, { foundations: first });
+  if (second) Object.assign(two, { foundations: second });
+  const [a, b] = [one, two].map((g) => groupKeyOf(g.tasks[0].key));
+  return { course, guide, one, two, a, b };
+}
+const move = (courses, entries, store = emptyDecisions("GH-900")) =>
+  movePages({ courses, store, entries, today: TODAY });
+const pathsOf = (group) => (group.foundations ?? []).map((p) => p.target.path);
+
+test("an introduction moves to the skill group it belongs to and is pinned there", () => {
+  const { course, guide, a, b } = withBasics(
+    [basic("/azure/github/basics"), basic("/azure/github/wikis")],
+    [basic("/azure/github/markdown")],
+  );
+  const before = JSON.stringify(course);
+  const { courses, store, results, problems } = move({ current: course }, [
+    { path: "/azure/github/wikis", to: b, why: "Explains wikis." },
+  ]);
+  assert.deepEqual(problems, []);
+  assert.equal(JSON.stringify(course), before, "nothing given is changed");
+  const [one, two] = groupsOf(courses.current);
+  assert.deepEqual(pathsOf(one), ["/azure/github/basics"]);
+  assert.deepEqual(pathsOf(two), [
+    "/azure/github/markdown",
+    "/azure/github/wikis",
+  ]);
+  assert.deepEqual(two.foundations[1], {
+    ...basic("/azure/github/wikis"),
+    why: "Explains wikis.",
+    decision: { by: "maintainer", at: TODAY },
+  });
+  assert.deepEqual(results[0].files, {
+    current: {
+      how: "moved",
+      from: `${a}/@foundations`,
+      to: `${b}/@foundations`,
+    },
+  });
+  assert.deepEqual(store.decisions, [
+    {
+      task: `${b}/@foundations`,
+      target: "/azure/github/wikis",
+      decision: "accept",
+      class: "foundation",
+      reason: "Explains wikis.",
+      by: "maintainer",
+      at: TODAY,
+      pinned: true,
+      title: "Title of /azure/github/wikis",
+    },
+  ]);
+  assert.deepEqual(validateCourse(courses.current, { guide }).errors, []);
+  assert.deepEqual(validateDecisions(store, "GH-900"), []);
+});
+
+test("a skill group that loses its last introduction has none, and one without any gets its first before the tasks", () => {
+  const { course, guide, b } = withBasics([basic("/azure/github/basics")]);
+  const { courses } = move({ current: course }, [
+    { path: "/azure/github/basics", to: `${b}/@foundations`, why: "Why." },
+  ]);
+  const [one, two] = groupsOf(courses.current);
+  assert.ok(!Object.hasOwn(one, "foundations"));
+  assert.deepEqual(Object.keys(two), ["title", "foundations", "tasks"]);
+  assert.deepEqual(pathsOf(two), ["/azure/github/basics"]);
+  assert.deepEqual(validateCourse(courses.current, { guide }).errors, []);
+});
+
+const basicsEntry = (group, path, extra = {}) =>
+  entry(`${group}/@foundations`, path, { why: "Explains it.", ...extra });
+
+test("a page is added to the introductions of a skill group, with what it teaches", () => {
+  const { course, guide, b } = withBasics([basic("/azure/github/basics")]);
+  const before = JSON.stringify(course);
+  const { courses, store, results, problems } = addPages({
+    courses: { current: course },
+    store: emptyDecisions("GH-900"),
+    entries: [basicsEntry(b, "/azure/github/wikis")],
+    today: TODAY,
+  });
+  assert.deepEqual(problems, []);
+  assert.equal(JSON.stringify(course), before, "nothing given is changed");
+  const [one, two] = groupsOf(courses.current);
+  assert.deepEqual(pathsOf(one), ["/azure/github/basics"]);
+  assert.deepEqual(two.foundations, [
+    {
+      target: { kind: "docs", path: "/azure/github/wikis" },
+      title: "Title of /azure/github/wikis",
+      class: "foundation",
+      source: "P4",
+      why: "Explains it.",
+      evidence: "A sentence of the page.",
+      decision: { by: "maintainer", at: TODAY },
+    },
+  ]);
+  assert.deepEqual(results[0].files, { current: { how: "card" } });
+  assert.deepEqual(store.decisions, [
+    {
+      task: `${b}/@foundations`,
+      target: "/azure/github/wikis",
+      decision: "accept",
+      class: "foundation",
+      reason: "Explains it.",
+      by: "maintainer",
+      at: TODAY,
+      pinned: true,
+      title: "Title of /azure/github/wikis",
+    },
+  ]);
+  assert.deepEqual(validateCourse(courses.current, { guide }).errors, []);
+  assert.deepEqual(validateDecisions(store, "GH-900"), []);
+  // a second time nothing changes
+  const again = addPages({
+    courses,
+    store,
+    entries: [basicsEntry(b, "/azure/github/wikis")],
+    today: TODAY,
+  });
+  assert.deepEqual(again.problems, []);
+  assert.deepEqual(again.courses, courses);
+  assert.deepEqual(again.store, store);
+});
+
+test("every version of the course gets the introduction, under the key the skill group has there", () => {
+  const { course, b } = withBasics([basic("/azure/github/basics")]);
+  const next = clone(course);
+  const renamed = `${b}-new`;
+  for (const task of groupsOf(next)[1].tasks)
+    task.key = task.key.replace(b, renamed);
+  const { courses, store, problems } = addPages({
+    courses: { current: course, next },
+    store: emptyDecisions("GH-900"),
+    entries: [basicsEntry(b, "/azure/github/wikis")],
+    today: TODAY,
+  });
+  assert.deepEqual(problems, []);
+  for (const name of ["current", "next"])
+    assert.deepEqual(pathsOf(groupsOf(courses[name])[1]), [
+      "/azure/github/wikis",
+    ]);
+  // the decision list has the keys of the course in force
+  assert.deepEqual(
+    store.decisions.map((d) => d.task),
+    [`${b}/@foundations`],
+  );
+});
+
+test("an introduction that the course shows already, or for a group it does not have, is not added", () => {
+  const { course, a, b } = withBasics([basic("/azure/github/basics")]);
+  const task = groupsOf(course)[0].tasks.find((t) => t.picks.length);
+  const shown = task.picks[0].target.path;
+  const { problems, courses } = addPages({
+    courses: { current: course },
+    store: emptyDecisions("GH-900"),
+    entries: [
+      basicsEntry(b, "/azure/github/basics"),
+      basicsEntry(b, shown),
+      basicsEntry("no-domain/no-group", "/azure/github/wikis"),
+    ],
+    today: TODAY,
+  });
+  assert.equal(problems.length, 3);
+  assert.ok(
+    problems.some(
+      (p) => p.includes(`${a}/@foundations`) && /move it instead/.test(p),
+    ),
+    problems.join("\n"),
+  );
+  assert.ok(problems.some((p) => p.includes(task.key)));
+  assert.ok(
+    problems.some((p) => /no course of the exam has this task/.test(p)),
+  );
+  assert.equal(groupsOf(courses.current)[1].foundations, undefined);
+});
+
+test("a moved introduction stands where the builder puts it: general concepts first, then the order of the tasks", () => {
+  const { course, two, b } = withBasics(
+    [
+      basic("/azure/github/general"),
+      basic("/training/modules/general", { title: "General module" }),
+    ],
+    [],
+  );
+  // two introductions of the group's tasks, found by the words of the tasks
+  two.foundations = [
+    basic("/azure/github/first", { title: two.tasks[0].text }),
+    basic("/azure/github/last", { title: two.tasks.at(-1).text }),
+  ];
+  const { courses } = move({ current: course }, [
+    { path: "/azure/github/general", to: b, why: "Zzz." },
+    { path: "/training/modules/general", to: b, why: "Zzz." },
+  ]);
+  assert.deepEqual(pathsOf(groupsOf(courses.current)[1]), [
+    "/training/modules/general",
+    "/azure/github/general",
+    "/azure/github/first",
+    "/azure/github/last",
+  ]);
+});
+
+test("every version of the course moves the page, under the key the skill group has there", () => {
+  const { course, a, b } = withBasics([basic("/azure/github/basics")]);
+  // the upcoming course gives the second skill group another key; the previous one shows the page under a task
+  const next = clone(course);
+  const renamed = `${b}-new`;
+  for (const task of groupsOf(next)[1].tasks)
+    task.key = task.key.replace(b, renamed);
+  const previous = clone(course);
+  delete groupsOf(previous)[0].foundations;
+  const holder = groupsOf(previous)[2].tasks[0];
+  holder.picks = [
+    pick({ target: { kind: "docs", path: "/azure/github/basics" } }),
+  ];
+  const { courses, store, results, problems } = move(
+    { current: course, next, previous },
+    [{ path: "/azure/github/basics", to: b, why: "Why." }],
+  );
+  assert.deepEqual(problems, []);
+  assert.deepEqual(results[0].files, {
+    current: {
+      how: "moved",
+      from: `${a}/@foundations`,
+      to: `${b}/@foundations`,
+    },
+    next: {
+      how: "moved",
+      from: `${a}/@foundations`,
+      to: `${renamed}/@foundations`,
+    },
+    previous: { how: "stays", from: holder.key },
+  });
+  assert.deepEqual(pathsOf(groupsOf(courses.next)[1]), [
+    "/azure/github/basics",
+  ]);
+  // the decision list has the keys of the course in force
+  assert.deepEqual(
+    store.decisions.map((d) => [d.task, d.pinned]),
+    [[`${b}/@foundations`, true]],
+  );
+});
+
+test("a page moved again is pinned at its last place only", () => {
+  const { course, a, b } = withBasics([basic("/azure/github/basics")]);
+  const once = move({ current: course }, [
+    { path: "/azure/github/basics", to: b, why: "First." },
+  ]);
+  const twice = move(
+    once.courses,
+    [{ path: "/azure/github/basics", to: a, why: "Second." }],
+    once.store,
+  );
+  assert.deepEqual(twice.problems, []);
+  assert.deepEqual(
+    twice.store.decisions.map((d) => [d.task, d.reason, d.pinned ?? false]),
+    [
+      [`${b}/@foundations`, "First.", false],
+      [`${a}/@foundations`, "Second.", true],
+    ],
+  );
+  assert.deepEqual(validateDecisions(twice.store, "GH-900"), []);
+  // to a group where it stands already: nothing moves, and the decision is written once
+  const again = move(
+    twice.courses,
+    [{ path: "/azure/github/basics", to: a, why: "Second." }],
+    twice.store,
+  );
+  assert.equal(again.results[0].files.current.how, "there");
+  assert.deepEqual(again.courses, twice.courses);
+  assert.equal(again.store.decisions.length, 2);
+});
+
+test("the sheet of a course lists every skill group with its key, its tasks and its introductions", () => {
+  const { course, one, two, a, b } = withBasics([
+    basic("/azure/github/basics"),
+  ]);
+  const lines = foundationsSheet(course);
+  assert.deepEqual(lines.slice(0, 4), [
+    `1. ${one.title}`,
+    `   key: ${a}`,
+    `   tasks: ${one.tasks.map((t) => t.text).join(" | ")}`,
+    "   - Title of /azure/github/basics (/azure/github/basics): A concept.",
+  ]);
+  assert.deepEqual(lines.slice(4, 6), [`2. ${two.title}`, `   key: ${b}`]);
+  assert.equal(
+    lines.filter((line) => /^\d+\. /.test(line)).length,
+    groupsOf(course).length,
+  );
+});
+
+test("a page under a task, an unknown page or group and a rejected place are said", () => {
+  const { course, a, b } = withBasics([
+    basic("/azure/github/basics"),
+    basic("/azure/github/wikis"),
+  ]);
+  course.rejected.push({
+    taskKey: `${b}/@foundations`,
+    path: "/azure/github/wikis",
+    reason: "Not here.",
+    at: TODAY,
+  });
+  const store = emptyDecisions("GH-900");
+  store.decisions.push({
+    task: `${b}/@foundations`,
+    target: "/azure/github/basics",
+    decision: "reject",
+    reason: "Not here.",
+    by: "maintainer",
+    at: TODAY,
+  });
+  const why = "Why.";
+  const { problems } = move(
+    { current: course },
+    [
+      { path: "/azure/github/overview", to: b, why },
+      { path: "/azure/github/nowhere", to: b, why },
+      { path: "/azure/github/basics", to: "no/such-group", why },
+      { path: "/azure/github/basics", to: b, why },
+      { path: "/azure/github/wikis", to: b, why },
+      { path: "/azure/github/wikis", to: a, why },
+    ],
+    store,
+  );
+  assert.equal(problems.length, 5);
+  assert.match(problems[0], /shown under the task .*, not among the fund/);
+  assert.match(problems[1], /no course of the exam has this page/);
+  assert.match(problems[2], /there is no such skill group/);
+  assert.match(problems[3], /rejected this page for this skill group on 20/);
+  assert.match(problems[4], /rejected this page for this skill group$/);
 });
 
 test("a module of Microsoft's own course is left out with a reason, and comes back when a skill gets it", () => {
@@ -857,6 +1207,65 @@ test("one list replaces a page: it is dropped everywhere before the other is add
   ]);
 });
 
+test("an introduction moves without a page being read, and the page of the course shows it at its new place", async () => {
+  const w = world();
+  const file = w.data("courses", "GH-900.json");
+  const course = w.read("courses", "GH-900.json");
+  const [one, two] = groupsOf(course);
+  one.foundations = [
+    basic("/azure/github/basics", { title: "What is the product?" }),
+  ];
+  writeFileSync(file, JSON.stringify(course));
+  const to = groupKeyOf(two.tasks[0].key);
+  const args = ["--move", "/azure/github/basics", "--to", to, "--why", "Why."];
+  const said = await w.run("GH-900", ...args);
+  assert.equal(said.code, 0, said.err);
+  assert.match(said.out, /moved \/azure\/github\/basics\n {2}current: .* -> /);
+  assert.match(said.out, /Not written/);
+  assert.ok(!existsSync(w.data("course-decisions", "GH-900.json")));
+
+  const { code, err } = await w.run("GH-900", ...args, "--write");
+  assert.equal(code, 0, err);
+  assert.deepEqual(
+    groupsOf(w.read("courses", "GH-900.json")).map(pathsOf).slice(0, 2),
+    [[], ["/azure/github/basics"]],
+  );
+  assert.deepEqual(
+    w
+      .read("course-decisions", "GH-900.json")
+      .decisions.map((d) => [d.task, d.class, d.pinned]),
+    [[`${to}/@foundations`, "foundation", true]],
+  );
+  const page = readFileSync(w.page, "utf8");
+  assert.ok(
+    page.indexOf(`### ${two.title}`) < page.indexOf("What is the product?"),
+  );
+});
+
+test("an introduction is added when its page has the quote, and the course page shows it before the tasks", async () => {
+  const w = world();
+  const [, two] = groupsOf(w.read("courses", "GH-900.json"));
+  const group = groupKeyOf(two.tasks[0].key);
+  const args = one(`${group}/@foundations`, "/azure/markdown", QUOTE);
+  const { code, out, err } = await w.run(...args, "--why", "Why.", "--write");
+  assert.equal(code, 0, err);
+  assert.match(out, /current: a card/);
+  assert.deepEqual(w.asked.length, 1, "the page is read");
+  assert.deepEqual(
+    groupsOf(w.read("courses", "GH-900.json"))[1].foundations.map((p) => [
+      p.class,
+      p.why,
+      p.evidence,
+    ]),
+    [["foundation", "Why.", QUOTE]],
+  );
+  assert.match(readFileSync(w.page, "utf8"), /\/azure\/markdown/);
+  // without the why nobody knows what it is there for
+  const bare = await w.run(...args);
+  assert.equal(bare.code, 1);
+  assert.match(bare.err, /an introduction needs a why/);
+});
+
 test("a module that is left out is written down without a page being read", async () => {
   const w = world();
   const module = "/training/modules/intro-to-github";
@@ -962,6 +1371,7 @@ test("the command says what is wrong with a call or a line of the list", async (
     [[], /exam code is required/],
     [["GH-900"], /Give either --from FILE or one page/],
     [["GH-900", "--from", "x", "--task", "y"], /Give either/],
+    [["GH-900", "--fundamentals", "--write"], /only lists/],
     [["GH-900", "--nope"], /Unknown option --nope/],
     [["GH-900", "--task"], /--task needs a value/],
     [["GH-900", "--from", join(w.root, "nothing.json")], /ENOENT/],
@@ -987,6 +1397,13 @@ test("the command says what is wrong with a call or a line of the list", async (
       .length,
     2,
   );
+  const intro = { task: "d/g/@foundations", page: "/b", quote: "c", why: "w" };
+  assert.deepEqual(entryProblems(intro), []);
+  assert.deepEqual(entryProblems({ ...intro, class: "core" }), [
+    "an introduction has no class and no relation",
+  ]);
+  assert.deepEqual(entryProblems({ move: "/a", to: "d/g", why: "b" }), []);
+  assert.match(entryProblems({ move: "/a", to: "d/g" })[0], /and why \(what/);
   const { code, err } = await w.run(
     ...one(w.keys[5], "/azure/markdown", QUOTE, "--class", "supporting"),
   );

@@ -166,6 +166,36 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/get-started-ai-fundamentals"
+              },
+              "title": "Introduction to AI concepts",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces the basic ideas of AI, the subject of the first skill group.",
+              "evidence": "Generative AI and agents",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/intro-generative-ai-explore-basics"
+              },
+              "title": "Introduction to generative AI - Exploring the basics",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces generative AI, the subject of the first skill group.",
+              "evidence": "What are large language models (LLMs)?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/introduction-develop-ai-agents"
               },
               "title": "Introduction to developing AI agents",
@@ -191,6 +221,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/what-generative-ai"
+              },
+              "title": "Prepare to use generative AI at work",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains what generative AI is, the responsible AI basics and which Copilot mode fits which kind of work.",
+              "evidence": "What is generative AI?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-15"
               }
             },
             {
@@ -251,21 +296,6 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/what-generative-ai"
-              },
-              "title": "Prepare to use generative AI at work",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Explains what generative AI is, the responsible AI basics and which Copilot mode fits which kind of work.",
-              "evidence": "What is generative AI?",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-15"
               }
             }
           ],
@@ -406,6 +436,21 @@
         {
           "title": "Identify responsible AI and data protection practices",
           "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-to-microsofts-responsible-ai-approach"
+              },
+              "title": "Introduction to Microsoft's Responsible AI Approach",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces Microsoft's responsible AI principles, the subject of this group.",
+              "evidence": "Discover Microsoft's responsible AI principles",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
             {
               "target": {
                 "kind": "docs",
@@ -678,51 +723,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/copilot-declarative-agent-intro"
-              },
-              "title": "Introduction to declarative agents for Microsoft 365 Copilot",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains what declarative agents are and how they work, concepts behind agent instructions, though written for developers.",
-              "evidence": "What are declarative agents?",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/get-started-ai-fundamentals"
-              },
-              "title": "Introduction to AI concepts",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Teaches core AI concepts including generative AI and agents, a fundamentals base from another exam.",
-              "evidence": "Generative AI and agents",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-generative-ai-explore-basics"
-              },
-              "title": "Introduction to generative AI - Exploring the basics",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces what generative AI and large language models are, the core concepts the group builds on.",
-              "evidence": "What are large language models (LLMs)?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/copilot/manage/copilot-prompt-gallery"
               },
@@ -817,22 +817,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/copilot/plan/copilot-app-overview"
-              },
-              "title": "Microsoft Copilot app",
-              "class": "foundation",
-              "source": "P4",
-              "was": "/microsoft-365/copilot/copilot-app-overview",
-              "why": "Describes the Microsoft Copilot app, the interface where chats are kept, and its features by licence.",
-              "evidence": "The app is available as a website and an app that can be installed on Windows, Android, and iOS devices.",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-14"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/copilot/plan/copilot-overview"
               },
               "title": "What is Microsoft Copilot?",
@@ -841,6 +825,22 @@
               "was": "/microsoft-365/copilot/copilot-overview",
               "why": "Explains what Microsoft Copilot is and its common features, the base concept for the chat tasks.",
               "evidence": "What is Microsoft Copilot?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-14"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/copilot/plan/copilot-app-overview"
+              },
+              "title": "Microsoft Copilot app",
+              "class": "foundation",
+              "source": "P4",
+              "was": "/microsoft-365/copilot/copilot-app-overview",
+              "why": "Describes the Microsoft Copilot app, the interface where chats are kept, and its features by licence.",
+              "evidence": "The app is available as a website and an app that can be installed on Windows, Android, and iOS devices.",
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-14"
@@ -1209,6 +1209,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/copilot-declarative-agent-intro"
+              },
+              "title": "Introduction to declarative agents for Microsoft 365 Copilot",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces declarative agents, the kind of agent that this group selects and applies.",
+              "evidence": "What are declarative agents?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/copilot-custom-engine-agents-intro"
               },
               "title": "Introduction to custom engine agents",
@@ -1216,21 +1231,6 @@
               "source": "P4",
               "why": "Explains what custom engine agents are, the alternative the group contrasts with prebuilt agents.",
               "evidence": "What are custom engine agents?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-microsofts-responsible-ai-approach"
-              },
-              "title": "Introduction to Microsoft's Responsible AI Approach",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains Microsoft's responsible AI principles that govern the use of agents.",
-              "evidence": "Discover Microsoft's responsible AI principles",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"

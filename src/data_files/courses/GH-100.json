@@ -142,6 +142,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/introduction-to-github"
+              },
+              "title": "Introduction to GitHub",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces GitHub, the product of the exam.",
+              "evidence": "What is GitHub?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/github-introduction-products"
               },
               "title": "Introduction to GitHub's products",
@@ -255,23 +270,6 @@
         },
         {
           "title": "Manage access and permissions",
-          "foundations": [
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-github"
-              },
-              "title": "Introduction to GitHub",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Gives the general concept of GitHub as a collaborative platform and how it is managed.",
-              "evidence": "What is GitHub?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-06"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "manage-github-identities-and-access/manage-access-and-permissions/configure-organization-and-repository-roles",
@@ -371,21 +369,6 @@
               "source": "P3",
               "why": "Teaches release strategy concepts such as approvals and gates, the background to the group's standards for releases.",
               "evidence": "Explore release strategy recommendations",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-github-actions"
-              },
-              "title": "Introduction to GitHub Actions",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces GitHub Actions workflows, the concept behind the group's standards for workflows.",
-              "evidence": "Understand workflows",
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-06"
@@ -1105,6 +1088,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-06"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-to-github-actions"
+              },
+              "title": "Introduction to GitHub Actions",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces GitHub Actions, whose workflows this group configures.",
+              "evidence": "Understand workflows",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],

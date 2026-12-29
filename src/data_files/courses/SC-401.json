@@ -280,14 +280,6 @@
       [
         "/training/modules/respond-to-data-loss-prevention-alerts-microsoft-365",
         "3cba04643a26fc30157c2631c29e8986db04a9f9"
-      ],
-      [
-        "/training/modules/understand-ai-agents-prompting",
-        "dd29fe89a945faf828ebe87988f9e1a8e1cc6874"
-      ],
-      [
-        "/training/modules/understand-foundations-generative-ai-business-leaders",
-        "9fd6baeb69d96f1faad06c4a1921e71e4d9feb8c"
       ]
     ],
     "builtAt": "2026-11-04"
@@ -338,21 +330,6 @@
               "evidence": "Foundations of data security and compliance with Microsoft Purview",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-sensitivity-labels-microsoft-365"
-              },
-              "title": "Explore sensitivity labels",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces sensitivity labels, the labels whose usage this group's monitoring task watches; labels are a neighbouring group, so the pick is low confidence.",
-              "evidence": "Manage data protection using sensitivity labels",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-04"
               }
             }
@@ -623,6 +600,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/explore-sensitivity-labels-microsoft-365"
+              },
+              "title": "Explore sensitivity labels",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Explains sensitivity labels, which this group creates.",
+              "evidence": "Manage data protection using sensitivity labels",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -900,21 +892,6 @@
         {
           "title": "Implement information protection for Windows, file shares, and Exchange",
           "foundations": [
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/purview-data-loss-prevention-understand-plan"
-              },
-              "title": "Understand and plan data loss prevention",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Introduces what data loss prevention does and how it applies protection, a concept the group's DLP-related tasks rely on.",
-              "evidence": "Understand the role of data loss prevention (DLP)",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
             {
               "target": {
                 "kind": "docs",
@@ -1219,22 +1196,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/purview/dlp-policy-reference"
-              },
-              "title": "Data loss prevention policy reference",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/purview-implement-endpoint-dlp",
-              "why": "A reference of the DLP policy concepts and components a learner needs before creating policies.",
-              "evidence": "Data loss prevention policy reference",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/purview/dlp-learn-about-dlp"
               },
               "title": "Learn about data loss prevention",
@@ -1245,6 +1206,22 @@
               "evidence": "Learn about data loss prevention",
               "decision": {
                 "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/purview/dlp-policy-reference"
+              },
+              "title": "Data loss prevention policy reference",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/purview-implement-endpoint-dlp",
+              "why": "A reference of the DLP policy concepts and components a learner needs before creating policies.",
+              "evidence": "Data loss prevention policy reference",
+              "decision": {
+                "by": "maintainer",
                 "at": "2026-11-04"
               }
             },
@@ -1261,6 +1238,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/purview-data-loss-prevention-understand-plan"
+              },
+              "title": "Understand and plan data loss prevention",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains data loss prevention and how to plan it, the subject of this group.",
+              "evidence": "Understand the role of data loss prevention (DLP)",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -1829,6 +1821,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/explore-retention-policies-labels-microsoft-365"
+              },
+              "title": "Explore retention in Microsoft 365",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Explains the principles of retention, retention policies and retention labels before the group's tasks configure them.",
+              "evidence": "Examine the principles of retention",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-14"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/describe-purview-risk-compliance-governance"
               },
               "title": "Describe the data compliance solutions of Microsoft Purview",
@@ -1870,21 +1877,6 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-retention-policies-labels-microsoft-365"
-              },
-              "title": "Explore retention in Microsoft 365",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains the principles of retention, retention policies and retention labels before the group's tasks configure them.",
-              "evidence": "Examine the principles of retention",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-14"
               }
             }
           ],
@@ -3219,21 +3211,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/understand-foundations-generative-ai-business-leaders"
-              },
-              "title": "Understand the foundations of generative AI for business leaders",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Teaches what generative AI models are and what cost drivers they carry, the AI concepts behind the services this group protects.",
-              "evidence": "Understand generative AI models",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/intro-generative-ai-explore-basics"
               },
               "title": "Introduction to generative AI - Exploring the basics",
@@ -3241,21 +3218,6 @@
               "source": "P4",
               "why": "Introduces what generative AI and large language models are, the concept base for the AI services this group protects.",
               "evidence": "What is generative AI?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/understand-ai-agents-prompting"
-              },
-              "title": "Understand AI agents and prompting",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what AI agents are and how prompts shape Copilot responses, the concept base for the AI services this group protects.",
-              "evidence": "What are AI agents?",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -5957,6 +5919,18 @@
       "path": "/training/modules/purview-ai-developer-apps",
       "reason": "Written for developers securing AI development environments, a different job role from the security administrator.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/@foundations",
+      "path": "/training/modules/understand-ai-agents-prompting",
+      "reason": "A module that teaches business users how to write prompts. The skills of the group protect the data that AI services use.",
+      "at": "2026-12-29"
+    },
+    {
+      "taskKey": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/@foundations",
+      "path": "/training/modules/understand-foundations-generative-ai-business-leaders",
+      "reason": "A module on generative AI for business leaders. The group has an introduction to generative AI and one to Copilot and its agents.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/implement-controls-in-microsoft-365-productivity-workloads-t",

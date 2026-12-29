@@ -407,6 +407,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/describe-business-value-microsoft-power-platform"
+              },
+              "title": "Describe the business value of Microsoft Power Platform",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Describes what Microsoft Power Platform is for, background for planning a solution.",
+              "evidence": "Describe the value of connectors to integrate services and data for apps and flows",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/introduction-microsoft-ai-agent-solutions"
               },
               "title": "Introduction to Microsoft AI agent solutions",
@@ -422,6 +437,36 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/describe-business-value-microsoft-power-platform-services"
+              },
+              "title": "Describe the business value of Microsoft Power Platform services",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Describes what the services of Microsoft Power Platform are for, background for planning a solution.",
+              "evidence": "Describe the value of connectors in integrating services and data",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/microsoft-copilot-studio/fundamentals-what-is-copilot-studio"
+              },
+              "title": "Overview - Microsoft Copilot Studio",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Microsoft Copilot Studio is, the main product of the exam.",
+              "evidence": "Microsoft Copilot Studio fundamentals",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/design-integration-strategies-agents-github-copilot"
               },
               "title": "Design integration strategies for agents in Microsoft Copilot Studio (Microsoft Copilot)",
@@ -431,22 +476,6 @@
               "evidence": "Identify the capability each business need calls for",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/microsoft-copilot-studio/agents-experience/skills-overview"
-              },
-              "title": "Skills overview for agents (Microsoft Copilot) - Microsoft Copilot Studio",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/design-reusable-behavior-skills-copilot-studio",
-              "why": "Explains the concept of skills for agents, the base of the reusable components task.",
-              "evidence": "Skills overview for agents",
-              "decision": {
-                "by": "auto",
                 "at": "2026-11-09"
               }
             },
@@ -987,41 +1016,29 @@
                 "by": "auto",
                 "at": "2026-11-19"
               }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-business-value-microsoft-power-platform"
-              },
-              "title": "Describe the business value of Microsoft Power Platform",
-              "class": "foundation",
-              "source": "P3",
-              "why": "It introduces Power Automate and connectors at a conceptual level, the basis for workflows and connectors.",
-              "evidence": "Describe the value of connectors to integrate services and data for apps and flows",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-19"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-business-value-microsoft-power-platform-services"
-              },
-              "title": "Describe the business value of Microsoft Power Platform services",
-              "class": "foundation",
-              "source": "P4",
-              "why": "It teaches the value of connectors and how Power Platform services work together, the conceptual base for connectors in workflows.",
-              "evidence": "Describe the value of connectors in integrating services and data",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-19"
-              }
             }
           ]
         },
         {
           "title": "Create and manage skills",
+          "foundations": [
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/microsoft-copilot-studio/agents-experience/skills-overview"
+              },
+              "title": "Skills overview for agents (Microsoft Copilot) - Microsoft Copilot Studio",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/design-reusable-behavior-skills-copilot-studio",
+              "why": "Overview of the skills of agents, which this group creates and manages.",
+              "evidence": "Skills overview for agents",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            }
+          ],
           "tasks": [
             {
               "key": "plan-and-configure-agent-solutions/create-and-manage-skills/create-a-new-skill",
@@ -1220,22 +1237,6 @@
             }
           ],
           "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/microsoft-copilot-studio/agents-experience/tools-overview"
-              },
-              "title": "Tools overview for agents",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/extend-agents-tools-github-copilot",
-              "why": "Introduces what tools are for agents, the concept behind referencing tools in instructions.",
-              "evidence": "Tools overview for agents",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-19"
-              }
-            },
             {
               "target": {
                 "kind": "docs",
@@ -1790,6 +1791,22 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/microsoft-copilot-studio/agents-experience/tools-overview"
+              },
+              "title": "Tools overview for agents",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/extend-agents-tools-github-copilot",
+              "why": "Overview of the tools of agents, which this group adds.",
+              "evidence": "Tools overview for agents",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/microsoft-copilot-studio/guidance/agent-tools"
               },
               "title": "Use agent tools to extend, automate, and enhance your agents",
@@ -2128,23 +2145,6 @@
                   }
                 }
               ]
-            }
-          ],
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/microsoft-copilot-studio/fundamentals-what-is-copilot-studio"
-              },
-              "title": "Overview - Microsoft Copilot Studio",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what Copilot Studio is and how it works, the base for any Copilot Studio agent solution.",
-              "evidence": "Microsoft Copilot Studio fundamentals",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-19"
-              }
             }
           ]
         }

@@ -280,6 +280,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "docs",
+                "path": "/dynamics365/customer-service/use/user-guide-customer-service-hub"
+              },
+              "title": "Introduction to Customer Service",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces the Customer Service Hub app, the surface the group's case and timeline tasks are set up in.",
+              "evidence": "Learn about the Customer Service Hub in Microsoft Dynamics 365",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-06"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/custom-apps-customer-service"
               },
@@ -295,17 +310,32 @@
             },
             {
               "target": {
-                "kind": "docs",
-                "path": "/dynamics365/customer-service/use/user-guide-customer-service-hub"
+                "kind": "module",
+                "path": "/training/modules/get-started-with-dynamics-365-for-customer-service"
               },
-              "title": "Introduction to Customer Service",
+              "title": "Transform service delivery with AI in Dynamics 365",
               "class": "foundation",
-              "source": "P4",
-              "why": "Introduces the Customer Service Hub app, the surface the group's case and timeline tasks are set up in.",
-              "evidence": "Learn about the Customer Service Hub in Microsoft Dynamics 365",
+              "source": "P1",
+              "why": "Gives the overall picture of Customer Service, its data foundation and where AI agents fit in before the configuration tasks start.",
+              "evidence": "Connect customer needs to service work",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-06"
+                "at": "2026-11-15"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/customer-service/administer/overview-cases"
+              },
+              "title": "Overview of case management",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Overview of case management, which this group configures.",
+              "evidence": "This topic provides information on how to manage cases in Dynamics 365 Customer Service apps",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -366,21 +396,6 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/get-started-with-dynamics-365-for-customer-service"
-              },
-              "title": "Transform service delivery with AI in Dynamics 365",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Gives the overall picture of Customer Service, its data foundation and where AI agents fit in before the configuration tasks start.",
-              "evidence": "Connect customer needs to service work",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-15"
               }
             }
           ],
@@ -520,6 +535,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "docs",
+                "path": "/dynamics365/customer-service/use/overview-knowledge-management"
+              },
+              "title": "Overview of knowledge management",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Describes knowledge management in Customer Service, the base concept for the group.",
+              "evidence": "Learn about knowledge management in Dynamics 365 Customer Service",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-06"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/explore-self-service-capabilities"
               },
@@ -536,21 +566,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/dynamics365/customer-service/use/overview-knowledge-management"
-              },
-              "title": "Overview of knowledge management",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Describes knowledge management in Customer Service, the base concept for the group.",
-              "evidence": "Learn about knowledge management in Dynamics 365 Customer Service",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/dynamics365/customer-service/use/ka-process"
               },
               "title": "Understand the knowledge article creation process",
@@ -558,21 +573,6 @@
               "source": "P4",
               "why": "Explains the knowledge article creation process, the lifecycle the group's tasks work within.",
               "evidence": "Learn the process for creating and using knowledge articles",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-generative-ai-explore-basics"
-              },
-              "title": "Introduction to generative AI - Exploring the basics",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces large language models and generative AI, the concepts behind AI suggestions and Copilot-written articles.",
-              "evidence": "What are large language models (LLMs)?",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-06"
@@ -1020,6 +1020,36 @@
           "foundations": [
             {
               "target": {
+                "kind": "docs",
+                "path": "/dynamics365/customer-service/administer/overview-bots"
+              },
+              "title": "Overview of agents",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Overview of agents and how they are configured and used, the concept behind the group's agent tasks.",
+              "evidence": "Get an overview of agents and how you can configure and use them",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-06"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/customer-service/use/service-agent-overview"
+              },
+              "title": "Overview of Service Agent",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains Service Agent, an AI assistant that answers questions about cases, the concept behind Ask a question.",
+              "evidence": "Learn about Service Agent, an AI-powered assistant in Dynamics 365 Customer Service",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-06"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/describe-dynamics-365-contact-center-representative-experience"
               },
@@ -1031,6 +1061,21 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-06"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/intro-generative-ai-explore-basics"
+              },
+              "title": "Introduction to generative AI - Exploring the basics",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces generative AI, the base of the agents and of Copilot in this group.",
+              "evidence": "What are large language models (LLMs)?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -1066,21 +1111,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/dynamics365/customer-service/administer/overview-bots"
-              },
-              "title": "Overview of agents",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Overview of agents and how they are configured and used, the concept behind the group's agent tasks.",
-              "evidence": "Get an overview of agents and how you can configure and use them",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/dynamics365/customer-service/implement/introduction-omnichannel"
               },
               "title": "Introduction to Dynamics 365 Contact Center",
@@ -1088,21 +1118,6 @@
               "source": "P4",
               "why": "Introduces Dynamics 365 Contact Center and its features, the product context for the group.",
               "evidence": "Learn about Dynamics 365 Contact Center, its features",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/customer-service/use/service-agent-overview"
-              },
-              "title": "Overview of Service Agent",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains Service Agent, an AI assistant that answers questions about cases, the concept behind Ask a question.",
-              "evidence": "Learn about Service Agent, an AI-powered assistant in Dynamics 365 Customer Service",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-06"
@@ -1274,21 +1289,6 @@
         {
           "title": "Create and manage SLAs for cases",
           "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/customer-service/administer/overview-cases"
-              },
-              "title": "Overview of case management",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Overview of how cases are managed, the case concept the SLA tasks start from.",
-              "evidence": "This topic provides information on how to manage cases in Dynamics 365 Customer Service apps",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-06"
-              }
-            },
             {
               "target": {
                 "kind": "docs",
@@ -2238,21 +2238,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/agents-app-profile-manager"
-              },
-              "title": "Configure experience profiles in Dynamics 365 Customer Service",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Explains productivity pane access for representatives within experience profiles; a concept behind the group, though the module is mainly about experience profiles.",
-              "evidence": "Configure productivity pane access",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/dynamics365/customer-service/administer/productivity-pane"
               },
@@ -2439,21 +2424,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/customer-engagement-channels-overview"
-              },
-              "title": "Support customers across engagement channels in Dynamics 365 Customer Service",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Explains how engagement channels reach representatives and come together in the Copilot Service workspace, a concept behind the group.",
-              "evidence": "Bring channels together in Copilot Service workspace",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/dynamics365/contact-center/use/ccw-overview"
               },
@@ -2464,6 +2434,21 @@
               "evidence": "Overview of Copilot Service workspace",
               "decision": {
                 "by": "maintainer",
+                "at": "2026-11-06"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/customer-engagement-channels-overview"
+              },
+              "title": "Support customers across engagement channels in Dynamics 365 Customer Service",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains how engagement channels reach representatives and come together in the Copilot Service workspace, a concept behind the group.",
+              "evidence": "Bring channels together in Copilot Service workspace",
+              "decision": {
+                "by": "auto",
                 "at": "2026-11-06"
               }
             },
@@ -2495,6 +2480,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-06"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/agents-app-profile-manager"
+              },
+              "title": "Configure experience profiles in Dynamics 365 Customer Service",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains experience profiles, which this group configures.",
+              "evidence": "Configure productivity pane access",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {

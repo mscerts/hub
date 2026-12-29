@@ -904,6 +904,36 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/get-started-financial-management-dyn365-finance"
+              },
+              "title": "Get started with Dynamics 365 Finance",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces Dynamics 365 Finance, the product of the exam.",
+              "evidence": "Accounts receivable",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-dynamics-365-finance-core-capabilities"
+              },
+              "title": "Describe Dynamics 365 Finance core capabilities",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Describes what Dynamics 365 Finance can do, the product of the exam.",
+              "evidence": "Describe reporting and accounting currencies",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/explore-general-ledger-dynamics-365"
               },
               "title": "Describe the general ledger in Dynamics 365 Finance",
@@ -944,6 +974,36 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-12-08"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-shared-features"
+              },
+              "title": "Describe shared features in Dynamics 365 finance and operations apps",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Describes what all finance and operations apps have in common, background for the whole exam.",
+              "evidence": "Manage organizations and legal entities",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/explore-microsoft-dynamics-365-finance-core-capabilities"
+              },
+              "title": "Describe Dynamics 365 Finance core capabilities",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Describes what Dynamics 365 Finance can do, the product of the exam.",
+              "evidence": "Describe organization and legal entities",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ]
@@ -992,21 +1052,6 @@
               "via": "/training/modules/implement-cost-management",
               "why": "Explains posting profiles and posting types, the concept behind the revaluation posting profile and posting layer tasks.",
               "evidence": "posting profiles are used throughout Microsoft Dynamics 365 apps",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-dynamics-365-finance-core-capabilities"
-              },
-              "title": "Describe Dynamics 365 Finance core capabilities",
-              "class": "foundation",
-              "source": "P3",
-              "why": "A concept module that explains reporting and accounting currencies, the theory behind the currency tasks of this group.",
-              "evidence": "Describe reporting and accounting currencies",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-09"
@@ -1723,51 +1768,6 @@
         {
           "title": "Implement and manage cash and bank",
           "foundations": [
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-account-payables-account-receivables"
-              },
-              "title": "Describe accounts payables and receivables in Dynamics 365 Finance",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Teaches the concepts of payables and receivables, payment setup, vendor payments and settlements, which the group's payment and netting tasks assume.",
-              "evidence": "Describe payment setup",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-accounts-payable-accounts-receivable-microsoft"
-              },
-              "title": "Describe accounts payable and accounts receivable in Dynamics 365 Finance",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches the core accounts payable and receivable components, vendor payments and settlements, and credit and collections, which the group builds on.",
-              "evidence": "Describe vendor payments and settlements",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-expense-management-fixed-asset-management"
-              },
-              "title": "Describe expense management, fixed asset management, and budgeting in Dynamics 365 Finance",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Although mostly about expense and fixed assets, it teaches the concepts of cash and bank management in its unit list, which the group builds on.",
-              "evidence": "Describe cash and bank management concepts",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
             {
               "target": {
                 "kind": "docs",
@@ -3121,16 +3121,31 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/get-started-financial-management-dyn365-finance"
+                "path": "/training/modules/describe-account-payables-account-receivables"
               },
-              "title": "Get started with Dynamics 365 Finance",
+              "title": "Describe accounts payables and receivables in Dynamics 365 Finance",
               "class": "foundation",
-              "source": "P1",
-              "why": "Introductory module on Dynamics 365 Finance that describes accounts receivable and credit and collections at a conceptual level.",
-              "evidence": "Accounts receivable",
+              "source": "P3",
+              "why": "Describes accounts receivable and payable. Receivables are the subject of this group, payables follow later.",
+              "evidence": "Describe payment setup",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/explore-accounts-payable-accounts-receivable-microsoft"
+              },
+              "title": "Describe accounts payable and accounts receivable in Dynamics 365 Finance",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Describes accounts receivable and payable. Receivables are the subject of this group, payables follow later.",
+              "evidence": "Describe vendor payments and settlements",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -4024,13 +4039,13 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/dynamics365/finance/accounts-receivable/cm-collections-concepts"
+                "path": "/dynamics365/finance/accounts-receivable/cm-credit-and-collections-overview"
               },
-              "title": "Collections management key concepts",
+              "title": "Credit and collections overview",
               "class": "foundation",
               "source": "P4",
-              "why": "Teaches the key concepts of collections management, such as aging snapshots, collections pools and collections pages.",
-              "evidence": "Learn about key concepts for collections management",
+              "why": "Introduces the functionality of credit and collections, with overviews of credit management and collections management.",
+              "evidence": "Learn about the functionality for credit and collections",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-09"
@@ -4039,13 +4054,13 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/dynamics365/finance/accounts-receivable/cm-credit-and-collections-overview"
+                "path": "/dynamics365/finance/accounts-receivable/cm-collections-concepts"
               },
-              "title": "Credit and collections overview",
+              "title": "Collections management key concepts",
               "class": "foundation",
               "source": "P4",
-              "why": "Introduces the functionality of credit and collections, with overviews of credit management and collections management.",
-              "evidence": "Learn about the functionality for credit and collections",
+              "why": "Teaches the key concepts of collections management, such as aging snapshots, collections pools and collections pages.",
+              "evidence": "Learn about key concepts for collections management",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-09"
@@ -4683,36 +4698,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/dynamics365/finance/accounts-payable/sepa-credit-transfer"
-              },
-              "title": "SEPA credit transfer overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains ISO 20022 and SEPA credit transfers, the electronic payment concept behind vendor payments.",
-              "evidence": "Learn about ISO 20022 credit transfers, which include Single Euro Payments Area (SEPA) credit transfers and any other electronic payments for vendors.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/finance/accounts-payable/vendor-invoices-overview"
-              },
-              "title": "Vendor invoices overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what vendor invoices are, requests for payment for products and services, the basic concept of the group.",
-              "evidence": "Learn about vendor invoices, which are requests for payment for products and services",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/dynamics365/finance/accounts-payable/apply-prepymnts-overview"
               },
               "title": "Automatically apply prepayments to vendor invoices",
@@ -4735,21 +4720,6 @@
               "source": "P4",
               "why": "Explains the invoice capture solution, the concept behind getting vendor invoices into accounts payable.",
               "evidence": "Learn about the Invoice capture solution",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/finance/accounts-payable/positive-pay-overview"
-              },
-              "title": "Positive pay overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains positive pay, an electronic list of checks sent to the bank, a control on vendor check payments; leaning foundation.",
-              "evidence": "Learn about positive pay, which is used to generate an electronic list of checks that can be presented to a bank.",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-09"
@@ -4810,6 +4780,51 @@
               "source": "P4",
               "why": "Explains automated vendor invoice processing and its benefits, the concept behind the automation steps of the group.",
               "evidence": "Learn about the capability for automating your vendor invoice processing and the benefits of using an automated process.",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/finance/accounts-payable/sepa-credit-transfer"
+              },
+              "title": "SEPA credit transfer overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains ISO 20022 and SEPA credit transfers, the electronic payment concept behind vendor payments.",
+              "evidence": "Learn about ISO 20022 credit transfers, which include Single Euro Payments Area (SEPA) credit transfers and any other electronic payments for vendors.",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/finance/accounts-payable/vendor-invoices-overview"
+              },
+              "title": "Vendor invoices overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what vendor invoices are, requests for payment for products and services, the basic concept of the group.",
+              "evidence": "Learn about vendor invoices, which are requests for payment for products and services",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/finance/accounts-payable/positive-pay-overview"
+              },
+              "title": "Positive pay overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains positive pay, an electronic list of checks sent to the bank, a control on vendor check payments; leaning foundation.",
+              "evidence": "Learn about positive pay, which is used to generate an electronic list of checks that can be presented to a bank.",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-09"
@@ -5580,6 +5595,21 @@
             },
             {
               "target": {
+                "kind": "docs",
+                "path": "/dynamics365/project-operations/expense/expense-overview"
+              },
+              "title": "Expense overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Overview of how expense management works with workflows, policies and approvals, giving the concepts behind configuration.",
+              "evidence": "simplifies expense management with customizable workflows, policies, and approvals",
+              "decision": {
+                "by": "auto",
+                "at": "2026-12-08"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/describe-expense-management-fixed-asset-management"
               },
@@ -5595,6 +5625,21 @@
             },
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/explore-expense-management-fixed-asset-management"
+              },
+              "title": "Describe expense management, fixed asset management, and budgeting in Dynamics 365 Finance",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Describes expense management, fixed assets and budgeting, the subjects of this group and of the ones after it.",
+              "evidence": "Describe cash and bank management concepts",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/dynamics365/project-operations/expense/expense-agent-overview"
               },
@@ -5603,21 +5648,6 @@
               "source": "P4",
               "why": "Conceptual overview of the Expense Agent in expense management; unsure it belongs since the feature is in preview.",
               "evidence": "overview of the Expense Agent",
-              "decision": {
-                "by": "auto",
-                "at": "2026-12-08"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/project-operations/expense/expense-overview"
-              },
-              "title": "Expense overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Overview of how expense management works with workflows, policies and approvals, giving the concepts behind configuration.",
-              "evidence": "simplifies expense management with customizable workflows, policies, and approvals",
               "decision": {
                 "by": "auto",
                 "at": "2026-12-08"
@@ -5878,36 +5908,6 @@
               "source": "P4",
               "why": "Defines budget planning, how it is configured and the key terms behind the group's tasks.",
               "evidence": "with definitions for key terms",
-              "decision": {
-                "by": "auto",
-                "at": "2026-12-08"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-shared-features"
-              },
-              "title": "Describe shared features in Dynamics 365 finance and operations apps",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Organizations and legal entities are the concepts behind a budget planning organization hierarchy, though most of the module is unrelated.",
-              "evidence": "Manage organizations and legal entities",
-              "decision": {
-                "by": "auto",
-                "at": "2026-12-08"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-microsoft-dynamics-365-finance-core-capabilities"
-              },
-              "title": "Describe Dynamics 365 Finance core capabilities",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches organizations and legal entities, the concept behind a budget planning organization hierarchy, though the module is broader.",
-              "evidence": "Describe organization and legal entities",
               "decision": {
                 "by": "auto",
                 "at": "2026-12-08"

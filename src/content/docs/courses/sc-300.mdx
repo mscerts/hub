@@ -2,15 +2,24 @@
 title: SC-300 Study Guide Course
 description: "Follow a structured SC-300 course organized by study guide task, with Microsoft Learn training and documentation for Microsoft Identity and Access Administrator."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
+import CourseVersions from '@components/CourseVersions.astro';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official SC-300 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-300?WT.mc_id=studentamb_165290) (October 28, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [SC-300 labs page](/certs/labs/security/sc-300/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official SC-300 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-300?WT.mc_id=studentamb_165290) (January 26, 2027 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [SC-300 labs page](/certs/labs/security/sc-300/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [SC-300 Study Materials](/certs/security/sc-300/) page.
 :::
 
-## Audience profile
+<CourseVersions single>
+
+<div class="course-legend">
+
+<p>Tasks marked “Reworded from January 26, 2027” use new wording from that day, with the old wording under them. The modules and documentation pages are the same as before.</p>
+
+</div>
+
+<h2 id="audience-profile">Audience profile</h2>
 
 As a Microsoft identity and access administrator, you design, implement, and operate an organization's identity and access management by using Microsoft Entra. You configure and manage identities throughout their lifecycles for users, devices, Microsoft Azure resources, and applications. You are responsible for ensuring the application of Zero Trust principles for identity and access solutions.
 
@@ -20,19 +29,19 @@ You collaborate with many other roles in the organization to drive strategic ide
 
 You should be familiar with Azure, Microsoft 365 services and workloads, and Active Directory Domain Services (AD DS). You should also be familiar with PowerShell and Kusto Query Language (KQL).
 
-## Implement and manage user identities (20–25%)
+<h2 id="implement-and-manage-user-identities-20-25">Implement and manage user identities (20–25%)</h2>
 
-### Configure and manage a Microsoft Entra tenant
+<h3 id="configure-and-manage-a-microsoft-entra-tenant">Configure and manage a Microsoft Entra tenant</h3>
 
-#### Fundamentals
+<h4 id="fundamentals">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
-      <LinkCard title="Explore identity in Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/explore-identity-azure-active-directory?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe identity concepts" href="https://learn.microsoft.com/training/modules/describe-identity-principles-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Explore identity in Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/explore-identity-azure-active-directory?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe access management capabilities of Microsoft Entra" href="https://learn.microsoft.com/training/modules/explore-access-management-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe the function and identity types of Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/explore-basic-services-identity-types?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/understand-azure-active-directory?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -47,7 +56,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Configure and manage built-in and custom Microsoft Entra roles
+<h4 id="configure-and-manage-built-in-and-custom-microsoft-entra-roles">Configure and manage built-in and custom Microsoft Entra roles</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -70,7 +79,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Recommend when to use administrative units
+<h4 id="recommend-when-to-use-administrative-units">Recommend when to use administrative units</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -89,7 +98,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure and manage administrative units
+<h4 id="configure-and-manage-administrative-units">Configure and manage administrative units</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -109,7 +118,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Evaluate effective permissions for Microsoft Entra roles
+<h4 id="evaluate-effective-permissions-for-microsoft-entra-roles">Evaluate effective permissions for Microsoft Entra roles</h4>
 
 :::note
 The Microsoft Learn module "Implement initial configuration of Microsoft Entra ID" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles).
@@ -127,7 +136,7 @@ The Microsoft Learn module "Implement initial configuration of Microsoft Entra I
   </TabItem>
 </Tabs>
 
-#### Configure and manage domains in Microsoft Entra ID and Microsoft 365
+<h4 id="configure-and-manage-domains-in-microsoft-entra-id-and-microsoft-365">Configure and manage domains in Microsoft Entra ID and Microsoft 365</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -147,7 +156,7 @@ The Microsoft Learn module "Implement initial configuration of Microsoft Entra I
   </TabItem>
 </Tabs>
 
-#### Configure Company branding settings
+<h4 id="configure-company-branding-settings">Configure Company branding settings</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -166,7 +175,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure tenant properties, user settings, group settings, and device settings
+<h4 id="configure-tenant-properties-user-settings-group-settings-and-device-settings">Configure tenant properties, user settings, group settings, and device settings</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -176,9 +185,9 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-### Create, configure, and manage Microsoft Entra identities
+<h3 id="create-configure-and-manage-microsoft-entra-identities">Create, configure, and manage Microsoft Entra identities</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-1">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -199,7 +208,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Create, configure, and manage users
+<h4 id="create-configure-and-manage-users">Create, configure, and manage users</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -223,23 +232,27 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="User management enhancements" href="https://learn.microsoft.com/entra/identity/users/users-search-enhanced?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Add users and assign licenses in Microsoft 365" href="https://learn.microsoft.com/microsoft-365/identity/add-users?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create and use a template to add users" href="https://learn.microsoft.com/microsoft-365/identity/create-and-use-a-template-to-add-users?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra security operations for user accounts" href="https://learn.microsoft.com/entra/architecture/security-operations-user-accounts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add B2B collaboration users as an information worker" href="https://learn.microsoft.com/entra/external-id/add-users-information-worker?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Invite internal users to B2B collaboration" href="https://learn.microsoft.com/entra/external-id/invite-internal-users?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Default user permissions" href="https://learn.microsoft.com/entra/fundamentals/users-default-permissions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure a Temporary Access Pass in Microsoft Entra ID to register passwordless authentication methods" href="https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan and troubleshoot User Principal Name changes in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/connect/howto-troubleshoot-upn-changes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Provision users from SAP Human Capital Management (HCM) to Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/saas-apps/sap-hcm-microsoft-entra-identity-provisioning?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Clean up unmanaged Microsoft Entra accounts" href="https://learn.microsoft.com/entra/identity/users/clean-up-unmanaged-accounts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Convert external users to internal users" href="https://learn.microsoft.com/entra/identity/users/convert-external-users-internal?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Download a list of users in the Azure portal (Preview)" href="https://learn.microsoft.com/entra/identity/users/users-bulk-download?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Restrict guest user access permissions" href="https://learn.microsoft.com/entra/identity/users/users-restrict-guest-permissions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Revoke user access in an emergency in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/users/users-revoke-access?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (12)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Microsoft Entra security operations for user accounts" href="https://learn.microsoft.com/entra/architecture/security-operations-user-accounts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add B2B collaboration users as an information worker" href="https://learn.microsoft.com/entra/external-id/add-users-information-worker?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Invite internal users to B2B collaboration" href="https://learn.microsoft.com/entra/external-id/invite-internal-users?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Default user permissions" href="https://learn.microsoft.com/entra/fundamentals/users-default-permissions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure a Temporary Access Pass in Microsoft Entra ID to register passwordless authentication methods" href="https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Plan and troubleshoot User Principal Name changes in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/connect/howto-troubleshoot-upn-changes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Provision users from SAP Human Capital Management (HCM) to Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/saas-apps/sap-hcm-microsoft-entra-identity-provisioning?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Clean up unmanaged Microsoft Entra accounts" href="https://learn.microsoft.com/entra/identity/users/clean-up-unmanaged-accounts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Convert external users to internal users" href="https://learn.microsoft.com/entra/identity/users/convert-external-users-internal?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Download a list of users in the Azure portal (Preview)" href="https://learn.microsoft.com/entra/identity/users/users-bulk-download?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Restrict guest user access permissions" href="https://learn.microsoft.com/entra/identity/users/users-restrict-guest-permissions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Revoke user access in an emergency in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/users/users-revoke-access?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
-#### Create, configure, and manage groups
+<h4 id="create-configure-and-manage-groups">Create, configure, and manage groups</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -267,24 +280,28 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
       <LinkCard title="PowerShell V2 examples for managing groups" href="https://learn.microsoft.com/entra/identity/users/groups-settings-v2-cmdlets?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand and manage dynamic group processing in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/users/manage-dynamic-group?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use MemberOf Next and Transitive Reports To in dynamic membership groups (preview) - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/users/groups-dynamic-rule-advanced?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Learn About Groups, Group Membership, and Access" href="https://learn.microsoft.com/entra/fundamentals/concept-learn-about-groups?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Bulk add group members by uploading a CSV file" href="https://learn.microsoft.com/entra/identity/users/groups-bulk-import-members?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Bulk remove group members by uploading a CSV file" href="https://learn.microsoft.com/entra/identity/users/groups-bulk-remove-members?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell samples for dynamic membership processing" href="https://learn.microsoft.com/entra/identity/users/groups-dynamic-membership-powershell-samples?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create simpler and faster rules for dynamic membership groups" href="https://learn.microsoft.com/entra/identity/users/groups-dynamic-rule-more-efficient?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Validate rules for dynamic membership groups" href="https://learn.microsoft.com/entra/identity/users/groups-dynamic-rule-validation?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Search and filter groups members and owners (preview)" href="https://learn.microsoft.com/entra/identity/users/groups-members-owners-search?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Fix problems with dynamic membership groups" href="https://learn.microsoft.com/entra/identity/users/groups-troubleshooting?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - Pause all groups and administrative units with dynamic membership" href="https://learn.microsoft.com/entra/identity/users/scripts/powershell-pause-all-dynamic-membership?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - Pause all groups and administrative units with dynamic membership except specified" href="https://learn.microsoft.com/entra/identity/users/scripts/powershell-pause-all-except-dynamic-membership?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - Pause specific groups and administrative units with dynamic membership" href="https://learn.microsoft.com/entra/identity/users/scripts/powershell-pause-specific-dynamic-membership?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - Resume noncritical groups and administrative units with dynamic membership in batches" href="https://learn.microsoft.com/entra/identity/users/scripts/powershell-resume-noncritical-dynamic-membership?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - Resume specific critical groups and administrative units with dynamic membership" href="https://learn.microsoft.com/entra/identity/users/scripts/powershell-resume-specific-critical-dynamic-membership?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (13)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Learn About Groups, Group Membership, and Access" href="https://learn.microsoft.com/entra/fundamentals/concept-learn-about-groups?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Bulk add group members by uploading a CSV file" href="https://learn.microsoft.com/entra/identity/users/groups-bulk-import-members?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Bulk remove group members by uploading a CSV file" href="https://learn.microsoft.com/entra/identity/users/groups-bulk-remove-members?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell samples for dynamic membership processing" href="https://learn.microsoft.com/entra/identity/users/groups-dynamic-membership-powershell-samples?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create simpler and faster rules for dynamic membership groups" href="https://learn.microsoft.com/entra/identity/users/groups-dynamic-rule-more-efficient?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Validate rules for dynamic membership groups" href="https://learn.microsoft.com/entra/identity/users/groups-dynamic-rule-validation?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Search and filter groups members and owners (preview)" href="https://learn.microsoft.com/entra/identity/users/groups-members-owners-search?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Fix problems with dynamic membership groups" href="https://learn.microsoft.com/entra/identity/users/groups-troubleshooting?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - Pause all groups and administrative units with dynamic membership" href="https://learn.microsoft.com/entra/identity/users/scripts/powershell-pause-all-dynamic-membership?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - Pause all groups and administrative units with dynamic membership except specified" href="https://learn.microsoft.com/entra/identity/users/scripts/powershell-pause-all-except-dynamic-membership?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - Pause specific groups and administrative units with dynamic membership" href="https://learn.microsoft.com/entra/identity/users/scripts/powershell-pause-specific-dynamic-membership?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - Resume noncritical groups and administrative units with dynamic membership in batches" href="https://learn.microsoft.com/entra/identity/users/scripts/powershell-resume-noncritical-dynamic-membership?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - Resume specific critical groups and administrative units with dynamic membership" href="https://learn.microsoft.com/entra/identity/users/scripts/powershell-resume-specific-critical-dynamic-membership?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
-#### Manage custom security attributes
+<h4 id="manage-custom-security-attributes">Manage custom security attributes</h4>
 
 :::note
 The Microsoft Learn module "Create, configure, and manage identities" also covers this task. It is listed once, under [Configure tenant properties, user settings, group settings, and device settings](#configure-tenant-properties-user-settings-group-settings-and-device-settings) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -304,7 +321,7 @@ The Microsoft Learn module "Create, configure, and manage identities" also cover
   </TabItem>
 </Tabs>
 
-#### Automate bulk operations by using the Microsoft Entra admin center and PowerShell
+<h4 id="automate-bulk-operations-by-using-the-microsoft-entra-admin-center-and-powershell">Automate bulk operations by using the Microsoft Entra admin center and PowerShell</h4>
 
 :::note
 The Microsoft Learn module "Implement and manage external identities" also covers this task. It is listed once, under [Create, configure, and manage users](#create-configure-and-manage-users).
@@ -321,7 +338,7 @@ The Microsoft Learn module "Implement and manage external identities" also cover
   </TabItem>
 </Tabs>
 
-#### Manage device join and device registration in Microsoft Entra ID
+<h4 id="manage-device-join-and-device-registration-in-microsoft-entra-id">Manage device join and device registration in Microsoft Entra ID</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -342,21 +359,25 @@ The Microsoft Learn module "Implement and manage external identities" also cover
       <LinkCard title="Configure Microsoft Entra hybrid join" href="https://learn.microsoft.com/entra/identity/devices/how-to-hybrid-join?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Manual configuration for Microsoft Entra hybrid join" href="https://learn.microsoft.com/entra/identity/devices/hybrid-join-manual?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Plan your Microsoft Entra hybrid join deployment" href="https://learn.microsoft.com/entra/identity/devices/hybrid-join-plan?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Verify Microsoft Entra hybrid join state - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/devices/how-to-hybrid-join-verify?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Common hybrid scenarios with Microsoft Entra ID - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/common-scenarios?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to manage local administrators on Microsoft Entra joined devices" href="https://learn.microsoft.com/entra/identity/devices/assign-local-admin?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How SSO to on-premises resources works on Microsoft Entra joined devices" href="https://learn.microsoft.com/entra/identity/devices/device-sso-to-on-premises-resources?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra hybrid join using Microsoft Entra Kerberos (preview)" href="https://learn.microsoft.com/entra/identity/devices/how-to-hybrid-join-using-microsoft-entra-kerberos?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Targeted deployments of Microsoft Entra hybrid join" href="https://learn.microsoft.com/entra/identity/devices/hybrid-join-control?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="TLS 1.2 enforcement - Microsoft Entra Registration Service" href="https://learn.microsoft.com/entra/identity/devices/reference-device-registration-tls-1-2?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot registered, hybrid, and Microsoft Entra joined Windows machines" href="https://learn.microsoft.com/entra/identity/devices/troubleshoot-device-windows-joined?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot Microsoft Entra hybrid joined devices" href="https://learn.microsoft.com/entra/identity/devices/troubleshoot-hybrid-join-windows-current?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot primary refresh token issues on Windows devices" href="https://learn.microsoft.com/entra/identity/devices/troubleshoot-primary-refresh-token?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (10)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Verify Microsoft Entra hybrid join state - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/devices/how-to-hybrid-join-verify?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Common hybrid scenarios with Microsoft Entra ID - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/common-scenarios?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to manage local administrators on Microsoft Entra joined devices" href="https://learn.microsoft.com/entra/identity/devices/assign-local-admin?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How SSO to on-premises resources works on Microsoft Entra joined devices" href="https://learn.microsoft.com/entra/identity/devices/device-sso-to-on-premises-resources?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra hybrid join using Microsoft Entra Kerberos (preview)" href="https://learn.microsoft.com/entra/identity/devices/how-to-hybrid-join-using-microsoft-entra-kerberos?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Targeted deployments of Microsoft Entra hybrid join" href="https://learn.microsoft.com/entra/identity/devices/hybrid-join-control?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="TLS 1.2 enforcement - Microsoft Entra Registration Service" href="https://learn.microsoft.com/entra/identity/devices/reference-device-registration-tls-1-2?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot registered, hybrid, and Microsoft Entra joined Windows machines" href="https://learn.microsoft.com/entra/identity/devices/troubleshoot-device-windows-joined?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot Microsoft Entra hybrid joined devices" href="https://learn.microsoft.com/entra/identity/devices/troubleshoot-hybrid-join-windows-current?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot primary refresh token issues on Windows devices" href="https://learn.microsoft.com/entra/identity/devices/troubleshoot-primary-refresh-token?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
-#### Assign, modify, and report on licenses
+<h4 id="assign-modify-and-report-on-licenses">Assign, modify, and report on licenses</h4>
 
 :::note
 The Microsoft Learn module "Create, configure, and manage identities" also covers this task. It is listed once, under [Configure tenant properties, user settings, group settings, and device settings](#configure-tenant-properties-user-settings-group-settings-and-device-settings) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -370,19 +391,21 @@ The Microsoft Learn module "Create, configure, and manage identities" also cover
   </TabItem>
 </Tabs>
 
-### Implement and manage identities for external users and tenants
+<h3 id="implement-and-manage-identities-for-external-users-and-tenants">Implement and manage identities for external users and tenants</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-2">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Supported Features - Microsoft Entra External ID" href="https://learn.microsoft.com/entra/external-id/customers/concept-supported-features-customers?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="External Tenant Overview" href="https://learn.microsoft.com/entra/external-id/customers/overview-customers-ciam?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Entra External ID Overview" href="https://learn.microsoft.com/entra/external-id/external-identities-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is a multitenant organization in Microsoft Entra ID?" href="https://learn.microsoft.com/entra/identity/multi-tenant-organizations/multi-tenant-organization-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Entra B2B collaboration invitation redemption" href="https://learn.microsoft.com/entra/external-id/redemption-experience?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What is Microsoft Entra B2B collaboration?" href="https://learn.microsoft.com/entra/external-id/what-is-b2b?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Supported Features - Microsoft Entra External ID" href="https://learn.microsoft.com/entra/external-id/customers/concept-supported-features-customers?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Entra External ID deployment architectures with Microsoft Entra" href="https://learn.microsoft.com/entra/architecture/external-identity-deployment-architectures?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Microsoft Entra External ID deployment guide" href="https://learn.microsoft.com/entra/architecture/deployment-external-intro?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configuring multitenant user management in Microsoft Entra ID" href="https://learn.microsoft.com/entra/architecture/multi-tenant-user-management-introduction?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -391,7 +414,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Manage External collaboration settings in Microsoft Entra ID
+<h4 id="manage-external-collaboration-settings-in-microsoft-entra-id">Manage External collaboration settings in Microsoft Entra ID</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -410,13 +433,13 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Invite external users, individually or in bulk
+<h4 id="invite-external-users-individually-or-in-bulk">Invite external users, individually or in bulk</h4>
 
 :::note
 The Microsoft Learn module "Implement and manage external identities" also covers this task. It is listed once, under [Create, configure, and manage users](#create-configure-and-manage-users) in the skill group Create, configure, and manage Microsoft Entra identities.
 :::
 
-#### Manage external user accounts in Microsoft Entra ID
+<h4 id="manage-external-user-accounts-in-microsoft-entra-id">Manage external user accounts in Microsoft Entra ID</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -442,7 +465,7 @@ The Microsoft Learn module "Implement and manage external identities" also cover
   </TabItem>
 </Tabs>
 
-#### Implement Cross-tenant access settings
+<h4 id="implement-cross-tenant-access-settings">Implement Cross-tenant access settings</h4>
 
 :::note
 The Microsoft Learn module "Implement and manage external identities" also covers this task. It is listed once, under [Create, configure, and manage users](#create-configure-and-manage-users) in the skill group Create, configure, and manage Microsoft Entra identities.
@@ -460,7 +483,7 @@ The Microsoft Learn module "Implement and manage external identities" also cover
   </TabItem>
 </Tabs>
 
-#### Implement and manage cross-tenant synchronization
+<h4 id="implement-and-manage-cross-tenant-synchronization">Implement and manage cross-tenant synchronization</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -477,7 +500,7 @@ The Microsoft Learn module "Implement and manage external identities" also cover
   </TabItem>
 </Tabs>
 
-#### Configure external identity providers, including protocols such as SAML and WS-Fed
+<h4 id="configure-external-identity-providers-including-protocols-such-as-saml-and-ws-fed">Configure external identity providers, including protocols such as SAML and WS-Fed</h4>
 
 :::note
 The Microsoft Learn module "Implement and manage external identities" also covers this task. It is listed once, under [Create, configure, and manage users](#create-configure-and-manage-users) in the skill group Create, configure, and manage Microsoft Entra identities.
@@ -492,9 +515,9 @@ The Microsoft Learn module "Implement and manage external identities" also cover
   </TabItem>
 </Tabs>
 
-### Implement and manage hybrid identity
+<h3 id="implement-and-manage-hybrid-identity">Implement and manage hybrid identity</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-3">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -508,6 +531,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="What is the Microsoft Entra Connect Administration Agent - Microsoft Entra Connect" href="https://learn.microsoft.com/entra/identity/hybrid/connect/whatis-aadc-admin-agent?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Microsoft Entra Connect V2" href="https://learn.microsoft.com/entra/identity/hybrid/connect/whatis-azure-ad-connect-v2?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is federation with Microsoft Entra ID?" href="https://learn.microsoft.com/entra/identity/hybrid/connect/whatis-fed?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What is hybrid identity with Microsoft Entra ID?" href="https://learn.microsoft.com/entra/identity/hybrid/whatis-hybrid-identity?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Entra Cloud Sync deep dive - how it works" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/concept-how-it-works?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is the provisioning agent?" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/what-is-provisioning-agent?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is Microsoft Entra Connect and Connect Health." href="https://learn.microsoft.com/entra/identity/hybrid/connect/whatis-azure-ad-connect?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -515,7 +539,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Implement and manage Microsoft Entra Connect Sync
+<h4 id="implement-and-manage-microsoft-entra-connect-sync">Implement and manage Microsoft Entra Connect Sync</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -536,42 +560,46 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Microsoft Entra Connect Sync: Prevent accidental deletes" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-feature-prevent-accidental-deletes?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand Microsoft Entra Connect Sync - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-whatis?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Entra Connect: Next steps and how to manage Microsoft Entra Connect" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-post-installation?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Administrator Events in Microsoft Entra Connect Sync" href="https://learn.microsoft.com/entra/identity/hybrid/connect/admin-audit-logging?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect: Understanding Declarative Provisioning" href="https://learn.microsoft.com/entra/identity/hybrid/connect/concept-azure-ad-connect-sync-declarative-provisioning?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect Sync: Understanding Users, Groups, and Contacts" href="https://learn.microsoft.com/entra/identity/hybrid/connect/concept-azure-ad-connect-sync-user-and-contacts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Using a deprecated version of Microsoft Entra Connect - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/connect/deprecated-azure-ad-connect?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Hardening updates for Microsoft Entra Connect Sync - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/connect/harden-update-ad-fs-pingfederate?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect: Automatic upgrade" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-install-automatic-upgrade?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect Single Object Sync" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-single-object-sync?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect Sync: Changing the AD DS account password" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-change-addsacct-pass?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect Sync: Changing the ADSync service account" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-change-serviceacct-pass?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect Sync: Directory extensions" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-feature-directory-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect Sync: Scheduler" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-feature-scheduler?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect Sync: Enable AD recycle bin" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-recycle-bin?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect Sync: Synchronization Service Manager UI" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-service-manager-ui?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Connectors in the Microsoft Entra Connect Sync Service Manager UI'" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-service-manager-ui-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect Synchronization Service Manager Operations" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-service-manager-ui-operations?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect Sync: Operational tasks and considerations" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-staging-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Identity synchronization and duplicate attribute resiliency" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-syncservice-duplicate-attribute-resiliency?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect Sync service features and configuration" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-syncservice-features?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Factors influencing the performance of Microsoft Entra Connect" href="https://learn.microsoft.com/entra/identity/hybrid/connect/plan-connect-performance-factors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Attributes synchronized by Microsoft Entra Connect" href="https://learn.microsoft.com/entra/identity/hybrid/connect/reference-connect-sync-attributes-synchronized?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot an attribute not synchronizing in Microsoft Entra Connect'" href="https://learn.microsoft.com/entra/identity/hybrid/connect/tshoot-connect-attribute-not-syncing?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot an object that is not syncing with Microsoft Entra ID'" href="https://learn.microsoft.com/entra/identity/hybrid/connect/tshoot-connect-object-not-syncing?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect: Troubleshoot object synchronization" href="https://learn.microsoft.com/entra/identity/hybrid/connect/tshoot-connect-objectsync?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect: Troubleshoot errors during synchronization" href="https://learn.microsoft.com/entra/identity/hybrid/connect/tshoot-connect-sync-errors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot Microsoft Entra Connect Sync application-based authentication" href="https://learn.microsoft.com/entra/identity/hybrid/troubleshoot-connect-sync-application-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Decommissioning Azure AD Connect V1" href="https://learn.microsoft.com/entra/identity/hybrid/decommission-connect-sync-v1?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Directory synchronization with Microsoft Entra ID" href="https://learn.microsoft.com/entra/architecture/sync-directory?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Tools used for synchronization - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/sync-tools?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Exchange hybrid writeback with sync" href="https://learn.microsoft.com/entra/identity/hybrid/exchange-hybrid-writeback?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect - Manage AD FS trust with Microsoft Entra ID using Microsoft Entra Connect" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-azure-ad-trust?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect - AD FS management and customization" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-fed-management?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (31)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Audit Administrator Events in Microsoft Entra Connect Sync" href="https://learn.microsoft.com/entra/identity/hybrid/connect/admin-audit-logging?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect: Understanding Declarative Provisioning" href="https://learn.microsoft.com/entra/identity/hybrid/connect/concept-azure-ad-connect-sync-declarative-provisioning?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect Sync: Understanding Users, Groups, and Contacts" href="https://learn.microsoft.com/entra/identity/hybrid/connect/concept-azure-ad-connect-sync-user-and-contacts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Using a deprecated version of Microsoft Entra Connect - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/connect/deprecated-azure-ad-connect?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Hardening updates for Microsoft Entra Connect Sync - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/connect/harden-update-ad-fs-pingfederate?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect: Automatic upgrade" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-install-automatic-upgrade?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect Single Object Sync" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-single-object-sync?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect Sync: Changing the AD DS account password" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-change-addsacct-pass?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect Sync: Changing the ADSync service account" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-change-serviceacct-pass?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect Sync: Directory extensions" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-feature-directory-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect Sync: Scheduler" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-feature-scheduler?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect Sync: Enable AD recycle bin" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-recycle-bin?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect Sync: Synchronization Service Manager UI" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-service-manager-ui?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Connectors in the Microsoft Entra Connect Sync Service Manager UI'" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-service-manager-ui-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect Synchronization Service Manager Operations" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-service-manager-ui-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect Sync: Operational tasks and considerations" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-staging-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Identity synchronization and duplicate attribute resiliency" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-syncservice-duplicate-attribute-resiliency?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect Sync service features and configuration" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-syncservice-features?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Factors influencing the performance of Microsoft Entra Connect" href="https://learn.microsoft.com/entra/identity/hybrid/connect/plan-connect-performance-factors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Attributes synchronized by Microsoft Entra Connect" href="https://learn.microsoft.com/entra/identity/hybrid/connect/reference-connect-sync-attributes-synchronized?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot an attribute not synchronizing in Microsoft Entra Connect'" href="https://learn.microsoft.com/entra/identity/hybrid/connect/tshoot-connect-attribute-not-syncing?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot an object that is not syncing with Microsoft Entra ID'" href="https://learn.microsoft.com/entra/identity/hybrid/connect/tshoot-connect-object-not-syncing?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect: Troubleshoot object synchronization" href="https://learn.microsoft.com/entra/identity/hybrid/connect/tshoot-connect-objectsync?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect: Troubleshoot errors during synchronization" href="https://learn.microsoft.com/entra/identity/hybrid/connect/tshoot-connect-sync-errors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot Microsoft Entra Connect Sync application-based authentication" href="https://learn.microsoft.com/entra/identity/hybrid/troubleshoot-connect-sync-application-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Decommissioning Azure AD Connect V1" href="https://learn.microsoft.com/entra/identity/hybrid/decommission-connect-sync-v1?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Directory synchronization with Microsoft Entra ID" href="https://learn.microsoft.com/entra/architecture/sync-directory?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Tools used for synchronization - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/sync-tools?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Exchange hybrid writeback with sync" href="https://learn.microsoft.com/entra/identity/hybrid/exchange-hybrid-writeback?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect - Manage AD FS trust with Microsoft Entra ID using Microsoft Entra Connect" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-azure-ad-trust?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect - AD FS management and customization" href="https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-fed-management?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
-#### Implement and manage Microsoft Entra Cloud Sync
+<h4 id="implement-and-manage-microsoft-entra-cloud-sync">Implement and manage Microsoft Entra Cloud Sync</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -591,41 +619,45 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
       <LinkCard title="Prerequisites for Microsoft Entra Cloud Sync in Microsoft Entra ID - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-prerequisites?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure your integration with Active Directory - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/configure?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Install your synchronization tool" href="https://learn.microsoft.com/entra/identity/hybrid/install?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Migrate from Microsoft Entra Connect Sync to Cloud Sync FAQ - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/cloud-sync-migration-faq?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Cloud Sync migration decision guide - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/connect-to-cloud-sync-decision-guide?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Cloud Sync directory extensions and custom attribute mapping" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/custom-attribute-mapping?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure device sync with Microsoft Entra Cloud Sync - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/device-sync?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use a group managed service account with Microsoft Entra Cloud Sync" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/gmsa-cloud-sync?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Cloud Sync accidental deletes" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-accidental-deletes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra AD object enforcement - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-active-directory-object-enforcement?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect cloud provisioning agent: Automatic upgrade" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-automatic-upgrade?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect cloud sync insights workbook" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-cloud-sync-workbook?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use the expression builder with Microsoft Entra Cloud Sync" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-expression-builder?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra provisioning Agent gMSA PowerShell cmdlets" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-gmsa-cmdlets?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Connect cloud provisioning agent: Manage registry options" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-manage-registry-options?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use map UserType with Microsoft Entra Cloud Sync" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-map-usertype?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="On-demand provisioning in Microsoft Entra Cloud Sync - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-on-demand-provision?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Cloud Sync transformations" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-transformation?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Cloud Sync troubleshooting" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Migrate to Microsoft Entra Cloud Sync - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/migrate-azure-ad-connect-to-cloud-sync?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Migrate to Microsoft Entra Cloud Sync with the Migration Tool - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/migrate-connect-sync-cloud-sync-tool?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Migrate Microsoft Entra Connect Sync Group Writeback v2 to Microsoft Entra Cloud Sync" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/migrate-group-writeback?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Cloud Sync supported topologies and scenarios - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/plan-cloud-sync-topologies?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Cloud Sync FAQ - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/reference-cloud-sync-faq?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Cloud Sync error codes and descriptions" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/reference-error-codes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="AADCloudSyncTools PowerShell module for Microsoft Entra Cloud Sync" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/reference-powershell?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra provisioning agent: Version release history" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/reference-version-history?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Get started integrating with Microsoft Entra ID - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/get-started?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Group writeback with Microsoft Entra Cloud Sync" href="https://learn.microsoft.com/entra/identity/hybrid/group-writeback-cloud-sync?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="On-demand provisioning using cloud sync" href="https://learn.microsoft.com/entra/identity/hybrid/on-demand-provision?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Exchange hybrid writeback with cloud sync" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/exchange-hybrid?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to programmatically configure cloud sync using MS Graph API" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-inbound-synch-ms-graph?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Verify your version of cloud sync or connect sync" href="https://learn.microsoft.com/entra/identity/hybrid/verify-sync-tool-version?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (30)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Migrate from Microsoft Entra Connect Sync to Cloud Sync FAQ - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/cloud-sync-migration-faq?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Cloud Sync migration decision guide - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/connect-to-cloud-sync-decision-guide?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Cloud Sync directory extensions and custom attribute mapping" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/custom-attribute-mapping?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure device sync with Microsoft Entra Cloud Sync - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/device-sync?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use a group managed service account with Microsoft Entra Cloud Sync" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/gmsa-cloud-sync?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Cloud Sync accidental deletes" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-accidental-deletes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra AD object enforcement - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-active-directory-object-enforcement?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect cloud provisioning agent: Automatic upgrade" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-automatic-upgrade?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect cloud sync insights workbook" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-cloud-sync-workbook?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use the expression builder with Microsoft Entra Cloud Sync" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-expression-builder?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra provisioning Agent gMSA PowerShell cmdlets" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-gmsa-cmdlets?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Connect cloud provisioning agent: Manage registry options" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-manage-registry-options?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use map UserType with Microsoft Entra Cloud Sync" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-map-usertype?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="On-demand provisioning in Microsoft Entra Cloud Sync - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-on-demand-provision?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Cloud Sync transformations" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-transformation?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Cloud Sync troubleshooting" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Migrate to Microsoft Entra Cloud Sync - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/migrate-azure-ad-connect-to-cloud-sync?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Migrate to Microsoft Entra Cloud Sync with the Migration Tool - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/migrate-connect-sync-cloud-sync-tool?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Migrate Microsoft Entra Connect Sync Group Writeback v2 to Microsoft Entra Cloud Sync" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/migrate-group-writeback?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Cloud Sync supported topologies and scenarios - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/plan-cloud-sync-topologies?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Cloud Sync FAQ - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/reference-cloud-sync-faq?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Cloud Sync error codes and descriptions" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/reference-error-codes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="AADCloudSyncTools PowerShell module for Microsoft Entra Cloud Sync" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/reference-powershell?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra provisioning agent: Version release history" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/reference-version-history?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Get started integrating with Microsoft Entra ID - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/get-started?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Group writeback with Microsoft Entra Cloud Sync" href="https://learn.microsoft.com/entra/identity/hybrid/group-writeback-cloud-sync?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="On-demand provisioning using cloud sync" href="https://learn.microsoft.com/entra/identity/hybrid/on-demand-provision?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Exchange hybrid writeback with cloud sync" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/exchange-hybrid?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to programmatically configure cloud sync using MS Graph API" href="https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-inbound-synch-ms-graph?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Verify your version of cloud sync or connect sync" href="https://learn.microsoft.com/entra/identity/hybrid/verify-sync-tool-version?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
-#### Implement and manage password hash synchronization
+<h4 id="implement-and-manage-password-hash-synchronization">Implement and manage password hash synchronization</h4>
 
 :::note
 The Microsoft Learn module "Implement and manage hybrid identity" also covers this task. It is listed once, under [Configure and manage domains in Microsoft Entra ID and Microsoft 365](#configure-and-manage-domains-in-microsoft-entra-id-and-microsoft-365) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -642,7 +674,7 @@ The Microsoft Learn module "Implement and manage hybrid identity" also covers th
   </TabItem>
 </Tabs>
 
-#### Implement and manage pass-through authentication
+<h4 id="implement-and-manage-pass-through-authentication">Implement and manage pass-through authentication</h4>
 
 :::note
 The Microsoft Learn module "Implement and manage hybrid identity" also covers this task. It is listed once, under [Configure and manage domains in Microsoft Entra ID and Microsoft 365](#configure-and-manage-domains-in-microsoft-entra-id-and-microsoft-365) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -664,7 +696,7 @@ The Microsoft Learn module "Implement and manage hybrid identity" also covers th
   </TabItem>
 </Tabs>
 
-#### Implement and manage seamless single sign-on (SSO)
+<h4 id="implement-and-manage-seamless-single-sign-on-sso">Implement and manage seamless single sign-on (SSO)</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -687,7 +719,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Migrate from AD FS to other authentication and authorization mechanisms
+<h4 id="migrate-from-ad-fs-to-other-authentication-and-authorization-mechanisms">Migrate from AD FS to other authentication and authorization mechanisms</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -701,7 +733,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement and manage Microsoft Entra Connect Health
+<h4 id="implement-and-manage-microsoft-entra-connect-health">Implement and manage Microsoft Entra Connect Health</h4>
 
 :::note
 The Microsoft Learn module "Implement and manage hybrid identity" also covers this task. It is listed once, under [Configure and manage domains in Microsoft Entra ID and Microsoft 365](#configure-and-manage-domains-in-microsoft-entra-id-and-microsoft-365) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -730,11 +762,11 @@ The Microsoft Learn module "Implement and manage hybrid identity" also covers th
   </TabItem>
 </Tabs>
 
-## Implement authentication and access management (25–30%)
+<h2 id="implement-authentication-and-access-management-25-30">Implement authentication and access management (25–30%)</h2>
 
-### Plan, implement, and manage Microsoft Entra user authentication
+<h3 id="plan-implement-and-manage-microsoft-entra-user-authentication">Plan, implement, and manage Microsoft Entra user authentication</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-4">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -746,18 +778,21 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Microsoft Entra authentication overview" href="https://learn.microsoft.com/entra/identity/authentication/overview-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Authenticator authentication method" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-authenticator-app?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Account Recovery Overview in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-account-recovery-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Entra CBA Overview" href="https://learn.microsoft.com/entra/identity/authentication/concept-certificate-based-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand Microsoft Entra certificate-based authentication Certificate revocation list" href="https://learn.microsoft.com/entra/identity/authentication/concept-certificate-based-authentication-certificate-revocation-list?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Entra CBA Technical Concepts" href="https://learn.microsoft.com/entra/identity/authentication/concept-certificate-based-authentication-technical-deep-dive?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Entra multifactor authentication overview" href="https://learn.microsoft.com/entra/identity/authentication/concept-mfa-howitworks?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="System-preferred authentication in Microsoft Entra ID - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-system-preferred-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What is hybrid identity with Microsoft Entra ID?" href="https://learn.microsoft.com/entra/identity/hybrid/whatis-hybrid-identity?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Passkeys (FIDO2) authentication method in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-passkeys-fido2?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Protecting authentication methods in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-default-enablement?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-#### Plan for authentication
+<h4 id="plan-for-authentication">Plan for authentication</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -778,64 +813,68 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
       <LinkCard title="Plan a phishing-resistant passwordless authentication deployment in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/how-to-deploy-phishing-resistant-passwordless-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Considerations for specific personas in a phishing-resistant passwordless authentication deployment in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/how-to-plan-persona-phishing-resistant-passwordless-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Authentication for Microsoft Entra hybrid identity solutions" href="https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Backup Authentication System for Microsoft Entra ID" href="https://learn.microsoft.com/entra/architecture/backup-authentication-system?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra authentication management operations reference guide" href="https://learn.microsoft.com/entra/architecture/ops-guide-auth?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Security Defaults for Microsoft Entra ID - Microsoft Entra" href="https://learn.microsoft.com/entra/fundamentals/security-defaults?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Android certificate-based authentication with federation" href="https://learn.microsoft.com/entra/identity/authentication/certificate-based-authentication-federation-android?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Certificate-based authentication with federation" href="https://learn.microsoft.com/entra/identity/authentication/certificate-based-authentication-federation-get-started?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Protect against telephony fraud with your own telephony provider - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/choose-your-own-telephony-fraud-protection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan for resiliency and high availability - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/choose-your-own-telephony-reliability?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot SMS and voice with your own telephony provider - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/choose-your-own-telephony-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra External MFA Method Provider Reference" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-external-method-provider?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Authentication methods policy - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-methods-manage?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create and Manage Custom Conditional Access Authentication Strengths" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strength-advanced-options?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra ID attestation for FIDO2 security key vendors - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-fido2-hardware-vendor?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra multifactor authentication providers" href="https://learn.microsoft.com/entra/identity/authentication/concept-mfa-authprovider?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra multifactor authentication data residency" href="https://learn.microsoft.com/entra/identity/authentication/concept-mfa-data-residency?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Telephony Fraud Protections and Throttles" href="https://learn.microsoft.com/entra/identity/authentication/concept-mfa-regional-opt-in?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understanding telephony fraud risk for Microsoft Entra multifactor authentication" href="https://learn.microsoft.com/entra/identity/authentication/concept-mfa-telephony-fraud?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Passkeys by default and retirement of Microsoft-provided SMS and voice authentication - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-sms-voice-retirement?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="FAQ for Microsoft-provided SMS and voice retirement - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-sms-voice-retirement-faq?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Risk-based anti-bot verification (CAPTCHA) for telephony-based sign-in - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-telephony-risk-based-captcha?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure account recovery settings in Microsoft Entra ID - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/how-to-account-recovery-enable?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Find and address gaps in strong authentication coverage for your administrators in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-find-coverage-gaps?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to enable passkeys (FIDO2) in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable and support passkeys in Authenticator for Microsoft Entra ID - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/how-to-enable-authenticator-passkey?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use additional context in Authenticator notifications" href="https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-additional-context?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable Authenticator Lite for Outlook mobile" href="https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-authenticator-lite?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Satisfy Microsoft Entra ID multifactor authentication (MFA) controls with MFA claims from a federated IdP" href="https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-expected-inbound-assertions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to manage OATH tokens in Microsoft Entra ID (Preview)" href="https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-manage-oath-tokens?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How number matching works in MFA push notifications for Authenticator" href="https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-number-match?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Upload hardware OATH tokens in CSV format" href="https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-upload-oath-tokens?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Migrate to Microsoft Entra multifactor authentication and Microsoft Entra user authentication" href="https://learn.microsoft.com/entra/identity/authentication/how-to-migrate-mfa-server-to-mfa-user-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Remove Passwords from Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/how-to-plan-password-scramble-phishing-resistant-passwordless-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Considerations for Remote Desktop Connections in a phishing-resistant passwordless authentication deployment in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/how-to-plan-rdp-phishing-resistant-passwordless-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Register a synced passkey (FIDO2)" href="https://learn.microsoft.com/entra/identity/authentication/how-to-register-passkey?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Register a passkey with a FIDO2 security key" href="https://learn.microsoft.com/entra/identity/authentication/how-to-register-passkey-with-security-key?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Sign in with a FIDO2 security key" href="https://learn.microsoft.com/entra/identity/authentication/how-to-security-key-sign-in?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Sign in with a synced passkey (FIDO2)" href="https://learn.microsoft.com/entra/identity/authentication/how-to-sign-in-passkey?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable synced passkeys in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/how-to-synced-passkeys?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="FAQs for hybrid FIDO2 security key deployment" href="https://learn.microsoft.com/entra/identity/authentication/howto-authentication-passwordless-faqs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Passwordless sign-in with Authenticator" href="https://learn.microsoft.com/entra/identity/authentication/howto-authentication-passwordless-phone?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Passwordless security key sign-in to on-premises resources" href="https://learn.microsoft.com/entra/identity/authentication/howto-authentication-passwordless-security-key-on-premises?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="FIDO2 Security Key Sign-in to Windows" href="https://learn.microsoft.com/entra/identity/authentication/howto-authentication-passwordless-security-key-windows?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Known issues and troubleshooting for hybrid FIDO2 security keys" href="https://learn.microsoft.com/entra/identity/authentication/howto-authentication-passwordless-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure the Microsoft Entra multifactor authentication NPS extension" href="https://learn.microsoft.com/entra/identity/authentication/howto-mfa-nps-extension-advanced?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Passkey FAQs - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/passkey-faq?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Frequently asked questions about telephony providers - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/telephony-providers-faq?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Frequently asked questions about account recovery in Microsoft Entra ID - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/self-service-account-recovery?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot MFA voice call and SMS problems - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/troubleshoot-voice-call-sms?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Resources for migrating apps to Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/enterprise-apps/migration-resources?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Recommendation to minimize MFA prompts from known devices" href="https://learn.microsoft.com/entra/identity/monitoring-health/recommendation-mfa-from-known-devices?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Recommendation to migrate to Microsoft Entra MFA" href="https://learn.microsoft.com/entra/identity/monitoring-health/recommendation-migrate-to-microsoft-entra-mfa?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Sign-ins requiring Microsoft Entra MFA" href="https://learn.microsoft.com/entra/identity/monitoring-health/scenario-health-sign-ins-mfa?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Sign-ins to applications using SAML authentication" href="https://learn.microsoft.com/entra/identity/monitoring-health/scenario-health-sign-ins-saml-auth?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Strengthen federated sign-in security" href="https://learn.microsoft.com/entra/identity/users/strengthen-federated-sign-in-security?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (53)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Backup Authentication System for Microsoft Entra ID" href="https://learn.microsoft.com/entra/architecture/backup-authentication-system?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra authentication management operations reference guide" href="https://learn.microsoft.com/entra/architecture/ops-guide-auth?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Security Defaults for Microsoft Entra ID - Microsoft Entra" href="https://learn.microsoft.com/entra/fundamentals/security-defaults?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Android certificate-based authentication with federation" href="https://learn.microsoft.com/entra/identity/authentication/certificate-based-authentication-federation-android?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Certificate-based authentication with federation" href="https://learn.microsoft.com/entra/identity/authentication/certificate-based-authentication-federation-get-started?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Protect against telephony fraud with your own telephony provider - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/choose-your-own-telephony-fraud-protection?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Plan for resiliency and high availability - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/choose-your-own-telephony-reliability?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot SMS and voice with your own telephony provider - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/choose-your-own-telephony-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra External MFA Method Provider Reference" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-external-method-provider?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Authentication methods policy - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-methods-manage?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create and Manage Custom Conditional Access Authentication Strengths" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strength-advanced-options?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra ID attestation for FIDO2 security key vendors - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-fido2-hardware-vendor?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra multifactor authentication providers" href="https://learn.microsoft.com/entra/identity/authentication/concept-mfa-authprovider?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra multifactor authentication data residency" href="https://learn.microsoft.com/entra/identity/authentication/concept-mfa-data-residency?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Telephony Fraud Protections and Throttles" href="https://learn.microsoft.com/entra/identity/authentication/concept-mfa-regional-opt-in?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Understanding telephony fraud risk for Microsoft Entra multifactor authentication" href="https://learn.microsoft.com/entra/identity/authentication/concept-mfa-telephony-fraud?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Passkeys by default and retirement of Microsoft-provided SMS and voice authentication - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-sms-voice-retirement?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="FAQ for Microsoft-provided SMS and voice retirement - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-sms-voice-retirement-faq?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Risk-based anti-bot verification (CAPTCHA) for telephony-based sign-in - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-telephony-risk-based-captcha?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure account recovery settings in Microsoft Entra ID - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/how-to-account-recovery-enable?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Find and address gaps in strong authentication coverage for your administrators in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-find-coverage-gaps?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to enable passkeys (FIDO2) in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable and support passkeys in Authenticator for Microsoft Entra ID - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/how-to-enable-authenticator-passkey?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use additional context in Authenticator notifications" href="https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-additional-context?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable Authenticator Lite for Outlook mobile" href="https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-authenticator-lite?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Satisfy Microsoft Entra ID multifactor authentication (MFA) controls with MFA claims from a federated IdP" href="https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-expected-inbound-assertions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to manage OATH tokens in Microsoft Entra ID (Preview)" href="https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-manage-oath-tokens?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How number matching works in MFA push notifications for Authenticator" href="https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-number-match?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Upload hardware OATH tokens in CSV format" href="https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-upload-oath-tokens?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Migrate to Microsoft Entra multifactor authentication and Microsoft Entra user authentication" href="https://learn.microsoft.com/entra/identity/authentication/how-to-migrate-mfa-server-to-mfa-user-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Remove Passwords from Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/how-to-plan-password-scramble-phishing-resistant-passwordless-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Considerations for Remote Desktop Connections in a phishing-resistant passwordless authentication deployment in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/how-to-plan-rdp-phishing-resistant-passwordless-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Register a synced passkey (FIDO2)" href="https://learn.microsoft.com/entra/identity/authentication/how-to-register-passkey?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Register a passkey with a FIDO2 security key" href="https://learn.microsoft.com/entra/identity/authentication/how-to-register-passkey-with-security-key?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Sign in with a FIDO2 security key" href="https://learn.microsoft.com/entra/identity/authentication/how-to-security-key-sign-in?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Sign in with a synced passkey (FIDO2)" href="https://learn.microsoft.com/entra/identity/authentication/how-to-sign-in-passkey?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable synced passkeys in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/how-to-synced-passkeys?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="FAQs for hybrid FIDO2 security key deployment" href="https://learn.microsoft.com/entra/identity/authentication/howto-authentication-passwordless-faqs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Passwordless sign-in with Authenticator" href="https://learn.microsoft.com/entra/identity/authentication/howto-authentication-passwordless-phone?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Passwordless security key sign-in to on-premises resources" href="https://learn.microsoft.com/entra/identity/authentication/howto-authentication-passwordless-security-key-on-premises?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="FIDO2 Security Key Sign-in to Windows" href="https://learn.microsoft.com/entra/identity/authentication/howto-authentication-passwordless-security-key-windows?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Known issues and troubleshooting for hybrid FIDO2 security keys" href="https://learn.microsoft.com/entra/identity/authentication/howto-authentication-passwordless-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure the Microsoft Entra multifactor authentication NPS extension" href="https://learn.microsoft.com/entra/identity/authentication/howto-mfa-nps-extension-advanced?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Passkey FAQs - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/passkey-faq?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Frequently asked questions about telephony providers - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/telephony-providers-faq?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Frequently asked questions about account recovery in Microsoft Entra ID - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/self-service-account-recovery?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot MFA voice call and SMS problems - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/troubleshoot-voice-call-sms?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Resources for migrating apps to Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/enterprise-apps/migration-resources?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Recommendation to minimize MFA prompts from known devices" href="https://learn.microsoft.com/entra/identity/monitoring-health/recommendation-mfa-from-known-devices?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Recommendation to migrate to Microsoft Entra MFA" href="https://learn.microsoft.com/entra/identity/monitoring-health/recommendation-migrate-to-microsoft-entra-mfa?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Sign-ins requiring Microsoft Entra MFA" href="https://learn.microsoft.com/entra/identity/monitoring-health/scenario-health-sign-ins-mfa?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Sign-ins to applications using SAML authentication" href="https://learn.microsoft.com/entra/identity/monitoring-health/scenario-health-sign-ins-saml-auth?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Strengthen federated sign-in security" href="https://learn.microsoft.com/entra/identity/users/strengthen-federated-sign-in-security?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
-#### Implement and manage authentication methods, including certificate-based authentication, Temporary Access Pass, Microsoft Authenticator, and passkeys (FIDO2)
+<h4 id="implement-and-manage-authentication-methods-including-certificate-based-authentication-temporary-access-pass-microsoft-authenticator-and-passkeys-fido2">Implement and manage authentication methods, including certificate-based authentication, Temporary Access Pass, Microsoft Authenticator, and passkeys (FIDO2)</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -845,7 +884,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement and manage tenant-wide multifactor authentication (MFA) settings
+<h4 id="implement-and-manage-tenant-wide-multifactor-authentication-mfa-settings">Implement and manage tenant-wide multifactor authentication (MFA) settings</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -872,7 +911,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure and deploy self-service password reset (SSPR)
+<h4 id="configure-and-deploy-self-service-password-reset-sspr">Configure and deploy self-service password reset (SSPR)</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -901,7 +940,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement and manage Windows Hello for Business
+<h4 id="implement-and-manage-windows-hello-for-business">Implement and manage Windows Hello for Business</h4>
 
 :::note
 The Microsoft Learn module "Manage user authentication" also covers this task. It is listed once, under [Implement and manage authentication methods, including certificate-based authentication, Temporary Access Pass, Microsoft Authenticator, and passkeys (FIDO2)](#implement-and-manage-authentication-methods-including-certificate-based-authentication-temporary-access-pass-microsoft-authenticator-and-passkeys-fido2).
@@ -918,7 +957,7 @@ The Microsoft Learn module "Manage user authentication" also covers this task. I
   </TabItem>
 </Tabs>
 
-#### Disable accounts and revoke user sessions
+<h4 id="disable-accounts-and-revoke-user-sessions">Disable accounts and revoke user sessions</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -929,7 +968,7 @@ The Microsoft Learn module "Manage user authentication" also covers this task. I
   </TabItem>
 </Tabs>
 
-#### Implement and manage Microsoft Entra password protection
+<h4 id="implement-and-manage-microsoft-entra-password-protection">Implement and manage Microsoft Entra password protection</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -957,7 +996,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Enable Microsoft Entra Kerberos authentication for hybrid identities
+<h4 id="enable-microsoft-entra-kerberos-authentication-for-hybrid-identities">Enable Microsoft Entra Kerberos authentication for hybrid identities</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -977,9 +1016,9 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-### Plan, implement, and manage Microsoft Entra Conditional Access
+<h3 id="plan-implement-and-manage-microsoft-entra-conditional-access">Plan, implement, and manage Microsoft Entra Conditional Access</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-5">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -988,12 +1027,11 @@ The concepts behind the tasks of this skill group. Work through them first: the 
     <CardGrid>
       <LinkCard title="Build Conditional Access policies in Microsoft Entra" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-policies?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of Conditional Access Authentication Strengths" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strengths?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra authentication overview" href="https://learn.microsoft.com/entra/identity/authentication/overview-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-#### Plan Conditional Access policies
+<h4 id="plan-conditional-access-policies">Plan Conditional Access policies</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -1012,7 +1050,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Implement Conditional Access policy assignments
+<h4 id="implement-conditional-access-policy-assignments">Implement Conditional Access policy assignments</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1044,7 +1082,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement Conditional Access policy controls
+<h4 id="implement-conditional-access-policy-controls">Implement Conditional Access policy controls</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1076,7 +1114,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Test and troubleshoot Conditional Access policies
+<h4 id="test-and-troubleshoot-conditional-access-policies">Test and troubleshoot Conditional Access policies</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -1097,7 +1135,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement session management
+<h4 id="implement-session-management">Implement session management</h4>
 
 :::note
 The Microsoft Learn module "Plan, implement, and administer Conditional Access" also covers this task. It is listed once, under [Plan Conditional Access policies](#plan-conditional-access-policies).
@@ -1114,7 +1152,7 @@ The Microsoft Learn module "Plan, implement, and administer Conditional Access" 
   </TabItem>
 </Tabs>
 
-#### Implement device-enforced restrictions
+<h4 id="implement-app-enforced-restrictions">Implement app-enforced restrictions <span class="course-mark course-mark--neutral">Reworded from January 26, 2027</span><span class="course-was">Was: Implement device-enforced restrictions</span></h4>
 
 :::note
 The Microsoft Learn module "Plan, implement, and administer Conditional Access" also covers this task. It is listed once, under [Plan Conditional Access policies](#plan-conditional-access-policies).
@@ -1124,11 +1162,12 @@ The Microsoft Learn module "Plan, implement, and administer Conditional Access" 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Use application enforced restrictions to protect access from unmanaged devices" href="https://learn.microsoft.com/entra/identity/conditional-access/policy-all-users-app-enforced-restrictions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Control access from unmanaged devices - SharePoint in Microsoft 365" href="https://learn.microsoft.com/sharepoint/control-access-from-unmanaged-devices?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-#### Implement continuous access evaluation
+<h4 id="implement-continuous-access-evaluation">Implement continuous access evaluation</h4>
 
 :::note
 The Microsoft Learn module "Plan, implement, and administer Conditional Access" also covers this task. It is listed once, under [Plan Conditional Access policies](#plan-conditional-access-policies).
@@ -1147,7 +1186,7 @@ The Microsoft Learn module "Plan, implement, and administer Conditional Access" 
   </TabItem>
 </Tabs>
 
-#### Configure authentication context
+<h4 id="configure-authentication-context">Configure authentication context</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1165,7 +1204,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement protected actions
+<h4 id="implement-protected-actions">Implement protected actions</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement privileged access" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -1180,7 +1219,7 @@ The Microsoft Learn module "Plan and implement privileged access" also covers th
   </TabItem>
 </Tabs>
 
-#### Create a Conditional Access policy from a template
+<h4 id="create-a-conditional-access-policy-from-a-template">Create a Conditional Access policy from a template</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1200,9 +1239,9 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-### Manage risk by using Microsoft Entra ID Protection
+<h3 id="manage-risk-by-using-microsoft-entra-id-protection">Manage risk by using Microsoft Entra ID Protection</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-6">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1223,14 +1262,11 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Unified risk signals in Microsoft Entra ID Protection" href="https://learn.microsoft.com/entra/id-protection/concept-identity-protection-unified-risk?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Risk detection types and levels" href="https://learn.microsoft.com/entra/id-protection/concept-risk-detection-types?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Securing workload identities with Microsoft Entra ID Protection" href="https://learn.microsoft.com/entra/id-protection/concept-workload-identity-risk?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Passkeys (FIDO2) authentication method in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-passkeys-fido2?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Authenticator authentication method" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-authenticator-app?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Protecting authentication methods in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-default-enablement?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-#### Implement and manage user risk by using Microsoft Entra ID Protection or Conditional Access policies
+<h4 id="implement-and-manage-user-risk-by-using-conditional-access-policies">Implement and manage user risk by using Conditional Access policies <span class="course-mark course-mark--neutral">Reworded from January 26, 2027</span><span class="course-was">Was: Implement and manage user risk by using Microsoft Entra ID Protection or Conditional Access policies</span></h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1253,7 +1289,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement and manage sign-in risk by using Microsoft Entra ID Protection or Conditional Access policies
+<h4 id="implement-and-manage-sign-in-risk-by-using-conditional-access-policies">Implement and manage sign-in risk by using Conditional Access policies <span class="course-mark course-mark--neutral">Reworded from January 26, 2027</span><span class="course-was">Was: Implement and manage sign-in risk by using Microsoft Entra ID Protection or Conditional Access policies</span></h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1276,7 +1312,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement and manage multifactor authentication registration by using authentication methods and registration campaigns
+<h4 id="implement-and-manage-multifactor-authentication-registration-by-using-authentication-methods-and-registration-campaigns">Implement and manage multifactor authentication registration by using authentication methods and registration campaigns</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1298,7 +1334,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Monitor, investigate and remediate risky users and risky sign-ins
+<h4 id="monitor-investigate-and-remediate-risky-users-and-risky-sign-ins">Monitor, investigate and remediate risky users and risky sign-ins</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1315,7 +1351,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Monitor, investigate, and remediate risky workload identities
+<h4 id="monitor-investigate-and-remediate-risky-workload-identities">Monitor, investigate, and remediate risky workload identities</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -1325,23 +1361,22 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-### Implement Global Secure Access
+<h3 id="implement-global-secure-access">Implement Global Secure Access</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-7">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Microsoft Global Secure Access built-in roles" href="https://learn.microsoft.com/entra/global-secure-access/reference-role-based-permissions?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is Global Secure Access?" href="https://learn.microsoft.com/entra/global-secure-access/overview-what-is-global-secure-access?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Global Secure Access built-in roles" href="https://learn.microsoft.com/entra/global-secure-access/reference-role-based-permissions?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explicit Forward Proxy Overview" href="https://learn.microsoft.com/entra/global-secure-access/concept-explicit-forward-proxy?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Proxy Automatic Configuration (PAC)" href="https://learn.microsoft.com/entra/global-secure-access/concept-proxy-automatic-configuration-files?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Global Secure Access remote network connectivity" href="https://learn.microsoft.com/entra/global-secure-access/concept-remote-network-connectivity?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is Transport Layer Security Inspection?" href="https://learn.microsoft.com/entra/global-secure-access/concept-transport-layer-security?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Learn about bring your own device (BYOD) with the Global Secure Access clients for Microsoft Entra Private Access and Microsoft Entra Internet Access" href="https://learn.microsoft.com/entra/global-secure-access/concept-bring-your-own-device?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Global Secure Access documentation - Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Learn about Universal Conditional Access Through Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/concept-universal-conditional-access?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Global Secure Access points of presence and IP addresses" href="https://learn.microsoft.com/entra/global-secure-access/reference-points-of-presence?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Entra Private Network Connector Groups - Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/concept-connector-groups?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -1355,7 +1390,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Deploy Global Secure Access clients
+<h4 id="deploy-global-secure-access-clients">Deploy Global Secure Access clients</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -1388,7 +1423,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Deploy and manage Microsoft Entra Private Access
+<h4 id="deploy-and-manage-microsoft-entra-private-access">Deploy and manage Microsoft Entra Private Access</h4>
 
 :::note
 The Microsoft Learn module "Deploy and Configure Microsoft Entra Global Secure Access" also covers this task. It is listed once, under [Deploy Global Secure Access clients](#deploy-global-secure-access-clients).
@@ -1405,37 +1440,41 @@ The Microsoft Learn module "Deploy and Configure Microsoft Entra Global Secure A
       <LinkCard title="Delete a Microsoft Entra Private Access traffic forwarding profile - Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-delete-traffic-forwarding-profile?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="How to Apply Conditional Access Policies to Microsoft Entra Private Access Apps" href="https://learn.microsoft.com/entra/global-secure-access/how-to-target-resource-private-access-apps?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="How to Manage the Private Access Profile" href="https://learn.microsoft.com/entra/global-secure-access/how-to-manage-private-access-profile?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to Microsoft Global Secure Access Proof-of-Concept Guidance" href="https://learn.microsoft.com/entra/architecture/gsa-poc-guidance-intro?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Global Secure Access Proof-of-Concept Guidance - Configure Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/architecture/gsa-poc-private-access?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable Intelligent Local Network" href="https://learn.microsoft.com/entra/global-secure-access/enable-intelligent-local-access?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to configure connectors for Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Microsoft Entra Private Access for Active Directory Domain Controllers" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-domain-controllers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Secure private application access with Privileged Identity Management and Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-global-access-with-pim?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure home network support for Microsoft Entra Private Access - Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-home-network-support?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use Kerberos for single sign-on (SSO) with Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-kerberos-sso?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Multi-Geo for Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-enable-multi-geo?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Operate Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-operate-private-access?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Private Access segmentation strategies for Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-private-access-segmentation-strategies?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Silent install Microsoft Entra private network connector" href="https://learn.microsoft.com/entra/global-secure-access/how-to-register-connector-powershell?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to access an Azure Storage account behind Azure Private Link using Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-use-private-link-with-private-access?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to access Azure SQL with a service endpoint using Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-use-with-azure-sql-service-endpoint?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Private Access health check checklist" href="https://learn.microsoft.com/entra/global-secure-access/reference-private-access-health-check?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - Get the auth token for registering your Microsoft Entra private network connector through Azure, AWS, or GCP Marketplaces" href="https://learn.microsoft.com/entra/global-secure-access/scripts/powershell-get-token?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Source IP anchoring with Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/source-ip-anchoring?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot problems installing the Microsoft Entra private network connector" href="https://learn.microsoft.com/entra/global-secure-access/troubleshoot-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to investigate private application access requiring Microsoft Entra Private Access connector" href="https://learn.microsoft.com/entra/identity/monitoring-health/howto-investigate-private-access-connector-signals?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Application Discovery for Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-application-discovery?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Work with existing on-premises proxy servers and Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-configure-connectors-with-proxy-servers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage users and groups assignment to an application" href="https://learn.microsoft.com/entra/identity/enterprise-apps/assign-user-or-group-access-portal?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to access Global Secure Access audit logs (preview)" href="https://learn.microsoft.com/entra/global-secure-access/how-to-access-audit-logs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Common operations for Microsoft Entra Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-operations-common?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Integrate Global Secure Access with Microsoft Sentinel" href="https://learn.microsoft.com/entra/global-secure-access/how-to-sentinel-integration?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Global Secure Access daily health check" href="https://learn.microsoft.com/entra/global-secure-access/reference-daily-health-check?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (26)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Introduction to Microsoft Global Secure Access Proof-of-Concept Guidance" href="https://learn.microsoft.com/entra/architecture/gsa-poc-guidance-intro?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Global Secure Access Proof-of-Concept Guidance - Configure Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/architecture/gsa-poc-private-access?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable Intelligent Local Network" href="https://learn.microsoft.com/entra/global-secure-access/enable-intelligent-local-access?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to configure connectors for Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Microsoft Entra Private Access for Active Directory Domain Controllers" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-domain-controllers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Secure private application access with Privileged Identity Management and Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-global-access-with-pim?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure home network support for Microsoft Entra Private Access - Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-home-network-support?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use Kerberos for single sign-on (SSO) with Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-kerberos-sso?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Multi-Geo for Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-enable-multi-geo?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Operate Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-operate-private-access?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Private Access segmentation strategies for Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-private-access-segmentation-strategies?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Silent install Microsoft Entra private network connector" href="https://learn.microsoft.com/entra/global-secure-access/how-to-register-connector-powershell?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to access an Azure Storage account behind Azure Private Link using Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-use-private-link-with-private-access?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to access Azure SQL with a service endpoint using Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-use-with-azure-sql-service-endpoint?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Private Access health check checklist" href="https://learn.microsoft.com/entra/global-secure-access/reference-private-access-health-check?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - Get the auth token for registering your Microsoft Entra private network connector through Azure, AWS, or GCP Marketplaces" href="https://learn.microsoft.com/entra/global-secure-access/scripts/powershell-get-token?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Source IP anchoring with Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/source-ip-anchoring?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot problems installing the Microsoft Entra private network connector" href="https://learn.microsoft.com/entra/global-secure-access/troubleshoot-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to investigate private application access requiring Microsoft Entra Private Access connector" href="https://learn.microsoft.com/entra/identity/monitoring-health/howto-investigate-private-access-connector-signals?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Application Discovery for Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-application-discovery?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Work with existing on-premises proxy servers and Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-configure-connectors-with-proxy-servers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage users and groups assignment to an application" href="https://learn.microsoft.com/entra/identity/enterprise-apps/assign-user-or-group-access-portal?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to access Global Secure Access audit logs (preview)" href="https://learn.microsoft.com/entra/global-secure-access/how-to-access-audit-logs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Common operations for Microsoft Entra Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-operations-common?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Integrate Global Secure Access with Microsoft Sentinel" href="https://learn.microsoft.com/entra/global-secure-access/how-to-sentinel-integration?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Global Secure Access daily health check" href="https://learn.microsoft.com/entra/global-secure-access/reference-daily-health-check?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
-#### Deploy and manage Microsoft Entra Internet Access
+<h4 id="deploy-and-manage-microsoft-entra-internet-access">Deploy and manage Microsoft Entra Internet Access</h4>
 
 :::note
 The Microsoft Learn module "Deploy and Configure Microsoft Entra Global Secure Access" also covers this task. It is listed once, under [Deploy Global Secure Access clients](#deploy-global-secure-access-clients).
@@ -1468,7 +1507,7 @@ The Microsoft Learn module "Deploy and Configure Microsoft Entra Global Secure A
   </TabItem>
 </Tabs>
 
-#### Deploy and manage the Microsoft traffic profile for Microsoft 365
+<h4 id="deploy-and-manage-the-microsoft-365-traffic-forwarding-profile">Deploy and manage the Microsoft 365 traffic forwarding profile <span class="course-mark course-mark--neutral">Reworded from January 26, 2027</span><span class="course-was">Was: Deploy and manage the Microsoft traffic profile for Microsoft 365</span></h4>
 
 :::note
 The Microsoft Learn module "Deploy and Configure Microsoft Entra Global Secure Access" also covers this task. It is listed once, under [Deploy Global Secure Access clients](#deploy-global-secure-access-clients).
@@ -1485,11 +1524,11 @@ The Microsoft Learn module "Deploy and Configure Microsoft Entra Global Secure A
   </TabItem>
 </Tabs>
 
-## Plan and implement workload identities (20–25%)
+<h2 id="plan-and-implement-workload-identities-20-25">Plan and implement workload identities (20–25%)</h2>
 
-### Plan and implement identities for applications and Azure workloads
+<h3 id="plan-and-implement-identities-for-applications-and-azure-workloads">Plan and implement identities for applications and Azure workloads</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-8">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1501,7 +1540,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Understand how Application Provisioning in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/app-provisioning/how-provisioning-works?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Managed identities for Azure resources" href="https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Isolation Scope For User Assigned Managed Identities - Managed identities for Azure resources" href="https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/managed-identities-isolation-scope?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Best practice recommendations for managed system identities" href="https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/managed-identity-best-practice-recommendations?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -1510,7 +1548,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Select appropriate identities for applications and Azure workloads, including managed identities, service principals, user accounts, and managed service accounts
+<h4 id="select-appropriate-identities-for-applications-and-azure-workloads-including-managed-identities-service-principals-user-accounts-and-managed-service-accounts">Select appropriate identities for applications and Azure workloads, including managed identities, service principals, user accounts, and managed service accounts</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -1520,7 +1558,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Create managed identities
+<h4 id="create-managed-identities">Create managed identities</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -1546,7 +1584,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Assign a managed identity to an Azure resource
+<h4 id="assign-a-managed-identity-to-an-azure-resource">Assign a managed identity to an Azure resource</h4>
 
 :::note
 The Microsoft Learn module "Implement access management for Azure resources" also covers this task. It is listed once, under [Create managed identities](#create-managed-identities).
@@ -1567,7 +1605,7 @@ The Microsoft Learn module "Implement access management for Azure resources" als
   </TabItem>
 </Tabs>
 
-#### Use a managed identity assigned to an Azure resource to access other Azure resources
+<h4 id="use-a-managed-identity-assigned-to-an-azure-resource-to-access-other-azure-resources">Use a managed identity assigned to an Azure resource to access other Azure resources</h4>
 
 :::note
 The Microsoft Learn module "Implement access management for Azure resources" also covers this task. It is listed once, under [Create managed identities](#create-managed-identities).
@@ -1600,9 +1638,9 @@ The Microsoft Learn module "Implement access management for Azure resources" als
   </TabItem>
 </Tabs>
 
-### Plan, implement, and monitor the integration of enterprise applications
+<h3 id="plan-implement-and-monitor-the-integration-of-enterprise-applications">Plan, implement, and monitor the integration of enterprise applications</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-9">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1615,17 +1653,21 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Overview of Enterprise Application Ownership" href="https://learn.microsoft.com/entra/identity/enterprise-apps/overview-assign-app-owners?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Understand how Application Provisioning in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/app-provisioning/how-provisioning-works?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Understand Microsoft's SSO model" href="https://learn.microsoft.com/entra/identity/enterprise-apps/understand-microsoft-sso-model?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What is application management?" href="https://learn.microsoft.com/entra/identity/enterprise-apps/what-is-application-management?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand how users are assigned to apps" href="https://learn.microsoft.com/entra/identity/enterprise-apps/ways-users-get-assigned-to-applications?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Manage access to apps" href="https://learn.microsoft.com/entra/identity/enterprise-apps/what-is-access-management?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="User provisioning logs in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/monitoring-health/concept-provisioning-logs?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is single sign-on in Microsoft Entra ID?" href="https://learn.microsoft.com/entra/identity/enterprise-apps/what-is-single-sign-on?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand Microsoft Entra application proxy connectors" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-conceptual-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Overview of the Microsoft Entra application gallery" href="https://learn.microsoft.com/entra/identity/enterprise-apps/overview-application-gallery?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="My Apps portal overview" href="https://learn.microsoft.com/entra/identity/enterprise-apps/myapps-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-#### Plan and implement settings for enterprise applications, including application-level and tenant-level settings
+<h4 id="plan-and-implement-settings-for-enterprise-applications-including-application-level-and-tenant-level-settings">Plan and implement settings for enterprise applications, including application-level and tenant-level settings</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -1635,7 +1677,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Assign appropriate Microsoft Entra roles to users to manage enterprise applications
+<h4 id="assign-appropriate-microsoft-entra-roles-to-users-to-manage-enterprise-applications">Assign appropriate Microsoft Entra roles to users to manage enterprise applications</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1656,7 +1698,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Design and implement integration for on-premises apps by using Microsoft Entra Application Proxy
+<h4 id="design-and-implement-integration-for-on-premises-apps-by-using-microsoft-entra-application-proxy">Design and implement integration for on-premises apps by using Microsoft Entra Application Proxy</h4>
 
 :::note
 The Microsoft Learn module "Implement and monitor the integration of enterprise apps for SSO" also covers this task. It is listed once, under [Plan and implement settings for enterprise applications, including application-level and tenant-level settings](#plan-and-implement-settings-for-enterprise-applications-including-application-level-and-tenant-level-settings).
@@ -1683,51 +1725,55 @@ The Microsoft Learn module "Implement and monitor the integration of enterprise 
       <LinkCard title="Publish Remote Desktop with Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-integrate-with-remote-desktop-services?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Entra application proxy and Tableau" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-integrate-with-tableau?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Entra application proxy and Qlik Sense" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-qlik?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Translate links and URLs for Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-configure-hard-coded-link-translation?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Application proxy cookie settings" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-configure-cookie-settings?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Claims-aware apps - Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-configure-for-claims-aware-applications?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra application proxy frequently asked questions - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-faq?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Learn about Continuous Access Evaluation (CAE) for Application Proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/concept-continuous-access-evaluation?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Get started integrating Microsoft Entra ID with apps" href="https://learn.microsoft.com/entra/identity/enterprise-apps/plan-an-application-integration?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build resilience in application access with Application Proxy" href="https://learn.microsoft.com/entra/architecture/resilience-on-premises-access?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use Microsoft Entra application proxy with a Network Device Enrollment Service (NDES) server" href="https://learn.microsoft.com/entra/identity/app-proxy/app-proxy-protect-ndes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use Application Gateway WAF to protect your application" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-application-gateway-waf?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use Azure Front Door for geo-acceleration with Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-azure-front-door?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot Kerberos constrained delegation" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-back-end-kerberos-constrained-delegation-how-to?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Complex applications for Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-configure-complex-application?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Custom home page for published apps using Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-configure-custom-home-page?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Debug application proxy issues" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-debug-apps?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="High availability and load balancing in Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-high-availability-load-balancing?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add your own Traffic Manager solution to application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-integrate-with-traffic-manager?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Network topology considerations for Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-network-topology?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Broken links in an application" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-page-links-broken-problem?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Header-based authentication with PingAccess for Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-ping-access-publishing-guide?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell samples for Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-powershell-samples?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Security considerations for Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-security?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Resolve a 'Corporate app can't be accessed' error" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-sign-in-bad-gateway-timeout-error?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot Application Proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Resolve cross-origin resource sharing issues" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-understand-cors-issues?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan a Microsoft Entra application proxy deployment" href="https://learn.microsoft.com/entra/identity/app-proxy/conceptual-deployment-plan?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Custom domains in Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/how-to-configure-custom-domain?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - Assign group to a Microsoft Entra application proxy app" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-assign-group-to-app?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - Assign user to a Microsoft Entra application proxy app" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-assign-user-to-app?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - List users & groups for a Microsoft Entra application proxy app" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-display-users-group-of-app?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - List basic info for application proxy apps" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-all-app-proxy-apps-basic?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="List Microsoft Entra private network connector groups for apps" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-all-app-proxy-apps-by-connector-group?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - List extended info for Microsoft Entra application proxy apps" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-all-app-proxy-apps-extended?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - List all Microsoft Entra application proxy apps with a policy" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-all-app-proxy-apps-with-policy?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - Microsoft Entra application proxy apps with no certificate" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-all-custom-domain-no-cert?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - Microsoft Entra application proxy apps using custom domains" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-all-custom-domains-and-certs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - Microsoft Entra application proxy apps using default domain" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-all-default-domain-apps?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - List Microsoft Entra application proxy apps using wildcards" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-all-wildcard-apps?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - Microsoft Entra application proxy apps with identical certs" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-custom-domain-identical-cert?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - Replace certificate in Microsoft Entra application proxy apps" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-custom-domain-replace-cert?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell sample - Move Microsoft Entra application proxy apps to another group" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-move-all-apps-to-connector-group?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (40)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Translate links and URLs for Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-configure-hard-coded-link-translation?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Application proxy cookie settings" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-configure-cookie-settings?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Claims-aware apps - Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-configure-for-claims-aware-applications?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra application proxy frequently asked questions - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-faq?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Learn about Continuous Access Evaluation (CAE) for Application Proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/concept-continuous-access-evaluation?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Get started integrating Microsoft Entra ID with apps" href="https://learn.microsoft.com/entra/identity/enterprise-apps/plan-an-application-integration?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build resilience in application access with Application Proxy" href="https://learn.microsoft.com/entra/architecture/resilience-on-premises-access?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use Microsoft Entra application proxy with a Network Device Enrollment Service (NDES) server" href="https://learn.microsoft.com/entra/identity/app-proxy/app-proxy-protect-ndes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use Application Gateway WAF to protect your application" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-application-gateway-waf?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use Azure Front Door for geo-acceleration with Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-azure-front-door?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot Kerberos constrained delegation" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-back-end-kerberos-constrained-delegation-how-to?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Complex applications for Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-configure-complex-application?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Custom home page for published apps using Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-configure-custom-home-page?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Debug application proxy issues" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-debug-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="High availability and load balancing in Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-high-availability-load-balancing?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add your own Traffic Manager solution to application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-integrate-with-traffic-manager?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Network topology considerations for Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-network-topology?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Broken links in an application" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-page-links-broken-problem?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Header-based authentication with PingAccess for Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-ping-access-publishing-guide?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell samples for Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-powershell-samples?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Security considerations for Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-security?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Resolve a 'Corporate app can't be accessed' error" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-sign-in-bad-gateway-timeout-error?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot Application Proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Resolve cross-origin resource sharing issues" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-understand-cors-issues?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Plan a Microsoft Entra application proxy deployment" href="https://learn.microsoft.com/entra/identity/app-proxy/conceptual-deployment-plan?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Custom domains in Microsoft Entra application proxy" href="https://learn.microsoft.com/entra/identity/app-proxy/how-to-configure-custom-domain?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - Assign group to a Microsoft Entra application proxy app" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-assign-group-to-app?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - Assign user to a Microsoft Entra application proxy app" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-assign-user-to-app?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - List users & groups for a Microsoft Entra application proxy app" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-display-users-group-of-app?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - List basic info for application proxy apps" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-all-app-proxy-apps-basic?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="List Microsoft Entra private network connector groups for apps" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-all-app-proxy-apps-by-connector-group?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - List extended info for Microsoft Entra application proxy apps" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-all-app-proxy-apps-extended?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - List all Microsoft Entra application proxy apps with a policy" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-all-app-proxy-apps-with-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - Microsoft Entra application proxy apps with no certificate" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-all-custom-domain-no-cert?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - Microsoft Entra application proxy apps using custom domains" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-all-custom-domains-and-certs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - Microsoft Entra application proxy apps using default domain" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-all-default-domain-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - List Microsoft Entra application proxy apps using wildcards" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-all-wildcard-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - Microsoft Entra application proxy apps with identical certs" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-custom-domain-identical-cert?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - Replace certificate in Microsoft Entra application proxy apps" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-get-custom-domain-replace-cert?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell sample - Move Microsoft Entra application proxy apps to another group" href="https://learn.microsoft.com/entra/identity/app-proxy/scripts/powershell-move-all-apps-to-connector-group?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
-#### Design and implement integration for software as a service (SaaS) apps
+<h4 id="design-and-implement-integration-for-software-as-a-service-saas-apps">Design and implement integration for software as a service (SaaS) apps</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1745,7 +1791,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Assign, classify, and manage users, groups, and app roles for enterprise applications
+<h4 id="assign-classify-and-manage-users-groups-and-app-roles-for-enterprise-applications">Assign, classify, and manage users, groups, and app roles for enterprise applications</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1755,7 +1801,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 - "Plan and design the integration of enterprise apps for SSO": under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant
 :::
 
-#### Configure and manage user and admin consent
+<h4 id="configure-and-manage-user-and-admin-consent">Configure and manage user and admin consent</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1784,7 +1830,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Create and manage application collections
+<h4 id="create-and-manage-application-collections">Create and manage application collections</h4>
 
 :::note
 The Microsoft Learn module "Implement and monitor the integration of enterprise apps for SSO" also covers this task. It is listed once, under [Plan and implement settings for enterprise applications, including application-level and tenant-level settings](#plan-and-implement-settings-for-enterprise-applications-including-application-level-and-tenant-level-settings).
@@ -1798,24 +1844,22 @@ The Microsoft Learn module "Implement and monitor the integration of enterprise 
   </TabItem>
 </Tabs>
 
-### Plan and implement app registrations
+<h3 id="plan-and-implement-app-registrations">Plan and implement app registrations</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-10">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Understand Microsoft's SSO model" href="https://learn.microsoft.com/entra/identity/enterprise-apps/understand-microsoft-sso-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What is application management?" href="https://learn.microsoft.com/entra/identity/enterprise-apps/what-is-application-management?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understanding Tokens in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/devices/concept-tokens-microsoft-entra-id?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Protecting Tokens in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/devices/protecting-tokens-microsoft-entra-id?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-#### Plan for app registrations
+<h4 id="plan-for-app-registrations">Plan for app registrations</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1834,7 +1878,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Create app registrations
+<h4 id="create-app-registrations">Create app registrations</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1853,7 +1897,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure app authentication
+<h4 id="configure-app-authentication">Configure app authentication</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1875,7 +1919,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure API permissions
+<h4 id="configure-api-permissions">Configure API permissions</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1893,7 +1937,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Create app roles
+<h4 id="create-app-roles">Create app roles</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1903,9 +1947,9 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 - "Implement and monitor the integration of enterprise apps for SSO": under [Plan and implement settings for enterprise applications, including application-level and tenant-level settings](#plan-and-implement-settings-for-enterprise-applications-including-application-level-and-tenant-level-settings) in the skill group Plan, implement, and monitor the integration of enterprise applications
 :::
 
-### Manage and monitor app access by using Microsoft Defender for Cloud Apps
+<h3 id="manage-and-monitor-app-access-by-using-microsoft-defender-for-cloud-apps">Manage and monitor app access by using Microsoft Defender for Cloud Apps</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-11">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1913,13 +1957,11 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Cloud app discovery overview | Microsoft Defender for Cloud Apps" href="https://learn.microsoft.com/defender-cloud-apps/set-up-cloud-discovery?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of the Microsoft Entra application gallery" href="https://learn.microsoft.com/entra/identity/enterprise-apps/overview-application-gallery?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What is Microsoft Entra monitoring and health?" href="https://learn.microsoft.com/entra/identity/monitoring-health/overview-monitoring-health?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-#### Configure and analyze cloud discovery results by using Defender for Cloud Apps
+<h4 id="configure-and-analyze-cloud-discovery-results-by-using-defender-for-cloud-apps">Configure and analyze cloud discovery results by using Defender for Cloud Apps</h4>
 
 :::note
 The Microsoft Learn module "Plan and design the integration of enterprise apps for SSO" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -1933,7 +1975,7 @@ The Microsoft Learn module "Plan and design the integration of enterprise apps f
   </TabItem>
 </Tabs>
 
-#### Configure connected apps
+<h4 id="configure-connected-apps">Configure connected apps</h4>
 
 :::note
 The Microsoft Learn module "Plan and design the integration of enterprise apps for SSO" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -1947,13 +1989,13 @@ The Microsoft Learn module "Plan and design the integration of enterprise apps f
   </TabItem>
 </Tabs>
 
-#### Implement application-enforced restrictions
+<h4 id="implement-application-enforced-restrictions">Implement application-enforced restrictions</h4>
 
 :::note
-The Microsoft Learn documentation page "Use application enforced restrictions to protect access from unmanaged devices" also covers this task. It is listed once, under [Implement device-enforced restrictions](#implement-device-enforced-restrictions) in the skill group Plan, implement, and manage Microsoft Entra Conditional Access.
+The Microsoft Learn documentation page "Use application enforced restrictions to protect access from unmanaged devices" also covers this task. It is listed once, under [Implement app-enforced restrictions](#implement-app-enforced-restrictions) in the skill group Plan, implement, and manage Microsoft Entra Conditional Access.
 :::
 
-#### Configure Conditional Access app control
+<h4 id="configure-conditional-access-app-control">Configure Conditional Access app control</h4>
 
 :::note
 The Microsoft Learn module "Plan, implement, and administer Conditional Access" also covers this task. It is listed once, under [Plan Conditional Access policies](#plan-conditional-access-policies) in the skill group Plan, implement, and manage Microsoft Entra Conditional Access.
@@ -1970,7 +2012,7 @@ The Microsoft Learn module "Plan, implement, and administer Conditional Access" 
   </TabItem>
 </Tabs>
 
-#### Create access and session policies in Defender for Cloud Apps
+<h4 id="create-access-and-session-policies-in-defender-for-cloud-apps">Create access and session policies in Defender for Cloud Apps</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1987,7 +2029,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement and manage policies for OAuth apps
+<h4 id="implement-and-manage-policies-for-oauth-apps">Implement and manage policies for OAuth apps</h4>
 
 :::note
 The Microsoft Learn module "Plan and design the integration of enterprise apps for SSO" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -2001,17 +2043,17 @@ The Microsoft Learn module "Plan and design the integration of enterprise apps f
   </TabItem>
 </Tabs>
 
-#### Manage the Cloud app catalog
+<h4 id="manage-the-cloud-app-catalog">Manage the Cloud app catalog</h4>
 
 :::note
 The Microsoft Learn module "Plan and design the integration of enterprise apps for SSO" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
 :::
 
-## Plan and automate identity governance (20–25%)
+<h2 id="plan-and-automate-identity-governance-20-25">Plan and automate identity governance (20–25%)</h2>
 
-### Plan and implement entitlement management in Microsoft Entra
+<h3 id="plan-and-implement-entitlement-management-in-microsoft-entra">Plan and implement entitlement management in Microsoft Entra</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-12">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -2022,13 +2064,11 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Govern access with an organizational role model" href="https://learn.microsoft.com/entra/id-governance/identity-governance-organizational-roles?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand access package visibility in the My Access portal" href="https://learn.microsoft.com/entra/id-governance/entitlement-management-access-package-visibility?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is the My Access portal? - Microsoft Entra" href="https://learn.microsoft.com/entra/id-governance/my-access-portal-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra B2B collaboration invitation redemption" href="https://learn.microsoft.com/entra/external-id/redemption-experience?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What is Microsoft Entra B2B collaboration?" href="https://learn.microsoft.com/entra/external-id/what-is-b2b?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-#### Plan entitlements
+<h4 id="plan-entitlements">Plan entitlements</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -2052,7 +2092,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Create and configure catalogs
+<h4 id="create-and-configure-catalogs">Create and configure catalogs</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement entitlement management" also covers this task. It is listed once, under [Plan entitlements](#plan-entitlements).
@@ -2068,7 +2108,7 @@ The Microsoft Learn module "Plan and implement entitlement management" also cove
   </TabItem>
 </Tabs>
 
-#### Create and configure access packages
+<h4 id="create-and-configure-access-packages">Create and configure access packages</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement entitlement management" also covers this task. It is listed once, under [Plan entitlements](#plan-entitlements).
@@ -2095,7 +2135,7 @@ The Microsoft Learn module "Plan and implement entitlement management" also cove
   </TabItem>
 </Tabs>
 
-#### Manage access requests
+<h4 id="manage-access-requests">Manage access requests</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement entitlement management" also covers this task. It is listed once, under [Plan entitlements](#plan-entitlements).
@@ -2118,7 +2158,7 @@ The Microsoft Learn module "Plan and implement entitlement management" also cove
   </TabItem>
 </Tabs>
 
-#### Implement and manage terms of use (ToU)
+<h4 id="implement-and-manage-terms-of-use-tou">Implement and manage terms of use (ToU)</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement entitlement management" also covers this task. It is listed once, under [Plan entitlements](#plan-entitlements).
@@ -2132,7 +2172,7 @@ The Microsoft Learn module "Plan and implement entitlement management" also cove
   </TabItem>
 </Tabs>
 
-#### Manage the lifecycle of external users
+<h4 id="manage-the-lifecycle-of-external-users">Manage the lifecycle of external users</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -2155,7 +2195,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure and manage connected organizations
+<h4 id="configure-and-manage-connected-organizations">Configure and manage connected organizations</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement entitlement management" also covers this task. It is listed once, under [Plan entitlements](#plan-entitlements).
@@ -2169,9 +2209,9 @@ The Microsoft Learn module "Plan and implement entitlement management" also cove
   </TabItem>
 </Tabs>
 
-### Plan, implement, and manage access reviews in Microsoft Entra
+<h3 id="plan-implement-and-manage-access-reviews-in-microsoft-entra">Plan, implement, and manage access reviews in Microsoft Entra</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-13">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -2183,7 +2223,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Plan for access reviews
+<h4 id="plan-for-access-reviews">Plan for access reviews</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -2200,7 +2240,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Create and configure access reviews
+<h4 id="create-and-configure-access-reviews">Create and configure access reviews</h4>
 
 :::note
 The Microsoft Learn module "Plan, implement, and manage access review" also covers this task. It is listed once, under [Plan for access reviews](#plan-for-access-reviews).
@@ -2217,7 +2257,7 @@ The Microsoft Learn module "Plan, implement, and manage access review" also cove
   </TabItem>
 </Tabs>
 
-#### Monitor access review activity
+<h4 id="monitor-access-review-activity">Monitor access review activity</h4>
 
 :::note
 The Microsoft Learn module "Plan, implement, and manage access review" also covers this task. It is listed once, under [Plan for access reviews](#plan-for-access-reviews).
@@ -2233,7 +2273,7 @@ The Microsoft Learn module "Plan, implement, and manage access review" also cove
   </TabItem>
 </Tabs>
 
-#### Manually respond to access review activity
+<h4 id="manually-respond-to-access-review-activity">Manually respond to access review activity</h4>
 
 :::note
 The Microsoft Learn module "Plan, implement, and manage access review" also covers this task. It is listed once, under [Plan for access reviews](#plan-for-access-reviews).
@@ -2248,23 +2288,22 @@ The Microsoft Learn module "Plan, implement, and manage access review" also cove
   </TabItem>
 </Tabs>
 
-### Plan and implement privileged access
+<h3 id="plan-and-implement-privileged-access">Plan and implement privileged access</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-14">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Privileged Identity Management documentation - Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Eligible and time-bound role assignments in Azure RBAC" href="https://learn.microsoft.com/azure/role-based-access-control/pim-integration?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is Privileged Identity Management?" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-configure?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-#### Plan and manage Microsoft Entra roles in Microsoft Entra Privileged Identity Management (PIM), including settings and assignments
+<h4 id="plan-and-manage-microsoft-entra-roles-in-microsoft-entra-privileged-identity-management-pim-including-settings-and-assignments">Plan and manage Microsoft Entra roles in Microsoft Entra Privileged Identity Management (PIM), including settings and assignments</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -2288,13 +2327,13 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Plan and manage Azure resources in PIM, including settings and assignments
+<h4 id="plan-and-manage-azure-resources-in-pim-including-settings-and-assignments">Plan and manage Azure resources in PIM, including settings and assignments</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement privileged access" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
 :::
 
-#### Plan and configure PIM for Groups
+<h4 id="plan-and-configure-pim-for-groups">Plan and configure PIM for Groups</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -2320,7 +2359,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Manage the PIM request and approval process
+<h4 id="manage-the-pim-request-and-approval-process">Manage the PIM request and approval process</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement privileged access" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -2336,7 +2375,7 @@ The Microsoft Learn module "Plan and implement privileged access" also covers th
   </TabItem>
 </Tabs>
 
-#### Analyze PIM audit history and reports
+<h4 id="analyze-pim-audit-history-and-reports">Analyze PIM audit history and reports</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement privileged access" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -2352,7 +2391,7 @@ The Microsoft Learn module "Plan and implement privileged access" also covers th
   </TabItem>
 </Tabs>
 
-#### Create and manage emergency access accounts
+<h4 id="create-and-manage-emergency-access-accounts">Create and manage emergency access accounts</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement privileged access" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -2366,9 +2405,9 @@ The Microsoft Learn module "Plan and implement privileged access" also covers th
   </TabItem>
 </Tabs>
 
-### Monitor identity activity by using logs, workbooks, and reports
+<h3 id="monitor-identity-activity-by-using-logs-workbooks-and-reports">Monitor identity activity by using logs, workbooks, and reports</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-15">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -2388,12 +2427,13 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Learn about Microsoft Entra Health monitoring" href="https://learn.microsoft.com/entra/identity/monitoring-health/concept-microsoft-entra-health?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Sign-in logs in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/monitoring-health/concept-sign-ins?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What are Microsoft Entra workbooks?" href="https://learn.microsoft.com/entra/identity/monitoring-health/overview-workbooks?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What is Microsoft Entra monitoring and health?" href="https://learn.microsoft.com/entra/identity/monitoring-health/overview-monitoring-health?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What are Microsoft Entra recommendations?" href="https://learn.microsoft.com/entra/identity/monitoring-health/overview-recommendations?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-#### Review and analyze sign-in, audit, and provisioning logs by using the Microsoft Entra admin center
+<h4 id="review-and-analyze-sign-in-audit-and-provisioning-logs-by-using-the-microsoft-entra-admin-center">Review and analyze sign-in, audit, and provisioning logs by using the Microsoft Entra admin center</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -2410,13 +2450,13 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure diagnostic settings, including configuring destinations such as Log Analytics workspaces, storage accounts, and Azure Event Hubs
+<h4 id="configure-diagnostic-settings-including-configuring-destinations-such-as-log-analytics-workspaces-storage-accounts-and-azure-event-hubs">Configure diagnostic settings, including configuring destinations such as Log Analytics workspaces, storage accounts, and Azure Event Hubs</h4>
 
 :::note
 The Microsoft Learn module "Monitor and maintain Microsoft Entra ID" also covers this task. It is listed once, under [Test and troubleshoot Conditional Access policies](#test-and-troubleshoot-conditional-access-policies) in the skill group Plan, implement, and manage Microsoft Entra Conditional Access.
 :::
 
-#### Monitor Microsoft Entra ID by using KQL queries in Log Analytics
+<h4 id="monitor-microsoft-entra-id-by-using-kql-queries-in-log-analytics">Monitor Microsoft Entra ID by using KQL queries in Log Analytics</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -2436,7 +2476,7 @@ The Microsoft Learn module "Monitor and maintain Microsoft Entra ID" also covers
   </TabItem>
 </Tabs>
 
-#### Analyze Microsoft Entra ID by using workbooks and reporting
+<h4 id="analyze-microsoft-entra-id-by-using-workbooks-and-reporting">Analyze Microsoft Entra ID by using workbooks and reporting</h4>
 
 :::note
 The Microsoft Learn module "Monitor and maintain Microsoft Entra ID" also covers this task. It is listed once, under [Test and troubleshoot Conditional Access policies](#test-and-troubleshoot-conditional-access-policies) in the skill group Plan, implement, and manage Microsoft Entra Conditional Access.
@@ -2459,7 +2499,7 @@ The Microsoft Learn module "Monitor and maintain Microsoft Entra ID" also covers
   </TabItem>
 </Tabs>
 
-#### Monitor and improve the security posture by using Identity Secure Score
+<h4 id="monitor-and-improve-the-security-posture-by-using-identity-secure-score">Monitor and improve the security posture by using Identity Secure Score</h4>
 
 :::note
 The Microsoft Learn module "Monitor and maintain Microsoft Entra ID" also covers this task. It is listed once, under [Test and troubleshoot Conditional Access policies](#test-and-troubleshoot-conditional-access-policies) in the skill group Plan, implement, and manage Microsoft Entra Conditional Access.
@@ -2472,3 +2512,6 @@ The Microsoft Learn module "Monitor and maintain Microsoft Entra ID" also covers
     </CardGrid>
   </TabItem>
 </Tabs>
+
+
+</CourseVersions>

@@ -2110,8 +2110,7 @@
       "class": "foundation",
       "reason": "Defines agentic DevOps, where agents fit into day-to-day DevOps work and where human control points belong.",
       "by": "maintainer",
-      "at": "2026-11-14",
-      "pinned": true
+      "at": "2026-11-14"
     },
     {
       "task": "design-and-implement-processes-and-communications/configure-collaboration-and-communication/configure-integration-between-azure-boards-and-github-reposi",
@@ -3514,6 +3513,114 @@
       "by": "maintainer",
       "at": "2026-12-29",
       "pinned": true
+    },
+    {
+      "task": "design-and-implement-processes-and-communications/design-traceability-and-flow-of-work/@foundations",
+      "target": "/training/modules/introduction-agentic-devops-microsoft-tools-azure",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains agentic DevOps, where agents take part in the daily work and where people stay in control, the main idea of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-processes-and-communications/design-traceability-and-flow-of-work/@foundations",
+      "target": "/azure/devops/boards/work-items/about-work-items",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains work items, with which this group tracks work.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "About work items and work item types - Azure Boards"
+    },
+    {
+      "task": "design-and-implement-a-security-and-compliance-plan/design-and-implement-authentication-and-authorization-method/@foundations",
+      "target": "/azure/devops/organizations/security/security-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how to make Azure DevOps secure, the frame of the permissions in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Make your Azure DevOps secure - Azure DevOps"
+    },
+    {
+      "task": "design-and-implement-a-security-and-compliance-plan/design-and-implement-authentication-and-authorization-method/@foundations",
+      "target": "/azure/devops/organizations/security/about-permissions",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains permissions and security groups in Azure DevOps, which this group designs.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "About permissions and security groups - Azure DevOps"
+    },
+    {
+      "task": "design-and-implement-a-source-control-strategy/design-and-implement-branching-strategies-for-azure-devops-a/@foundations",
+      "target": "/azure/devops/repos/git/branch-policies-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains branch policies, with which this group protects branches.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Branch policies - Azure Repos"
+    },
+    {
+      "task": "design-and-implement-processes-and-communications/configure-collaboration-and-communication/@foundations",
+      "target": "/training/modules/introduction-to-github-copilot",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces GitHub Copilot, before this group sets the rules for working with agents.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-build-and-release-pipelines/design-and-implement-azure-devops-pipelines-and-github-actio/@foundations",
+      "target": "/azure/devops/pipelines/get-started/what-is-azure-pipelines",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Azure Pipelines is, with which this group builds pipelines.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Azure Pipelines? - Azure Pipelines"
+    },
+    {
+      "task": "design-and-implement-build-and-release-pipelines/design-and-implement-azure-devops-pipelines-and-github-actio/@foundations",
+      "target": "/azure/devops/pipelines/get-started/key-pipelines-concepts",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the terms of Azure Pipelines, before this group designs pipelines.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Key Azure Pipelines concepts - Azure Pipelines"
+    },
+    {
+      "task": "design-and-implement-processes-and-communications/design-traceability-and-flow-of-work/@foundations",
+      "target": "/azure/devops/user-guide/what-is-azure-devops",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Azure DevOps is, a main product of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Azure DevOps? - Azure DevOps"
+    },
+    {
+      "task": "design-and-implement-processes-and-communications/configure-collaboration-and-communication/@foundations",
+      "target": "/azure/devops/cross-service/github-integration",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how Azure DevOps works together with GitHub, which this group sets up.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "GitHub integration overview - Azure DevOps"
     }
   ],
   "excludedFamilies": []

@@ -2,10 +2,10 @@
 title: AB-330 Study Guide Course
 description: "Follow a structured AB-330 course organized by study guide task, with Microsoft Learn training and documentation."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AB-330 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-330?WT.mc_id=studentamb_165290). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AB-330 labs page](/certs/labs/aibusiness/ab-330/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AB-330 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-330?WT.mc_id=studentamb_165290). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Most skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AB-330 labs page](/certs/labs/aibusiness/ab-330/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [AB-330 Study Materials](/certs/aibusiness/ab-330/) page.
 :::
@@ -668,18 +668,6 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 ### Maintain inventory levels
 
-#### Fundamentals
-
-The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
-
-<Tabs>
-  <TabItem label="Documentation">
-    <CardGrid>
-      <LinkCard title="Quality and nonconformance management overview" href="https://learn.microsoft.com/dynamics365/supply-chain/inventory/quality-management-processes?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
-</Tabs>
-
 #### Configure and process consignment inventory
 
 :::note
@@ -876,6 +864,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Sample management overview" href="https://learn.microsoft.com/dynamics365/supply-chain/inventory/quality-sample-management-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Quality and nonconformance management overview" href="https://learn.microsoft.com/dynamics365/supply-chain/inventory/quality-management-processes?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1000,18 +989,22 @@ The Microsoft Learn module "Set up and work with quality control and quality man
       <LinkCard title="Set up a company to use a single price structure" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-price-structure-single?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Turn on the Unified pricing management module for your system" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-pricing-management-enable?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Sales trade agreement prices" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-sales-trade-agreement-prices?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Base price versions" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-base-price-versions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Calculate prices and discounts without creating sales orders" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-calculate-prices-without-sales-orders?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable non-attribute based rebate management deals in Unified pricing management" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-enable-standard-rebates?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage pricing rules using a generic base currency - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-generic-base-currency?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Price attributes overview" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-price-attributes-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Price component posting" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-price-component-posting?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Price groups overview" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-price-groups-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Pricing data import and export entities" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-pricing-data-entities?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Unified pricing management module overview" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-pricing-management-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Simulate prices based on sales order line attributes - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-simulate-prices-line-attributes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Vendor list prices and price adjustments" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-vendor-list-price?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (11)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Base price versions" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-base-price-versions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Calculate prices and discounts without creating sales orders" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-calculate-prices-without-sales-orders?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable non-attribute based rebate management deals in Unified pricing management" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-enable-standard-rebates?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage pricing rules using a generic base currency - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-generic-base-currency?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Price attributes overview" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-price-attributes-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Price component posting" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-price-component-posting?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Price groups overview" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-price-groups-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Pricing data import and export entities" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-pricing-data-entities?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Unified pricing management module overview" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-pricing-management-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Simulate prices based on sales order line attributes - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-simulate-prices-line-attributes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Vendor list prices and price adjustments" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-vendor-list-price?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 

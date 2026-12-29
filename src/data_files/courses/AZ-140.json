@@ -245,6 +245,36 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/azure/virtual-desktop/overview"
+              },
+              "title": "What is Azure Virtual Desktop? - Azure - Azure Virtual Desktop",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Azure Virtual Desktop is, the product of the exam.",
+              "evidence": "Azure Virtual Desktop is a desktop and app virtualization service that runs on Azure",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/azure-virtual-desktop-architecture"
+              },
+              "title": "Azure Virtual Desktop Architecture",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains the architecture of Azure Virtual Desktop, the product of the exam.",
+              "evidence": "Azure Virtual Desktop components",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/azure/virtual-desktop/terminology"
               },
               "title": "Azure Virtual Desktop terminology - Azure - Azure Virtual Desktop",
@@ -369,21 +399,6 @@
               "source": "P1",
               "why": "Teaches personal and multi-session desktop scenarios and how user identities and profiles relate to storage.",
               "evidence": "Personal and multi-session desktop scenarios",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/azure-virtual-desktop-architecture"
-              },
-              "title": "Azure Virtual Desktop Architecture",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Teaches the Azure Virtual Desktop components and pooled or personal desktops that user data storage attaches to.",
-              "evidence": "Azure Virtual Desktop components",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -1903,23 +1918,6 @@
       "groups": [
         {
           "title": "Monitor and manage Azure Virtual Desktop services",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/virtual-desktop/overview"
-              },
-              "title": "What is Azure Virtual Desktop? - Azure - Azure Virtual Desktop",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what Azure Virtual Desktop is, the introductory concept behind every task in this group.",
-              "evidence": "Azure Virtual Desktop is a desktop and app virtualization service that runs on Azure",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "monitor-and-maintain-an-azure-virtual-desktop-infrastructure/monitor-and-manage-azure-virtual-desktop-services/configure-log-collection-and-analysis-for-azure-virtual-desk",

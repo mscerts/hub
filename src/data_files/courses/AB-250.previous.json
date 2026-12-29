@@ -158,10 +158,6 @@
         "2e305d1664e8743a08993a060f0a4dea7d9141ea"
       ],
       [
-        "/training/modules/explore-microsoft-365-copilot-agents",
-        "141891bc6b752f67083944084befe777674161e9"
-      ],
-      [
         "/training/modules/explore-self-service-capabilities",
         "8d625ed063ebadc6c11caaf1ce40df451308e7f5"
       ],
@@ -176,10 +172,6 @@
       [
         "/training/modules/introduction-copilot-studio-actions",
         "c2ddda3dc7f3a9cfd03c891a32b172d7720963e8"
-      ],
-      [
-        "/training/modules/introduction-develop-ai-agents",
-        "15a19e4f9431e3364b83da2a5805030ab5c00c3e"
       ],
       [
         "/training/modules/introduction-microsoft-ai-agent-solutions",
@@ -294,6 +286,52 @@
         {
           "title": "Implement Dynamics 365 Contact Center",
           "foundations": [
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/contact-center/implement/overview-contact-center"
+              },
+              "title": "Dynamics 365 Contact Center overview",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/intro-implement-dynamics-365-contact-center",
+              "why": "Overview of Dynamics 365 Contact Center, the product of the exam.",
+              "evidence": "Discover Dynamics 365 Contact Center, a Copilot-first, cloud-based solution",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/customer-service/implement/introduction-omnichannel"
+              },
+              "title": "Introduction to Dynamics 365 Contact Center",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces Dynamics 365 Contact Center, the product of the exam.",
+              "evidence": "Introduction to Dynamics 365 Contact Center",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/explore-dynamics-365-contact-center"
+              },
+              "title": "Explore Dynamics 365 Contact Center",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Explains embedded and standalone contact center modes, the concept behind the group's embedded-mode task.",
+              "evidence": "Compare embedded and standalone contact center modes",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-09"
+              }
+            },
             {
               "target": {
                 "kind": "module",
@@ -411,21 +449,6 @@
               "evidence": "Learn about Dynamics 365 Customer Service capabilities",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-dynamics-365-contact-center"
-              },
-              "title": "Explore Dynamics 365 Contact Center",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains embedded and standalone contact center modes, the concept behind the group's embedded-mode task.",
-              "evidence": "Compare embedded and standalone contact center modes",
-              "decision": {
-                "by": "auto",
                 "at": "2026-11-09"
               }
             }
@@ -851,6 +874,22 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/contact-center/use/overview-ai-agents-copilot-features"
+              },
+              "title": "Overview of AI agents and Copilot features",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/ai-copilot-contact-center",
+              "why": "Overview of the AI agents and Copilot features of the contact center, before this group manages and rolls out agents.",
+              "evidence": "Learn about AI agents and Copilot features in Dynamics 365 Contact Center",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -2653,21 +2692,6 @@
               "source": "P3",
               "why": "Introduces workforce management, forecasting and scheduling concepts before the WFM tasks of the group.",
               "evidence": "Describe workforce management in Dynamics 365 Contact Center",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/customer-service/implement/introduction-omnichannel"
-              },
-              "title": "Introduction to Dynamics 365 Contact Center",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces Dynamics 365 Contact Center and its features, the starting concept for the group.",
-              "evidence": "Introduction to Dynamics 365 Contact Center",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-09"
@@ -4675,51 +4699,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/introduction-develop-ai-agents"
-              },
-              "title": "Introduction to developing AI agents",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces AI agent components and use cases.",
-              "evidence": "AI agent components",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-microsoft-365-copilot-agents"
-              },
-              "title": "Explore Microsoft 365 Copilot and agents",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces Microsoft 365 Copilot and agents, the concept base for the group.",
-              "evidence": "Explore Microsoft 365 Copilot and agents",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-self-service-capabilities"
-              },
-              "title": "Explore self-service capabilities in Dynamics 365",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces knowledge management and the Knowledge Management Agent that Copilot uses.",
-              "evidence": "Describe the Knowledge Management Agent",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/introduction-copilot-studio-actions"
               },
               "title": "Introduction to tools for declarative agents in Copilot Studio",
@@ -5109,53 +5088,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/dynamics365/contact-center/administer/overview-customer-intent-agent"
-              },
-              "title": "Overview of Customer Intent Agent",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains how the Customer Intent Agent works in the contact center, the intent concept behind voice agent routing.",
-              "evidence": "Learn about Customer Intent Agent and how it works",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/contact-center/implement/overview-contact-center"
-              },
-              "title": "Dynamics 365 Contact Center overview",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/intro-implement-dynamics-365-contact-center",
-              "why": "Introduces Dynamics 365 Contact Center as a whole, the product context for the voice agents.",
-              "evidence": "Discover Dynamics 365 Contact Center, a Copilot-first, cloud-based solution",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/contact-center/use/overview-ai-agents-copilot-features"
-              },
-              "title": "Overview of AI agents and Copilot features",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/ai-copilot-contact-center",
-              "why": "Introduces AI agents and Copilot features in Dynamics 365 Contact Center, the concept behind voice agents.",
-              "evidence": "Learn about AI agents and Copilot features in Dynamics 365 Contact Center",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/dynamics365/contact-center/administer/autonomous-agents-overview"
               },
               "title": "Autonomous service agents in Dynamics 365",
@@ -5390,23 +5322,6 @@
       "groups": [
         {
           "title": "Configure queues",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/customer-service/develop/unified-routing-impact-on-apis"
-              },
-              "title": "Understand how unified routing affects queue items and live work items for routed records",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains how unified routing treats queue items and live work items, a concept the queue tasks rest on; the APIs part is for developers, so confidence is low.",
-              "evidence": "Learn how unified routing affects queue items, live work items, and the corresponding APIs",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-09"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "configure-work-distribution/configure-queues/create-and-manage-queues",
@@ -5667,6 +5582,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/contact-center/administer/overview-customer-intent-agent"
+              },
+              "title": "Overview of Customer Intent Agent",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how the Customer Intent Agent finds out what a customer wants, the base of intent-based routing.",
+              "evidence": "Learn about Customer Intent Agent and how it works",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -6585,6 +6515,21 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/dynamics365/customer-service/use/overview-knowledge-management"
+              },
+              "title": "Overview of knowledge management",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what knowledge management is in Dynamics 365 Customer Service, the base for the group's tasks.",
+              "evidence": "Learn about knowledge management in Dynamics 365 Customer Service",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/dynamics365/customer-service/use/ka-process"
               },
               "title": "Understand the knowledge article creation process",
@@ -6599,17 +6544,17 @@
             },
             {
               "target": {
-                "kind": "docs",
-                "path": "/dynamics365/customer-service/use/overview-knowledge-management"
+                "kind": "module",
+                "path": "/training/modules/explore-self-service-capabilities"
               },
-              "title": "Overview of knowledge management",
+              "title": "Explore self-service capabilities in Dynamics 365",
               "class": "foundation",
-              "source": "P4",
-              "why": "Explains what knowledge management is in Dynamics 365 Customer Service, the base for the group's tasks.",
-              "evidence": "Learn about knowledge management in Dynamics 365 Customer Service",
+              "source": "P3",
+              "why": "Introduces self-service with knowledge articles and the knowledge management agent, which this group sets up.",
+              "evidence": "Describe the Knowledge Management Agent",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -6798,21 +6743,6 @@
               "evidence": "Learn how modern case analytics helps you understand support demand, review service outcomes",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/guidance/agent-templates/service-agent-templates"
-              },
-              "title": "Service Agent Templates Overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Overview of the pre-built AI agent templates, the concept behind the agents the group configures; the scope is unconfirmed.",
-              "evidence": "pre-built AI agent templates for Dynamics 365 Customer Service",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-09"
               }
             },
@@ -7794,9 +7724,21 @@
     },
     {
       "taskKey": "configure-agents-and-ai-capabilities/configure-agent-assist-capabilities-in-dynamics-365-contact/@foundations",
+      "path": "/training/modules/explore-microsoft-365-copilot-agents",
+      "reason": "A general module on Microsoft 365 Copilot and its agents, not about Dynamics 365 Contact Center.",
+      "at": "2026-12-29"
+    },
+    {
+      "taskKey": "configure-agents-and-ai-capabilities/configure-agent-assist-capabilities-in-dynamics-365-contact/@foundations",
       "path": "/training/modules/introduction-agentic-ai-business-solution-architecture",
       "reason": "Architect strategy for AI transformation, a different job role.",
       "at": "2026-11-09"
+    },
+    {
+      "taskKey": "configure-agents-and-ai-capabilities/configure-agent-assist-capabilities-in-dynamics-365-contact/@foundations",
+      "path": "/training/modules/introduction-develop-ai-agents",
+      "reason": "A general module on how AI agents are developed. The skills of the group are the Copilot features for service representatives.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "configure-agents-and-ai-capabilities/configure-agent-assist-capabilities-in-dynamics-365-contact/configure-copilot-summaries",
@@ -8697,6 +8639,12 @@
       "path": "/training/modules/customer-engagement-channels-overview",
       "reason": "A Customer Service channels overview that does not cover the engagement agent.",
       "at": "2026-11-09"
+    },
+    {
+      "taskKey": "configure-work-distribution/configure-queues/@foundations",
+      "path": "/dynamics365/customer-service/develop/unified-routing-impact-on-apis",
+      "reason": "A developer page about what unified routing does to records that code reads through the API. The skills of the group are set up without code.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "configure-work-distribution/configure-queues/@foundations",
@@ -12317,6 +12265,12 @@
       "at": "2026-11-09"
     },
     {
+      "taskKey": "implement-channels/configure-channel-features/design-the-dynamics-365-contact-center-setup",
+      "path": "/training/modules/omnichannel-power-virtual-agents",
+      "reason": "Learn moved this page to /training/modules/customer-engagement-channels-overview, which is already in the course.",
+      "at": "2026-11-14"
+    },
+    {
       "taskKey": "implement-channels/configure-channel-features/enable-consult-with-representatives-and-transfer-of-conversa",
       "path": "/training/modules/configure-advanced-channel-settings-contact-center",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -13530,6 +13484,12 @@
     },
     {
       "taskKey": "manage-analytics-for-the-dynamics-365-contact-center/configure-the-dynamics-365-contact-center-supervisor-experie/@foundations",
+      "path": "/dynamics365/guidance/agent-templates/service-agent-templates",
+      "reason": "A list of agent templates to start from in Copilot Studio, not a feature of the supervisor experience.",
+      "at": "2026-12-29"
+    },
+    {
+      "taskKey": "manage-analytics-for-the-dynamics-365-contact-center/configure-the-dynamics-365-contact-center-supervisor-experie/@foundations",
       "path": "/training/modules/describe-business-value-microsoft-power-platform",
       "reason": "The business value of Power Platform, a different product area.",
       "at": "2026-11-09"
@@ -13689,12 +13649,6 @@
       "path": "/training/modules/configure-supervisor-experience-contact-center",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-09"
-    },
-    {
-      "taskKey": "implement-channels/configure-channel-features/design-the-dynamics-365-contact-center-setup",
-      "path": "/training/modules/omnichannel-power-virtual-agents",
-      "reason": "Learn moved this page to /training/modules/customer-engagement-channels-overview, which is already in the course.",
-      "at": "2026-11-14"
     }
   ]
 }

@@ -2,11 +2,11 @@
 title: AB-100 Study Guide Course
 description: "Follow a structured AB-100 course organized by study guide task, with Microsoft Learn training and documentation for Agentic AI Business Solutions Architect."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 import CourseVersions from '@components/CourseVersions.astro';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AB-100 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-100?WT.mc_id=studentamb_165290) (January 11, 2027 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the lab page, not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AB-100 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-100?WT.mc_id=studentamb_165290) (January 11, 2027 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Most skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the lab page, not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [AB-100 Study Materials](/certs/aibusiness/ab-100/) page.
 :::
@@ -120,7 +120,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Responsible Engineering Overview - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/guide/responsible-innovation?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="AI Technology Overview - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/ai-ml/ai-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -463,31 +462,35 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
       <LinkCard title="Integrate a Copilot agent in Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/customer-service/administer/configure-bot-virtual-agent?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure context variables for agents" href="https://learn.microsoft.com/dynamics365/customer-service/administer/context-variables-for-bot?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure Azure agents to escalate and end conversations" href="https://learn.microsoft.com/dynamics365/customer-service/develop/bot-escalate-end-conversation?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use webhook to receive messages and events" href="https://learn.microsoft.com/dynamics365/contact-center/extend/api/api-conversation-webhook?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure a custom messaging channel using messaging APIs" href="https://learn.microsoft.com/dynamics365/contact-center/extend/configure-custom-messaging-channel?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Supported languages and locale codes for voice channel" href="https://learn.microsoft.com/dynamics365/customer-service/administer/voice-channel-supported-languages?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Extend Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/customer-service/develop/extend-omnichannel?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Simulator for Channel Integration Framework v. 2.0" href="https://learn.microsoft.com/dynamics365/guidance/resources/cs-set-up-cif2-simulator?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure channel providers in Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/configure-channel-provider-app-profile-manager?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure sensitive variable masking for voice agents" href="https://learn.microsoft.com/dynamics365/contact-center/administer/agent-sensitive-data-masking?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Autonomous service agents in Dynamics 365" href="https://learn.microsoft.com/dynamics365/contact-center/administer/autonomous-agents-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure agents for AI-led proactive engagement in Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-agents-for-ai-led-proactive-engagement?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use AI-generated conversations for agentic simulations in Dynamics 365 Contact Center (preview)" href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-simulation-agent?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create rollout plans to manage AI agents" href="https://learn.microsoft.com/dynamics365/contact-center/administer/create-rollout-plans?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable Agent insights dashboard and KPI goals" href="https://learn.microsoft.com/dynamics365/contact-center/administer/enable-agent-insights?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage Customer Intent Agent" href="https://learn.microsoft.com/dynamics365/contact-center/administer/manage-customer-intent-agent?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of agent hub for administrators" href="https://learn.microsoft.com/dynamics365/contact-center/administer/overview-agent-hub?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of Customer Intent Agent" href="https://learn.microsoft.com/dynamics365/contact-center/administer/overview-customer-intent-agent?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Responsible AI FAQ for AI agents" href="https://learn.microsoft.com/dynamics365/contact-center/implement/faq-rai-ai-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Responsible AI FAQ for NLU in AI agents" href="https://learn.microsoft.com/dynamics365/contact-center/implement/natural-language-ai-faq?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure connection references" href="https://learn.microsoft.com/dynamics365/customer-service/administer/admin-km-agent-connections?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure AI agent monitoring" href="https://learn.microsoft.com/dynamics365/customer-service/administer/configure-agent-feed?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Supported regions and languages for autonomous agents, Copilot features, and analytics in Customer Service and Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/customer-service/administer/cs-region-availability-service-limits?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of agents" href="https://learn.microsoft.com/dynamics365/customer-service/administer/overview-bots?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Parse event activity JSON to get agent context" href="https://learn.microsoft.com/dynamics365/customer-service/develop/parse-activity-json-to-get-bot-context?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Monitor and supervise autonomous agents" href="https://learn.microsoft.com/dynamics365/customer-service/use/supervise-ai-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Functional Testing Guide for Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/guidance/resources/contact-center-functional-testing-blueprint?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (24)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Use webhook to receive messages and events" href="https://learn.microsoft.com/dynamics365/contact-center/extend/api/api-conversation-webhook?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure a custom messaging channel using messaging APIs" href="https://learn.microsoft.com/dynamics365/contact-center/extend/configure-custom-messaging-channel?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Supported languages and locale codes for voice channel" href="https://learn.microsoft.com/dynamics365/customer-service/administer/voice-channel-supported-languages?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Extend Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/customer-service/develop/extend-omnichannel?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Simulator for Channel Integration Framework v. 2.0" href="https://learn.microsoft.com/dynamics365/guidance/resources/cs-set-up-cif2-simulator?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure channel providers in Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/configure-channel-provider-app-profile-manager?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure sensitive variable masking for voice agents" href="https://learn.microsoft.com/dynamics365/contact-center/administer/agent-sensitive-data-masking?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Autonomous service agents in Dynamics 365" href="https://learn.microsoft.com/dynamics365/contact-center/administer/autonomous-agents-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure agents for AI-led proactive engagement in Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-agents-for-ai-led-proactive-engagement?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use AI-generated conversations for agentic simulations in Dynamics 365 Contact Center (preview)" href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-simulation-agent?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create rollout plans to manage AI agents" href="https://learn.microsoft.com/dynamics365/contact-center/administer/create-rollout-plans?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable Agent insights dashboard and KPI goals" href="https://learn.microsoft.com/dynamics365/contact-center/administer/enable-agent-insights?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage Customer Intent Agent" href="https://learn.microsoft.com/dynamics365/contact-center/administer/manage-customer-intent-agent?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Overview of agent hub for administrators" href="https://learn.microsoft.com/dynamics365/contact-center/administer/overview-agent-hub?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Overview of Customer Intent Agent" href="https://learn.microsoft.com/dynamics365/contact-center/administer/overview-customer-intent-agent?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Responsible AI FAQ for AI agents" href="https://learn.microsoft.com/dynamics365/contact-center/implement/faq-rai-ai-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Responsible AI FAQ for NLU in AI agents" href="https://learn.microsoft.com/dynamics365/contact-center/implement/natural-language-ai-faq?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure connection references" href="https://learn.microsoft.com/dynamics365/customer-service/administer/admin-km-agent-connections?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure AI agent monitoring" href="https://learn.microsoft.com/dynamics365/customer-service/administer/configure-agent-feed?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Supported regions and languages for autonomous agents, Copilot features, and analytics in Customer Service and Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/customer-service/administer/cs-region-availability-service-limits?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Overview of agents" href="https://learn.microsoft.com/dynamics365/customer-service/administer/overview-bots?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Parse event activity JSON to get agent context" href="https://learn.microsoft.com/dynamics365/customer-service/develop/parse-activity-json-to-get-bot-context?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Monitor and supervise autonomous agents" href="https://learn.microsoft.com/dynamics365/customer-service/use/supervise-ai-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Functional Testing Guide for Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/guidance/resources/contact-center-functional-testing-blueprint?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -647,20 +650,24 @@ The Microsoft Learn module "Design AI agents for business solutions" also covers
       <LinkCard title="Security design principles for well-architected Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/security/principles?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Secure a development lifecycle recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/security/secure-development-lifecycle?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Power Platform Well-Architected workloads" href="https://learn.microsoft.com/power-platform/well-architected/workloads?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Protect application secrets recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/security/application-secrets?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Data classification recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/security/data-classification?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Experience Optimization tradeoffs for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/experience-optimization/tradeoffs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Operational Excellence tradeoffs for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/operational-excellence/tradeoffs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Performance planning recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/performance-efficiency/performance-planning?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Performance Efficiency tradeoffs for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/performance-efficiency/tradeoffs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Design for simplicity and efficiency recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/reliability/simplify?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Reliability tradeoffs for Power Platform workloads - Power Platform" href="https://learn.microsoft.com/power-platform/well-architected/reliability/tradeoffs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Encryption strategy recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/security/encryption?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build a segmentation strategy recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/security/segmentation?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Security testing recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/security/testing?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Workload threat analysis recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/security/threat-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Security tradeoffs for Power Platform workloads - Power Platform" href="https://learn.microsoft.com/power-platform/well-architected/security/tradeoffs?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (13)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Protect application secrets recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/security/application-secrets?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Data classification recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/security/data-classification?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Experience Optimization tradeoffs for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/experience-optimization/tradeoffs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Operational Excellence tradeoffs for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/operational-excellence/tradeoffs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Performance planning recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/performance-efficiency/performance-planning?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Performance Efficiency tradeoffs for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/performance-efficiency/tradeoffs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Design for simplicity and efficiency recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/reliability/simplify?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Reliability tradeoffs for Power Platform workloads - Power Platform" href="https://learn.microsoft.com/power-platform/well-architected/reliability/tradeoffs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Encryption strategy recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/security/encryption?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build a segmentation strategy recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/security/segmentation?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Security testing recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/security/testing?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Workload threat analysis recommendation for Power Platform workloads" href="https://learn.microsoft.com/power-platform/well-architected/security/threat-model?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Security tradeoffs for Power Platform workloads - Power Platform" href="https://learn.microsoft.com/power-platform/well-architected/security/tradeoffs?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -679,57 +686,65 @@ The Microsoft Learn module "Design AI agents for business solutions" also covers
       <LinkCard title="Create instruction-driven agents in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/create-instruction-driven-agents-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Automate workflows using agent flows in Copilot Studio" href="https://learn.microsoft.com/training/modules/automate-workflows-agent-flows-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Add structured automation to agents in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/copilot-studio-structured-automation?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Design a governance and security strategy for agents in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/design-governance-security-strategy-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build connected agent solutions in Microsoft Copilot Studio (Microsoft Copilot)" href="https://learn.microsoft.com/training/modules/build-connected-agent-solutions-github-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Connect agents to MCP servers in Microsoft Copilot Studio (Microsoft Copilot)" href="https://learn.microsoft.com/training/modules/connect-agents-mcp-servers-github-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Evaluate agents in Microsoft Copilot Studio (Microsoft Copilot)" href="https://learn.microsoft.com/training/modules/evaluate-agents-github-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Implement application lifecycle management for agents in Microsoft Copilot Studio with Power Platform" href="https://learn.microsoft.com/training/modules/implement-alm-agents-power-platform?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage usage and cost for agents in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/manage-usage-cost-agents-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Monitor and improve agents in Microsoft Copilot Studio (Microsoft Copilot)" href="https://learn.microsoft.com/training/modules/monitor-agents-github-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Secure developer AI environments with Microsoft Purview" href="https://learn.microsoft.com/training/modules/purview-ai-developer-apps?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Take action from agent conversations using topics and tools in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/take-action-agent-topics-tools-flows-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Design agent conversations using topics" href="https://learn.microsoft.com/training/modules/copilot-studio-topics?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Design integration strategies for agents in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/design-enterprise-integration-strategies-agents-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build intelligent agents in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/copilot-studio-knowledge?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Work smarter with an agent in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/create-copilot-studio-agent?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Evaluate, publish, and manage agents in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/evaluate-publish-manage-agents-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Get started with Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/power-virtual-agents-bots?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Publish and deploy agents to channels in Microsoft Copilot Studio (Microsoft Copilot)" href="https://learn.microsoft.com/training/modules/publish-deploy-agents-channels-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Take action in external systems using connector and REST API agent tools in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/take-action-external-systems-connector-rest-api-tools-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (13)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Design a governance and security strategy for agents in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/design-governance-security-strategy-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build connected agent solutions in Microsoft Copilot Studio (Microsoft Copilot)" href="https://learn.microsoft.com/training/modules/build-connected-agent-solutions-github-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Connect agents to MCP servers in Microsoft Copilot Studio (Microsoft Copilot)" href="https://learn.microsoft.com/training/modules/connect-agents-mcp-servers-github-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Evaluate agents in Microsoft Copilot Studio (Microsoft Copilot)" href="https://learn.microsoft.com/training/modules/evaluate-agents-github-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage usage and cost for agents in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/manage-usage-cost-agents-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Monitor and improve agents in Microsoft Copilot Studio (Microsoft Copilot)" href="https://learn.microsoft.com/training/modules/monitor-agents-github-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Secure developer AI environments with Microsoft Purview" href="https://learn.microsoft.com/training/modules/purview-ai-developer-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Design agent conversations using topics" href="https://learn.microsoft.com/training/modules/copilot-studio-topics?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build intelligent agents in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/copilot-studio-knowledge?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Work smarter with an agent in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/create-copilot-studio-agent?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Evaluate, publish, and manage agents in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/evaluate-publish-manage-agents-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Get started with Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/power-virtual-agents-bots?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Publish and deploy agents to channels in Microsoft Copilot Studio (Microsoft Copilot)" href="https://learn.microsoft.com/training/modules/publish-deploy-agents-channels-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Workflows overview (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure agent details and instructions (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-instructions?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Multi-agent orchestration patterns and best practices" href="https://learn.microsoft.com/microsoft-copilot-studio/guidance/multi-agent-patterns?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Resolve Agent Error Codes in Microsoft Copilot Studio - Copilot Studio" href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/authoring/error-codes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="FlowActionBadRequest Error Fix for Agents" href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/channels/agent-flow-action-bad-request?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Edit and manage your workflow in the designer (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Request information from human review in workflows (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-request-for-information?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Learn about Secure Web and AI Gateway for Microsoft Copilot Studio agents" href="https://learn.microsoft.com/entra/global-secure-access/concept-secure-web-ai-gateway-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Copilot Studio Agent inventory schema - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/admin-agent-inventory?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage Entra Agent IDs - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/admin-use-entra-agent-identities?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Environment-level telemetry with Application Insights (preview) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/advanced-environment-level-agent-telemetry?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create a test set for an agent (Microsoft Copilot) (preview) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-create?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Evaluate an agent (Microsoft Copilot) (preview) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-intro?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View evaluation results for an agent (Microsoft Copilot) (preview) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-view?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use the activity trace to debug your agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-activity-trace?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Choose a model for your agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-select-agent-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Test your agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-test-bot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of usage-based billing" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage knowledge sources in an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-edit-source?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Preview and test an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/preview-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure settings for agents powered by the Microsoft Copilot harness - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/settings-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Export and import agents using solutions" href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-solutions-import-export?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Harnesses in Copilot Studio - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Modernize employee HR support with a multi-agent solution - Power Platform" href="https://learn.microsoft.com/power-platform/architecture/reference-architectures/modernize-hr-support?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Ticket management system with Copilot Studio agents" href="https://learn.microsoft.com/power-platform/architecture/solution-ideas/agent-ticket-and-refund?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Travel concierge using generative AI with Copilot Studio" href="https://learn.microsoft.com/power-platform/architecture/solution-ideas/agent-travel-customer?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Resolve responsible AI content filter errors" href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/generative-answers/agent-response-filtered-by-responsible-ai?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Publish agent fails due to Bing sources" href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/knowledge/agent-publish-fails-bing-sources?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot expression and reference errors in Copilot Studio agent publishing" href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/lifecycle-management/agent-publish-missing-dependencies?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (26)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Resolve Agent Error Codes in Microsoft Copilot Studio - Copilot Studio" href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/authoring/error-codes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="FlowActionBadRequest Error Fix for Agents" href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/channels/agent-flow-action-bad-request?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Edit and manage your workflow in the designer (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Request information from human review in workflows (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-request-for-information?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Learn about Secure Web and AI Gateway for Microsoft Copilot Studio agents" href="https://learn.microsoft.com/entra/global-secure-access/concept-secure-web-ai-gateway-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Copilot Studio Agent inventory schema - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/admin-agent-inventory?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage Entra Agent IDs - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/admin-use-entra-agent-identities?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Environment-level telemetry with Application Insights (preview) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/advanced-environment-level-agent-telemetry?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create a test set for an agent (Microsoft Copilot) (preview) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-create?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Evaluate an agent (Microsoft Copilot) (preview) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-intro?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View evaluation results for an agent (Microsoft Copilot) (preview) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-view?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use the activity trace to debug your agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-activity-trace?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Choose a model for your agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-select-agent-model?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Test your agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-test-bot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Overview of usage-based billing" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage knowledge sources in an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-edit-source?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Preview and test an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/preview-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure settings for agents powered by the Microsoft Copilot harness - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/settings-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Export and import agents using solutions" href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-solutions-import-export?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Harnesses in Copilot Studio - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Modernize employee HR support with a multi-agent solution - Power Platform" href="https://learn.microsoft.com/power-platform/architecture/reference-architectures/modernize-hr-support?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Ticket management system with Copilot Studio agents" href="https://learn.microsoft.com/power-platform/architecture/solution-ideas/agent-ticket-and-refund?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Travel concierge using generative AI with Copilot Studio" href="https://learn.microsoft.com/power-platform/architecture/solution-ideas/agent-travel-customer?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Resolve responsible AI content filter errors" href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/generative-answers/agent-response-filtered-by-responsible-ai?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Publish agent fails due to Bing sources" href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/knowledge/agent-publish-fails-bing-sources?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot expression and reference errors in Copilot Studio agent publishing" href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/lifecycle-management/agent-publish-missing-dependencies?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -783,30 +798,34 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
     <CardGrid>
       <LinkCard title="Import custom models into Microsoft Foundry with Fireworks - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/how-to/fireworks/import-custom-models?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Bring Your Own Model to Foundry Agent Service - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build, train, and deploy a custom text classification model" href="https://learn.microsoft.com/azure/ai-services/language-service/custom-text-classification/how-to/build-train-deploy-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Custom AML Skill in Skillsets" href="https://learn.microsoft.com/azure/search/cognitive-search-aml-skill?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Foundry Models overview" href="https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Integrate third-party guardrails with Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/guardrails/third-party-integrations?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Provide Custom Authentication to Foundry Models Through a Gateway - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/generative-ai-gateway-custom-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Control AI model deployment with custom policies" href="https://learn.microsoft.com/azure/machine-learning/how-to-custom-policy-model-deployment?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Select Azure Platform as a Service (PaaS) Solutions for AI - Cloud Adoption Framework" href="https://learn.microsoft.com/azure/cloud-adoption-framework/ai/platform/resource-selection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Deployment overview for Microsoft Foundry Models - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/concepts/deployments-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Fireworks models on Microsoft Foundry - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/how-to/fireworks/enable-fireworks-models?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build, train, and deploy a conversational language understanding model" href="https://learn.microsoft.com/azure/ai-services/language-service/conversational-language-understanding/how-to/build-train-deploy-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build, train, and deploy an orchestration workflow model" href="https://learn.microsoft.com/azure/ai-services/language-service/orchestration-workflow/how-to/build-train-deploy-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use a Gateway in Front of Foundry Model Deployments or Instances - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/generative-ai-gateway-multiple-models?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Foundry Playgrounds" href="https://learn.microsoft.com/azure/foundry/concepts/concept-playgrounds?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Model benchmarks and leaderboards in Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/concepts/model-benchmarks?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Azure AI Gateway in your Foundry resources - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/configuration/enable-ai-api-management-gateway-portal?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Foundry Models sold by Azure - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Deploy Microsoft Foundry Models in the Foundry portal" href="https://learn.microsoft.com/azure/foundry/foundry-models/how-to/deploy-foundry-models?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Run evaluations from the Microsoft Foundry portal - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/how-to/evaluate-generative-ai-app?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="See Evaluation Results in Microsoft Foundry portal - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/how-to/evaluate-results?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Built-in policies for model deployment" href="https://learn.microsoft.com/azure/foundry/how-to/model-deployment-policy?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use connected models in cloud evaluations - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/observability/how-to/evaluate-admin-connected-models?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Provisioned throughput for Foundry Models" href="https://learn.microsoft.com/azure/foundry/openai/concepts/provisioned-throughput?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What is Microsoft Foundry?" href="https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (23)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Build, train, and deploy a custom text classification model" href="https://learn.microsoft.com/azure/ai-services/language-service/custom-text-classification/how-to/build-train-deploy-model?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Custom AML Skill in Skillsets" href="https://learn.microsoft.com/azure/search/cognitive-search-aml-skill?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Foundry Models overview" href="https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Integrate third-party guardrails with Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/guardrails/third-party-integrations?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Provide Custom Authentication to Foundry Models Through a Gateway - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/generative-ai-gateway-custom-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Control AI model deployment with custom policies" href="https://learn.microsoft.com/azure/machine-learning/how-to-custom-policy-model-deployment?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Select Azure Platform as a Service (PaaS) Solutions for AI - Cloud Adoption Framework" href="https://learn.microsoft.com/azure/cloud-adoption-framework/ai/platform/resource-selection?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Deployment overview for Microsoft Foundry Models - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/concepts/deployments-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Fireworks models on Microsoft Foundry - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/how-to/fireworks/enable-fireworks-models?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build, train, and deploy a conversational language understanding model" href="https://learn.microsoft.com/azure/ai-services/language-service/conversational-language-understanding/how-to/build-train-deploy-model?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build, train, and deploy an orchestration workflow model" href="https://learn.microsoft.com/azure/ai-services/language-service/orchestration-workflow/how-to/build-train-deploy-model?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use a Gateway in Front of Foundry Model Deployments or Instances - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/generative-ai-gateway-multiple-models?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Foundry Playgrounds" href="https://learn.microsoft.com/azure/foundry/concepts/concept-playgrounds?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Model benchmarks and leaderboards in Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/concepts/model-benchmarks?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Azure AI Gateway in your Foundry resources - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/configuration/enable-ai-api-management-gateway-portal?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Foundry Models sold by Azure - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Deploy Microsoft Foundry Models in the Foundry portal" href="https://learn.microsoft.com/azure/foundry/foundry-models/how-to/deploy-foundry-models?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Run evaluations from the Microsoft Foundry portal - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/how-to/evaluate-generative-ai-app?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="See Evaluation Results in Microsoft Foundry portal - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/how-to/evaluate-results?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Built-in policies for model deployment" href="https://learn.microsoft.com/azure/foundry/how-to/model-deployment-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use connected models in cloud evaluations - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/observability/how-to/evaluate-admin-connected-models?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Provisioned throughput for Foundry Models" href="https://learn.microsoft.com/azure/foundry/openai/concepts/provisioned-throughput?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="What is Microsoft Foundry?" href="https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -845,141 +864,145 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
       <LinkCard title="Declarative agents for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/overview-declarative-agent?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Extend Microsoft 365 Copilot with Plugins" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What Is a Microsoft 365 Copilot Plugin?" href="https://learn.microsoft.com/plugins/overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Publish agents to Microsoft Copilot and Microsoft Teams - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/how-to/publish-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft 365 Copilot Agent usage report - Microsoft 365 admin center" href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft 365 Copilot Agents usage report - Microsoft 365 admin center" href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understand agent details in Microsoft 365 admin center" href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-details?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Agent Requests in Microsoft 365 Admin Center" href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Agent settings in Microsoft 365 admin center" href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Submit AI agents extended with Microsoft Agent 365 to Microsoft Marketplace using Partner Center" href="https://learn.microsoft.com/microsoft-agent-365/developer/submit-agent-partner-center?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage federated connector availability - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understand Agents in Microsoft Copilot" href="https://learn.microsoft.com/copilot/manage/copilot-agent-store?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Copilot controls for management" href="https://learn.microsoft.com/copilot/implement/copilot-controls-management?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Copilot controls overview" href="https://learn.microsoft.com/copilot/implement/copilot-controls-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Craft agent instructions for the Employee Self-Service declarative agent" href="https://learn.microsoft.com/copilot/employee-self-service/declarative-agent-instructions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure knowledge sources for the Employee Self-Service declarative agent" href="https://learn.microsoft.com/copilot/employee-self-service/declarative-agent-knowledge-sources?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to Employee Self-Service Declarative Agents" href="https://learn.microsoft.com/copilot/employee-self-service/declarative-agent-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Design guidance and best practices" href="https://learn.microsoft.com/copilot/employee-self-service/design-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to Employee Self-Service Custom Engine Agent" href="https://learn.microsoft.com/copilot/employee-self-service/overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Allow inline editing of Adaptive Card responses in agents for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/adaptive-card-edits?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Monitor agents in Agent Builder" href="https://learn.microsoft.com/plugins/agent-builder-monitor-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Privacy statement and terms of use for agents in Agent Builder" href="https://learn.microsoft.com/plugins/agent-builder-publication-privacy-terms-of-use?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Agent Builder regional availability and language support" href="https://learn.microsoft.com/plugins/agent-builder-regional-availability?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Share and manage agents built in Agent Builder" href="https://learn.microsoft.com/plugins/agent-builder-share-manage-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Submit agents from Agent Builder to your org catalog" href="https://learn.microsoft.com/plugins/agent-builder-submit-to-org-catalog?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Design icons for agent acquisition and management" href="https://learn.microsoft.com/plugins/agent-icon-management?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Agent Builder templates" href="https://learn.microsoft.com/plugins/agent-templates-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build API plugins as declarative agent actions using TypeSpec for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/build-api-plugins-typespec?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create declarative agents by using Microsoft 365 Agents Toolkit and JSON" href="https://learn.microsoft.com/plugins/build-declarative-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add capabilities and custom actions to a declarative agent created with Microsoft 365 Agents Toolkit" href="https://learn.microsoft.com/plugins/build-declarative-agents-add-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add skills to a declarative agent created with Microsoft 365 Agents Toolkit" href="https://learn.microsoft.com/plugins/build-declarative-agents-add-custom-skills?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add knowledge sources to a declarative agent created with Microsoft 365 Agents Toolkit" href="https://learn.microsoft.com/plugins/build-declarative-agents-add-knowledge?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add instructions and conversation starters to a declarative agent created with Microsoft 365 Agents Toolkit" href="https://learn.microsoft.com/plugins/build-declarative-agents-customize-behavior?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create declarative agents by using Microsoft 365 Agents Toolkit and TypeSpec for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/build-declarative-agents-typespec?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build a plugin for a declarative agent from an MCP server" href="https://learn.microsoft.com/plugins/build-mcp-plugins?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build a Declarative Agent" href="https://learn.microsoft.com/plugins/build-reuse-declarative-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Code Interpreter Capability for Declarative Agents for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/code-interpreter?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Code Interpreter Security Architecture in Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/code-interpreter-security?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Copy an agent from Agent Builder to Copilot Studio" href="https://learn.microsoft.com/plugins/copy-agent-to-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create and Deploy a Custom Engine Agent with Microsoft 365 Agents SDK" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/create-deploy-agents-sdk?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Asynchronous and Proactive Messaging in Custom Engine Agents for Microsoft 365" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/custom-engine-agent-asynchronous-flow?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Test and debug agents in Microsoft 365 Copilot using Developer Mode" href="https://learn.microsoft.com/plugins/debugging-agents-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Test and debug agents in Microsoft 365 Agents Toolkit by using developer mode" href="https://learn.microsoft.com/plugins/debugging-agents-vscode?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Connect to other agents from a declarative agent" href="https://learn.microsoft.com/plugins/declarative-agent-connected-agent?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Interact with documents in Microsoft 365 apps with a declarative agent" href="https://learn.microsoft.com/plugins/declarative-agent-document-interaction?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable feedback for your declarative agents for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/declarative-agent-enable-feedback?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Declarative agent schema 1.9 for Microsoft 365 Copilot" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage environments and versions for declarative agents with Microsoft 365 Agents Toolkit" href="https://learn.microsoft.com/plugins/declarative-agents-multi-environment?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Design evaluation prompts for Copilot agent evaluation" href="https://learn.microsoft.com/plugins/evaluation-design-prompts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Evaluate multi-turn conversations for Copilot agents" href="https://learn.microsoft.com/plugins/evaluation-multi-turn?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Agent evaluation overview" href="https://learn.microsoft.com/plugins/evaluation-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Derive quality signals for Copilot agent evaluation" href="https://learn.microsoft.com/plugins/evaluation-quality-signals?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Organize test categories and iterate on Copilot agent evaluation" href="https://learn.microsoft.com/plugins/evaluation-test-categories?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Dataset schema and test design for agent evaluations" href="https://learn.microsoft.com/plugins/evaluations-cli-create-tests?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Image Generator Capability for Declarative Agents for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/image-generator?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft 365 Insights Agent overview" href="https://learn.microsoft.com/plugins/insights-agent-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Test your plugin components together" href="https://learn.microsoft.com/plugins/integrate-test-plugin-components?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Localize Agents for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/localize-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Govern access, tools, and connections for plugins and agents" href="https://learn.microsoft.com/plugins/manage?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create effective OpenAPI descriptions for extending Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/openapi-document-guidance?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="MCP and API plugins for declarative agents" href="https://learn.microsoft.com/plugins/overview-plugins?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="TypeSpec for Microsoft 365 Copilot overview" href="https://learn.microsoft.com/plugins/overview-typespec?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure authentication for MCP and API plugins in agents in Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/plugin-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure API key authentication" href="https://learn.microsoft.com/plugins/plugin-authentication-api-key?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure dynamic client registration" href="https://learn.microsoft.com/plugins/plugin-authentication-dynamic-client-registration?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Microsoft Entra SSO authentication" href="https://learn.microsoft.com/plugins/plugin-authentication-entra-sso?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure anonymous authentication" href="https://learn.microsoft.com/plugins/plugin-authentication-none?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure OAuth 2.0 authentication" href="https://learn.microsoft.com/plugins/plugin-authentication-oauth?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot MCP and API plugin authentication" href="https://learn.microsoft.com/plugins/plugin-authentication-troubleshooting?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Show citations with response semantics in Copilot MCP connectors and agents" href="https://learn.microsoft.com/plugins/plugin-citations?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Dynamic tool discovery for MCP plugins in Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="MCP apps in Microsoft 365 Copilot - Build interactive UI widgets" href="https://learn.microsoft.com/plugins/plugin-mcp-apps?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="User experience guidelines for MCP apps in declarative agents for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/plugin-mcp-apps-ui-guidelines?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Responsible AI Validation Checks for Declarative Agents" href="https://learn.microsoft.com/plugins/responsible-ai-validation?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build custom engine agents with Teams SDK" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/teams-ai-library?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Transparency FAQ for declarative agents in Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/transparency-faq-declarative-agent?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Declarative agent capabilities using TypeSpec for Microsoft 365 Copilot" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/typespec-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Built-in decorators for TypeSpec for Microsoft 365 Copilot" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/typespec-decorators?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="TypeSpec agent scenarios for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/typespec-scenarios?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="User Experience for Custom Engine Agents in Microsoft 365 Copilot" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/ux-custom-engine-agent?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Work IQ overview" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Work IQ MCP overview" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Design line-of-business MCP apps for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/plugin-mcp-apps-lob-design-principles?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Monitor the health of apps in Microsoft Copilot Managed Runtime" href="https://learn.microsoft.com/copilot/managed-runtime/admin/apps/visibility-monitoring?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Data protection and auditing for Microsoft Copilot" href="https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Microsoft Copilot settings in the Microsoft 365 admin center" href="https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Administer Microsoft 365 Copilot plugins" href="https://learn.microsoft.com/plugins/administrator-guide?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Adaptive Card response templates for API plugins for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/api-plugin-adaptive-cards?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build API plugins from an existing API for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/build-api-plugins-existing-api?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build API plugins with a new API for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/build-api-plugins-new-api?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build or Reuse Connectors for a Microsoft 365 Copilot Plugin" href="https://learn.microsoft.com/plugins/build-reuse-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build or Reuse MCP Servers for a Microsoft 365 Copilot Plugin" href="https://learn.microsoft.com/plugins/build-reuse-mcp-servers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build or Reuse Capabilities for Your Microsoft 365 Copilot Plugin" href="https://learn.microsoft.com/plugins/build-reuse-plugin?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build or Reuse Skills for a Microsoft 365 Copilot Plugin" href="https://learn.microsoft.com/plugins/build-reuse-skills?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Remote MCP Servers for Microsoft 365 Copilot Plugins" href="https://learn.microsoft.com/plugins/configure-plugin-mcp-servers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Security and authentication for Microsoft 365 Copilot APIs" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/copilot-apis-security-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan Licensing and Cost for Microsoft 365 Copilot Extensibility" href="https://learn.microsoft.com/plugins/cost-considerations?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan Data, Privacy, and Security for Microsoft 365 Copilot Extensibility" href="https://learn.microsoft.com/plugins/data-privacy-security?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Make plugins and agents available" href="https://learn.microsoft.com/plugins/deploy-plugin?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft 365 Copilot Extensibility FAQ" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/faq?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Make plugins and agents available and govern access" href="https://learn.microsoft.com/plugins/govern-plugins?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Monitor, update, and retire your plugin or agent" href="https://learn.microsoft.com/plugins/improve-plugin?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Known Issues in Microsoft 365 Copilot Extensibility" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Monitor your Microsoft 365 Copilot plugin" href="https://learn.microsoft.com/plugins/monitor-plugin?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build message extensions for Microsoft 365 Copilot" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-message-extension-bot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Package your plugin for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/package-plugin?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan your plugin" href="https://learn.microsoft.com/plugins/planning-guide?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Confirmation prompts for MCP and API plugins for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/plugin-confirmation-prompts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot MCP apps in Microsoft 365 Copilot - Common issues and fixes" href="https://learn.microsoft.com/plugins/plugin-mcp-apps-troubleshooting?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Copilot connectors as plugin capabilities" href="https://learn.microsoft.com/plugins/plugin-type-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="MCP servers as plugin capabilities" href="https://learn.microsoft.com/plugins/plugin-type-mcp-servers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Skills as plugin capabilities" href="https://learn.microsoft.com/plugins/plugin-type-skills?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set Up Your Development Environment for a Microsoft 365 Copilot Plugin" href="https://learn.microsoft.com/plugins/prerequisites?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Choose how to publish and distribute your plugin" href="https://learn.microsoft.com/plugins/publish?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Publish your plugin or agent to your organization" href="https://learn.microsoft.com/plugins/publish-plugin-organization?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Publish your Microsoft 365 Copilot plugin to Microsoft Marketplace" href="https://learn.microsoft.com/plugins/publish-plugin-publicly?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Retire your Microsoft 365 Copilot plugin" href="https://learn.microsoft.com/plugins/retire-plugin?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Authentication support in TypeSpec for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/typespec-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Test and validate your plugin for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/validate-plugin?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Work IQ API" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable your tenant for Work IQ" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Work IQ MCP entity model" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/entity-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Policy governance for Work IQ MCP" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use the retrieve tool in Work IQ MCP" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/retrieve?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Work IQ API permissions reference" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SharePoint Tools for Work IQ" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Data, Privacy, and Security for Microsoft Copilot" href="https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Secure & Governed Data Foundation for Microsoft Copilot - Foundational Deployment Guidance" href="https://learn.microsoft.com/copilot/plan/secure-govern-copilot-foundational-deployment-guidance?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Security for Microsoft Copilot" href="https://learn.microsoft.com/copilot/plan/security-microsoft-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Grant delegated permissions to an agent identity" href="https://learn.microsoft.com/entra/agent-id/grant-agent-access-microsoft-365?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use Agent Map in the Microsoft 365 admin center" href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-map?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft 365 Agents SDK documentation" href="https://learn.microsoft.com/microsoft-365/agents-sdk?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="AgentApplication in Microsoft 365 Agents SDK" href="https://learn.microsoft.com/microsoft-365/agents-sdk/agent-application?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What is the Microsoft 365 Agents SDK" href="https://learn.microsoft.com/microsoft-365/agents-sdk/agents-sdk-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create .NET agents in Visual Studio using the Microsoft 365 Agents Toolkit" href="https://learn.microsoft.com/microsoft-365/agents-sdk/create-new-toolkit-project-vs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create JavaScript agents in Visual Studio Code with the Microsoft 365 Agents Toolkit" href="https://learn.microsoft.com/microsoft-365/agents-sdk/create-new-toolkit-project-vsc?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Test your agent locally in Microsoft 365 Agents Playground" href="https://learn.microsoft.com/microsoft-365/agents-sdk/test-with-toolkit-project?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (134)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Publish agents to Microsoft Copilot and Microsoft Teams - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/how-to/publish-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft 365 Copilot Agent usage report - Microsoft 365 admin center" href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft 365 Copilot Agents usage report - Microsoft 365 admin center" href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Understand agent details in Microsoft 365 admin center" href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-details?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Agent Requests in Microsoft 365 Admin Center" href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Agent settings in Microsoft 365 admin center" href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Submit AI agents extended with Microsoft Agent 365 to Microsoft Marketplace using Partner Center" href="https://learn.microsoft.com/microsoft-agent-365/developer/submit-agent-partner-center?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage federated connector availability - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Understand Agents in Microsoft Copilot" href="https://learn.microsoft.com/copilot/manage/copilot-agent-store?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Copilot controls for management" href="https://learn.microsoft.com/copilot/implement/copilot-controls-management?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Copilot controls overview" href="https://learn.microsoft.com/copilot/implement/copilot-controls-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Craft agent instructions for the Employee Self-Service declarative agent" href="https://learn.microsoft.com/copilot/employee-self-service/declarative-agent-instructions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure knowledge sources for the Employee Self-Service declarative agent" href="https://learn.microsoft.com/copilot/employee-self-service/declarative-agent-knowledge-sources?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Introduction to Employee Self-Service Declarative Agents" href="https://learn.microsoft.com/copilot/employee-self-service/declarative-agent-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Design guidance and best practices" href="https://learn.microsoft.com/copilot/employee-self-service/design-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Introduction to Employee Self-Service Custom Engine Agent" href="https://learn.microsoft.com/copilot/employee-self-service/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Allow inline editing of Adaptive Card responses in agents for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/adaptive-card-edits?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Monitor agents in Agent Builder" href="https://learn.microsoft.com/plugins/agent-builder-monitor-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Privacy statement and terms of use for agents in Agent Builder" href="https://learn.microsoft.com/plugins/agent-builder-publication-privacy-terms-of-use?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Agent Builder regional availability and language support" href="https://learn.microsoft.com/plugins/agent-builder-regional-availability?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Share and manage agents built in Agent Builder" href="https://learn.microsoft.com/plugins/agent-builder-share-manage-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Submit agents from Agent Builder to your org catalog" href="https://learn.microsoft.com/plugins/agent-builder-submit-to-org-catalog?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Design icons for agent acquisition and management" href="https://learn.microsoft.com/plugins/agent-icon-management?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Agent Builder templates" href="https://learn.microsoft.com/plugins/agent-templates-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build API plugins as declarative agent actions using TypeSpec for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/build-api-plugins-typespec?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create declarative agents by using Microsoft 365 Agents Toolkit and JSON" href="https://learn.microsoft.com/plugins/build-declarative-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add capabilities and custom actions to a declarative agent created with Microsoft 365 Agents Toolkit" href="https://learn.microsoft.com/plugins/build-declarative-agents-add-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add skills to a declarative agent created with Microsoft 365 Agents Toolkit" href="https://learn.microsoft.com/plugins/build-declarative-agents-add-custom-skills?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add knowledge sources to a declarative agent created with Microsoft 365 Agents Toolkit" href="https://learn.microsoft.com/plugins/build-declarative-agents-add-knowledge?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add instructions and conversation starters to a declarative agent created with Microsoft 365 Agents Toolkit" href="https://learn.microsoft.com/plugins/build-declarative-agents-customize-behavior?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create declarative agents by using Microsoft 365 Agents Toolkit and TypeSpec for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/build-declarative-agents-typespec?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build a plugin for a declarative agent from an MCP server" href="https://learn.microsoft.com/plugins/build-mcp-plugins?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build a Declarative Agent" href="https://learn.microsoft.com/plugins/build-reuse-declarative-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Code Interpreter Capability for Declarative Agents for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/code-interpreter?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Code Interpreter Security Architecture in Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/code-interpreter-security?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Copy an agent from Agent Builder to Copilot Studio" href="https://learn.microsoft.com/plugins/copy-agent-to-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create and Deploy a Custom Engine Agent with Microsoft 365 Agents SDK" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/create-deploy-agents-sdk?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Asynchronous and Proactive Messaging in Custom Engine Agents for Microsoft 365" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/custom-engine-agent-asynchronous-flow?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Test and debug agents in Microsoft 365 Copilot using Developer Mode" href="https://learn.microsoft.com/plugins/debugging-agents-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Test and debug agents in Microsoft 365 Agents Toolkit by using developer mode" href="https://learn.microsoft.com/plugins/debugging-agents-vscode?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Connect to other agents from a declarative agent" href="https://learn.microsoft.com/plugins/declarative-agent-connected-agent?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Interact with documents in Microsoft 365 apps with a declarative agent" href="https://learn.microsoft.com/plugins/declarative-agent-document-interaction?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable feedback for your declarative agents for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/declarative-agent-enable-feedback?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Declarative agent schema 1.9 for Microsoft 365 Copilot" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage environments and versions for declarative agents with Microsoft 365 Agents Toolkit" href="https://learn.microsoft.com/plugins/declarative-agents-multi-environment?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Design evaluation prompts for Copilot agent evaluation" href="https://learn.microsoft.com/plugins/evaluation-design-prompts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Evaluate multi-turn conversations for Copilot agents" href="https://learn.microsoft.com/plugins/evaluation-multi-turn?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Agent evaluation overview" href="https://learn.microsoft.com/plugins/evaluation-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Derive quality signals for Copilot agent evaluation" href="https://learn.microsoft.com/plugins/evaluation-quality-signals?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Organize test categories and iterate on Copilot agent evaluation" href="https://learn.microsoft.com/plugins/evaluation-test-categories?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Dataset schema and test design for agent evaluations" href="https://learn.microsoft.com/plugins/evaluations-cli-create-tests?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Image Generator Capability for Declarative Agents for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/image-generator?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft 365 Insights Agent overview" href="https://learn.microsoft.com/plugins/insights-agent-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Test your plugin components together" href="https://learn.microsoft.com/plugins/integrate-test-plugin-components?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Localize Agents for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/localize-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Govern access, tools, and connections for plugins and agents" href="https://learn.microsoft.com/plugins/manage?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create effective OpenAPI descriptions for extending Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/openapi-document-guidance?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="MCP and API plugins for declarative agents" href="https://learn.microsoft.com/plugins/overview-plugins?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="TypeSpec for Microsoft 365 Copilot overview" href="https://learn.microsoft.com/plugins/overview-typespec?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure authentication for MCP and API plugins in agents in Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/plugin-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure API key authentication" href="https://learn.microsoft.com/plugins/plugin-authentication-api-key?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure dynamic client registration" href="https://learn.microsoft.com/plugins/plugin-authentication-dynamic-client-registration?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Microsoft Entra SSO authentication" href="https://learn.microsoft.com/plugins/plugin-authentication-entra-sso?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure anonymous authentication" href="https://learn.microsoft.com/plugins/plugin-authentication-none?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure OAuth 2.0 authentication" href="https://learn.microsoft.com/plugins/plugin-authentication-oauth?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot MCP and API plugin authentication" href="https://learn.microsoft.com/plugins/plugin-authentication-troubleshooting?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Show citations with response semantics in Copilot MCP connectors and agents" href="https://learn.microsoft.com/plugins/plugin-citations?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Dynamic tool discovery for MCP plugins in Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="MCP apps in Microsoft 365 Copilot - Build interactive UI widgets" href="https://learn.microsoft.com/plugins/plugin-mcp-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="User experience guidelines for MCP apps in declarative agents for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/plugin-mcp-apps-ui-guidelines?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Responsible AI Validation Checks for Declarative Agents" href="https://learn.microsoft.com/plugins/responsible-ai-validation?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build custom engine agents with Teams SDK" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/teams-ai-library?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Transparency FAQ for declarative agents in Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/transparency-faq-declarative-agent?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Declarative agent capabilities using TypeSpec for Microsoft 365 Copilot" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/typespec-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Built-in decorators for TypeSpec for Microsoft 365 Copilot" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/typespec-decorators?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="TypeSpec agent scenarios for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/typespec-scenarios?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="User Experience for Custom Engine Agents in Microsoft 365 Copilot" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/ux-custom-engine-agent?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Work IQ overview" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Work IQ MCP overview" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Design line-of-business MCP apps for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/plugin-mcp-apps-lob-design-principles?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Monitor the health of apps in Microsoft Copilot Managed Runtime" href="https://learn.microsoft.com/copilot/managed-runtime/admin/apps/visibility-monitoring?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Data protection and auditing for Microsoft Copilot" href="https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Microsoft Copilot settings in the Microsoft 365 admin center" href="https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Administer Microsoft 365 Copilot plugins" href="https://learn.microsoft.com/plugins/administrator-guide?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Adaptive Card response templates for API plugins for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/api-plugin-adaptive-cards?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build API plugins from an existing API for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/build-api-plugins-existing-api?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build API plugins with a new API for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/build-api-plugins-new-api?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build or Reuse Connectors for a Microsoft 365 Copilot Plugin" href="https://learn.microsoft.com/plugins/build-reuse-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build or Reuse MCP Servers for a Microsoft 365 Copilot Plugin" href="https://learn.microsoft.com/plugins/build-reuse-mcp-servers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build or Reuse Capabilities for Your Microsoft 365 Copilot Plugin" href="https://learn.microsoft.com/plugins/build-reuse-plugin?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build or Reuse Skills for a Microsoft 365 Copilot Plugin" href="https://learn.microsoft.com/plugins/build-reuse-skills?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Remote MCP Servers for Microsoft 365 Copilot Plugins" href="https://learn.microsoft.com/plugins/configure-plugin-mcp-servers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Security and authentication for Microsoft 365 Copilot APIs" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/copilot-apis-security-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Plan Licensing and Cost for Microsoft 365 Copilot Extensibility" href="https://learn.microsoft.com/plugins/cost-considerations?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Plan Data, Privacy, and Security for Microsoft 365 Copilot Extensibility" href="https://learn.microsoft.com/plugins/data-privacy-security?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Make plugins and agents available" href="https://learn.microsoft.com/plugins/deploy-plugin?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft 365 Copilot Extensibility FAQ" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/faq?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Make plugins and agents available and govern access" href="https://learn.microsoft.com/plugins/govern-plugins?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Monitor, update, and retire your plugin or agent" href="https://learn.microsoft.com/plugins/improve-plugin?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Known Issues in Microsoft 365 Copilot Extensibility" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Monitor your Microsoft 365 Copilot plugin" href="https://learn.microsoft.com/plugins/monitor-plugin?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build message extensions for Microsoft 365 Copilot" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-message-extension-bot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Package your plugin for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/package-plugin?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Plan your plugin" href="https://learn.microsoft.com/plugins/planning-guide?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Confirmation prompts for MCP and API plugins for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/plugin-confirmation-prompts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot MCP apps in Microsoft 365 Copilot - Common issues and fixes" href="https://learn.microsoft.com/plugins/plugin-mcp-apps-troubleshooting?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Copilot connectors as plugin capabilities" href="https://learn.microsoft.com/plugins/plugin-type-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="MCP servers as plugin capabilities" href="https://learn.microsoft.com/plugins/plugin-type-mcp-servers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Skills as plugin capabilities" href="https://learn.microsoft.com/plugins/plugin-type-skills?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Set Up Your Development Environment for a Microsoft 365 Copilot Plugin" href="https://learn.microsoft.com/plugins/prerequisites?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Choose how to publish and distribute your plugin" href="https://learn.microsoft.com/plugins/publish?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Publish your plugin or agent to your organization" href="https://learn.microsoft.com/plugins/publish-plugin-organization?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Publish your Microsoft 365 Copilot plugin to Microsoft Marketplace" href="https://learn.microsoft.com/plugins/publish-plugin-publicly?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Retire your Microsoft 365 Copilot plugin" href="https://learn.microsoft.com/plugins/retire-plugin?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Authentication support in TypeSpec for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/typespec-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Test and validate your plugin for Microsoft 365 Copilot" href="https://learn.microsoft.com/plugins/validate-plugin?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Work IQ API" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable your tenant for Work IQ" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Work IQ MCP entity model" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/entity-model?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Policy governance for Work IQ MCP" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use the retrieve tool in Work IQ MCP" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/retrieve?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Work IQ API permissions reference" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SharePoint Tools for Work IQ" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Data, Privacy, and Security for Microsoft Copilot" href="https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Secure & Governed Data Foundation for Microsoft Copilot - Foundational Deployment Guidance" href="https://learn.microsoft.com/copilot/plan/secure-govern-copilot-foundational-deployment-guidance?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Security for Microsoft Copilot" href="https://learn.microsoft.com/copilot/plan/security-microsoft-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Grant delegated permissions to an agent identity" href="https://learn.microsoft.com/entra/agent-id/grant-agent-access-microsoft-365?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use Agent Map in the Microsoft 365 admin center" href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-map?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft 365 Agents SDK documentation" href="https://learn.microsoft.com/microsoft-365/agents-sdk?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="AgentApplication in Microsoft 365 Agents SDK" href="https://learn.microsoft.com/microsoft-365/agents-sdk/agent-application?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="What is the Microsoft 365 Agents SDK" href="https://learn.microsoft.com/microsoft-365/agents-sdk/agents-sdk-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create .NET agents in Visual Studio using the Microsoft 365 Agents Toolkit" href="https://learn.microsoft.com/microsoft-365/agents-sdk/create-new-toolkit-project-vs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create JavaScript agents in Visual Studio Code with the Microsoft 365 Agents Toolkit" href="https://learn.microsoft.com/microsoft-365/agents-sdk/create-new-toolkit-project-vsc?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Test your agent locally in Microsoft 365 Agents Playground" href="https://learn.microsoft.com/microsoft-365/agents-sdk/test-with-toolkit-project?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -1005,27 +1028,31 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
       <LinkCard title="Add other agents overview" href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-add-other-agents?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use agent tools to extend, automate, and enhance your agents" href="https://learn.microsoft.com/microsoft-copilot-studio/guidance/agent-tools?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Add a workflow as a tool to an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-agent?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use Azure Databricks data in Microsoft Copilot Studio - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/integrations/msft-power-platform/copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SAP with Microsoft AI: Overview of Copilot Studio and SAP" href="https://learn.microsoft.com/azure/sap/microsoft-ai/copilot-studio/copilot-with-sap-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create Agents in Copilot Studio that Connect to Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/create-agent-in-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Consume a data agent in Microsoft Copilot Studio (preview)" href="https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Consume a Fabric data agent as a tool in Microsoft Copilot Studio" href="https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio-tool?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Integrate with Copilot Studio" href="https://learn.microsoft.com/microsoft-365/agents-sdk/integrate-with-mcs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Connect to a Microsoft 365 Agents SDK agent - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/add-agent-microsoft-365-agents-sdk-agent?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure data policies for agents" href="https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Connect to Foundry IQ from an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/foundry-iq-connect?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add knowledge sources to an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-add-existing-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Knowledge overview for agents (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Available knowledge sources for agents (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sources-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage connected agents in an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/manage-connected-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="About agents powered by the Microsoft Copilot harness - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Publish an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/publication-publish-agent?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage and delete skills in an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/skills-manage?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage and delete tools in an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/tools-manage?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add an agent node to a workflow (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Call Microsoft Copilot Studio agents from Power Automate" href="https://learn.microsoft.com/power-automate/call-copilot-studio-agent?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot enterprise knowledge sources" href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/knowledge/enterprise-data?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (20)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Use Azure Databricks data in Microsoft Copilot Studio - Azure Databricks" href="https://learn.microsoft.com/azure/databricks/integrations/msft-power-platform/copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SAP with Microsoft AI: Overview of Copilot Studio and SAP" href="https://learn.microsoft.com/azure/sap/microsoft-ai/copilot-studio/copilot-with-sap-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create Agents in Copilot Studio that Connect to Business Central - Business Central" href="https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/create-agent-in-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Consume a data agent in Microsoft Copilot Studio (preview)" href="https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Consume a Fabric data agent as a tool in Microsoft Copilot Studio" href="https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio-tool?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Integrate with Copilot Studio" href="https://learn.microsoft.com/microsoft-365/agents-sdk/integrate-with-mcs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Connect to a Microsoft 365 Agents SDK agent - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/add-agent-microsoft-365-agents-sdk-agent?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure data policies for agents" href="https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Connect to Foundry IQ from an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/foundry-iq-connect?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add knowledge sources to an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-add-existing-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Knowledge overview for agents (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Available knowledge sources for agents (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sources-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage connected agents in an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/manage-connected-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="About agents powered by the Microsoft Copilot harness - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Publish an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/publication-publish-agent?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage and delete skills in an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/skills-manage?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage and delete tools in an agent (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/tools-manage?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add an agent node to a workflow (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Call Microsoft Copilot Studio agents from Power Automate" href="https://learn.microsoft.com/power-automate/call-copilot-studio-agent?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot enterprise knowledge sources" href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/knowledge/enterprise-data?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -1356,6 +1383,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Overview - AI security posture management" href="https://learn.microsoft.com/azure/defender-for-cloud/ai-security-posture?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Responsible Engineering Overview - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/guide/responsible-innovation?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is AI Gateway? - AI Gateway" href="https://learn.microsoft.com/azure/ai-gateway/overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of Responsible AI practices for Azure OpenAI in Foundry Models" href="https://learn.microsoft.com/azure/foundry/responsible-ai/openai/overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -1378,21 +1406,25 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Microsoft Entra security for AI overview" href="https://learn.microsoft.com/entra/agent-id/security-for-ai-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is Microsoft Entra Agent ID?" href="https://learn.microsoft.com/entra/agent-id/what-is-microsoft-entra-agent-id?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure Microsoft Entra agent identities for increased security" href="https://learn.microsoft.com/entra/fundamentals/zero-trust-ai?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Detect and investigate threats to AI agents using Microsoft Defender (Preview)" href="https://learn.microsoft.com/defender-xdr/security-for-ai/ai-agent-detection-protection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Discover AI agents and assess security posture using Microsoft Defender" href="https://learn.microsoft.com/defender-xdr/security-for-ai/ai-agent-inventory?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Protect AI agents in real time using Microsoft Defender - Microsoft Defender XDR" href="https://learn.microsoft.com/defender-xdr/security-for-ai/ai-agent-real-time-protection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understand AI agent risk in Microsoft Defender - Microsoft Defender XDR" href="https://learn.microsoft.com/defender-xdr/security-for-ai/ai-agent-risk-assessment?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Protect AI assets from emerging threats and vulnerabilities using Microsoft Defender" href="https://learn.microsoft.com/defender-xdr/security-for-ai/defender-security-for-ai?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable security for AI agents using Microsoft Defender" href="https://learn.microsoft.com/defender-xdr/security-for-ai/get-started-defender-security-for-ai?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Security FAQs about AI agents" href="https://learn.microsoft.com/dynamics365/contact-center/administer/ai-agents-security-faqs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Recreate Copilot Studio agents with Microsoft Entra Agent ID" href="https://learn.microsoft.com/entra/agent-id/migrate-copilot-studio-agents-to-agent-id?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Target agents in Microsoft Entra Conditional Access policies - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Copilot controls security and governance" href="https://learn.microsoft.com/copilot/implement/copilot-controls-security-governance?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure authentication for agents (preview)" href="https://learn.microsoft.com/power-platform/admin/security/configure-authentication-controls-for-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure channel publishing and connected agent access (preview)" href="https://learn.microsoft.com/power-platform/admin/security/configure-channel-connected-agent-publishing?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Global Secure Access for Copilot Studio agents" href="https://learn.microsoft.com/power-platform/admin/security/secure-web-ai-gateway-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Considerations for Microsoft Purview to manage Microsoft 365 Copilot and Channel Agent in Teams for security and compliance" href="https://learn.microsoft.com/purview/ai-m365-copilot-considerations?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (14)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Detect and investigate threats to AI agents using Microsoft Defender (Preview)" href="https://learn.microsoft.com/defender-xdr/security-for-ai/ai-agent-detection-protection?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Discover AI agents and assess security posture using Microsoft Defender" href="https://learn.microsoft.com/defender-xdr/security-for-ai/ai-agent-inventory?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Protect AI agents in real time using Microsoft Defender - Microsoft Defender XDR" href="https://learn.microsoft.com/defender-xdr/security-for-ai/ai-agent-real-time-protection?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Understand AI agent risk in Microsoft Defender - Microsoft Defender XDR" href="https://learn.microsoft.com/defender-xdr/security-for-ai/ai-agent-risk-assessment?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Protect AI assets from emerging threats and vulnerabilities using Microsoft Defender" href="https://learn.microsoft.com/defender-xdr/security-for-ai/defender-security-for-ai?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable security for AI agents using Microsoft Defender" href="https://learn.microsoft.com/defender-xdr/security-for-ai/get-started-defender-security-for-ai?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Security FAQs about AI agents" href="https://learn.microsoft.com/dynamics365/contact-center/administer/ai-agents-security-faqs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Recreate Copilot Studio agents with Microsoft Entra Agent ID" href="https://learn.microsoft.com/entra/agent-id/migrate-copilot-studio-agents-to-agent-id?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Target agents in Microsoft Entra Conditional Access policies - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Copilot controls security and governance" href="https://learn.microsoft.com/copilot/implement/copilot-controls-security-governance?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure authentication for agents (preview)" href="https://learn.microsoft.com/power-platform/admin/security/configure-authentication-controls-for-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure channel publishing and connected agent access (preview)" href="https://learn.microsoft.com/power-platform/admin/security/configure-channel-connected-agent-publishing?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Global Secure Access for Copilot Studio agents" href="https://learn.microsoft.com/power-platform/admin/security/secure-web-ai-gateway-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Considerations for Microsoft Purview to manage Microsoft 365 Copilot and Channel Agent in Teams for security and compliance" href="https://learn.microsoft.com/purview/ai-m365-copilot-considerations?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 

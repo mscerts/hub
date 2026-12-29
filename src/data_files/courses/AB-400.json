@@ -182,10 +182,6 @@
         "d34aa873e5b23178b8818450e486d595d0fb192d"
       ],
       [
-        "/training/modules/explore-microsoft-365-copilot-agents",
-        "141891bc6b752f67083944084befe777674161e9"
-      ],
-      [
         "/training/modules/extend-alm-git-cicd",
         "a5a317d6aa6d6787e9eafe68b9051e5fe1fe8b7a"
       ],
@@ -379,6 +375,23 @@
       "groups": [
         {
           "title": "Design the technical architecture",
+          "foundations": [
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/power-apps/maker/data-platform/data-platform-intro"
+              },
+              "title": "What is Microsoft Dataverse?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Microsoft Dataverse is, before this group chooses between its kinds of tables.",
+              "evidence": "What is Microsoft Dataverse?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            }
+          ],
           "tasks": [
             {
               "key": "build-microsoft-power-platform-solutions/design-the-technical-architecture/analyze-the-technical-architecture-to-identify-solution-comp",
@@ -737,6 +750,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/introduction-power-platform-extend"
+              },
+              "title": "Introduction to extending Power Platform",
+              "class": "foundation",
+              "source": "P4",
+              "why": "It teaches user experience and Dataverse extensibility and when to configure or code, the framing of this whole group.",
+              "evidence": "Determine when to configure or when to code",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-06"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/describe-microsoft-dataverse"
               },
               "title": "Describe Microsoft Dataverse",
@@ -774,21 +802,6 @@
               "source": "P4",
               "why": "It introduces the Dataverse extensibility model and event framework, the concepts behind Dataverse code components.",
               "evidence": "Microsoft Dataverse extensibility model",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-power-platform-extend"
-              },
-              "title": "Introduction to extending Power Platform",
-              "class": "foundation",
-              "source": "P4",
-              "why": "It teaches user experience and Dataverse extensibility and when to configure or code, the framing of this whole group.",
-              "evidence": "Determine when to configure or when to code",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-06"
@@ -1359,31 +1372,17 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/power-platform/alm/git-integration/overview"
+                "path": "/power-platform/alm/solution-concepts-alm"
               },
-              "title": "Overview of Dataverse Git integration",
+              "title": "Solution concepts with Power Platform",
               "class": "foundation",
-              "source": "P4",
-              "why": "Explains the high-level concepts of Dataverse Git integration, an ALM concept behind the group's tasks.",
-              "evidence": "focusing on high-level concepts and requirements",
+              "source": "P2",
+              "via": "/training/modules/get-started-power-platform-development",
+              "why": "Explains solutions, publishers and layers, the base of application lifecycle management.",
+              "evidence": "Learn about solutions in Power Apps, Power Automate, and Microsoft Copilot Studio",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/power-platform/alm/tools-apps-used-alm"
-              },
-              "title": "Overview of tools and apps used for ALM in Power Platform",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches the tools and apps used for ALM in Power Platform, which the group's tasks assume.",
-              "evidence": "Learn about the tools and apps used for application lifecycle management",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-06"
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -1411,6 +1410,36 @@
               "source": "P4",
               "why": "Overview of how to implement ALM with Power Platform, the group's conceptual base.",
               "evidence": "Overview of how to implement application lifecycle management (ALM) using Power Apps",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-06"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/power-platform/alm/git-integration/overview"
+              },
+              "title": "Overview of Dataverse Git integration",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the high-level concepts of Dataverse Git integration, an ALM concept behind the group's tasks.",
+              "evidence": "focusing on high-level concepts and requirements",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-06"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/power-platform/alm/tools-apps-used-alm"
+              },
+              "title": "Overview of tools and apps used for ALM in Power Platform",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Teaches the tools and apps used for ALM in Power Platform, which the group's tasks assume.",
+              "evidence": "Learn about the tools and apps used for application lifecycle management",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-06"
@@ -2206,37 +2235,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "docs",
-                "path": "/power-platform/alm/solution-concepts-alm"
-              },
-              "title": "Solution concepts with Power Platform",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/get-started-power-platform-development",
-              "why": "Explains solutions across Power Apps, Power Automate and Copilot Studio, the packaging concept behind environment variables and connection references.",
-              "evidence": "Learn about solutions in Power Apps, Power Automate, and Microsoft Copilot Studio",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/http-connectors"
-              },
-              "title": "Overview of HTTP connectors in Power Automate",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Overview of the HTTP connectors that flows and apps use to reach services, a concept behind the connection tasks.",
-              "evidence": "Overview of HTTP connectors in Power Automate",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
                 "kind": "module",
                 "path": "/training/modules/explore-copilot-studio-agent-harnesses"
               },
@@ -2245,36 +2243,6 @@
               "source": "P3",
               "why": "Explains agent harnesses and the agent lifecycle, the concepts behind the Copilot Studio agents task.",
               "evidence": "Understand agent harnesses",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-microsoft-365-copilot-agents"
-              },
-              "title": "Explore Microsoft 365 Copilot and agents",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains what agents are and how they relate to Copilot, the base for the agents task.",
-              "evidence": "What are agents?",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-microsoft-ai-agent-solutions"
-              },
-              "title": "Introduction to Microsoft AI agent solutions",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces the Microsoft AI agent ecosystem and the custom agents built on it, the base for the agents task.",
-              "evidence": "The Microsoft AI agent ecosystem",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-06"
@@ -3517,6 +3485,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "docs",
+                "path": "/azure/azure-functions/functions-overview"
+              },
+              "title": "Azure Functions Overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Azure Functions is, with which this group processes workloads.",
+              "evidence": "Azure Functions is a serverless solution that allows you to build robust apps while using less code, and with less infrastructure and lower costs.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/build-backends-azure-functions"
               },
@@ -3525,21 +3508,6 @@
               "source": "P3",
               "why": "Teaches what Azure Functions hosting, triggers and bindings, and identity configuration are, the conceptual base for the group's tasks.",
               "evidence": "Create triggers and bindings for AI integration patterns",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/azure-functions"
-              },
-              "title": "Azure Functions documentation",
-              "class": "foundation",
-              "source": "P4",
-              "why": "The Azure Functions overview explains what the service is: event-driven and scheduled serverless compute, the base for every task in this group.",
-              "evidence": "Azure Functions is a managed platform-as-a-service (PaaS) provider",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-06"
@@ -3664,6 +3632,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/http-connectors"
+              },
+              "title": "Overview of HTTP connectors in Power Automate",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Overview of the HTTP connectors of Power Automate, which the cloud flows of this group use.",
+              "evidence": "Overview of HTTP connectors in Power Automate",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/introduction-expressions"
               },
               "title": "Introduction to expressions in Power Automate",
@@ -3748,6 +3731,21 @@
         {
           "title": "Build Microsoft Foundry agents by using code that integrates with the Microsoft Power Platform",
           "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-microsoft-ai-agent-solutions"
+              },
+              "title": "Introduction to Microsoft AI agent solutions",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces the kinds of agents Microsoft offers and the custom agents that this group builds.",
+              "evidence": "The Microsoft AI agent ecosystem",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
             {
               "target": {
                 "kind": "docs",
@@ -4110,23 +4108,6 @@
         },
         {
           "title": "Implement synchronization for Dataverse data",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/power-apps/maker/data-platform/data-platform-intro"
-              },
-              "title": "What is Microsoft Dataverse?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Defines what Microsoft Dataverse is, the platform whose data the group synchronizes.",
-              "evidence": "What is Microsoft Dataverse?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-06"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "develop-integrations/implement-synchronization-for-dataverse-data/perform-data-synchronization-by-using-change-tracking",
@@ -4214,16 +4195,17 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/connectors/introduction"
+                "path": "/connectors/custom-connectors"
               },
-              "title": "What are Connectors in Workflows?",
+              "title": "Custom connectors overview",
               "class": "foundation",
-              "source": "P4",
-              "why": "Explains what connectors are, how they give workflows access to other apps and services, the concept behind custom connectors.",
-              "evidence": "What are Connectors in Workflows?",
+              "source": "P2",
+              "via": "/training/modules/build-power-platform-custom-connectors",
+              "why": "Explains what a custom connector is and when one is needed, the subject of this group.",
+              "evidence": "A custom connector is a wrapper around a REST API",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-06"
+                "at": "2026-12-29"
               }
             }
           ],
@@ -4545,6 +4527,18 @@
     },
     {
       "taskKey": "build-microsoft-power-platform-solutions/design-the-technical-architecture/determine-when-to-use-microsoft-foundry-or-microsoft-copilot",
+      "path": "/microsoft-365/copilot/extensibility/graph-actions-semantic-kernel",
+      "reason": "Out of scope: it builds Semantic Kernel plugins for Microsoft Graph actions, a different framework and product area.",
+      "at": "2026-11-06"
+    },
+    {
+      "taskKey": "build-microsoft-power-platform-solutions/design-the-technical-architecture/determine-when-to-use-microsoft-foundry-or-microsoft-copilot",
+      "path": "/microsoft-365/copilot/extensibility/work-iq",
+      "reason": "Out of scope: it describes the Work IQ workplace intelligence service for Microsoft 365 Copilot agents, a different product area.",
+      "at": "2026-11-06"
+    },
+    {
+      "taskKey": "build-microsoft-power-platform-solutions/design-the-technical-architecture/determine-when-to-use-microsoft-foundry-or-microsoft-copilot",
       "path": "/plugins/build-declarative-agents-add-custom-skills",
       "reason": "It is a how-to for adding skills to a Microsoft 365 declarative agent with the Agents Toolkit, a different product area.",
       "at": "2026-11-06"
@@ -4565,18 +4559,6 @@
       "taskKey": "build-microsoft-power-platform-solutions/design-the-technical-architecture/determine-when-to-use-microsoft-foundry-or-microsoft-copilot",
       "path": "/plugins/evaluations-cli-get-env-values",
       "reason": "Out of scope: it gets environment values for the Microsoft 365 Copilot Agent Evaluations CLI.",
-      "at": "2026-11-06"
-    },
-    {
-      "taskKey": "build-microsoft-power-platform-solutions/design-the-technical-architecture/determine-when-to-use-microsoft-foundry-or-microsoft-copilot",
-      "path": "/microsoft-365/copilot/extensibility/graph-actions-semantic-kernel",
-      "reason": "Out of scope: it builds Semantic Kernel plugins for Microsoft Graph actions, a different framework and product area.",
-      "at": "2026-11-06"
-    },
-    {
-      "taskKey": "build-microsoft-power-platform-solutions/design-the-technical-architecture/determine-when-to-use-microsoft-foundry-or-microsoft-copilot",
-      "path": "/microsoft-365/copilot/extensibility/work-iq",
-      "reason": "Out of scope: it describes the Work IQ workplace intelligence service for Microsoft 365 Copilot agents, a different product area.",
       "at": "2026-11-06"
     },
     {
@@ -4938,6 +4920,12 @@
       "path": "/azure/connectors/built-in",
       "reason": "Describes built-in connectors that run natively in Azure Logic Apps, a different connector kind and product from Power Platform custom connectors.",
       "at": "2026-11-06"
+    },
+    {
+      "taskKey": "develop-integrations/create-custom-connectors/@foundations",
+      "path": "/azure/connectors/introduction",
+      "reason": "About the connectors of Azure Logic Apps workflows. The overview of custom connectors takes its place.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "develop-integrations/create-custom-connectors/@foundations",
@@ -5661,13 +5649,19 @@
     },
     {
       "taskKey": "extend-microsoft-power-platform/build-microsoft-foundry-agents-by-using-code-that-integrates/connect-custom-agents-to-copilot-studio-agents",
-      "path": "/plugins/agents-overview",
+      "path": "/microsoft-365/copilot/extensibility/bring-agents-to-copilot",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-06"
     },
     {
       "taskKey": "extend-microsoft-power-platform/build-microsoft-foundry-agents-by-using-code-that-integrates/connect-custom-agents-to-copilot-studio-agents",
-      "path": "/microsoft-365/copilot/extensibility/bring-agents-to-copilot",
+      "path": "/microsoft-365/copilot/extensibility/teams-ai-library",
+      "reason": "Building custom engine agents with the Teams SDK targets Microsoft Teams, a different channel from this task.",
+      "at": "2026-11-06"
+    },
+    {
+      "taskKey": "extend-microsoft-power-platform/build-microsoft-foundry-agents-by-using-code-that-integrates/connect-custom-agents-to-copilot-studio-agents",
+      "path": "/plugins/agents-overview",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-06"
     },
@@ -5675,12 +5669,6 @@
       "taskKey": "extend-microsoft-power-platform/build-microsoft-foundry-agents-by-using-code-that-integrates/connect-custom-agents-to-copilot-studio-agents",
       "path": "/plugins/overview-plugins",
       "reason": "MCP and API plugins for declarative agents in Microsoft 365 Copilot; a different product path from Copilot Studio connection.",
-      "at": "2026-11-06"
-    },
-    {
-      "taskKey": "extend-microsoft-power-platform/build-microsoft-foundry-agents-by-using-code-that-integrates/connect-custom-agents-to-copilot-studio-agents",
-      "path": "/microsoft-365/copilot/extensibility/teams-ai-library",
-      "reason": "Building custom engine agents with the Teams SDK targets Microsoft Teams, a different channel from this task.",
       "at": "2026-11-06"
     },
     {
@@ -6399,6 +6387,12 @@
     },
     {
       "taskKey": "extend-microsoft-power-platform/process-workloads-by-using-microsoft-azure-functions/@foundations",
+      "path": "/azure/azure-functions",
+      "reason": "The home page of the Azure Functions documentation, a list of links. The overview of Azure Functions takes its place.",
+      "at": "2026-12-29"
+    },
+    {
+      "taskKey": "extend-microsoft-power-platform/process-workloads-by-using-microsoft-azure-functions/@foundations",
       "path": "/training/modules/apply-client-logic-model-driven-apps",
       "reason": "Client-side scripting in model-driven apps is a user-interface topic outside the server-side workloads of this group.",
       "at": "2026-11-06"
@@ -6603,6 +6597,12 @@
     },
     {
       "taskKey": "extend-the-user-experience/build-power-apps-code-apps/@foundations",
+      "path": "/training/modules/explore-microsoft-365-copilot-agents",
+      "reason": "A general module on Microsoft 365 Copilot and its agents. The course has introductions to custom agents and to Copilot Studio.",
+      "at": "2026-12-29"
+    },
+    {
+      "taskKey": "extend-the-user-experience/build-power-apps-code-apps/@foundations",
       "path": "/training/modules/harmonize-business-concepts-finance-operations-power-platform",
       "reason": "Finance and operations concepts, a different product area.",
       "at": "2026-11-06"
@@ -6729,12 +6729,6 @@
     },
     {
       "taskKey": "extend-the-user-experience/build-power-apps-code-apps/configure-code-apps-to-use-agents-built-in-copilot-studio",
-      "path": "/plugins/build-declarative-agents-add-custom-skills",
-      "reason": "Adds skills to a declarative agent, a different product.",
-      "at": "2026-11-06"
-    },
-    {
-      "taskKey": "extend-the-user-experience/build-power-apps-code-apps/configure-code-apps-to-use-agents-built-in-copilot-studio",
       "path": "/microsoft-365/copilot/extensibility/graph-actions-semantic-kernel",
       "reason": "Semantic Kernel plugins for Microsoft Graph, a developer task outside code apps.",
       "at": "2026-11-06"
@@ -6743,6 +6737,12 @@
       "taskKey": "extend-the-user-experience/build-power-apps-code-apps/configure-code-apps-to-use-agents-built-in-copilot-studio",
       "path": "/microsoft-copilot-studio/add-agent-microsoft-365-agents-sdk-agent",
       "reason": "Adds a Microsoft 365 Agents SDK agent to Copilot Studio, a preview agent-building task.",
+      "at": "2026-11-06"
+    },
+    {
+      "taskKey": "extend-the-user-experience/build-power-apps-code-apps/configure-code-apps-to-use-agents-built-in-copilot-studio",
+      "path": "/plugins/build-declarative-agents-add-custom-skills",
+      "reason": "Adds skills to a declarative agent, a different product.",
       "at": "2026-11-06"
     },
     {

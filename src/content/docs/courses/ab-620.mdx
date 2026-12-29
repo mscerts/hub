@@ -2,11 +2,11 @@
 title: AB-620 Study Guide Course
 description: "Follow a structured AB-620 course organized by study guide task, with Microsoft Learn training and documentation."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 import CourseVersions from '@components/CourseVersions.astro';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AB-620 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-620?WT.mc_id=studentamb_165290) (December 18, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AB-620 labs page](/certs/labs/aibusiness/ab-620/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AB-620 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-620?WT.mc_id=studentamb_165290) (December 18, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Most skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AB-620 labs page](/certs/labs/aibusiness/ab-620/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [AB-620 Study Materials](/certs/aibusiness/ab-620/) page.
 :::
@@ -67,14 +67,16 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Introduction to agentic AI business solutions" href="https://learn.microsoft.com/training/modules/introduction-agentic-ai-business-solution-architecture?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to tools for declarative agents in Copilot Studio" href="https://learn.microsoft.com/training/modules/introduction-copilot-studio-actions?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand features of Copilot Studio agents" href="https://learn.microsoft.com/training/modules/understand-features-copilot-studio-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Describe the business value of Microsoft Power Platform" href="https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Microsoft AI agent solutions" href="https://learn.microsoft.com/training/modules/introduction-microsoft-ai-agent-solutions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Describe the business value of Microsoft Power Platform services" href="https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform-services?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Design integration strategies for agents in Microsoft Copilot Studio (Microsoft Copilot)" href="https://learn.microsoft.com/training/modules/design-integration-strategies-agents-github-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to developing AI agents" href="https://learn.microsoft.com/training/modules/introduction-develop-ai-agents?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Skills overview for agents (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/skills-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Overview - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -179,12 +181,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
-  <TabItem label="Learning">
-    <CardGrid>
-      <LinkCard title="Describe the business value of Microsoft Power Platform" href="https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Describe the business value of Microsoft Power Platform services" href="https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform-services?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Workflows overview (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -263,6 +259,18 @@ The Microsoft Learn module "Automate agent tasks with workflows in Microsoft Cop
 
 <h3 id="current-create-and-manage-skills">Create and manage skills</h3>
 
+<h4 id="current-fundamentals-2">Fundamentals</h4>
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Skills overview for agents (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/skills-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
 <h4 id="current-create-a-new-skill"><ins class="course-ins">Create a new skill</ins> <span class="course-mark course-mark--added">New from December 18, 2026</span></h4>
 
 <Tabs>
@@ -305,14 +313,13 @@ The Microsoft Learn module "Design reusable behavior with skills in Microsoft Co
 
 <h3 id="current-configure-agent-identity-instructions-and-behavior">Configure agent identity, instructions, and behavior</h3>
 
-<h4 id="current-fundamentals-2">Fundamentals</h4>
+<h4 id="current-fundamentals-3">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Tools overview for agents" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/tools-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is Memory?" href="https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-memory?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -362,13 +369,14 @@ The Microsoft Learn module "Evaluate agents in Microsoft Copilot Studio (Microso
 
 <h3 id="current-extend-agents-by-using-tools-and-enterprise-data">Extend agents by using tools and enterprise data</h3>
 
-<h4 id="current-fundamentals-3">Fundamentals</h4>
+<h4 id="current-fundamentals-4">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Tools overview for agents" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/tools-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use agent tools to extend, automate, and enhance your agents" href="https://learn.microsoft.com/microsoft-copilot-studio/guidance/agent-tools?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Work IQ MCP overview" href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="MCP and API plugins for declarative agents" href="https://learn.microsoft.com/plugins/overview-plugins?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -489,18 +497,6 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 </Tabs>
 
 <h3 id="current-configure-multi-agent-collaboration-in-copilot-studio">Configure multi-agent collaboration in Copilot Studio</h3>
-
-<h4 id="current-fundamentals-4">Fundamentals</h4>
-
-The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
-
-<Tabs>
-  <TabItem label="Documentation">
-    <CardGrid>
-      <LinkCard title="Overview - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
-</Tabs>
 
 <h4 id="current-design-multi-agent-solutions-in-copilot-studio">Design multi-agent solutions in Copilot Studio</h4>
 
@@ -679,38 +675,42 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Create and update custom solutions for ALM in Power Platform" href="https://learn.microsoft.com/power-platform/alm/update-solutions-alm?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="ALM for admins and makers" href="https://learn.microsoft.com/power-platform/alm/admins-makers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create patches to simplify solution updates with Microsoft Dataverse - Power Platform" href="https://learn.microsoft.com/power-platform/alm/create-patches-simplify-solution-updates?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How managed solutions are merged in Power Platform" href="https://learn.microsoft.com/power-platform/alm/how-managed-solutions-merged?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View and edit managed properties in solutions" href="https://learn.microsoft.com/power-platform/alm/managed-properties-alm?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Organize your solutions in Power Platform - Power Platform" href="https://learn.microsoft.com/power-platform/alm/organize-solutions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create packages for the Package Deployer tool - Power Platform" href="https://learn.microsoft.com/power-platform/alm/package-deployer-tool?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Performance recommendations" href="https://learn.microsoft.com/power-platform/alm/performance-recommendations?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Removing dependencies overview in Microsoft Dataverse" href="https://learn.microsoft.com/power-platform/alm/removing-dependencies?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use table segmentation in solutions in Power Apps" href="https://learn.microsoft.com/power-platform/alm/segmented-solutions-alm?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Solution staging, with asynchronous import and export" href="https://learn.microsoft.com/power-platform/alm/solution-async?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Solution layers and merge behavior in Power Platform" href="https://learn.microsoft.com/power-platform/alm/solution-layers-alm?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use managed properties (Microsoft Dataverse)" href="https://learn.microsoft.com/power-platform/alm/use-managed-properties?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use a solution to customize in Power Platform" href="https://learn.microsoft.com/power-platform/alm/use-solutions-for-your-customizations?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Fix solution upgrade or uninstall problems in Copilot Studio" href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/lifecycle-management/solution-upgrade-uninstall-errors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Can't import solutions or publish changes" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/cannot-import-solutions-publish-changes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Cannot Uninstall Solution error when removing solutions" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/cannot-uninstall-solution-error-when-deleting-solution?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Failed deleting solution error due to circular dependencies between two solutions" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/circular-dependencies-between-solutions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Concurrent solution operation failures in Power Apps" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/concurrent-solution-operation-failures?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Error code 80048539 when importing solution patch" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/error-code-80048539-when-importing-solution-patch?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Error code 8004F042 occurs when import solution patch." href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/error-code-8004f042-occurs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Can't import a solution or install an application due to missing privileges" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/install-failure-priviledge-not-assigned?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Missing Dependencies During Solution Import in Power Apps - Microsoft Dataverse" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/missing-dependency-on-solution-import?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Solution cannot be deleted" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/solution-cannot-be-deleted?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Solution can't be deleted due to dependencies from other components" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/solution-cannot-be-deleted-due-to-dependencies?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="The import of solution failed error when importing solution" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/the-import-of-solution-failed-error-when-importing-solution?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="The solution file is invalid" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/the-solution-file-is-invalid?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="The solution is installed as a managed one" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/the-solution-is-installed-a-managed-one?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="This solution package cannot be imported" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/this-solution-package-cannot-be-imported?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Resources to help troubleshoot solution import errors in Dynamics 365" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/troubleshoot-solution-import-errors-in-dynamics-365?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="An active unmanaged layer is created after importing a managed solution" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/unmanaged-active-layer-created-after-solution-import?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Solution upgrade fails due to a previously pending upgrade" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/upgrade-fails-pending-upgrade?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (31)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="ALM for admins and makers" href="https://learn.microsoft.com/power-platform/alm/admins-makers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create patches to simplify solution updates with Microsoft Dataverse - Power Platform" href="https://learn.microsoft.com/power-platform/alm/create-patches-simplify-solution-updates?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How managed solutions are merged in Power Platform" href="https://learn.microsoft.com/power-platform/alm/how-managed-solutions-merged?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View and edit managed properties in solutions" href="https://learn.microsoft.com/power-platform/alm/managed-properties-alm?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Organize your solutions in Power Platform - Power Platform" href="https://learn.microsoft.com/power-platform/alm/organize-solutions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create packages for the Package Deployer tool - Power Platform" href="https://learn.microsoft.com/power-platform/alm/package-deployer-tool?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Performance recommendations" href="https://learn.microsoft.com/power-platform/alm/performance-recommendations?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Removing dependencies overview in Microsoft Dataverse" href="https://learn.microsoft.com/power-platform/alm/removing-dependencies?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use table segmentation in solutions in Power Apps" href="https://learn.microsoft.com/power-platform/alm/segmented-solutions-alm?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Solution staging, with asynchronous import and export" href="https://learn.microsoft.com/power-platform/alm/solution-async?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Solution layers and merge behavior in Power Platform" href="https://learn.microsoft.com/power-platform/alm/solution-layers-alm?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use managed properties (Microsoft Dataverse)" href="https://learn.microsoft.com/power-platform/alm/use-managed-properties?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use a solution to customize in Power Platform" href="https://learn.microsoft.com/power-platform/alm/use-solutions-for-your-customizations?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Fix solution upgrade or uninstall problems in Copilot Studio" href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/lifecycle-management/solution-upgrade-uninstall-errors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Can't import solutions or publish changes" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/cannot-import-solutions-publish-changes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Cannot Uninstall Solution error when removing solutions" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/cannot-uninstall-solution-error-when-deleting-solution?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Failed deleting solution error due to circular dependencies between two solutions" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/circular-dependencies-between-solutions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Concurrent solution operation failures in Power Apps" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/concurrent-solution-operation-failures?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Error code 80048539 when importing solution patch" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/error-code-80048539-when-importing-solution-patch?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Error code 8004F042 occurs when import solution patch." href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/error-code-8004f042-occurs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Can't import a solution or install an application due to missing privileges" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/install-failure-priviledge-not-assigned?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Missing Dependencies During Solution Import in Power Apps - Microsoft Dataverse" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/missing-dependency-on-solution-import?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Solution cannot be deleted" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/solution-cannot-be-deleted?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Solution can't be deleted due to dependencies from other components" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/solution-cannot-be-deleted-due-to-dependencies?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="The import of solution failed error when importing solution" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/the-import-of-solution-failed-error-when-importing-solution?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="The solution file is invalid" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/the-solution-file-is-invalid?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="The solution is installed as a managed one" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/the-solution-is-installed-a-managed-one?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="This solution package cannot be imported" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/this-solution-package-cannot-be-imported?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Resources to help troubleshoot solution import errors in Dynamics 365" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/troubleshoot-solution-import-errors-in-dynamics-365?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="An active unmanaged layer is created after importing a managed solution" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/unmanaged-active-layer-created-after-solution-import?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Solution upgrade fails due to a previously pending upgrade" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/upgrade-fails-pending-upgrade?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -839,13 +839,16 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Introduction to agentic AI business solutions" href="https://learn.microsoft.com/training/modules/introduction-agentic-ai-business-solution-architecture?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to tools for declarative agents in Copilot Studio" href="https://learn.microsoft.com/training/modules/introduction-copilot-studio-actions?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand features of Copilot Studio agents" href="https://learn.microsoft.com/training/modules/understand-features-copilot-studio-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Describe the business value of Microsoft Power Platform" href="https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Microsoft AI agent solutions" href="https://learn.microsoft.com/training/modules/introduction-microsoft-ai-agent-solutions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Describe the business value of Microsoft Power Platform services" href="https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform-services?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Design integration strategies for agents in Microsoft Copilot Studio (Microsoft Copilot)" href="https://learn.microsoft.com/training/modules/design-integration-strategies-agents-github-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to developing AI agents" href="https://learn.microsoft.com/training/modules/introduction-develop-ai-agents?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Overview - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Skills overview for agents (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/skills-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -951,12 +954,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
-  <TabItem label="Learning">
-    <CardGrid>
-      <LinkCard title="Describe the business value of Microsoft Power Platform" href="https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Describe the business value of Microsoft Power Platform services" href="https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform-services?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Workflows overview (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -1173,8 +1170,8 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Available knowledge sources for agents (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sources-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is Foundry IQ?" href="https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Available knowledge sources for agents (Microsoft Copilot) - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sources-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Knowledge sources summary - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -1303,18 +1300,6 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 <h3 id="previous-configure-multi-agent-collaboration-from-copilot-studio">Configure multi-agent collaboration from Copilot Studio</h3>
 
-<h4 id="previous-fundamentals-4">Fundamentals</h4>
-
-The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
-
-<Tabs>
-  <TabItem label="Documentation">
-    <CardGrid>
-      <LinkCard title="Overview - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
-</Tabs>
-
 <h4 id="previous-design-multi-agent-solutions-in-copilot-studio">Design multi-agent solutions in Copilot Studio</h4>
 
 :::note
@@ -1414,7 +1399,7 @@ The Microsoft Learn module "Build cross-platform multi-agent solutions using the
 
 <h3 id="previous-integrate-agents-with-azure">Integrate agents with Azure</h3>
 
-<h4 id="previous-fundamentals-5">Fundamentals</h4>
+<h4 id="previous-fundamentals-4">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1479,7 +1464,7 @@ The Microsoft Learn module "Monitor and improve agents in Microsoft Copilot Stud
 
 <h3 id="previous-evaluate-agent-performance">Evaluate agent performance</h3>
 
-<h4 id="previous-fundamentals-6">Fundamentals</h4>
+<h4 id="previous-fundamentals-5">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1547,7 +1532,7 @@ The Microsoft Learn module "Evaluate agents in Microsoft Copilot Studio (Microso
 
 <h3 id="previous-implement-application-lifecycle-management-alm-for-agents-in-copilot-studio">Implement application lifecycle management (ALM) for agents in Copilot Studio</h3>
 
-<h4 id="previous-fundamentals-7">Fundamentals</h4>
+<h4 id="previous-fundamentals-6">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1585,38 +1570,42 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Create and update custom solutions for ALM in Power Platform" href="https://learn.microsoft.com/power-platform/alm/update-solutions-alm?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="ALM for admins and makers" href="https://learn.microsoft.com/power-platform/alm/admins-makers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create patches to simplify solution updates with Microsoft Dataverse - Power Platform" href="https://learn.microsoft.com/power-platform/alm/create-patches-simplify-solution-updates?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How managed solutions are merged in Power Platform" href="https://learn.microsoft.com/power-platform/alm/how-managed-solutions-merged?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View and edit managed properties in solutions" href="https://learn.microsoft.com/power-platform/alm/managed-properties-alm?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Organize your solutions in Power Platform - Power Platform" href="https://learn.microsoft.com/power-platform/alm/organize-solutions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create packages for the Package Deployer tool - Power Platform" href="https://learn.microsoft.com/power-platform/alm/package-deployer-tool?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Performance recommendations" href="https://learn.microsoft.com/power-platform/alm/performance-recommendations?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Removing dependencies overview in Microsoft Dataverse" href="https://learn.microsoft.com/power-platform/alm/removing-dependencies?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use table segmentation in solutions in Power Apps" href="https://learn.microsoft.com/power-platform/alm/segmented-solutions-alm?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Solution staging, with asynchronous import and export" href="https://learn.microsoft.com/power-platform/alm/solution-async?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Solution layers and merge behavior in Power Platform" href="https://learn.microsoft.com/power-platform/alm/solution-layers-alm?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use managed properties (Microsoft Dataverse)" href="https://learn.microsoft.com/power-platform/alm/use-managed-properties?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use a solution to customize in Power Platform" href="https://learn.microsoft.com/power-platform/alm/use-solutions-for-your-customizations?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Fix solution upgrade or uninstall problems in Copilot Studio" href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/lifecycle-management/solution-upgrade-uninstall-errors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Can't import solutions or publish changes" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/cannot-import-solutions-publish-changes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Cannot Uninstall Solution error when removing solutions" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/cannot-uninstall-solution-error-when-deleting-solution?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Failed deleting solution error due to circular dependencies between two solutions" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/circular-dependencies-between-solutions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Concurrent solution operation failures in Power Apps" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/concurrent-solution-operation-failures?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Error code 80048539 when importing solution patch" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/error-code-80048539-when-importing-solution-patch?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Error code 8004F042 occurs when import solution patch." href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/error-code-8004f042-occurs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Can't import a solution or install an application due to missing privileges" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/install-failure-priviledge-not-assigned?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Missing Dependencies During Solution Import in Power Apps - Microsoft Dataverse" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/missing-dependency-on-solution-import?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Solution cannot be deleted" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/solution-cannot-be-deleted?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Solution can't be deleted due to dependencies from other components" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/solution-cannot-be-deleted-due-to-dependencies?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="The import of solution failed error when importing solution" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/the-import-of-solution-failed-error-when-importing-solution?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="The solution file is invalid" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/the-solution-file-is-invalid?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="The solution is installed as a managed one" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/the-solution-is-installed-a-managed-one?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="This solution package cannot be imported" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/this-solution-package-cannot-be-imported?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Resources to help troubleshoot solution import errors in Dynamics 365" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/troubleshoot-solution-import-errors-in-dynamics-365?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="An active unmanaged layer is created after importing a managed solution" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/unmanaged-active-layer-created-after-solution-import?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Solution upgrade fails due to a previously pending upgrade" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/upgrade-fails-pending-upgrade?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (31)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="ALM for admins and makers" href="https://learn.microsoft.com/power-platform/alm/admins-makers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create patches to simplify solution updates with Microsoft Dataverse - Power Platform" href="https://learn.microsoft.com/power-platform/alm/create-patches-simplify-solution-updates?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How managed solutions are merged in Power Platform" href="https://learn.microsoft.com/power-platform/alm/how-managed-solutions-merged?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View and edit managed properties in solutions" href="https://learn.microsoft.com/power-platform/alm/managed-properties-alm?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Organize your solutions in Power Platform - Power Platform" href="https://learn.microsoft.com/power-platform/alm/organize-solutions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create packages for the Package Deployer tool - Power Platform" href="https://learn.microsoft.com/power-platform/alm/package-deployer-tool?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Performance recommendations" href="https://learn.microsoft.com/power-platform/alm/performance-recommendations?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Removing dependencies overview in Microsoft Dataverse" href="https://learn.microsoft.com/power-platform/alm/removing-dependencies?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use table segmentation in solutions in Power Apps" href="https://learn.microsoft.com/power-platform/alm/segmented-solutions-alm?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Solution staging, with asynchronous import and export" href="https://learn.microsoft.com/power-platform/alm/solution-async?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Solution layers and merge behavior in Power Platform" href="https://learn.microsoft.com/power-platform/alm/solution-layers-alm?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use managed properties (Microsoft Dataverse)" href="https://learn.microsoft.com/power-platform/alm/use-managed-properties?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use a solution to customize in Power Platform" href="https://learn.microsoft.com/power-platform/alm/use-solutions-for-your-customizations?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Fix solution upgrade or uninstall problems in Copilot Studio" href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/lifecycle-management/solution-upgrade-uninstall-errors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Can't import solutions or publish changes" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/cannot-import-solutions-publish-changes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Cannot Uninstall Solution error when removing solutions" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/cannot-uninstall-solution-error-when-deleting-solution?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Failed deleting solution error due to circular dependencies between two solutions" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/circular-dependencies-between-solutions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Concurrent solution operation failures in Power Apps" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/concurrent-solution-operation-failures?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Error code 80048539 when importing solution patch" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/error-code-80048539-when-importing-solution-patch?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Error code 8004F042 occurs when import solution patch." href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/error-code-8004f042-occurs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Can't import a solution or install an application due to missing privileges" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/install-failure-priviledge-not-assigned?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Missing Dependencies During Solution Import in Power Apps - Microsoft Dataverse" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/missing-dependency-on-solution-import?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Solution cannot be deleted" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/solution-cannot-be-deleted?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Solution can't be deleted due to dependencies from other components" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/solution-cannot-be-deleted-due-to-dependencies?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="The import of solution failed error when importing solution" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/the-import-of-solution-failed-error-when-importing-solution?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="The solution file is invalid" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/the-solution-file-is-invalid?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="The solution is installed as a managed one" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/the-solution-is-installed-a-managed-one?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="This solution package cannot be imported" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/this-solution-package-cannot-be-imported?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Resources to help troubleshoot solution import errors in Dynamics 365" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/troubleshoot-solution-import-errors-in-dynamics-365?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="An active unmanaged layer is created after importing a managed solution" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/unmanaged-active-layer-created-after-solution-import?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Solution upgrade fails due to a previously pending upgrade" href="https://learn.microsoft.com/troubleshoot/power-platform/dataverse/working-with-solutions/upgrade-fails-pending-upgrade?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 

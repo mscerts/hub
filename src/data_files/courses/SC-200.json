@@ -527,21 +527,6 @@
             },
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-microsoft-365-threat-protection"
-              },
-              "title": "Introduction to Microsoft Defender XDR threat protection",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Introduces Defender XDR concepts and its role in a SOC, the base for the Defender XDR tasks.",
-              "evidence": "Understand Microsoft Defender XDR in a Security Operations Center (SOC)",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/defender-xdr/microsoft-365-defender"
               },
@@ -551,6 +536,36 @@
               "via": "/training/modules/introduction-microsoft-365-threat-protection",
               "why": "Defines Microsoft Defender XDR as a coordinated threat protection solution, the core concept behind the group's Defender tasks.",
               "evidence": "Microsoft Defender XDR is a coordinated threat protection solution",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/defender-introduction"
+              },
+              "title": "Introduction to Microsoft Defender XDR",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces what Microsoft Defender XDR is and its threat information sources, the base for the group's Defender tasks.",
+              "evidence": "What is Microsoft Defender XDR?",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-microsoft-365-threat-protection"
+              },
+              "title": "Introduction to Microsoft Defender XDR threat protection",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces Defender XDR concepts and its role in a SOC, the base for the Defender XDR tasks.",
+              "evidence": "Understand Microsoft Defender XDR in a Security Operations Center (SOC)",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -581,21 +596,6 @@
               "source": "P3",
               "why": "Overview of the Defender XDR services and portal, the base for the Defender XDR tasks.",
               "evidence": "Describe Microsoft Defender XDR services",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/defender-introduction"
-              },
-              "title": "Introduction to Microsoft Defender XDR",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces what Microsoft Defender XDR is and its threat information sources, the base for the group's Defender tasks.",
-              "evidence": "What is Microsoft Defender XDR?",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -1607,6 +1607,37 @@
           "foundations": [
             {
               "target": {
+                "kind": "docs",
+                "path": "/azure/sentinel/overview"
+              },
+              "title": "What is Microsoft Sentinel SIEM?",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/security-copilot-describe-core-features",
+              "why": "Explains what Microsoft Sentinel is as a SIEM, which this group configures.",
+              "evidence": "a scalable, cloud-native SIEM and SOAR",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/sentinel/sentinel-overview"
+              },
+              "title": "What is Microsoft Sentinel?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Microsoft Sentinel is, which this group configures.",
+              "evidence": "an AI-first, cloud-native security information and event management (SIEM)",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/construct-kusto-query-language-statements"
               },
@@ -1618,6 +1649,21 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/integrate-microsoft-defender-xdr-with-microsoft-sentinel"
+              },
+              "title": "Integrate Microsoft Defender XDR with Microsoft Sentinel",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains how Microsoft Sentinel and Defender XDR come together in the Defender portal, the setting for the group's tasks.",
+              "evidence": "Understand the benefits of integrating Microsoft Sentinel with Defender XDR",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-15"
               }
             },
             {
@@ -1663,21 +1709,6 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/integrate-microsoft-defender-xdr-with-microsoft-sentinel"
-              },
-              "title": "Integrate Microsoft Defender XDR with Microsoft Sentinel",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Explains how Microsoft Sentinel and Defender XDR come together in the Defender portal, the setting for the group's tasks.",
-              "evidence": "Understand the benefits of integrating Microsoft Sentinel with Defender XDR",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-15"
               }
             }
           ],
@@ -1877,21 +1908,6 @@
               "evidence": "enables seamless querying of external data sources",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/sentinel/sentinel-overview"
-              },
-              "title": "What is Microsoft Sentinel?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Defines Microsoft Sentinel as a cloud-native SIEM and security platform, the core concept of the product.",
-              "evidence": "an AI-first, cloud-native security information and event management (SIEM)",
-              "decision": {
-                "by": "auto",
                 "at": "2026-11-04"
               }
             }
@@ -2269,24 +2285,6 @@
         },
         {
           "title": "Configure detections",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/sentinel/overview"
-              },
-              "title": "What is Microsoft Sentinel SIEM?",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/security-copilot-describe-core-features",
-              "why": "Defines Microsoft Sentinel as a cloud-native SIEM and SOAR, the basic concept behind the Sentinel tasks.",
-              "evidence": "a scalable, cloud-native SIEM and SOAR",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "manage-a-security-operations-environment/configure-detections/create-custom-detection-rules-by-using-advanced-hunting-in-m",
@@ -2570,6 +2568,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "docs",
+                "path": "/azure/defender-for-cloud/alerts-overview"
+              },
+              "title": "Security Alerts and Incidents",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how Defender for Cloud generates security alerts and correlates them into incidents, the core concept for the group.",
+              "evidence": "Learn how Microsoft Defender for Cloud generates security alerts and correlates them into incidents",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/purview-data-loss-prevention-alerts"
               },
@@ -2781,21 +2794,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/defender-for-cloud/alerts-overview"
-              },
-              "title": "Security Alerts and Incidents",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains how Defender for Cloud generates security alerts and correlates them into incidents, the core concept for the group.",
-              "evidence": "Learn how Microsoft Defender for Cloud generates security alerts and correlates them into incidents",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/azure/defender-for-cloud/concept-integration-365"
               },
               "title": "Alerts and incidents in Microsoft Defender XDR for Microsoft Defender for Cloud",
@@ -2840,6 +2838,21 @@
             },
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/defender-office-365-introduction"
+              },
+              "title": "Introduction to Microsoft Defender for Office 365",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces the Defender for Office 365 protection stack, whose alerts the group's first task investigates.",
+              "evidence": "What is Microsoft Defender for Office 365?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-14"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/azure/defender-for-cloud/defender-for-cloud-introduction"
               },
@@ -2851,6 +2864,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/fundamentals-generative-ai"
+              },
+              "title": "Introduction to generative AI and agents",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains large language models, prompts and AI agents, the ideas behind investigating incidents with Security Copilot.",
+              "evidence": "Large language models (LLMs)",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-15"
               }
             },
             {
@@ -2956,36 +2984,6 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/defender-office-365-introduction"
-              },
-              "title": "Introduction to Microsoft Defender for Office 365",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces the Defender for Office 365 protection stack, whose alerts the group's first task investigates.",
-              "evidence": "What is Microsoft Defender for Office 365?",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-14"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/fundamentals-generative-ai"
-              },
-              "title": "Introduction to generative AI and agents",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Explains large language models, prompts and AI agents, the ideas behind investigating incidents with Security Copilot.",
-              "evidence": "Large language models (LLMs)",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-15"
               }
             }
           ],

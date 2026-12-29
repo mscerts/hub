@@ -70,10 +70,6 @@
         "11d4f7feda00a2c660d3b26f883867b5095fd500"
       ],
       [
-        "/training/modules/apply-responsible-ai-principles",
-        "2985559c8521043b88a1ef94ce4faa73ef3eb16e"
-      ],
-      [
         "/training/modules/automate-desktop-web-tasks-computer-use-copilot-studio",
         "9b94cfba22a76d03ba3fcaf998478b4a8a2ab281"
       ],
@@ -190,10 +186,6 @@
         "15a19e4f9431e3364b83da2a5805030ab5c00c3e"
       ],
       [
-        "/training/modules/introduction-development-operations-principles-for-machine-learn",
-        "49040b368dd6f758c60ff54a3794b01da7333c5b"
-      ],
-      [
         "/training/modules/introduction-information-extraction",
         "7c4864d60a46de876fa57cabdcd4246c3acb200b"
       ],
@@ -238,10 +230,6 @@
         "bd8e57437c7a4c2ba845f1608ee751c1148d7d27"
       ],
       [
-        "/training/modules/understand-ai-literacy-framework",
-        "171f237280d3783b7f4d1891448fbcdf3b0da509"
-      ],
-      [
         "/training/modules/understand-features-copilot-studio-agents",
         "5bea50edf69e0b4f77c9dd164bd3edccf9fc987d"
       ],
@@ -274,6 +262,36 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/get-started-ai-fundamentals"
+              },
+              "title": "Introduction to AI concepts",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces AI workloads and responsible AI, the wider AI concepts behind the group.",
+              "evidence": "Introduction to AI concepts",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/intro-generative-ai-explore-basics"
+              },
+              "title": "Introduction to generative AI - Exploring the basics",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces what generative AI and large language models are.",
+              "evidence": "Introduction to generative AI - Exploring the basics",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/explore-microsoft-365-copilot-agents"
               },
               "title": "Explore Microsoft 365 Copilot and agents",
@@ -296,21 +314,6 @@
               "source": "P3",
               "why": "Introduces large language models, prompts and agents, the base for the group's tasks.",
               "evidence": "Introduction to generative AI and agents",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/get-started-ai-fundamentals"
-              },
-              "title": "Introduction to AI concepts",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces AI workloads and responsible AI, the wider AI concepts behind the group.",
-              "evidence": "Introduction to AI concepts",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-09"
@@ -386,21 +389,6 @@
               "source": "P4",
               "why": "Teaches the transformer architecture and foundation models, the model concepts behind generative AI.",
               "evidence": "Understand the transformer architecture used for natural language processing (NLP)",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-generative-ai-explore-basics"
-              },
-              "title": "Introduction to generative AI - Exploring the basics",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces what generative AI and large language models are.",
-              "evidence": "Introduction to generative AI - Exploring the basics",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-09"
@@ -622,21 +610,6 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-development-operations-principles-for-machine-learn"
-              },
-              "title": "Introduction to DevOps principles for machine learning",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces the DevOps principles behind a machine learning solution's lifecycle, which the group's lifecycle task names.",
-              "evidence": "Introduction to DevOps principles for machine learning",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
               }
             }
           ],
@@ -2256,21 +2229,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/understand-ai-literacy-framework"
-              },
-              "title": "Understand the AI Literacy Framework, in partnership with ISTE+ASCD",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches the AI Literacy Framework and shared language for making AI decisions, a conceptual base for responsible AI use, aimed at educators.",
-              "evidence": "Understand the AI Literacy Framework",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/azure/foundry/responsible-ai/openai/overview"
               },
@@ -2282,21 +2240,6 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/apply-responsible-ai-principles"
-              },
-              "title": "Apply responsible AI principles in learning environments",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches the fairness, reliability, privacy, inclusiveness, transparency and accountability principles that the group's standards task lists, although the context is learning environments.",
-              "evidence": "Implement the accountability principle",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
               }
             }
           ],
@@ -2681,6 +2624,12 @@
     },
     {
       "taskKey": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/@foundations",
+      "path": "/training/modules/apply-responsible-ai-principles",
+      "reason": "A module for schools about responsible AI in classrooms, not for business leaders.",
+      "at": "2026-12-29"
+    },
+    {
+      "taskKey": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/@foundations",
       "path": "/training/modules/copilot-custom-engine-agents-intro",
       "reason": "Introduces custom engine agents for developers, a build topic outside the responsible AI and governance base.",
       "at": "2026-11-09"
@@ -2780,6 +2729,12 @@
       "path": "/training/modules/security-copilot-getting-started",
       "reason": "Getting started with Security Copilot prompts and enablement, a security product area outside this group.",
       "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/@foundations",
+      "path": "/training/modules/understand-ai-literacy-framework",
+      "reason": "A module for schools about AI literacy, not for business leaders.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/@foundations",
@@ -3299,6 +3254,12 @@
     },
     {
       "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/identify-when-to-build-buy-or-extend-including-the-microsoft",
+      "path": "/microsoft-365/copilot/extensibility/samples",
+      "reason": "Code samples for developers extending Copilot, not the decision of when to build, buy or extend.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/identify-when-to-build-buy-or-extend-including-the-microsoft",
       "path": "/plugins/build-declarative-agents-add-knowledge",
       "reason": "A developer procedure for adding knowledge sources with the Agents Toolkit.",
       "at": "2026-11-09"
@@ -3325,12 +3286,6 @@
       "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/identify-when-to-build-buy-or-extend-including-the-microsoft",
       "path": "/plugins/openapi-document-guidance",
       "reason": "Writing OpenAPI descriptions is a developer task for plugin builders.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/identify-when-to-build-buy-or-extend-including-the-microsoft",
-      "path": "/microsoft-365/copilot/extensibility/samples",
-      "reason": "Code samples for developers extending Copilot, not the decision of when to build, buy or extend.",
       "at": "2026-11-09"
     },
     {
@@ -3433,18 +3388,6 @@
       "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
       "path": "/azure/foundry/how-to/develop/use-microsoft-foundry-skill",
       "reason": "Installing a skill into coding agents such as GitHub Copilot and Claude Code, a developer task.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
-      "path": "/microsoft-agent-365/admin/agent-details",
-      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
-      "path": "/microsoft-agent-365/admin/agent-requests",
-      "reason": "Administrator procedure for requested agents, written for IT admins.",
       "at": "2026-11-09"
     },
     {
@@ -3899,6 +3842,48 @@
     },
     {
       "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
+      "path": "/microsoft-365/copilot/extensibility/copilot-apis-overview",
+      "reason": "Developer overview of the Copilot APIs.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
+      "path": "/microsoft-365/copilot/extensibility/custom-engine-agent-architecture",
+      "reason": "Architecture of custom engine agents with orchestration logic and model routing, written for developers building agents.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
+      "path": "/microsoft-365/copilot/extensibility/graph-actions-semantic-kernel",
+      "reason": "Developer how-to invoking Graph actions with Semantic Kernel.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
+      "path": "/microsoft-365/copilot/extensibility/typespec-capabilities",
+      "reason": "Developer TypeSpec reference for declarative agent capabilities.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
+      "path": "/microsoft-365/copilot/pay-as-you-go/copilot-capacity-packs",
+      "reason": "Billing options for Copilot Chat, a licensing topic outside the Copilot Studio capabilities.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
+      "path": "/microsoft-agent-365/admin/agent-details",
+      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
+      "path": "/microsoft-agent-365/admin/agent-requests",
+      "reason": "Administrator procedure for requested agents, written for IT admins.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
       "path": "/plugins/build-declarative-agents-add-capabilities",
       "reason": "Developer how-to adding capabilities and actions to declarative agents.",
       "at": "2026-11-09"
@@ -3941,21 +3926,9 @@
     },
     {
       "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
-      "path": "/microsoft-365/copilot/extensibility/copilot-apis-overview",
-      "reason": "Developer overview of the Copilot APIs.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
       "path": "/plugins/copy-agent-to-copilot-studio",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-05"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
-      "path": "/microsoft-365/copilot/extensibility/custom-engine-agent-architecture",
-      "reason": "Architecture of custom engine agents with orchestration logic and model routing, written for developers building agents.",
-      "at": "2026-11-09"
     },
     {
       "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
@@ -3979,12 +3952,6 @@
       "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
       "path": "/plugins/declarative-agent-capabilities-ids",
       "reason": "Developer how-to for capability IDs in a manifest.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
-      "path": "/microsoft-365/copilot/extensibility/graph-actions-semantic-kernel",
-      "reason": "Developer how-to invoking Graph actions with Semantic Kernel.",
       "at": "2026-11-09"
     },
     {
@@ -4043,20 +4010,8 @@
     },
     {
       "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
-      "path": "/microsoft-365/copilot/extensibility/typespec-capabilities",
-      "reason": "Developer TypeSpec reference for declarative agent capabilities.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
       "path": "/plugins/typespec-scenarios",
       "reason": "Developer TypeSpec scenarios for agents.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-microsoft-copilot-studio",
-      "path": "/microsoft-365/copilot/pay-as-you-go/copilot-capacity-packs",
-      "reason": "Billing options for Copilot Chat, a licensing topic outside the Copilot Studio capabilities.",
       "at": "2026-11-09"
     },
     {
@@ -4661,6 +4616,60 @@
     },
     {
       "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
+      "path": "/microsoft-365/copilot/extensibility/copilot-apis-overview",
+      "reason": "Developer overview of the Copilot APIs for custom applications.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
+      "path": "/microsoft-365/copilot/extensibility/custom-engine-agent-architecture",
+      "reason": "Architecture of custom engine agents for developers.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
+      "path": "/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
+      "reason": "Developer overview of custom engine agents, not the Copilot experience in the apps.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
+      "path": "/microsoft-365/copilot/extensibility/typespec-capabilities",
+      "reason": "Developer reference for declarative agent capabilities in TypeSpec.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
+      "path": "/microsoft-365/copilot/extensibility/ux-custom-engine-agent",
+      "reason": "Developer overview of custom engine agent UX components.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
+      "path": "/microsoft-365/copilot/people-skills-overview",
+      "reason": "People Skills profile service, a separate product rather than the Copilot app experience.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
+      "path": "/microsoft-365/copilot/usage-based-billing-compare-dashboard-views",
+      "reason": "Billing dashboard views for usage-based Copilot billing, a licensing topic.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
+      "path": "/microsoft-365/copilot/usage-based-billing-manage-copilot-credits",
+      "reason": "Spending policies for usage-based billing, a licensing topic.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
+      "path": "/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
+      "reason": "Copilot Credits billing overview, a licensing topic.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
       "path": "/plugins/build-declarative-agents-add-capabilities",
       "reason": "Developer how-to adding actions to declarative agents with the Agents Toolkit.",
       "at": "2026-11-09"
@@ -4693,18 +4702,6 @@
       "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
       "path": "/plugins/code-interpreter-security",
       "reason": "Security architecture of the code interpreter for developers.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
-      "path": "/microsoft-365/copilot/extensibility/copilot-apis-overview",
-      "reason": "Developer overview of the Copilot APIs for custom applications.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
-      "path": "/microsoft-365/copilot/extensibility/custom-engine-agent-architecture",
-      "reason": "Architecture of custom engine agents for developers.",
       "at": "2026-11-09"
     },
     {
@@ -4763,12 +4760,6 @@
     },
     {
       "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
-      "path": "/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
-      "reason": "Developer overview of custom engine agents, not the Copilot experience in the apps.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
       "path": "/plugins/overview-declarative-agent",
       "reason": "Developer overview of declarative agents, a different role.",
       "at": "2026-11-09"
@@ -4811,44 +4802,8 @@
     },
     {
       "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
-      "path": "/microsoft-365/copilot/extensibility/typespec-capabilities",
-      "reason": "Developer reference for declarative agent capabilities in TypeSpec.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
       "path": "/plugins/typespec-scenarios",
       "reason": "Developer TypeSpec scenarios for agents.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
-      "path": "/microsoft-365/copilot/extensibility/ux-custom-engine-agent",
-      "reason": "Developer overview of custom engine agent UX components.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
-      "path": "/microsoft-365/copilot/people-skills-overview",
-      "reason": "People Skills profile service, a separate product rather than the Copilot app experience.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
-      "path": "/microsoft-365/copilot/usage-based-billing-compare-dashboard-views",
-      "reason": "Billing dashboard views for usage-based Copilot billing, a licensing topic.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
-      "path": "/microsoft-365/copilot/usage-based-billing-manage-copilot-credits",
-      "reason": "Spending policies for usage-based billing, a licensing topic.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-copilot/understand-capabilities-of-the-copilot-experience-in-various",
-      "path": "/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
-      "reason": "Copilot Credits billing overview, a licensing topic.",
       "at": "2026-11-09"
     },
     {
@@ -5006,6 +4961,12 @@
       "path": "/training/modules/introduction-copilot-studio-actions",
       "reason": "Developer tooling for declarative agents, a different job role.",
       "at": "2026-11-09"
+    },
+    {
+      "taskKey": "identify-the-business-value-of-generative-ai-solutions/identify-benefits-and-capabilities-of-generative-ai-solution/@foundations",
+      "path": "/training/modules/introduction-development-operations-principles-for-machine-learn",
+      "reason": "A module for machine learning engineers about DevOps for models. The exam is for business leaders, and the skill on the lifecycle has a page of its own.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "identify-the-business-value-of-generative-ai-solutions/identify-benefits-and-capabilities-of-generative-ai-solution/@foundations",

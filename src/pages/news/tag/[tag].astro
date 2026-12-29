@@ -5,7 +5,7 @@ import CardBlog from "@components/ui/cards/CardBlog.astro";
 import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import { SITE } from "@data/constants";
-import { capitalize } from "@utils/utils";
+import { tagName } from "@utils/news-tag.mjs";
 
 // Generate static paths for all tags
 export async function getStaticPaths() {
@@ -40,7 +40,7 @@ const blogPosts: CollectionEntry<"blog">[] = allBlogEntries.sort(
     b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
-const displayTag = capitalize(tag);
+const displayTag = tagName(tag);
 const pageTitle: string = `${displayTag} | News | ${SITE.title}`;
 const metaDescription = `Browse all articles tagged with "${displayTag}" on MSFTHub.`;
 ---
@@ -88,8 +88,7 @@ const metaDescription = `Browse all articles tagged with "${displayTag}" on MSFT
         Posts tagged "{displayTag}"
       </h1>
       <p class="mt-4 text-lg text-neutral-600 dark:text-neutral-400">
-        {blogPosts.length}
-        {blogPosts.length === 1 ? "article" : "articles"} found
+        {`${blogPosts.length} ${blogPosts.length === 1 ? "article" : "articles"} found`}
       </p>
     </div>
   </section>

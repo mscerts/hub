@@ -2,7 +2,7 @@
 title: AZ-305 Study Guide Course
 description: "Follow a structured AZ-305 course organized by study guide task, with Microsoft Learn training and documentation."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 
 :::note
 This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AZ-305 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-305?WT.mc_id=studentamb_165290) (April 17, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the lab page, not here.
@@ -51,16 +51,15 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Azure Monitor overview" href="https://learn.microsoft.com/azure/azure-monitor/fundamentals/overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Monitoring and reporting solutions for Azure Backup" href="https://learn.microsoft.com/azure/backup/monitoring-and-alerts-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Azure Monitor enterprise monitoring architecture" href="https://learn.microsoft.com/azure/azure-monitor/fundamentals/enterprise-monitoring-architecture?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Availability zones in Azure Monitor" href="https://learn.microsoft.com/azure/azure-monitor/logs/availability-zones?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Azure Monitor Agent Overview" href="https://learn.microsoft.com/azure/azure-monitor/agents/azure-monitor-agent-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of Azure Monitor alerts" href="https://learn.microsoft.com/azure/azure-monitor/alerts/alerts-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Azure Monitor traces overview - Azure Monitor" href="https://learn.microsoft.com/azure/azure-monitor/app/traces-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Monitor overview" href="https://learn.microsoft.com/azure/azure-monitor/fundamentals/overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Azure Monitor workspace overview - Azure Monitor" href="https://learn.microsoft.com/azure/azure-monitor/metrics/azure-monitor-workspace-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Azure Workbooks overview" href="https://learn.microsoft.com/azure/azure-monitor/visualize/workbooks-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Monitor documentation - Azure Monitor" href="https://learn.microsoft.com/azure/azure-monitor?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Design a Log Analytics Workspace Architecture" href="https://learn.microsoft.com/azure/azure-monitor/logs/workspace-design?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Metrics in Application Insights - Azure Monitor" href="https://learn.microsoft.com/azure/azure-monitor/app/metrics-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Diagnostic Settings in Azure Monitor - Azure Monitor" href="https://learn.microsoft.com/azure/azure-monitor/data-collection/diagnostic-settings?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -145,8 +144,8 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Describe access management capabilities of Microsoft Entra" href="https://learn.microsoft.com/training/modules/explore-access-management-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe the function and identity types of Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/explore-basic-services-identity-types?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/understand-azure-active-directory?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage Microsoft Entra application access" href="https://learn.microsoft.com/training/modules/manage-application-access-microsoft-entra-id?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Azure Well-Architected Framework - Security" href="https://learn.microsoft.com/training/modules/azure-well-architected-security?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage Microsoft Entra application access" href="https://learn.microsoft.com/training/modules/manage-application-access-microsoft-entra-id?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
@@ -217,24 +216,28 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Microsoft Entra External ID documentation - Microsoft Entra External ID" href="https://learn.microsoft.com/entra/external-id?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Identity Providers - Microsoft Entra External ID" href="https://learn.microsoft.com/entra/external-id/customers/concept-authentication-methods-customers?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is Microsoft Entra B2B collaboration?" href="https://learn.microsoft.com/entra/external-id/what-is-b2b?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan a Deployment - Microsoft Entra External ID" href="https://learn.microsoft.com/entra/external-id/customers/concept-planning-your-solution?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra External ID Overview" href="https://learn.microsoft.com/entra/external-id/external-identities-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Application identity and access management - Cloud Adoption Framework" href="https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/identity-access-application-access?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Landing zone identity and access management - Cloud Adoption Framework" href="https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/identity-access-landing-zones?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="User provisioning management for enterprise apps in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/app-provisioning/configure-automatic-user-provisioning-portal?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan cloud HR application to Microsoft Entra user provisioning" href="https://learn.microsoft.com/entra/identity/app-provisioning/plan-cloud-hr-provision?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create a resilient access control management strategy" href="https://learn.microsoft.com/entra/identity/authentication/concept-resilient-controls?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Management concepts for Microsoft Entra Domain Services" href="https://learn.microsoft.com/entra/identity/domain-services/administration-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Application management documentation - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/enterprise-apps?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Viewing apps using your tenant for identity management" href="https://learn.microsoft.com/entra/identity/enterprise-apps/application-list?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage users and groups assignment to an application" href="https://learn.microsoft.com/entra/identity/enterprise-apps/assign-user-or-group-access-portal?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan a single sign-on deployment" href="https://learn.microsoft.com/entra/identity/enterprise-apps/plan-sso-deployment?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understand how users are assigned to apps" href="https://learn.microsoft.com/entra/identity/enterprise-apps/ways-users-get-assigned-to-applications?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Guidance for using Group Source of Authority (SOA) in Microsoft Entra ID - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/concept-group-source-of-authority-guidance?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to use group Source of Authority (SOA) to manage Active Directory Domain Services (AD DS) groups in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/concept-group-source-of-authority-how-it-works?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Guidance for using user Source of Authority (SOA) in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/user-source-of-authority-guidance?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add and verify custom domain names" href="https://learn.microsoft.com/entra/identity/users/domains-manage?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (17)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Plan a Deployment - Microsoft Entra External ID" href="https://learn.microsoft.com/entra/external-id/customers/concept-planning-your-solution?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra External ID Overview" href="https://learn.microsoft.com/entra/external-id/external-identities-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Application identity and access management - Cloud Adoption Framework" href="https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/identity-access-application-access?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Landing zone identity and access management - Cloud Adoption Framework" href="https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/identity-access-landing-zones?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="User provisioning management for enterprise apps in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/app-provisioning/configure-automatic-user-provisioning-portal?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Plan cloud HR application to Microsoft Entra user provisioning" href="https://learn.microsoft.com/entra/identity/app-provisioning/plan-cloud-hr-provision?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create a resilient access control management strategy" href="https://learn.microsoft.com/entra/identity/authentication/concept-resilient-controls?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Management concepts for Microsoft Entra Domain Services" href="https://learn.microsoft.com/entra/identity/domain-services/administration-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Application management documentation - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/enterprise-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Viewing apps using your tenant for identity management" href="https://learn.microsoft.com/entra/identity/enterprise-apps/application-list?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage users and groups assignment to an application" href="https://learn.microsoft.com/entra/identity/enterprise-apps/assign-user-or-group-access-portal?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Plan a single sign-on deployment" href="https://learn.microsoft.com/entra/identity/enterprise-apps/plan-sso-deployment?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Understand how users are assigned to apps" href="https://learn.microsoft.com/entra/identity/enterprise-apps/ways-users-get-assigned-to-applications?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Guidance for using Group Source of Authority (SOA) in Microsoft Entra ID - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/concept-group-source-of-authority-guidance?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to use group Source of Authority (SOA) to manage Active Directory Domain Services (AD DS) groups in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/concept-group-source-of-authority-how-it-works?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Guidance for using user Source of Authority (SOA) in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/user-source-of-authority-guidance?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add and verify custom domain names" href="https://learn.microsoft.com/entra/identity/users/domains-manage?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -365,49 +368,53 @@ The Microsoft Learn module "Design governance" also covers this task. It is list
       <LinkCard title="Automate identity lifecycle management with Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/scenarios/automate-identity-lifecycle?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Govern the employee lifecycle with Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/scenarios/govern-the-employee-lifecycle?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Entra ID Governance use cases" href="https://learn.microsoft.com/entra/id-governance/scenarios/identity-governance-use-cases?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Agent ID default inactivity policy - Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/agent-default-inactivity-policy?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign eligible group membership and ownership in access packages via Privileged Identity Management for Groups" href="https://learn.microsoft.com/entra/id-governance/entitlement-management-access-package-eligible?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Using groups managed by Privileged Identity Management with access packages" href="https://learn.microsoft.com/entra/id-governance/entitlement-management-access-package-pim-reference?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View reports & logs in entitlement management - Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/entitlement-management-reports?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Request access packages on-behalf-of other identities" href="https://learn.microsoft.com/entra/id-governance/entitlement-management-request-behalf?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Identity Governance custom alerts" href="https://learn.microsoft.com/entra/id-governance/governance-custom-alerts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Identity Governance dashboard" href="https://learn.microsoft.com/entra/id-governance/governance-dashboard?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Govern an application's existing users in Microsoft Entra ID with Microsoft PowerShell" href="https://learn.microsoft.com/entra/id-governance/identity-governance-applications-existing-users?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Govern the existing users of an application that does not support provisioning in Microsoft Entra ID with Microsoft PowerShell" href="https://learn.microsoft.com/entra/id-governance/identity-governance-applications-not-provisioned-users?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Automate Microsoft Entra ID Governance tasks with Azure Automation" href="https://learn.microsoft.com/entra/id-governance/identity-governance-automation?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View audit report for Azure resource roles in Privileged Identity Management (PIM)" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/azure-pim-resource-rbac?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Activate your group membership or ownership in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-activate-roles?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Approve activation requests for group members and owners" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-approval-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign eligibility for a group in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-assign-member-owner?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit activity history for group assignments in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-audit?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Bring groups into Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-discover-groups?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Extend or renew PIM for groups assignments" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-renew-extend?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure PIM for Groups settings" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-role-settings?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Approve or deny requests for Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-approval-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Complete an access review of Azure resource and Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-complete-roles-and-resource-roles-review?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create an access review of Azure resource and Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Email notifications in Privileged Identity Management (PIM)" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-email-notifications?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Start using PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-getting-started?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Activate Microsoft Entra roles in PIM - Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-activate-role?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Microsoft Entra role settings in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Security alerts for Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-configure-security-alerts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Renew Microsoft Entra role assignments in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-renew-extend?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View audit log report for Microsoft Entra roles in Microsoft Entra PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-use-audit-log?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Perform an access review of Azure resource and Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-perform-roles-and-resource-roles-review?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Activate Azure resource roles in PIM - Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Approve requests for Azure resource roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-approval-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign Azure resource roles in Privileged Identity Management - Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure security alerts for Azure roles in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-alerts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Azure resource role settings in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Discover Azure resources to manage in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-discover-resources?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Resource dashboards for access reviews in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-overview-dashboards?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Renew Azure resource role assignments in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-renew-extend?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra roles Discovery and insights (preview) in Privileged Identity Management former Security Wizard" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-security-wizard?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot resource access denied in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What is provisioning with Microsoft Entra ID?" href="https://learn.microsoft.com/entra/id-governance/what-is-provisioning?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Discover identities in target applications with account discovery" href="https://learn.microsoft.com/entra/identity/app-provisioning/how-to-account-discovery?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (42)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Microsoft Entra Agent ID default inactivity policy - Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/agent-default-inactivity-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Assign eligible group membership and ownership in access packages via Privileged Identity Management for Groups" href="https://learn.microsoft.com/entra/id-governance/entitlement-management-access-package-eligible?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Using groups managed by Privileged Identity Management with access packages" href="https://learn.microsoft.com/entra/id-governance/entitlement-management-access-package-pim-reference?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View reports & logs in entitlement management - Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/entitlement-management-reports?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Request access packages on-behalf-of other identities" href="https://learn.microsoft.com/entra/id-governance/entitlement-management-request-behalf?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Identity Governance custom alerts" href="https://learn.microsoft.com/entra/id-governance/governance-custom-alerts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Identity Governance dashboard" href="https://learn.microsoft.com/entra/id-governance/governance-dashboard?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Govern an application's existing users in Microsoft Entra ID with Microsoft PowerShell" href="https://learn.microsoft.com/entra/id-governance/identity-governance-applications-existing-users?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Govern the existing users of an application that does not support provisioning in Microsoft Entra ID with Microsoft PowerShell" href="https://learn.microsoft.com/entra/id-governance/identity-governance-applications-not-provisioned-users?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Automate Microsoft Entra ID Governance tasks with Azure Automation" href="https://learn.microsoft.com/entra/id-governance/identity-governance-automation?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View audit report for Azure resource roles in Privileged Identity Management (PIM)" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/azure-pim-resource-rbac?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Activate your group membership or ownership in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-activate-roles?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Approve activation requests for group members and owners" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-approval-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Assign eligibility for a group in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-assign-member-owner?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit activity history for group assignments in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-audit?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Bring groups into Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-discover-groups?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Extend or renew PIM for groups assignments" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-renew-extend?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure PIM for Groups settings" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-role-settings?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Approve or deny requests for Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-approval-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Complete an access review of Azure resource and Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-complete-roles-and-resource-roles-review?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create an access review of Azure resource and Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Email notifications in Privileged Identity Management (PIM)" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-email-notifications?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Start using PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-getting-started?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Activate Microsoft Entra roles in PIM - Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-activate-role?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Assign Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Microsoft Entra role settings in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Security alerts for Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-configure-security-alerts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Renew Microsoft Entra role assignments in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-renew-extend?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View audit log report for Microsoft Entra roles in Microsoft Entra PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-use-audit-log?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Perform an access review of Azure resource and Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-perform-roles-and-resource-roles-review?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Activate Azure resource roles in PIM - Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Approve requests for Azure resource roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-approval-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Assign Azure resource roles in Privileged Identity Management - Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure security alerts for Azure roles in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-alerts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Azure resource role settings in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Discover Azure resources to manage in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-discover-resources?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Resource dashboards for access reviews in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-overview-dashboards?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Renew Azure resource role assignments in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-renew-extend?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra roles Discovery and insights (preview) in Privileged Identity Management former Security Wizard" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-security-wizard?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot resource access denied in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="What is provisioning with Microsoft Entra ID?" href="https://learn.microsoft.com/entra/id-governance/what-is-provisioning?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Discover identities in target applications with account discovery" href="https://learn.microsoft.com/entra/identity/app-provisioning/how-to-account-discovery?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -422,17 +429,13 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
-      <LinkCard title="Describe Azure storage services" href="https://learn.microsoft.com/training/modules/describe-azure-storage-services?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Explore fundamental relational data concepts" href="https://learn.microsoft.com/training/modules/explore-relational-data-offerings?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore relational database services in Azure" href="https://learn.microsoft.com/training/modules/explore-provision-deploy-relational-database-offerings-azure?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Azure Well-Architected Framework - Performance Efficiency" href="https://learn.microsoft.com/training/modules/azure-well-architected-performance-efficiency?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore core data concepts" href="https://learn.microsoft.com/training/modules/explore-core-data-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore performance-based database design" href="https://learn.microsoft.com/training/modules/explore-performance-based-design?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore fundamental relational data concepts" href="https://learn.microsoft.com/training/modules/explore-relational-data-offerings?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore security practices for Azure SQL Database" href="https://learn.microsoft.com/training/modules/explore-security-practices-azure-sql-database?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Azure Well-Architected Framework - Reliability" href="https://learn.microsoft.com/training/modules/azure-well-architected-reliability?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Describe high availability and disaster recovery strategies" href="https://learn.microsoft.com/training/modules/describe-high-availability-disaster-recovery-strategies?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore IaaS and PaaS solutions for high availability and disaster recovery" href="https://learn.microsoft.com/training/modules/explore-iaas-paas-platform-tools-for-high-availability-disaster-recovery?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to Azure Backup" href="https://learn.microsoft.com/training/modules/intro-to-azure-backup?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
@@ -484,6 +487,10 @@ The Microsoft Learn module "Design a data storage solution for relational data" 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Manage Multiple Databases with Elastic Pools - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/elastic-pool-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Scaling out - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/elastic-scale-introduction?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Read Queries on Replicas - Azure SQL Database & Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/database/read-scale-out?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Scale Resources - Azure SQL Database & Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/database/scale-resources?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Busy Database antipattern - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/antipatterns/busy-database?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -491,31 +498,22 @@ The Microsoft Learn module "Design a data storage solution for relational data" 
 
 #### Recommend a solution for data protection
 
+:::note
+The Microsoft Learn module "Design a data storage solution for relational data" also covers this task. It is listed once, under [Recommend a solution for storing relational data](#recommend-a-solution-for-storing-relational-data).
+:::
+
 <Tabs>
-  <TabItem label="Learning">
-    <CardGrid>
-      <LinkCard title="Design a data storage solution for non-relational data" href="https://learn.microsoft.com/training/modules/design-data-storage-solution-for-non-relational-data?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Secure an Azure Cosmos DB solution" href="https://learn.microsoft.com/training/modules/secure-azure-cosmos-db-nosql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understand data protection and resiliency in Azure NetApp Files" href="https://learn.microsoft.com/training/modules/azure-netapp-files-data-protection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage data protection with Azure NetApp Files" href="https://learn.microsoft.com/training/modules/manage-data-protection-azure-netapp-files?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Secure your Azure Storage account" href="https://learn.microsoft.com/training/modules/secure-azure-storage-account?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Azure Backup Documentation - Azure Backup" href="https://learn.microsoft.com/azure/backup?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Backup Security Best Practices for Data Protection - Azure Backup" href="https://learn.microsoft.com/azure/backup/azure-backup-data-protection-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Data protection overview - Azure Storage" href="https://learn.microsoft.com/azure/storage/blobs/data-protection-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Best practices for choosing between blob soft delete and blob versioning" href="https://learn.microsoft.com/azure/storage/blobs/soft-delete-vs-versioning-options?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Data Protection Overview for Azure Files" href="https://learn.microsoft.com/azure/storage/files/files-data-protection-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage data restores on Azure NetApp Files volumes" href="https://learn.microsoft.com/azure/azure-netapp-files/azure-netapp-files-manage-data-restores?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understand data protection and disaster recovery options in Azure NetApp Files" href="https://learn.microsoft.com/azure/azure-netapp-files/data-protection-disaster-recovery-options?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure advanced ransomware protection for Azure NetApp Files volumes" href="https://learn.microsoft.com/azure/azure-netapp-files/ransomware-configure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understand Azure NetApp Files snapshot-based data protection" href="https://learn.microsoft.com/azure/azure-netapp-files/snapshots-introduction?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Back up and restore SQL Server databases to Azure with DPM" href="https://learn.microsoft.com/azure/backup/backup-azure-backup-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Best Practices for Disaster Recovery with Azure File Sync" href="https://learn.microsoft.com/azure/storage/file-sync/file-sync-disaster-recovery-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Automatic, Geo-Redundant Backups - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/automated-backups-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Dynamic Data Masking - Azure SQL Database & Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/database/dynamic-data-masking-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Long-Term Retention Backups - Azure SQL Database & Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/database/long-term-retention-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Transparent Data Encryption - Azure SQL Database & Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/database/transparent-data-encryption-tde-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Automatic, Geo-Redundant Backups - Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/managed-instance/automated-backups-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Always Encrypted" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-database-engine?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Architecture strategies for data classification - Microsoft Azure Well-Architected Framework" href="https://learn.microsoft.com/azure/well-architected/security/data-classification?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft cloud security benchmark - Data protection" href="https://learn.microsoft.com/security/benchmark/azure/mcsb-data-protection?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Playbook for Addressing Common Security Requirements - Azure SQL Database & Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/database/security-best-practice?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -527,6 +525,12 @@ The Microsoft Learn module "Design a data storage solution for relational data" 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Describe Azure storage services" href="https://learn.microsoft.com/training/modules/describe-azure-storage-services?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Explore Azure Storage for nonrelational data" href="https://learn.microsoft.com/training/modules/explore-provision-deploy-non-relational-data-services-azure?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Introduction to Azure Storage - Cloud storage on Azure" href="https://learn.microsoft.com/azure/storage/common/storage-introduction?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -535,6 +539,10 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 </Tabs>
 
 #### Recommend a solution for storing semi-structured data
+
+:::note
+The Microsoft Learn module "Design a data storage solution for relational data" also covers this task. It is listed once, under [Recommend a solution for storing relational data](#recommend-a-solution-for-storing-relational-data) in the skill group Design data storage solutions for relational data.
+:::
 
 <Tabs>
   <TabItem label="Documentation">
@@ -550,6 +558,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
+      <LinkCard title="Design a data storage solution for non-relational data" href="https://learn.microsoft.com/training/modules/design-data-storage-solution-for-non-relational-data?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Design migrations" href="https://learn.microsoft.com/training/modules/design-migrations?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -565,15 +574,42 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 #### Recommend a data storage solution to balance features, performance, and costs
 
 :::note
-The Microsoft Learn module "Design a data storage solution for relational data" also covers this task. It is listed once, under [Recommend a solution for storing relational data](#recommend-a-solution-for-storing-relational-data) in the skill group Design data storage solutions for relational data.
-:::
+These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-#### Recommend a data solution for protection and durability
+- "Design a data storage solution for relational data": under [Recommend a solution for storing relational data](#recommend-a-solution-for-storing-relational-data) in the skill group Design data storage solutions for relational data
+- "Design a data storage solution for non-relational data": under [Recommend a solution for storing unstructured data](#recommend-a-solution-for-storing-unstructured-data)
+:::
 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Access tiers for blob data" href="https://learn.microsoft.com/azure/storage/blobs/access-tiers-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Storage Account Overview" href="https://learn.microsoft.com/azure/storage/common/storage-account-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+#### Recommend a data solution for protection and durability
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Understand data protection and resiliency in Azure NetApp Files" href="https://learn.microsoft.com/training/modules/azure-netapp-files-data-protection?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage data protection with Azure NetApp Files" href="https://learn.microsoft.com/training/modules/manage-data-protection-azure-netapp-files?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Secure an Azure Cosmos DB solution" href="https://learn.microsoft.com/training/modules/secure-azure-cosmos-db-nosql?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Secure your Azure Storage account" href="https://learn.microsoft.com/training/modules/secure-azure-storage-account?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
       <LinkCard title="Data redundancy" href="https://learn.microsoft.com/azure/storage/common/storage-redundancy?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Data protection overview - Azure Storage" href="https://learn.microsoft.com/azure/storage/blobs/data-protection-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Best practices for choosing between blob soft delete and blob versioning" href="https://learn.microsoft.com/azure/storage/blobs/soft-delete-vs-versioning-options?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Data Protection Overview for Azure Files" href="https://learn.microsoft.com/azure/storage/files/files-data-protection-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage data restores on Azure NetApp Files volumes" href="https://learn.microsoft.com/azure/azure-netapp-files/azure-netapp-files-manage-data-restores?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Understand data protection and disaster recovery options in Azure NetApp Files" href="https://learn.microsoft.com/azure/azure-netapp-files/data-protection-disaster-recovery-options?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure advanced ransomware protection for Azure NetApp Files volumes" href="https://learn.microsoft.com/azure/azure-netapp-files/ransomware-configure?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Understand Azure NetApp Files snapshot-based data protection" href="https://learn.microsoft.com/azure/azure-netapp-files/snapshots-introduction?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -587,9 +623,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
-      <LinkCard title="Design an application architecture" href="https://learn.microsoft.com/training/modules/design-application-architecture?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore fundamentals of real-time analytics" href="https://learn.microsoft.com/training/modules/explore-fundamentals-stream-processing?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore Azure Storage for nonrelational data" href="https://learn.microsoft.com/training/modules/explore-provision-deploy-non-relational-data-services-azure?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore data roles and services" href="https://learn.microsoft.com/training/modules/explore-roles-responsibilities-world-of-data?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Azure Data Lake Storage Gen2" href="https://learn.microsoft.com/training/modules/introduction-to-azure-data-lake-storage?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore fundamentals of large-scale analytics" href="https://learn.microsoft.com/training/modules/examine-components-of-modern-data-warehouse?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -661,22 +695,21 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
+      <LinkCard title="Introduction to Azure Backup" href="https://learn.microsoft.com/training/modules/intro-to-azure-backup?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Azure Site Recovery" href="https://learn.microsoft.com/training/modules/intro-to-azure-site-recovery?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="What is Azure Backup?" href="https://learn.microsoft.com/azure/backup/backup-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of Recovery Services vaults - Azure Backup" href="https://learn.microsoft.com/azure/backup/backup-azure-recovery-services-vault-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="About the Azure Virtual Machine restore process" href="https://learn.microsoft.com/azure/backup/about-azure-vm-restore?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Architecture Overview - Azure Backup" href="https://learn.microsoft.com/azure/backup/backup-architecture?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What is Azure Backup?" href="https://learn.microsoft.com/azure/backup/backup-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Multiuser Authorization Using Resource Guard - Azure Backup" href="https://learn.microsoft.com/azure/backup/multi-user-authorization-concept?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="About Azure VM backup" href="https://learn.microsoft.com/azure/backup/backup-azure-vms-introduction?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of Azure Disk Backup" href="https://learn.microsoft.com/azure/backup/disk-backup-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="About Azure Files backup" href="https://learn.microsoft.com/azure/backup/azure-file-share-backup-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Concept of Immutable Vault for Azure Backup - Azure Backup" href="https://learn.microsoft.com/azure/backup/backup-azure-immutable-vault-concept?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of the Backup vaults - Azure Backup" href="https://learn.microsoft.com/azure/backup/backup-vault-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of Azure Blobs backup - Azure Backup" href="https://learn.microsoft.com/azure/backup/blob-backup-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of security and cyber recovery in Azure Backup - Azure Backup" href="https://learn.microsoft.com/azure/backup/security-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -700,6 +733,7 @@ The Microsoft Learn module "Design a solution for backup and disaster recovery" 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Create an incremental snapshot" href="https://learn.microsoft.com/azure/virtual-machines/disks-incremental-snapshots?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Azure Backup Security Best Practices for Data Protection - Azure Backup" href="https://learn.microsoft.com/azure/backup/azure-backup-data-protection-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -721,22 +755,27 @@ The Microsoft Learn module "Design a solution for backup and disaster recovery" 
       <LinkCard title="Stream database backups using Oracle Recovery Manager" href="https://learn.microsoft.com/azure/virtual-machines/workloads/oracle/oracle-rman-streaming-backup?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Design disaster recovery solutions - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/disaster-recovery-strategies-for-applications-with-elastic-pool?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of Azure Database for PostgreSQL Backup" href="https://learn.microsoft.com/azure/backup/backup-azure-database-postgresql-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Back up SQL server databases in Azure VMs using Azure Backup via CLI" href="https://learn.microsoft.com/azure/backup/backup-azure-sql-backup-cli?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Back Up SQL Server to Azure with Azure Backup Server (MABS)" href="https://learn.microsoft.com/azure/backup/backup-azure-sql-mabs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage SQL server databases in Azure VMs using Azure Backup via CLI" href="https://learn.microsoft.com/azure/backup/backup-azure-sql-manage-cli?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Restore SQL server databases in Azure VMs using Azure Backup via CLI" href="https://learn.microsoft.com/azure/backup/backup-azure-sql-restore-cli?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Back up SQL server databases in Azure VMs using Azure Backup via REST API" href="https://learn.microsoft.com/azure/backup/backup-azure-sql-vm-rest-api?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Back up multiple SQL Server VMs from the vault" href="https://learn.microsoft.com/azure/backup/backup-sql-server-database-azure-vms?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Design Globally Available Services - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/designing-cloud-solutions-for-disaster-recovery?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Migrate Azure Database for PostgreSQL flexible server v1 backups to v2 experience by using Azure portal (preview) - Azure Backup" href="https://learn.microsoft.com/azure/backup/backup-azure-postgresql-flex-server-elastic-cluster-v2-migrate?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Design a Ransomware-Resilient Backup Architecture by Using Azure Backup - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/security/ransomware-resilient-backup-architecture?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Recover data from an Azure Backup Server by using Azure Backup" href="https://learn.microsoft.com/azure/backup/backup-azure-alternate-dpm-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot data recovery from Microsoft Azure Backup Server by using Azure Backup" href="https://learn.microsoft.com/azure/backup/backup-azure-alternate-dpm-server-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create and Configure Recovery Services Vaults" href="https://learn.microsoft.com/azure/backup/backup-create-recovery-services-vault?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="FAQ - Protect backups from Ransomware with Azure Backup - Azure Backup" href="https://learn.microsoft.com/azure/backup/protect-backups-from-ransomware-faq?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Architecture strategies for disaster recovery - Microsoft Azure Well-Architected Framework" href="https://learn.microsoft.com/azure/well-architected/reliability/disaster-recovery?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What is Resiliency?" href="https://learn.microsoft.com/azure/resiliency/resiliency-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (16)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Back up SQL server databases in Azure VMs using Azure Backup via CLI" href="https://learn.microsoft.com/azure/backup/backup-azure-sql-backup-cli?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Back Up SQL Server to Azure with Azure Backup Server (MABS)" href="https://learn.microsoft.com/azure/backup/backup-azure-sql-mabs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage SQL server databases in Azure VMs using Azure Backup via CLI" href="https://learn.microsoft.com/azure/backup/backup-azure-sql-manage-cli?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Restore SQL server databases in Azure VMs using Azure Backup via CLI" href="https://learn.microsoft.com/azure/backup/backup-azure-sql-restore-cli?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Back up SQL server databases in Azure VMs using Azure Backup via REST API" href="https://learn.microsoft.com/azure/backup/backup-azure-sql-vm-rest-api?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Back up multiple SQL Server VMs from the vault" href="https://learn.microsoft.com/azure/backup/backup-sql-server-database-azure-vms?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Design Globally Available Services - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/designing-cloud-solutions-for-disaster-recovery?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Migrate Azure Database for PostgreSQL flexible server v1 backups to v2 experience by using Azure portal (preview) - Azure Backup" href="https://learn.microsoft.com/azure/backup/backup-azure-postgresql-flex-server-elastic-cluster-v2-migrate?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Design a Ransomware-Resilient Backup Architecture by Using Azure Backup - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/security/ransomware-resilient-backup-architecture?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Recover data from an Azure Backup Server by using Azure Backup" href="https://learn.microsoft.com/azure/backup/backup-azure-alternate-dpm-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot data recovery from Microsoft Azure Backup Server by using Azure Backup" href="https://learn.microsoft.com/azure/backup/backup-azure-alternate-dpm-server-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create and Configure Recovery Services Vaults" href="https://learn.microsoft.com/azure/backup/backup-create-recovery-services-vault?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="FAQ - Protect backups from Ransomware with Azure Backup - Azure Backup" href="https://learn.microsoft.com/azure/backup/protect-backups-from-ransomware-faq?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Architecture strategies for disaster recovery - Microsoft Azure Well-Architected Framework" href="https://learn.microsoft.com/azure/well-architected/reliability/disaster-recovery?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="What is Resiliency?" href="https://learn.microsoft.com/azure/resiliency/resiliency-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Back up and restore SQL Server databases to Azure with DPM" href="https://learn.microsoft.com/azure/backup/backup-azure-backup-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -749,6 +788,9 @@ The Microsoft Learn module "Design a solution for backup and disaster recovery" 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="About Azure Files backup" href="https://learn.microsoft.com/azure/backup/azure-file-share-backup-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Overview of Azure Blobs backup - Azure Backup" href="https://learn.microsoft.com/azure/backup/blob-backup-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Best Practices for Disaster Recovery with Azure File Sync" href="https://learn.microsoft.com/azure/storage/file-sync/file-sync-disaster-recovery-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Back up your data to Azure with Commvault" href="https://learn.microsoft.com/azure/storage/solution-integration/validated-partners/backup-archive-disaster-recovery/commvault/commvault-solution-guide?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Back up your data to Azure with DobiProtect" href="https://learn.microsoft.com/azure/storage/solution-integration/validated-partners/backup-archive-disaster-recovery/datadobi/datadobi-solution-guide?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Azure Data Protection with Veeam" href="https://learn.microsoft.com/azure/storage/solution-integration/validated-partners/backup-archive-disaster-recovery/veeam/veeam-solution-guide?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -763,6 +805,12 @@ The Microsoft Learn module "Design a solution for backup and disaster recovery" 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Describe high availability and disaster recovery strategies" href="https://learn.microsoft.com/training/modules/describe-high-availability-disaster-recovery-strategies?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Explore IaaS and PaaS solutions for high availability and disaster recovery" href="https://learn.microsoft.com/training/modules/explore-iaas-paas-platform-tools-for-high-availability-disaster-recovery?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Overview of SQL Server Always on Availability Groups - SQL Server on Azure VMs" href="https://learn.microsoft.com/azure/azure-sql/virtual-machines/windows/availability-group-overview?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -799,7 +847,7 @@ The Microsoft Learn module "Design a data storage solution for relational data" 
 #### Recommend a high availability solution for semi-structured and unstructured data
 
 :::note
-The Microsoft Learn module "Design a data storage solution for non-relational data" also covers this task. It is listed once, under [Recommend a solution for data protection](#recommend-a-solution-for-data-protection) in the skill group Design data storage solutions for relational data.
+We have not picked a page for this task yet.
 :::
 
 ## Design infrastructure solutions (30–35%)
@@ -911,6 +959,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
+      <LinkCard title="Design an application architecture" href="https://learn.microsoft.com/training/modules/design-application-architecture?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Azure Application Gateway" href="https://learn.microsoft.com/training/modules/intro-to-azure-application-gateway?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -1134,30 +1183,34 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Migrate Databases at Scale Using Azure PowerShell / CLI" href="https://learn.microsoft.com/azure/dms/migration-dms-powershell-cli?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Azure Synapse Analytics: Migration guide" href="https://learn.microsoft.com/azure/synapse-analytics/migration-guides/migrate-to-synapse-analytics-guide?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Migrate Oracle workloads to Oracle Database@Azure" href="https://learn.microsoft.com/azure/virtual-machines/workloads/oracle/oracle-migration-oracle-database-at-azure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Migrate Data Using Striim - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/migrate-data-striim?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Migrate Mainframe Data Tier to Azure with mLogica LIBER*IRIS - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-data-platform?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Migrate Mainframe Data to Azure - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-rdrs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage After Migration - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/manage-data-after-migrating-to-database?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to Manage a Hyperscale Database - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/manage-hyperscale-database?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Migrate from DTU to vCore - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/migrate-dtu-to-vcore?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create Instance Pool - Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/managed-instance/instance-pools-configure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Migrate TDE certificate from SQL Server - Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/managed-instance/tde-certificate-migrate?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Db2 to Azure SQL Managed Instance: Migration guide - Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/migration-guides/managed-instance/db2-to-managed-instance-guide?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Db2 to SQL Server on Azure VM: Migration Guide - SQL Server on Azure VMs" href="https://learn.microsoft.com/azure/azure-sql/migration-guides/virtual-machines/db2-to-sql-on-azure-vm-guide?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="MySQL to Azure Database for MySQL Data Migration - MySQL Login Migration" href="https://learn.microsoft.com/azure/dms/concepts-migrate-azure-mysql-login-migration?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="MySQL to Azure Database for MySQL Data Migration - MySQL Replicate Changes" href="https://learn.microsoft.com/azure/dms/concepts-migrate-azure-mysql-replicate-changes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="MySQL to Azure Database for MySQL Data Migration - MySQL Schema Migration" href="https://learn.microsoft.com/azure/dms/concepts-migrate-azure-mysql-schema-migration?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Known Issues: Migrate from MongoDB to Azure Cosmos DB - Azure Database Migration Service" href="https://learn.microsoft.com/azure/dms/known-issues-mongo-cosmos-db?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="MySQL to Azure Database for MySQL Data Migration - MySQL Consistent Backup" href="https://learn.microsoft.com/azure/dms/migrate-azure-mysql-consistent-backup?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Provide Infrastructure Credentials to Discover Storage and Network, and Guest OS Credentials to Discover Software, Dependencies, and Databases - Azure Migrate" href="https://learn.microsoft.com/azure/migrate/add-server-credentials?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PostgreSQL Assessment Rules to Detect Blockers and Compatibility Issues" href="https://learn.microsoft.com/azure/migrate/assessment-rules-for-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of Assessments for Migration to Azure Database for MySQL (preview)" href="https://learn.microsoft.com/azure/migrate/assessments-overview-migrate-to-azure-db-mysql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Review Discovered Inventory (Preview) in Azure Migrate - Azure Migrate" href="https://learn.microsoft.com/azure/migrate/how-to-review-discovered-inventory?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to review the assessments created for migration to SQL Server on Azure VM, Azure SQL Managed Instance and Azure SQL Database" href="https://learn.microsoft.com/azure/migrate/review-sql-assessment?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Tools for Netezza data warehouse migration to Azure Synapse Analytics" href="https://learn.microsoft.com/azure/synapse-analytics/migration-guides/netezza/6-microsoft-third-party-migration-tools?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Tools for Oracle data warehouse migration to Azure Synapse Analytics" href="https://learn.microsoft.com/azure/synapse-analytics/migration-guides/oracle/6-microsoft-third-party-migration-tools?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Tools for Teradata data warehouse migration to Azure Synapse Analytics" href="https://learn.microsoft.com/azure/synapse-analytics/migration-guides/teradata/6-microsoft-third-party-migration-tools?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (23)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Migrate Data Using Striim - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/migrate-data-striim?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Migrate Mainframe Data Tier to Azure with mLogica LIBER*IRIS - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-data-platform?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Migrate Mainframe Data to Azure - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-rdrs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage After Migration - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/manage-data-after-migrating-to-database?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to Manage a Hyperscale Database - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/manage-hyperscale-database?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Migrate from DTU to vCore - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/migrate-dtu-to-vcore?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create Instance Pool - Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/managed-instance/instance-pools-configure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Migrate TDE certificate from SQL Server - Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/managed-instance/tde-certificate-migrate?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Db2 to Azure SQL Managed Instance: Migration guide - Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/migration-guides/managed-instance/db2-to-managed-instance-guide?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Db2 to SQL Server on Azure VM: Migration Guide - SQL Server on Azure VMs" href="https://learn.microsoft.com/azure/azure-sql/migration-guides/virtual-machines/db2-to-sql-on-azure-vm-guide?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="MySQL to Azure Database for MySQL Data Migration - MySQL Login Migration" href="https://learn.microsoft.com/azure/dms/concepts-migrate-azure-mysql-login-migration?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="MySQL to Azure Database for MySQL Data Migration - MySQL Replicate Changes" href="https://learn.microsoft.com/azure/dms/concepts-migrate-azure-mysql-replicate-changes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="MySQL to Azure Database for MySQL Data Migration - MySQL Schema Migration" href="https://learn.microsoft.com/azure/dms/concepts-migrate-azure-mysql-schema-migration?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Known Issues: Migrate from MongoDB to Azure Cosmos DB - Azure Database Migration Service" href="https://learn.microsoft.com/azure/dms/known-issues-mongo-cosmos-db?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="MySQL to Azure Database for MySQL Data Migration - MySQL Consistent Backup" href="https://learn.microsoft.com/azure/dms/migrate-azure-mysql-consistent-backup?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Provide Infrastructure Credentials to Discover Storage and Network, and Guest OS Credentials to Discover Software, Dependencies, and Databases - Azure Migrate" href="https://learn.microsoft.com/azure/migrate/add-server-credentials?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PostgreSQL Assessment Rules to Detect Blockers and Compatibility Issues" href="https://learn.microsoft.com/azure/migrate/assessment-rules-for-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Overview of Assessments for Migration to Azure Database for MySQL (preview)" href="https://learn.microsoft.com/azure/migrate/assessments-overview-migrate-to-azure-db-mysql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Review Discovered Inventory (Preview) in Azure Migrate - Azure Migrate" href="https://learn.microsoft.com/azure/migrate/how-to-review-discovered-inventory?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to review the assessments created for migration to SQL Server on Azure VM, Azure SQL Managed Instance and Azure SQL Database" href="https://learn.microsoft.com/azure/migrate/review-sql-assessment?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Tools for Netezza data warehouse migration to Azure Synapse Analytics" href="https://learn.microsoft.com/azure/synapse-analytics/migration-guides/netezza/6-microsoft-third-party-migration-tools?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Tools for Oracle data warehouse migration to Azure Synapse Analytics" href="https://learn.microsoft.com/azure/synapse-analytics/migration-guides/oracle/6-microsoft-third-party-migration-tools?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Tools for Teradata data warehouse migration to Azure Synapse Analytics" href="https://learn.microsoft.com/azure/synapse-analytics/migration-guides/teradata/6-microsoft-third-party-migration-tools?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 

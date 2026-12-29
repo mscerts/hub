@@ -8,6 +8,8 @@ export interface SkillsChange {
   before: string;
   after: string;
   summary: string;
+  /** The old and new words of the reworded tasks, when the change is only a few of them. */
+  reworded?: { old: string; new: string }[];
   /** Course pages only: which of the two versions of the course the text is. */
   course?: string;
   /** The page that shows what changed, from the root of the site. */

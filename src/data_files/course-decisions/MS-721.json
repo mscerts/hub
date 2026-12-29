@@ -1157,6 +1157,32 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "Microsoft Teams compliance recording (third-party) - Microsoft Teams"
+    },
+    {
+      "task": "configure-and-manage-teams-rooms-and-devices/manage-and-maintain-teams-rooms-and-devices/@foundations",
+      "target": "/entra/identity/devices/concept-primary-refresh-token",
+      "decision": "reject",
+      "reason": "About the token behind sign-in in Windows, deeper than anything the exam asks about Teams devices.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "configure-and-manage-teams-rooms-and-devices/manage-and-maintain-teams-rooms-and-devices/@foundations",
+      "target": "/entra/identity/devices/concept-tokens-microsoft-entra-id",
+      "decision": "reject",
+      "reason": "About the kinds of tokens in Microsoft Entra ID, deeper than anything the exam asks about Teams devices.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-phone-and-pstn-connectivity/@foundations",
+      "target": "/training/modules/plan-teams-phone-system",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces the planning of Teams Phone, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
   "excludedFamilies": []

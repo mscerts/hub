@@ -2,10 +2,10 @@
 title: AB-650 Study Guide Course
 description: "Follow a structured AB-650 course organized by study guide task, with Microsoft Learn training and documentation for Administering Microsoft 365 and AI Services."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AB-650 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-650?WT.mc_id=studentamb_165290). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AB-650 labs page](/certs/labs/aibusiness/ab-650/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AB-650 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-650?WT.mc_id=studentamb_165290). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Most skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AB-650 labs page](/certs/labs/aibusiness/ab-650/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [AB-650 Study Materials](/certs/aibusiness/ab-650/) page.
 :::
@@ -30,8 +30,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Introduction to Microsoft 365 core services and admin controls" href="https://learn.microsoft.com/training/modules/introduction-microsoft-365-core-services-admin-control?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/introduction-to-entra-id-2026?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understand Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/understand-azure-active-directory?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
@@ -78,19 +76,23 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Gather the information you need to create DNS records" href="https://learn.microsoft.com/microsoft-365/domains/information-for-dns-records?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Add or replace a onmicrosoft.com fallback domain" href="https://learn.microsoft.com/microsoft-365/domains/add-or-replace-your-onmicrosoftcom-domain?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="External Domain Name System records for Microsoft 365" href="https://learn.microsoft.com/microsoft-365/networking/external-domain-name-system-records?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Select the domain to use for email from Microsoft 365 products" href="https://learn.microsoft.com/microsoft-365/admin/email/select-domain-to-use-for-email-from-microsoft-365-products?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Bulk changes to usernames during verified domain changes" href="https://learn.microsoft.com/entra/identity/monitoring-health/troubleshoot-audit-data-verified-domain?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Admin takeover of an unmanaged directory" href="https://learn.microsoft.com/entra/identity/users/domains-admin-takeover?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Change subdomain authentication type using PowerShell and Graph" href="https://learn.microsoft.com/entra/identity/users/domains-verify-custom-subdomain?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Update DNS records to keep your website with your current hosting provider" href="https://learn.microsoft.com/microsoft-365/domains/update-dns-records-to-retain-current-hosting-provider?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Change your email address to use your custom domain" href="https://learn.microsoft.com/microsoft-365/admin/email/change-email-address?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Buy a Domain Name in Microsoft 365" href="https://learn.microsoft.com/microsoft-365/domains/buy-a-domain-name?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Find and fix issues after adding your domain or DNS records" href="https://learn.microsoft.com/microsoft-365/domains/find-and-fix-issues?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Find your domain registrar and DNS hosting provider" href="https://learn.microsoft.com/microsoft-365/domains/find-your-domain-registrar?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Perform an internal admin takeover" href="https://learn.microsoft.com/microsoft-365/identity/become-the-admin?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Remove a domain from another account" href="https://learn.microsoft.com/microsoft-365/domains/remove-a-domain-from-another-account?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Domains Frequently Asked Questions" href="https://learn.microsoft.com/microsoft-365/domains/domains-faq?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (12)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Select the domain to use for email from Microsoft 365 products" href="https://learn.microsoft.com/microsoft-365/admin/email/select-domain-to-use-for-email-from-microsoft-365-products?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Bulk changes to usernames during verified domain changes" href="https://learn.microsoft.com/entra/identity/monitoring-health/troubleshoot-audit-data-verified-domain?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Admin takeover of an unmanaged directory" href="https://learn.microsoft.com/entra/identity/users/domains-admin-takeover?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Change subdomain authentication type using PowerShell and Graph" href="https://learn.microsoft.com/entra/identity/users/domains-verify-custom-subdomain?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Update DNS records to keep your website with your current hosting provider" href="https://learn.microsoft.com/microsoft-365/domains/update-dns-records-to-retain-current-hosting-provider?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Change your email address to use your custom domain" href="https://learn.microsoft.com/microsoft-365/admin/email/change-email-address?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Buy a Domain Name in Microsoft 365" href="https://learn.microsoft.com/microsoft-365/domains/buy-a-domain-name?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Find and fix issues after adding your domain or DNS records" href="https://learn.microsoft.com/microsoft-365/domains/find-and-fix-issues?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Find your domain registrar and DNS hosting provider" href="https://learn.microsoft.com/microsoft-365/domains/find-your-domain-registrar?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Perform an internal admin takeover" href="https://learn.microsoft.com/microsoft-365/identity/become-the-admin?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Remove a domain from another account" href="https://learn.microsoft.com/microsoft-365/domains/remove-a-domain-from-another-account?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Domains Frequently Asked Questions" href="https://learn.microsoft.com/microsoft-365/domains/domains-faq?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -268,7 +270,6 @@ The Microsoft Learn module "Govern SharePoint and OneDrive for Microsoft Copilot
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Restricted SharePoint Search" href="https://learn.microsoft.com/sharepoint/restricted-sharepoint-search?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Restrict SharePoint site access with Microsoft 365 groups and Microsoft Entra security groups - SharePoint in Microsoft 365" href="https://learn.microsoft.com/sharepoint/restricted-access-control?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Restrict discovery of SharePoint sites and content - SharePoint in Microsoft 365" href="https://learn.microsoft.com/sharepoint/restricted-content-discovery?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -286,12 +287,14 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
-      <LinkCard title="Describe the identity protection and governance capabilities of Microsoft Entra" href="https://learn.microsoft.com/training/modules/describe-identity-protection-governance-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe identity concepts" href="https://learn.microsoft.com/training/modules/describe-identity-principles-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Describe the identity protection and governance capabilities of Microsoft Entra" href="https://learn.microsoft.com/training/modules/describe-identity-protection-governance-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe access management capabilities of Microsoft Entra" href="https://learn.microsoft.com/training/modules/explore-access-management-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe the function and identity types of Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/explore-basic-services-identity-types?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore identity in Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/explore-identity-azure-active-directory?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand the Windows PowerShell pipeline" href="https://learn.microsoft.com/training/modules/understand-windows-powershell-pipeline?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Understand Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/understand-azure-active-directory?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Introduction to Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/introduction-to-entra-id-2026?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore Microsoft 365 security foundations" href="https://learn.microsoft.com/training/modules/explore-microsoft-365-security-foundations?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand the command syntax in Windows PowerShell" href="https://learn.microsoft.com/training/modules/understand-command-syntax-windows-powershell?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -351,27 +354,31 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Download a list of users in the Azure portal (Preview)" href="https://learn.microsoft.com/entra/identity/users/users-bulk-download?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Bulk restore deleted users in the Azure portal - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/users/users-bulk-restore?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="User management enhancements" href="https://learn.microsoft.com/entra/identity/users/users-search-enhanced?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Step 2 - Save the contents of a former employee's mailbox" href="https://learn.microsoft.com/microsoft-365/identity/remove-former-employee-step-2?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Step 3 - Wipe and block a former employee's mobile device" href="https://learn.microsoft.com/microsoft-365/identity/remove-former-employee-step-3?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Step 5 - Give another employee access to OneDrive and Outlook data" href="https://learn.microsoft.com/microsoft-365/identity/remove-former-employee-step-5?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Step 6 - Remove and delete a Microsoft 365 for business license from a former employee" href="https://learn.microsoft.com/microsoft-365/identity/remove-former-employee-step-6?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add another email alias for a user" href="https://learn.microsoft.com/microsoft-365/admin/email/add-another-email-alias-for-a-user?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage and monitor priority accounts" href="https://learn.microsoft.com/microsoft-365/admin/security-and-compliance/priority-accounts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Synchronize domain users to Microsoft 365" href="https://learn.microsoft.com/microsoft-365/domains/manage-domain-users?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Invite users to a Microsoft 365 business subscription" href="https://learn.microsoft.com/microsoft-365/admin/simplified-signup/admin-invite-business-standard?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage Microsoft 365 with PowerShell" href="https://learn.microsoft.com/microsoft-365/identity/manage-microsoft-365-with-microsoft-365-powershell?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Prepare a nonroutable domain for directory synchronization" href="https://learn.microsoft.com/microsoft-365/identity/prepare-a-non-routable-domain-for-directory-synchronization?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Prepare for directory synchronization to Microsoft 365" href="https://learn.microsoft.com/microsoft-365/identity/prepare-for-directory-synchronization?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Subscriptions, licenses, accounts, and tenants for Microsoft's cloud offerings" href="https://learn.microsoft.com/microsoft-365/tenant/subscriptions-licenses-accounts-and-tenants-for-microsoft-cloud-offerings?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Bulk operations service limitations" href="https://learn.microsoft.com/entra/fundamentals/bulk-operations-service-limitations?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Default user permissions" href="https://learn.microsoft.com/entra/fundamentals/users-default-permissions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan and troubleshoot User Principal Name changes in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/connect/howto-troubleshoot-upn-changes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Clean up unmanaged Microsoft Entra accounts" href="https://learn.microsoft.com/entra/identity/users/clean-up-unmanaged-accounts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Users, groups, licensing, and roles in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/users/directory-overview-user-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Self-service sign up for email-verified users" href="https://learn.microsoft.com/entra/identity/users/directory-self-service-signup?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign, update, list, or remove custom security attributes for a user" href="https://learn.microsoft.com/entra/identity/users/users-custom-security-attributes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Revoke user access in an emergency in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/users/users-revoke-access?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (20)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Step 2 - Save the contents of a former employee's mailbox" href="https://learn.microsoft.com/microsoft-365/identity/remove-former-employee-step-2?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Step 3 - Wipe and block a former employee's mobile device" href="https://learn.microsoft.com/microsoft-365/identity/remove-former-employee-step-3?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Step 5 - Give another employee access to OneDrive and Outlook data" href="https://learn.microsoft.com/microsoft-365/identity/remove-former-employee-step-5?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Step 6 - Remove and delete a Microsoft 365 for business license from a former employee" href="https://learn.microsoft.com/microsoft-365/identity/remove-former-employee-step-6?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add another email alias for a user" href="https://learn.microsoft.com/microsoft-365/admin/email/add-another-email-alias-for-a-user?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage and monitor priority accounts" href="https://learn.microsoft.com/microsoft-365/admin/security-and-compliance/priority-accounts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Synchronize domain users to Microsoft 365" href="https://learn.microsoft.com/microsoft-365/domains/manage-domain-users?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Invite users to a Microsoft 365 business subscription" href="https://learn.microsoft.com/microsoft-365/admin/simplified-signup/admin-invite-business-standard?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage Microsoft 365 with PowerShell" href="https://learn.microsoft.com/microsoft-365/identity/manage-microsoft-365-with-microsoft-365-powershell?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Prepare a nonroutable domain for directory synchronization" href="https://learn.microsoft.com/microsoft-365/identity/prepare-a-non-routable-domain-for-directory-synchronization?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Prepare for directory synchronization to Microsoft 365" href="https://learn.microsoft.com/microsoft-365/identity/prepare-for-directory-synchronization?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Subscriptions, licenses, accounts, and tenants for Microsoft's cloud offerings" href="https://learn.microsoft.com/microsoft-365/tenant/subscriptions-licenses-accounts-and-tenants-for-microsoft-cloud-offerings?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Bulk operations service limitations" href="https://learn.microsoft.com/entra/fundamentals/bulk-operations-service-limitations?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Default user permissions" href="https://learn.microsoft.com/entra/fundamentals/users-default-permissions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Plan and troubleshoot User Principal Name changes in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/hybrid/connect/howto-troubleshoot-upn-changes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Clean up unmanaged Microsoft Entra accounts" href="https://learn.microsoft.com/entra/identity/users/clean-up-unmanaged-accounts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Users, groups, licensing, and roles in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/users/directory-overview-user-model?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Self-service sign up for email-verified users" href="https://learn.microsoft.com/entra/identity/users/directory-self-service-signup?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Assign, update, list, or remove custom security attributes for a user" href="https://learn.microsoft.com/entra/identity/users/users-custom-security-attributes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Revoke user access in an emergency in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/users/users-revoke-access?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -395,19 +402,23 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Guests in the Microsoft 365 admin center" href="https://learn.microsoft.com/microsoft-365/identity/about-guest-users?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Cross-tenant access overview - Microsoft Entra External ID" href="https://learn.microsoft.com/entra/external-id/cross-tenant-access-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Cross-tenant access settings - Microsoft Entra External ID" href="https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra B2B best practices and recommendations" href="https://learn.microsoft.com/entra/external-id/b2b-fundamentals?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="About B2B Invitations" href="https://learn.microsoft.com/entra/external-id/invitation-email-elements?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Leave an organization" href="https://learn.microsoft.com/entra/external-id/leave-the-organization?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra B2B collaboration invitation redemption" href="https://learn.microsoft.com/entra/external-id/redemption-experience?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot B2B issues" href="https://learn.microsoft.com/entra/external-id/troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What is Microsoft Entra B2B collaboration?" href="https://learn.microsoft.com/entra/external-id/what-is-b2b?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Auditing and reporting a B2B collaboration user" href="https://learn.microsoft.com/entra/external-id/auditing-and-reporting?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add sponsors to a guest user in the Microsoft Entra admin center - External ID" href="https://learn.microsoft.com/entra/external-id/b2b-sponsors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use Microsoft Entra Accounts" href="https://learn.microsoft.com/entra/external-id/default-account?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Invite internal users to B2B collaboration" href="https://learn.microsoft.com/entra/external-id/invite-internal-users?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use Microsoft Accounts" href="https://learn.microsoft.com/entra/external-id/microsoft-account?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Reset guest redemption status" href="https://learn.microsoft.com/entra/external-id/reset-redemption-status?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (12)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Microsoft Entra B2B best practices and recommendations" href="https://learn.microsoft.com/entra/external-id/b2b-fundamentals?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="About B2B Invitations" href="https://learn.microsoft.com/entra/external-id/invitation-email-elements?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Leave an organization" href="https://learn.microsoft.com/entra/external-id/leave-the-organization?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra B2B collaboration invitation redemption" href="https://learn.microsoft.com/entra/external-id/redemption-experience?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot B2B issues" href="https://learn.microsoft.com/entra/external-id/troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="What is Microsoft Entra B2B collaboration?" href="https://learn.microsoft.com/entra/external-id/what-is-b2b?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Auditing and reporting a B2B collaboration user" href="https://learn.microsoft.com/entra/external-id/auditing-and-reporting?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add sponsors to a guest user in the Microsoft Entra admin center - External ID" href="https://learn.microsoft.com/entra/external-id/b2b-sponsors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use Microsoft Entra Accounts" href="https://learn.microsoft.com/entra/external-id/default-account?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Invite internal users to B2B collaboration" href="https://learn.microsoft.com/entra/external-id/invite-internal-users?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use Microsoft Accounts" href="https://learn.microsoft.com/entra/external-id/microsoft-account?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Reset guest redemption status" href="https://learn.microsoft.com/entra/external-id/reset-redemption-status?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -443,14 +454,18 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Add a user or contact to a distribution group" href="https://learn.microsoft.com/microsoft-365/admin/email/add-user-or-contact-to-distribution-list?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="How to manage groups" href="https://learn.microsoft.com/entra/fundamentals/how-to-manage-groups?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create or Edit a Dynamic Membership Group and Get Its Processing Status - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/users/groups-create-rule?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft 365 Groups and Microsoft Teams - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/office-365-groups?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Learn About Groups, Group Membership, and Access" href="https://learn.microsoft.com/entra/fundamentals/concept-learn-about-groups?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft 365 admin center groups reports" href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/office-365-groups-ww?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Compare types of groups in Microsoft 365" href="https://learn.microsoft.com/microsoft-365/identity/compare-groups?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft 365 Group mailbox size management" href="https://learn.microsoft.com/microsoft-365/identity/group-mailbox-size-management?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Send Email as a Distribution List" href="https://learn.microsoft.com/microsoft-365/admin/manage/send-email-as-distribution-list?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage Folders and Rules feature in Microsoft 365 Groups" href="https://learn.microsoft.com/microsoft-365/enterprise/manage-folders-and-rules-feature?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (7)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Microsoft 365 Groups and Microsoft Teams - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/office-365-groups?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Learn About Groups, Group Membership, and Access" href="https://learn.microsoft.com/entra/fundamentals/concept-learn-about-groups?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft 365 admin center groups reports" href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/office-365-groups-ww?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Compare types of groups in Microsoft 365" href="https://learn.microsoft.com/microsoft-365/identity/compare-groups?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft 365 Group mailbox size management" href="https://learn.microsoft.com/microsoft-365/identity/group-mailbox-size-management?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Send Email as a Distribution List" href="https://learn.microsoft.com/microsoft-365/admin/manage/send-email-as-distribution-list?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage Folders and Rules feature in Microsoft 365 Groups" href="https://learn.microsoft.com/microsoft-365/enterprise/manage-folders-and-rules-feature?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -479,24 +494,28 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Microsoft Entra Built-in Roles - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="About administrator roles in the Microsoft 365 admin center" href="https://learn.microsoft.com/microsoft-365/admin-center/about-admin-roles?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Assign admin roles in the Microsoft 365 admin center" href="https://learn.microsoft.com/microsoft-365/identity/assign-admin-roles?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Complete an access review of Azure resource and Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-complete-roles-and-resource-roles-review?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create an access review of Azure resource and Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Security alerts for Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-configure-security-alerts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View audit log report for Microsoft Entra roles in Microsoft Entra PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-use-audit-log?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Perform an access review of Azure resource and Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-perform-roles-and-resource-roles-review?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Roles you can't manage in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-roles?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra roles Discovery and insights (preview) in Privileged Identity Management former Security Wizard" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-security-wizard?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot resource access denied in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Activate your group membership or ownership in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-activate-roles?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure PIM for Groups settings" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-role-settings?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Approve activation requests for group members and owners" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-approval-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan a Privileged Identity Management deployment" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-deployment-plan?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Email notifications in Privileged Identity Management (PIM)" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-email-notifications?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign eligibility for a group in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-assign-member-owner?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit activity history for group assignments in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-audit?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Bring groups into Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-discover-groups?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Extend or renew PIM for groups assignments" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-renew-extend?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (17)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Complete an access review of Azure resource and Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-complete-roles-and-resource-roles-review?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create an access review of Azure resource and Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Security alerts for Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-configure-security-alerts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View audit log report for Microsoft Entra roles in Microsoft Entra PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-use-audit-log?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Perform an access review of Azure resource and Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-perform-roles-and-resource-roles-review?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Roles you can't manage in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-roles?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra roles Discovery and insights (preview) in Privileged Identity Management former Security Wizard" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-security-wizard?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot resource access denied in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Activate your group membership or ownership in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-activate-roles?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure PIM for Groups settings" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-role-settings?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Approve activation requests for group members and owners" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-approval-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Plan a Privileged Identity Management deployment" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-deployment-plan?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Email notifications in Privileged Identity Management (PIM)" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-email-notifications?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Assign eligibility for a group in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-assign-member-owner?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit activity history for group assignments in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-audit?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Bring groups into Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-discover-groups?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Extend or renew PIM for groups assignments" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-renew-extend?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -562,11 +581,11 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Microsoft Entra authentication overview" href="https://learn.microsoft.com/entra/identity/authentication/overview-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Entra CBA Overview" href="https://learn.microsoft.com/entra/identity/authentication/concept-certificate-based-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Entra multifactor authentication overview" href="https://learn.microsoft.com/entra/identity/authentication/concept-mfa-howitworks?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Account Recovery Overview in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-account-recovery-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of Conditional Access Authentication Strengths" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strengths?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra authentication overview" href="https://learn.microsoft.com/entra/identity/authentication/overview-authentication?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Self-service password reset deep dive - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-sspr-howitworks?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Combined registration for SSPR and Microsoft Entra multifactor authentication - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-registration-mfa-sspr-combined?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What are Microsoft Entra Conditional Access policy plans? (preview) - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-policy-plans?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -603,13 +622,17 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Configure a Temporary Access Pass in Microsoft Entra ID to register passwordless authentication methods" href="https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Manage authentication methods for Microsoft Entra multifactor authentication - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/howto-mfa-userdevicesettings?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Passwordless sign-in with Authenticator" href="https://learn.microsoft.com/entra/identity/authentication/howto-authentication-passwordless-phone?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enhance accessibility with multifactor authentication in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/accessibility/authentication-methods-accessibility?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra External MFA Method Provider Reference" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-external-method-provider?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Platform Credential for macOS authentication method in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-platform-credential-for-macos?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra multifactor authentication versions and consumption plans" href="https://learn.microsoft.com/entra/identity/authentication/concept-mfa-licensing?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Register a synced passkey (FIDO2)" href="https://learn.microsoft.com/entra/identity/authentication/how-to-register-passkey?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Authentication Methods Activity" href="https://learn.microsoft.com/entra/identity/authentication/howto-authentication-methods-activity?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (6)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Enhance accessibility with multifactor authentication in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/accessibility/authentication-methods-accessibility?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra External MFA Method Provider Reference" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-external-method-provider?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Platform Credential for macOS authentication method in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-platform-credential-for-macos?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra multifactor authentication versions and consumption plans" href="https://learn.microsoft.com/entra/identity/authentication/concept-mfa-licensing?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Register a synced passkey (FIDO2)" href="https://learn.microsoft.com/entra/identity/authentication/how-to-register-passkey?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Authentication Methods Activity" href="https://learn.microsoft.com/entra/identity/authentication/howto-authentication-methods-activity?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -726,12 +749,16 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
       <LinkCard title="Build Conditional Access policies in Microsoft Entra" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-policies?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Risk policies - Microsoft Entra ID Protection" href="https://learn.microsoft.com/entra/id-protection/howto-identity-protection-configure-risk-policies?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is Microsoft Entra ID Protection?" href="https://learn.microsoft.com/entra/id-protection/overview-identity-protection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Require MFA for Azure management with Conditional Access" href="https://learn.microsoft.com/entra/identity/conditional-access/policy-old-require-mfa-azure-mgmt?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Migrate from custom controls to external MFA in Conditional Access" href="https://learn.microsoft.com/entra/identity/conditional-access/how-to-migrate-custom-controls-external-mfa?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Impact analysis of risk-based access policies workbook" href="https://learn.microsoft.com/entra/id-protection/workbook-risk-based-policy-impact?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Security Defaults for Microsoft Entra ID - Microsoft Entra" href="https://learn.microsoft.com/entra/fundamentals/security-defaults?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Remediate risks and unblock users" href="https://learn.microsoft.com/entra/id-protection/howto-identity-protection-remediate-unblock?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (5)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Require MFA for Azure management with Conditional Access" href="https://learn.microsoft.com/entra/identity/conditional-access/policy-old-require-mfa-azure-mgmt?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Migrate from custom controls to external MFA in Conditional Access" href="https://learn.microsoft.com/entra/identity/conditional-access/how-to-migrate-custom-controls-external-mfa?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Impact analysis of risk-based access policies workbook" href="https://learn.microsoft.com/entra/id-protection/workbook-risk-based-policy-impact?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Security Defaults for Microsoft Entra ID - Microsoft Entra" href="https://learn.microsoft.com/entra/fundamentals/security-defaults?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Remediate risks and unblock users" href="https://learn.microsoft.com/entra/id-protection/howto-identity-protection-remediate-unblock?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -1046,22 +1073,26 @@ The Microsoft Learn module "Configure Microsoft Copilot settings and extensibili
       <LinkCard title="Map non-Microsoft Entra ID Identities - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/map-non-entra-id?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Staged rollout for connectors - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft 365 Copilot connectors overview" href="https://learn.microsoft.com/plugins/overview-copilot-connector?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft 365 Copilot Connectors Usage Report - Microsoft 365 admin" href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Graph connector agent FAQ - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent-frequently-asked-questions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Connectors gallery - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft-built connectors gallery - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Partner-built connectors gallery - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-partners?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Monitor connector errors - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Federated connectors overview - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft 365 Copilot connectors FAQ - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Connectors item delete notifications - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/item-delete-notification?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage connectors - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Self-serve sync connectors overview - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/personal-sync-connectors-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Prebuilt connectors - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Prerequisites for deploying connectors - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View connection details - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/view-details?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Grant administrative rights to AI Administrators to manage Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/plugins/connector-admin-delegation?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (15)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Microsoft 365 Copilot Connectors Usage Report - Microsoft 365 admin" href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Graph connector agent FAQ - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent-frequently-asked-questions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Connectors gallery - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft-built connectors gallery - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Partner-built connectors gallery - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-partners?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Monitor connector errors - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/error-responses?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Federated connectors overview - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft 365 Copilot connectors FAQ - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Connectors item delete notifications - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/item-delete-notification?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage connectors - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Self-serve sync connectors overview - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/personal-sync-connectors-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Prebuilt connectors - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Prerequisites for deploying connectors - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View connection details - Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/microsoft-365/copilot/connectors/view-details?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Grant administrative rights to AI Administrators to manage Microsoft 365 Copilot connectors" href="https://learn.microsoft.com/plugins/connector-admin-delegation?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -1106,34 +1137,38 @@ The concepts behind the tasks of this skill group. Work through them first: the 
     <CardGrid>
       <LinkCard title="Agent identity sponsor tasks in Lifecycle Workflows" href="https://learn.microsoft.com/entra/id-governance/agent-sponsor-tasks?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Entra Agent ID lifecycle policies - Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/agent-lifecycle-policies?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Fundamental concepts in Microsoft Entra Agent ID" href="https://learn.microsoft.com/entra/agent-id/key-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Agent identities, service principals, and applications" href="https://learn.microsoft.com/entra/agent-id/agent-service-principals?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Check execution user scope of a workflow - Microsoft Entra ID" href="https://learn.microsoft.com/entra/id-governance/check-workflow-execution-scope?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create a lifecycle workflow - Microsoft Entra ID" href="https://learn.microsoft.com/entra/id-governance/create-lifecycle-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What are lifecycle workflows?" href="https://learn.microsoft.com/entra/id-governance/what-are-lifecycle-workflows?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure execution limits for Lifecycle Workflows" href="https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-execution-limits?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Delegated Workflow Management" href="https://learn.microsoft.com/entra/id-governance/manage-delegate-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage workflow properties" href="https://learn.microsoft.com/entra/id-governance/manage-workflow-properties?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage workflow versions" href="https://learn.microsoft.com/entra/id-governance/manage-workflow-tasks?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Cancel workflow runs using Lifecycle Workflows" href="https://learn.microsoft.com/entra/id-governance/cancel-workflow-runs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Check status of a Lifecycle workflow" href="https://learn.microsoft.com/entra/id-governance/check-status-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Customize emails sent from workflow tasks" href="https://learn.microsoft.com/entra/id-governance/customize-workflow-email?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Customize a workflow schedule" href="https://learn.microsoft.com/entra/id-governance/customize-workflow-schedule?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Delete a lifecycle workflow" href="https://learn.microsoft.com/entra/id-governance/delete-lifecycle-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Download workflow history reports" href="https://learn.microsoft.com/entra/id-governance/download-workflow-history?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Auditing Lifecycle Workflows" href="https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-audits?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Lifecycle workflow execution conditions and scheduling" href="https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-execution-conditions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Lifecycle Workflow History" href="https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-history?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Lifecycle Workflow Insights" href="https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-insights?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Lifecycle Workflows tasks and definitions" href="https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-tasks?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Lifecycle Workflows templates and categories" href="https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-templates?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Workflow Versioning" href="https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-versioning?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Run a workflow on-demand" href="https://learn.microsoft.com/entra/id-governance/on-demand-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Reprocess workflow runs using Lifecycle Workflows" href="https://learn.microsoft.com/entra/id-governance/reprocess-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Simulate workflow execution using the What-if tool" href="https://learn.microsoft.com/entra/id-governance/simulate-workflow-execution?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understanding lifecycle workflows" href="https://learn.microsoft.com/entra/id-governance/understanding-lifecycle-workflows?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What is Microsoft Entra Agent ID?" href="https://learn.microsoft.com/entra/agent-id/what-is-microsoft-entra-agent-id?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (27)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Fundamental concepts in Microsoft Entra Agent ID" href="https://learn.microsoft.com/entra/agent-id/key-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Agent identities, service principals, and applications" href="https://learn.microsoft.com/entra/agent-id/agent-service-principals?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Check execution user scope of a workflow - Microsoft Entra ID" href="https://learn.microsoft.com/entra/id-governance/check-workflow-execution-scope?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create a lifecycle workflow - Microsoft Entra ID" href="https://learn.microsoft.com/entra/id-governance/create-lifecycle-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="What are lifecycle workflows?" href="https://learn.microsoft.com/entra/id-governance/what-are-lifecycle-workflows?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure execution limits for Lifecycle Workflows" href="https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-execution-limits?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Delegated Workflow Management" href="https://learn.microsoft.com/entra/id-governance/manage-delegate-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage workflow properties" href="https://learn.microsoft.com/entra/id-governance/manage-workflow-properties?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage workflow versions" href="https://learn.microsoft.com/entra/id-governance/manage-workflow-tasks?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Cancel workflow runs using Lifecycle Workflows" href="https://learn.microsoft.com/entra/id-governance/cancel-workflow-runs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Check status of a Lifecycle workflow" href="https://learn.microsoft.com/entra/id-governance/check-status-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Customize emails sent from workflow tasks" href="https://learn.microsoft.com/entra/id-governance/customize-workflow-email?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Customize a workflow schedule" href="https://learn.microsoft.com/entra/id-governance/customize-workflow-schedule?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Delete a lifecycle workflow" href="https://learn.microsoft.com/entra/id-governance/delete-lifecycle-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Download workflow history reports" href="https://learn.microsoft.com/entra/id-governance/download-workflow-history?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Auditing Lifecycle Workflows" href="https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-audits?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Lifecycle workflow execution conditions and scheduling" href="https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-execution-conditions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Lifecycle Workflow History" href="https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-history?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Lifecycle Workflow Insights" href="https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-insights?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Lifecycle Workflows tasks and definitions" href="https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-tasks?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Lifecycle Workflows templates and categories" href="https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-templates?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Workflow Versioning" href="https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-versioning?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Run a workflow on-demand" href="https://learn.microsoft.com/entra/id-governance/on-demand-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Reprocess workflow runs using Lifecycle Workflows" href="https://learn.microsoft.com/entra/id-governance/reprocess-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Simulate workflow execution using the What-if tool" href="https://learn.microsoft.com/entra/id-governance/simulate-workflow-execution?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Understanding lifecycle workflows" href="https://learn.microsoft.com/entra/id-governance/understanding-lifecycle-workflows?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="What is Microsoft Entra Agent ID?" href="https://learn.microsoft.com/entra/agent-id/what-is-microsoft-entra-agent-id?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 

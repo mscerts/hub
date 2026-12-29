@@ -562,6 +562,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/intro-dynamics-365-business-central"
+              },
+              "title": "Introduction to the capabilities of Microsoft Dynamics 365 Business Central",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces Dynamics 365 Business Central, the product of the exam.",
+              "evidence": "Process and administer the sales cycle",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/dynamics365/business-central/dev-itpro/deployment/product-and-architecture-overview"
               },
@@ -1691,36 +1706,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/dynamics365/business-central/dev-itpro/developer/devenv-actions-overview"
-              },
-              "title": "Page Actions Overview in Business Central - Business Central",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains how page actions are organized into menus and groups, a concept that the page tasks build on.",
-              "evidence": "Learn how to organize Business Central page actions into menus and groups",
-              "decision": {
-                "by": "auto",
-                "at": "2026-12-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/business-central/dev-itpro/developer/devenv-designing-parts"
-              },
-              "title": "Page Parts Overview for Business Central - Business Central",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces page parts and how they embed and link related data, a concept behind Role Centers and page design.",
-              "evidence": "Learn how to choose and embed Business Central page parts, link related data",
-              "decision": {
-                "by": "auto",
-                "at": "2026-12-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/dynamics365/business-central/dev-itpro/developer/devenv-pages-overview"
               },
               "title": "Pages overview",
@@ -1743,6 +1728,36 @@
               "source": "P4",
               "why": "The conceptual overview of table objects and how they relate to pages and reports.",
               "evidence": "Tables are the objects in which you store and manipulate data",
+              "decision": {
+                "by": "auto",
+                "at": "2026-12-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/business-central/dev-itpro/developer/devenv-actions-overview"
+              },
+              "title": "Page Actions Overview in Business Central - Business Central",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how page actions are organized into menus and groups, a concept that the page tasks build on.",
+              "evidence": "Learn how to organize Business Central page actions into menus and groups",
+              "decision": {
+                "by": "auto",
+                "at": "2026-12-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/business-central/dev-itpro/developer/devenv-designing-parts"
+              },
+              "title": "Page Parts Overview for Business Central - Business Central",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces page parts and how they embed and link related data, a concept behind Role Centers and page design.",
+              "evidence": "Learn how to choose and embed Business Central page parts, link related data",
               "decision": {
                 "by": "auto",
                 "at": "2026-12-09"
@@ -2214,6 +2229,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "docs",
+                "path": "/dynamics365/business-central/dev-itpro/developer/devenv-reports"
+              },
+              "title": "Reports overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "The developer reports overview explains what reports are for and how they present and print data, the starting concept of the group.",
+              "evidence": "Use reports to display information from database to structure and summarize information and print documents, such as invoices.",
+              "decision": {
+                "by": "auto",
+                "at": "2026-12-09"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/introduction-report-components"
               },
@@ -2237,21 +2267,6 @@
               "source": "P4",
               "why": "It explains how a report object is composed of dataset, layout, request page, triggers and code, the architecture behind the group.",
               "evidence": "Report object is composed of dataset, layout, request page, properties, triggers and code.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-12-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/business-central/dev-itpro/developer/devenv-reports"
-              },
-              "title": "Reports overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "The developer reports overview explains what reports are for and how they present and print data, the starting concept of the group.",
-              "evidence": "Use reports to display information from database to structure and summarize information and print documents, such as invoices.",
               "decision": {
                 "by": "auto",
                 "at": "2026-12-09"
@@ -3668,6 +3683,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "docs",
+                "path": "/dynamics365/business-central/ui-customizing-overview"
+              },
+              "title": "Customize Business Central - Business Central",
+              "class": "foundation",
+              "source": "P4",
+              "why": "An overview of the ways Business Central can be customized to suit daily work, the conceptual backdrop of profiles and page customization.",
+              "evidence": "Read about the different ways of customizing Business Central",
+              "decision": {
+                "by": "auto",
+                "at": "2026-12-09"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/implement-saas-techniques"
               },
@@ -3691,21 +3721,6 @@
               "source": "P1",
               "why": "Teaches the onboarding building blocks: the welcome banner, checklist, teaching tips and tours that the group's onboarding tasks assume.",
               "evidence": "Implement teaching tips and in-app tours",
-              "decision": {
-                "by": "auto",
-                "at": "2026-12-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/business-central/ui-customizing-overview"
-              },
-              "title": "Customize Business Central - Business Central",
-              "class": "foundation",
-              "source": "P4",
-              "why": "An overview of the ways Business Central can be customized to suit daily work, the conceptual backdrop of profiles and page customization.",
-              "evidence": "Read about the different ways of customizing Business Central",
               "decision": {
                 "by": "auto",
                 "at": "2026-12-09"
@@ -3983,23 +3998,6 @@
         },
         {
           "title": "Implement essential development standards",
-          "foundations": [
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-dynamics-365-business-central"
-              },
-              "title": "Introduction to the capabilities of Microsoft Dynamics 365 Business Central",
-              "class": "foundation",
-              "source": "P1",
-              "why": "It explains the business processes such as sales and purchase cycles that the data process model and documents represent.",
-              "evidence": "Process and administer the sales cycle",
-              "decision": {
-                "by": "auto",
-                "at": "2026-12-09"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "develop-user-experiences-and-logic-by-using-al/implement-essential-development-standards/implement-the-data-process-model",

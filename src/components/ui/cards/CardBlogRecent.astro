@@ -1,6 +1,7 @@
 ---
 import AvatarBlogLarge from "@components/ui/avatars/AvatarBlogLarge.astro";
 import { Image } from "astro:assets";
+import { tagName } from "@utils/news-tag.mjs";
 import { formatDate } from "@utils/utils";
 import type { CollectionEntry } from "astro:content";
 
@@ -73,7 +74,7 @@ interface Props {
               href={`/news/tag/${tag.toLowerCase()}/`}
               class="inline-flex items-center gap-x-1.5 rounded-lg bg-blue-100 px-3 py-1.5 text-xs font-medium text-blue-800 hover:bg-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:hover:bg-blue-900/50 transition-colors"
             >
-              {tag}
+              {tagName(tag)}
             </a>
           ))}
         </div>

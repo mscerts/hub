@@ -3465,6 +3465,100 @@
       "reason": "About Database Migration Service (classic), which retired for SQL Server on March 15, 2026.",
       "by": "maintainer",
       "at": "2026-12-27"
+    },
+    {
+      "task": "plan-and-configure-a-high-availability-and-disaster-recovery/plan-an-ha-dr-strategy-for-database-solutions/@foundations",
+      "target": "/training/modules/describe-high-availability-disaster-recovery-strategies",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Describes the strategies for high availability and disaster recovery, from which this group chooses.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "plan-and-configure-a-high-availability-and-disaster-recovery/plan-an-ha-dr-strategy-for-database-solutions/@foundations",
+      "target": "/training/modules/explore-iaas-paas-platform-tools-for-high-availability-disaster-recovery",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Compares the high availability options of virtual machines and managed databases, for the strategy of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "monitor-configure-and-optimize-database-resources/monitor-resource-activity-and-performance/@foundations",
+      "target": "/training/modules/describe-performance-monitoring",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Describes how the performance of a database is monitored, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "monitor-configure-and-optimize-database-resources/monitor-and-optimize-query-performance/@foundations",
+      "target": "/training/modules/evaluate-performance-improvements",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how to judge improvements of performance, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "monitor-configure-and-optimize-database-resources/monitor-and-optimize-query-performance/@foundations",
+      "target": "/training/modules/explore-query-performance-optimization",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how queries are optimized, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "plan-and-implement-data-platform-resources/plan-and-deploy-azure-sql-solutions/@foundations",
+      "target": "/azure/azure-sql/database/sql-database-paas-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Azure SQL Database is, a main product of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is the Azure SQL Database service? - Azure SQL Database"
+    },
+    {
+      "task": "plan-and-implement-data-platform-resources/plan-and-deploy-azure-sql-solutions/@foundations",
+      "target": "/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the products of Azure SQL, from which the first skill group chooses.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What Is Azure SQL? - Azure SQL"
+    },
+    {
+      "task": "monitor-configure-and-optimize-database-resources/monitor-and-optimize-query-performance/@foundations",
+      "target": "/sql/relational-databases/performance/execution-plans",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains execution plans, with which this group finds slow queries.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Execution Plan Overview"
+    },
+    {
+      "task": "plan-and-configure-a-high-availability-and-disaster-recovery/plan-an-ha-dr-strategy-for-database-solutions/@foundations",
+      "target": "/azure/azure-sql/database/business-continuity-high-availability-disaster-recover-hadr-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains business continuity with Azure SQL Database, the frame of the strategy in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Cloud Business Continuity - Disaster Recovery - Azure SQL Database"
     }
   ],
   "excludedFamilies": []

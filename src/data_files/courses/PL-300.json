@@ -253,21 +253,6 @@
             },
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-fundamentals-data-visualization"
-              },
-              "title": "Explore fundamentals of data visualization",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces the Power BI tools and workflow in which this group's connect and model tasks happen.",
-              "evidence": "Describe Power BI tools and workflow",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/fabric/fundamentals/fabric-terminology"
               },
@@ -279,6 +264,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-06"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/get-started-with-power-bi"
+              },
+              "title": "Get started building with Power BI",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces the building blocks of Power BI and the Power BI service that every later task works in.",
+              "evidence": "Use Power BI",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-15"
               }
             },
             {
@@ -309,21 +309,6 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-06"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/get-started-with-power-bi"
-              },
-              "title": "Get started building with Power BI",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Introduces the building blocks of Power BI and the Power BI service that every later task works in.",
-              "evidence": "Use Power BI",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-15"
               }
             }
           ],
@@ -1072,6 +1057,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-06"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/explore-fundamentals-data-visualization"
+              },
+              "title": "Explore fundamentals of data visualization",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Explains the basics of data visualization, the base of the reports in this group.",
+              "evidence": "Describe Power BI tools and workflow",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {

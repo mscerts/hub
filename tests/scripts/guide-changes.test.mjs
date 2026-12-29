@@ -40,6 +40,7 @@ import {
   firstRecorded,
   onDate,
   prettyDate,
+  rewordedTasks,
   shortLabels,
   summarise,
   untilDate,
@@ -365,16 +366,16 @@ test("the summary is plain language: wording only, small, partial and substantia
       },
       "topics",
     );
-  // wording only: nothing the exam asks for changed
+  // wording only: whether a reworded task still asks for the same thing is not claimed
   assert.equal(
     say({ reworded: 4 }),
-    "Microsoft reworded a few tasks, but the content of the study guide has not materially changed.",
+    "Microsoft reworded a few tasks; all the others are the same.",
   );
   assert.equal(
     say({ reworded: 1, moved: 2 }),
-    "Microsoft reworded one task and moved two tasks to another place in the guide, but the content of the study guide has not materially changed.",
+    "Microsoft reworded one task and moved two tasks to another place in the guide; all the others are the same.",
   );
-  assert.match(say({ reworded: 20 }), /^Microsoft reworded many tasks, but/);
+  assert.match(say({ reworded: 20 }), /^Microsoft reworded many tasks; all/);
   // new or gone tasks, by their share of the guide
   assert.equal(
     say({ added: 2, removed: 1 }),
@@ -395,8 +396,77 @@ test("the summary is plain language: wording only, small, partial and substantia
   );
   assert.equal(
     say({ reworded: 2 }, true),
-    "Microsoft reworded two tasks, but the content of the study guide has not materially changed. The audience profile was updated too.",
+    "Microsoft reworded two tasks; all the others are the same. The audience profile was updated too.",
   );
+});
+
+test("a change of a few reworded tasks names them, any other change does not", () => {
+  const TASKS = [
+    "Implement device-enforced restrictions",
+    "Create a conditional access policy",
+    "Configure session controls for browsers",
+    "Plan emergency access accounts",
+    "Monitor sign-in logs every day",
+    "Review access packages with owners",
+    "Assign licenses to groups of users",
+  ];
+  const named = (after) =>
+    rewordedTasks(
+      diffVersions(
+        guide({ asOf: "2026-10-01", domains: [domain(TASKS)] }),
+        guide({ asOf: "2027-01-26", domains: [domain(after)] }),
+      ),
+    );
+  const domain = (tasks) => ({
+    title: "Implement access",
+    min: 40,
+    max: 60,
+    groups: [{ title: "Plan access", tasks }],
+  });
+  const reword = (count) =>
+    TASKS.map((task, i) => (i < count ? `${task} by policy` : task));
+  assert.deepEqual(
+    named([TASKS[0].replace("device", "app"), ...TASKS.slice(1)]),
+    [
+      {
+        old: "Implement device-enforced restrictions",
+        new: "Implement app-enforced restrictions",
+      },
+    ],
+  );
+  assert.equal(named(reword(5)).length, 5);
+  assert.deepEqual(named(reword(6)), [], "too many to name");
+  assert.deepEqual(named(TASKS), []);
+  assert.deepEqual(
+    named([...reword(1), "Deploy a private network connector"]),
+    [],
+    "a new task: the change page tells of it",
+  );
+  assert.deepEqual(rewordedTasks(null), []);
+});
+
+test("every banner of a change that only reworded a few tasks names all of them", () => {
+  const dir = new URL(
+    "../../src/data_files/study-guide-history/",
+    import.meta.url,
+  );
+  let checked = 0;
+  for (const file of readdirSync(dir)) {
+    const history = JSON.parse(readFileSync(new URL(file, dir), "utf8"));
+    for (const version of history.versions) {
+      const day = version.asOf ?? version.firstSeen;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+      const { banner, diff } = versionState(
+        history,
+        new Date(`${day}T12:00:00Z`),
+      );
+      if (!banner?.reworded) continue;
+      checked++;
+      assert.equal(banner.reworded.length, diff.stats.reworded, history.code);
+      for (const task of banner.reworded) assert.notEqual(task.old, task.new);
+    }
+  }
+  assert.ok(checked > 0, "some guide only had tasks reworded");
 });
 
 test("a version dated ahead is upcoming; the one before it is current", () => {

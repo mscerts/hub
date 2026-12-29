@@ -763,6 +763,110 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Choose an Azure AI Targeted Language Processing Technology - Azure Architecture Center"
+    },
+    {
+      "task": "plan-and-manage-an-azure-ai-solution/implement-responsible-ai-across-generative-ai-and-agentic-sy/@foundations",
+      "target": "/training/modules/apply-responsible-ai-principles",
+      "decision": "reject",
+      "reason": "A module for schools about responsible AI in classrooms, not for developers.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "plan-and-manage-an-azure-ai-solution/choose-the-appropriate-foundry-services-for-generative-ai-an/@foundations",
+      "target": "/azure/foundry/what-is-foundry",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Microsoft Foundry is, the main product of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Microsoft Foundry?"
+    },
+    {
+      "task": "implement-computer-vision-solutions/design-and-implement-multimodal-understanding-workflows/@foundations",
+      "target": "/training/modules/introduction-computer-vision",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces computer vision, the base of the image and video understanding in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "implement-text-analysis-solutions/apply-language-model-text-analysis/@foundations",
+      "target": "/training/modules/introduction-language",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces natural language processing, the base of the text analysis in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "implement-information-extraction-solutions/build-retrieval-and-grounding-pipelines/@foundations",
+      "target": "/azure/foundry/agents/concepts/what-is-foundry-iq",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Foundry IQ is, the knowledge layer that grounds agents in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Foundry IQ?"
+    },
+    {
+      "task": "implement-generative-ai-and-agentic-solutions/build-agents-by-using-foundry/@foundations",
+      "target": "/azure/foundry/agents/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Microsoft Foundry Agent Service is, with which this group builds agents.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Microsoft Foundry Agent Service? - Microsoft Foundry"
+    },
+    {
+      "task": "plan-and-manage-an-azure-ai-solution/implement-responsible-ai-across-generative-ai-and-agentic-sy/@foundations",
+      "target": "/azure/foundry/guardrails/guardrails-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of guardrails and controls in Microsoft Foundry, which this group sets up.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Guardrails and controls overview in Microsoft Foundry - Microsoft Foundry"
+    },
+    {
+      "task": "implement-information-extraction-solutions/extract-content-from-documents/@foundations",
+      "target": "/training/modules/introduction-information-extraction",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces information extraction from images and documents, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "implement-information-extraction-solutions/extract-content-from-documents/@foundations",
+      "target": "/azure/ai-services/computer-vision/concept-ocr",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how text is read from images, the first step of extracting content from documents.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "OCR for images - Azure Vision in Foundry Tools"
+    },
+    {
+      "task": "implement-text-analysis-solutions/implement-speech-solutions/@foundations",
+      "target": "/azure/ai-services/content-understanding/audio/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces audio in Azure Content Understanding, for the reasoning from audio input in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Azure Content Understanding in Foundry Tools audio overview"
     }
   ],
   "excludedFamilies": []

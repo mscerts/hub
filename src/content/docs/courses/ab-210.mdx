@@ -2,7 +2,7 @@
 title: AB-210 Study Guide Course
 description: "Follow a structured AB-210 course organized by study guide task, with Microsoft Learn training and documentation."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 import CourseVersions from '@components/CourseVersions.astro';
 
 :::note
@@ -53,13 +53,12 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
-      <LinkCard title="Overview of Dynamics 365 Sales Professional" href="https://learn.microsoft.com/training/modules/overview-d365-sales-professional?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore Dynamics 365 Sales" href="https://learn.microsoft.com/training/modules/explore-dynamics-365-sales?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Overview of Dynamics 365 Sales Professional" href="https://learn.microsoft.com/training/modules/overview-d365-sales-professional?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Understand what is sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/sales-accelerator-intro?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Learn the basics of Dynamics 365 Sales" href="https://learn.microsoft.com/dynamics365/sales/user-guide-learn-basics?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Set up sales basics" href="https://learn.microsoft.com/dynamics365/sales/sales-basics-setup?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -214,9 +213,8 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Discover Dynamics 365 Sales as an AI-powered sales solution" href="https://learn.microsoft.com/training/modules/sales-get-started?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe sales account management in Dynamics 365" href="https://learn.microsoft.com/training/modules/describe-sales-account-management-dynamics-365?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore forecasting, pipeline management, and analytics in Dynamics 365 Sales" href="https://learn.microsoft.com/training/modules/explore-forecasting-pipeline-analytics-dynamics-365-sales?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore lead qualification in Dynamics 365" href="https://learn.microsoft.com/training/modules/explore-lead-qualification-dynamics-365?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Describe how to close customer deals in Dynamics 365" href="https://learn.microsoft.com/training/modules/describe-close-customer-deals?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Transform customer experiences with AI in Dynamics 365 apps" href="https://learn.microsoft.com/training/modules/create-powerful-customer-experiences-organizations?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Describe how to close customer deals in Dynamics 365" href="https://learn.microsoft.com/training/modules/describe-close-customer-deals?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
@@ -286,11 +284,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Introduction to Microsoft Power Platform security and governance" href="https://learn.microsoft.com/training/modules/security-governance-intro?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
-  <TabItem label="Documentation">
-    <CardGrid>
-      <LinkCard title="Business function overview (preview)" href="https://learn.microsoft.com/dynamics365/sales/sales-research-agent-business-function-builder?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
 </Tabs>
 
 <h4 id="current-configure-prerequisites-for-deploying-agents">Configure prerequisites for deploying agents</h4>
@@ -334,6 +327,8 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Copilot in Dynamics 365 Sales overview" href="https://learn.microsoft.com/dynamics365/sales/copilot-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Understand what is sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/sales-accelerator-intro?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand team overview feature in conversation intelligence" href="https://learn.microsoft.com/dynamics365/sales/conversation-intelligence-team-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of Relationship intelligence" href="https://learn.microsoft.com/dynamics365/sales/ri-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -359,20 +354,24 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Configure the Sales Accelerator for Daily Work Lists" href="https://learn.microsoft.com/dynamics365/sales/enable-configure-sales-accelerator?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Manage access and record types for sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/manage-access-record-type-sales-accelerator?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Add steps to define activities for sequences" href="https://learn.microsoft.com/dynamics365/sales/steps-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add condition steps to sequences" href="https://learn.microsoft.com/dynamics365/sales/adaptive-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign a sequence to a user or a team" href="https://learn.microsoft.com/dynamics365/sales/assign-sequence-other-users?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Sales Accelerator Settings for Sellers" href="https://learn.microsoft.com/dynamics365/sales/customize-sales-accelerator-sellers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Clone and edit a sequence in sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/edit-a-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Edit an active sequence and view version history" href="https://learn.microsoft.com/dynamics365/sales/edit-active-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add LinkedIn activities to a sequence" href="https://learn.microsoft.com/dynamics365/sales/linkedin-activities-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore the sales accelerator with sample data" href="https://learn.microsoft.com/dynamics365/sales/manage-sample-data?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage your sequences in the sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/manage-sequences-seller?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage tags for sequences" href="https://learn.microsoft.com/dynamics365/sales/manage-tags-for-sequences?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Personalize sales accelerator settings" href="https://learn.microsoft.com/dynamics365/sales/personalize-sales-accelerator?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Prioritize sales pipeline with work lists" href="https://learn.microsoft.com/dynamics365/sales/prioritize-sales-pipeline-through-work-list?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understand the up next widget on records" href="https://learn.microsoft.com/dynamics365/sales/understand-the-up-next-widget?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View details of sequence and its connected records" href="https://learn.microsoft.com/dynamics365/sales/view-sequence-details-connected-records?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (13)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Add condition steps to sequences" href="https://learn.microsoft.com/dynamics365/sales/adaptive-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Assign a sequence to a user or a team" href="https://learn.microsoft.com/dynamics365/sales/assign-sequence-other-users?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Sales Accelerator Settings for Sellers" href="https://learn.microsoft.com/dynamics365/sales/customize-sales-accelerator-sellers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Clone and edit a sequence in sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/edit-a-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Edit an active sequence and view version history" href="https://learn.microsoft.com/dynamics365/sales/edit-active-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add LinkedIn activities to a sequence" href="https://learn.microsoft.com/dynamics365/sales/linkedin-activities-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Explore the sales accelerator with sample data" href="https://learn.microsoft.com/dynamics365/sales/manage-sample-data?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage your sequences in the sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/manage-sequences-seller?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage tags for sequences" href="https://learn.microsoft.com/dynamics365/sales/manage-tags-for-sequences?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Personalize sales accelerator settings" href="https://learn.microsoft.com/dynamics365/sales/personalize-sales-accelerator?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Prioritize sales pipeline with work lists" href="https://learn.microsoft.com/dynamics365/sales/prioritize-sales-pipeline-through-work-list?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Understand the up next widget on records" href="https://learn.microsoft.com/dynamics365/sales/understand-the-up-next-widget?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View details of sequence and its connected records" href="https://learn.microsoft.com/dynamics365/sales/view-sequence-details-connected-records?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -483,10 +482,16 @@ The Microsoft Learn module "Analyze sales performance using AI, forecasting, and
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Explore lead qualification in Dynamics 365" href="https://learn.microsoft.com/training/modules/explore-lead-qualification-dynamics-365?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Recommended actions overview" href="https://learn.microsoft.com/dynamics365/sales/recommended-actions-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Copilot in Dynamics 365 Sales overview" href="https://learn.microsoft.com/dynamics365/sales/copilot-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage leads" href="https://learn.microsoft.com/dynamics365/sales/lead-management-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Understand the Sales Process from Lead to Sale" href="https://learn.microsoft.com/dynamics365/sales/nurture-sales-from-lead-order-sales?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -525,8 +530,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Sales Qualification Agent overview" href="https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage leads" href="https://learn.microsoft.com/dynamics365/sales/lead-management-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understand the Sales Process from Lead to Sale" href="https://learn.microsoft.com/dynamics365/sales/nurture-sales-from-lead-order-sales?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand the Sales Qualification Agent concepts" href="https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -696,6 +699,18 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 <h3 id="current-gather-intelligence-on-sales-deals-by-using-the-sales-research-agent">Gather intelligence on sales deals by using the Sales Research Agent</h3>
 
+<h4 id="current-fundamentals-8">Fundamentals</h4>
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Business function overview (preview)" href="https://learn.microsoft.com/dynamics365/sales/sales-research-agent-business-function-builder?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
 <h4 id="current-evaluate-use-cases-for-the-sales-research-agent">Evaluate use cases for the Sales Research Agent</h4>
 
 :::note
@@ -750,7 +765,7 @@ The Microsoft Learn module "Analyze sales performance using AI, forecasting, and
 
 <h3 id="current-configure-supporting-apps-and-services">Configure supporting apps and services</h3>
 
-<h4 id="current-fundamentals-8">Fundamentals</h4>
+<h4 id="current-fundamentals-9">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -758,7 +773,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Describe Microsoft Dataverse" href="https://learn.microsoft.com/training/modules/describe-microsoft-dataverse?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to extending Power Platform" href="https://learn.microsoft.com/training/modules/introduction-power-platform-extend?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
@@ -821,6 +835,18 @@ The Microsoft Learn module "Get started with the Dynamics 365 Sales mobile app" 
 </Tabs>
 
 <h3 id="current-expand-the-sales-footprint-by-using-microsoft-power-platform">Expand the sales footprint by using Microsoft Power Platform</h3>
+
+<h4 id="current-fundamentals-10">Fundamentals</h4>
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Introduction to extending Power Platform" href="https://learn.microsoft.com/training/modules/introduction-power-platform-extend?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 <h4 id="current-create-power-automate-flows">Create Power Automate flows</h4>
 
@@ -892,13 +918,12 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
-      <LinkCard title="Overview of Dynamics 365 Sales Professional" href="https://learn.microsoft.com/training/modules/overview-d365-sales-professional?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore Dynamics 365 Sales" href="https://learn.microsoft.com/training/modules/explore-dynamics-365-sales?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Overview of Dynamics 365 Sales Professional" href="https://learn.microsoft.com/training/modules/overview-d365-sales-professional?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Understand what is sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/sales-accelerator-intro?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Learn the basics of Dynamics 365 Sales" href="https://learn.microsoft.com/dynamics365/sales/user-guide-learn-basics?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Set up sales basics" href="https://learn.microsoft.com/dynamics365/sales/sales-basics-setup?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -1053,9 +1078,8 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Discover Dynamics 365 Sales as an AI-powered sales solution" href="https://learn.microsoft.com/training/modules/sales-get-started?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe sales account management in Dynamics 365" href="https://learn.microsoft.com/training/modules/describe-sales-account-management-dynamics-365?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore forecasting, pipeline management, and analytics in Dynamics 365 Sales" href="https://learn.microsoft.com/training/modules/explore-forecasting-pipeline-analytics-dynamics-365-sales?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore lead qualification in Dynamics 365" href="https://learn.microsoft.com/training/modules/explore-lead-qualification-dynamics-365?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Describe how to close customer deals in Dynamics 365" href="https://learn.microsoft.com/training/modules/describe-close-customer-deals?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Transform customer experiences with AI in Dynamics 365 apps" href="https://learn.microsoft.com/training/modules/create-powerful-customer-experiences-organizations?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Describe how to close customer deals in Dynamics 365" href="https://learn.microsoft.com/training/modules/describe-close-customer-deals?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
@@ -1125,11 +1149,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Introduction to Microsoft Power Platform security and governance" href="https://learn.microsoft.com/training/modules/security-governance-intro?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
-  <TabItem label="Documentation">
-    <CardGrid>
-      <LinkCard title="Business function overview (preview)" href="https://learn.microsoft.com/dynamics365/sales/sales-research-agent-business-function-builder?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
 </Tabs>
 
 <h4 id="previous-configure-prerequisites-for-deploying-agents">Configure prerequisites for deploying agents</h4>
@@ -1173,6 +1192,8 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Copilot in Dynamics 365 Sales overview" href="https://learn.microsoft.com/dynamics365/sales/copilot-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Understand what is sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/sales-accelerator-intro?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand team overview feature in conversation intelligence" href="https://learn.microsoft.com/dynamics365/sales/conversation-intelligence-team-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of Relationship intelligence" href="https://learn.microsoft.com/dynamics365/sales/ri-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -1198,20 +1219,24 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Configure the Sales Accelerator for Daily Work Lists" href="https://learn.microsoft.com/dynamics365/sales/enable-configure-sales-accelerator?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Manage access and record types for sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/manage-access-record-type-sales-accelerator?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Add steps to define activities for sequences" href="https://learn.microsoft.com/dynamics365/sales/steps-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add condition steps to sequences" href="https://learn.microsoft.com/dynamics365/sales/adaptive-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign a sequence to a user or a team" href="https://learn.microsoft.com/dynamics365/sales/assign-sequence-other-users?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Sales Accelerator Settings for Sellers" href="https://learn.microsoft.com/dynamics365/sales/customize-sales-accelerator-sellers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Clone and edit a sequence in sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/edit-a-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Edit an active sequence and view version history" href="https://learn.microsoft.com/dynamics365/sales/edit-active-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add LinkedIn activities to a sequence" href="https://learn.microsoft.com/dynamics365/sales/linkedin-activities-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore the sales accelerator with sample data" href="https://learn.microsoft.com/dynamics365/sales/manage-sample-data?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage your sequences in the sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/manage-sequences-seller?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage tags for sequences" href="https://learn.microsoft.com/dynamics365/sales/manage-tags-for-sequences?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Personalize sales accelerator settings" href="https://learn.microsoft.com/dynamics365/sales/personalize-sales-accelerator?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Prioritize sales pipeline with work lists" href="https://learn.microsoft.com/dynamics365/sales/prioritize-sales-pipeline-through-work-list?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understand the up next widget on records" href="https://learn.microsoft.com/dynamics365/sales/understand-the-up-next-widget?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View details of sequence and its connected records" href="https://learn.microsoft.com/dynamics365/sales/view-sequence-details-connected-records?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (13)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Add condition steps to sequences" href="https://learn.microsoft.com/dynamics365/sales/adaptive-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Assign a sequence to a user or a team" href="https://learn.microsoft.com/dynamics365/sales/assign-sequence-other-users?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Sales Accelerator Settings for Sellers" href="https://learn.microsoft.com/dynamics365/sales/customize-sales-accelerator-sellers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Clone and edit a sequence in sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/edit-a-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Edit an active sequence and view version history" href="https://learn.microsoft.com/dynamics365/sales/edit-active-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add LinkedIn activities to a sequence" href="https://learn.microsoft.com/dynamics365/sales/linkedin-activities-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Explore the sales accelerator with sample data" href="https://learn.microsoft.com/dynamics365/sales/manage-sample-data?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage your sequences in the sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/manage-sequences-seller?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage tags for sequences" href="https://learn.microsoft.com/dynamics365/sales/manage-tags-for-sequences?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Personalize sales accelerator settings" href="https://learn.microsoft.com/dynamics365/sales/personalize-sales-accelerator?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Prioritize sales pipeline with work lists" href="https://learn.microsoft.com/dynamics365/sales/prioritize-sales-pipeline-through-work-list?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Understand the up next widget on records" href="https://learn.microsoft.com/dynamics365/sales/understand-the-up-next-widget?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View details of sequence and its connected records" href="https://learn.microsoft.com/dynamics365/sales/view-sequence-details-connected-records?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -1322,10 +1347,16 @@ The Microsoft Learn module "Analyze sales performance using AI, forecasting, and
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Explore lead qualification in Dynamics 365" href="https://learn.microsoft.com/training/modules/explore-lead-qualification-dynamics-365?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Recommended actions overview" href="https://learn.microsoft.com/dynamics365/sales/recommended-actions-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Copilot in Dynamics 365 Sales overview" href="https://learn.microsoft.com/dynamics365/sales/copilot-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage leads" href="https://learn.microsoft.com/dynamics365/sales/lead-management-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Understand the Sales Process from Lead to Sale" href="https://learn.microsoft.com/dynamics365/sales/nurture-sales-from-lead-order-sales?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1364,8 +1395,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Sales Qualification Agent overview" href="https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage leads" href="https://learn.microsoft.com/dynamics365/sales/lead-management-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understand the Sales Process from Lead to Sale" href="https://learn.microsoft.com/dynamics365/sales/nurture-sales-from-lead-order-sales?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand the Sales Qualification Agent concepts" href="https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -1611,6 +1640,18 @@ The Microsoft Learn module "Close deals using AI agents in Dynamics 365 Sales" a
 
 <h3 id="previous-gather-intelligence-on-sales-deals-by-using-the-sales-research-agent">Gather intelligence on sales deals by using the Sales Research Agent</h3>
 
+<h4 id="previous-fundamentals-9">Fundamentals</h4>
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Business function overview (preview)" href="https://learn.microsoft.com/dynamics365/sales/sales-research-agent-business-function-builder?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
 <h4 id="previous-evaluate-use-cases-for-the-sales-research-agent">Evaluate use cases for the Sales Research Agent</h4>
 
 :::note
@@ -1665,7 +1706,7 @@ The Microsoft Learn module "Analyze sales performance using AI, forecasting, and
 
 <h3 id="previous-configure-supporting-apps-and-services">Configure supporting apps and services</h3>
 
-<h4 id="previous-fundamentals-9">Fundamentals</h4>
+<h4 id="previous-fundamentals-10">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1673,7 +1714,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Describe Microsoft Dataverse" href="https://learn.microsoft.com/training/modules/describe-microsoft-dataverse?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to extending Power Platform" href="https://learn.microsoft.com/training/modules/introduction-power-platform-extend?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
@@ -1736,6 +1776,18 @@ The Microsoft Learn module "Get started with the Dynamics 365 Sales mobile app" 
 </Tabs>
 
 <h3 id="previous-expand-the-sales-footprint-by-using-microsoft-power-platform">Expand the sales footprint by using Microsoft Power Platform</h3>
+
+<h4 id="previous-fundamentals-11">Fundamentals</h4>
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Introduction to extending Power Platform" href="https://learn.microsoft.com/training/modules/introduction-power-platform-extend?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 <h4 id="previous-create-power-automate-flows">Create Power Automate flows</h4>
 

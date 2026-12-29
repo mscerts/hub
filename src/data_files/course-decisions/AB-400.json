@@ -165,16 +165,6 @@
     },
     {
       "task": "develop-integrations/create-custom-connectors/@foundations",
-      "target": "/azure/connectors/introduction",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-06",
-      "title": "What are Connectors in Workflows?"
-    },
-    {
-      "task": "develop-integrations/create-custom-connectors/@foundations",
       "target": "/training/modules/introduction-dataverse-developers",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -349,15 +339,6 @@
     {
       "task": "extend-the-user-experience/apply-business-logic-in-model-driven-apps-by-using-client-sc/@foundations",
       "target": "/training/modules/get-started-with-model-driven-apps-in-powerapps",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-06"
-    },
-    {
-      "task": "extend-the-user-experience/build-power-apps-code-apps/@foundations",
-      "target": "/training/modules/explore-microsoft-365-copilot-agents",
       "decision": "accept",
       "class": "foundation",
       "reason": "accepted by the maintainer",
@@ -665,6 +646,94 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Integrate an agent into a web or native app with Microsoft 365 Agents SDK - Microsoft Copilot Studio"
+    },
+    {
+      "task": "extend-the-user-experience/build-power-apps-code-apps/@foundations",
+      "target": "/training/modules/explore-microsoft-365-copilot-agents",
+      "decision": "reject",
+      "reason": "A general module on Microsoft 365 Copilot and its agents. The course has introductions to custom agents and to Copilot Studio.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "extend-microsoft-power-platform/process-workloads-by-using-microsoft-azure-functions/@foundations",
+      "target": "/azure/azure-functions",
+      "decision": "reject",
+      "reason": "The home page of the Azure Functions documentation, a list of links. The overview of Azure Functions takes its place.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "develop-integrations/create-custom-connectors/@foundations",
+      "target": "/azure/connectors/introduction",
+      "decision": "reject",
+      "reason": "About the connectors of Azure Logic Apps workflows. The overview of custom connectors takes its place.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "build-microsoft-power-platform-solutions/implement-application-lifecycle-management-alm/@foundations",
+      "target": "/power-platform/alm/solution-concepts-alm",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains solutions, publishers and layers, the base of application lifecycle management.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Solution concepts with Power Platform"
+    },
+    {
+      "task": "extend-microsoft-power-platform/configure-power-automate-cloud-flows-and-copilot-studio-work/@foundations",
+      "target": "/training/modules/http-connectors",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of the HTTP connectors of Power Automate, which the cloud flows of this group use.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "extend-microsoft-power-platform/build-microsoft-foundry-agents-by-using-code-that-integrates/@foundations",
+      "target": "/training/modules/introduction-microsoft-ai-agent-solutions",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces the kinds of agents Microsoft offers and the custom agents that this group builds.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "build-microsoft-power-platform-solutions/design-the-technical-architecture/@foundations",
+      "target": "/power-apps/maker/data-platform/data-platform-intro",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Microsoft Dataverse is, before this group chooses between its kinds of tables.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Microsoft Dataverse?"
+    },
+    {
+      "task": "extend-microsoft-power-platform/process-workloads-by-using-microsoft-azure-functions/@foundations",
+      "target": "/azure/azure-functions/functions-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Azure Functions is, with which this group processes workloads.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Azure Functions Overview"
+    },
+    {
+      "task": "develop-integrations/create-custom-connectors/@foundations",
+      "target": "/connectors/custom-connectors",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what a custom connector is and when one is needed, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Custom connectors overview"
     }
   ],
   "excludedFamilies": []

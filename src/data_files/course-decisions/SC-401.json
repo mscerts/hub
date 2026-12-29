@@ -1115,6 +1115,42 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "Map tasks that you used to do in Microsoft Purview Data Security Posture Management (DSPM) for AI, or in Microsoft Purview Data Security Posture Management (DSPM), to the new version of DSPM"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/@foundations",
+      "target": "/training/modules/understand-foundations-generative-ai-business-leaders",
+      "decision": "reject",
+      "reason": "A module on generative AI for business leaders. The group has an introduction to generative AI and one to Copilot and its agents.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/@foundations",
+      "target": "/training/modules/understand-ai-agents-prompting",
+      "decision": "reject",
+      "reason": "A module that teaches business users how to write prompts. The skills of the group protect the data that AI services use.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "implement-information-protection/implement-and-manage-sensitivity-labels-in-microsoft-purview/@foundations",
+      "target": "/training/modules/explore-sensitivity-labels-microsoft-365",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains sensitivity labels, which this group creates.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "implement-data-loss-prevention-and-retention/create-and-configure-data-loss-prevention-policies/@foundations",
+      "target": "/training/modules/purview-data-loss-prevention-understand-plan",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains data loss prevention and how to plan it, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
   "excludedFamilies": []

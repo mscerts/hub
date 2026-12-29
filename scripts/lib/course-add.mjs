@@ -15,13 +15,27 @@ import {
   eachPick,
   kindOfPath,
 } from "./course-format.mjs";
-import { isFoundationKey } from "./course-foundations.mjs";
+import {
+  FOUNDATION_CLASS,
+  foundationKey,
+  foundationPlace,
+  groupKeyOf,
+  isFoundationKey,
+} from "./course-foundations.mjs";
 import { rekeyBetween } from "./course-next.mjs";
 import { officialModules, takenIn } from "./course-official.mjs";
 import { pickRank } from "./course-build.mjs";
 
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const clone = (value) => JSON.parse(JSON.stringify(value));
+
+/** Copies of the course files the exam has: { current, next?, previous? }. */
+const copiesOf = (courses) =>
+  Object.fromEntries(
+    Object.entries(courses)
+      .filter(([, course]) => course)
+      .map(([name, course]) => [name, clone(course)]),
+  );
 
 /** The field of a task that holds its pointers to pages of this kind that are shown under another task. */
 const pointersOf = (kind) =>
@@ -58,9 +72,42 @@ export function sourceOf(course, { kind, path }, links = new Map()) {
   return via ? { source: "P2", via } : { source: "P4" };
 }
 
+/** The skill group with this key (`<domain>/<group>`), or null. */
+const groupOf = (course, key) =>
+  (course?.domains ?? [])
+    .flatMap((domain) => domain.groups ?? [])
+    .find((g) => g.tasks?.[0] && groupKeyOf(g.tasks[0].key) === key) ?? null;
+
+/**
+ * The key a skill group of the course in force has in every version of the course: { current, next?, previous? } of
+ * functions. A group that was renamed or moved has another key in the upcoming or in the previous course.
+ */
+function groupKeysIn(files) {
+  const same = (key) => key;
+  const inNext = new Map(
+    files.next && files.current
+      ? rekeyBetween(files.current, files.next).groups
+      : [],
+  );
+  const inPrevious = new Map(
+    files.previous && files.current
+      ? rekeyBetween(files.previous, files.current).groups.map(([a, b]) => [
+          b,
+          a,
+        ])
+      : [],
+  );
+  return {
+    current: same,
+    next: (key) => inNext.get(key) ?? key,
+    previous: (key) => inPrevious.get(key) ?? key,
+  };
+}
+
 /**
  * Puts one page under one task of one course file (changed in place). `entry` is { task, path, kind, title, quote,
- * class, relation?, why?, unitSig? }. Returns { how, under? }:
+ * class, relation?, why?, unitSig? }; the task `<domain>/<group>/@foundations` with a `why` stands for the fundamentals
+ * of that skill group. Returns { how, under? }:
  *   card     the page is a card of the task now
  *   pointer  the course shows the page under another task (`under`), so the task points there: a page is shown once
  *   there    the task has the card or the pointer already
@@ -69,7 +116,9 @@ export function sourceOf(course, { kind, path }, links = new Map()) {
  *   refused  `problem` says why the page can't go there
  */
 export function addToCourse(course, entry, { today, links } = {}) {
-  const task = taskOf(course, entry.task);
+  const basics = isFoundationKey(entry.task);
+  const group = basics ? groupOf(course, groupKeyOf(entry.task)) : null;
+  const task = basics ? group : taskOf(course, entry.task);
   if (!task) return { how: "absent" };
   if (
     (course.rejected ?? []).some(
@@ -80,11 +129,18 @@ export function addToCourse(course, entry, { today, links } = {}) {
       how: "refused",
       problem: "the maintainer rejected this page for this task",
     };
-  const field = pointersOf(entry.kind);
-  const ownPages = task.picks.filter((p) => sameTab(p.target.kind, entry.kind));
   const place = placeOf(course, entry.path);
+  if (place?.task.key === entry.task) return { how: "there" };
+  if (basics && place)
+    return {
+      how: "refused",
+      problem: `the course shows the page under ${place.task.key}, and a page is shown once${isFoundationKey(place.task.key) ? " (move it instead)" : ""}`,
+    };
+  const field = pointersOf(entry.kind);
   if (place) {
-    if (place.task.key === entry.task) return { how: "there" };
+    const ownPages = task.picks.filter((p) =>
+      sameTab(p.target.kind, entry.kind),
+    );
     if (isFoundationKey(place.task.key))
       return {
         how: "refused",
@@ -103,13 +159,17 @@ export function addToCourse(course, entry, { today, links } = {}) {
   const pick = {
     target: { kind: entry.kind, path: entry.path },
     title: entry.title,
-    class: entry.class,
+    class: basics ? FOUNDATION_CLASS : entry.class,
     ...(entry.class === "supporting" ? { relation: entry.relation } : {}),
     ...sourceOf(course, entry, links),
-    ...(entry.class === "supporting" ? { why: entry.why } : {}),
+    ...(basics || entry.class === "supporting" ? { why: entry.why } : {}),
   };
   // the builder keeps the quote of a page that the exam's own course does not name; the decision list has it always
-  if (entry.class === "supporting" || !["P1", "P2"].includes(pick.source))
+  if (
+    basics ||
+    entry.class === "supporting" ||
+    !["P1", "P2"].includes(pick.source)
+  )
     pick.evidence = entry.quote;
   pick.decision = { by: "maintainer", at: today };
   // a module of another course is recorded with its signature, so that a change to it can be found later
@@ -122,6 +182,10 @@ export function addToCourse(course, entry, { today, links } = {}) {
       };
     if (!picked.has(entry.path)) picked.set(entry.path, entry.unitSig);
     course.inputs.picked = [...picked].sort((a, b) => byText(a[0], b[0]));
+  }
+  if (basics) {
+    intoFoundations(group, pick, course.name);
+    return { how: "card" };
   }
   const after = task.picks.findLastIndex((p) => pickRank(p) <= pickRank(pick));
   task.picks.splice(after + 1, 0, pick);
@@ -137,11 +201,7 @@ export function addToCourse(course, entry, { today, links } = {}) {
  * does not bring it back. Returns { courses, store, results: [{ entry, files: { <name>: [task keys] } }], problems }.
  */
 export function dropPages({ courses, store, entries, today }) {
-  const files = Object.fromEntries(
-    Object.entries(courses)
-      .filter(([, course]) => course)
-      .map(([name, course]) => [name, clone(course)]),
-  );
+  const files = copiesOf(courses);
   const list = clone(store);
   const results = [];
   const problems = [];
@@ -154,10 +214,7 @@ export function dropPages({ courses, store, entries, today }) {
         if (pick?.target?.path === path) keys.add(task.key);
       for (const domain of course.domains)
         for (const group of domain.groups) {
-          if (group.foundations)
-            group.foundations = group.foundations.filter(
-              (p) => p.target.path !== path,
-            );
+          if (group.foundations) outOfFoundations(group, path);
           for (const task of group.tasks) {
             task.picks = task.picks.filter((p) => p.target.path !== path);
             for (const field of ["overlaps", "docOverlaps"]) {
@@ -200,6 +257,150 @@ export function dropPages({ courses, store, entries, today }) {
     // a module of Microsoft's own course that is taken out is left out on purpose
     if (isOfficial(files, path)) leftOutEntry(list, { path, reason, today });
     results.push({ entry, files: done });
+  }
+  return { courses: files, store: list, results, problems };
+}
+
+function outOfFoundations(group, path) {
+  group.foundations = group.foundations.filter((p) => p.target.path !== path);
+  if (!group.foundations.length) delete group.foundations;
+}
+
+/**
+ * Puts a page among the fundamentals of a skill group where the builder puts it (orderFoundations): the introduction of
+ * the subject, the other general concepts, then the pages in the order of the tasks they lead into, each of these in the
+ * order of the builder.
+ */
+function intoFoundations(group, pick, examName) {
+  if (!group.foundations) {
+    // in a course file the fundamentals stand before the tasks
+    const { tasks } = group;
+    delete group.tasks;
+    Object.assign(group, { foundations: [], tasks });
+  }
+  const texts = group.tasks.map((t) => t.text);
+  const placeAmong = (p) => foundationPlace(p, texts, group.title, examName);
+  const place = placeAmong(pick);
+  const after = group.foundations.findLastIndex((p) => {
+    const other = placeAmong(p);
+    return other < place || (other === place && pickRank(p) <= pickRank(pick));
+  });
+  group.foundations.splice(after + 1, 0, pick);
+}
+
+/**
+ * The skill groups of a course with their tasks and their fundamentals, for a person who looks whether every
+ * introduction stands in the right group: the lines `course-add.mjs <CODE> --fundamentals` prints.
+ */
+export function foundationsSheet(course) {
+  const groups = course.domains.flatMap((domain) => domain.groups);
+  return groups.flatMap((group, i) => {
+    const first = group.tasks[0];
+    return [
+      `${i + 1}. ${group.title}`,
+      ...(first ? [`   key: ${groupKeyOf(first.key)}`] : []),
+      `   tasks: ${group.tasks.map((t) => t.text).join(" | ")}`,
+      ...(group.foundations ?? []).map(
+        (p) => `   - ${p.title} (${p.target.path}): ${p.why}`,
+      ),
+    ];
+  });
+}
+
+/**
+ * Moves pages of the fundamentals to the skill group they introduce (docs/course-gates.md > "Pages added by hand, and
+ * pages placed by hand"). The judge answers for one group at a time, so a page can be right for a group and still
+ * stand in the wrong one: "What is Microsoft Fabric" belongs to the first group of the course, not to the eighth.
+ *   entries  [{ path, to, why }]: `to` is the key of the skill group in the course in force (`<domain>/<group>`), and
+ *            `why` says what the page gives that group; it becomes the reason of the pick
+ *   courses, store and today as in addPages
+ * Every version of the course that has the page among its fundamentals moves it, or the course page would mark it as a
+ * difference between the two. The decision list pins the page at its new place, so a rebuild shows it there. Returns
+ * { courses, store, results: [{ entry, files: { <name>: { how, from, to? } } }], problems }, where `how` is
+ *   moved    the page stands among the fundamentals of the group now
+ *   there    it did already
+ *   stays    this version shows the page under a task, or has no such group: it stays where it is (`from`)
+ */
+export function movePages({ courses, store, entries, today }) {
+  const files = copiesOf(courses);
+  const list = clone(store);
+  const results = [];
+  const problems = [];
+  const keyIn = groupKeysIn(files);
+  for (const entry of entries) {
+    const { path, why } = entry;
+    const group = groupKeyOf(entry.to);
+    const label = `${path} | ${group}`;
+    const done = {};
+    let title;
+    for (const [name, course] of Object.entries(files)) {
+      const place = placeOf(course, path);
+      if (!place) continue;
+      const from = place.task.key;
+      const to = foundationKey(keyIn[name](group));
+      title ??= place.pick.title;
+      const target = groupOf(course, groupKeyOf(to));
+      if (from === to) done[name] = { how: "there", from };
+      else if (!isFoundationKey(from) || !target)
+        done[name] = { how: "stays", from };
+      else {
+        outOfFoundations(groupOf(course, groupKeyOf(from)), path);
+        intoFoundations(
+          target,
+          {
+            ...place.pick,
+            why,
+            decision: { by: "maintainer", at: today },
+          },
+          course.name,
+        );
+        done[name] = { how: "moved", from, to };
+      }
+      if (
+        done[name].how !== "stays" &&
+        (course.rejected ?? []).some((r) => r.taskKey === to && r.path === path)
+      )
+        problems.push(
+          `${label} (${name}): the maintainer rejected this page for this skill group`,
+        );
+    }
+    results.push({ entry, files: done });
+    // the version that decides: the course in force, or the upcoming one when only that has the page
+    const first = ["current", "next", "previous"].find((name) => done[name]);
+    if (!first) problems.push(`${path}: no course of the exam has this page`);
+    else if (done[first].how === "stays")
+      problems.push(
+        isFoundationKey(done[first].from)
+          ? `${label} (${first}): there is no such skill group`
+          : `${label} (${first}): the page is shown under the task ${done[first].from}, not among the fundamentals (drop it there and add it where it belongs)`,
+      );
+    else if (first !== "previous") {
+      const task = foundationKey(keyIn[first](group));
+      const here = (d) => d.target === path && d.task === task;
+      const rejected = list.decisions.find(
+        (d) => here(d) && d.decision === "reject",
+      );
+      if (rejected) {
+        problems.push(
+          `${label}: the maintainer rejected this page for this skill group on ${rejected.at} (${rejected.reason})`,
+        );
+        continue;
+      }
+      list.decisions = list.decisions.filter((d) => !here(d));
+      for (const d of list.decisions) if (d.target === path) delete d.pinned;
+      remember(
+        list,
+        {
+          task,
+          path,
+          kind: kindOfPath(path),
+          title,
+          class: FOUNDATION_CLASS,
+          reason: why,
+        },
+        { today, pinned: true },
+      );
+    }
   }
   return { courses: files, store: list, results, problems };
 }
@@ -278,7 +479,8 @@ function remember(store, entry, { today, pinned }) {
  * Puts pages into the course files of one exam and into its decision list.
  *   courses  { current, next?, previous? }: the parsed course files the exam has
  *   store    its parsed decision list
- *   entries  [{ task, path, title, quote, class?, relation?, why?, unitSig? }], checked against the live pages
+ *   entries  [{ task, path, title, quote, class?, relation?, why?, unitSig? }], checked against the live pages; for
+ *            the fundamentals of a skill group `task` is `<domain>/<group>/@foundations` and `why` says what it teaches
  *   links    Map: module path -> the documentation paths its last unit lists
  * Returns { courses, store, results, problems }: changed copies, one result per entry ({ entry, files: { current,
  * next, previous } } with addToCourse's answers) and what could not be added. With a problem nothing should be written.
@@ -290,11 +492,7 @@ export function addPages({
   today,
   links = new Map(),
 }) {
-  const files = Object.fromEntries(
-    Object.entries(courses)
-      .filter(([, course]) => course)
-      .map(([name, course]) => [name, clone(course)]),
-  );
+  const files = copiesOf(courses);
   const list = clone(store);
   const results = [];
   const problems = [];
@@ -316,7 +514,20 @@ export function addPages({
   // shown under the task that both know. The pages of one task go in by address, the order the builder gives pages it
   // knows nothing else about.
   const versionsRank = (key) =>
-    taskOf(files.current, key) ? 0 : taskOf(files.next, key) ? 1 : 2;
+    taskOf(files.current, key) || isFoundationKey(key)
+      ? 0
+      : taskOf(files.next, key)
+        ? 1
+        : 2;
+  const keyIn = groupKeysIn(files);
+  // the fundamentals of a skill group are named by its key in the course in force
+  const entryIn = (name, entry) =>
+    isFoundationKey(entry.task)
+      ? {
+          ...entry,
+          task: foundationKey(keyIn[name](groupKeyOf(entry.task))),
+        }
+      : entry;
   const ordered = [
     ...Map.groupBy(
       entries.map((e) => ({ class: "core", ...e, kind: kindOfPath(e.path) })),
@@ -342,7 +553,7 @@ export function addPages({
     const done = Object.fromEntries(
       Object.entries(files).map(([name, course]) => [
         name,
-        addToCourse(course, entry, { today, links }),
+        addToCourse(course, entryIn(name, entry), { today, links }),
       ]),
     );
     results.push({ entry, files: done });
@@ -363,7 +574,17 @@ export function addPages({
     )
       continue;
     const card = live.some((name) => done[name].how === "card");
-    remember(list, { ...entry, reason: entry.quote }, { today, pinned: card });
+    remember(
+      list,
+      isFoundationKey(entry.task)
+        ? {
+            ...entryIn(live[0], entry),
+            class: FOUNDATION_CLASS,
+            reason: entry.why,
+          }
+        : { ...entry, reason: entry.quote },
+      { today, pinned: card },
+    );
     // a pointer is built again when the page is also accepted, and stays, where it is shown
     const pointing = live.find((name) => done[name].how === "pointer");
     if (!pointing) continue;

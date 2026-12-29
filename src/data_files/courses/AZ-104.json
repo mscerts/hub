@@ -4391,16 +4391,16 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/configure-azure-files-file-sync"
+                "path": "/training/modules/configure-network-security-azure-storage"
               },
-              "title": "Configure Azure Files",
+              "title": "Configure network security for Azure Storage",
               "class": "foundation",
-              "source": "P1",
-              "why": "Introduces what Azure Files is and how file shares differ from blob data, background for the Azure Files identity task, though the rest of the module is about managing shares.",
-              "evidence": "Compare storage for file shares and blob data",
+              "source": "P3",
+              "why": "Explains firewalls and network rules of storage accounts, the first skill of this group.",
+              "evidence": "Describe Azure Storage network security controls",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-15"
+                "at": "2026-12-29"
               }
             },
             {
@@ -6133,6 +6133,36 @@
           "foundations": [
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/configure-azure-files-file-sync"
+              },
+              "title": "Configure Azure Files",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces Azure Files, which this group configures.",
+              "evidence": "Compare storage for file shares and blob data",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/storage/files/storage-files-introduction"
+              },
+              "title": "What is Azure Files?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces what Azure Files is, a managed SMB and NFS file share service, the base for the file share tasks.",
+              "evidence": "fully managed cloud file share service",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-15"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/azure/storage/blobs/storage-blob-pageblob-overview"
               },
@@ -6171,21 +6201,6 @@
               "source": "P4",
               "why": "Explains the two resource models for Azure Files shares, which is the conceptual base for creating and managing a file share.",
               "evidence": "classic file shares (Microsoft.Storage) and file shares (Microsoft.FileShares)",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-15"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/storage/files/storage-files-introduction"
-              },
-              "title": "What is Azure Files?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces what Azure Files is, a managed SMB and NFS file share service, the base for the file share tasks.",
-              "evidence": "fully managed cloud file share service",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-15"
@@ -8865,21 +8880,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/virtual-machines/dedicated-hosts/overview"
-              },
-              "title": "Overview of Azure Dedicated Hosts for virtual machines - Azure Virtual Machines",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Conceptual overview of Azure Dedicated Hosts, explaining the physical host and isolation model that VMs are placed on; borderline for the group, so left for the maintainer.",
-              "evidence": "how Azure Dedicated Hosts can be used for deploying virtual machines",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-15"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/azure/virtual-machines/overview"
               },
               "title": "Overview of virtual machines in Azure",
@@ -8889,6 +8889,21 @@
               "evidence": "Overview of virtual machines in Azure",
               "decision": {
                 "by": "auto",
+                "at": "2026-11-15"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/virtual-machines/dedicated-hosts/overview"
+              },
+              "title": "Overview of Azure Dedicated Hosts for virtual machines - Azure Virtual Machines",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Conceptual overview of Azure Dedicated Hosts, explaining the physical host and isolation model that VMs are placed on; borderline for the group, so left for the maintainer.",
+              "evidence": "how Azure Dedicated Hosts can be used for deploying virtual machines",
+              "decision": {
+                "by": "maintainer",
                 "at": "2026-11-15"
               }
             },
@@ -12846,51 +12861,6 @@
             },
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/host-domain-azure-dns"
-              },
-              "title": "Host your domain on Azure DNS",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Teaches what Azure DNS is and how a domain is hosted, background for mapping a custom DNS name to an app.",
-              "evidence": "What is Azure DNS?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-15"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-azure-virtual-networks"
-              },
-              "title": "Introduction to Azure Virtual Networks",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Teaches what a virtual network is, name resolution and peering, the concepts behind the VNet integration and DNS parts of the group.",
-              "evidence": "Explore Azure Virtual Networks",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-15"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-to-azure-dns"
-              },
-              "title": "Introduction to Azure DNS",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what Azure DNS is and how name resolution works, background for mapping a custom DNS name to an app.",
-              "evidence": "What is Azure DNS?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-15"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/azure/app-service/overview-custom-domains"
               },
@@ -13733,6 +13703,51 @@
           "foundations": [
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-to-azure-virtual-networks"
+              },
+              "title": "Introduction to Azure Virtual Networks",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces virtual networks, which this group configures.",
+              "evidence": "Explore Azure Virtual Networks",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/networking/foundations/network-foundations-overview"
+              },
+              "title": "Azure network foundation services explained",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the network services that everything else builds on, before this group configures virtual networks.",
+              "evidence": "how Azure Virtual Network, Private Link, and DNS work together",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/virtual-network/network-overview"
+              },
+              "title": "Virtual networks and virtual machines in Azure",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how virtual machines use a virtual network, before this group configures virtual networks.",
+              "evidence": "networking as it relates to virtual machines in Azure",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/azure/virtual-network/ip-services/private-ip-addresses"
               },
@@ -13847,21 +13862,6 @@
               "source": "P4",
               "why": "Describes IPv6 endpoints and data paths in a virtual network, an addressing concept next to IPv4 planning; moderate fit for the exam.",
               "evidence": "IPv6 endpoints and data paths",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-15"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-to-azure-network-watcher"
-              },
-              "title": "Introduction to Azure Network Watcher",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Explains what Network Watcher is and when to use it, the concept base for troubleshooting network connectivity.",
-              "evidence": "What is Azure Network Watcher?",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-15"
@@ -14508,51 +14508,6 @@
               "evidence": "how they simplify security rule creation for Azure Virtual Networks",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-15"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/networking/foundations/network-foundations-overview"
-              },
-              "title": "Azure network foundation services explained",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains how Virtual Network, Private Link and DNS fit together for private connectivity, the conceptual frame of this whole group.",
-              "evidence": "how Azure Virtual Network, Private Link, and DNS work together",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-15"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/virtual-network/network-overview"
-              },
-              "title": "Virtual networks and virtual machines in Azure",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains how virtual networks and VM network interfaces relate, the model that NSGs and Bastion act on.",
-              "evidence": "networking as it relates to virtual machines in Azure",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-15"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/configure-network-security-azure-storage"
-              },
-              "title": "Configure network security for Azure Storage",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Describes network security controls of Azure Storage (virtual network rules, private endpoints), a concept behind service and private endpoints; specialised to storage and security role.",
-              "evidence": "Describe Azure Storage network security controls",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-15"
               }
             },
@@ -15397,6 +15352,21 @@
             },
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/host-domain-azure-dns"
+              },
+              "title": "Host your domain on Azure DNS",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains how Azure DNS hosts a domain, the base of name resolution.",
+              "evidence": "What is Azure DNS?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/azure/architecture/guide/technology-choices/load-balancing-overview"
               },
@@ -15409,6 +15379,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-15"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/intro-to-azure-dns"
+              },
+              "title": "Introduction to Azure DNS",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces Azure DNS, which this group configures.",
+              "evidence": "What is Azure DNS?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -16380,6 +16365,21 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/azure/azure-monitor/fundamentals/overview"
+              },
+              "title": "Azure Monitor overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "The overview of Azure Monitor and how its metrics, logs, alerts and insights form a monitoring strategy, the base for the whole group.",
+              "evidence": "Azure Monitor overview",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-15"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/azure/networking/monitoring-management/network-monitoring-management-overview"
               },
               "title": "What is network monitoring and management?",
@@ -16402,21 +16402,6 @@
               "source": "P4",
               "why": "Describes Storage insights in Azure Monitor, the concept behind monitoring storage accounts with Insights.",
               "evidence": "Azure Monitor Storage insights",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-15"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/azure-monitor/fundamentals/overview"
-              },
-              "title": "Azure Monitor overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "The overview of Azure Monitor and how its metrics, logs, alerts and insights form a monitoring strategy, the base for the whole group.",
-              "evidence": "Azure Monitor overview",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-15"
@@ -16466,6 +16451,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-15"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/intro-to-azure-network-watcher"
+              },
+              "title": "Introduction to Azure Network Watcher",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces Azure Network Watcher, with which this group monitors networks.",
+              "evidence": "What is Azure Network Watcher?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -18631,6 +18631,36 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/azure/backup/backup-overview"
+              },
+              "title": "What is Azure Backup?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the Azure Backup service and its place in a business continuity and disaster recovery strategy.",
+              "evidence": "overview of the Azure Backup service",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-15"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/intro-to-azure-backup"
+              },
+              "title": "Introduction to Azure Backup",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Teaches what Azure Backup is, how it works and when to use it, the core concepts behind the group.",
+              "evidence": "What is Azure Backup?",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-15"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/azure/backup/azure-file-share-backup-overview"
               },
               "title": "About Azure Files backup",
@@ -18691,21 +18721,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/backup/backup-overview"
-              },
-              "title": "What is Azure Backup?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the Azure Backup service and its place in a business continuity and disaster recovery strategy.",
-              "evidence": "overview of the Azure Backup service",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-15"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/azure/backup/backup-vault-overview"
               },
               "title": "Overview of the Backup vaults",
@@ -18728,21 +18743,6 @@
               "source": "P4",
               "why": "Explains what Azure Site Recovery is and its disaster recovery and migration scenarios.",
               "evidence": "overview of the Azure Site Recovery service",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-15"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-to-azure-backup"
-              },
-              "title": "Introduction to Azure Backup",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Teaches what Azure Backup is, how it works and when to use it, the core concepts behind the group.",
-              "evidence": "What is Azure Backup?",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-15"

@@ -1444,6 +1444,125 @@
       "by": "maintainer",
       "at": "2026-12-29",
       "pinned": true
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/enroll-devices-to-microsoft-intune/@foundations",
+      "target": "/intune/device-enrollment/guide",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the ways to enroll devices in Intune, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Device enrollment guide for Microsoft Intune"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/enroll-devices-to-microsoft-intune/@foundations",
+      "target": "/intune/fundamentals/what-is-intune",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Microsoft Intune is, in which this group enrolls devices.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Microsoft Intune?"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/add-devices-to-microsoft-entra-id/@foundations",
+      "target": "/entra/identity/devices/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what a device identity in Microsoft Entra ID is, before this group registers and joins devices.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is device identity in Microsoft Entra ID?"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/enroll-devices-to-microsoft-intune/@foundations",
+      "target": "/intune/fundamentals/core-concepts",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the main ideas of Microsoft Intune, in which this group enrolls devices.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Microsoft Intune core concepts"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/implement-identity-and-compliance/@foundations",
+      "target": "/training/modules/plan-implement-administer-conditional-access",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how Conditional Access is planned, before this group requires compliant devices with it.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/implement-identity-and-compliance/@foundations",
+      "target": "/training/modules/policy-security-management-using-microsoft-endpoint-manager",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains Conditional Access with Intune, before this group requires compliant devices with it.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/implement-identity-and-compliance/@foundations",
+      "target": "/intune/device-security/conditional-access-integration/scenarios",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Conditional Access and Intune do together, before this group requires compliant devices.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Scenarios for using Conditional Access with Microsoft Intune"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/implement-identity-and-compliance/@foundations",
+      "target": "/entra/identity/conditional-access/concept-conditional-access-conditions",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the conditions of a Conditional Access policy, before this group requires compliant devices with one.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "How to Use Conditions in Conditional Access Policies"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/implement-identity-and-compliance/@foundations",
+      "target": "/entra/identity/conditional-access/concept-conditional-access-grant",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the controls of a Conditional Access policy, before this group requires compliant devices with one.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "How to Configure Grant Controls in Microsoft Entra"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/implement-identity-and-compliance/@foundations",
+      "target": "/entra/identity/conditional-access/concept-conditional-access-policies",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the parts of a Conditional Access policy, before this group requires compliant devices with one.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Build Conditional Access policies in Microsoft Entra"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/implement-identity-and-compliance/@foundations",
+      "target": "/entra/identity/conditional-access/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Conditional Access is, before this group requires compliant devices with it.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Microsoft Entra Conditional Access: Zero Trust Policy Engine"
     }
   ],
   "excludedFamilies": []

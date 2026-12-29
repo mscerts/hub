@@ -210,16 +210,16 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/introduction-teams-meetings-calling"
+                "path": "/training/modules/introduction-to-collaborating-microsoft-teams"
               },
-              "title": "Introduction to Teams meetings and calling",
+              "title": "Introduction to collaborating with Microsoft Teams",
               "class": "foundation",
-              "source": "P1",
-              "why": "Introduces meetings and calling, the workloads whose network needs this group plans for; unsure how much network content it gives.",
-              "evidence": "Overview of Teams meetings and events",
+              "source": "P4",
+              "why": "Introduces Microsoft Teams, the product of the exam.",
+              "evidence": "What is Microsoft Teams?",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
+                "at": "2026-12-29"
               }
             }
           ],
@@ -872,23 +872,6 @@
         },
         {
           "title": "Manage Teams clients and devices",
-          "foundations": [
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-collaborating-microsoft-teams"
-              },
-              "title": "Introduction to collaborating with Microsoft Teams",
-              "class": "foundation",
-              "source": "P4",
-              "why": "A light introduction to what Teams is and how people use it, a basic base for the group's client and device tasks.",
-              "evidence": "What is Microsoft Teams?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "configure-and-manage-a-teams-environment/manage-teams-clients-and-devices/identify-licensing-requirements-for-teams-phone-accounts-and",
@@ -1625,6 +1608,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-teams-meetings-calling"
+              },
+              "title": "Introduction to Teams meetings and calling",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces meetings and calling in Teams, the subject of this group.",
+              "evidence": "Overview of Teams meetings and events",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],

@@ -2,7 +2,7 @@
 title: AB-731 Study Guide Course
 description: "Follow a structured AB-731 course organized by study guide task, with Microsoft Learn training and documentation for AI Transformation Leader."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 import CourseVersions from '@components/CourseVersions.astro';
 
 :::note
@@ -38,15 +38,15 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
+      <LinkCard title="Introduction to AI concepts" href="https://learn.microsoft.com/training/modules/get-started-ai-fundamentals?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Introduction to generative AI - Exploring the basics" href="https://learn.microsoft.com/training/modules/intro-generative-ai-explore-basics?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore Microsoft 365 Copilot and agents" href="https://learn.microsoft.com/training/modules/explore-microsoft-365-copilot-agents?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to generative AI and agents" href="https://learn.microsoft.com/training/modules/fundamentals-generative-ai?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to AI concepts" href="https://learn.microsoft.com/training/modules/get-started-ai-fundamentals?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to developing AI agents" href="https://learn.microsoft.com/training/modules/introduction-develop-ai-agents?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to natural language processing concepts" href="https://learn.microsoft.com/training/modules/introduction-language?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to retrieval-augmented generation concepts" href="https://learn.microsoft.com/training/modules/rag-fundamentals?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand the key cost drivers of AI agents" href="https://learn.microsoft.com/training/modules/ai-agent-cost-structure?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand the Transformer architecture and explore large language models in Azure Machine Learning" href="https://learn.microsoft.com/training/modules/explore-foundation-models-in-model-catalog?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to generative AI - Exploring the basics" href="https://learn.microsoft.com/training/modules/intro-generative-ai-explore-basics?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Microsoft AI agent solutions" href="https://learn.microsoft.com/training/modules/introduction-microsoft-ai-agent-solutions?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Microsoft's Responsible AI Approach" href="https://learn.microsoft.com/training/modules/introduction-to-microsofts-responsible-ai-approach?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand AI agents and prompting" href="https://learn.microsoft.com/training/modules/understand-ai-agents-prompting?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -125,7 +125,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Understand how Microsoft Defender for Cloud supports AI security and governance in Azure" href="https://learn.microsoft.com/training/modules/defender-for-cloud-ai-understand-protections?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to DevOps principles for machine learning" href="https://learn.microsoft.com/training/modules/introduction-development-operations-principles-for-machine-learn?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -296,26 +295,34 @@ The Microsoft Learn module "Drive business value with Microsoft Copilot solution
       <LinkCard title="Take action in external systems using connector and REST API agent tools in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/take-action-external-systems-connector-rest-api-tools-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Deliver rich agent responses using Adaptive Cards in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/deliver-rich-agent-responses-adaptive-cards-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Ground agents with enterprise knowledge using connectors and Azure AI Search in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/ground-agents-enterprise-knowledge-connectors-azure-ai-search-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Monitor, analyze, and tune AI agents" href="https://learn.microsoft.com/training/modules/analyze-monitor-tune-ai-powered-business-solutions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Choose tools and services for your agent on Microsoft's agent platform" href="https://learn.microsoft.com/training/modules/build-solutions-microsoft-agent-platform?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build your first declarative agent for Microsoft Copilot by using Copilot Studio" href="https://learn.microsoft.com/training/modules/build-your-first-agent-microsoft-365-copilot-use-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build Power Automate flows for your agent - Online workshop" href="https://learn.microsoft.com/training/modules/build-flows-chatbot-online-workshop?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Choose the best Microsoft 365 Copilot extensibility path for your scenario" href="https://learn.microsoft.com/training/modules/choose-microsoft-365-copilot-extensibility-path?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Work smarter with an agent in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/create-copilot-studio-agent?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create your first agent in Microsoft Copilot Studio - Online workshop" href="https://learn.microsoft.com/training/modules/power-virtual-agents-create-online-workshop?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Authoring 101: writing in unified authoring - Online workshop" href="https://learn.microsoft.com/training/modules/unified-authoring-online-workshop?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (8)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Monitor, analyze, and tune AI agents" href="https://learn.microsoft.com/training/modules/analyze-monitor-tune-ai-powered-business-solutions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Choose tools and services for your agent on Microsoft's agent platform" href="https://learn.microsoft.com/training/modules/build-solutions-microsoft-agent-platform?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build your first declarative agent for Microsoft Copilot by using Copilot Studio" href="https://learn.microsoft.com/training/modules/build-your-first-agent-microsoft-365-copilot-use-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build Power Automate flows for your agent - Online workshop" href="https://learn.microsoft.com/training/modules/build-flows-chatbot-online-workshop?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Choose the best Microsoft 365 Copilot extensibility path for your scenario" href="https://learn.microsoft.com/training/modules/choose-microsoft-365-copilot-extensibility-path?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Work smarter with an agent in Microsoft Copilot Studio" href="https://learn.microsoft.com/training/modules/create-copilot-studio-agent?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create your first agent in Microsoft Copilot Studio - Online workshop" href="https://learn.microsoft.com/training/modules/power-virtual-agents-create-online-workshop?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Authoring 101: writing in unified authoring - Online workshop" href="https://learn.microsoft.com/training/modules/unified-authoring-online-workshop?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Overview - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Official Microsoft Copilot Studio documentation - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Agent Registry in Microsoft 365 admin center" href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Copilot controls overview" href="https://learn.microsoft.com/copilot/implement/copilot-controls-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Run different kinds of tests using the Copilot Studio evaluator tool" href="https://learn.microsoft.com/copilot/employee-self-service/evaluations-run-tests?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Choose between Agent Builder and Copilot Studio to build your agent" href="https://learn.microsoft.com/plugins/copilot-studio-experience?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage Copilot Studio costs in the Microsoft 365 admin center" href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (6)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Official Microsoft Copilot Studio documentation - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Agent Registry in Microsoft 365 admin center" href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Copilot controls overview" href="https://learn.microsoft.com/copilot/implement/copilot-controls-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Run different kinds of tests using the Copilot Studio evaluator tool" href="https://learn.microsoft.com/copilot/employee-self-service/evaluations-run-tests?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Choose between Agent Builder and Copilot Studio to build your agent" href="https://learn.microsoft.com/plugins/copilot-studio-experience?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage Copilot Studio costs in the Microsoft 365 admin center" href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -429,33 +436,37 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
       <LinkCard title="Microsoft Foundry capability reference" href="https://learn.microsoft.com/azure/foundry/concepts/capability-reference?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Azure AI Video Processing Guide - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/data-guide/ai-services/image-video-processing?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Features and Capabilities - Foundry IQ (Azure AI Search)" href="https://learn.microsoft.com/azure/search/search-features-list?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Foundry Models sold by Azure - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Capabilities and limitations of optical character recognition (OCR) - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/foundry/responsible-ai/computer-vision/ocr-characteristics-and-limitations?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Brand detection - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-brand-detection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Image categorization - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-categorizing-images?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Image descriptions - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-describing-images?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Detect Adult, racy, or gory content - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-detecting-adult-content?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Color scheme detection - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-detecting-color-schemes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Domain-specific content - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-detecting-domain-content?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Face detection - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-detecting-faces?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Image type detection - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-detecting-image-types?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Smart-cropped thumbnails - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-generating-thumbnails?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Object detection - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-object-detection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="OCR for images - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-ocr?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="People detection - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-people-detection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Content tags - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-tagging-images?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What is Vision Studio?" href="https://learn.microsoft.com/azure/ai-services/computer-vision/overview-vision-studio?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of web grounding capabilities in Foundry" href="https://learn.microsoft.com/azure/foundry/agents/how-to/tools/web-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Transparency Note for Optical Character Recognition (OCR) - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/foundry/responsible-ai/computer-vision/ocr-transparency-note?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Data loss prevention" href="https://learn.microsoft.com/azure/ai-services/cognitive-services-data-loss-prevention?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Document Analysis: Extract Structured Content with Azure Content Understanding in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/content-understanding/document/elements?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="AudioVisual analysis: extracting structured content with Azure Content Understanding in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/content-understanding/video/elements?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Language in Foundry Tools - tools and agents - Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/language-service/concepts/foundry-tools-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Multimodal embeddings concepts - Image Analysis 4.0" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-image-retrieval?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Characteristics and limitations for Image Analysis" href="https://learn.microsoft.com/azure/foundry/responsible-ai/computer-vision/image-analysis-characteristics-and-limitations?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Transparency Note and use cases for Image Analysis" href="https://learn.microsoft.com/azure/foundry/responsible-ai/computer-vision/image-analysis-transparency-note?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use cases for Custom Vision" href="https://learn.microsoft.com/azure/foundry/responsible-ai/custom-vision/custom-vision-cvs-transparency-note?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (26)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Foundry Models sold by Azure - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Capabilities and limitations of optical character recognition (OCR) - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/foundry/responsible-ai/computer-vision/ocr-characteristics-and-limitations?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Brand detection - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-brand-detection?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Image categorization - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-categorizing-images?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Image descriptions - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-describing-images?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Detect Adult, racy, or gory content - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-detecting-adult-content?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Color scheme detection - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-detecting-color-schemes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Domain-specific content - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-detecting-domain-content?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Face detection - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-detecting-faces?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Image type detection - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-detecting-image-types?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Smart-cropped thumbnails - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-generating-thumbnails?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Object detection - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-object-detection?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="OCR for images - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-ocr?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="People detection - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-people-detection?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Content tags - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-tagging-images?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="What is Vision Studio?" href="https://learn.microsoft.com/azure/ai-services/computer-vision/overview-vision-studio?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Overview of web grounding capabilities in Foundry" href="https://learn.microsoft.com/azure/foundry/agents/how-to/tools/web-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Transparency Note for Optical Character Recognition (OCR) - Azure Vision in Foundry Tools" href="https://learn.microsoft.com/azure/foundry/responsible-ai/computer-vision/ocr-transparency-note?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Data loss prevention" href="https://learn.microsoft.com/azure/ai-services/cognitive-services-data-loss-prevention?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Document Analysis: Extract Structured Content with Azure Content Understanding in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/content-understanding/document/elements?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="AudioVisual analysis: extracting structured content with Azure Content Understanding in Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/content-understanding/video/elements?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure Language in Foundry Tools - tools and agents - Foundry Tools" href="https://learn.microsoft.com/azure/ai-services/language-service/concepts/foundry-tools-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Multimodal embeddings concepts - Image Analysis 4.0" href="https://learn.microsoft.com/azure/ai-services/computer-vision/concept-image-retrieval?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Characteristics and limitations for Image Analysis" href="https://learn.microsoft.com/azure/foundry/responsible-ai/computer-vision/image-analysis-characteristics-and-limitations?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Transparency Note and use cases for Image Analysis" href="https://learn.microsoft.com/azure/foundry/responsible-ai/computer-vision/image-analysis-transparency-note?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use cases for Custom Vision" href="https://learn.microsoft.com/azure/foundry/responsible-ai/custom-vision/custom-vision-cvs-transparency-note?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -483,12 +494,6 @@ The Microsoft Learn module "Build effective generative AI solutions in your orga
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
-  <TabItem label="Learning">
-    <CardGrid>
-      <LinkCard title="Understand the AI Literacy Framework, in partnership with ISTE+ASCD" href="https://learn.microsoft.com/training/modules/understand-ai-literacy-framework?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Apply responsible AI principles in learning environments" href="https://learn.microsoft.com/training/modules/apply-responsible-ai-principles?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Overview of Responsible AI practices for Azure OpenAI in Foundry Models" href="https://learn.microsoft.com/azure/foundry/responsible-ai/openai/overview?WT.mc_id=studentamb_165290" target="_blank"/>

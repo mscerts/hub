@@ -2133,6 +2133,138 @@
       "reason": "Microsoft calls this version classic and has replaced it with the new Data Security Posture Management, which is on this task.",
       "by": "maintainer",
       "at": "2026-12-29"
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/@foundations",
+      "target": "/training/modules/describe-threat-protection-with-microsoft-365-defender",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Describes threat protection with Microsoft Defender XDR, a base of the security operations in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/@foundations",
+      "target": "/training/modules/introduction-microsoft-365-threat-protection",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces threat protection with Microsoft Defender XDR, a base of the security operations in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/@foundations",
+      "target": "/training/modules/defender-introduction",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Microsoft Defender XDR, a base of the security operations in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-securing-privileged-access/@foundations",
+      "target": "/training/modules/just-in-time-access",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains just-in-time access to virtual machines, a way to secure privileged access.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/@foundations",
+      "target": "/training/modules/understand-security-operations-centers-manage-cybersecurity",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what a security operations center does, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/@foundations",
+      "target": "/training/modules/tm-introduction-to-threat-modeling",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces threat modeling, with which the security of applications is designed.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/@foundations",
+      "target": "/training/modules/design-solutions-security-operations",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Teaches the design of security operations, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/@foundations",
+      "target": "/training/modules/design-solutions-secure-organization-data",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Teaches how the data of an organization is secured, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-solutions-for-infrastructure/design-solutions-for-security-posture-management-in-hybrid-a/@foundations",
+      "target": "/training/modules/describe-security-management-capabilities-of-azure",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Describes the tools for managing the security of Azure, the base of the security posture in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-solutions-that-align-with-security-best-practices-and/design-solutions-that-align-with-the-microsoft-cloud-adoptio/@foundations",
+      "target": "/training/modules/design-solutions-align-cloud-adoption-framework-well-architected-framework",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Teaches designs that follow the Cloud Adoption Framework and the Well-Architected Framework, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-solutions-for-infrastructure/design-solutions-for-security-posture-management-in-hybrid-a/@foundations",
+      "target": "/training/modules/manage-cloud-security-posture-management",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how the security posture of a cloud is managed, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-solutions-for-infrastructure/specify-requirements-for-securing-server-and-client-endpoint/@foundations",
+      "target": "/intune/fundamentals/what-is-intune",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Microsoft Intune is, with which the endpoints of this group are secured.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Microsoft Intune?"
+    },
+    {
+      "task": "design-security-solutions-for-infrastructure/specify-requirements-for-securing-server-and-client-endpoint/@foundations",
+      "target": "/intune/device-security/microsoft-defender/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how Defender for Endpoint and Intune check devices together, a base of securing endpoints.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Integrate Microsoft Defender for Endpoint with Intune for Device Compliance"
     }
   ],
   "excludedFamilies": [],

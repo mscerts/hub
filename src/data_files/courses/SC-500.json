@@ -798,6 +798,36 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/understand-azure-active-directory"
+              },
+              "title": "Understand Microsoft Entra ID",
+              "class": "foundation",
+              "source": "P3",
+              "why": "An overview of Entra ID as the directory for cloud apps, which a professional needs before the access tasks; it is at fundamentals level.",
+              "evidence": "Examine Microsoft Entra ID as a directory service for cloud apps",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-to-entra-id-2026"
+              },
+              "title": "Introduction to Microsoft Entra ID",
+              "class": "foundation",
+              "source": "P4",
+              "why": "An introduction to Entra ID that covers strong authentication, risk-based access and tenants, which the access tasks build on; it is at fundamentals level.",
+              "evidence": "Risk-based conditional access",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/describe-identity-principles-concepts"
               },
               "title": "Describe identity concepts",
@@ -867,21 +897,6 @@
               "evidence": "Describe the concept of Zero Trust",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/understand-azure-active-directory"
-              },
-              "title": "Understand Microsoft Entra ID",
-              "class": "foundation",
-              "source": "P3",
-              "why": "An overview of Entra ID as the directory for cloud apps, which a professional needs before the access tasks; it is at fundamentals level.",
-              "evidence": "Examine Microsoft Entra ID as a directory service for cloud apps",
-              "decision": {
-                "by": "auto",
                 "at": "2026-11-04"
               }
             },
@@ -1015,21 +1030,6 @@
               "source": "P3",
               "why": "The access management overview (Conditional Access, Global Secure Access, roles) is needed before the access tasks; it is at fundamentals level.",
               "evidence": "Describe access management capabilities of Microsoft Entra",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-entra-id-2026"
-              },
-              "title": "Introduction to Microsoft Entra ID",
-              "class": "foundation",
-              "source": "P4",
-              "why": "An introduction to Entra ID that covers strong authentication, risk-based access and tenants, which the access tasks build on; it is at fundamentals level.",
-              "evidence": "Risk-based conditional access",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -3776,21 +3776,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-basic-security-capabilities-azure"
-              },
-              "title": "Describe core infrastructure security services in Azure",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introductory module describing core Azure security services, including Azure Key Vault, which is the base the group builds on.",
-              "evidence": "Describe Azure Key Vault",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/azure/key-vault/general/overview"
               },
@@ -3891,51 +3876,6 @@
               "evidence": "Overview of Azure Key Vault REST interface and developer details for keys, secrets and certificates",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/identify-security-risks-posture-management"
-              },
-              "title": "Identify security risks by using Cloud Security Posture Management",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Teaches the concepts of Cloud Security Posture Management and posture visibility that the Defender CSPM secrets-scanning task builds on.",
-              "evidence": "Identify security risks by using Cloud Security Posture Management",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-security-management-capabilities-of-azure"
-              },
-              "title": "Describe the security management capabilities in Azure",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces Defender for Cloud and Cloud Security Posture Management, the concepts behind the group's Defender tasks.",
-              "evidence": "Describe Cloud security posture management",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/microsoft-defender-cloud-security-posture"
-              },
-              "title": "Manage security posture by using Microsoft Defender for Cloud",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Overview module on Defender for Cloud posture management, the product base for the Defender CSPM and Defender for Key Vault tasks.",
-              "evidence": "Manage security posture by using Microsoft Defender for Cloud",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-04"
               }
             }
@@ -6387,6 +6327,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "docs",
+                "path": "/azure/storage/common/storage-account-overview"
+              },
+              "title": "Storage Account Overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the types of storage accounts, redundancy and encryption, the base object of every task of the group.",
+              "evidence": "Learn about the types of storage accounts in Azure Storage",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/describe-azure-storage-services"
               },
@@ -6493,21 +6448,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/storage/common/storage-account-overview"
-              },
-              "title": "Storage Account Overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the types of storage accounts, redundancy and encryption, the base object of every task of the group.",
-              "evidence": "Learn about the types of storage accounts in Azure Storage",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/azure/storage/common/storage-introduction"
               },
               "title": "Introduction to Azure Storage - Cloud storage on Azure",
@@ -6547,21 +6487,6 @@
               "evidence": "An overview of networking considerations and options for Azure Files",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/enable-configure-workload-protection-plans"
-              },
-              "title": "Enable and configure workload protection plans in Microsoft Defender for Cloud",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Introduces the Defender for Cloud workload protection plan catalog, where Defender for Storage sits.",
-              "evidence": "Understand the Defender for Cloud CWPP plan catalog",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-04"
               }
             }
@@ -7477,21 +7402,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/eliminate-public-exposure-paas-private-link"
-              },
-              "title": "Eliminate public network exposure of Azure PaaS services",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Teaches why public PaaS endpoints are a risk and how private endpoints remove that exposure, the network basis of Azure SQL platform security.",
-              "evidence": "Assess the risk of public PaaS endpoint exposure",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/explore-provision-deploy-relational-database-offerings-azure"
               },
               "title": "Explore relational database services in Azure",
@@ -7622,21 +7532,6 @@
               "evidence": "Learn how transparent data encryption protects Azure SQL Database and Azure SQL Managed Instance",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/security-private-access-azure-resources"
-              },
-              "title": "Plan and implement security for private access to Azure resources",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches service endpoints, private endpoints and Private Link, the network-access concepts behind securing Azure SQL.",
-              "evidence": "Plan and implement Private Endpoints",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-04"
               }
             },
@@ -8119,6 +8014,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/describe-basic-security-capabilities-azure"
+              },
+              "title": "Describe core infrastructure security services in Azure",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Describes the services that secure networks in Azure, the subject of this group.",
+              "evidence": "Describe Azure Key Vault",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/introduction-to-azure-virtual-networks"
               },
               "title": "Introduction to Azure Virtual Networks",
@@ -8129,6 +8039,36 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/eliminate-public-exposure-paas-private-link"
+              },
+              "title": "Eliminate public network exposure of Azure PaaS services",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains how the public access to Azure services is closed, a subject of this group.",
+              "evidence": "Assess the risk of public PaaS endpoint exposure",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/security-private-access-azure-resources"
+              },
+              "title": "Plan and implement security for private access to Azure resources",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains private access to Azure resources, a subject of this group.",
+              "evidence": "Plan and implement Private Endpoints",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -18093,6 +18033,51 @@
           "foundations": [
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-security-management-capabilities-of-azure"
+              },
+              "title": "Describe the security management capabilities in Azure",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Describes the tools for managing the security of Azure, the base of the security posture in this group.",
+              "evidence": "Describe Cloud security posture management",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/microsoft-defender-cloud-security-posture"
+              },
+              "title": "Manage security posture by using Microsoft Defender for Cloud",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the security posture in Microsoft Defender for Cloud, the subject of this group.",
+              "evidence": "Manage security posture by using Microsoft Defender for Cloud",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/identify-security-risks-posture-management"
+              },
+              "title": "Identify security risks by using Cloud Security Posture Management",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains cloud security posture management in Defender for Cloud, the subject of this group.",
+              "evidence": "Identify security risks by using Cloud Security Posture Management",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/azure/defender-for-cloud/concept-cloud-security-posture-management"
               },
@@ -18120,6 +18105,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/enable-configure-workload-protection-plans"
+              },
+              "title": "Enable and configure workload protection plans in Microsoft Defender for Cloud",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains the protection plans of Microsoft Defender for Cloud, which this group switches on.",
+              "evidence": "Understand the Defender for Cloud CWPP plan catalog",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -19040,6 +19040,36 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/intro-to-azure-sentinel"
+              },
+              "title": "Introduction to Microsoft Sentinel",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces what Microsoft Sentinel is and how it works, the base for every task in this group.",
+              "evidence": "How Microsoft Sentinel works",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/sentinel/sentinel-overview"
+              },
+              "title": "What is Microsoft Sentinel?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Microsoft Sentinel is as a cloud-native SIEM platform, the base concept for the group.",
+              "evidence": "Learn about Microsoft Sentinel, an AI-first, cloud-native security information and event management (SIEM)",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/describe-purview-risk-compliance-governance"
               },
               "title": "Describe the data compliance solutions of Microsoft Purview",
@@ -19062,21 +19092,6 @@
               "source": "P3",
               "why": "Teaches the SIEM and SOAR concepts behind Microsoft Sentinel and its threat detection capabilities.",
               "evidence": "Define the concepts of SIEM and SOAR",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-to-azure-sentinel"
-              },
-              "title": "Introduction to Microsoft Sentinel",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces what Microsoft Sentinel is and how it works, the base for every task in this group.",
-              "evidence": "How Microsoft Sentinel works",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -19107,21 +19122,6 @@
               "source": "P4",
               "why": "Explains what Microsoft Sentinel is as a SIEM and SOAR, the base concept for the group.",
               "evidence": "Learn about Microsoft Sentinel, a scalable, cloud-native SIEM and SOAR",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/sentinel/sentinel-overview"
-              },
-              "title": "What is Microsoft Sentinel?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what Microsoft Sentinel is as a cloud-native SIEM platform, the base concept for the group.",
-              "evidence": "Learn about Microsoft Sentinel, an AI-first, cloud-native security information and event management (SIEM)",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
