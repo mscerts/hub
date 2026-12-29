@@ -8069,6 +8069,22 @@
                     "by": "auto",
                     "at": "2026-11-04"
                   }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/sharepoint/control-access-from-unmanaged-devices"
+                  },
+                  "title": "Control access from unmanaged devices - SharePoint in Microsoft 365",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P4",
+                  "why": "The Conditional Access policy only passes on what is known about the device: how much an unmanaged device may do is set in SharePoint.",
+                  "evidence": "you can block or limit access to SharePoint and OneDrive content from unmanaged devices",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
                 }
               ],
               "overlaps": [

@@ -3,14 +3,23 @@ title: SC-300 Study Guide Course
 description: "Follow a structured SC-300 course organized by study guide task, with Microsoft Learn training and documentation for Microsoft Identity and Access Administrator."
 ---
 import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import CourseVersions from '@components/CourseVersions.astro';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official SC-300 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-300?WT.mc_id=studentamb_165290) (October 28, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [SC-300 labs page](/certs/labs/security/sc-300/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official SC-300 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-300?WT.mc_id=studentamb_165290) (January 26, 2027 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [SC-300 labs page](/certs/labs/security/sc-300/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [SC-300 Study Materials](/certs/security/sc-300/) page.
 :::
 
-## Audience profile
+<CourseVersions single>
+
+<div class="course-legend">
+
+<p>Tasks marked “Reworded from January 26, 2027” use new wording from that day, with the old wording under them. The modules and documentation pages are the same as before.</p>
+
+</div>
+
+<h2 id="audience-profile">Audience profile</h2>
 
 As a Microsoft identity and access administrator, you design, implement, and operate an organization's identity and access management by using Microsoft Entra. You configure and manage identities throughout their lifecycles for users, devices, Microsoft Azure resources, and applications. You are responsible for ensuring the application of Zero Trust principles for identity and access solutions.
 
@@ -20,11 +29,11 @@ You collaborate with many other roles in the organization to drive strategic ide
 
 You should be familiar with Azure, Microsoft 365 services and workloads, and Active Directory Domain Services (AD DS). You should also be familiar with PowerShell and Kusto Query Language (KQL).
 
-## Implement and manage user identities (20–25%)
+<h2 id="implement-and-manage-user-identities-20-25">Implement and manage user identities (20–25%)</h2>
 
-### Configure and manage a Microsoft Entra tenant
+<h3 id="configure-and-manage-a-microsoft-entra-tenant">Configure and manage a Microsoft Entra tenant</h3>
 
-#### Fundamentals
+<h4 id="fundamentals">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -47,7 +56,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Configure and manage built-in and custom Microsoft Entra roles
+<h4 id="configure-and-manage-built-in-and-custom-microsoft-entra-roles">Configure and manage built-in and custom Microsoft Entra roles</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -70,7 +79,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Recommend when to use administrative units
+<h4 id="recommend-when-to-use-administrative-units">Recommend when to use administrative units</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -89,7 +98,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure and manage administrative units
+<h4 id="configure-and-manage-administrative-units">Configure and manage administrative units</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -109,7 +118,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Evaluate effective permissions for Microsoft Entra roles
+<h4 id="evaluate-effective-permissions-for-microsoft-entra-roles">Evaluate effective permissions for Microsoft Entra roles</h4>
 
 :::note
 The Microsoft Learn module "Implement initial configuration of Microsoft Entra ID" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles).
@@ -127,7 +136,7 @@ The Microsoft Learn module "Implement initial configuration of Microsoft Entra I
   </TabItem>
 </Tabs>
 
-#### Configure and manage domains in Microsoft Entra ID and Microsoft 365
+<h4 id="configure-and-manage-domains-in-microsoft-entra-id-and-microsoft-365">Configure and manage domains in Microsoft Entra ID and Microsoft 365</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -147,7 +156,7 @@ The Microsoft Learn module "Implement initial configuration of Microsoft Entra I
   </TabItem>
 </Tabs>
 
-#### Configure Company branding settings
+<h4 id="configure-company-branding-settings">Configure Company branding settings</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -166,7 +175,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure tenant properties, user settings, group settings, and device settings
+<h4 id="configure-tenant-properties-user-settings-group-settings-and-device-settings">Configure tenant properties, user settings, group settings, and device settings</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -176,9 +185,9 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-### Create, configure, and manage Microsoft Entra identities
+<h3 id="create-configure-and-manage-microsoft-entra-identities">Create, configure, and manage Microsoft Entra identities</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-1">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -199,7 +208,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Create, configure, and manage users
+<h4 id="create-configure-and-manage-users">Create, configure, and manage users</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -239,7 +248,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Create, configure, and manage groups
+<h4 id="create-configure-and-manage-groups">Create, configure, and manage groups</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -284,7 +293,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Manage custom security attributes
+<h4 id="manage-custom-security-attributes">Manage custom security attributes</h4>
 
 :::note
 The Microsoft Learn module "Create, configure, and manage identities" also covers this task. It is listed once, under [Configure tenant properties, user settings, group settings, and device settings](#configure-tenant-properties-user-settings-group-settings-and-device-settings) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -304,7 +313,7 @@ The Microsoft Learn module "Create, configure, and manage identities" also cover
   </TabItem>
 </Tabs>
 
-#### Automate bulk operations by using the Microsoft Entra admin center and PowerShell
+<h4 id="automate-bulk-operations-by-using-the-microsoft-entra-admin-center-and-powershell">Automate bulk operations by using the Microsoft Entra admin center and PowerShell</h4>
 
 :::note
 The Microsoft Learn module "Implement and manage external identities" also covers this task. It is listed once, under [Create, configure, and manage users](#create-configure-and-manage-users).
@@ -321,7 +330,7 @@ The Microsoft Learn module "Implement and manage external identities" also cover
   </TabItem>
 </Tabs>
 
-#### Manage device join and device registration in Microsoft Entra ID
+<h4 id="manage-device-join-and-device-registration-in-microsoft-entra-id">Manage device join and device registration in Microsoft Entra ID</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -356,7 +365,7 @@ The Microsoft Learn module "Implement and manage external identities" also cover
   </TabItem>
 </Tabs>
 
-#### Assign, modify, and report on licenses
+<h4 id="assign-modify-and-report-on-licenses">Assign, modify, and report on licenses</h4>
 
 :::note
 The Microsoft Learn module "Create, configure, and manage identities" also covers this task. It is listed once, under [Configure tenant properties, user settings, group settings, and device settings](#configure-tenant-properties-user-settings-group-settings-and-device-settings) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -370,9 +379,9 @@ The Microsoft Learn module "Create, configure, and manage identities" also cover
   </TabItem>
 </Tabs>
 
-### Implement and manage identities for external users and tenants
+<h3 id="implement-and-manage-identities-for-external-users-and-tenants">Implement and manage identities for external users and tenants</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-2">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -391,7 +400,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Manage External collaboration settings in Microsoft Entra ID
+<h4 id="manage-external-collaboration-settings-in-microsoft-entra-id">Manage External collaboration settings in Microsoft Entra ID</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -410,13 +419,13 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Invite external users, individually or in bulk
+<h4 id="invite-external-users-individually-or-in-bulk">Invite external users, individually or in bulk</h4>
 
 :::note
 The Microsoft Learn module "Implement and manage external identities" also covers this task. It is listed once, under [Create, configure, and manage users](#create-configure-and-manage-users) in the skill group Create, configure, and manage Microsoft Entra identities.
 :::
 
-#### Manage external user accounts in Microsoft Entra ID
+<h4 id="manage-external-user-accounts-in-microsoft-entra-id">Manage external user accounts in Microsoft Entra ID</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -442,7 +451,7 @@ The Microsoft Learn module "Implement and manage external identities" also cover
   </TabItem>
 </Tabs>
 
-#### Implement Cross-tenant access settings
+<h4 id="implement-cross-tenant-access-settings">Implement Cross-tenant access settings</h4>
 
 :::note
 The Microsoft Learn module "Implement and manage external identities" also covers this task. It is listed once, under [Create, configure, and manage users](#create-configure-and-manage-users) in the skill group Create, configure, and manage Microsoft Entra identities.
@@ -460,7 +469,7 @@ The Microsoft Learn module "Implement and manage external identities" also cover
   </TabItem>
 </Tabs>
 
-#### Implement and manage cross-tenant synchronization
+<h4 id="implement-and-manage-cross-tenant-synchronization">Implement and manage cross-tenant synchronization</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -477,7 +486,7 @@ The Microsoft Learn module "Implement and manage external identities" also cover
   </TabItem>
 </Tabs>
 
-#### Configure external identity providers, including protocols such as SAML and WS-Fed
+<h4 id="configure-external-identity-providers-including-protocols-such-as-saml-and-ws-fed">Configure external identity providers, including protocols such as SAML and WS-Fed</h4>
 
 :::note
 The Microsoft Learn module "Implement and manage external identities" also covers this task. It is listed once, under [Create, configure, and manage users](#create-configure-and-manage-users) in the skill group Create, configure, and manage Microsoft Entra identities.
@@ -492,9 +501,9 @@ The Microsoft Learn module "Implement and manage external identities" also cover
   </TabItem>
 </Tabs>
 
-### Implement and manage hybrid identity
+<h3 id="implement-and-manage-hybrid-identity">Implement and manage hybrid identity</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-3">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -515,7 +524,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Implement and manage Microsoft Entra Connect Sync
+<h4 id="implement-and-manage-microsoft-entra-connect-sync">Implement and manage Microsoft Entra Connect Sync</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -571,7 +580,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Implement and manage Microsoft Entra Cloud Sync
+<h4 id="implement-and-manage-microsoft-entra-cloud-sync">Implement and manage Microsoft Entra Cloud Sync</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -625,7 +634,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement and manage password hash synchronization
+<h4 id="implement-and-manage-password-hash-synchronization">Implement and manage password hash synchronization</h4>
 
 :::note
 The Microsoft Learn module "Implement and manage hybrid identity" also covers this task. It is listed once, under [Configure and manage domains in Microsoft Entra ID and Microsoft 365](#configure-and-manage-domains-in-microsoft-entra-id-and-microsoft-365) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -642,7 +651,7 @@ The Microsoft Learn module "Implement and manage hybrid identity" also covers th
   </TabItem>
 </Tabs>
 
-#### Implement and manage pass-through authentication
+<h4 id="implement-and-manage-pass-through-authentication">Implement and manage pass-through authentication</h4>
 
 :::note
 The Microsoft Learn module "Implement and manage hybrid identity" also covers this task. It is listed once, under [Configure and manage domains in Microsoft Entra ID and Microsoft 365](#configure-and-manage-domains-in-microsoft-entra-id-and-microsoft-365) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -664,7 +673,7 @@ The Microsoft Learn module "Implement and manage hybrid identity" also covers th
   </TabItem>
 </Tabs>
 
-#### Implement and manage seamless single sign-on (SSO)
+<h4 id="implement-and-manage-seamless-single-sign-on-sso">Implement and manage seamless single sign-on (SSO)</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -687,7 +696,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Migrate from AD FS to other authentication and authorization mechanisms
+<h4 id="migrate-from-ad-fs-to-other-authentication-and-authorization-mechanisms">Migrate from AD FS to other authentication and authorization mechanisms</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -701,7 +710,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement and manage Microsoft Entra Connect Health
+<h4 id="implement-and-manage-microsoft-entra-connect-health">Implement and manage Microsoft Entra Connect Health</h4>
 
 :::note
 The Microsoft Learn module "Implement and manage hybrid identity" also covers this task. It is listed once, under [Configure and manage domains in Microsoft Entra ID and Microsoft 365](#configure-and-manage-domains-in-microsoft-entra-id-and-microsoft-365) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -730,11 +739,11 @@ The Microsoft Learn module "Implement and manage hybrid identity" also covers th
   </TabItem>
 </Tabs>
 
-## Implement authentication and access management (25–30%)
+<h2 id="implement-authentication-and-access-management-25-30">Implement authentication and access management (25–30%)</h2>
 
-### Plan, implement, and manage Microsoft Entra user authentication
+<h3 id="plan-implement-and-manage-microsoft-entra-user-authentication">Plan, implement, and manage Microsoft Entra user authentication</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-4">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -757,7 +766,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Plan for authentication
+<h4 id="plan-for-authentication">Plan for authentication</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -835,7 +844,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement and manage authentication methods, including certificate-based authentication, Temporary Access Pass, Microsoft Authenticator, and passkeys (FIDO2)
+<h4 id="implement-and-manage-authentication-methods-including-certificate-based-authentication-temporary-access-pass-microsoft-authenticator-and-passkeys-fido2">Implement and manage authentication methods, including certificate-based authentication, Temporary Access Pass, Microsoft Authenticator, and passkeys (FIDO2)</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -845,7 +854,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement and manage tenant-wide multifactor authentication (MFA) settings
+<h4 id="implement-and-manage-tenant-wide-multifactor-authentication-mfa-settings">Implement and manage tenant-wide multifactor authentication (MFA) settings</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -872,7 +881,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure and deploy self-service password reset (SSPR)
+<h4 id="configure-and-deploy-self-service-password-reset-sspr">Configure and deploy self-service password reset (SSPR)</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -901,7 +910,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement and manage Windows Hello for Business
+<h4 id="implement-and-manage-windows-hello-for-business">Implement and manage Windows Hello for Business</h4>
 
 :::note
 The Microsoft Learn module "Manage user authentication" also covers this task. It is listed once, under [Implement and manage authentication methods, including certificate-based authentication, Temporary Access Pass, Microsoft Authenticator, and passkeys (FIDO2)](#implement-and-manage-authentication-methods-including-certificate-based-authentication-temporary-access-pass-microsoft-authenticator-and-passkeys-fido2).
@@ -918,7 +927,7 @@ The Microsoft Learn module "Manage user authentication" also covers this task. I
   </TabItem>
 </Tabs>
 
-#### Disable accounts and revoke user sessions
+<h4 id="disable-accounts-and-revoke-user-sessions">Disable accounts and revoke user sessions</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -929,7 +938,7 @@ The Microsoft Learn module "Manage user authentication" also covers this task. I
   </TabItem>
 </Tabs>
 
-#### Implement and manage Microsoft Entra password protection
+<h4 id="implement-and-manage-microsoft-entra-password-protection">Implement and manage Microsoft Entra password protection</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -957,7 +966,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Enable Microsoft Entra Kerberos authentication for hybrid identities
+<h4 id="enable-microsoft-entra-kerberos-authentication-for-hybrid-identities">Enable Microsoft Entra Kerberos authentication for hybrid identities</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -977,9 +986,9 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-### Plan, implement, and manage Microsoft Entra Conditional Access
+<h3 id="plan-implement-and-manage-microsoft-entra-conditional-access">Plan, implement, and manage Microsoft Entra Conditional Access</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-5">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -993,7 +1002,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Plan Conditional Access policies
+<h4 id="plan-conditional-access-policies">Plan Conditional Access policies</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -1012,7 +1021,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Implement Conditional Access policy assignments
+<h4 id="implement-conditional-access-policy-assignments">Implement Conditional Access policy assignments</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1044,7 +1053,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement Conditional Access policy controls
+<h4 id="implement-conditional-access-policy-controls">Implement Conditional Access policy controls</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1076,7 +1085,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Test and troubleshoot Conditional Access policies
+<h4 id="test-and-troubleshoot-conditional-access-policies">Test and troubleshoot Conditional Access policies</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -1097,7 +1106,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement session management
+<h4 id="implement-session-management">Implement session management</h4>
 
 :::note
 The Microsoft Learn module "Plan, implement, and administer Conditional Access" also covers this task. It is listed once, under [Plan Conditional Access policies](#plan-conditional-access-policies).
@@ -1114,7 +1123,7 @@ The Microsoft Learn module "Plan, implement, and administer Conditional Access" 
   </TabItem>
 </Tabs>
 
-#### Implement device-enforced restrictions
+<h4 id="implement-app-enforced-restrictions">Implement app-enforced restrictions <span class="course-mark course-mark--neutral">Reworded from January 26, 2027</span><span class="course-was">Was: Implement device-enforced restrictions</span></h4>
 
 :::note
 The Microsoft Learn module "Plan, implement, and administer Conditional Access" also covers this task. It is listed once, under [Plan Conditional Access policies](#plan-conditional-access-policies).
@@ -1124,11 +1133,12 @@ The Microsoft Learn module "Plan, implement, and administer Conditional Access" 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Use application enforced restrictions to protect access from unmanaged devices" href="https://learn.microsoft.com/entra/identity/conditional-access/policy-all-users-app-enforced-restrictions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Control access from unmanaged devices - SharePoint in Microsoft 365" href="https://learn.microsoft.com/sharepoint/control-access-from-unmanaged-devices?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-#### Implement continuous access evaluation
+<h4 id="implement-continuous-access-evaluation">Implement continuous access evaluation</h4>
 
 :::note
 The Microsoft Learn module "Plan, implement, and administer Conditional Access" also covers this task. It is listed once, under [Plan Conditional Access policies](#plan-conditional-access-policies).
@@ -1147,7 +1157,7 @@ The Microsoft Learn module "Plan, implement, and administer Conditional Access" 
   </TabItem>
 </Tabs>
 
-#### Configure authentication context
+<h4 id="configure-authentication-context">Configure authentication context</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1165,7 +1175,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement protected actions
+<h4 id="implement-protected-actions">Implement protected actions</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement privileged access" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -1180,7 +1190,7 @@ The Microsoft Learn module "Plan and implement privileged access" also covers th
   </TabItem>
 </Tabs>
 
-#### Create a Conditional Access policy from a template
+<h4 id="create-a-conditional-access-policy-from-a-template">Create a Conditional Access policy from a template</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1200,9 +1210,9 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-### Manage risk by using Microsoft Entra ID Protection
+<h3 id="manage-risk-by-using-microsoft-entra-id-protection">Manage risk by using Microsoft Entra ID Protection</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-6">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1230,7 +1240,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Implement and manage user risk by using Microsoft Entra ID Protection or Conditional Access policies
+<h4 id="implement-and-manage-user-risk-by-using-conditional-access-policies">Implement and manage user risk by using Conditional Access policies <span class="course-mark course-mark--neutral">Reworded from January 26, 2027</span><span class="course-was">Was: Implement and manage user risk by using Microsoft Entra ID Protection or Conditional Access policies</span></h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1253,7 +1263,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement and manage sign-in risk by using Microsoft Entra ID Protection or Conditional Access policies
+<h4 id="implement-and-manage-sign-in-risk-by-using-conditional-access-policies">Implement and manage sign-in risk by using Conditional Access policies <span class="course-mark course-mark--neutral">Reworded from January 26, 2027</span><span class="course-was">Was: Implement and manage sign-in risk by using Microsoft Entra ID Protection or Conditional Access policies</span></h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1276,7 +1286,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement and manage multifactor authentication registration by using authentication methods and registration campaigns
+<h4 id="implement-and-manage-multifactor-authentication-registration-by-using-authentication-methods-and-registration-campaigns">Implement and manage multifactor authentication registration by using authentication methods and registration campaigns</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1298,7 +1308,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Monitor, investigate and remediate risky users and risky sign-ins
+<h4 id="monitor-investigate-and-remediate-risky-users-and-risky-sign-ins">Monitor, investigate and remediate risky users and risky sign-ins</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1315,7 +1325,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Monitor, investigate, and remediate risky workload identities
+<h4 id="monitor-investigate-and-remediate-risky-workload-identities">Monitor, investigate, and remediate risky workload identities</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -1325,9 +1335,9 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-### Implement Global Secure Access
+<h3 id="implement-global-secure-access">Implement Global Secure Access</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-7">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1355,7 +1365,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Deploy Global Secure Access clients
+<h4 id="deploy-global-secure-access-clients">Deploy Global Secure Access clients</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -1388,7 +1398,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Deploy and manage Microsoft Entra Private Access
+<h4 id="deploy-and-manage-microsoft-entra-private-access">Deploy and manage Microsoft Entra Private Access</h4>
 
 :::note
 The Microsoft Learn module "Deploy and Configure Microsoft Entra Global Secure Access" also covers this task. It is listed once, under [Deploy Global Secure Access clients](#deploy-global-secure-access-clients).
@@ -1435,7 +1445,7 @@ The Microsoft Learn module "Deploy and Configure Microsoft Entra Global Secure A
   </TabItem>
 </Tabs>
 
-#### Deploy and manage Microsoft Entra Internet Access
+<h4 id="deploy-and-manage-microsoft-entra-internet-access">Deploy and manage Microsoft Entra Internet Access</h4>
 
 :::note
 The Microsoft Learn module "Deploy and Configure Microsoft Entra Global Secure Access" also covers this task. It is listed once, under [Deploy Global Secure Access clients](#deploy-global-secure-access-clients).
@@ -1468,7 +1478,7 @@ The Microsoft Learn module "Deploy and Configure Microsoft Entra Global Secure A
   </TabItem>
 </Tabs>
 
-#### Deploy and manage the Microsoft traffic profile for Microsoft 365
+<h4 id="deploy-and-manage-the-microsoft-365-traffic-forwarding-profile">Deploy and manage the Microsoft 365 traffic forwarding profile <span class="course-mark course-mark--neutral">Reworded from January 26, 2027</span><span class="course-was">Was: Deploy and manage the Microsoft traffic profile for Microsoft 365</span></h4>
 
 :::note
 The Microsoft Learn module "Deploy and Configure Microsoft Entra Global Secure Access" also covers this task. It is listed once, under [Deploy Global Secure Access clients](#deploy-global-secure-access-clients).
@@ -1485,11 +1495,11 @@ The Microsoft Learn module "Deploy and Configure Microsoft Entra Global Secure A
   </TabItem>
 </Tabs>
 
-## Plan and implement workload identities (20–25%)
+<h2 id="plan-and-implement-workload-identities-20-25">Plan and implement workload identities (20–25%)</h2>
 
-### Plan and implement identities for applications and Azure workloads
+<h3 id="plan-and-implement-identities-for-applications-and-azure-workloads">Plan and implement identities for applications and Azure workloads</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-8">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1510,7 +1520,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Select appropriate identities for applications and Azure workloads, including managed identities, service principals, user accounts, and managed service accounts
+<h4 id="select-appropriate-identities-for-applications-and-azure-workloads-including-managed-identities-service-principals-user-accounts-and-managed-service-accounts">Select appropriate identities for applications and Azure workloads, including managed identities, service principals, user accounts, and managed service accounts</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -1520,7 +1530,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Create managed identities
+<h4 id="create-managed-identities">Create managed identities</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -1546,7 +1556,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Assign a managed identity to an Azure resource
+<h4 id="assign-a-managed-identity-to-an-azure-resource">Assign a managed identity to an Azure resource</h4>
 
 :::note
 The Microsoft Learn module "Implement access management for Azure resources" also covers this task. It is listed once, under [Create managed identities](#create-managed-identities).
@@ -1567,7 +1577,7 @@ The Microsoft Learn module "Implement access management for Azure resources" als
   </TabItem>
 </Tabs>
 
-#### Use a managed identity assigned to an Azure resource to access other Azure resources
+<h4 id="use-a-managed-identity-assigned-to-an-azure-resource-to-access-other-azure-resources">Use a managed identity assigned to an Azure resource to access other Azure resources</h4>
 
 :::note
 The Microsoft Learn module "Implement access management for Azure resources" also covers this task. It is listed once, under [Create managed identities](#create-managed-identities).
@@ -1600,9 +1610,9 @@ The Microsoft Learn module "Implement access management for Azure resources" als
   </TabItem>
 </Tabs>
 
-### Plan, implement, and monitor the integration of enterprise applications
+<h3 id="plan-implement-and-monitor-the-integration-of-enterprise-applications">Plan, implement, and monitor the integration of enterprise applications</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-9">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1625,7 +1635,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Plan and implement settings for enterprise applications, including application-level and tenant-level settings
+<h4 id="plan-and-implement-settings-for-enterprise-applications-including-application-level-and-tenant-level-settings">Plan and implement settings for enterprise applications, including application-level and tenant-level settings</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -1635,7 +1645,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Assign appropriate Microsoft Entra roles to users to manage enterprise applications
+<h4 id="assign-appropriate-microsoft-entra-roles-to-users-to-manage-enterprise-applications">Assign appropriate Microsoft Entra roles to users to manage enterprise applications</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1656,7 +1666,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Design and implement integration for on-premises apps by using Microsoft Entra Application Proxy
+<h4 id="design-and-implement-integration-for-on-premises-apps-by-using-microsoft-entra-application-proxy">Design and implement integration for on-premises apps by using Microsoft Entra Application Proxy</h4>
 
 :::note
 The Microsoft Learn module "Implement and monitor the integration of enterprise apps for SSO" also covers this task. It is listed once, under [Plan and implement settings for enterprise applications, including application-level and tenant-level settings](#plan-and-implement-settings-for-enterprise-applications-including-application-level-and-tenant-level-settings).
@@ -1727,7 +1737,7 @@ The Microsoft Learn module "Implement and monitor the integration of enterprise 
   </TabItem>
 </Tabs>
 
-#### Design and implement integration for software as a service (SaaS) apps
+<h4 id="design-and-implement-integration-for-software-as-a-service-saas-apps">Design and implement integration for software as a service (SaaS) apps</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1745,7 +1755,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Assign, classify, and manage users, groups, and app roles for enterprise applications
+<h4 id="assign-classify-and-manage-users-groups-and-app-roles-for-enterprise-applications">Assign, classify, and manage users, groups, and app roles for enterprise applications</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1755,7 +1765,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 - "Plan and design the integration of enterprise apps for SSO": under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant
 :::
 
-#### Configure and manage user and admin consent
+<h4 id="configure-and-manage-user-and-admin-consent">Configure and manage user and admin consent</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1784,7 +1794,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Create and manage application collections
+<h4 id="create-and-manage-application-collections">Create and manage application collections</h4>
 
 :::note
 The Microsoft Learn module "Implement and monitor the integration of enterprise apps for SSO" also covers this task. It is listed once, under [Plan and implement settings for enterprise applications, including application-level and tenant-level settings](#plan-and-implement-settings-for-enterprise-applications-including-application-level-and-tenant-level-settings).
@@ -1798,9 +1808,9 @@ The Microsoft Learn module "Implement and monitor the integration of enterprise 
   </TabItem>
 </Tabs>
 
-### Plan and implement app registrations
+<h3 id="plan-and-implement-app-registrations">Plan and implement app registrations</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-10">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1815,7 +1825,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Plan for app registrations
+<h4 id="plan-for-app-registrations">Plan for app registrations</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1834,7 +1844,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Create app registrations
+<h4 id="create-app-registrations">Create app registrations</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1853,7 +1863,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure app authentication
+<h4 id="configure-app-authentication">Configure app authentication</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1875,7 +1885,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure API permissions
+<h4 id="configure-api-permissions">Configure API permissions</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1893,7 +1903,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Create app roles
+<h4 id="create-app-roles">Create app roles</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1903,9 +1913,9 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 - "Implement and monitor the integration of enterprise apps for SSO": under [Plan and implement settings for enterprise applications, including application-level and tenant-level settings](#plan-and-implement-settings-for-enterprise-applications-including-application-level-and-tenant-level-settings) in the skill group Plan, implement, and monitor the integration of enterprise applications
 :::
 
-### Manage and monitor app access by using Microsoft Defender for Cloud Apps
+<h3 id="manage-and-monitor-app-access-by-using-microsoft-defender-for-cloud-apps">Manage and monitor app access by using Microsoft Defender for Cloud Apps</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-11">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1919,7 +1929,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Configure and analyze cloud discovery results by using Defender for Cloud Apps
+<h4 id="configure-and-analyze-cloud-discovery-results-by-using-defender-for-cloud-apps">Configure and analyze cloud discovery results by using Defender for Cloud Apps</h4>
 
 :::note
 The Microsoft Learn module "Plan and design the integration of enterprise apps for SSO" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -1933,7 +1943,7 @@ The Microsoft Learn module "Plan and design the integration of enterprise apps f
   </TabItem>
 </Tabs>
 
-#### Configure connected apps
+<h4 id="configure-connected-apps">Configure connected apps</h4>
 
 :::note
 The Microsoft Learn module "Plan and design the integration of enterprise apps for SSO" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -1947,13 +1957,13 @@ The Microsoft Learn module "Plan and design the integration of enterprise apps f
   </TabItem>
 </Tabs>
 
-#### Implement application-enforced restrictions
+<h4 id="implement-application-enforced-restrictions">Implement application-enforced restrictions</h4>
 
 :::note
-The Microsoft Learn documentation page "Use application enforced restrictions to protect access from unmanaged devices" also covers this task. It is listed once, under [Implement device-enforced restrictions](#implement-device-enforced-restrictions) in the skill group Plan, implement, and manage Microsoft Entra Conditional Access.
+The Microsoft Learn documentation page "Use application enforced restrictions to protect access from unmanaged devices" also covers this task. It is listed once, under [Implement app-enforced restrictions](#implement-app-enforced-restrictions) in the skill group Plan, implement, and manage Microsoft Entra Conditional Access.
 :::
 
-#### Configure Conditional Access app control
+<h4 id="configure-conditional-access-app-control">Configure Conditional Access app control</h4>
 
 :::note
 The Microsoft Learn module "Plan, implement, and administer Conditional Access" also covers this task. It is listed once, under [Plan Conditional Access policies](#plan-conditional-access-policies) in the skill group Plan, implement, and manage Microsoft Entra Conditional Access.
@@ -1970,7 +1980,7 @@ The Microsoft Learn module "Plan, implement, and administer Conditional Access" 
   </TabItem>
 </Tabs>
 
-#### Create access and session policies in Defender for Cloud Apps
+<h4 id="create-access-and-session-policies-in-defender-for-cloud-apps">Create access and session policies in Defender for Cloud Apps</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -1987,7 +1997,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Implement and manage policies for OAuth apps
+<h4 id="implement-and-manage-policies-for-oauth-apps">Implement and manage policies for OAuth apps</h4>
 
 :::note
 The Microsoft Learn module "Plan and design the integration of enterprise apps for SSO" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -2001,17 +2011,17 @@ The Microsoft Learn module "Plan and design the integration of enterprise apps f
   </TabItem>
 </Tabs>
 
-#### Manage the Cloud app catalog
+<h4 id="manage-the-cloud-app-catalog">Manage the Cloud app catalog</h4>
 
 :::note
 The Microsoft Learn module "Plan and design the integration of enterprise apps for SSO" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
 :::
 
-## Plan and automate identity governance (20–25%)
+<h2 id="plan-and-automate-identity-governance-20-25">Plan and automate identity governance (20–25%)</h2>
 
-### Plan and implement entitlement management in Microsoft Entra
+<h3 id="plan-and-implement-entitlement-management-in-microsoft-entra">Plan and implement entitlement management in Microsoft Entra</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-12">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -2028,7 +2038,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Plan entitlements
+<h4 id="plan-entitlements">Plan entitlements</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -2052,7 +2062,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Create and configure catalogs
+<h4 id="create-and-configure-catalogs">Create and configure catalogs</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement entitlement management" also covers this task. It is listed once, under [Plan entitlements](#plan-entitlements).
@@ -2068,7 +2078,7 @@ The Microsoft Learn module "Plan and implement entitlement management" also cove
   </TabItem>
 </Tabs>
 
-#### Create and configure access packages
+<h4 id="create-and-configure-access-packages">Create and configure access packages</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement entitlement management" also covers this task. It is listed once, under [Plan entitlements](#plan-entitlements).
@@ -2095,7 +2105,7 @@ The Microsoft Learn module "Plan and implement entitlement management" also cove
   </TabItem>
 </Tabs>
 
-#### Manage access requests
+<h4 id="manage-access-requests">Manage access requests</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement entitlement management" also covers this task. It is listed once, under [Plan entitlements](#plan-entitlements).
@@ -2118,7 +2128,7 @@ The Microsoft Learn module "Plan and implement entitlement management" also cove
   </TabItem>
 </Tabs>
 
-#### Implement and manage terms of use (ToU)
+<h4 id="implement-and-manage-terms-of-use-tou">Implement and manage terms of use (ToU)</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement entitlement management" also covers this task. It is listed once, under [Plan entitlements](#plan-entitlements).
@@ -2132,7 +2142,7 @@ The Microsoft Learn module "Plan and implement entitlement management" also cove
   </TabItem>
 </Tabs>
 
-#### Manage the lifecycle of external users
+<h4 id="manage-the-lifecycle-of-external-users">Manage the lifecycle of external users</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -2155,7 +2165,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure and manage connected organizations
+<h4 id="configure-and-manage-connected-organizations">Configure and manage connected organizations</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement entitlement management" also covers this task. It is listed once, under [Plan entitlements](#plan-entitlements).
@@ -2169,9 +2179,9 @@ The Microsoft Learn module "Plan and implement entitlement management" also cove
   </TabItem>
 </Tabs>
 
-### Plan, implement, and manage access reviews in Microsoft Entra
+<h3 id="plan-implement-and-manage-access-reviews-in-microsoft-entra">Plan, implement, and manage access reviews in Microsoft Entra</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-13">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -2183,7 +2193,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Plan for access reviews
+<h4 id="plan-for-access-reviews">Plan for access reviews</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -2200,7 +2210,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Create and configure access reviews
+<h4 id="create-and-configure-access-reviews">Create and configure access reviews</h4>
 
 :::note
 The Microsoft Learn module "Plan, implement, and manage access review" also covers this task. It is listed once, under [Plan for access reviews](#plan-for-access-reviews).
@@ -2217,7 +2227,7 @@ The Microsoft Learn module "Plan, implement, and manage access review" also cove
   </TabItem>
 </Tabs>
 
-#### Monitor access review activity
+<h4 id="monitor-access-review-activity">Monitor access review activity</h4>
 
 :::note
 The Microsoft Learn module "Plan, implement, and manage access review" also covers this task. It is listed once, under [Plan for access reviews](#plan-for-access-reviews).
@@ -2233,7 +2243,7 @@ The Microsoft Learn module "Plan, implement, and manage access review" also cove
   </TabItem>
 </Tabs>
 
-#### Manually respond to access review activity
+<h4 id="manually-respond-to-access-review-activity">Manually respond to access review activity</h4>
 
 :::note
 The Microsoft Learn module "Plan, implement, and manage access review" also covers this task. It is listed once, under [Plan for access reviews](#plan-for-access-reviews).
@@ -2248,9 +2258,9 @@ The Microsoft Learn module "Plan, implement, and manage access review" also cove
   </TabItem>
 </Tabs>
 
-### Plan and implement privileged access
+<h3 id="plan-and-implement-privileged-access">Plan and implement privileged access</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-14">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -2264,7 +2274,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Plan and manage Microsoft Entra roles in Microsoft Entra Privileged Identity Management (PIM), including settings and assignments
+<h4 id="plan-and-manage-microsoft-entra-roles-in-microsoft-entra-privileged-identity-management-pim-including-settings-and-assignments">Plan and manage Microsoft Entra roles in Microsoft Entra Privileged Identity Management (PIM), including settings and assignments</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -2288,13 +2298,13 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Plan and manage Azure resources in PIM, including settings and assignments
+<h4 id="plan-and-manage-azure-resources-in-pim-including-settings-and-assignments">Plan and manage Azure resources in PIM, including settings and assignments</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement privileged access" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
 :::
 
-#### Plan and configure PIM for Groups
+<h4 id="plan-and-configure-pim-for-groups">Plan and configure PIM for Groups</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -2320,7 +2330,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Manage the PIM request and approval process
+<h4 id="manage-the-pim-request-and-approval-process">Manage the PIM request and approval process</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement privileged access" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -2336,7 +2346,7 @@ The Microsoft Learn module "Plan and implement privileged access" also covers th
   </TabItem>
 </Tabs>
 
-#### Analyze PIM audit history and reports
+<h4 id="analyze-pim-audit-history-and-reports">Analyze PIM audit history and reports</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement privileged access" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -2352,7 +2362,7 @@ The Microsoft Learn module "Plan and implement privileged access" also covers th
   </TabItem>
 </Tabs>
 
-#### Create and manage emergency access accounts
+<h4 id="create-and-manage-emergency-access-accounts">Create and manage emergency access accounts</h4>
 
 :::note
 The Microsoft Learn module "Plan and implement privileged access" also covers this task. It is listed once, under [Configure and manage built-in and custom Microsoft Entra roles](#configure-and-manage-built-in-and-custom-microsoft-entra-roles) in the skill group Configure and manage a Microsoft Entra tenant.
@@ -2366,9 +2376,9 @@ The Microsoft Learn module "Plan and implement privileged access" also covers th
   </TabItem>
 </Tabs>
 
-### Monitor identity activity by using logs, workbooks, and reports
+<h3 id="monitor-identity-activity-by-using-logs-workbooks-and-reports">Monitor identity activity by using logs, workbooks, and reports</h3>
 
-#### Fundamentals
+<h4 id="fundamentals-15">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -2393,7 +2403,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Review and analyze sign-in, audit, and provisioning logs by using the Microsoft Entra admin center
+<h4 id="review-and-analyze-sign-in-audit-and-provisioning-logs-by-using-the-microsoft-entra-admin-center">Review and analyze sign-in, audit, and provisioning logs by using the Microsoft Entra admin center</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
@@ -2410,13 +2420,13 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-#### Configure diagnostic settings, including configuring destinations such as Log Analytics workspaces, storage accounts, and Azure Event Hubs
+<h4 id="configure-diagnostic-settings-including-configuring-destinations-such-as-log-analytics-workspaces-storage-accounts-and-azure-event-hubs">Configure diagnostic settings, including configuring destinations such as Log Analytics workspaces, storage accounts, and Azure Event Hubs</h4>
 
 :::note
 The Microsoft Learn module "Monitor and maintain Microsoft Entra ID" also covers this task. It is listed once, under [Test and troubleshoot Conditional Access policies](#test-and-troubleshoot-conditional-access-policies) in the skill group Plan, implement, and manage Microsoft Entra Conditional Access.
 :::
 
-#### Monitor Microsoft Entra ID by using KQL queries in Log Analytics
+<h4 id="monitor-microsoft-entra-id-by-using-kql-queries-in-log-analytics">Monitor Microsoft Entra ID by using KQL queries in Log Analytics</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -2436,7 +2446,7 @@ The Microsoft Learn module "Monitor and maintain Microsoft Entra ID" also covers
   </TabItem>
 </Tabs>
 
-#### Analyze Microsoft Entra ID by using workbooks and reporting
+<h4 id="analyze-microsoft-entra-id-by-using-workbooks-and-reporting">Analyze Microsoft Entra ID by using workbooks and reporting</h4>
 
 :::note
 The Microsoft Learn module "Monitor and maintain Microsoft Entra ID" also covers this task. It is listed once, under [Test and troubleshoot Conditional Access policies](#test-and-troubleshoot-conditional-access-policies) in the skill group Plan, implement, and manage Microsoft Entra Conditional Access.
@@ -2459,7 +2469,7 @@ The Microsoft Learn module "Monitor and maintain Microsoft Entra ID" also covers
   </TabItem>
 </Tabs>
 
-#### Monitor and improve the security posture by using Identity Secure Score
+<h4 id="monitor-and-improve-the-security-posture-by-using-identity-secure-score">Monitor and improve the security posture by using Identity Secure Score</h4>
 
 :::note
 The Microsoft Learn module "Monitor and maintain Microsoft Entra ID" also covers this task. It is listed once, under [Test and troubleshoot Conditional Access policies](#test-and-troubleshoot-conditional-access-policies) in the skill group Plan, implement, and manage Microsoft Entra Conditional Access.
@@ -2472,3 +2482,6 @@ The Microsoft Learn module "Monitor and maintain Microsoft Entra ID" also covers
     </CardGrid>
   </TabItem>
 </Tabs>
+
+
+</CourseVersions>
