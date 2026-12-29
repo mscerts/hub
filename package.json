@@ -11,7 +11,7 @@
     "start": "astro dev",
     "build": "astro check && astro build --force && node scripts/verify-public-routes.mjs && node scripts/verify-route-manifest.mjs && pnpm search:index && pnpm search:verify",
     "preview": "astro preview",
-    "search:index": "pagefind --site dist",
+    "search:index": "node scripts/search-index.mjs",
     "search:verify": "node scripts/verify-pagefind.mjs",
     "format": "prettier --write package.json astro.config.mjs \"scripts/**/*.mjs\" \"tests/**/*.mjs\" \".github/workflows/*.yml\" .github/dependabot.yml src/content.config.ts \"src/utils/*.ts\" \"src/components/docs/preline/{LinkCard,LinkButton}.astro\" \"src/components/ui/icons/*.{astro,ts}\"",
     "format:check": "prettier --check package.json astro.config.mjs \"scripts/**/*.mjs\" \"tests/**/*.mjs\" \".github/workflows/*.yml\" .github/dependabot.yml src/content.config.ts \"src/utils/*.ts\" \"src/components/docs/preline/{LinkCard,LinkButton}.astro\" \"src/components/ui/icons/*.{astro,ts}\"",
