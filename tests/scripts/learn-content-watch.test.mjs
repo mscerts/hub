@@ -166,6 +166,31 @@ function defaultHub() {
   };
 }
 
+const LIST_PAGE =
+  "/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications";
+
+/** The href of the practice assessment card that mdx() writes for an exam. */
+const practiceHref = (code) =>
+  `/en-us/credentials/certifications/exams/${code.toLowerCase()}/practice/assessment?assessment-type=practice&amp;assessmentId=11`;
+
+/** Microsoft's list of the practice assessments: one row per [code, href]. */
+function listPage(rows) {
+  const row = ([code, href]) =>
+    `<tr>\n<td>1</td>\n<td><a href="${href}" data-linktype="external">${code}: Test Exam</a></td>\n</tr>`;
+  return `<html><body><table><tbody>\n${rows.map(row).join("\n")}\n</tbody></table></body></html>`;
+}
+
+/** A list that agrees with the pages of a hub (and names an exam it lacks). */
+function agreeingList(hub) {
+  const covered = Object.values(hub)
+    .flatMap((pages) => Object.entries(pages))
+    .filter(([, options]) => options.practice)
+    .map(([code]) => code);
+  return listPage(
+    ["ZZ-999", ...covered].map((code) => [code, practiceHref(code)]),
+  );
+}
+
 function writeHub(docsDir, hub) {
   for (const [area, pages] of Object.entries(hub)) {
     mkdirSync(join(docsDir, area), { recursive: true });
@@ -323,6 +348,7 @@ async function world({ hub = defaultHub(), learn, asn } = {}) {
     summary: join(dir, "summary.md"),
   };
   const learnServer = learn ?? (await fakeLearn());
+  learnServer.pages[LIST_PAGE] ??= { status: 200, body: agreeingList(hub) };
   const asnServer = asn ?? (await fakeAsn());
   const baseEnv = {
     LEARN_BASE_URL: learnServer.origin,
@@ -337,6 +363,7 @@ async function world({ hub = defaultHub(), learn, asn } = {}) {
     RETRY_BASE_MS: "1",
     FETCH_ATTEMPTS: "2",
     MIN_COURSES: "3",
+    MIN_LISTED: "1",
     TODAY,
   };
   const api = {
@@ -2414,6 +2441,123 @@ test("an AI Skills Navigator assessment is reported with the warning that the ho
   });
 });
 
+test("a card that differs from Microsoft's list is one table in the issue, reported once, and forgotten when it is fixed", async () => {
+  const asn =
+    "https://aiskillsnavigator.microsoft.com/en-us/credentials/cert-9";
+  await withWorld({}, async (w) => {
+    await w.run();
+    assert.equal(w.tracker().practiceList, undefined, "nothing to remember");
+    assert.equal(
+      w.learn.requests.filter((r) => r.path === LIST_PAGE).length,
+      1,
+      "one request",
+    );
+    w.learn.pages[LIST_PAGE].body = listPage([["MB-230", asn]]);
+    // Even with no room for any other change: the list never trips the limit.
+    const res = await w.run({ TODAY: "2026-10-15", MAX_CHANGES: "0" });
+    assert.equal(res.code, 0, res.stderr);
+    assert.equal(
+      res.outputs.issue_title,
+      "Learn content watch: practice assessment differs from Microsoft's list: MB-230",
+    );
+    assert.equal(res.outputs.practice_alerts, "1");
+    assert.match(
+      res.report,
+      /\| MB-230 \| `src\/content\/docs\/dynamics\/MB-230\.mdx` \| `https:\/\/aiskillsnavigator\.microsoft\.com\/credentials\/cert-9` \| `https:\/\/learn\.microsoft\.com\/credentials\/certifications\/exams\/mb-230\/practice\/assessment\?assessment-type=practice&assessmentId=11&WT\.mc_id=studentamb_165290` \|/,
+    );
+    assert.match(
+      res.report,
+      /<LinkCard title="Microsoft Learn Practice Assessment \(AI Skills Navigator\)" href="https:\/\/aiskillsnavigator\.microsoft\.com\/credentials\/cert-9" target="_blank"/,
+    );
+    assert.match(res.report, /For a card that differs from Microsoft's list/);
+    assert.doesNotMatch(res.report, INTERNAL_WORDS);
+    assert.deepEqual(
+      w.tracker().practiceList.findings.map((f) => [f.code, f.reported]),
+      [["MB-230", "2026-10-15"]],
+    );
+    const quiet = await w.run({ TODAY: "2026-10-16" });
+    assert.equal(quiet.outputs.changes_found, "false");
+    assert.equal(quiet.outputs.baseline_updated, "false");
+    const page = join(w.docs, "dynamics/MB-230.mdx");
+    writeFileSync(
+      page,
+      readFileSync(page, "utf8").replace(
+        '<LinkCard title="Microsoft Learn Practice Assessment"',
+        `<LinkCard title="Microsoft Learn Practice Assessment (AI Skills Navigator)" href="${asn}"/>\n<LinkCard title="Microsoft Learn Practice Assessment (Legacy)"`,
+      ),
+    );
+    const fixed = await w.run({ TODAY: "2026-10-17" });
+    assert.equal(fixed.outputs.changes_found, "false");
+    assert.equal(fixed.outputs.baseline_updated, "true");
+    assert.equal(w.tracker().practiceList, undefined);
+  });
+});
+
+test("a list that cannot be read, or that names too few exams, is no evidence and is reported once after FAILURE_DAYS days", async () => {
+  await withWorld({}, async (w) => {
+    await w.run();
+    const good = w.learn.pages[LIST_PAGE].body;
+    w.learn.pages[LIST_PAGE] = { status: 200, body: "<html>moved</html>" };
+    const first = await w.run({ TODAY: "2026-10-15", FAILURE_DAYS: "2" });
+    assert.equal(first.code, 0, first.stderr);
+    assert.equal(first.outputs.changes_found, "false");
+    assert.match(
+      first.summary,
+      /practice assessments was not compared \(it names 0 exams, fewer than MIN_LISTED \(1\)\)/,
+    );
+    assert.deepEqual(w.tracker().practiceList, {
+      findings: [],
+      failedSince: "2026-10-15",
+    });
+    w.learn.pages[LIST_PAGE] = { status: 500, body: "" };
+    const second = await w.run({ TODAY: "2026-10-16", FAILURE_DAYS: "2" });
+    assert.equal(
+      second.outputs.issue_title,
+      "Learn content watch: Microsoft's list of practice assessments: not readable",
+    );
+    assert.match(
+      second.report,
+      /could not be read for 2 days in a row \(status 500\)/,
+    );
+    const third = await w.run({ TODAY: "2026-10-17", FAILURE_DAYS: "2" });
+    assert.equal(third.outputs.changes_found, "false", "once");
+    w.learn.pages[LIST_PAGE] = { status: 200, body: good };
+    await w.run({ TODAY: "2026-10-18" });
+    assert.equal(w.tracker().practiceList, undefined);
+  });
+});
+
+test("a malformed practice list in the tracker is corrupt, a good one is kept", () => {
+  const tracker = (practiceList) => ({
+    format: 1,
+    courses: [],
+    practiceAssessments: [],
+    practiceList,
+  });
+  const finding = {
+    code: "GH-300",
+    missing: ["https://x"],
+    extra: [],
+    since: "2026-12-29",
+  };
+  const good = { findings: [finding], failedSince: "2026-12-30" };
+  assert.deepEqual(normalizeTracker(tracker(good)).practiceList, good);
+  assert.ok(!("practiceList" in normalizeTracker(tracker(undefined))));
+  for (const bad of [
+    null,
+    {},
+    { findings: [{ ...finding, missing: "x" }] },
+    { findings: [{ ...finding, since: "yesterday" }] },
+    { findings: [{ ...finding, reported: "29.12.2026" }] },
+    { findings: [], failedSince: "now" },
+  ])
+    assert.throws(
+      () => normalizeTracker(tracker(bad)),
+      /tracker is corrupt/,
+      JSON.stringify(bad),
+    );
+});
+
 test("the sentence disappearing without a link, and the practice route turning on, are 'changed, check by hand'", async () => {
   await withWorld({}, async (w) => {
     await w.run();
@@ -3414,8 +3558,10 @@ test("the Learn Content Watch runbook documents the monitor and the files it own
     "force_baseline",
     "FORCE_BASELINE",
     "MIN_COURSES",
+    "MIN_LISTED",
     "MAX_CHANGES",
     "FAILURE_DAYS",
+    "scripts/lib/practice-list.mjs",
     "Working the list",
     "node scripts/audit-missing-resources.mjs",
     "pnpm build",
