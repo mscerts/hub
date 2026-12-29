@@ -9,7 +9,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import test, { after } from "node:test";
 import { pathToFileURL } from "node:url";
 import { monitorRunner } from "../fixtures/legacy-monitors/harness.mjs";
@@ -38,12 +38,14 @@ const listed = (slug, title, products = ["Azure"]) => ({
 });
 const detailUrl = (slug) =>
   `https://learn.microsoft.com/credentials/applied-skills/${slug}/`;
-const detailPage = (title) =>
-  `<html><body><h1>Microsoft Applied Skills: ${title}</h1><a href="https://learn.microsoft.com/credentials/browse/?products=azure&amp;credential_types=applied%20skills">Azure</a></body></html>`;
+const detailPage = (title, retires) =>
+  `<html><head>${retires ? `<meta name="retirementDate" content="${retires}T00:00:00Z" />` : ""}</head><body><h1>Microsoft Applied Skills: ${title}</h1><a href="https://learn.microsoft.com/credentials/browse/?products=azure&amp;credential_types=applied%20skills">Azure</a></body></html>`;
 
 const A = ["skill-a", "Skill A"];
 const B = ["skill-b", "Skill B"];
 const C = ["skill-c", "Skill C"];
+const D = ["skill-d", "Skill D"];
+const E = ["skill-e", "Skill E"];
 
 /**
  * The script copied into a scratch tree of its own, with the lab pages and the
@@ -70,6 +72,15 @@ function setup() {
     join(labs, "lab-a.mdx"),
     `---\ntitle: Lab A\n---\n\n[Skill A](https://learn.microsoft.com/credentials/applied-skills/skill-a/${TRACKING})\n\n[Skill B](https://learn.microsoft.com/credentials/applied-skills/skill-b/${TRACKING})\n`,
   );
+  /** One more page of the site, which links the skills given. */
+  const addPage = (id, slugs, frontmatter = "") => {
+    const file = join(dir, "src", "content", "docs", `${id}.mdx`);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(
+      file,
+      `---\ntitle: ${id}\n${frontmatter}---\n\n${slugs.map((slug) => `<LinkCard title="${slug}" href="https://learn.microsoft.com/credentials/applied-skills/${slug}/${TRACKING}"/>`).join("\n")}\n`,
+    );
+  };
   const cacheFile = join(dir, "applied-skills-cache.json");
   const routesFile = join(dir, "routes.json");
   const monitor = monitorRunner({
@@ -86,6 +97,7 @@ function setup() {
   });
   return {
     run: monitor.run,
+    addPage,
     /** What Learn says: the listing, and the page of each skill (a number is an HTTP status). */
     serve: ({ listing, pages = {}, listingBody }) => {
       const routes = {
@@ -218,7 +230,7 @@ test("a skill that leaves the listing while a lab page still links it is reporte
   });
   assert.match(
     retired.report,
-    /### Retired Applied Skills \(1\) — remove from lab pages/,
+    /### Retired Applied Skills \(1\) — remove from the pages/,
   );
   assert.ok(
     retired.report.includes("| Skill B | — | labs/azure/lab-a | [Link]("),
@@ -236,6 +248,153 @@ test("a skill that leaves the listing while a lab page still links it is reporte
   assert.deepEqual(quiet.outputs, QUIET);
   assert.equal(quiet.report, null);
   assert.equal(site.cacheText(), aged);
+});
+
+test("an announced retirement is reported when the date appears, moves and is withdrawn, each time once", async () => {
+  const site = setup();
+  const serve = (retiresA, retiresC) =>
+    site.serve({
+      listing: [listed(...A), listed(...B), listed(...C)],
+      pages: {
+        "skill-a": detailPage("Skill A", retiresA),
+        "skill-b": detailPage("Skill B"),
+        "skill-c": detailPage("Skill C", retiresC),
+      },
+    });
+  serve();
+  await site.run();
+
+  const CHANGED = {
+    changes_found: "true",
+    baseline_updated: "true",
+    extraction_failed: "false",
+  };
+  const once = async (check) => {
+    const run = await site.run();
+    assert.equal(run.code, 0, run.stderr);
+    assert.deepEqual(run.outputs, CHANGED);
+    check(run.report, site.cache());
+    const quiet = await site.run();
+    assert.deepEqual(quiet.outputs, QUIET);
+    assert.equal(quiet.report, null);
+  };
+
+  serve("2099-03-31");
+  await once((report, cache) => {
+    assert.match(report, /### Applied Skills that will retire \(1\)/);
+    assert.ok(
+      report.includes(
+        "| Skill A | March 31, 2099 | labs/azure/lab-a | [Link](",
+      ),
+      report,
+    );
+    assert.ok(report.includes('`description="Retires on March 31, 2099."`'));
+    assert.doesNotMatch(report, /### (New|Retired) |withdrawn/);
+    assert.deepEqual(names(cache.active), ["Skill A", "Skill B"]);
+    assert.equal(cache.active[0].retirementDate, "2099-03-31");
+  });
+
+  serve("2099-06-30");
+  await once((report) =>
+    assert.ok(
+      report.includes("| Skill A | June 30, 2099 (was March 31, 2099) |"),
+      report,
+    ),
+  );
+
+  serve();
+  await once((report, cache) => {
+    assert.match(report, /### Retirement date withdrawn \(1\)/);
+    assert.ok(
+      report.includes("| Skill A | June 30, 2099 | labs/azure/lab-a | [Link]("),
+      report,
+    );
+    assert.ok(!report.includes("will retire"));
+    assert.ok(!("retirementDate" in cache.active[0]));
+  });
+
+  // a skill that no page links has nothing to say on a page: the date is stored, no issue
+  serve(undefined, "2099-03-31");
+  const unlinked = await site.run();
+  assert.deepEqual(unlinked.outputs, { ...CHANGED, changes_found: "false" });
+  assert.equal(unlinked.report, null);
+  assert.equal(site.cache().new[0].retirementDate, "2099-03-31");
+});
+
+test("a page of Learn that cannot be read does not withdraw a retirement date", async () => {
+  const site = setup();
+  const pages = {
+    "skill-a": detailPage("Skill A", "2099-03-31"),
+    "skill-b": detailPage("Skill B"),
+  };
+  const listing = [listed(...A), listed(...B)];
+  site.serve({ listing, pages });
+  await site.run();
+  site.serve({ listing, pages: { ...pages, "skill-a": 404 } });
+  const run = await site.run();
+  assert.equal(run.outputs.changes_found, "false", run.report);
+  assert.equal(site.cache().active[0].retirementDate, "2099-03-31");
+});
+
+test("a skill can be taken on its retirement day, and is retired from the day after", async () => {
+  const site = setup();
+  const day = (offset) =>
+    new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
+  const run = async (offset) => {
+    for (;;) {
+      const date = day(offset);
+      site.serve({
+        listing: [listed(...A), listed(...B)],
+        pages: {
+          "skill-a": detailPage("Skill A", date),
+          "skill-b": detailPage("Skill B"),
+        },
+      });
+      const result = await site.run();
+      if (day(offset) === date) return result; // midnight passed during the run
+    }
+  };
+  assert.match((await run(0)).report, /### Applied Skills that will retire/);
+  assert.deepEqual(names(site.cache().active), ["Skill A", "Skill B"]);
+  assert.match((await run(-1)).report, /### Retired Applied Skills \(1\)/);
+  assert.deepEqual(names(site.cache().retiring), ["Skill A"]);
+});
+
+test("a skill on an exam page is watched as well: its retirement names the page, and it stays until the page lets it go", async () => {
+  const site = setup();
+  site.addPage("azure/AZ-104", ["skill-b", "skill-c"]);
+  site.addPage("azure/AZ-105", ["skill-c"], "draft: true\n");
+  const pages = {
+    "skill-a": detailPage("Skill A"),
+    "skill-b": detailPage("Skill B"),
+    "skill-c": detailPage("Skill C"),
+    "skill-d": detailPage("Skill D"),
+    "skill-e": detailPage("Skill E"),
+  };
+  const others = [listed(...A), listed(...D), listed(...E)];
+  site.serve({ listing: [...others, listed(...B), listed(...C)], pages });
+  await site.run();
+  const first = site.cache();
+  // a lab page is still what makes a skill active: Skill C waits for one
+  assert.deepEqual(names(first.active), ["Skill A", "Skill B"]);
+  assert.deepEqual(names(first.new), ["Skill C", "Skill D", "Skill E"]);
+  assert.ok(!("otherPages" in first.active[0]));
+  assert.deepEqual(first.active[1].labPages, ["labs/azure/lab-a"]);
+  assert.deepEqual(first.active[1].otherPages, ["azure/AZ-104"]);
+  assert.deepEqual(first.new[0].otherPages, ["azure/AZ-104"]);
+
+  site.serve({ listing: others, pages });
+  const run = await site.run();
+  assert.ok(
+    run.report.includes("| Skill B | — | labs/azure/lab-a, azure/AZ-104 | "),
+    run.report,
+  );
+  assert.ok(run.report.includes("| Skill C | — | azure/AZ-104 | "));
+  assert.deepEqual(names(site.cache().retiring), ["Skill B", "Skill C"]);
+
+  site.addPage("azure/AZ-104", []);
+  await site.run();
+  assert.deepEqual(names(site.cache().retiring), ["Skill B"]);
 });
 
 test("a listing or a cache that cannot be trusted fails the run with extraction_failed and leaves the cache alone", async () => {
