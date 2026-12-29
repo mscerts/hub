@@ -17,7 +17,7 @@ const searchId = "site-search-dialog";
   <span class="hidden min-w-0 flex-1 text-left text-sm font-medium xl:block">
     Search
   </span>
-  <kbd class="hidden shrink-0 items-center gap-0.5 rounded border border-neutral-300 bg-[#dfe7ed]/60 px-1.5 py-0.5 text-[0.625rem] font-medium text-neutral-500 xl:inline-flex dark:border-neutral-600 dark:bg-[#2d2d2d] dark:text-neutral-400">
+  <kbd class="hidden shrink-0 items-center gap-0.5 rounded border border-neutral-300 bg-[#dfe7ed]/60 px-1.5 py-0.5 text-[0.625rem] font-medium text-neutral-600 xl:inline-flex dark:border-neutral-600 dark:bg-[#2d2d2d] dark:text-neutral-400">
     <span data-shortcut-key>Ctrl</span> K
   </kbd>
 </button>
@@ -50,7 +50,7 @@ const searchId = "site-search-dialog";
             aria-controls="search-listbox"
             type="text"
             placeholder="Search documentation..."
-            class="min-w-0 flex-1 border-0 bg-transparent text-sm text-neutral-100 placeholder:text-neutral-500 focus:outline-none"
+            class="min-w-0 flex-1 border-0 bg-transparent text-sm text-neutral-100 placeholder:text-neutral-400 focus:outline-none"
             autocomplete="off"
             spellcheck="false"
             autocorrect="off"
@@ -74,7 +74,7 @@ const searchId = "site-search-dialog";
         >
           <p
             data-search-empty
-            class="py-8 text-center text-sm text-neutral-500"
+            class="py-8 text-center text-sm text-neutral-400"
           >
             Type to search...
           </p>
@@ -99,7 +99,7 @@ const searchId = "site-search-dialog";
         </div>
       </div>
 
-      <div class="flex items-center gap-4 px-4 py-2.5 text-xs text-neutral-500">
+      <div class="flex items-center gap-4 px-4 py-2.5 text-xs text-neutral-400">
         <span>↑↓ navigate</span>
         <span>↵ select</span>
         <span>Esc close</span>
@@ -229,7 +229,7 @@ const searchId = "site-search-dialog";
         const subLink = document.createElement("a");
         subLink.href = subResult.url;
         subLink.className =
-          "block truncate py-0.5 text-xs text-neutral-500 no-underline hover:text-neutral-200";
+          "block truncate py-0.5 text-xs text-neutral-400 no-underline hover:text-neutral-200";
         subLink.textContent = subResult.title;
         subList.appendChild(subLink);
       });

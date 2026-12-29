@@ -37,8 +37,8 @@ export const esc = (text) =>
 
 // Additions are green AND underlined, removals red and struck through: colour is never the only cue.
 const INS_CLASS =
-  "underline decoration-1 underline-offset-2 text-green-700 dark:text-green-400";
-const DEL_CLASS = "line-through text-red-600 dark:text-red-400";
+  "underline decoration-1 underline-offset-2 text-green-800 dark:text-green-400";
+const DEL_CLASS = "line-through text-red-800 dark:text-red-400";
 export const ins = (text) => `<ins class="${INS_CLASS}">${esc(text)}</ins>`;
 export const del = (text) => `<del class="${DEL_CLASS}">${esc(text)}</del>`;
 

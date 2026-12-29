@@ -143,7 +143,7 @@ export function initBookmarksUI(): void {
         if (items.length === 0) {
           const empty = document.createElement("p");
           empty.className =
-            "px-3 py-3 text-xs text-neutral-500 dark:text-neutral-400";
+            "px-3 py-3 text-xs text-neutral-600 dark:text-neutral-400";
           empty.textContent =
             "No saved pages yet. Bookmark exams, courses, labs, or vouchers for quick access.";
           container.appendChild(empty);
@@ -167,7 +167,7 @@ export function initBookmarksUI(): void {
 
           const pathEl = document.createElement("span");
           pathEl.className =
-            "block truncate text-[0.7rem] text-neutral-500 dark:text-neutral-400";
+            "block truncate text-[0.7rem] text-neutral-600 dark:text-neutral-400";
           pathEl.textContent = entry.path;
 
           link.append(titleEl, pathEl);

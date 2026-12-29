@@ -17,6 +17,16 @@ test("no style or font of a page comes from another host", () => {
   }
 });
 
+test("a page is readable without JavaScript: the server writes the dark theme, and the script in the head can undo it", () => {
+  const layout = readFileSync("src/layouts/MainLayout.astro", "utf8");
+  const tag = layout.match(/<html\n[\s\S]*?\n>/)[0];
+  // the page is painted dark before any script ran, so its text has to be light by then
+  assert.match(tag, /data-theme="dark"/);
+  assert.match(tag, /class:list=\{\["dark /);
+  assert.match(layout, /classList\.toggle\("dark", theme === "dark"\)/);
+  assert.match(layout, /dataset\.theme = theme/);
+});
+
 test("browsers keep a file for a year only when its name follows its content", () => {
   const rules = readFileSync("public/_headers", "utf8").split(/\n(?=\/)/);
   const forever = rules
