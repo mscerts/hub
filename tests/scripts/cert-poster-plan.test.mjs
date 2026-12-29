@@ -35,6 +35,7 @@ import {
   planExams,
   planFromParams,
   planPath,
+  hasEnglishLetters,
   pngScales,
   planToParams,
   planProgress,
@@ -1594,6 +1595,40 @@ test("the poster opens in a simple view, with the planning controls behind advan
   );
   // planned and earned can be marked in both; taking a certification off the poster is advanced
   assert.match(markup, /:not\(\.is-advanced\) :global\(\[data-draft-hide\]\)/);
+});
+
+test("a download takes along the part of each of the site's fonts that has the letters of English", () => {
+  assert.equal(hasEnglishLetters("U+20-7E, U+A0-FF, U+131"), true);
+  assert.equal(hasEnglishLetters("U+0000-00FF,U+0131"), true);
+  assert.equal(hasEnglishLetters("U+20, U+A0, U+400-45F"), false);
+  assert.equal(hasEnglishLetters("U+41"), false);
+  assert.equal(hasEnglishLetters(""), false);
+  // A font that a download does not find is replaced by the browser's own without an error, so the fonts of the
+  // site have to stay what the script looks for: one part with these letters per face, with a file of its own.
+  const styles = readFileSync(
+    join(root, "src/assets/styles/global.css"),
+    "utf8",
+  );
+  const sheets = [...styles.matchAll(/^@import "(@fontsource[^"]+)";$/gm)];
+  assert.ok(sheets.length > 0, "global.css brings the fonts from @fontsource");
+  for (const [, sheet] of sheets) {
+    const faces = [
+      ...readFileSync(join(root, "node_modules", sheet), "utf8").matchAll(
+        /@font-face\s*\{([^}]*)\}/g,
+      ),
+    ].filter(([, face]) =>
+      hasEnglishLetters(face.match(/unicode-range:([^;}]*)/)?.[1] ?? ""),
+    );
+    assert.equal(faces.length, 1, sheet);
+    assert.match(faces[0][1], /src:\s*url\([^)]+\.woff2/, sheet);
+  }
+  // The text of the downloaded page is set in the font of the site.
+  const script = readFileSync(
+    join(root, "src/assets/scripts/certification-poster.ts"),
+    "utf8",
+  );
+  assert.match(script, /\.cert-download-head \{[^}]*var\(--site-font\)/);
+  assert.match(styles, /--site-font:/);
 });
 
 test("the PNG is tried at twice the size, then at one a phone can make", () => {

@@ -1473,6 +1473,23 @@ export function prerequisiteNote(count, all) {
 }
 
 /**
+ * Whether the part of a font with this unicode-range ("U+20-7E, U+A0-FF") has the letters of English. A font comes in
+ * a part for each script, and a download of the poster takes only this one along.
+ * @param {string} range
+ * @returns {boolean}
+ */
+export function hasEnglishLetters(range) {
+  return range.split(",").some((part) => {
+    const [from, to = from] = part
+      .trim()
+      .replace(/^U\+/i, "")
+      .split("-")
+      .map((code) => parseInt(code, 16));
+    return from <= 0x41 && to >= 0x7a;
+  });
+}
+
+/**
  * The sizes to try for the PNG of a poster of width x height, the sharpest first: twice the size, held
  * under what browsers allow for a canvas, then what phones allow (16.7 million pixels). A browser that
  * cannot make one gives an empty picture, and the next is tried.

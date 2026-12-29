@@ -17,6 +17,7 @@ import {
   listedSteps,
   orderWarnings,
   planProgress,
+  hasEnglishLetters,
   pngScales,
   undoMessage,
   planCalendar,
@@ -2881,14 +2882,53 @@ function setUpPoster(root: HTMLElement) {
     drawings.style.position = "absolute";
     copy.prepend(drawings);
   };
+  const pageRules = () =>
+    [...document.styleSheets].flatMap((sheet) => {
+      try {
+        return [...sheet.cssRules];
+      } catch {
+        return []; // A sheet from another site that the browser does not let the page read.
+      }
+    });
+  const isFontFile = (rule: CSSRule): rule is CSSFontFaceRule =>
+    rule instanceof CSSFontFaceRule &&
+    rule.style.getPropertyValue("src").includes("url(");
+  // The site's fonts, for a file that works offline and for a picture, which can load nothing. "" when they
+  // cannot be fetched: the file then links them, and the picture has the browser's own font.
+  const fontsForDownload = async () => {
+    const faces = pageRules()
+      .filter(isFontFile)
+      .filter(({ style }) =>
+        hasEnglishLetters(style.getPropertyValue("unicode-range")),
+      );
+    const inFull = async ({ style }: CSSFontFaceRule) => {
+      const [, file = ""] =
+        style.getPropertyValue("src").match(/url\(["']?([^"')]+)/) ?? [];
+      const answer = await fetch(file);
+      if (!answer.ok) throw new Error(`${file}: ${answer.status}`);
+      const blob = await answer.blob();
+      const data = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(blob);
+      });
+      const rest = ["font-family", "font-style", "font-weight", "unicode-range"]
+        .map((name) => `${name}: ${style.getPropertyValue(name)};`)
+        .join(" ");
+      return `@font-face { ${rest} src: url("${data}"); }`;
+    };
+    try {
+      return (await Promise.all(faces.map(inFull))).join("\n");
+    } catch {
+      return "";
+    }
+  };
   // The downloaded page (and the PDF, which is printed from it): the visitor's poster without the
   // edit controls, hidden certifications and hidden areas, in the colours they picked, on one
   // page the size of the poster when printed.
   type Parts = { poster: boolean; plan: boolean; next: boolean };
-  const posterHtml = (
-    theme: "light" | "dark",
-    parts: Parts = { poster: true, plan: true, next: true },
-  ) => {
+  const posterHtml = (theme: "light" | "dark", parts: Parts, fonts: string) => {
     // Editing done first, so the areas taken off leave the poster that is saved.
     if (editing) setEditing(false);
     fillPrintPlan();
@@ -2949,19 +2989,14 @@ function setUpPoster(root: HTMLElement) {
       wrap.append(plan);
     }
     bringIcons(wrap);
-    // Every rule of the page, with @import first (it only works there) and site addresses made
-    // absolute, so the file finds the fonts when it is opened elsewhere.
-    const imports: string[] = [];
-    const rules: string[] = [];
-    for (const sheet of document.styleSheets) {
-      try {
-        for (const rule of sheet.cssRules)
-          (rule instanceof CSSImportRule ? imports : rules).push(rule.cssText);
-      } catch {
-        // A sheet from another site that the browser does not let the page read.
-      }
-    }
-    const css = [...imports, ...rules]
+    // Every rule of the page, with the fonts in place of the site's font files. Without them the addresses are
+    // made absolute, so that the file finds its fonts when it is opened elsewhere.
+    const css = [
+      fonts,
+      ...pageRules()
+        .filter((rule) => !fonts || !isFontFile(rule))
+        .map((rule) => rule.cssText),
+    ]
       .join("\n")
       .replace(/url\((["']?)\/(?!\/)/g, `url($1${location.origin}/`);
     const escape = (text: string) =>
@@ -3086,7 +3121,7 @@ document.fonts.ready.then(() => {
 html { background: #eef2f6; color: #0f172a; }
 html.dark { background: #0e0f11; color: #e5e7eb; color-scheme: dark; }
 body { margin: 0; padding: 24px; }
-.cert-download-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 16px; font: 14px/1.5 "IBM Plex Sans", system-ui, sans-serif; }
+.cert-download-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 16px; font: 14px/1.5 var(--site-font); }
 .cert-download-head h1 { margin: 0; font-family: inherit; font-size: 20px; font-weight: 600; }
 .cert-download-head p { flex: 1 1 24rem; margin: 0; }
 .cert-download-head a { color: inherit; }
@@ -3253,38 +3288,7 @@ a { color: inherit; }
     .querySelector("[data-draft-checklist]")
     ?.addEventListener("click", printChecklist);
   // The poster as a picture: the downloaded page laid out in a hidden frame, then drawn through an SVG
-  // image. Such an image loads nothing from the network, so the fonts are put into it first.
-  const embeddedFonts = async (css: string) => {
-    const address = css.match(
-      /@import (?:url\()?["']?(https:\/\/fonts\.googleapis\.com[^"')]+)/,
-    )?.[1];
-    if (!address) return "";
-    try {
-      const sheet = await (await fetch(address)).text();
-      // The Latin faces only: the poster is in English.
-      const faces = [
-        ...sheet.matchAll(/\/\* latin \*\/\s*(@font-face\s*\{[^}]*\})/g),
-      ].map((match) => match[1]);
-      return (
-        await Promise.all(
-          faces.map(async (face) => {
-            const file = face.match(/url\(([^)]+)\)/)?.[1];
-            if (!file) return "";
-            const blob = await (await fetch(file.replace(/["']/g, ""))).blob();
-            const data = await new Promise<string>((resolve, reject) => {
-              const reader = new FileReader();
-              reader.onload = () => resolve(String(reader.result));
-              reader.onerror = () => reject(reader.error);
-              reader.readAsDataURL(blob);
-            });
-            return face.replace(/url\([^)]+\)/, `url("${data}")`);
-          }),
-        )
-      ).join("\n");
-    } catch {
-      return ""; // Offline or blocked: the browser's own font.
-    }
-  };
+  // image, which loads nothing from the network.
   const posterPng = async (theme: "light" | "dark", parts: Parts) => {
     const frame = document.createElement("iframe");
     frame.className = "cert-print-frame";
@@ -3293,9 +3297,10 @@ a { color: inherit; }
     frame.style.width = "2800px";
     frame.style.height = "2000px";
     try {
+      const fonts = await fontsForDownload();
       await new Promise((resolve) => {
         frame.addEventListener("load", resolve, { once: true });
-        frame.srcdoc = posterHtml(theme, parts);
+        frame.srcdoc = posterHtml(theme, parts, fonts);
         document.body.append(frame);
       });
       const view = frame.contentWindow!;
@@ -3310,21 +3315,11 @@ a { color: inherit; }
       const margin = 24;
       const width = Math.ceil(box.width) + margin * 2;
       const height = Math.ceil(box.height) + margin * 2;
-      const styles = [...page.querySelectorAll("style")];
-      const fonts = await embeddedFonts(
-        styles.map((style) => style.textContent).join("\n"),
-      );
-      for (const style of styles)
-        style.textContent = (style.textContent ?? "").replace(
-          /@import [^;]+;/g,
-          "",
-        );
-      const faces = page.createElement("style");
+      const edges = page.createElement("style");
       // The tiles' thin edge as a border: Safari misplaces a shadow with a spread in an enlarged picture.
-      faces.textContent = `${fonts}
-.cert-poster .cert-tile.cert-tile { box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+      edges.textContent = `.cert-poster .cert-tile.cert-tile { box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
 .cert-poster .cert-tile.cert-tile::after { content: ""; position: absolute; inset: -1px; z-index: -1; border: 1px solid var(--tile-edge, transparent); border-radius: 4px; }`;
-      page.head.prepend(faces);
+      page.head.prepend(edges);
       page.querySelectorAll("script").forEach((script) => script.remove());
       const markup = new XMLSerializer().serializeToString(
         page.documentElement,
@@ -3407,14 +3402,15 @@ a { color: inherit; }
       void savePng(theme, parts);
       return;
     }
-    if (button.dataset.download === "pdf") {
-      printPage(posterHtml(theme, parts));
-      return;
-    }
-    saveFile(
-      new Blob([posterHtml(theme, parts)], { type: "text/html" }),
-      "certification-poster.html",
-    );
+    void fontsForDownload().then((fonts) => {
+      const page = posterHtml(theme, parts, fonts);
+      if (button.dataset.download === "pdf") printPage(page);
+      else
+        saveFile(
+          new Blob([page], { type: "text/html" }),
+          "certification-poster.html",
+        );
+    });
   });
   // What goes into the download: the poster, the plan and the next steps, each by choice (kept in
   // the browser). A part with nothing in it is shown as empty and left out.
