@@ -2597,21 +2597,6 @@
                 "by": "auto",
                 "at": "2026-11-04"
               }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/data-api-builder/overview"
-              },
-              "title": "What is Data API builder? - Azure Databases",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces Data API builder as the tool that generates REST and GraphQL endpoints, the concept behind the endpoint tasks.",
-              "evidence": "Learn about the Data API builder (DAB) tool to generate APIs using REST and GraphQL for Azure Databases.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
             }
           ],
           "tasks": [
@@ -5247,21 +5232,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-provision-deploy-relational-database-offerings-azure"
-              },
-              "title": "Explore relational database services in Azure",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces the Azure SQL services and capabilities that this group integrates with.",
-              "evidence": "Describe Azure SQL services and capabilities",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview"
               },
@@ -5288,6 +5258,36 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/explore-provision-deploy-relational-database-offerings-azure"
+              },
+              "title": "Explore relational database services in Azure",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces the Azure SQL services and capabilities that this group integrates with.",
+              "evidence": "Describe Azure SQL services and capabilities",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/data-api-builder/overview"
+              },
+              "title": "What is Data API builder? - Azure Databases",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Data API builder is, with which this group opens a database to applications.",
+              "evidence": "Learn about the Data API builder (DAB) tool to generate APIs using REST and GraphQL for Azure Databases.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],

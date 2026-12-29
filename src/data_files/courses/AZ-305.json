@@ -583,6 +583,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "docs",
+                "path": "/azure/azure-monitor/fundamentals/overview"
+              },
+              "title": "Azure Monitor overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Overview of the Azure Monitor services and functions that make up a complete monitoring strategy, the core concept for this group.",
+              "evidence": "contribute to a complete monitoring strategy",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/monitor-azure-vm-using-diagnostic-data"
               },
@@ -704,21 +719,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/azure-monitor/fundamentals/overview"
-              },
-              "title": "Azure Monitor overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Overview of the Azure Monitor services and functions that make up a complete monitoring strategy, the core concept for this group.",
-              "evidence": "contribute to a complete monitoring strategy",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/azure/azure-monitor/metrics/azure-monitor-workspace-overview"
               },
               "title": "Azure Monitor workspace overview - Azure Monitor",
@@ -748,18 +748,17 @@
             },
             {
               "target": {
-                "kind": "docs",
-                "path": "/azure/azure-monitor"
+                "kind": "module",
+                "path": "/training/modules/azure-well-architected-introduction"
               },
-              "title": "Azure Monitor documentation - Azure Monitor",
+              "title": "Introduction to the Microsoft Azure Well-Architected Framework",
               "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/design-solution-to-log-monitor-azure-resources",
-              "why": "Explains what Azure Monitor is and how it collects and analyses telemetry, the core concept behind monitoring design.",
-              "evidence": "Azure Monitor, which now includes Log Analytics and Application Insights, provides sophisticated tools for collecting and analyzing telemetry",
+              "source": "P1",
+              "why": "The Well-Architected Framework pillars are the yardstick for every recommendation this exam asks for.",
+              "evidence": "Azure Well-Architected Framework pillars",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
+                "by": "maintainer",
+                "at": "2026-11-15"
               }
             },
             {
@@ -1015,21 +1014,6 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/azure-well-architected-introduction"
-              },
-              "title": "Introduction to the Microsoft Azure Well-Architected Framework",
-              "class": "foundation",
-              "source": "P1",
-              "why": "The Well-Architected Framework pillars are the yardstick for every recommendation this exam asks for.",
-              "evidence": "Azure Well-Architected Framework pillars",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-15"
               }
             }
           ],
@@ -1516,6 +1500,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/azure-well-architected-security"
+              },
+              "title": "Microsoft Azure Well-Architected Framework - Security",
+              "class": "foundation",
+              "source": "P1",
+              "why": "The security pillar's design principles frame the identity and access recommendations of this group.",
+              "evidence": "Design to protect confidentiality",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-15"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/manage-application-access-microsoft-entra-id"
               },
               "title": "Manage Microsoft Entra application access",
@@ -1556,21 +1555,6 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/azure-well-architected-security"
-              },
-              "title": "Microsoft Azure Well-Architected Framework - Security",
-              "class": "foundation",
-              "source": "P1",
-              "why": "The security pillar's design principles frame the identity and access recommendations of this group.",
-              "evidence": "Design to protect confidentiality",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-15"
               }
             }
           ],
@@ -2642,6 +2626,21 @@
             },
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-core-architectural-components-of-azure"
+              },
+              "title": "Describe the core architectural components of Azure",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains subscriptions, management groups and resource groups, the building blocks a governance structure is made of.",
+              "evidence": "What is Microsoft Azure",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-15"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/azure/governance/policy/concepts/effect-basics"
               },
@@ -2683,21 +2682,6 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-core-architectural-components-of-azure"
-              },
-              "title": "Describe the core architectural components of Azure",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Explains subscriptions, management groups and resource groups, the building blocks a governance structure is made of.",
-              "evidence": "What is Microsoft Azure",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-15"
               }
             }
           ],
@@ -3873,13 +3857,13 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/describe-azure-storage-services"
+                "path": "/training/modules/explore-relational-data-offerings"
               },
-              "title": "Describe Azure storage services",
+              "title": "Explore fundamental relational data concepts",
               "class": "foundation",
-              "source": "P1",
-              "why": "Introduces Azure storage accounts and storage redundancy, concepts the storage tasks assume.",
-              "evidence": "Describe Azure storage redundancy",
+              "source": "P3",
+              "why": "Explains what relational data is, normalization, SQL and database objects, the base concept of the group.",
+              "evidence": "Understand relational data",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -3963,21 +3947,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/explore-relational-data-offerings"
-              },
-              "title": "Explore fundamental relational data concepts",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains what relational data is, normalization, SQL and database objects, the base concept of the group.",
-              "evidence": "Understand relational data",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/explore-security-practices-azure-sql-database"
               },
               "title": "Explore security practices for Azure SQL Database",
@@ -4015,51 +3984,6 @@
               "source": "P1",
               "why": "Teaches the reliability concepts of resilience and recovery that the database availability and protection tasks rely on.",
               "evidence": "Design for resilience",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-high-availability-disaster-recovery-strategies"
-              },
-              "title": "Describe high availability and disaster recovery strategies",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Teaches the recovery time and recovery point objective concepts that protection and availability tasks depend on.",
-              "evidence": "Describe recovery time objective and recovery point objective",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-iaas-paas-platform-tools-for-high-availability-disaster-recovery"
-              },
-              "title": "Explore IaaS and PaaS solutions for high availability and disaster recovery",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains the high availability and geo-replication concepts behind database availability and data protection, though the module also has a configuration exercise; unsure.",
-              "evidence": "Describe active geo-replication for Azure SQL Database",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-to-azure-backup"
-              },
-              "title": "Introduction to Azure Backup",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains what Azure Backup is and how it works, the concept behind data protection.",
-              "evidence": "What is Azure Backup?",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -4545,6 +4469,36 @@
           "foundations": [
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-azure-storage-services"
+              },
+              "title": "Describe Azure storage services",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Describes the storage services of Azure, from which this group chooses.",
+              "evidence": "Describe Azure storage redundancy",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/explore-provision-deploy-non-relational-data-services-azure"
+              },
+              "title": "Explore Azure Storage for nonrelational data",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Explains storage for data that is not relational, the subject of this group.",
+              "evidence": "Explore Azure Data Lake Storage Gen2",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/azure/storage/common/storage-introduction"
               },
@@ -4699,21 +4653,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/design-application-architecture"
-              },
-              "title": "Design an application architecture",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Teaches message and event scenarios and event-driven design, the messaging concepts behind data integration pipelines.",
-              "evidence": "Describe message and event scenarios",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/explore-fundamentals-stream-processing"
               },
               "title": "Explore fundamentals of real-time analytics",
@@ -4721,21 +4660,6 @@
               "source": "P3",
               "why": "Teaches batch and stream processing and the stream processing architecture behind real-time data integration.",
               "evidence": "Understand batch and stream processing",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-provision-deploy-non-relational-data-services-azure"
-              },
-              "title": "Explore Azure Storage for nonrelational data",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Teaches Azure Storage for nonrelational data, including Data Lake Storage Gen2, the storage base for analytics.",
-              "evidence": "Explore Azure Data Lake Storage Gen2",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -5167,6 +5091,36 @@
           "foundations": [
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/intro-to-azure-backup"
+              },
+              "title": "Introduction to Azure Backup",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces Azure Backup, with which this group protects workloads.",
+              "evidence": "What is Azure Backup?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/backup/backup-overview"
+              },
+              "title": "What is Azure Backup?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "It explains what Azure Backup is and how it fits into a business continuity and disaster recovery strategy.",
+              "evidence": "Provides an overview of the Azure Backup service",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/azure/backup/backup-azure-recovery-services-vault-overview"
               },
@@ -5221,21 +5175,6 @@
               "source": "P4",
               "why": "It explains the architecture and components of the Azure Backup service, the conceptual base for the group.",
               "evidence": "Provides an overview of the architecture, components, and processes used by the Azure Backup service",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/backup/backup-overview"
-              },
-              "title": "What is Azure Backup?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "It explains what Azure Backup is and how it fits into a business continuity and disaster recovery strategy.",
-              "evidence": "Provides an overview of the Azure Backup service",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -5851,6 +5790,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-high-availability-disaster-recovery-strategies"
+              },
+              "title": "Describe high availability and disaster recovery strategies",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Describes the strategies for high availability, the subject of this group.",
+              "evidence": "Describe recovery time objective and recovery point objective",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/azure/azure-sql/virtual-machines/windows/availability-group-overview"
               },
@@ -5892,6 +5846,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/explore-iaas-paas-platform-tools-for-high-availability-disaster-recovery"
+              },
+              "title": "Explore IaaS and PaaS solutions for high availability and disaster recovery",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Compares the high availability options of virtual machines and managed databases, the subject of this group.",
+              "evidence": "Describe active geo-replication for Azure SQL Database",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -6338,6 +6307,21 @@
         {
           "title": "Design an application architecture",
           "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/design-application-architecture"
+              },
+              "title": "Design an application architecture",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces the design of an application architecture, the subject of this group.",
+              "evidence": "Describe message and event scenarios",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
             {
               "target": {
                 "kind": "module",
@@ -11776,6 +11760,12 @@
       "path": "/azure/architecture/aws-professional/eks-to-aks/monitoring",
       "reason": "Compares EKS and AKS monitoring for migrating teams, a different starting point.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-identity-governance-and-monitoring-solutions/design-solutions-for-logging-and-monitoring/@foundations",
+      "path": "/azure/azure-monitor",
+      "reason": "The home page of the Azure Monitor documentation, a list of links. The overview of Azure Monitor is in the group.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "design-identity-governance-and-monitoring-solutions/design-solutions-for-logging-and-monitoring/@foundations",

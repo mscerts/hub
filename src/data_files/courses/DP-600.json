@@ -216,6 +216,36 @@
           "foundations": [
             {
               "target": {
+                "kind": "docs",
+                "path": "/fabric/security/security-fundamentals"
+              },
+              "title": "Microsoft Fabric security fundamentals",
+              "class": "foundation",
+              "source": "P4",
+              "why": "It teaches the Fabric security architecture, how authentication and the main flows of the platform work, which the group's access-control tasks build on.",
+              "evidence": "Microsoft Fabric security fundamentals and how the main flows in the system work",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-17"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/fabric/security/security-overview"
+              },
+              "title": "Security in Microsoft Fabric",
+              "class": "foundation",
+              "source": "P4",
+              "why": "It is the conceptual overview of how Fabric security works and which features exist, including authentication, workspace roles, item permissions and data protection.",
+              "evidence": "Learn how Microsoft Fabric security works, and what features are available",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-17"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/introduction-end-analytics-use-microsoft-fabric"
               },
@@ -239,21 +269,6 @@
               "source": "P4",
               "why": "It is a conceptual overview of how Power BI authenticates users and protects data, but I am unsure whether this platform-protection view belongs to the base of a group about access control, labels and endorsement.",
               "evidence": "Learn about security in Power BI and how Power BI protects your data",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-17"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/fabric/security/security-fundamentals"
-              },
-              "title": "Microsoft Fabric security fundamentals",
-              "class": "foundation",
-              "source": "P4",
-              "why": "It teaches the Fabric security architecture, how authentication and the main flows of the platform work, which the group's access-control tasks build on.",
-              "evidence": "Microsoft Fabric security fundamentals and how the main flows in the system work",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-17"
@@ -286,21 +301,6 @@
               "via": "/training/modules/fabric-govern-analytics-data",
               "why": "It explains what endorsement is, promotion and certification and why they exist, the concept behind the Endorse items task.",
               "evidence": "make quality content easier to find through promotion or certification",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-17"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/fabric/security/security-overview"
-              },
-              "title": "Security in Microsoft Fabric",
-              "class": "foundation",
-              "source": "P4",
-              "why": "It is the conceptual overview of how Fabric security works and which features exist, including authentication, workspace roles, item permissions and data protection.",
-              "evidence": "Learn how Microsoft Fabric security works, and what features are available",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-17"
@@ -1094,6 +1094,21 @@
             },
             {
               "target": {
+                "kind": "docs",
+                "path": "/fabric/real-time-intelligence/overview"
+              },
+              "title": "What Is Real-Time Intelligence in Microsoft Fabric?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Real-Time Intelligence is, one of the ways to get data in this group.",
+              "evidence": "What Is Real-Time Intelligence in Microsoft Fabric?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/explore-fundamentals-stream-processing"
               },
@@ -1151,6 +1166,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-17"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/fabric/data-engineering/lakehouse-overview"
+              },
+              "title": "What is a lakehouse?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what a lakehouse is, one of the data stores that this group chooses from.",
+              "evidence": "A lakehouse in Microsoft Fabric combines data lake scalability with data warehouse querying.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -2363,21 +2393,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/fabric/data-engineering/lakehouse-overview"
-              },
-              "title": "What is a lakehouse?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "A conceptual page on what a lakehouse is and that its data is analysed with Spark and SQL, one of the stores the group's queries run against.",
-              "evidence": "A lakehouse in Microsoft Fabric combines data lake scalability with data warehouse querying.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-17"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/fabric/data-engineering/lakehouse-sql-analytics-endpoint"
               },
               "title": "What is the SQL analytics endpoint for a lakehouse? - Microsoft Fabric",
@@ -2385,21 +2400,6 @@
               "source": "P4",
               "why": "A conceptual page on what the SQL analytics endpoint is, the place where SQL and visual queries run on lakehouse tables.",
               "evidence": "Learn about the SQL analytics endpoint and how to run SQL queries directly on Fabric lakehouse tables.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-17"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/fabric/real-time-intelligence/overview"
-              },
-              "title": "What Is Real-Time Intelligence in Microsoft Fabric?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "A conceptual page on what Real-Time Intelligence is, the Fabric workload whose eventhouses and KQL databases are queried with KQL.",
-              "evidence": "What Is Real-Time Intelligence in Microsoft Fabric?",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-17"

@@ -4094,6 +4094,76 @@
       "reason": "Microsoft calls it legacy: clusters use KMS data encryption now, which the course has.",
       "by": "maintainer",
       "at": "2026-12-27"
+    },
+    {
+      "task": "secure-storage-databases-and-networking/implement-security-for-azure-network-services/@foundations",
+      "target": "/training/modules/describe-basic-security-capabilities-azure",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Describes the services that secure networks in Azure, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "manage-and-monitor-security-posture/manage-security-posture-by-using-defender-for-cloud/@foundations",
+      "target": "/training/modules/identify-security-risks-posture-management",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains cloud security posture management in Defender for Cloud, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "manage-and-monitor-security-posture/manage-security-posture-by-using-defender-for-cloud/@foundations",
+      "target": "/training/modules/describe-security-management-capabilities-of-azure",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Describes the tools for managing the security of Azure, the base of the security posture in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "manage-and-monitor-security-posture/manage-security-posture-by-using-defender-for-cloud/@foundations",
+      "target": "/training/modules/microsoft-defender-cloud-security-posture",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the security posture in Microsoft Defender for Cloud, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "manage-and-monitor-security-posture/manage-security-posture-by-using-defender-for-cloud/@foundations",
+      "target": "/training/modules/enable-configure-workload-protection-plans",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the protection plans of Microsoft Defender for Cloud, which this group switches on.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "secure-storage-databases-and-networking/implement-security-for-azure-network-services/@foundations",
+      "target": "/training/modules/eliminate-public-exposure-paas-private-link",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how the public access to Azure services is closed, a subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "secure-storage-databases-and-networking/implement-security-for-azure-network-services/@foundations",
+      "target": "/training/modules/security-private-access-azure-resources",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains private access to Azure resources, a subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
   "excludedFamilies": [],

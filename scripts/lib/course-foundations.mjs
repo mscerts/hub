@@ -93,18 +93,57 @@ export function taskIndexOf(pick, taskTexts, groupTitle = "") {
   return best;
 }
 
+const termsOf = (text) => queryTerms(text ?? "").terms.map((t) => t.term);
+
+/** The words that make a title an introduction. They name no subject. */
+const INTRODUCING = new Set(
+  termsOf(
+    "introduction overview understand explore examine discover describe explain get started learn fundamentals basics concepts key",
+  ),
+);
+
 /**
- * A group's fundamentals in the order a learner meets them (maintainer, 2026-10-21): the general concepts first, the
- * pages that fit no single task, then the pages in the order of the tasks they lead into, each task's pages in the
- * order they came in (the builder's pick order). Returns a new list.
+ * Does the page introduce the subject itself: its title names nothing but the subject of the skill group or of the exam
+ * ("What is Microsoft Fabric" in an exam on Microsoft Fabric, "What is Azure Backup?" in the group on backup)?
  */
-export function orderFoundations(picks, taskTexts, groupTitle = "") {
+export function introducesSubject(pick, groupTitle = "", examName = "") {
+  const subject = new Set([...termsOf(groupTitle), ...termsOf(examName)]);
+  const own = termsOf(pick.title).filter((term) => !INTRODUCING.has(term));
+  return own.length > 0 && own.every((term) => subject.has(term));
+}
+
+/**
+ * The place of a page among its group's fundamentals: -2 for an introduction of the subject itself, -1 for another
+ * general concept (it fits no single task), otherwise the index of the task it leads into.
+ */
+export const foundationPlace = (
+  pick,
+  taskTexts,
+  groupTitle = "",
+  examName = "",
+) =>
+  introducesSubject(pick, groupTitle, examName)
+    ? -2
+    : taskIndexOf(pick, taskTexts, groupTitle);
+
+/**
+ * A group's fundamentals in the order a learner meets them (maintainer, 2026-10-21): first the introduction of the
+ * subject itself (since 2026-12-29), then the other general concepts, the pages that fit no single task, then the pages
+ * in the order of the tasks they lead into, each task's pages in the order they came in (the builder's pick order).
+ * Returns a new list.
+ */
+export function orderFoundations(
+  picks,
+  taskTexts,
+  groupTitle = "",
+  examName = "",
+) {
   return picks
     .map((pick, i) => ({
       pick,
       i,
-      task: taskIndexOf(pick, taskTexts, groupTitle),
+      place: foundationPlace(pick, taskTexts, groupTitle, examName),
     }))
-    .sort((a, b) => a.task - b.task || a.i - b.i)
+    .sort((a, b) => a.place - b.place || a.i - b.i)
     .map((entry) => entry.pick);
 }

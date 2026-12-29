@@ -691,6 +691,7 @@ export function buildCourse({
                 foundations.map((r) => r.pick),
                 g.tasks.map((t) => t.text),
                 g.title,
+                name,
               ),
             }
           : {}),

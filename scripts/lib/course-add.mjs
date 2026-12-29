@@ -18,9 +18,9 @@ import {
 import {
   FOUNDATION_CLASS,
   foundationKey,
+  foundationPlace,
   groupKeyOf,
   isFoundationKey,
-  taskIndexOf,
 } from "./course-foundations.mjs";
 import { rekeyBetween } from "./course-next.mjs";
 import { officialModules, takenIn } from "./course-official.mjs";
@@ -184,7 +184,7 @@ export function addToCourse(course, entry, { today, links } = {}) {
     course.inputs.picked = [...picked].sort((a, b) => byText(a[0], b[0]));
   }
   if (basics) {
-    intoFoundations(group, pick);
+    intoFoundations(group, pick, course.name);
     return { how: "card" };
   }
   const after = task.picks.findLastIndex((p) => pickRank(p) <= pickRank(pick));
@@ -267,10 +267,11 @@ function outOfFoundations(group, path) {
 }
 
 /**
- * Puts a page among the fundamentals of a skill group where the builder puts it (orderFoundations): the general concepts
- * first, then the pages in the order of the tasks they lead into, each task's pages in the order of the builder.
+ * Puts a page among the fundamentals of a skill group where the builder puts it (orderFoundations): the introduction of
+ * the subject, the other general concepts, then the pages in the order of the tasks they lead into, each of these in the
+ * order of the builder.
  */
-function intoFoundations(group, pick) {
+function intoFoundations(group, pick, examName) {
   if (!group.foundations) {
     // in a course file the fundamentals stand before the tasks
     const { tasks } = group;
@@ -278,11 +279,11 @@ function intoFoundations(group, pick) {
     Object.assign(group, { foundations: [], tasks });
   }
   const texts = group.tasks.map((t) => t.text);
-  const leadsInto = (p) => taskIndexOf(p, texts, group.title);
-  const task = leadsInto(pick);
+  const placeAmong = (p) => foundationPlace(p, texts, group.title, examName);
+  const place = placeAmong(pick);
   const after = group.foundations.findLastIndex((p) => {
-    const other = leadsInto(p);
-    return other < task || (other === task && pickRank(p) <= pickRank(pick));
+    const other = placeAmong(p);
+    return other < place || (other === place && pickRank(p) <= pickRank(pick));
   });
   group.foundations.splice(after + 1, 0, pick);
 }
@@ -344,11 +345,15 @@ export function movePages({ courses, store, entries, today }) {
         done[name] = { how: "stays", from };
       else {
         outOfFoundations(groupOf(course, groupKeyOf(from)), path);
-        intoFoundations(target, {
-          ...place.pick,
-          why,
-          decision: { by: "maintainer", at: today },
-        });
+        intoFoundations(
+          target,
+          {
+            ...place.pick,
+            why,
+            decision: { by: "maintainer", at: today },
+          },
+          course.name,
+        );
         done[name] = { how: "moved", from, to };
       }
       if (

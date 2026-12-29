@@ -459,6 +459,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/describe-business-value-microsoft-power-platform"
+              },
+              "title": "Describe the business value of Microsoft Power Platform",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Describes what Microsoft Power Platform is for, background for planning a solution.",
+              "evidence": "Describe the value of Microsoft Power Automate to automate processes",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/introduction-microsoft-ai-agent-solutions"
               },
               "title": "Introduction to Microsoft AI agent solutions",
@@ -469,6 +484,36 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-business-value-microsoft-power-platform-services"
+              },
+              "title": "Describe the business value of Microsoft Power Platform services",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Describes what the services of Microsoft Power Platform are for, background for planning a solution.",
+              "evidence": "Describe the value of connectors in integrating services and data",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/microsoft-copilot-studio/fundamentals-what-is-copilot-studio"
+              },
+              "title": "Overview - Microsoft Copilot Studio",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Microsoft Copilot Studio is, the main product of the exam.",
+              "evidence": "Microsoft Copilot Studio fundamentals",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -843,36 +888,6 @@
               "evidence": "Workflows overview",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-business-value-microsoft-power-platform"
-              },
-              "title": "Describe the business value of Microsoft Power Platform",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces Power Platform and what Power Automate does, the platform behind agent flows.",
-              "evidence": "Describe the value of Microsoft Power Automate to automate processes",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-business-value-microsoft-power-platform-services"
-              },
-              "title": "Describe the business value of Microsoft Power Platform services",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces the Power Platform services and connectors that agent flows use.",
-              "evidence": "Describe the value of connectors in integrating services and data",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-09"
               }
             }
@@ -1460,22 +1475,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/microsoft-copilot-studio/agents-experience/knowledge-sources-overview"
-              },
-              "title": "Available knowledge sources for agents (Microsoft Copilot) - Microsoft Copilot Studio",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/design-integration-strategies-agents-github-copilot",
-              "why": "Lists the available knowledge sources for agents, the concept behind every connection task in this group.",
-              "evidence": "Available knowledge sources",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/azure/foundry/agents/concepts/what-is-foundry-iq"
               },
               "title": "What is Foundry IQ?",
@@ -1484,6 +1483,22 @@
               "via": "/training/modules/connect-agents-microsoft-iq-github-copilot",
               "why": "Explains Foundry IQ as the knowledge layer for agents, a concept that the Microsoft IQ knowledge connections rely on.",
               "evidence": "a managed knowledge layer that turns enterprise data into reusable, permission-aware knowledge bases for AI agents",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/microsoft-copilot-studio/agents-experience/knowledge-sources-overview"
+              },
+              "title": "Available knowledge sources for agents (Microsoft Copilot) - Microsoft Copilot Studio",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/design-integration-strategies-agents-github-copilot",
+              "why": "Lists the available knowledge sources for agents, the concept behind every connection task in this group.",
+              "evidence": "Available knowledge sources",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-09"
@@ -2009,23 +2024,6 @@
         },
         {
           "title": "Configure multi-agent collaboration from Copilot Studio",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/microsoft-copilot-studio/fundamentals-what-is-copilot-studio"
-              },
-              "title": "Overview - Microsoft Copilot Studio",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces what Microsoft Copilot Studio is, the fundamental concept the group assumes.",
-              "evidence": "Microsoft Copilot Studio fundamentals",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "integrate-and-extend-agents-in-copilot-studio/configure-multi-agent-collaboration-from-copilot-studio/design-multi-agent-solutions-in-copilot-studio",

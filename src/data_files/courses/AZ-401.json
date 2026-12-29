@@ -514,6 +514,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/introduction-agentic-devops-microsoft-tools-azure"
+              },
+              "title": "Introduction to agentic DevOps using Microsoft tools on Azure",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains agentic DevOps, where agents take part in the daily work and where people stay in control, the main idea of the exam.",
+              "evidence": "Defines agentic DevOps, where agents fit into day-to-day DevOps work and where human control points belong.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/introduction-to-github"
               },
               "title": "Introduction to GitHub",
@@ -524,6 +539,36 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-12-02"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/devops/user-guide/what-is-azure-devops"
+              },
+              "title": "What is Azure DevOps? - Azure DevOps",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Azure DevOps is, a main product of the exam.",
+              "evidence": "What is Azure DevOps?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/devops/boards/work-items/about-work-items"
+              },
+              "title": "About work items and work item types - Azure Boards",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains work items, with which this group tracks work.",
+              "evidence": "About work items and work item types",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -1135,21 +1180,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/introduction-agentic-devops-microsoft-tools-azure"
-              },
-              "title": "Introduction to agentic DevOps using Microsoft tools on Azure",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Defines agentic DevOps, where agents fit into day-to-day DevOps work and where human control points belong.",
-              "evidence": "Defines agentic DevOps, where agents fit into day-to-day DevOps work and where human control points belong.",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-14"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/foundations-agentic-ai"
               },
               "title": "Foundations of Agentic AI in GitHub",
@@ -1160,6 +1190,36 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-14"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-to-github-copilot"
+              },
+              "title": "Introduction to GitHub Copilot",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces GitHub Copilot, before this group sets the rules for working with agents.",
+              "evidence": "GitHub Copilot, your AI pair programmer",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/devops/cross-service/github-integration"
+              },
+              "title": "GitHub integration overview - Azure DevOps",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how Azure DevOps works together with GitHub, which this group sets up.",
+              "evidence": "Learn about Azure DevOps integration with GitHub.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -1473,6 +1533,21 @@
             },
             {
               "target": {
+                "kind": "docs",
+                "path": "/azure/devops/repos/git/branch-policies-overview"
+              },
+              "title": "Branch policies - Azure Repos",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains branch policies, with which this group protects branches.",
+              "evidence": "Learn about branch policies in Azure DevOps Services & TFS",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/github-enterprise-server-repository-workflows"
               },
@@ -1628,36 +1703,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "docs",
-                "path": "/azure/devops/boards/work-items/about-work-items"
-              },
-              "title": "About work items and work item types - Azure Boards",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains work items, which traceability and deep links to work items rely on.",
-              "evidence": "About work items and work item types",
-              "decision": {
-                "by": "auto",
-                "at": "2026-12-02"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/devops/organizations/security/security-overview"
-              },
-              "title": "Make your Azure DevOps secure - Azure DevOps",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Kept from the maintainer's decision of 2026-11-04 on the earlier AZ-401 course page; this run's judge rejected it.",
-              "evidence": "Kept from the maintainer's decision of 2026-11-04 on the earlier AZ-401 course page; this run's judge rejected it.",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
                 "kind": "module",
                 "path": "/training/modules/github-introduction-administration"
               },
@@ -1666,36 +1711,6 @@
               "source": "P3",
               "why": "Explains how GitHub organizations and permissions work, the concept behind configuring repository permissions.",
               "evidence": "How does GitHub organization and permissions work?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-12-02"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/devops/organizations/security/about-permissions"
-              },
-              "title": "About permissions and security groups - Azure DevOps",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains permissions, security groups, roles and inheritance, the concepts behind configuring repository permissions.",
-              "evidence": "Understand permissions and access levels in Azure DevOps",
-              "decision": {
-                "by": "auto",
-                "at": "2026-12-02"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/devops/repos/git/branch-policies-overview"
-              },
-              "title": "Branch policies - Azure Repos",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what branch policies are and why they exist, a concept behind permissions and quality checks on repositories.",
-              "evidence": "Learn about branch policies in Azure DevOps Services & TFS",
               "decision": {
                 "by": "auto",
                 "at": "2026-12-02"
@@ -2429,21 +2444,6 @@
             },
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-github-copilot"
-              },
-              "title": "Introduction to GitHub Copilot",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains what GitHub Copilot is and how you interact with it, needed for the Copilot-assisted tasks.",
-              "evidence": "GitHub Copilot, your AI pair programmer",
-              "decision": {
-                "by": "auto",
-                "at": "2026-12-02"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/azure/devops/test/overview"
               },
@@ -2623,6 +2623,37 @@
         {
           "title": "Design and implement Azure DevOps pipelines and GitHub Actions",
           "foundations": [
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/devops/pipelines/get-started/what-is-azure-pipelines"
+              },
+              "title": "What is Azure Pipelines? - Azure Pipelines",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/explore-azure-pipelines",
+              "why": "Explains what Azure Pipelines is, with which this group builds pipelines.",
+              "evidence": "What is Azure Pipelines?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/devops/pipelines/get-started/key-pipelines-concepts"
+              },
+              "title": "Key Azure Pipelines concepts - Azure Pipelines",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the terms of Azure Pipelines, before this group designs pipelines.",
+              "evidence": "Key Azure Pipelines concepts",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
             {
               "target": {
                 "kind": "docs",
@@ -3642,54 +3673,6 @@
         },
         {
           "title": "Maintain Azure DevOps pipelines and GitHub Actions",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/devops/pipelines/get-started/what-is-azure-pipelines"
-              },
-              "title": "What is Azure Pipelines? - Azure Pipelines",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/explore-azure-pipelines",
-              "why": "Explains what Azure Pipelines is and how CI and delivery work, the base for maintaining pipelines.",
-              "evidence": "What is Azure Pipelines?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-12-02"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/devops/pipelines/get-started/key-pipelines-concepts"
-              },
-              "title": "Key Azure Pipelines concepts - Azure Pipelines",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches the key Azure Pipelines concepts (pipelines, stages, jobs, agents, artifacts) that maintenance tasks assume.",
-              "evidence": "Key Azure Pipelines concepts",
-              "decision": {
-                "by": "auto",
-                "at": "2026-12-02"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/devops/user-guide/what-is-azure-devops"
-              },
-              "title": "What is Azure DevOps? - Azure DevOps",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Overview of Azure DevOps services for planning, building, testing and deploying, the platform pipelines run on.",
-              "evidence": "What is Azure DevOps?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-12-02"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "design-and-implement-build-and-release-pipelines/maintain-azure-devops-pipelines-and-github-actions/monitor-pipeline-health-including-failure-rate-duration-and",
@@ -3792,6 +3775,36 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-12-02"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/devops/organizations/security/security-overview"
+              },
+              "title": "Make your Azure DevOps secure - Azure DevOps",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how to make Azure DevOps secure, the frame of the permissions in this group.",
+              "evidence": "Kept from the maintainer's decision of 2026-11-04 on the earlier AZ-401 course page; this run's judge rejected it.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/devops/organizations/security/about-permissions"
+              },
+              "title": "About permissions and security groups - Azure DevOps",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains permissions and security groups in Azure DevOps, which this group designs.",
+              "evidence": "Understand permissions and access levels in Azure DevOps",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -4717,21 +4730,6 @@
         {
           "title": "Configure monitoring for Azure DevOps and GitHub platforms",
           "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/devops/cross-service/github-integration"
-              },
-              "title": "GitHub integration overview - Azure DevOps",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains how Azure DevOps integrates with GitHub, the concept behind connecting the two platforms for monitoring and alerts.",
-              "evidence": "Learn about Azure DevOps integration with GitHub.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-12-02"
-              }
-            },
             {
               "target": {
                 "kind": "docs",

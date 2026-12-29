@@ -1628,6 +1628,118 @@
       "by": "maintainer",
       "at": "2026-12-29",
       "pinned": true
+    },
+    {
+      "task": "monitor-and-optimize-an-analytics-solution/monitor-fabric-items/@foundations",
+      "target": "/training/modules/explore-fundamentals-data-visualization",
+      "decision": "reject",
+      "reason": "About charts and reports in Power BI. The skills of the group are the monitoring of Fabric items.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/@foundations",
+      "target": "/training/modules/get-started-lakehouses",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces lakehouses, into which this group loads batch data.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/configure-security-and-governance/@foundations",
+      "target": "/fabric/onelake/security/data-access-control-model",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the roles and permissions of OneLake security, which this group configures.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "OneLake security roles, permissions, and scopes"
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/configure-security-and-governance/@foundations",
+      "target": "/training/modules/secure-data-access-in-fabric",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how data access is secured in Microsoft Fabric, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/orchestrate-processes/@foundations",
+      "target": "/training/modules/use-data-factory-pipelines-fabric",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces pipelines, with which this group orchestrates processes.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/@foundations",
+      "target": "/training/modules/use-dataflow-gen-2-fabric",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Dataflows Gen2, one of the ways to ingest batch data in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "ingest-and-transform-data/ingest-and-transform-batch-data/@foundations",
+      "target": "/fabric/data-engineering/lakehouse-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what a lakehouse is, into which this group loads batch data.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is a lakehouse?"
+    },
+    {
+      "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/@foundations",
+      "target": "/training/modules/explore-fundamentals-stream-processing",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the basics of real-time analytics, the base of the streaming data in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/configure-microsoft-fabric-workspace-settings/@foundations",
+      "target": "/fabric/fundamentals/microsoft-fabric-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Microsoft Fabric is, the product of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Microsoft Fabric"
+    },
+    {
+      "task": "monitor-and-optimize-an-analytics-solution/monitor-fabric-items/@foundations",
+      "target": "/fabric/fundamentals/workspace-monitoring-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains workspace monitoring, with which this group watches Fabric items.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Workspace Monitoring Overview - Microsoft Fabric"
+    },
+    {
+      "task": "ingest-and-transform-data/design-and-implement-loading-patterns/@foundations",
+      "target": "/training/modules/describe-medallion-architecture",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the medallion architecture, the frame of the loading patterns in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
   "excludedFamilies": []

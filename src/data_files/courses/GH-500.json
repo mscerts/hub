@@ -125,13 +125,13 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/github-introduction-administration"
+                "path": "/training/modules/introduction-to-github"
               },
-              "title": "Introduction to GitHub administration",
+              "title": "Introduction to GitHub",
               "class": "foundation",
               "source": "P3",
-              "why": "Teaches GitHub organizations, authentication and permissions, which the organization-level security settings depend on.",
-              "evidence": "How does GitHub organization and permissions work?",
+              "why": "Teaches what GitHub is and the basic flow, the platform concepts the security features sit on.",
+              "evidence": "What is GitHub?",
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
@@ -140,13 +140,13 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/introduction-to-github"
+                "path": "/training/modules/github-introduction-administration"
               },
-              "title": "Introduction to GitHub",
+              "title": "Introduction to GitHub administration",
               "class": "foundation",
               "source": "P3",
-              "why": "Teaches what GitHub is and the basic flow, the platform concepts the security features sit on.",
-              "evidence": "What is GitHub?",
+              "why": "Teaches GitHub organizations, authentication and permissions, which the organization-level security settings depend on.",
+              "evidence": "How does GitHub organization and permissions work?",
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
@@ -523,21 +523,6 @@
               "source": "P3",
               "why": "Teaches package feeds and public and self-hosted package sources, the supply chain concepts behind dependency risk.",
               "evidence": "Understand package feeds",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-github-actions"
-              },
-              "title": "Introduction to GitHub Actions",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Teaches what actions, workflows, jobs and runners are, the pipeline concepts that supply chain security across the SDLC depends on.",
-              "evidence": "What are actions?",
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
@@ -1167,6 +1152,23 @@
         },
         {
           "title": "Set up and configure Code Security",
+          "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-to-github-actions"
+              },
+              "title": "Introduction to GitHub Actions",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces GitHub Actions, on which the setup of Code Security in this group runs.",
+              "evidence": "What are actions?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            }
+          ],
           "tasks": [
             {
               "key": "configure-and-use-code-security-formerly-code-scanning-with/set-up-and-configure-code-security/enable-code-security-using-github-actions-or-external-ci-sys",

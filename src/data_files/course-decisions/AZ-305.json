@@ -2193,6 +2193,74 @@
       "at": "2026-12-27",
       "pinned": true,
       "title": "What is Resiliency?"
+    },
+    {
+      "task": "design-identity-governance-and-monitoring-solutions/design-solutions-for-logging-and-monitoring/@foundations",
+      "target": "/azure/azure-monitor",
+      "decision": "reject",
+      "reason": "The home page of the Azure Monitor documentation, a list of links. The overview of Azure Monitor is in the group.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "design-data-storage-solutions/design-data-storage-solutions-for-semi-structured-and-unstru/@foundations",
+      "target": "/training/modules/describe-azure-storage-services",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Describes the storage services of Azure, from which this group chooses.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-business-continuity-solutions/design-for-high-availability/@foundations",
+      "target": "/training/modules/describe-high-availability-disaster-recovery-strategies",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Describes the strategies for high availability, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-business-continuity-solutions/design-for-high-availability/@foundations",
+      "target": "/training/modules/explore-iaas-paas-platform-tools-for-high-availability-disaster-recovery",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Compares the high availability options of virtual machines and managed databases, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-business-continuity-solutions/design-solutions-for-backup-and-disaster-recovery/@foundations",
+      "target": "/training/modules/intro-to-azure-backup",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Azure Backup, with which this group protects workloads.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-infrastructure-solutions/design-an-application-architecture/@foundations",
+      "target": "/training/modules/design-application-architecture",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces the design of an application architecture, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-data-storage-solutions/design-data-storage-solutions-for-semi-structured-and-unstru/@foundations",
+      "target": "/training/modules/explore-provision-deploy-non-relational-data-services-azure",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains storage for data that is not relational, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
   "excludedFamilies": []

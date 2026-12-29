@@ -250,36 +250,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/overview-d365-sales-professional"
-              },
-              "title": "Overview of Dynamics 365 Sales Professional",
-              "class": "foundation",
-              "source": "P4",
-              "why": "A basic overview of Sales that introduces the basics of managing customers and sales from lead to cash.",
-              "evidence": "Learn the basics",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/sales/sales-accelerator-intro"
-              },
-              "title": "Understand what is sales accelerator",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces the Sales accelerator concept, which the Sales setup in the group relates to.",
-              "evidence": "Accelerate your sales process with the Sales accelerator",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/dynamics365/sales/user-guide-learn-basics"
               },
@@ -305,6 +275,21 @@
               "evidence": "Describe Dynamics 365 Sales business process flows",
               "decision": {
                 "by": "auto",
+                "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/overview-d365-sales-professional"
+              },
+              "title": "Overview of Dynamics 365 Sales Professional",
+              "class": "foundation",
+              "source": "P4",
+              "why": "A basic overview of Sales that introduces the basics of managing customers and sales from lead to cash.",
+              "evidence": "Learn the basics",
+              "decision": {
+                "by": "maintainer",
                 "at": "2026-11-05"
               }
             },
@@ -749,21 +734,6 @@
             },
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-lead-qualification-dynamics-365"
-              },
-              "title": "Explore lead qualification in Dynamics 365",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains the lead-to-opportunity process and the use of AI in sales prospecting, concepts the group's strategy tasks assume.",
-              "evidence": "Describe using AI in sales prospecting",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/dynamics365/guidance/business-processes/prospect-to-quote-define-sales-strategy-overview"
               },
@@ -795,21 +765,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/describe-close-customer-deals"
-              },
-              "title": "Describe how to close customer deals in Dynamics 365",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Describes how the Sales Close Agent and other AI tools support closing deals, a concept behind the agent-based seller workflows.",
-              "evidence": "Describe the use of the Sales Close Agent in Engage mode",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/create-powerful-customer-experiences-organizations"
               },
               "title": "Transform customer experiences with AI in Dynamics 365 apps",
@@ -820,6 +775,21 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-15"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-close-customer-deals"
+              },
+              "title": "Describe how to close customer deals in Dynamics 365",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Describes how the Sales Close Agent and other AI tools support closing deals, a concept behind the agent-based seller workflows.",
+              "evidence": "Describe the use of the Sales Close Agent in Engage mode",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-05"
               }
             }
           ],
@@ -1025,21 +995,6 @@
                 "by": "auto",
                 "at": "2026-11-05"
               }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/sales/sales-research-agent-business-function-builder"
-              },
-              "title": "Business function overview (preview)",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what Business Function Builder is, a building block of the Sales Research Agent.",
-              "evidence": "Learn what Business Function Builder is and how it helps you create business functions for Sales Research Agent",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
             }
           ],
           "tasks": [
@@ -1157,6 +1112,37 @@
         {
           "title": "Configure AI-powered intelligence and insights features",
           "foundations": [
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/sales/copilot-overview"
+              },
+              "title": "Copilot in Dynamics 365 Sales overview",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/manage-opportunities-dynamics-365-sales",
+              "why": "Overview of the Copilot features in Dynamics 365 Sales, such as record summaries, which this group configures.",
+              "evidence": "Learn how to use Copilot in Dynamics 365 Sales to get quick summaries of opportunities and leads",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/sales/sales-accelerator-intro"
+              },
+              "title": "Understand what is sales accelerator",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces the Sales accelerator before this group configures it.",
+              "evidence": "Accelerate your sales process with the Sales accelerator",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
             {
               "target": {
                 "kind": "docs",
@@ -2000,18 +1986,47 @@
             },
             {
               "target": {
-                "kind": "docs",
-                "path": "/dynamics365/sales/copilot-overview"
+                "kind": "module",
+                "path": "/training/modules/explore-lead-qualification-dynamics-365"
               },
-              "title": "Copilot in Dynamics 365 Sales overview",
+              "title": "Explore lead qualification in Dynamics 365",
               "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/manage-opportunities-dynamics-365-sales",
-              "why": "Introduces Copilot summaries of leads and opportunities, one AI concept behind the lead experience.",
-              "evidence": "Learn how to use Copilot in Dynamics 365 Sales to get quick summaries of opportunities and leads",
+              "source": "P3",
+              "why": "Explains how a lead is qualified and becomes an opportunity, the process behind the lead and opportunity experience.",
+              "evidence": "Describe using AI in sales prospecting",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-05"
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/sales/lead-management-overview"
+              },
+              "title": "Manage leads",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how leads are created and managed, the base of the lead experience.",
+              "evidence": "Learn about how the lead management process works in Dynamics 365 Sales.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/sales/nurture-sales-from-lead-order-sales"
+              },
+              "title": "Understand the Sales Process from Lead to Sale",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the sales process from lead to sale, the frame of the lead and opportunity experience.",
+              "evidence": "Explore the sales process, from lead generation to closing a sale.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -2081,36 +2096,6 @@
               "via": "/training/modules/sales-qualification-agent-dynamics-365-sales",
               "why": "The overview introduces what the agent does, the concept the group's tasks build on.",
               "evidence": "Learn how the Sales Qualification Agent in Dynamics 365 Sales automates lead research and engagement",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/sales/lead-management-overview"
-              },
-              "title": "Manage leads",
-              "class": "foundation",
-              "source": "P4",
-              "why": "The page explains how the lead management process works, the process that the agent's lead qualification sits in.",
-              "evidence": "Learn about how the lead management process works in Dynamics 365 Sales.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/sales/nurture-sales-from-lead-order-sales"
-              },
-              "title": "Understand the Sales Process from Lead to Sale",
-              "class": "foundation",
-              "source": "P4",
-              "why": "The page explains the sales process from lead generation to closing, the context in which leads are qualified.",
-              "evidence": "Explore the sales process, from lead generation to closing a sale.",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -2972,6 +2957,23 @@
         },
         {
           "title": "Gather intelligence on sales deals by using the Sales Research Agent",
+          "foundations": [
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/sales/sales-research-agent-business-function-builder"
+              },
+              "title": "Business function overview (preview)",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains Business Function Builder, a building block of the Sales Research Agent that this group configures.",
+              "evidence": "Learn what Business Function Builder is and how it helps you create business functions for Sales Research Agent",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            }
+          ],
           "tasks": [
             {
               "key": "develop-deals-by-using-intelligent-opportunity-research/gather-intelligence-on-sales-deals-by-using-the-sales-resear/evaluate-use-cases-for-the-sales-research-agent",
@@ -3206,21 +3208,6 @@
               "source": "P3",
               "why": "Dataverse tables, columns and relationships, the data model that the mobile app and the channels are configured on.",
               "evidence": "Describe tables, columns, and relationships in Dataverse",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-power-platform-extend"
-              },
-              "title": "Introduction to extending Power Platform",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Concepts of when to configure and when to code in Power Platform and Dataverse, the choice behind the mobile app and channel settings.",
-              "evidence": "Determine when to configure or when to code",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -3516,6 +3503,23 @@
         },
         {
           "title": "Expand the sales footprint by using Microsoft Power Platform",
+          "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-power-platform-extend"
+              },
+              "title": "Introduction to extending Power Platform",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains when to configure and when to write code in Power Platform, the choice behind the flows, apps and reports of this group.",
+              "evidence": "Determine when to configure or when to code",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            }
+          ],
           "tasks": [
             {
               "key": "extend-and-enhance-sales/expand-the-sales-footprint-by-using-microsoft-power-platform/create-power-automate-flows",

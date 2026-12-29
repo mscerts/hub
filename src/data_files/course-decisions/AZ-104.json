@@ -4360,6 +4360,88 @@
       "by": "maintainer",
       "at": "2026-12-29",
       "pinned": true
+    },
+    {
+      "task": "implement-and-manage-storage/configure-azure-files-and-azure-blob-storage/@foundations",
+      "target": "/training/modules/configure-azure-files-file-sync",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Azure Files, which this group configures.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "implement-and-manage-virtual-networking/configure-name-resolution-and-load-balancing/@foundations",
+      "target": "/training/modules/host-domain-azure-dns",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how Azure DNS hosts a domain, the base of name resolution.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "implement-and-manage-virtual-networking/configure-and-manage-virtual-networks-in-azure/@foundations",
+      "target": "/training/modules/introduction-to-azure-virtual-networks",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces virtual networks, which this group configures.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "implement-and-manage-virtual-networking/configure-name-resolution-and-load-balancing/@foundations",
+      "target": "/training/modules/intro-to-azure-dns",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Azure DNS, which this group configures.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "monitor-and-maintain-azure-resources/monitor-resources-in-azure/@foundations",
+      "target": "/training/modules/intro-to-azure-network-watcher",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Azure Network Watcher, with which this group monitors networks.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "implement-and-manage-virtual-networking/configure-and-manage-virtual-networks-in-azure/@foundations",
+      "target": "/azure/networking/foundations/network-foundations-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the network services that everything else builds on, before this group configures virtual networks.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Azure network foundation services explained"
+    },
+    {
+      "task": "implement-and-manage-virtual-networking/configure-and-manage-virtual-networks-in-azure/@foundations",
+      "target": "/azure/virtual-network/network-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how virtual machines use a virtual network, before this group configures virtual networks.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Virtual networks and virtual machines in Azure"
+    },
+    {
+      "task": "implement-and-manage-storage/configure-access-to-storage/@foundations",
+      "target": "/training/modules/configure-network-security-azure-storage",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains firewalls and network rules of storage accounts, the first skill of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
   "excludedFamilies": []

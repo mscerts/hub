@@ -12,6 +12,7 @@ import {
   foundationKey,
   groupKeyOf,
   isFoundationKey,
+  introducesSubject,
   orderFoundations,
   taskIndexOf,
 } from "../../scripts/lib/course-foundations.mjs";
@@ -735,6 +736,40 @@ test("the fundamentals come in the order a learner meets them: the general conce
     "the input is not changed",
   );
   assert.deepEqual(orderFoundations([], GROUP_TASKS, GROUP_TITLE), []);
+});
+
+test("the page that introduces the subject itself opens the fundamentals", () => {
+  const intro = (title, group, exam) =>
+    introducesSubject(pickOf(title), group, exam);
+  const fabric =
+    "Implementing Data Engineering Solutions Using Microsoft Fabric";
+  const spark = "Configure Microsoft Fabric workspace settings";
+  // the product of the group or of the exam, whatever words introduce it
+  assert.ok(intro("What is Microsoft Fabric", spark));
+  assert.ok(intro("Explore Microsoft Fabric", "Orchestrate processes", fabric));
+  assert.ok(intro("What is Azure Backup?", "Implement Azure Backup"));
+  // anything it names besides makes it a page about that
+  assert.ok(!intro("Microsoft Fabric terminology", spark, fabric));
+  assert.ok(!intro("What is Microsoft Fabric", "Orchestrate processes"));
+  assert.ok(!intro("Overview", spark, fabric), "a title that names nothing");
+  const picks = [
+    pickOf("Use Apache Spark in Microsoft Fabric"),
+    pickOf("Microsoft Fabric terminology"),
+    pickOf("What is Microsoft Fabric"),
+  ];
+  assert.deepEqual(
+    orderFoundations(
+      picks,
+      ["Configure Spark workspace settings"],
+      spark,
+      fabric,
+    ).map((p) => p.title),
+    [
+      "What is Microsoft Fabric",
+      "Microsoft Fabric terminology",
+      "Use Apache Spark in Microsoft Fabric",
+    ],
+  );
 });
 
 test("a built group lists its fundamentals general first and then in the order of its tasks", () => {

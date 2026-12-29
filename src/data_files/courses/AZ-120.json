@@ -493,23 +493,6 @@
       "groups": [
         {
           "title": "Identify requirements for target infrastructure",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/sap/workloads/disaster-recovery-overview-guide"
-              },
-              "title": "Disaster Recovery overview and infrastructure guidelines for SAP workload",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what disaster recovery planning means for an SAP workload, the concept the group assumes.",
-              "evidence": "Disaster Recovery planning and consideration for SAP workload",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "migrate-sap-workloads-to-azure/identify-requirements-for-target-infrastructure/estimate-target-sizing-for-sap-workloads",
@@ -2139,24 +2122,6 @@
         },
         {
           "title": "Design and implement integration with SAP RISE",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/storage/files/storage-files-planning"
-              },
-              "title": "Plan an Azure Files deployment",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/explore-azure-storage",
-              "why": "Teaches the choices behind an Azure Files deployment: management model, protocol, identity and networking.",
-              "evidence": "Plan your Azure Files deployment by choosing a management model",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "migrate-sap-workloads-to-azure/design-and-implement-integration-with-sap-rise/design-networking-for-sap-rise",
@@ -2358,17 +2323,18 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-monitoring-requirements-of-azure-for-sap-workloads"
+                "kind": "docs",
+                "path": "/azure/virtual-machines/sizes/overview"
               },
-              "title": "Explore monitoring requirements of Azure for SAP workloads",
+              "title": "Virtual machine sizes overview - Azure Virtual Machines",
               "class": "foundation",
-              "source": "P1",
-              "why": "Teaches the monitoring concepts for SAP on Azure VMs, which the VM extension for SAP task relies on; the fit is uncertain.",
-              "evidence": "Explore the monitoring requirements of Azure for SAP workloads",
+              "source": "P2",
+              "via": "/training/modules/explore-azure-compute",
+              "why": "Overview of the sizes of virtual machines, from which this group chooses.",
+              "evidence": "Lists the different instance sizes available for virtual machines in Azure.",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
+                "at": "2026-12-29"
               }
             },
             {
@@ -4999,17 +4965,17 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/virtual-machines/sizes/overview"
+                "path": "/azure/storage/files/storage-files-planning"
               },
-              "title": "Virtual machine sizes overview - Azure Virtual Machines",
+              "title": "Plan an Azure Files deployment",
               "class": "foundation",
               "source": "P2",
-              "via": "/training/modules/explore-azure-compute",
-              "why": "Explains the VM sizes that set the disk count and Write Accelerator support the storage tasks depend on.",
-              "evidence": "Lists the different instance sizes available for virtual machines in Azure.",
+              "via": "/training/modules/explore-azure-storage",
+              "why": "Explains what to plan for an Azure Files deployment, one of the storage options of this group.",
+              "evidence": "Plan your Azure Files deployment by choosing a management model",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -8638,6 +8604,21 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/azure/load-balancer/components"
+              },
+              "title": "Azure Load Balancer Components Overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the parts of a load balancer, which every highly available SAP system on Azure needs.",
+              "evidence": "Understand Azure Load Balancer's key components and configurations",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/azure/azure-sql/virtual-machines/windows/availability-group-overview"
               },
               "title": "Overview of SQL Server Always on Availability Groups - SQL Server on Azure VMs",
@@ -9507,6 +9488,21 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/sap/workloads/disaster-recovery-overview-guide"
+              },
+              "title": "Disaster Recovery overview and infrastructure guidelines for SAP workload",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what disaster recovery means for an SAP workload, the subject of this group.",
+              "evidence": "Disaster Recovery planning and consideration for SAP workload",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -11518,32 +11514,17 @@
           "foundations": [
             {
               "target": {
-                "kind": "docs",
-                "path": "/azure/load-balancer/components"
+                "kind": "module",
+                "path": "/training/modules/explore-monitoring-requirements-of-azure-for-sap-workloads"
               },
-              "title": "Azure Load Balancer Components Overview",
+              "title": "Explore monitoring requirements of Azure for SAP workloads",
               "class": "foundation",
-              "source": "P4",
-              "why": "Teaches the key components of Azure Load Balancer, networking concepts behind the networking and availability tasks.",
-              "evidence": "Understand Azure Load Balancer's key components and configurations",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/storage/blobs/versioning-overview"
-              },
-              "title": "Blob Versioning in Azure Storage - Azure Storage",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains blob versioning as a storage data-protection concept, background for storage monitoring.",
-              "evidence": "Blob storage versioning automatically maintains previous versions of an object",
+              "source": "P1",
+              "why": "Explains what has to be monitored in an SAP landscape, the subject of this group.",
+              "evidence": "Explore the monitoring requirements of Azure for SAP workloads",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
+                "at": "2026-12-29"
               }
             },
             {
@@ -21478,6 +21459,12 @@
       "path": "/azure/sap/workloads/businessobjects-deployment-guide",
       "reason": "SAP BusinessObjects BI platform deployment, a different SAP product from this group.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/@foundations",
+      "path": "/azure/storage/blobs/versioning-overview",
+      "reason": "About versions of blobs in a storage account. The skills of the group are the monitoring and the backup of SAP systems.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/@foundations",

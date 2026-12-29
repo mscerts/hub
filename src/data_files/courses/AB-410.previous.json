@@ -412,13 +412,13 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/get-started-with-model-driven-apps-in-powerapps"
+                "path": "/training/modules/get-started-ai-fundamentals"
               },
-              "title": "Get started with model-driven apps in Power Apps",
+              "title": "Introduction to AI concepts",
               "class": "foundation",
-              "source": "P1",
-              "why": "Introduces model-driven apps and their components.",
-              "evidence": "Components of model-driven apps",
+              "source": "P3",
+              "why": "Introduces AI workloads and concepts the group assumes.",
+              "evidence": "Introduction to AI concepts",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -449,36 +449,6 @@
               "source": "P3",
               "why": "Describes the Power Platform products and their business value.",
               "evidence": "Describe the business value of Microsoft Power Platform",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-microsoft-dataverse"
-              },
-              "title": "Describe Microsoft Dataverse",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains Dataverse tables, columns and relationships, the data concepts behind the group.",
-              "evidence": "Describe Microsoft Dataverse",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/get-started-ai-fundamentals"
-              },
-              "title": "Introduction to AI concepts",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces AI workloads and concepts the group assumes.",
-              "evidence": "Introduction to AI concepts",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -622,21 +592,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/power-automate-architecture"
-              },
-              "title": "Explore Power Automate architecture",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the parts of Power Automate architecture.",
-              "evidence": "Explore Power Automate architecture",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/security-governance-intro"
               },
               "title": "Introduction to Microsoft Power Platform security and governance",
@@ -719,21 +674,6 @@
               "source": "P3",
               "why": "Explains Power Platform environments and governance as background to design choices.",
               "evidence": "Describe Power Platform environments",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/fundamentals-machine-learning"
-              },
-              "title": "Introduction to machine learning concepts",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains machine learning model types, the concepts behind AI-enabled tools.",
-              "evidence": "Introduction to machine learning concepts",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -953,6 +893,21 @@
         {
           "title": "Build data models",
           "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-microsoft-dataverse"
+              },
+              "title": "Describe Microsoft Dataverse",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Describes what Microsoft Dataverse is, the base of the data models in this group.",
+              "evidence": "Describe Microsoft Dataverse",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
             {
               "target": {
                 "kind": "docs",
@@ -1560,32 +1515,17 @@
           "foundations": [
             {
               "target": {
-                "kind": "docs",
-                "path": "/power-apps/maker"
-              },
-              "title": "Start building apps - Power Apps",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Overview of the kinds of apps that can be created in Power Apps, including model-driven apps, as a starting concept.",
-              "evidence": "Overview of creating apps in Power Apps",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
                 "kind": "module",
-                "path": "/training/modules/create-prompts-for-generative-ai-training-tools"
+                "path": "/training/modules/get-started-with-model-driven-apps-in-powerapps"
               },
-              "title": "Create effective prompts for generative AI training tools",
+              "title": "Get started with model-driven apps in Power Apps",
               "class": "foundation",
               "source": "P1",
-              "why": "Teaches prompt engineering concepts behind generating pages from natural language; the examples are generic and not specific to apps.",
-              "evidence": "What is prompt engineering?",
+              "why": "Introduces model-driven apps, which this group creates.",
+              "evidence": "Components of model-driven apps",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-05"
+                "at": "2026-12-29"
               }
             }
           ],
@@ -2153,6 +2093,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/power-automate-architecture"
+              },
+              "title": "Explore Power Automate architecture",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how Power Automate works, the base of the cloud flows in this group.",
+              "evidence": "Explore Power Automate architecture",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/http-connectors"
               },
               "title": "Overview of HTTP connectors in Power Automate",
@@ -2354,6 +2309,38 @@
         },
         {
           "title": "Create prompts and models in AI Hub",
+          "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/create-prompts-for-generative-ai-training-tools"
+              },
+              "title": "Create effective prompts for generative AI training tools",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Teaches how to write effective prompts, the base of the prompts that this group builds.",
+              "evidence": "What is prompt engineering?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/fundamentals-machine-learning"
+              },
+              "title": "Introduction to machine learning concepts",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the kinds of machine learning models, the base of the AI models in AI Hub.",
+              "evidence": "Introduction to machine learning concepts",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            }
+          ],
           "tasks": [
             {
               "key": "build-business-application-logic-and-automation/create-prompts-and-models-in-ai-hub/build-prompts-from-templates-or-from-blank",
@@ -5584,6 +5571,12 @@
       "path": "/power-apps/maker/canvas-apps/add-screen-context-variables",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "create-intelligent-applications/create-model-driven-apps/@foundations",
+      "path": "/power-apps/maker",
+      "reason": "The home page of the Power Apps documentation for makers, a list of links.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "create-intelligent-applications/create-model-driven-apps/@foundations",

@@ -112,36 +112,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/intro-to-git"
-              },
-              "title": "Introduction to Git",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Teaches version control and basic Git commands, the repository concepts that push and pull request events are built on.",
-              "evidence": "What is version control?",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-devops"
-              },
-              "title": "Introduction to DevOps",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Gives the DevOps and source control background (what source control is, how Git works locally) that automated workflows assume, at an introductory level.",
-              "evidence": "What is source control?",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/introduction-to-github"
               },
               "title": "Introduction to GitHub",
@@ -172,13 +142,28 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/github-introduction-administration"
+                "path": "/training/modules/intro-to-git"
               },
-              "title": "Introduction to GitHub administration",
+              "title": "Introduction to Git",
               "class": "foundation",
               "source": "P3",
-              "why": "Explains GitHub authentication, organizations and permissions, the concepts behind choosing the scope and permissions a workflow gets.",
-              "evidence": "How does GitHub organization and permissions work?",
+              "why": "Teaches version control and basic Git commands, the repository concepts that push and pull request events are built on.",
+              "evidence": "What is version control?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-to-devops"
+              },
+              "title": "Introduction to DevOps",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Gives the DevOps and source control background (what source control is, how Git works locally) that automated workflows assume, at an introductory level.",
+              "evidence": "What is source control?",
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
@@ -197,6 +182,21 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-17"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/github-introduction-administration"
+              },
+              "title": "Introduction to GitHub administration",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Explains GitHub authentication, organizations and permissions, the concepts behind choosing the scope and permissions a workflow gets.",
+              "evidence": "How does GitHub organization and permissions work?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-05"
               }
             }
           ],

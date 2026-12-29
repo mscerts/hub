@@ -363,21 +363,6 @@
             },
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-entra-id-2026"
-              },
-              "title": "Introduction to Microsoft Entra ID",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains Microsoft Entra tenants and tenant IDs, giving the directory tenant model behind Microsoft 365 domains, branding, and licensing.",
-              "evidence": "Microsoft Entra tenants and tenant IDs",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-18"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/microsoft-365/admin-center/admin-center-overview"
               },
@@ -386,21 +371,6 @@
               "source": "P4",
               "why": "Introduces the Microsoft 365 admin center layout, simplified view, and dashboard view used to configure tenant settings, domains, licenses, and health.",
               "evidence": "Microsoft 365 admin center - Overview",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-18"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/understand-azure-active-directory"
-              },
-              "title": "Understand Microsoft Entra ID",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Teaches what Microsoft Entra ID does as a cloud directory and compares Entra plan tiers behind group-based licensing in a Microsoft 365 tenant.",
-              "evidence": "Compare Microsoft Entra ID P1 and P2 plans",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-18"
@@ -1534,13 +1504,13 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/describe-identity-protection-governance-capabilities"
+                "path": "/training/modules/describe-identity-principles-concepts"
               },
-              "title": "Describe the identity protection and governance capabilities of Microsoft Entra",
+              "title": "Describe identity concepts",
               "class": "foundation",
               "source": "P3",
-              "why": "Introduces the foundational concepts of Microsoft Entra Privileged Identity Management and identity governance from SC-900.",
-              "evidence": "Describe the capabilities of Privileged Identity Management",
+              "why": "Teaches core identity concepts including directory services, identity providers, authentication, and authorization behind Microsoft Entra ID.",
+              "evidence": "Describe the concept of directory services and Active Directory",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-18"
@@ -1549,13 +1519,13 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/describe-identity-principles-concepts"
+                "path": "/training/modules/describe-identity-protection-governance-capabilities"
               },
-              "title": "Describe identity concepts",
+              "title": "Describe the identity protection and governance capabilities of Microsoft Entra",
               "class": "foundation",
               "source": "P3",
-              "why": "Teaches core identity concepts including directory services, identity providers, authentication, and authorization behind Microsoft Entra ID.",
-              "evidence": "Describe the concept of directory services and Active Directory",
+              "why": "Introduces the foundational concepts of Microsoft Entra Privileged Identity Management and identity governance from SC-900.",
+              "evidence": "Describe the capabilities of Privileged Identity Management",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-18"
@@ -1619,6 +1589,36 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-18"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/understand-azure-active-directory"
+              },
+              "title": "Understand Microsoft Entra ID",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Explains what Microsoft Entra ID is, in which this group manages identities.",
+              "evidence": "Compare Microsoft Entra ID P1 and P2 plans",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-to-entra-id-2026"
+              },
+              "title": "Introduction to Microsoft Entra ID",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces Microsoft Entra ID, in which this group manages identities.",
+              "evidence": "Microsoft Entra tenants and tenant IDs",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -4074,6 +4074,21 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/entra/identity/authentication/overview-authentication"
+              },
+              "title": "Microsoft Entra authentication overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Provides the primary conceptual overview of Microsoft Entra authentication, passwordless options, and authentication method security levels.",
+              "evidence": "Authentication is the process of verifying identity before granting access. Learn about the authentication methods available in Microsoft Entra ID.",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-18"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/entra/identity/authentication/concept-certificate-based-authentication"
               },
               "title": "Microsoft Entra CBA Overview",
@@ -4141,21 +4156,6 @@
               "source": "P4",
               "why": "Teaches the concept of authentication strength tiers and how Conditional Access distinguishes phishing-resistant, passwordless, and standard MFA methods.",
               "evidence": "Overview of Conditional Access Authentication Strengths",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-18"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/authentication/overview-authentication"
-              },
-              "title": "Microsoft Entra authentication overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Provides the primary conceptual overview of Microsoft Entra authentication, passwordless options, and authentication method security levels.",
-              "evidence": "Authentication is the process of verifying identity before granting access. Learn about the authentication methods available in Microsoft Entra ID.",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-18"

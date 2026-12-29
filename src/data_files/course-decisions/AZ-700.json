@@ -1127,6 +1127,79 @@
       "reason": "Only about zones of the public preview, unsupported since the end of 2019.",
       "by": "maintainer",
       "at": "2026-12-27"
+    },
+    {
+      "task": "design-implement-and-manage-connectivity-services/design-implement-and-manage-a-site-to-site-vpn-connection/@foundations",
+      "target": "/training/modules/intro-to-azure-vpn-gateway",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Azure VPN Gateway, with which this group connects sites.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-core-networking-infrastructure/monitor-networks/@foundations",
+      "target": "/training/modules/intro-to-azure-network-watcher",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Azure Network Watcher, with which this group monitors networks.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-azure-network-security-services/implement-and-manage-network-security-groups/@foundations",
+      "target": "/azure/virtual-network/network-security-groups-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains network security groups, which this group manages.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Azure network security groups overview"
+    },
+    {
+      "task": "design-and-implement-core-networking-infrastructure/design-and-implement-ip-addressing-for-azure-resources/@foundations",
+      "target": "/azure/virtual-network/virtual-networks-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what a virtual network is, the base of the IP addressing in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Azure Virtual Network?"
+    },
+    {
+      "task": "design-and-implement-azure-network-security-services/design-and-implement-azure-firewall-and-azure-firewall-manag/@foundations",
+      "target": "/training/modules/introduction-azure-firewall",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Azure Firewall, which this group designs.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-azure-network-security-services/design-and-implement-azure-firewall-and-azure-firewall-manag/@foundations",
+      "target": "/training/modules/intro-to-azure-firewall-manager",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Azure Firewall Manager, which this group uses.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-core-networking-infrastructure/monitor-networks/@foundations",
+      "target": "/azure/network-watcher/network-watcher-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of Azure Network Watcher, with which this group monitors networks.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Azure Network Watcher Overview"
     }
   ],
   "excludedFamilies": []

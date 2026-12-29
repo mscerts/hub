@@ -339,21 +339,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/introduction-agentic-devops-microsoft-tools-azure"
-              },
-              "title": "Introduction to agentic DevOps using Microsoft tools on Azure",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces autonomy boundaries and human control points for agentic work, a concept the group's autonomy-level task uses; written for DevOps.",
-              "evidence": "Set autonomy boundaries and human control points",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/introduction-entra-agent-id"
               },
               "title": "Introduction to Microsoft Entra Agent ID",
@@ -575,6 +560,22 @@
           "foundations": [
             {
               "target": {
+                "kind": "docs",
+                "path": "/azure/foundry/agents/overview"
+              },
+              "title": "What is Microsoft Foundry Agent Service? - Microsoft Foundry",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/aaai-design-agentic-loops-azure-ai-agent-service",
+              "why": "Explains what Microsoft Foundry Agent Service is, one of the components this group chooses from.",
+              "evidence": "agent types, tools, and runtime features",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/rag-fundamentals"
               },
@@ -613,21 +614,6 @@
               "source": "P4",
               "why": "Explains agent memory types, retention and controls in Foundry Agent Service, the concepts behind the state persistence task.",
               "evidence": "Learn about memory in Foundry Agent Service",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/foundry/guardrails/guardrails-overview"
-              },
-              "title": "Guardrails and controls overview in Microsoft Foundry - Microsoft Foundry",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces safety and security guardrails, intervention points and response actions for agents, a conceptual base for the group's controls.",
-              "evidence": "safety and security guardrails that can be applied to models and agents",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-09"
@@ -1085,24 +1071,6 @@
         },
         {
           "title": "Implement multi-agent orchestration",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/foundry/agents/overview"
-              },
-              "title": "What is Microsoft Foundry Agent Service? - Microsoft Foundry",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/aaai-design-agentic-loops-azure-ai-agent-service",
-              "why": "Introduces Microsoft Foundry Agent Service, its agent types, tools and runtime features, the platform concept behind the orchestration tasks.",
-              "evidence": "agent types, tools, and runtime features",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "develop-multi-agent-solutions-in-azure/implement-multi-agent-orchestration/implement-multi-agent-orchestration-patterns-including-hub-a",
@@ -1777,6 +1745,21 @@
                 "by": "auto",
                 "at": "2026-11-09"
               }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/foundry/guardrails/guardrails-overview"
+              },
+              "title": "Guardrails and controls overview in Microsoft Foundry - Microsoft Foundry",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Overview of guardrails and controls in Microsoft Foundry, which this group designs.",
+              "evidence": "safety and security guardrails that can be applied to models and agents",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
             }
           ],
           "tasks": [
@@ -1939,6 +1922,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-09"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-agentic-devops-microsoft-tools-azure"
+              },
+              "title": "Introduction to agentic DevOps using Microsoft tools on Azure",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces agentic DevOps with Microsoft's tools, the base of the releases in this group.",
+              "evidence": "Set autonomy boundaries and human control points",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],

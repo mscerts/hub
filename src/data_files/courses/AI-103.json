@@ -182,10 +182,6 @@
         "57cc8508aa63ad65ad0dfceacc14892a74cd495f"
       ],
       [
-        "/training/modules/apply-responsible-ai-principles",
-        "2985559c8521043b88a1ef94ce4faa73ef3eb16e"
-      ],
-      [
         "/training/modules/automated-evaluation-genaiops",
         "d2623a2edf5825af78673e7f3fc2c1a3b424ba26"
       ],
@@ -301,13 +297,13 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/use-generative-ai-tools"
+                "path": "/training/modules/fundamentals-generative-ai"
               },
-              "title": "Develop generative AI apps that use tools",
+              "title": "Introduction to generative AI and agents",
               "class": "foundation",
-              "source": "P1",
-              "why": "Explains what tools are for generative apps and the main built-in tool types.",
-              "evidence": "What are tools?",
+              "source": "P3",
+              "why": "Teaches LLMs, prompts and AI agents, the base concepts for the group.",
+              "evidence": "Introduction to generative AI and agents",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -316,13 +312,13 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/fundamentals-generative-ai"
+                "path": "/training/modules/use-generative-ai-tools"
               },
-              "title": "Introduction to generative AI and agents",
+              "title": "Develop generative AI apps that use tools",
               "class": "foundation",
-              "source": "P3",
-              "why": "Teaches LLMs, prompts and AI agents, the base concepts for the group.",
-              "evidence": "Introduction to generative AI and agents",
+              "source": "P1",
+              "why": "Explains what tools are for generative apps and the main built-in tool types.",
+              "evidence": "What are tools?",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -371,6 +367,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/foundry/what-is-foundry"
+              },
+              "title": "What is Microsoft Foundry?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Microsoft Foundry is, the main product of the exam.",
+              "evidence": "Microsoft Foundry is a trusted platform that empowers developers to build AI agents, models, and apps",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -581,21 +592,6 @@
               "evidence": "Learn about the model router feature in Azure OpenAI in Microsoft Foundry Models",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/foundry/what-is-foundry"
-              },
-              "title": "What is Microsoft Foundry?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what Microsoft Foundry is and what it builds, the platform concept for the group.",
-              "evidence": "Microsoft Foundry is a trusted platform that empowers developers to build AI agents, models, and apps",
-              "decision": {
-                "by": "auto",
                 "at": "2026-11-04"
               }
             }
@@ -982,21 +978,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/apply-responsible-ai-principles"
-              },
-              "title": "Apply responsible AI principles in learning environments",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches the responsible AI principles of fairness, reliability and safety, privacy, inclusiveness, transparency and accountability.",
-              "evidence": "Consider the fairness principle",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/introduction-to-microsofts-responsible-ai-approach"
               },
               "title": "Introduction to Microsoft's Responsible AI Approach",
@@ -1037,6 +1018,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/foundry/guardrails/guardrails-overview"
+              },
+              "title": "Guardrails and controls overview in Microsoft Foundry - Microsoft Foundry",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Overview of guardrails and controls in Microsoft Foundry, which this group sets up.",
+              "evidence": "Learn about safety and security guardrails that can be applied to models and agents in Microsoft Foundry",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -1198,83 +1194,6 @@
       "groups": [
         {
           "title": "Build generative applications by using Foundry",
-          "foundations": [
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-computer-vision"
-              },
-              "title": "Introduction to computer vision concepts",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains vision transformers and multimodal models, the model concepts behind deploying multimodal models in applications.",
-              "evidence": "Vision transformers and multimodal models",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-language"
-              },
-              "title": "Introduction to natural language processing concepts",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains tokenization and semantic language models, the language model concepts behind LLM-based applications.",
-              "evidence": "Semantic language models",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/foundry/agents/concepts/what-is-foundry-iq"
-              },
-              "title": "What is Foundry IQ?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains Foundry IQ as a managed knowledge layer that turns enterprise data into knowledge bases for agents, the retrieval concept behind grounded apps.",
-              "evidence": "Learn about Foundry IQ, a managed knowledge layer that turns enterprise data into reusable, permission-aware knowledge bases for AI agents.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/foundry/agents/overview"
-              },
-              "title": "What is Microsoft Foundry Agent Service? - Microsoft Foundry",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what Foundry Agent Service is, its agent types, tools and runtime features, the base architecture for building agents.",
-              "evidence": "Learn about Microsoft Foundry Agent Service capabilities, agent types, tools, and runtime features for building AI agents.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/foundry/guardrails/guardrails-overview"
-              },
-              "title": "Guardrails and controls overview in Microsoft Foundry - Microsoft Foundry",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces the safety and security guardrails that apply to models and agents in Foundry, the concepts behind evaluating and securing generative apps.",
-              "evidence": "Learn about safety and security guardrails that can be applied to models and agents in Microsoft Foundry",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "implement-generative-ai-and-agentic-solutions/build-generative-applications-by-using-foundry/deploy-and-consume-llms-small-models-code-models-and-multimo",
@@ -1555,6 +1474,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/introduction-develop-ai-agents"
+              },
+              "title": "Introduction to developing AI agents",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Explains the components of an AI agent and its use cases, the base concepts for building agents.",
+              "evidence": "AI agent components",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/build-agent-with-custom-tools"
               },
               "title": "Integrate custom tools into your agent",
@@ -1580,21 +1514,6 @@
               "evidence": "Agent identity concepts in Microsoft Foundry",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-develop-ai-agents"
-              },
-              "title": "Introduction to developing AI agents",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains the components of an AI agent and its use cases, the base concepts for building agents.",
-              "evidence": "AI agent components",
-              "decision": {
-                "by": "auto",
                 "at": "2026-11-04"
               }
             },
@@ -1641,6 +1560,21 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/foundry/agents/overview"
+              },
+              "title": "What is Microsoft Foundry Agent Service? - Microsoft Foundry",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Microsoft Foundry Agent Service is, with which this group builds agents.",
+              "evidence": "Learn about Microsoft Foundry Agent Service capabilities, agent types, tools, and runtime features for building AI agents.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -2090,16 +2024,16 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/introduction-information-extraction"
+                "path": "/training/modules/introduction-computer-vision"
               },
-              "title": "Introduction to AI-powered information extraction concepts",
+              "title": "Introduction to computer vision concepts",
               "class": "foundation",
               "source": "P3",
-              "why": "Teaches optical character recognition and field extraction from images, a visual concept used in this group.",
-              "evidence": "Optical character recognition (OCR)",
+              "why": "Introduces computer vision, the base of the image and video understanding in this group.",
+              "evidence": "Vision transformers and multimodal models",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
+                "at": "2026-12-29"
               }
             },
             {
@@ -2305,21 +2239,6 @@
                 "by": "auto",
                 "at": "2026-11-04"
               }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/ai-services/computer-vision/concept-ocr"
-              },
-              "title": "OCR for images - Azure Vision in Foundry Tools",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains extracting text from images, the concept behind text embedded in images that can carry prompt injection.",
-              "evidence": "Extract text from in-the-wild and non-document images",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
             }
           ],
           "tasks": [
@@ -2381,6 +2300,21 @@
         {
           "title": "Apply language model text analysis",
           "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-language"
+              },
+              "title": "Introduction to natural language processing concepts",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces natural language processing, the base of the text analysis in this group.",
+              "evidence": "Semantic language models",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
             {
               "target": {
                 "kind": "docs",
@@ -2671,6 +2605,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-ai-speech"
+              },
+              "title": "Introduction to AI speech concepts",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces AI speech concepts such as speech recognition and speech synthesis, the base of the group.",
+              "evidence": "Speech recognition",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/azure/ai-services/speech-service/overview"
               },
@@ -2680,21 +2629,6 @@
               "via": "/training/modules/develop-speech-agent-speech-mcp",
               "why": "Gives the overview of Azure Speech services for speech to text, text to speech and speech translation, the concept base of the group.",
               "evidence": "Learn how Azure Speech provides speech to text, text to speech, and speech translation",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-ai-speech"
-              },
-              "title": "Introduction to AI speech concepts",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces AI speech concepts such as speech recognition and speech synthesis, the base of the group.",
-              "evidence": "Speech recognition",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -2758,6 +2692,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/ai-services/content-understanding/audio/overview"
+              },
+              "title": "Azure Content Understanding in Foundry Tools audio overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces audio in Azure Content Understanding, for the reasoning from audio input in this group.",
+              "evidence": "Learn about Azure Content Understanding in Foundry Tools audio solutions",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -2997,6 +2946,23 @@
       "groups": [
         {
           "title": "Build retrieval and grounding pipelines",
+          "foundations": [
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/foundry/agents/concepts/what-is-foundry-iq"
+              },
+              "title": "What is Foundry IQ?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Foundry IQ is, the knowledge layer that grounds agents in this group.",
+              "evidence": "Learn about Foundry IQ, a managed knowledge layer that turns enterprise data into reusable, permission-aware knowledge bases for AI agents.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            }
+          ],
           "tasks": [
             {
               "key": "implement-information-extraction-solutions/build-retrieval-and-grounding-pipelines/ingest-and-index-content-such-as-documents-images-audio-and",
@@ -3333,17 +3299,17 @@
           "foundations": [
             {
               "target": {
-                "kind": "docs",
-                "path": "/azure/ai-services/content-understanding/audio/overview"
+                "kind": "module",
+                "path": "/training/modules/introduction-information-extraction"
               },
-              "title": "Azure Content Understanding in Foundry Tools audio overview",
+              "title": "Introduction to AI-powered information extraction concepts",
               "class": "foundation",
-              "source": "P4",
-              "why": "Introduces Content Understanding audio solutions, a multimodal sibling of the document analysis this group teaches; the fit is partial.",
-              "evidence": "Learn about Azure Content Understanding in Foundry Tools audio solutions",
+              "source": "P3",
+              "why": "Introduces information extraction from images and documents, the subject of this group.",
+              "evidence": "Optical character recognition (OCR)",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
+                "at": "2026-12-29"
               }
             },
             {
@@ -3374,6 +3340,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/ai-services/computer-vision/concept-ocr"
+              },
+              "title": "OCR for images - Azure Vision in Foundry Tools",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how text is read from images, the first step of extracting content from documents.",
+              "evidence": "Extract text from in-the-wild and non-document images",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -4228,6 +4209,12 @@
       "path": "/training/modules/design-ai-agents-business-solutions",
       "reason": "Written for business solution designers using Copilot Studio and Dynamics 365, a different role and product area.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "plan-and-manage-an-azure-ai-solution/implement-responsible-ai-across-generative-ai-and-agentic-sy/@foundations",
+      "path": "/training/modules/apply-responsible-ai-principles",
+      "reason": "A module for schools about responsible AI in classrooms, not for developers.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "plan-and-manage-an-azure-ai-solution/implement-responsible-ai-across-generative-ai-and-agentic-sy/@foundations",

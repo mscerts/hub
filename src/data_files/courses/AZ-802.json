@@ -579,6 +579,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/introduction-to-ad-ds"
+              },
+              "title": "Introduction to AD DS",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Teaches what AD DS is, with its users, groups, forests, domains and OUs, the base concept for the group.",
+              "evidence": "Define AD DS forests and domains",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/describe-windows-server-administration-tools"
               },
               "title": "Describe Windows Server administration tools",
@@ -589,6 +604,22 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
+              },
+              "title": "Active Directory Domain Services overview",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/deploy-manage-active-directory-domain-services-domain-controllers",
+              "why": "Overview of Active Directory Domain Services, the subject of the first skill group.",
+              "evidence": "Active Directory Domain Services overview",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -616,21 +647,6 @@
               "source": "P3",
               "why": "Teaches how Microsoft Entra ID compares with Active Directory Domain Services, a concept the group depends on.",
               "evidence": "Compare Microsoft Entra ID and Active Directory Domain Services",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-ad-ds"
-              },
-              "title": "Introduction to AD DS",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches what AD DS is, with its users, groups, forests, domains and OUs, the base concept for the group.",
-              "evidence": "Define AD DS forests and domains",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -728,17 +744,17 @@
             },
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-to-azure-virtual-machines"
+                "kind": "docs",
+                "path": "/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/active-directory-domain-services-overview"
               },
-              "title": "Introduction to Azure virtual machines",
+              "title": "Overview of Active Directory Domain Services",
               "class": "foundation",
-              "source": "P3",
-              "why": "Introduces Azure virtual machines, the platform for the group's Azure domain controller task.",
-              "evidence": "Describe the options available to create and manage an Azure Virtual Machine",
+              "source": "P4",
+              "why": "Explains the main parts of Active Directory Domain Services, the subject of the first skill group.",
+              "evidence": "Learn about how Active Directory Domain Services, provides the methods for storing directory data",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-05"
+                "at": "2026-12-29"
               }
             },
             {
@@ -2674,16 +2690,16 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/active-directory-domain-services-overview"
+                "path": "/windows-server/identity/ad-ds/manage/understand-security-principals"
               },
-              "title": "Overview of Active Directory Domain Services",
+              "title": "Security Principals",
               "class": "foundation",
               "source": "P4",
-              "why": "Explains that AD DS stores directory data and makes it available to network users and administrators, the base for principals.",
-              "evidence": "Learn about how Active Directory Domain Services, provides the methods for storing directory data",
+              "why": "Explains what security principals are, which this group creates and manages.",
+              "evidence": "security principals for Windows Server accounts and security groups",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -3147,6 +3163,21 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview"
+              },
+              "title": "Group Policy overview for Windows Server",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Group Policy is, which this group implements.",
+              "evidence": "Learn about what Group Policy does and how it works with Active Directory Domain Services",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"
               },
               "title": "Group Policy processing for Windows",
@@ -3199,21 +3230,6 @@
               "source": "P4",
               "why": "Explains what Group Policy settings do in the Windows authentication process.",
               "evidence": "Learn about the use and impact of Group Policy settings in the authentication process.",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/windows-server/identity/ad-ds/manage/understand-security-principals"
-              },
-              "title": "Security Principals",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains security principals (accounts and groups) and how they work in Active Directory, the objects that Group Policy objects are filtered and applied to.",
-              "evidence": "security principals for Windows Server accounts and security groups",
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
@@ -3981,6 +3997,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/manage-single-multiple-computers-use-windows-powershell-remoting"
+              },
+              "title": "Manage single and multiple computers by using Windows PowerShell remoting",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Teaches remote management with Windows PowerShell, which this group configures.",
+              "evidence": "Compare remoting with remote connectivity",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/understand-command-syntax-windows-powershell"
               },
               "title": "Understand the command syntax in Windows PowerShell",
@@ -4036,6 +4067,21 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/windows-server/manage/windows-admin-center/overview"
+              },
+              "title": "Windows Admin Center overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Windows Admin Center is, with which this group manages servers remotely.",
+              "evidence": "Learn how to manage Windows Server using Windows Admin Center",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -8368,6 +8414,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/intro-to-azure-virtual-machines"
+              },
+              "title": "Introduction to Azure virtual machines",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces virtual machines in Azure, which this group manages.",
+              "evidence": "Describe the options available to create and manage an Azure Virtual Machine",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/plan-deploy-windows-server-iaas-virtual-machines"
               },
               "title": "Plan and deploy Windows Server IaaS Virtual Machines",
@@ -10301,6 +10362,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "docs",
+                "path": "/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics"
+              },
+              "title": "DHCP (Dynamic Host Configuration Protocol) Basics",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how DHCP hands out addresses, the base of the address management in this group.",
+              "evidence": "DHCP (Dynamic Host Configuration Protocol) Basics",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/intro-to-azure-network-watcher"
               },
@@ -10616,13 +10692,13 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/explore-provision-deploy-non-relational-data-services-azure"
+                "path": "/training/modules/manage-windows-server-file-servers"
               },
-              "title": "Explore Azure Storage for nonrelational data",
+              "title": "Manage Windows Server file servers",
               "class": "foundation",
-              "source": "P3",
-              "why": "Introduces Azure Files alongside other storage services, giving the base concept of the service.",
-              "evidence": "Explore Azure Files",
+              "source": "P1",
+              "why": "Teaches the Windows Server file system and SMB concepts that file shares and sync build on.",
+              "evidence": "Define the Windows Server file system",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -10631,13 +10707,13 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/manage-windows-server-file-servers"
+                "path": "/training/modules/explore-provision-deploy-non-relational-data-services-azure"
               },
-              "title": "Manage Windows Server file servers",
+              "title": "Explore Azure Storage for nonrelational data",
               "class": "foundation",
-              "source": "P1",
-              "why": "Teaches the Windows Server file system and SMB concepts that file shares and sync build on.",
-              "evidence": "Define the Windows Server file system",
+              "source": "P3",
+              "why": "Introduces Azure Files alongside other storage services, giving the base concept of the service.",
+              "evidence": "Explore Azure Files",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -11187,6 +11263,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/windows-server/storage/nfs/nfs-overview"
+              },
+              "title": "Network File System (NFS) Overview in Windows Server",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Overview of the Network File System, one of the ways to share files in this group.",
+              "evidence": "Learn about Network File System (NFS) in Windows Server, supported versions, and how it enables file sharing across platforms",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -15233,21 +15324,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "docs",
-                "path": "/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview"
-              },
-              "title": "Group Policy overview for Windows Server",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what Group Policy does and how it works with AD DS, the mechanism behind the group's settings.",
-              "evidence": "Learn about what Group Policy does and how it works with Active Directory Domain Services",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
                 "kind": "module",
                 "path": "/training/modules/explore-authentication-capabilities"
               },
@@ -15766,17 +15842,17 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/azure-monitor"
+                "path": "/azure/azure-monitor/fundamentals/overview"
               },
-              "title": "Azure Monitor documentation - Azure Monitor",
+              "title": "Azure Monitor overview",
               "class": "foundation",
               "source": "P2",
-              "via": "/training/modules/monitor-azure-vm-using-diagnostic-data",
-              "why": "Introduces Azure Monitor and the telemetry tools it provides, the concept base for the Azure monitoring tasks.",
-              "evidence": "provides sophisticated tools for collecting and analyzing telemetry",
+              "via": "/training/modules/monitor-windows-server-iaas-virtual-machines-hybrid-instances",
+              "why": "Explains what Azure Monitor is, with which this group monitors servers.",
+              "evidence": "Azure Monitor is Microsoft's unified observability service for collecting, analyzing, and acting on telemetry from cloud and hybrid environments.",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -18121,36 +18197,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/windows-server/manage/windows-admin-center/overview"
-              },
-              "title": "Windows Admin Center overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains Windows Admin Center, the management tool used to monitor and troubleshoot servers.",
-              "evidence": "Learn how to manage Windows Server using Windows Admin Center",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/manage-single-multiple-computers-use-windows-powershell-remoting"
-              },
-              "title": "Manage single and multiple computers by using Windows PowerShell remoting",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Explains PowerShell remoting and how it differs from remote connectivity, a concept the connectivity task assumes.",
-              "evidence": "Compare remoting with remote connectivity",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/windows-server/networking/ncsi/ncsi-overview"
               },
               "title": "Network Connectivity Status Indicator overview for Windows",
@@ -18160,21 +18206,6 @@
               "evidence": "The Network Connectivity Status Indicator (NCSI) helps to detect network connectivity and troubleshoot via network probing and passive polling",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics"
-              },
-              "title": "DHCP (Dynamic Host Configuration Protocol) Basics",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the basics of DHCP, the network configuration service behind connectivity and name resolution issues.",
-              "evidence": "DHCP (Dynamic Host Configuration Protocol) Basics",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-05"
               }
             },
@@ -18236,21 +18267,6 @@
               "evidence": "Azure Storage protects your data by encrypting it at rest before persisting it to Storage clusters",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/windows-server/storage/nfs/nfs-overview"
-              },
-              "title": "Network File System (NFS) Overview in Windows Server",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the NFS file-sharing protocol in Windows Server, a storage concept behind the storage troubleshooting task.",
-              "evidence": "Learn about Network File System (NFS) in Windows Server, supported versions, and how it enables file sharing across platforms",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-05"
               }
             }
@@ -22226,24 +22242,6 @@
         },
         {
           "title": "Troubleshoot Active Directory",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
-              },
-              "title": "Active Directory Domain Services overview",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/deploy-manage-active-directory-domain-services-domain-controllers",
-              "why": "Explains what Active Directory Domain Services is and what it does, the base concept for all the group's tasks.",
-              "evidence": "Active Directory Domain Services overview",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-active-directory/restore-objects-from-ad-recycle-bin",
@@ -32842,6 +32840,12 @@
       "path": "/windows-server/administration/windows-server-update-services/deploy/1-install-the-wsus-server-role",
       "reason": "Installing the WSUS server role is an on-premises update product, not Azure Update Manager.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "monitor-and-troubleshoot-windows-server-environments/monitor-by-using-windows-server-tools-and-azure-services/@foundations",
+      "path": "/azure/azure-monitor",
+      "reason": "The home page of the Azure Monitor documentation, a list of links. The overview of Azure Monitor takes its place.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "monitor-and-troubleshoot-windows-server-environments/monitor-by-using-windows-server-tools-and-azure-services/@foundations",

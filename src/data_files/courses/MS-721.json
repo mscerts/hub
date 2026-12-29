@@ -214,21 +214,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/plan-teams-phone-system"
-              },
-              "title": "Plan for Microsoft Teams Phone",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Teaches Teams Phone concepts, PSTN connectivity and licensing behind the audio conferencing tasks.",
-              "evidence": "Plan for Teams Phone PSTN connectivity",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/explore-teams"
               },
               "title": "Explore Microsoft Teams",
@@ -468,6 +453,23 @@
         },
         {
           "title": "Plan and design Teams Phone and PSTN connectivity",
+          "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/plan-teams-phone-system"
+              },
+              "title": "Plan for Microsoft Teams Phone",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces the planning of Teams Phone, the subject of this group.",
+              "evidence": "Plan for Teams Phone PSTN connectivity",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            }
+          ],
           "tasks": [
             {
               "key": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-phone-and-pstn-connectivity/identify-licensing-requirements-to-enable-teams-phone-for-us",
@@ -3488,36 +3490,6 @@
               "source": "P4",
               "why": "Teaches what a Microsoft Entra hybrid joined device is and how Active Directory and Entra ID connect for devices.",
               "evidence": "What is a Microsoft Entra hybrid joined device?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/devices/concept-primary-refresh-token"
-              },
-              "title": "Understanding Primary Refresh Token (PRT) in Microsoft Entra ID",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches the Primary Refresh Token and its role in device sign-in, a concept behind device authentication in the group.",
-              "evidence": "Understanding Primary Refresh Token (PRT) in Microsoft Entra ID",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/devices/concept-tokens-microsoft-entra-id"
-              },
-              "title": "Understanding Tokens in Microsoft Entra ID",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches the types of tokens used in Microsoft Entra and their role in authentication, which underpins device sign-in.",
-              "evidence": "Understanding Tokens in Microsoft Entra ID",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -9220,6 +9192,18 @@
       "path": "/entra/identity/conditional-access/concept-condition-filters-for-devices",
       "reason": "Dropped in review: narrow troubleshooting, error-code reference, other-role or generic overview; not needed for the planning task.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "configure-and-manage-teams-rooms-and-devices/manage-and-maintain-teams-rooms-and-devices/@foundations",
+      "path": "/entra/identity/devices/concept-primary-refresh-token",
+      "reason": "About the token behind sign-in in Windows, deeper than anything the exam asks about Teams devices.",
+      "at": "2026-12-29"
+    },
+    {
+      "taskKey": "configure-and-manage-teams-rooms-and-devices/manage-and-maintain-teams-rooms-and-devices/@foundations",
+      "path": "/entra/identity/devices/concept-tokens-microsoft-entra-id",
+      "reason": "About the kinds of tokens in Microsoft Entra ID, deeper than anything the exam asks about Teams devices.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "configure-and-manage-teams-rooms-and-devices/manage-and-maintain-teams-rooms-and-devices/@foundations",

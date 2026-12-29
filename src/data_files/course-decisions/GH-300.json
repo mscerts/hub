@@ -56,15 +56,6 @@
     },
     {
       "task": "improve-developer-productivity-with-github-copilot/support-testing-and-security/@foundations",
-      "target": "/training/modules/introduction-to-github",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-05"
-    },
-    {
-      "task": "improve-developer-productivity-with-github-copilot/support-testing-and-security/@foundations",
       "target": "/training/modules/introduction-to-github-actions",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -113,14 +104,6 @@
     },
     {
       "task": "use-github-copilot-features/use-github-copilot-cli/@foundations",
-      "target": "/training/modules/introduction-to-github",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-05"
-    },
-    {
-      "task": "use-github-copilot-features/use-github-copilot-cli/@foundations",
       "target": "/training/modules/mcp-server",
       "decision": "accept",
       "class": "foundation",
@@ -155,14 +138,6 @@
     {
       "task": "use-github-copilot-features/use-github-copilot-features-and-capabilities/@foundations",
       "target": "/training/modules/introduction-agentic-devops-microsoft-tools-azure",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-05"
-    },
-    {
-      "task": "use-github-copilot-features/use-github-copilot-features-and-capabilities/@foundations",
-      "target": "/training/modules/introduction-to-github",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "by": "maintainer",
@@ -445,6 +420,50 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Refactoring for performance optimization - GitHub Docs"
+    },
+    {
+      "task": "improve-developer-productivity-with-github-copilot/support-testing-and-security/@foundations",
+      "target": "/training/modules/introduction-to-github",
+      "decision": "reject",
+      "reason": "A beginners' module on GitHub itself. The skills of the group are testing and security with Copilot.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "use-github-copilot-features/use-github-copilot-cli/@foundations",
+      "target": "/training/modules/introduction-to-github",
+      "decision": "reject",
+      "reason": "A beginners' module on GitHub itself. The skills of the group are testing and security with Copilot.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "use-github-copilot-features/use-github-copilot-features-and-capabilities/@foundations",
+      "target": "/training/modules/introduction-to-github",
+      "decision": "reject",
+      "reason": "A beginners' module on GitHub itself. The skills of the group are testing and security with Copilot.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "use-github-copilot-features/use-github-copilot-features-and-capabilities/@foundations",
+      "target": "/training/modules/introduction-vibe-coding",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces vibe coding, a way to work with the features of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "use-github-copilot-features/use-github-copilot-features-and-capabilities/@foundations",
+      "target": "/training/modules/mcp-server",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what MCP servers are, which the features of this group use.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
   "excludedFamilies": []

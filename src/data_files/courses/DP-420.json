@@ -284,21 +284,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/explore-azure-cosmos-db-nosql"
-              },
-              "title": "Explore Azure Cosmos DB for NoSQL",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Explains what Azure Cosmos DB for NoSQL is, how it works and when to evaluate it.",
-              "evidence": "What is Azure Cosmos DB for NoSQL",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/explore-non-relational-data-stores-azure"
               },
               "title": "Explore fundamentals of Azure Cosmos DB",
@@ -314,6 +299,37 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/explore-azure-cosmos-db-nosql"
+              },
+              "title": "Explore Azure Cosmos DB for NoSQL",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains what Azure Cosmos DB for NoSQL is, how it works and when to evaluate it.",
+              "evidence": "What is Azure Cosmos DB for NoSQL",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/cosmos-db/serverless"
+              },
+              "title": "Serverless Consumption-Based Account Type - Azure Cosmos DB",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/configure-azure-cosmos-db-resources-throughput-consistency",
+              "why": "Explains serverless accounts, one of the resource models that this group evaluates.",
+              "evidence": "Learn how to use Azure Cosmos DB based on consumption by choosing the serverless account type",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/introduction-to-azure-cosmos-db-sql-api"
               },
               "title": "Introduction to Azure Cosmos DB for NoSQL",
@@ -324,6 +340,22 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/cosmos-db/overview"
+              },
+              "title": "Unified AI Database - Azure Cosmos DB",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/explore-azure-cosmos-db-nosql",
+              "why": "Explains what Azure Cosmos DB is, the product of the exam.",
+              "evidence": "Azure Cosmos DB is a NoSQL and vector database",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -1621,22 +1653,6 @@
                 "by": "maintainer",
                 "at": "2026-11-04"
               }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/cosmos-db/index-overview"
-              },
-              "title": "Overview of Indexing - Azure Cosmos DB",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/design-optimize-indexing-strategy-azure-cosmos-db-nosql",
-              "why": "The page teaches how indexing works and which index types exist, a basic Cosmos DB concept the group's performance guidance assumes; confidence low.",
-              "evidence": "Understand how indexing works in Azure Cosmos DB",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
             }
           ],
           "tasks": [
@@ -1684,24 +1700,6 @@
       "groups": [
         {
           "title": "Implement database security controls",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/cosmos-db/overview"
-              },
-              "title": "Unified AI Database - Azure Cosmos DB",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/explore-azure-cosmos-db-nosql",
-              "why": "The page introduces Azure Cosmos DB as a NoSQL and vector database for AI-era applications, a concept the group assumes.",
-              "evidence": "Azure Cosmos DB is a NoSQL and vector database",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "secure-optimize-and-deploy-database-solutions/implement-database-security-controls/configure-authentication-mechanisms",
@@ -2252,6 +2250,24 @@
         },
         {
           "title": "Optimize and remediate database performance",
+          "foundations": [
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/cosmos-db/index-overview"
+              },
+              "title": "Overview of Indexing - Azure Cosmos DB",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/design-optimize-indexing-strategy-azure-cosmos-db-nosql",
+              "why": "Explains how Azure Cosmos DB indexes data, the base of the tuning in this group.",
+              "evidence": "Understand how indexing works in Azure Cosmos DB",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            }
+          ],
           "tasks": [
             {
               "key": "secure-optimize-and-deploy-database-solutions/optimize-and-remediate-database-performance/optimize-query-performance",
@@ -2550,22 +2566,6 @@
               "via": "/training/modules/manage-azure-cosmos-db-fleets",
               "why": "Explains what Azure Cosmos DB fleets are and why they exist for multitenant applications.",
               "evidence": "Fleets, in Azure Cosmos DB, provide a solution for independent software vendor (ISV) customers",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/cosmos-db/serverless"
-              },
-              "title": "Serverless Consumption-Based Account Type - Azure Cosmos DB",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/configure-azure-cosmos-db-resources-throughput-consistency",
-              "why": "Explains the serverless account type and how it compares with provisioned throughput, a throughput-model concept.",
-              "evidence": "Learn how to use Azure Cosmos DB based on consumption by choosing the serverless account type",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -3178,21 +3178,6 @@
               "evidence": "Explore end-to-end analytics with Microsoft Fabric",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/cosmos-db/synapse-link"
-              },
-              "title": "Analytics with Azure Synapse Link - Azure Cosmos DB",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the HTAP concept of running near real-time analytics over operational data, the idea behind operational analytics, though it is an Azure Synapse product and not Fabric.",
-              "evidence": "run near real-time analytics (HTAP) using Azure Synapse Analytics over operational data in Azure Cosmos DB",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-04"
               }
             },
@@ -4715,6 +4700,12 @@
       "path": "/azure/cosmos-db/postgresql/reference-overview",
       "reason": "A reference for the PostgreSQL distributed SQL API is a different product area.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/@foundations",
+      "path": "/azure/cosmos-db/synapse-link",
+      "reason": "Azure Synapse Link for Cosmos DB is no longer supported for new projects, and Microsoft's own page says not to use it.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/@foundations",

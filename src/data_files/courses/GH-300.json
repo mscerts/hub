@@ -114,10 +114,6 @@
         "78eb33bf04de9c9701e4f4585cadbe069783b80f"
       ],
       [
-        "/training/modules/introduction-to-github",
-        "8c69b0796687b774f2dfa1c7c4a0d465e5dfe06b"
-      ],
-      [
         "/training/modules/introduction-vibe-coding",
         "b2338142f35759301242eef35c0ccd929b8404e0"
       ],
@@ -161,21 +157,6 @@
               "evidence": "GitHub Copilot, your AI pair programmer",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-vibe-coding"
-              },
-              "title": "Introduction to vibe coding",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces vibe coding, code generated from AI prompts, a practice whose limits and responsible use the group's tasks cover.",
-              "evidence": "What is vibe coding?",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-05"
               }
             },
@@ -379,23 +360,6 @@
         },
         {
           "title": "Use GitHub Copilot CLI",
-          "foundations": [
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/mcp-server"
-              },
-              "title": "Introduction to MCP Server",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Introduces the concept of MCP servers, which Copilot tools use; its configuration units are IDE-specific, so unsure.",
-              "evidence": "Simplify your AI workflow with GitHub MCP Server",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "use-github-copilot-features/use-github-copilot-cli/define-github-copilot-cli-and-how-it-benefits-developers",
@@ -522,6 +486,36 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/mcp-server"
+              },
+              "title": "Introduction to MCP Server",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains what MCP servers are, which the features of this group use.",
+              "evidence": "Simplify your AI workflow with GitHub MCP Server",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-vibe-coding"
+              },
+              "title": "Introduction to vibe coding",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces vibe coding, a way to work with the features of this group.",
+              "evidence": "What is vibe coding?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -1083,21 +1077,6 @@
               "source": "P3",
               "why": "Explains the GitHub Advanced Security features and their role, the security background the group's security improvement task builds on.",
               "evidence": "Define GHAS and the importance of its integral features",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-github"
-              },
-              "title": "Introduction to GitHub",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains what GitHub is and the GitHub flow, the platform on which the group's Copilot work happens.",
-              "evidence": "What is GitHub?",
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
@@ -2059,6 +2038,12 @@
     },
     {
       "taskKey": "improve-developer-productivity-with-github-copilot/support-testing-and-security/@foundations",
+      "path": "/training/modules/introduction-to-github",
+      "reason": "A beginners' module on GitHub itself. The skills of the group are testing and security with Copilot.",
+      "at": "2026-12-29"
+    },
+    {
+      "taskKey": "improve-developer-productivity-with-github-copilot/support-testing-and-security/@foundations",
       "path": "/training/modules/introduction-to-github-actions",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-05"
@@ -2605,6 +2590,12 @@
     },
     {
       "taskKey": "understand-github-copilot-data-and-architecture/understand-lifecycle-and-limitations/describe-limitations-of-llms-and-copilot",
+      "path": "/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
+      "reason": "Custom engine agents for Microsoft 365 are a different product and job role from GitHub Copilot.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "understand-github-copilot-data-and-architecture/understand-lifecycle-and-limitations/describe-limitations-of-llms-and-copilot",
       "path": "/plugins/evaluations-cli-custom-evaluators",
       "reason": "Authoring custom evaluators for Microsoft 365 agents is a different product and developer role.",
       "at": "2026-11-05"
@@ -2613,12 +2604,6 @@
       "taskKey": "understand-github-copilot-data-and-architecture/understand-lifecycle-and-limitations/describe-limitations-of-llms-and-copilot",
       "path": "/plugins/evaluations-cli-evaluators",
       "reason": "Evaluator metrics for the Microsoft 365 Copilot Agent Evaluations CLI are a different product and developer role.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "understand-github-copilot-data-and-architecture/understand-lifecycle-and-limitations/describe-limitations-of-llms-and-copilot",
-      "path": "/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
-      "reason": "Custom engine agents for Microsoft 365 are a different product and job role from GitHub Copilot.",
       "at": "2026-11-05"
     },
     {
@@ -3013,14 +2998,14 @@
     },
     {
       "taskKey": "use-github-copilot-features/use-github-copilot-cli/@foundations",
-      "path": "/plugins/evaluations-cli-overview",
-      "reason": "Evaluating Microsoft 365 Copilot agents, a different product.",
+      "path": "/microsoft-365/copilot/gov-overview",
+      "reason": "US government cloud environments for Microsoft 365, a different product area.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "use-github-copilot-features/use-github-copilot-cli/@foundations",
-      "path": "/microsoft-365/copilot/gov-overview",
-      "reason": "US government cloud environments for Microsoft 365, a different product area.",
+      "path": "/plugins/evaluations-cli-overview",
+      "reason": "Evaluating Microsoft 365 Copilot agents, a different product.",
       "at": "2026-11-05"
     },
     {
@@ -4177,6 +4162,12 @@
     },
     {
       "taskKey": "use-github-copilot-responsibly/understand-responsible-ai-principles/@foundations",
+      "path": "/training/modules/introduction-prompt-engineering-with-github-copilot",
+      "reason": "Belongs under \"Apply best practices for prompt crafting\", not here.",
+      "at": "2026-11-15"
+    },
+    {
+      "taskKey": "use-github-copilot-responsibly/understand-responsible-ai-principles/@foundations",
       "path": "/training/modules/introduction-to-github-copilot-enterprise",
       "reason": "Overview and getting started for a Copilot licence tier, not responsible AI theory.",
       "at": "2026-11-05"
@@ -4348,12 +4339,6 @@
       "path": "/training/modules/multi-agent-systems-orchestration",
       "reason": "Multi-agent orchestration for a GH-600 agent exam, not operating Copilot responsibly.",
       "at": "2026-11-05"
-    },
-    {
-      "taskKey": "use-github-copilot-responsibly/understand-responsible-ai-principles/@foundations",
-      "path": "/training/modules/introduction-prompt-engineering-with-github-copilot",
-      "reason": "Belongs under \"Apply best practices for prompt crafting\", not here.",
-      "at": "2026-11-15"
     }
   ]
 }

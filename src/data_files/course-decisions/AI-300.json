@@ -664,6 +664,127 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Retrieval-Augmented Generation (RAG) Evaluators for Generative AI"
+    },
+    {
+      "task": "implement-machine-learning-model-lifecycle-and-operations/implement-model-registration-and-versioning/@foundations",
+      "target": "/training/modules/apply-responsible-ai-principles",
+      "decision": "reject",
+      "reason": "A module for schools about responsible AI in classrooms, not for engineers.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "design-and-implement-a-genaiops-infrastructure/deploy-and-manage-foundation-models-for-production-workloads/@foundations",
+      "target": "/azure/foundry/foundry-models/concepts/deployment-types-gov",
+      "decision": "reject",
+      "reason": "About Azure Government. The page on the deployment types for all other customers takes its place.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "design-and-implement-a-genaiops-infrastructure/implement-foundry-environments-and-platform-configuration/@foundations",
+      "target": "/training/modules/fundamentals-generative-ai",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces generative AI and agents, before this group sets up Microsoft Foundry for them.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-a-genaiops-infrastructure/implement-foundry-environments-and-platform-configuration/@foundations",
+      "target": "/training/modules/intro-generative-ai-explore-basics",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces generative AI, before this group sets up Microsoft Foundry for it.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-a-genaiops-infrastructure/deploy-and-manage-foundation-models-for-production-workloads/@foundations",
+      "target": "/azure/foundry/concepts/foundry-models-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of the models in Microsoft Foundry, which this group deploys.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Microsoft Foundry Models overview"
+    },
+    {
+      "task": "design-and-implement-an-mlops-infrastructure/create-and-manage-resources-in-a-machine-learning-workspace/@foundations",
+      "target": "/training/modules/design-machine-learning-model-training-solution",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces machine learning in Azure, the main subject of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-a-genaiops-infrastructure/deploy-and-manage-foundation-models-for-production-workloads/@foundations",
+      "target": "/azure/machine-learning/foundry-models-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explores the Foundry models in the model catalog, from which this group selects.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Explore Microsoft Foundry Models in Azure Machine Learning"
+    },
+    {
+      "task": "design-and-implement-an-mlops-infrastructure/create-and-manage-resources-in-a-machine-learning-workspace/@foundations",
+      "target": "/azure/machine-learning/overview-what-is-azure-machine-learning",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Azure Machine Learning is, the main product of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Azure Machine Learning?"
+    },
+    {
+      "task": "design-and-implement-a-genaiops-infrastructure/deploy-and-manage-foundation-models-for-production-workloads/@foundations",
+      "target": "/training/modules/explore-foundation-models-in-model-catalog",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the transformer architecture and large language models, the base for selecting a model.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-a-genaiops-infrastructure/implement-foundry-environments-and-platform-configuration/@foundations",
+      "target": "/azure/machine-learning/prompt-flow/concept-llmops-maturity",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the maturity levels of running generative AI, the frame of the platform that this group sets up.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Advance your maturity level for GenAIOps"
+    },
+    {
+      "task": "optimize-generative-ai-systems-and-model-performance/optimize-retrieval-augmented-generation-rag-performance-and/@foundations",
+      "target": "/training/modules/rag-fundamentals",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces retrieval-augmented generation, which this group optimizes.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-a-genaiops-infrastructure/deploy-and-manage-foundation-models-for-production-workloads/@foundations",
+      "target": "/azure/foundry/foundry-models/concepts/deployment-types",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the deployment types of the models in Microsoft Foundry, between which the group chooses.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Understanding deployment types in Microsoft Foundry Models"
     }
   ],
   "excludedFamilies": []

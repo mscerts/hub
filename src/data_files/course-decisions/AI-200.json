@@ -1552,6 +1552,41 @@
       "by": "maintainer",
       "at": "2026-12-29",
       "pinned": true
+    },
+    {
+      "task": "develop-containerized-solutions-on-azure/implement-container-application-hosting/@foundations",
+      "target": "/azure/container-registry",
+      "decision": "reject",
+      "reason": "The home page of the Azure Container Registry documentation, a list of links. The introduction to Azure Container Registry stands in the group now.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "connect-to-and-consume-azure-services/develop-and-implement-azure-functions/@foundations",
+      "target": "/azure/azure-functions",
+      "decision": "reject",
+      "reason": "The home page of the Azure Functions documentation, a list of links. The overview of Azure Functions is in the group.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "secure-monitor-troubleshoot-azure-solutions/implement-secure-azure-solutions/@foundations",
+      "target": "/azure/key-vault/certificates",
+      "decision": "reject",
+      "reason": "The home page of the documentation about certificates. The skills of the group are about secrets and configuration.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "develop-containerized-solutions-on-azure/implement-container-application-hosting/@foundations",
+      "target": "/azure/container-registry/container-registry-intro",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Azure Container Registry, in which this group builds and stores images.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Introduction to Azure Container Registry"
     }
   ],
   "excludedFamilies": []

@@ -730,21 +730,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/architecture/guide/responsible-innovation"
-              },
-              "title": "Responsible Engineering Overview - Azure Architecture Center",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the responsible engineering principles behind deploying AI technology, a concept an AI strategy rests on.",
-              "evidence": "incorporate responsible engineering principles and practices",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-09"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/azure/architecture/ai-ml/ai-overview"
               },
               "title": "AI Technology Overview - Azure Architecture Center",
@@ -9264,6 +9249,21 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/architecture/guide/responsible-innovation"
+              },
+              "title": "Responsible Engineering Overview - Azure Architecture Center",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains responsible engineering of AI workloads, the principles behind the security, governance and compliance skills of this group.",
+              "evidence": "incorporate responsible engineering principles and practices",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {

@@ -614,6 +614,64 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Overview of AI Builder in Power Apps - AI Builder"
+    },
+    {
+      "task": "create-intelligent-applications/create-model-driven-apps/@foundations",
+      "target": "/power-apps/maker",
+      "decision": "reject",
+      "reason": "The home page of the Power Apps documentation for makers, a list of links.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "create-intelligent-applications/create-model-driven-apps/@foundations",
+      "target": "/training/modules/get-started-with-model-driven-apps-in-powerapps",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces model-driven apps, which this group creates.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "create-a-foundation-for-intelligent-applications/build-data-models/@foundations",
+      "target": "/training/modules/describe-microsoft-dataverse",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Describes what Microsoft Dataverse is, the base of the data models in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-cloud-flows/@foundations",
+      "target": "/training/modules/power-automate-architecture",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how Power Automate works, the base of the cloud flows in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-prompts-and-models-in-ai-hub/@foundations",
+      "target": "/training/modules/fundamentals-machine-learning",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the kinds of machine learning models, the base of the AI models in AI Hub.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-prompts-and-models-in-ai-hub/@foundations",
+      "target": "/training/modules/create-prompts-for-generative-ai-training-tools",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Teaches how to write effective prompts, the base of the prompts that this group builds.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
   "excludedFamilies": [],

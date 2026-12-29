@@ -272,17 +272,17 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-high-availability-disaster-recovery-strategies"
+                "kind": "docs",
+                "path": "/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview"
               },
-              "title": "Describe high availability and disaster recovery strategies",
+              "title": "What Is Azure SQL? - Azure SQL",
               "class": "foundation",
-              "source": "P1",
-              "why": "Teaches recovery time and recovery point objectives and HA/DR concepts, needed before deploying solutions.",
-              "evidence": "Describe recovery time objective and recovery point objective",
+              "source": "P4",
+              "why": "Explains the products of Azure SQL, from which the first skill group chooses.",
+              "evidence": "Learn about the different options within the Azure SQL family of services",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -333,17 +333,18 @@
             },
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-iaas-paas-platform-tools-for-high-availability-disaster-recovery"
+                "kind": "docs",
+                "path": "/azure/azure-sql/database/sql-database-paas-overview"
               },
-              "title": "Explore IaaS and PaaS solutions for high availability and disaster recovery",
+              "title": "What is the Azure SQL Database service? - Azure SQL Database",
               "class": "foundation",
-              "source": "P1",
-              "why": "Teaches the high availability and geo-replication concepts behind the group's deployment tasks.",
-              "evidence": "Describe active geo-replication for Azure SQL Database",
+              "source": "P2",
+              "via": "/training/modules/explore-query-performance-optimization",
+              "why": "Explains what Azure SQL Database is, a main product of the exam.",
+              "evidence": "Get an introduction to SQL Database",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -917,51 +918,6 @@
         {
           "title": "Configure resources for scale and performance",
           "foundations": [
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-performance-monitoring"
-              },
-              "title": "Describe performance monitoring",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Introduces performance monitoring tools and the critical metrics a learner must know before tuning.",
-              "evidence": "Describe critical performance metrics",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/evaluate-performance-improvements"
-              },
-              "title": "Evaluate performance improvements",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Introduces wait statistics, the concept behind diagnosing performance; the rest of the module is tuning procedure.",
-              "evidence": "Describe wait statistics",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-query-performance-optimization"
-              },
-              "title": "Explore query performance optimization",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Introduces query plans and the DMVs and Query Store used to understand performance; leaning foundation.",
-              "evidence": "Understand query plans",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
             {
               "target": {
                 "kind": "docs",
@@ -2398,39 +2354,6 @@
       "groups": [
         {
           "title": "Configure database authentication and authorization",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/azure-sql/database/sql-database-paas-overview"
-              },
-              "title": "What is the Azure SQL Database service? - Azure SQL Database",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/explore-query-performance-optimization",
-              "why": "Introduces the Azure SQL Database service and its capabilities, the base for the database-level tasks.",
-              "evidence": "Get an introduction to SQL Database",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview"
-              },
-              "title": "What Is Azure SQL? - Azure SQL",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces the options of the Azure SQL family, the concept the authentication tasks build on.",
-              "evidence": "Learn about the different options within the Azure SQL family of services",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "implement-a-secure-environment/configure-database-authentication-and-authorization/configure-microsoft-entra-id-authentication-for-azure-sql-da",
@@ -5943,6 +5866,23 @@
       "groups": [
         {
           "title": "Monitor resource activity and performance",
+          "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-performance-monitoring"
+              },
+              "title": "Describe performance monitoring",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Describes how the performance of a database is monitored, the subject of this group.",
+              "evidence": "Describe critical performance metrics",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            }
+          ],
           "tasks": [
             {
               "key": "monitor-configure-and-optimize-database-resources/monitor-resource-activity-and-performance/prepare-an-operational-performance-baseline",
@@ -7583,6 +7523,36 @@
           "foundations": [
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/evaluate-performance-improvements"
+              },
+              "title": "Evaluate performance improvements",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains how to judge improvements of performance, the subject of this group.",
+              "evidence": "Describe wait statistics",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/explore-query-performance-optimization"
+              },
+              "title": "Explore query performance optimization",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains how queries are optimized, the subject of this group.",
+              "evidence": "Understand query plans",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/sql/relational-databases/indexes/columnstore-indexes-overview"
               },
@@ -7594,6 +7564,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/sql/relational-databases/performance/execution-plans"
+              },
+              "title": "Execution Plan Overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains execution plans, with which this group finds slow queries.",
+              "evidence": "which the Query Optimizer creates for the SQL Server Database Engine to run queries",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -8324,21 +8309,6 @@
         {
           "title": "Configure database solutions for optimal performance",
           "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/sql/relational-databases/performance/execution-plans"
-              },
-              "title": "Execution Plan Overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the execution plans the query optimizer creates, the concept behind reading the plans that index and IQP work depend on.",
-              "evidence": "which the Query Optimizer creates for the SQL Server Database Engine to run queries",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
             {
               "target": {
                 "kind": "docs",
@@ -9981,6 +9951,53 @@
       "groups": [
         {
           "title": "Plan an HA/DR strategy for database solutions",
+          "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-high-availability-disaster-recovery-strategies"
+              },
+              "title": "Describe high availability and disaster recovery strategies",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Describes the strategies for high availability and disaster recovery, from which this group chooses.",
+              "evidence": "Describe recovery time objective and recovery point objective",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/explore-iaas-paas-platform-tools-for-high-availability-disaster-recovery"
+              },
+              "title": "Explore IaaS and PaaS solutions for high availability and disaster recovery",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Compares the high availability options of virtual machines and managed databases, for the strategy of this group.",
+              "evidence": "Describe active geo-replication for Azure SQL Database",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/azure-sql/database/business-continuity-high-availability-disaster-recover-hadr-overview"
+              },
+              "title": "Cloud Business Continuity - Disaster Recovery - Azure SQL Database",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains business continuity with Azure SQL Database, the frame of the strategy in this group.",
+              "evidence": "Learn what to do when a user or application error affects data integrity",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            }
+          ],
           "tasks": [
             {
               "key": "plan-and-configure-a-high-availability-and-disaster-recovery/plan-an-ha-dr-strategy-for-database-solutions/recommend-ha-dr-strategy-based-on-recovery-point-objective-r",
@@ -10107,21 +10124,6 @@
               "evidence": "redesigned the database engine recovery process to significantly speed up recovery",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/azure-sql/database/business-continuity-high-availability-disaster-recover-hadr-overview"
-              },
-              "title": "Cloud Business Continuity - Disaster Recovery - Azure SQL Database",
-              "class": "foundation",
-              "source": "P4",
-              "why": "The page explains business continuity and disaster recovery concepts for Azure SQL Database, the wider HA and DR context of this group.",
-              "evidence": "Learn what to do when a user or application error affects data integrity",
-              "decision": {
-                "by": "auto",
                 "at": "2026-11-04"
               }
             },

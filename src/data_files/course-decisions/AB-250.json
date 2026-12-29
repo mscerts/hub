@@ -263,16 +263,6 @@
       "at": "2026-11-09"
     },
     {
-      "task": "configure-work-distribution/configure-queues/@foundations",
-      "target": "/dynamics365/customer-service/develop/unified-routing-impact-on-apis",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09",
-      "title": "Understand how unified routing affects queue items and live work items for routed records"
-    },
-    {
       "task": "configure-work-distribution/configure-queues/create-and-manage-queues",
       "target": "/dynamics365/customer-service/administer/set-up-queues-manage-activities-cases",
       "decision": "reject",
@@ -941,14 +931,6 @@
     {
       "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/develop/third-party-co-browse",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
-      "target": "/dynamics365/customer-service/develop/unified-routing-impact-on-apis",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "by": "maintainer",
@@ -2240,16 +2222,6 @@
       "title": "Calculate conversation metrics"
     },
     {
-      "task": "manage-analytics-for-the-dynamics-365-contact-center/configure-the-dynamics-365-contact-center-supervisor-experie/@foundations",
-      "target": "/dynamics365/guidance/agent-templates/service-agent-templates",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09",
-      "title": "Service Agent Templates Overview"
-    },
-    {
       "task": "manage-analytics-for-the-dynamics-365-contact-center/customize-analytics-and-reporting/@foundations",
       "target": "/dynamics365/customer-service/use/case-analytics-overview",
       "decision": "reject",
@@ -2454,6 +2426,111 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Configure real-time agents - Microsoft Copilot Studio"
+    },
+    {
+      "task": "configure-agents-and-ai-capabilities/configure-agent-assist-capabilities-in-dynamics-365-contact/@foundations",
+      "target": "/training/modules/introduction-develop-ai-agents",
+      "decision": "reject",
+      "reason": "A general module on how AI agents are developed. The skills of the group are the Copilot features for service representatives.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "configure-agents-and-ai-capabilities/configure-agent-assist-capabilities-in-dynamics-365-contact/@foundations",
+      "target": "/training/modules/explore-microsoft-365-copilot-agents",
+      "decision": "reject",
+      "reason": "A general module on Microsoft 365 Copilot and its agents, not about Dynamics 365 Contact Center.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "configure-work-distribution/configure-queues/@foundations",
+      "target": "/dynamics365/customer-service/develop/unified-routing-impact-on-apis",
+      "decision": "reject",
+      "reason": "A developer page about what unified routing does to records that code reads through the API. The skills of the group are set up without code.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "target": "/dynamics365/customer-service/develop/unified-routing-impact-on-apis",
+      "decision": "reject",
+      "reason": "A developer page about what unified routing does to records that code reads through the API. The skills of the group are set up without code.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "manage-analytics-for-the-dynamics-365-contact-center/configure-the-dynamics-365-contact-center-supervisor-experie/@foundations",
+      "target": "/dynamics365/guidance/agent-templates/service-agent-templates",
+      "decision": "reject",
+      "reason": "A list of agent templates to start from in Copilot Studio, not a feature of the supervisor experience.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "implement-channels/configure-chat-and-digital-channels/@foundations",
+      "target": "/dynamics365/contact-center/use/channels",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of the channels of Dynamics 365 Contact Center, which this group configures.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Overview of channels"
+    },
+    {
+      "task": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/@foundations",
+      "target": "/dynamics365/customer-service/implement/introduction-omnichannel",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Dynamics 365 Contact Center, the product of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Introduction to Dynamics 365 Contact Center"
+    },
+    {
+      "task": "configure-the-dynamics-365-contact-center-representative-exp/create-and-administer-knowledge-management/@foundations",
+      "target": "/training/modules/explore-self-service-capabilities",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces self-service with knowledge articles and the knowledge management agent, which this group sets up.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "configure-work-distribution/configure-basic-and-unified-routing/@foundations",
+      "target": "/dynamics365/contact-center/administer/overview-customer-intent-agent",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how the Customer Intent Agent finds out what a customer wants, the base of intent-based routing.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Overview of Customer Intent Agent"
+    },
+    {
+      "task": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/@foundations",
+      "target": "/dynamics365/contact-center/implement/overview-contact-center",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of Dynamics 365 Contact Center, the product of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Dynamics 365 Contact Center overview"
+    },
+    {
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
+      "target": "/dynamics365/contact-center/use/overview-ai-agents-copilot-features",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of the AI agents and Copilot features of the contact center, before this group manages and rolls out agents.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Overview of AI agents and Copilot features"
     }
   ],
   "excludedFamilies": []
