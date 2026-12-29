@@ -829,6 +829,17 @@ const WORKFLOWS = [
     ],
   },
   {
+    file: "schedule-watch.yml",
+    issues: [
+      {
+        title: "Schedule Watch Failed",
+        raiseWhen: "failure() && steps.check.outputs.check_failed == 'true'",
+        clearWhen: "steps.check.outputs.check_failed == 'false'",
+        errorFile: "/tmp/schedule-watch-error.md",
+      },
+    ],
+  },
+  {
     file: "course-videos-monitor.yml",
     issues: [
       {
