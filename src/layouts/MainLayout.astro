@@ -137,7 +137,7 @@ interface Props {
         : "bg-background dark:bg-neutral-800",
     ]}
   >
-    <a class="skip-to-main" href="#main-content">
+    <a class="skip-to-main" href={wide ? "#docs-main" : "#main-content"}>
       Skip to main content
     </a>
     {ANNOUNCEMENT.enabled && <AnnouncementBanner {...ANNOUNCEMENT} />}
@@ -157,7 +157,6 @@ interface Props {
       <main id="main-content" tabindex="-1">
         <slot />
       </main>
-      {wide && <span id="docs-content-parsed" hidden></span>}
     </div>
     <FooterSection />
 

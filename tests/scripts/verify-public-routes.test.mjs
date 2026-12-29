@@ -62,6 +62,29 @@ test("verifyBuiltHtmlAnchorsAndAssets catches missing #fragment ids and missing 
   }
 });
 
+test("verifyBuiltHtmlAnchorsAndAssets names the pages that stay empty until their whole text is read", async () => {
+  const page = (body) =>
+    `<!DOCTYPE html><html><head><link rel="expect" href="#read" blocking="render"></head><body><main>${body}</main></body></html>`;
+  const dist = makeScratchDist({
+    "good/index.html": page(
+      `<h1>Course</h1><span id="read" hidden></span><article>Long text</article>`,
+    ),
+    "late/index.html": page(
+      `<h1>Course</h1><article>Long text</article><span id="read" hidden></span>`,
+    ),
+    "without/index.html": page(`<h1>Course</h1><article>Long text</article>`),
+  });
+  try {
+    const { errors } = await verifyBuiltHtmlAnchorsAndAssets(dist);
+    assert.deepEqual(errors.sort(), [
+      '/late/: the page waits for id="read", which comes after the start of the text',
+      '/without/: the page waits for id="read", which it does not have',
+    ]);
+  } finally {
+    rmSync(dist, { recursive: true, force: true });
+  }
+});
+
 test("a link to a view of the mega diagram is read by the diagram's own rules", async () => {
   const links = (hrefs) =>
     `<!DOCTYPE html><html><body><main>${hrefs.map((href) => `<a href="${href}">x</a>`).join("")}</main></body></html>`;

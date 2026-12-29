@@ -169,7 +169,19 @@ export async function verifyBuiltHtmlAnchorsAndAssets(
       }
     }
 
-    // 2. Check og:image, twitter:image, and JSON-LD local image URLs
+    // 2. The browser shows a page once it has read the element that `rel="expect"` names (MainLayout.astro). Without
+    // that element, or with it below the text, the reader looks at an empty page until the whole text is there.
+    for (const [link] of html.matchAll(/<link\b[^>]*\brel="expect"[^>]*>/gi)) {
+      const id = link.match(/\bhref="#([^"]+)"/)?.[1] ?? "";
+      const marker = html.indexOf(`id="${id}"`);
+      const text = html.search(/<article\b/i);
+      if (marker === -1 || (text !== -1 && marker > text))
+        errors.push(
+          `${route}: the page waits for id="${id}", which ${marker === -1 ? "it does not have" : "comes after the start of the text"}`,
+        );
+    }
+
+    // 3. Check og:image, twitter:image, and JSON-LD local image URLs
     const assetUrls = [];
     for (const m of html.matchAll(
       /<meta\b[^>]*?(?:property|name)="(?:og:image|twitter:image)"[^>]*?\bcontent="([^"]+)"|<meta\b[^>]*?\bcontent="([^"]+)"[^>]*?(?:property|name)="(?:og:image|twitter:image)"/gi,

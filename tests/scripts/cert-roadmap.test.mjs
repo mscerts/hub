@@ -1791,7 +1791,7 @@ test("the wizard's address and history rules: headings, unknown ids, stale frame
     idFromHash("#roadmap-security-focus", "roadmap", known),
     "security-focus",
   );
-  // the anchor of a heading (the docs copy-link anchors and the search results use it) names its step
+  // the anchor of a heading (the docs copy-link buttons and the search results use it) names its step
   assert.equal(
     idFromHash("#roadmap-security-focus-title", "roadmap", known),
     "security-focus",
@@ -1810,7 +1810,7 @@ test("the wizard's address and history rules: headings, unknown ids, stale frame
   assert.equal(idFromHash("#rm-azure-azure-focus", "roadmap", known), null);
   assert.equal(idFromHash("#roadmap-nowhere", "roadmap", known), null);
   assert.equal(idFromHash("#roadmap-nowhere-title", "roadmap", known), null);
-  assert.equal(idFromHash("#main-content", "roadmap", known), null);
+  assert.equal(idFromHash("#docs-main", "roadmap", known), null);
   assert.equal(idFromHash("", "roadmap", known), null);
   // the roadmap has not been published before, so no address of an earlier draft is kept alive
   assert.equal(idFromHash("#roadmap-devops-prereq", "roadmap", known), null);
