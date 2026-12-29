@@ -2,6 +2,7 @@ import { access, readdir, readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { examFacts } from "../src/utils/exam-facts.mjs";
 import { readExamName } from "../src/utils/exam-name.mjs";
 
 const EXAM_AREAS = [
@@ -291,6 +292,43 @@ export async function verifyExamSearchNames(distDir, docsDir) {
 }
 
 /**
+ * Every exam page says which certification the exam leads to, with a link to it (src/utils/exam-facts.mjs), and so does
+ * its Markdown copy. Until December 29, 2026 36 of the pages, AZ-104 among them, never named it.
+ */
+export async function verifyExamFacts(distDir, certifications) {
+  const errors = [];
+  let checked = 0;
+  for (const area of EXAM_AREAS) {
+    const folder = join(distDir, "certs", area);
+    for (const code of await readdir(folder).catch(() => [])) {
+      const facts = examFacts(code.toUpperCase(), certifications);
+      const html = await readFile(
+        join(folder, code, "index.html"),
+        "utf8",
+      ).catch(() => "");
+      if (facts.length === 0 || !html.includes('id="docs-main"')) continue;
+      checked++;
+      const shown =
+        html.match(/<dl[^>]*data-exam-facts[\s\S]*?<\/dl>/)?.[0] ?? "";
+      const copy = await readFile(join(folder, `${code}.md`), "utf8").catch(
+        () => "",
+      );
+      for (const { text, href } of facts[0].values) {
+        if (!shown.includes(`href="${href}"`))
+          errors.push(
+            `/certs/${area}/${code}/: the page doesn't name "${text}"`,
+          );
+        if (!copy.includes(`[${text}](${href})`))
+          errors.push(
+            `/certs/${area}/${code}.md: the copy doesn't name "${text}"`,
+          );
+      }
+    }
+  }
+  return { checked, errors };
+}
+
+/**
  * A page with the banner of a study guide change says the same at the top of its Markdown copy, which assistants
  * read in place of the page (guideChangeMarkdown in src/utils/guide-change.mjs). The change page has no copy.
  */
@@ -391,11 +429,20 @@ export async function verifyPublicRoutes(
   const names = await verifyExamSearchNames(distDir, docsDir);
   assert.deepEqual(names.errors, []);
   assert.ok(names.checked > 0, "no exam page with an official exam name");
+  const { certifications } = JSON.parse(
+    await readFile(
+      new URL("../src/data_files/learn-exams.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const facts = await verifyExamFacts(distDir, certifications);
+  assert.deepEqual(facts.errors, []);
+  assert.ok(facts.checked > 0, "no exam page names its certification");
   const notices = await verifyChangeNotices(distDir);
   assert.deepEqual(notices.errors, []);
 
   console.log(
-    `Verified exam index, sitemap exclusions, ${checkedPages} HTML pages' anchors/assets, the exam names of ${names.checked} pages for the search, the study guide changes in ${notices.checked} Markdown copies, and ${rules.size} deployment redirects.`,
+    `Verified exam index, sitemap exclusions, ${checkedPages} HTML pages' anchors/assets, the exam names of ${names.checked} pages for the search, the certifications on ${facts.checked} exam pages, the study guide changes in ${notices.checked} Markdown copies, and ${rules.size} deployment redirects.`,
   );
 }
 

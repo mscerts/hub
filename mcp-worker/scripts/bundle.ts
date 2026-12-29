@@ -16,6 +16,7 @@ import {
   examStatusNames,
   visibleExamStatuses,
 } from "../../src/data_files/exam-status.mjs";
+import { certificationFacts } from "../../src/utils/exam-facts.mjs";
 import { changePath } from "../../src/utils/guide-changes/codes.mjs";
 import {
   courseCodeOfEntry,
@@ -158,6 +159,22 @@ export function examLifecycle(
   };
 }
 
+/** The certification of an exam page: its name, level, exam time and validity, each only when Microsoft states it. */
+function certificationDetails(
+  examCode: string | undefined,
+  certifications: Parameters<typeof certificationFacts>[1],
+): Pick<DocPage, "certification" | "level" | "examTime" | "validity"> {
+  const certification = certificationOf(examCode, certifications);
+  const { level, examTime, validity } =
+    certificationFacts(examCode, certifications) ?? {};
+  return {
+    ...(certification ? { certification } : {}),
+    ...(level ? { level } : {}),
+    ...(examTime ? { examTime } : {}),
+    ...(validity ? { validity } : {}),
+  };
+}
+
 /** The certification an exam is for, by the name Microsoft Learn gives it; undefined for an exam Learn lists without one. */
 export function certificationOf(
   examCode: string | undefined,
@@ -253,10 +270,6 @@ export async function buildPages(
         : undefined;
     const voucherStarts = formatIsoDay(data["voucherStarts"]);
     const voucherEnds = formatIsoDay(data["voucherEnds"]);
-    const certification = certificationOf(
-      examCodeOfSlug(slug),
-      certifications,
-    );
     const text = await textOf(entry);
     const course = slug.startsWith("courses/") ? cutCourse(text) : undefined;
     docs.push({
@@ -265,7 +278,7 @@ export async function buildPages(
       ...(typeof data["examName"] === "string" && data["examName"].trim()
         ? { examName: data["examName"].trim() }
         : {}),
-      ...(certification ? { certification } : {}),
+      ...certificationDetails(examCodeOfSlug(slug), certifications),
       ...(data["description"]
         ? { description: String(data["description"]) }
         : {}),

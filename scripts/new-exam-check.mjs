@@ -226,8 +226,9 @@
  * an issue it closes itself so a relapse after that opens one at once.
  *
  * Tracker (src/data_files/learn-exams.json), sorted by code / slug:
- *   { lastSynced, certifications: [{ slug, title, beta, products, exams,
- *     firstSeen, lastSeen }], exams: [{ code, name, beta, betaEvidence,
+ *   { lastSynced, certifications: [{ slug, title, beta, type?, level?,
+ *     minutes?, products, exams, firstSeen, lastSeen }],
+ *     exams: [{ code, name, beta, betaEvidence,
  *     certifications, products, url, announcements, firstSeen, lastSeen }],
  *     studyGuides: [{ code, name?, headingName?, lastmod, hash, updatedAt,
  *     lastModified?, firstSeen, lastChanged, unreadSince?, missing?, lines? }],
@@ -237,7 +238,10 @@
  *   refreshed whenever the file is rewritten for another reason: it means
  *   "still listed on that date or later", and a record that stopped being
  *   listed keeps its old date. `name` is empty when Learn does not publish it
- *   on the certification page and no lookup supplied it; `url` is empty until
+ *   on the certification page and no lookup supplied it; `type` ("role-based",
+ *   "fundamentals", "specialty", "business", "mos"), `level` ("beginner",
+ *   "intermediate", "advanced") and `minutes` (the exam time) are only there
+ *   when Learn states them; `url` is empty until
  *   an exam page is confirmed; `beta` is false while the status is unknown.
  *   Study guide records: `lastmod` is the sitemap date, `hash` the SHA-256 of
  *   the normalized text (the "Notices" boxes, "Updates to the exam" and "Skills
@@ -971,6 +975,8 @@ export function parseListing(results) {
         beta,
         products,
         types,
+        type: types.find((type) => type !== "certification") ?? "",
+        level: item.levels?.length === 1 ? String(item.levels[0]) : "",
         examCodes: sortedStrings(examCodes),
       });
     } else if (types.includes("examination")) {
@@ -1111,6 +1117,8 @@ export function isCertificationPage(html) {
  * status: an exam card carries the "(beta)" marker or its absence, a beta
  * callout names the exam; a bare scheduling link or learn_exam meta says
  * nothing); `examPage` (the page links the exam's own page, so it exists).
+ * `minutes` is the exam time ("You will have 100 minutes to complete this
+ * assessment."), null on a page that states none.
  */
 export function parseCertificationPage(html) {
   const metas = metaTags(html);
@@ -1267,6 +1275,12 @@ export function parseCertificationPage(html) {
     uid,
     title,
     beta,
+    minutes:
+      Number(
+        html.match(
+          /You will have\s+(?:<[^>]*>\s*)*(\d{1,3})\s+minutes\b/i,
+        )?.[1],
+      ) || null,
     exams: [...exams.values()],
     announcements: announcementList,
   };
@@ -1356,11 +1370,21 @@ function normalizeExam(exam, today) {
   };
 }
 
+/** The facts Learn states about a certification: `type`, `level` and `minutes`, each only when there is one. */
+function certificationFacts({ type, level, minutes }) {
+  return {
+    ...(type && typeof type === "string" ? { type } : {}),
+    ...(level && typeof level === "string" ? { level } : {}),
+    ...(Number.isInteger(minutes) && minutes > 0 ? { minutes } : {}),
+  };
+}
+
 function normalizeCertification(cert, today) {
   return {
     slug: String(cert.slug),
     title: collapse(cert.title),
     beta: cert.beta === true,
+    ...certificationFacts(cert),
     products: sortedStrings(cert.products ?? []),
     exams: sortedStrings(cert.exams ?? []),
     firstSeen: cert.firstSeen ?? today,
@@ -1441,6 +1465,13 @@ function loadTracker(cfg) {
 }
 
 /**
+ * How many certification pages that stated an exam time may lose it at once.
+ * More of them, and more than half of those read: the wording has changed, so
+ * the times the tracker knows stay.
+ */
+const MAX_LOST_TIMES = 4;
+
+/**
  * Combines the listing and the parsed pages into the current picture of
  * Learn: certifications and the exams behind them. `pages` maps a slug to its
  * parsed page; a slug without an entry could not be read.
@@ -1476,6 +1507,8 @@ export function buildScan({
   const certs = new Map();
   const noExamPages = [];
   const emptyPages = [];
+  const lostTimes = [];
+  let knownTimes = 0;
   let knownWithExams = 0;
   const previousCerts = new Map(
     previous.certifications.map((cert) => [cert.slug, cert]),
@@ -1541,11 +1574,20 @@ export function buildScan({
       );
     }
 
+    // The exam time comes from the page: one that could not be read keeps it.
+    if (page && before?.minutes) {
+      knownTimes++;
+      if (!page.minutes) lostTimes.push(item.slug);
+    }
+
     const beta = item.beta || (page?.beta ?? false);
     certs.set(item.slug, {
       slug: item.slug,
       title: item.title || page?.title || before?.title || item.slug,
       beta,
+      type: item.type || before?.type,
+      level: item.level || before?.level,
+      minutes: page ? page.minutes : before?.minutes,
       products: item.products,
       types: item.types,
       exams: codes,
@@ -1593,6 +1635,15 @@ export function buildScan({
         ensureExam(code).announcements.set(announcement.url, announcement.text);
       }
     }
+  }
+
+  if (lostTimes.length > MAX_LOST_TIMES && lostTimes.length > knownTimes / 2) {
+    for (const slug of lostTimes) {
+      certs.get(slug).minutes = previousCerts.get(slug).minutes;
+    }
+    warnings.push(
+      `${lostTimes.length} of ${knownTimes} certification pages no longer state the exam time in the words the monitor knows ("You will have 100 minutes to complete this assessment."); kept the times of the tracker.`,
+    );
   }
 
   // A study guide is an exam signal of its own, but only for a code nobody
@@ -1706,6 +1757,7 @@ export function mergeTracker(previous, scan, today) {
       slug,
       title: seen.title,
       beta: seen.beta,
+      ...certificationFacts(seen),
       products: sortedStrings(seen.products),
       exams: sortedStrings(seen.exams),
       firstSeen: before?.firstSeen ?? today,

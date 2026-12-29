@@ -150,6 +150,29 @@ describe("the pages of the hub on the server", () => {
       assert.match(url, /^https:\/\/msfthub\.com\/certs\/(?:archive\/)?vouchers\//);
     }
   });
+
+  test("an exam comes with its certification, level, exam time and validity, as its page shows them", async () => {
+    const hub = await pagesOfToday;
+    const get = examTools({
+      ...hub,
+      blog: [],
+      generatedAt: today,
+      contentTrust: "untrusted",
+    }).find((tool) => tool.definition.name === "msfthub_get_exam")!;
+    const facts = async (slug: string) => {
+      const exam = parseResult(await get.handler({ slug })) as Record<string, string>;
+      return [exam["certification"], exam["level"], exam["examTime"], exam["validity"]];
+    };
+    assert.deepEqual(await facts("AZ-104"), [
+      "Microsoft Certified: Azure Administrator Associate",
+      "Intermediate",
+      "100 minutes",
+      "1 year, free online renewal",
+    ]);
+    assert.equal((await facts("AZ-900"))[3], "Does not expire");
+    // an exam that Microsoft only considers leads to no certification yet
+    assert.deepEqual(await facts("DP-1000"), Array(4).fill(undefined));
+  });
 });
 
 describe("what became of an exam or an offer", () => {

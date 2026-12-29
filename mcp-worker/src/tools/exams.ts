@@ -92,6 +92,8 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
           "Get all study resources for a specific Microsoft certification exam: " +
           "'content' is the page as Markdown, with the links under the type they belong to (text, videos, tests, paid, misc). " +
           "Pass the exam code, e.g. 'AZ-900', 'SC-300', 'DP-900'. " +
+          "'certification' is what you earn, 'examTime' how long the exam takes and 'validity' how long the certification is valid; " +
+          "each is left out when Microsoft does not state it. " +
           "For an exam that has retired or was renamed, the answer is what became of it and where to read on. " +
           LIFECYCLE_HELP +
           "'skillsChange' says when the skills the exam measures change, or changed in the last 30 days, and what Microsoft changed.",
@@ -121,6 +123,9 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
           title: doc.title,
           ...(doc.examName ? { examName: doc.examName } : {}),
           ...(doc.certification ? { certification: doc.certification } : {}),
+          ...(doc.level ? { level: doc.level } : {}),
+          ...(doc.examTime ? { examTime: doc.examTime } : {}),
+          ...(doc.validity ? { validity: doc.validity } : {}),
           description: doc.description,
           category: doc.category,
           ...lifecycle(doc),

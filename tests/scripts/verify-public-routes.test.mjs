@@ -7,6 +7,7 @@ import {
   redirectsInSitemap,
   verifyBuiltHtmlAnchorsAndAssets,
   verifyChangeNotices,
+  verifyExamFacts,
   verifyRedirectTargets,
 } from "../../scripts/verify-public-routes.mjs";
 
@@ -140,6 +141,44 @@ test("verifyRedirectTargets names the redirects that lead to a missing page or a
         "a redirect leads to /gone/: no such page",
       ],
     );
+  } finally {
+    rmSync(dist, { recursive: true, force: true });
+  }
+});
+
+test("verifyExamFacts names the exam pages and the copies that don't say which certification the exam leads to", async () => {
+  const cert = (exam) => ({
+    slug: `cert-${exam.toLowerCase()}`,
+    title: `Certification of ${exam}`,
+    exams: [exam],
+  });
+  const address = (code) =>
+    `https://learn.microsoft.com/credentials/certifications/cert-${code}/?WT.mc_id=studentamb_165290`;
+  const page = (code) =>
+    `<main id="docs-main"><dl class="x" data-exam-facts><dd><a href="${address(code)}">x</a></dd></dl></main>`;
+  const copy = (code) =>
+    `- Certification: [Certification of ${code.toUpperCase()}](${address(code)})\n\nText.\n`;
+  const dist = makeScratchDist({
+    "certs/azure/az-104/index.html": page("az-104"),
+    "certs/azure/az-104.md": copy("az-104"),
+    // the certification only stands somewhere in the text
+    "certs/azure/az-700/index.html": `<main id="docs-main"><a href="${address("az-700")}">x</a></main>`,
+    "certs/azure/az-700.md": "Text.",
+    // no certification on Learn: a potential exam
+    "certs/azure/dp-1000/index.html": '<main id="docs-main">x</main>',
+    // the redirect of an old address is not a page
+    "certs/azure/az-204/index.html": "<title>Redirecting</title>",
+  });
+  try {
+    const { checked, errors } = await verifyExamFacts(
+      dist,
+      ["AZ-104", "AZ-204", "AZ-700"].map(cert),
+    );
+    assert.equal(checked, 2);
+    assert.deepEqual(errors, [
+      `/certs/azure/az-700/: the page doesn't name "Certification of AZ-700"`,
+      `/certs/azure/az-700.md: the copy doesn't name "Certification of AZ-700"`,
+    ]);
   } finally {
     rmSync(dist, { recursive: true, force: true });
   }

@@ -728,6 +728,138 @@ test("a beta certification with one exam makes that exam beta; a failed page kee
   assert.match(scan.warnings[0], /kept the previous exam list/);
 });
 
+/** Certifications `c1`, `c2`, ... as the listing gives them. */
+const listed = (count, fields = {}) =>
+  Array.from({ length: count }, (_, i) => ({
+    slug: `c${i + 1}`,
+    uid: `certification.c${i + 1}`,
+    title: `C${i + 1}`,
+    beta: false,
+    products: [],
+    types: ["certification", "role-based"],
+    type: "role-based",
+    level: "intermediate",
+    examCodes: [`AZ-90${i + 1}`],
+    ...fields,
+  }));
+const read = (minutes) => ({
+  uid: "",
+  title: "",
+  beta: false,
+  minutes,
+  exams: [],
+  announcements: [],
+});
+
+test("the type, level and exam time of a certification are read from the listing and its page", () => {
+  const { results } = JSON.parse(fixture("browse-sample.json"));
+  const [first, ...rest] = results.filter((item) =>
+    item.uid.startsWith("certification."),
+  );
+  const { certifications } = parseListing([
+    { ...first, levels: ["intermediate"] },
+    ...rest,
+  ]);
+  assert.equal(certifications[0].type, "role-based");
+  assert.equal(certifications[0].level, "intermediate");
+  assert.equal(certifications.find((cert) => cert.type === "mos").level, "");
+
+  const minutes = (name) => parseCertificationPage(fixture(name)).minutes;
+  assert.equal(minutes("cert-new-layout-beta-callout-only.html"), 100);
+  assert.equal(minutes("cert-new-layout-beta.html"), null);
+});
+
+test("the tracker stores the facts Learn states and leaves out the others", () => {
+  const certifications = [
+    ...listed(1),
+    ...listed(2, { type: "", level: "" }).slice(1),
+  ];
+  const pages = new Map([
+    ["c1", read(100)],
+    ["c2", read(null)],
+  ]);
+  const previous = { certifications: [], exams: [] };
+  const scan = buildScan({ certifications, examinations: [], pages, previous });
+  const next = mergeTracker(previous, scan, "2026-12-29");
+  assert.deepEqual(next.certifications, [
+    {
+      slug: "c1",
+      title: "C1",
+      beta: false,
+      type: "role-based",
+      level: "intermediate",
+      minutes: 100,
+      products: [],
+      exams: ["AZ-901"],
+      firstSeen: "2026-12-29",
+      lastSeen: "2026-12-29",
+    },
+    {
+      slug: "c2",
+      title: "C2",
+      beta: false,
+      products: [],
+      exams: ["AZ-902"],
+      firstSeen: "2026-12-29",
+      lastSeen: "2026-12-29",
+    },
+  ]);
+
+  // Another time is news for the tracker; a page that could not be read keeps what is known.
+  const later = (page) =>
+    mergeTracker(
+      next,
+      buildScan({
+        certifications,
+        examinations: [],
+        pages: new Map(page ? [["c1", page]] : []),
+        previous: next,
+      }),
+      "2026-12-30",
+    ).certifications[0].minutes;
+  assert.equal(later(read(120)), 120);
+  assert.equal(later(read(null)), undefined);
+  assert.equal(later(null), 100);
+});
+
+test("exam times that vanish from most pages at once are a new wording, not news: the known ones stay", () => {
+  const certifications = listed(8);
+  const previous = {
+    certifications: certifications.map(({ slug, title, examCodes }) => ({
+      slug,
+      title,
+      beta: false,
+      minutes: 100,
+      products: [],
+      exams: examCodes,
+      firstSeen: "2026-12-01",
+      lastSeen: "2026-12-28",
+    })),
+    exams: [],
+  };
+  const after = (lost) => {
+    const scan = buildScan({
+      certifications,
+      examinations: [],
+      pages: new Map(
+        certifications.map(({ slug }, i) => [slug, read(i < lost ? null : 45)]),
+      ),
+      previous,
+    });
+    return {
+      times: [...scan.certs.values()].map((cert) => cert.minutes),
+      warnings: scan.warnings,
+    };
+  };
+  const few = after(4);
+  assert.deepEqual(few.times, [null, null, null, null, 45, 45, 45, 45]);
+  assert.deepEqual(few.warnings, []);
+  const most = after(5);
+  assert.deepEqual(most.times, [100, 100, 100, 100, 100, 45, 45, 45]);
+  assert.equal(most.warnings.length, 1);
+  assert.match(most.warnings[0], /^5 of 8 certification pages no longer state/);
+});
+
 test("the beta status is only known when a source says so, and pages that lost their exams are counted", () => {
   const day = "2026-10-01";
   const item = (slug) => ({

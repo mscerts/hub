@@ -36,6 +36,12 @@ export interface DocPage {
   examName?: string;
   /** Exam pages only: the certification the exam is for ("Microsoft Certified: Azure Administrator Associate"). */
   certification?: string;
+  /** Exam pages only: "Beginner", "Intermediate" or "Advanced". */
+  level?: string;
+  /** Exam pages only: "100 minutes", when Microsoft states it. */
+  examTime?: string;
+  /** Exam pages only: how long the certification is valid ("1 year, free online renewal"). */
+  validity?: string;
   description?: string;
   category: string;
   /** Exam pages only: the exam's badge on the site ("Beta", "Retiring", ...); an exam without one is generally available. */
