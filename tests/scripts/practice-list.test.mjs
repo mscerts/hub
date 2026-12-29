@@ -240,7 +240,10 @@ test("while the short link of an exam cannot be read, the list says nothing new 
   );
 });
 
-/** One evaluation of the short link of GH-100, whose page links `cards`; `address` null: no such link. */
+/**
+ * One evaluation of the short link of GH-100, whose page links `cards`; `address` null: no such link. Microsoft's list
+ * was read and does not name the exam, unless `extra` says otherwise.
+ */
 const shortDay = (today, previous, cards, address, extra = {}) =>
   evaluateShortLinks({
     previous,
@@ -249,9 +252,11 @@ const shortDay = (today, previous, cards, address, extra = {}) =>
       { code: "AZ-104", practiceCards: [card(`${ASN}a`)] },
       { code: "GH-100", practiceCards: cards },
     ],
+    listed: new Map(),
     today,
     ...extra,
   });
+const silent = { state: null, alerts: [], elsewhere: [], unreadable: null };
 
 test("an address that only the short link opens is reported once, until it opens another one", () => {
   const cards = [card(learn(21))];
@@ -261,6 +266,7 @@ test("an address that only the short link opens is reported once, until it opens
       findings: [{ code: "GH-100", address: `${ASN}g`, since: "2026-12-29" }],
     },
     alerts: [{ code: "GH-100", address: `${ASN}g`, alsoOn: [] }],
+    elsewhere: [],
     unreadable: null,
   });
   const quiet = shortDay("2026-12-30", first.state, cards, `${ASN}g`);
@@ -281,17 +287,30 @@ test("an address that only the short link opens is reported once, until it opens
       shortDay("2027-01-01", other.state, page, address ?? undefined, {
         links: new Map(address ? [["GH-100", address]] : []),
       }),
-      { state: null, alerts: [], unreadable: null },
+      silent,
     );
 });
 
-test("what the list already reports, and a short link that gives no evidence, is no news", () => {
+test("where Microsoft's list names the exam, the list counts and the short link is only for the log", () => {
   const cards = [card(learn(21))];
-  const known = new Map([["GH-100", [`${ASN}g`]]]);
-  assert.deepEqual(
-    shortDay("2026-12-29", undefined, cards, `${ASN}g`, { known }),
-    { state: null, alerts: [], unreadable: null },
-  );
+  const day = (previous, listed) =>
+    shortDay("2026-12-30", previous, cards, `${ASN}g`, { listed });
+  const open = shortDay("2026-12-29", undefined, cards, `${ASN}g`);
+  // Learn and the list say 21; the short link opens a page of AI Skills Navigator without an assessment.
+  for (const previous of [undefined, open.state])
+    assert.deepEqual(day(previous, new Map([["GH-100", [learn(21)]]])), {
+      ...silent,
+      elsewhere: ["GH-100"],
+    });
+  // The list has the address of the short link and the page lacks it: evaluatePracticeList reports that.
+  assert.deepEqual(day(undefined, new Map([["GH-100", [`${ASN}g`]]])), silent);
+  // The list cannot be read, so nobody knows whether it names the exam: nothing new, and nothing is forgotten.
+  assert.deepEqual(day(undefined, null), silent);
+  assert.deepEqual(day(open.state, null), { ...silent, state: open.state });
+});
+
+test("a short link that gives no evidence is no news", () => {
+  const cards = [card(learn(21))];
   const open = shortDay("2026-12-29", undefined, cards, `${ASN}g`);
   const unread = shortDay("2026-12-30", open.state, cards, undefined, {
     links: new Map(),
@@ -312,7 +331,7 @@ test("what the list already reports, and a short link that gives no evidence, is
   assert.equal(failed("2027-01-01", two.state).unreadable, null);
   assert.deepEqual(
     shortDay("2027-01-02", two.state, cards, `${ASN}g`),
-    { state: open.state, alerts: [], unreadable: null },
+    { ...silent, state: open.state },
     "what was reported stays reported",
   );
 });

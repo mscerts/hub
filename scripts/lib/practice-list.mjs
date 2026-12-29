@@ -239,13 +239,16 @@ export function evaluatePracticeList({
 }
 
 /**
- * The same for the short links: { state, alerts, unreadable }.
+ * The same for the short links: { state, alerts, elsewhere, unreadable }.
  *   previous     the tracker's `practiceShortLinks`: { findings: [{ code, address, since }], failedSince?,
  *                failureReported? }, or undefined when nothing was open
  *   links        Map code -> address the short link opens, or null when they could not be read (`reason` says why)
  *   unread       Set of the codes whose short link gave no evidence this time: an open finding stays
- *   known        Map code -> [address] that another part of the watch already remembers for the exam
- * An address the page lacks is reported at once and once, until the short link opens another one.
+ *   listed       Microsoft's list (parsePracticeList), or null when it could not be read
+ * Where the list names an assessment of the exam, the list counts: a short link can open a page of AI Skills Navigator
+ * that shows no assessment (GH-100, opened signed in on 2026-12-30). `elsewhere` has the codes of those short links,
+ * for the log. For any other exam an address the page lacks is reported at once and once, until the short link opens
+ * another one; not while the list cannot be read, because it may name the exam.
  */
 export function evaluateShortLinks({
   previous,
@@ -253,14 +256,19 @@ export function evaluateShortLinks({
   reason = "",
   unread = new Set(),
   pages,
-  known = new Map(),
+  listed,
   today,
   failureDays = 5,
 }) {
-  if (!links) return notRead(previous, reason, today, failureDays);
+  if (!links)
+    return {
+      ...notRead(previous, reason, today, failureDays),
+      elsewhere: [],
+    };
   const before = new Map((previous?.findings ?? []).map((f) => [f.code, f]));
   const findings = [];
   const alerts = [];
+  const elsewhere = [];
   for (const { code, practiceCards } of pages) {
     const old = before.get(code);
     const address = links.get(code);
@@ -271,11 +279,15 @@ export function evaluateShortLinks({
     const key = practiceKey(address);
     const same = (other) => practiceKey(other) === key;
     if (practiceCards.some((card) => same(card.href))) continue;
-    if ((known.get(code) ?? []).some(same)) continue;
-    if (old && same(old.address)) {
+    if (listed?.get(code)?.length) {
+      if (!listed.get(code).some(same)) elsewhere.push(code);
+      continue;
+    }
+    if (old && (!listed || same(old.address))) {
       findings.push(old);
       continue;
     }
+    if (!listed) continue;
     findings.push({ code, address, since: today });
     alerts.push({
       code,
@@ -288,6 +300,7 @@ export function evaluateShortLinks({
   return {
     state: findings.length > 0 ? { findings } : null,
     alerts,
+    elsewhere,
     unreadable: null,
   };
 }
