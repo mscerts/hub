@@ -32,6 +32,39 @@ const providers = new Map(
   }),
 );
 
+/** The properties a reader can filter the resources by, in the order in which a card shows them. */
+export const RESOURCE_FACETS = ["source", "provider", "format", "access"];
+
+const values = (facet = "") =>
+  facet
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+
+/** A label, and the dot after it, never break: the line wraps only between two labels. */
+const NO_BREAK = "\u00a0";
+
+/**
+ * The line under a resource: "Third-party · MeasureUp · Practice test · Paid". A name is said once: "Microsoft Learn"
+ * needs no "Microsoft" before it, and a provider called like the source is left out.
+ */
+export function resourceLabels(resource) {
+  const [source, provider, ...rest] = RESOURCE_FACETS.map((facet) =>
+    values(resource[facet]),
+  );
+  const providers = provider.filter((name) => !source.includes(name));
+  return [
+    source.filter(
+      (name) => !providers.some((other) => other.startsWith(`${name} `)),
+    ),
+    providers,
+    ...rest,
+  ]
+    .filter((shown) => shown.length > 0)
+    .map((shown) => shown.join(", ").replaceAll(" ", NO_BREAK))
+    .join(`${NO_BREAK}· `);
+}
+
 // Existing MDX groups supply defaults; individual cards can override any facet.
 export function examResource(group, title, href) {
   const url = new URL(href, "https://msfthub.com");

@@ -5,7 +5,10 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { renderTabPanels } from "../../src/utils/render-tabs.mjs";
-import { examResource } from "../../src/utils/exam-resource.mjs";
+import {
+  examResource,
+  resourceLabels,
+} from "../../src/utils/exam-resource.mjs";
 
 const panelsOf = (html) =>
   parseFragment(html).childNodes.filter((node) =>
@@ -13,6 +16,15 @@ const panelsOf = (html) =>
   );
 const attr = (node, name) =>
   node.attrs.find((item) => item.name === name)?.value;
+const textOf = (node) =>
+  node.nodeName === "#text"
+    ? node.value
+    : (node.childNodes ?? []).map(textOf).join("");
+/** A card as LinkCard.astro writes it, as far as the resource list reads it. */
+const card = (title, href, attrs = "") =>
+  `<a href="${href}" class="docs-link-card flex" ${attrs}><span class="flex min-w-0"><span class="grid"></span><span class="min-w-0"> <span>${title}</span><span>About it</span></span></span></a>`;
+const group = (label, content, attrs = "") =>
+  `<div data-docs-tabs-content data-docs-tab-label="${label}" ${attrs}>${content}</div>`;
 
 test("exam filters distinguish paid tests, books, hub courses and restricted training", () => {
   assert.deepEqual(
@@ -73,6 +85,97 @@ test("exam resources stay visible and preserve old tab targets", () => {
       ),
     );
   }
+});
+
+test("every group of an exam page has its name as a heading, and the row of links leads to it", () => {
+  const { html, groups } = renderTabPanels(
+    group("Text", card("Microsoft Learn", "https://learn.microsoft.com/x")) +
+      group("Videos", '<div class="grid"></div>') +
+      group("Tests", "<aside><p>No practice assessment yet.</p></aside>") +
+      group("Paid", "<!-- nothing yet -->") +
+      group("Misc &amp; more", card("KC7", "https://kc7cyber.com/")),
+    "docs-tabs-1",
+    "/certs/security/sc-200/",
+  );
+  const boxes = parseFragment(html).childNodes;
+  assert.deepEqual(
+    boxes.map((box) =>
+      box.childNodes.filter(({ tagName }) => tagName === "h4").map(textOf),
+    ),
+    // a group without a resource or a note has no heading and no link
+    [["Text"], [], ["Tests"], [], ["Misc & more"]],
+  );
+  assert.deepEqual(
+    groups.map(({ label }) => label),
+    ["Text", "Tests", "Misc & more"],
+  );
+  const ids = boxes.map((box) => attr(box, "id"));
+  for (const { id } of groups) assert.ok(ids.includes(id), id);
+});
+
+test("a card says in plain text who made it, what it is and what it costs", () => {
+  const { html } = renderTabPanels(
+    group(
+      "Text",
+      card(
+        "Microsoft Learn",
+        "https://learn.microsoft.com/training/courses/az-104t00",
+      ) +
+        card("AZ-104 Study Guide Course", "/certs/courses/az-104/") +
+        card(
+          "The Definitive Guide to KQL",
+          "https://amzn.to/4jyHkVF",
+          'data-resource-source="Microsoft"',
+        ),
+    ) +
+      group(
+        "Videos",
+        card("John Savill - Study Cram", "https://www.youtube.com/watch?v=1") +
+          card("A series", "https://www.youtube.com/playlist?list=1"),
+        'data-resource-access="Restricted"',
+      ),
+    "docs-tabs-1",
+    "/certs/azure/az-104/",
+  );
+  const cards = (node) => [
+    ...(node.tagName === "a" ? [node] : []),
+    ...(node.childNodes ?? []).flatMap(cards),
+  ];
+  const labels = (node) =>
+    attr(node, "data-resource-labels") !== undefined
+      ? textOf(node)
+      : (node.childNodes ?? [])
+          .filter(({ attrs }) => attrs)
+          .map(labels)
+          .find(Boolean);
+  const list = parseFragment(html).childNodes.flatMap(cards);
+  const words = (line) => line.replaceAll("\u00a0", " ");
+  assert.deepEqual(list.map(labels).map(words), [
+    // the name says already that it is Microsoft's
+    "Microsoft Learn · Course · Free",
+    "MSFTHub · Course · Free",
+    "Microsoft · Amazon · Book · Paid",
+    "Third-party · John Savill · Video · Restricted",
+    "Third-party · YouTube · Video · Restricted",
+  ]);
+  // the filters read the same words from the card
+  assert.deepEqual(
+    ["source", "provider", "format", "access"].map((facet) =>
+      attr(list[2], `data-resource-${facet}`),
+    ),
+    ["Microsoft", "Amazon", "Book", "Paid"],
+  );
+  assert.doesNotMatch(html, /<button/);
+  // the line wraps only between two labels, and the dot stays with the label before it
+  assert.equal(
+    resourceLabels({
+      source: "Third-party",
+      provider: "Udemy",
+      format: "Course,Video",
+      access: "Paid,Free preview",
+    }),
+    "Third-party\u00a0· Udemy\u00a0· Course,\u00a0Video\u00a0· Paid,\u00a0Free\u00a0preview",
+  );
 });
 
 test("wrapped mobile tabs keep a visible selected-state border", () => {

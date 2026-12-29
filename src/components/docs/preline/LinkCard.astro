@@ -120,7 +120,10 @@ const cardIcon = isExternal
 </a>
 
 <style>
-  :global(:not(.grid)) > .docs-link-card + .docs-link-card {
+  /* a grid and a group of an exam page's resource list have a gap of their own */
+  :global(:not(.grid, [data-resource-group]))
+    > .docs-link-card
+    + .docs-link-card {
     margin-block-start: 1rem;
   }
 
