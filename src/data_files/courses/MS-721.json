@@ -1043,15 +1043,15 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoftteams/teams-recording-policy"
+                    "path": "/microsoftteams/teams-recording-compliance"
                   },
-                  "title": "Introduction to recording Microsoft Teams calls, meetings, and events - Microsoft Teams",
+                  "title": "Microsoft Teams compliance recording (third-party) - Microsoft Teams",
                   "class": "core",
-                  "source": "P2",
-                  "via": "/training/modules/extend-teams-phone-system-additional-services",
+                  "source": "P4",
+                  "evidence": "Microsoft Teams is enhanced to offer compliance recording of call and meeting communications by supporting integrations with certified, third-party, compliance recording solutions.",
                   "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
+                    "by": "maintainer",
+                    "at": "2026-12-29"
                   }
                 }
               ]
@@ -4648,6 +4648,12 @@
       "path": "/training/modules/plan-microsoft-teams-rooms-surface-hub",
       "reason": "Covers Microsoft Teams Rooms devices and spaces, a different product area from Audio Conferencing.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "configure-and-manage-teams-meetings-webinars-and-town-halls/configure-and-manage-audio-conferencing/assign-a-specific-audio-conferencing-number-to-a-user",
+      "path": "/troubleshoot/microsoftteams/teams-conferencing/need-a-license-error-when-assigning-a-number",
+      "reason": "A troubleshooting article for one error message.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "configure-and-manage-teams-meetings-webinars-and-town-halls/configure-and-manage-audio-conferencing/configure-audio-conferencing-for-teams",
@@ -8286,6 +8292,12 @@
       "at": "2026-11-04"
     },
     {
+      "taskKey": "configure-and-manage-teams-phone/create-and-configure-auto-attendants-and-call-queues/assign-phone-numbers-to-resource-accounts-including-toll-fre",
+      "path": "/troubleshoot/microsoftteams/teams-administration/following-application-instance-not-present-error",
+      "reason": "A troubleshooting article for one error message.",
+      "at": "2026-11-14"
+    },
+    {
       "taskKey": "configure-and-manage-teams-phone/create-and-configure-auto-attendants-and-call-queues/create-and-configure-resource-accounts",
       "path": "/azure/bot-service/provision-and-publish-a-bot",
       "reason": "Provisioning and publishing a bot in Azure is a developer task, a different job role.",
@@ -9930,6 +9942,12 @@
       "at": "2026-11-04"
     },
     {
+      "taskKey": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-phone-and-pstn-connectivity/identify-an-appropriate-compliance-recording-solution",
+      "path": "/microsoftteams/teams-recording-policy",
+      "reason": "The page is about every kind of Teams recording now; compliance recording has a page of its own.",
+      "at": "2026-12-29"
+    },
+    {
       "taskKey": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-phone-and-pstn-connectivity/plan-and-design-direct-routing",
       "path": "/microsoftteams/direct-routing-whats-new",
       "reason": "Dropped in review: narrow troubleshooting, error-code reference, other-role or generic overview; not needed for the planning task.",
@@ -10462,18 +10480,6 @@
       "path": "/azure/virtual-network/concepts-and-best-practices",
       "reason": "Azure virtual network design, a different product area from the Teams network architecture.",
       "at": "2026-11-04"
-    },
-    {
-      "taskKey": "configure-and-manage-teams-meetings-webinars-and-town-halls/configure-and-manage-audio-conferencing/assign-a-specific-audio-conferencing-number-to-a-user",
-      "path": "/troubleshoot/microsoftteams/teams-conferencing/need-a-license-error-when-assigning-a-number",
-      "reason": "A troubleshooting article for one error message.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "configure-and-manage-teams-phone/create-and-configure-auto-attendants-and-call-queues/assign-phone-numbers-to-resource-accounts-including-toll-fre",
-      "path": "/troubleshoot/microsoftteams/teams-administration/following-application-instance-not-present-error",
-      "reason": "A troubleshooting article for one error message.",
-      "at": "2026-11-14"
     }
   ]
 }

@@ -17,6 +17,14 @@ const PRODUCT_PAGES = 5;
 const NO_PRODUCT =
   /\b(cli|powershell|portal|bicep|terraform|template|overview|preview|classic)\b/;
 
+/** The title as the page shows it: a catalog title can have the site's old name and a note for Microsoft's writers. */
+const shown = (title) =>
+  title
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^(["'])(.+)\1 #.*$/, "$2")
+    .replace(/ ?\| Microsoft Docs["']?$/, "");
+
 /** What a reader reads: a title that differs only in case, punctuation or spaces is no new title. */
 const words = (text) =>
   text
@@ -51,7 +59,7 @@ function productReader(titles) {
 /**
  * What Learn calls a page now. `docs` is learnsync's documentation catalog ([{ url, title }]) and `modules` its module
  * catalog ([{ path, title }]). Returns (path, title) => null when the title still says the same, else { title }: the
- * catalog's title as it is, the way the builder takes it. A course cannot hold every title: { title, held } says that
+ * catalog's title with the product, the way the builder takes it. A course cannot hold every title: { title, held } says that
  * the new one marks the page as ended or as an exercise, so a person has to decide about the page.
  *
  * Most titles end with the name of the product, and whether the catalog has it depends on where it found the title:
@@ -66,10 +74,10 @@ export function titleReader({ docs = [], modules = [] }) {
   };
   for (const { url, title } of docs)
     if (url?.startsWith(LEARN) && title?.trim())
-      add(learnPath(url), title.replace(/\s+/g, " ").trim());
+      add(learnPath(url), shown(title));
   const products = productReader([...official].filter(([, title]) => title));
   for (const { path, title } of modules)
-    if (path && title?.trim()) add(path, title.replace(/\s+/g, " ").trim());
+    if (path && title?.trim()) add(path, shown(title));
 
   return (path, ours) => {
     const title = official.get(path);

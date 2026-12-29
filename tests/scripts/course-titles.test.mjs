@@ -39,6 +39,10 @@ const titleNow = titleReader({
       "/dynamics365/orders",
       "Post orders - Supply Chain Management | Dynamics 365",
     ),
+    doc(
+      "/power-platform/dependencies",
+      '"Check for dependencies | Microsoft Docs" # Intent and product brand in a unique string',
+    ),
     doc("/azure/old", "Create a file share (classic) - Azure Storage"),
     doc("/azure/how", "Tutorial: Create a share - Azure Storage"),
     { url: "https://docs.github.com/en/pages", title: "Something else" },
@@ -81,6 +85,12 @@ test("another title is Learn's own, as the catalog has it", () => {
       "/training/modules/agents",
       "Agents (GitHub Copilot)",
       "Agents (Microsoft Copilot)",
+    ],
+    // the page shows neither the old name of the site nor the note for Microsoft's writers
+    [
+      "/power-platform/dependencies",
+      '"Check for dependencies | Microsoft Docs" # Intent and product brand in a unique string',
+      "Check for dependencies",
     ],
     // the title of a module has no product at its end
     ["/training/modules/sql", "Query data", "Query data - Azure Storage"],
