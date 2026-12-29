@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { visibleExamStatuses } from "../../data_files/exam-status.mjs";
 import { examCodeOfEntry, changePath } from "../guide-changes/codes.mjs";
+import { tagName } from "../news-tag.mjs";
 import { isUpcomingVoucher } from "../voucher-upcoming.mjs";
 
 const azure = ["azure", "#0078D4", "#62bcff"];
@@ -106,11 +107,10 @@ export function cardsFor({ docs, archive, blog }, now = new Date()) {
       modified: (data.updatedDate ?? data.pubDate).toISOString(),
     });
     for (const tag of data.tags ?? []) {
-      const name = tag.toLowerCase();
-      const url = `/news/tag/${name}/`;
+      const url = `/news/tag/${tag.toLowerCase()}/`;
       add(
         url,
-        `${name === "ai" ? "AI" : name === "github" ? "GitHub" : name[0].toUpperCase() + name.slice(1)} news`,
+        `${tagName(tag)} news`,
         "News topic",
         news,
         [["View topic", url], allNews],

@@ -544,6 +544,8 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
     color: var(--nb-foreground);
     font-size: 1rem;
     line-height: 1.75;
+    /* a file path that is longer than a line of a phone made the whole page wider than the screen */
+    overflow-wrap: break-word;
   }
 
   .docs-content :global(:is(h2, h3, h4)[id]) {
