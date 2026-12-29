@@ -333,6 +333,21 @@
     };
     const toneFor = (value: string) => TONE[value] ?? "format";
     const filters = new Map<string, HTMLInputElement>();
+    // A label filters the list, so the cards above its card go or come back: the card stays where it was in the
+    // window. When the filter hides that card too, the nearest one that is left takes its place.
+    const keepInPlace = (card: HTMLElement, top: number) => {
+      const cards: HTMLElement[] = resources.map((resource) => resource.card);
+      const at = cards.indexOf(card);
+      const next =
+        cards.slice(at).find((other) => !other.hidden) ??
+        cards.slice(0, at).findLast((other) => !other.hidden);
+      if (!next) return;
+      if (next !== card) next.querySelector("a")?.focus({ preventScroll: true });
+      window.scrollBy({
+        top: next.getBoundingClientRect().top - top,
+        behavior: "instant",
+      });
+    };
     const resources = groups.flatMap((group) => {
       return [
         ...group.querySelectorAll<HTMLAnchorElement>("a.docs-link-card"),
@@ -384,7 +399,11 @@
           const key = `${kind}:${value}`;
           tag.dataset.resourceTag = key;
           tag.setAttribute("aria-label", `Filter by ${kind}: ${value}`);
-          tag.addEventListener("click", () => filters.get(key)!.click());
+          tag.addEventListener("click", () => {
+            const { top } = wrapper.getBoundingClientRect();
+            filters.get(key)!.click();
+            keepInPlace(wrapper, top);
+          });
           tag.textContent = value;
           tags.append(tag);
         }

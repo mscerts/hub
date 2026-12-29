@@ -88,24 +88,11 @@ const flipped = effective !== undefined && daysUntil(effective) <= 0;
 
 <script>
   import { daysUntil } from "@utils/guide-change-date.mjs";
+  import { setTocHeadings } from "@components/docs/client/toc";
 
   const roots = document.querySelectorAll<HTMLElement>(
     "[data-course-versions]",
   );
-
-  // "On this page" lists the headings of the first tab (current-...); once the upcoming course is the course
-  // the links go to its headings (upcoming-...), which the page built after the day does by itself
-  const pointTocAtUpcoming = () => {
-    document
-      .querySelectorAll<HTMLAnchorElement>("[data-docs-toc-link]")
-      .forEach((link) => {
-        const slug = link.dataset.docsTocSlug ?? "";
-        if (!slug.startsWith("current-")) return;
-        const next = `upcoming-${slug.slice("current-".length)}`;
-        link.dataset.docsTocSlug = next;
-        link.setAttribute("href", `#${next}`);
-      });
-  };
 
   // the strip of the two tabs of one course page, not the tabs of a task inside them
   const triggersOf = (root: HTMLElement) =>
@@ -133,7 +120,6 @@ const flipped = effective !== undefined && daysUntil(effective) <= 0;
     if (!root.hasAttribute("data-flipped") && daysUntil(effective) <= 0) {
       root.setAttribute("data-flipped", "");
       root.removeAttribute("id");
-      pointTocAtUpcoming();
       showUpcoming(root, location.hash !== "#upcoming");
       continue;
     }
@@ -189,21 +175,35 @@ const flipped = effective !== undefined && daysUntil(effective) <= 0;
         classify(container);
       }
     });
-    toggle.addEventListener("change", () => {
-      if (toggle.checked) root.setAttribute("data-only-changes", "");
-      else root.removeAttribute("data-only-changes");
-      // "On this page" follows: an entry for a task that is hidden would go nowhere
-      document
-        .querySelectorAll<HTMLAnchorElement>("[data-docs-toc-link]")
-        .forEach((link) => {
-          const target = document.getElementById(link.dataset.docsTocSlug ?? "");
-          const item = link.closest("li");
-          if (item)
-            item.hidden =
-              toggle.checked &&
-              Boolean(target?.hasAttribute("data-course-unchanged"));
-        });
-    });
+    // "On this page" follows the tab and the switch. The page is built with the headings of its first tab; an
+    // entry for a task of the other version, or for one that the switch hides, would go nowhere.
+    const versions = Array.from(
+      root.querySelectorAll<HTMLElement>(
+        ":scope > [data-docs-tabs] > [data-docs-tabs-content-wrapper] > [data-docs-tabs-content]",
+      ),
+    );
+    let listed: HTMLElement | undefined = versions[0] ?? root;
+    let onlyChanges = false;
+    const update = () => {
+      const open = versions.find((panel) => !panel.hidden) ?? root;
+      if (open === listed && toggle.checked === onlyChanges) return;
+      listed = open;
+      onlyChanges = toggle.checked;
+      root.toggleAttribute("data-only-changes", onlyChanges);
+      setTocHeadings(
+        Array.from(
+          open.querySelectorAll<HTMLElement>(":is(h2, h3, h4)[id]"),
+        ).filter(
+          (heading) =>
+            !(onlyChanges && heading.hasAttribute("data-course-unchanged")),
+        ),
+      );
+    };
+    const tabs = new MutationObserver(update);
+    for (const panel of versions)
+      tabs.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+    toggle.addEventListener("change", update);
+    update();
   }
 </script>
 

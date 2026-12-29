@@ -143,8 +143,10 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
 
     <div class="min-w-0 flex-1">
       <div
+        id="docs-main"
+        tabindex="-1"
         data-docs-main
-        class="mx-auto max-w-4xl px-5 py-8 sm:px-8 sm:py-12 lg:px-10"
+        class="mx-auto max-w-4xl px-5 py-8 outline-hidden sm:px-8 sm:py-12 lg:px-10"
       >
         <nav
           class="text-xs font-medium text-neutral-500 dark:text-[#9aa7b5]"
@@ -298,7 +300,10 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
                 aria-hidden="true"
               />
             </summary>
-            <div class="max-h-[calc(100dvh-10rem)] overflow-y-auto overscroll-contain border-t border-neutral-200/80 px-4 pb-4 dark:border-neutral-700/80">
+            <div
+              class="max-h-[calc(100dvh-10rem)] overflow-y-auto overscroll-contain border-t border-neutral-200/80 px-4 pb-4 dark:border-neutral-700/80"
+              data-docs-toc-scroll
+            >
               <DocsTableOfContents
                 headings={visibleHeadings}
                 variant="mobile"
@@ -307,6 +312,8 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
           </details>
         )}
 
+        {/* The browser shows the page from here on (MainLayout.astro): a long text must not keep the heading back. */}
+        <span id="docs-content-parsed" hidden></span>
         <article class="docs-content mt-10 max-w-none" data-pagefind-body>
           <slot />
         </article>
@@ -369,6 +376,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
         <div
           class="subtle-scrollbar sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto px-6 py-12"
           data-subtle-scrollbar
+          data-docs-toc-scroll
         >
           <DocsTableOfContents headings={visibleHeadings} />
           <div class="mt-8">
@@ -569,7 +577,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
 
   .docs-content
     :global(
-      a:not([data-docs-link-button]):not(.docs-link-card):not(.heading-anchor)
+      a:not([data-docs-link-button]):not(.docs-link-card)
     ) {
     color: var(--nb-info);
     text-decoration: underline;
@@ -579,7 +587,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
 
   .docs-content
     :global(
-      a:not([data-docs-link-button]):not(.docs-link-card):not(.heading-anchor)
+      a:not([data-docs-link-button]):not(.docs-link-card)
     ):hover {
     color: var(--nb-primary-hover);
   }
@@ -706,45 +714,72 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
     border-bottom: 0;
   }
 
+  /* The button takes no width of its own (the negative margin), so it never stands alone on a line. */
   .docs-content :global(.heading-anchor) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    width: 100%;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .docs-content :global(.heading-anchor-label) {
-    min-width: 0;
-  }
-
-  .docs-content :global(.heading-anchor-icon) {
-    flex: 0 0 auto;
+    position: relative;
+    display: inline-grid;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: -0.25rem -2.125rem -0.25rem 0.375rem;
+    place-items: center;
+    border-radius: 0.375rem;
     color: var(--nb-muted-foreground);
     font-family: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
-    font-size: 0.82em;
-    font-weight: 600;
+    letter-spacing: normal;
+    vertical-align: middle;
+    cursor: pointer;
     opacity: 0;
-    transform: translateX(-0.35rem);
     transition:
       opacity 160ms ease,
-      transform 160ms ease,
       color 160ms ease;
   }
 
-  .docs-content :global(.heading-anchor-icon svg) {
-    display: block;
-    width: 1em;
-    height: 1em;
+  .docs-content :global(.heading-anchor svg) {
+    width: 1.125rem;
+    height: 1.125rem;
   }
 
-  .docs-content :global(.heading-anchor:hover .heading-anchor-icon),
-  .docs-content :global(.heading-anchor:focus-visible .heading-anchor-icon) {
-    color: var(--nb-primary);
+  .docs-content :global(:is(h2, h3, h4):hover > .heading-anchor),
+  .docs-content :global(.heading-anchor:focus-visible),
+  .docs-content :global(.heading-anchor[data-note]) {
     opacity: 1;
-    transform: translateX(0);
+  }
+
+  .docs-content :global(.heading-anchor:is(:hover, :focus-visible, [data-note])) {
+    color: var(--nb-primary);
+  }
+
+  .docs-content :global(.heading-anchor:focus-visible) {
+    outline: 2px solid var(--nb-primary);
+  }
+
+  .docs-content :global(.heading-anchor[data-note]::after) {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.375rem;
+    background: var(--nb-foreground);
+    color: var(--nb-background);
+    content: attr(data-note);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  /* the page's own margin is narrower than the button there */
+  @media (width < 64rem) {
+    .docs-content :global(:is(h2, h3, h4)[id]) {
+      padding-right: 2.125rem;
+    }
+  }
+
+  /* no pointer that could hover over the heading */
+  @media (hover: none) {
+    .docs-content :global(.heading-anchor) {
+      opacity: 1;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -760,7 +795,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
         background-color 160ms ease;
     }
 
-    .docs-content :global(.heading-anchor-icon) {
+    .docs-content :global(.heading-anchor) {
       transition: none;
     }
   }
