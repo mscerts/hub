@@ -370,16 +370,20 @@ const { html, tabs, resourceBox } = renderTabPanels(
       });
   }
 
+  /** The section that the address names. */
+  function linkedSection() {
+    try {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      return id ? document.getElementById(id) : null;
+    } catch {
+      return null;
+    }
+  }
+
   function activateTabFromHash() {
     const hash = window.location.hash.slice(1);
     if (!hash) return;
-    let decoded = hash;
-    try {
-      decoded = decodeURIComponent(hash);
-    } catch {
-      decoded = "";
-    }
-    const target = decoded ? document.getElementById(decoded) : null;
+    const target = linkedSection();
     document
       .querySelectorAll<HTMLElement>("[data-docs-tabs]")
       .forEach((root) => {
@@ -415,6 +419,12 @@ const { html, tabs, resourceBox } = renderTabPanels(
       });
   }
 
+  // The browser goes to the section of a direct link by itself, but not to one in a tab that was still closed when
+  // it looked (Cloudflare can start this script seconds after the page). A page that is not at its top has been
+  // scrolled already, by the reader or by the way back to it.
+  const linked = linkedSection();
+  const wasClosed = linked !== null && linked.getClientRects().length === 0;
   initDocsTabs();
+  if (wasClosed && window.scrollY === 0) linked.scrollIntoView();
   window.addEventListener("hashchange", activateTabFromHash);
 </script>
