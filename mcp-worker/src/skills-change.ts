@@ -16,6 +16,7 @@ export function skillsChange(doc: DocPage, today = utcDay()) {
     skillsChange: {
       date: change.date,
       text: `${today < change.firstDay ? change.before : change.after} ${change.summary}`,
+      ...(change.reworded ? { reworded: change.reworded } : {}),
       ...(change.course ? { course: change.course } : {}),
       url: `${SITE}${change.path}`,
     },

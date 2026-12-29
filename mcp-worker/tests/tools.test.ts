@@ -664,11 +664,20 @@ describe("MCP content tools", () => {
     assert.deepEqual(skillsChangeOn(doc, "2027-01-10"), {
       skillsChangeOn: "2027-01-11",
     });
+    const reworded = [{ old: "Lock a resource", new: "Lock resources" }];
+    assert.deepEqual(
+      skillsChange(
+        { ...doc, skillsChange: { ...doc.skillsChange!, reworded } },
+        "2027-01-10",
+      ).skillsChange?.reworded,
+      reworded,
+    );
     for (const day of ["2027-01-11", "2027-02-09"]) {
       assert.equal(
         skillsChange(doc, day).skillsChange?.text,
         "They changed on January 11, 2027. One task is new.",
       );
+      assert.equal("reworded" in skillsChange(doc, day).skillsChange!, false);
       assert.deepEqual(skillsChangeOn(doc, day), {});
     }
     assert.deepEqual(skillsChange(doc, "2027-02-10"), {});

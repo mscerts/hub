@@ -287,7 +287,7 @@ export function courseTools(bundle: ContentBundle): RegisteredTool[] {
           "Pass the exam code, e.g. 'AZ-104', 'SC-300', 'PL-300'. " +
           "A course is long, so without 'section' you get its outline: the skill areas and skill groups with their numbers, and the skills of each group. " +
           "Then pass 'section' for the links of one skill group, each under the skill it belongs to. " +
-          "'skillsChange' says when the skills the exam measures change, or changed in the last 30 days, and which skills the course follows.",
+          "'skillsChange' says when the skills the exam measures change, or changed in the last 30 days, which skills the course follows, and the old and new words ('reworded') when only a few skills were reworded.",
         inputSchema: {
           type: "object",
           properties: {

@@ -116,6 +116,25 @@ export function changeSize(diff, kind) {
   return "major";
 }
 
+/** The most reworded tasks a banner names. */
+const NAMED_TASKS = 5;
+
+/**
+ * The reworded tasks of a change that adds and removes none, as `{ old, new }`, while there are few enough to name
+ * them. Two tasks count as one that was reworded when about half of their words are the same, so the comparison
+ * cannot say whether the exam still asks for the same thing ("device-enforced restrictions" became "app-enforced
+ * restrictions"): the reader sees the words. Empty for any other change.
+ */
+export function rewordedTasks(diff) {
+  if (!diff?.stats || diff.stats.added || diff.stats.removed) return [];
+  const pairs = (diff.domains ?? [])
+    .flatMap((domain) => domain.groups ?? [])
+    .flatMap((group) => group.items ?? [])
+    .filter((item) => item.kind === "reworded")
+    .map((item) => ({ old: item.old, new: item.new }));
+  return pairs.length <= NAMED_TASKS ? pairs : [];
+}
+
 function tasksSentence(stats) {
   const { added, removed, reworded, moved } = stats;
   const changed = added + removed;
@@ -125,7 +144,7 @@ function tasksSentence(stats) {
     if (moved)
       did.push(`moved ${someTasks(moved)} to another place in the guide`);
     return did.length
-      ? `Microsoft ${list(did)}, but the content of the study guide has not materially changed.`
+      ? `Microsoft ${list(did)}; all the others are the same.`
       : "";
   }
   const did = [];
@@ -510,6 +529,7 @@ export function versionState(
     stepBackFrom(versions, index, mistakes) !== null;
   const change = { diff, kind, effective, regressed };
   const when = effective ? guideChangeWhen(effective.date, now) : null;
+  const named = rewordedTasks(diff);
   const banner =
     when && kind !== "none" && !regressed
       ? {
@@ -518,6 +538,7 @@ export function versionState(
           basis: effective.basis,
           summary: summarise(diff, kind),
           size: changeSize(diff, kind),
+          ...(named.length ? { reworded: named } : {}),
           ...(announced && when.kind === "upcoming"
             ? { dateNote: announcedSentence(announced, pair.to) }
             : {}),

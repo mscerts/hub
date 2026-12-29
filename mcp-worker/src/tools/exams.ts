@@ -96,7 +96,7 @@ export function examTools(bundle: ContentBundle): RegisteredTool[] {
           "each is left out when Microsoft does not state it. " +
           "For an exam that has retired or was renamed, the answer is what became of it and where to read on. " +
           LIFECYCLE_HELP +
-          "'skillsChange' says when the skills the exam measures change, or changed in the last 30 days, and what Microsoft changed.",
+          "'skillsChange' says when the skills the exam measures change, or changed in the last 30 days, and what Microsoft changed; 'reworded' has the old and new words when only a few skills were reworded.",
         inputSchema: {
           type: "object",
           properties: {
