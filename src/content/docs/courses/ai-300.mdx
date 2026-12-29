@@ -2,10 +2,10 @@
 title: AI-300 Study Guide Course
 description: "Follow a structured AI-300 course organized by study guide task, with Microsoft Learn training and documentation."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AI-300 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-300?WT.mc_id=studentamb_165290). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AI-300 labs page](/certs/labs/azure/ai-300/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AI-300 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-300?WT.mc_id=studentamb_165290). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Most skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AI-300 labs page](/certs/labs/azure/ai-300/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [AI-300 Study Materials](/certs/azure/ai-300/) page.
 :::
@@ -85,16 +85,20 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Create workspaces with Azure PowerShell" href="https://learn.microsoft.com/azure/machine-learning/how-to-manage-workspace-powershell?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create workspaces by using Terraform" href="https://learn.microsoft.com/azure/machine-learning/how-to-manage-workspace-terraform?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Move workspace between subscriptions (preview)" href="https://learn.microsoft.com/azure/machine-learning/how-to-move-workspace?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure inbound and outbound network traffic" href="https://learn.microsoft.com/azure/machine-learning/how-to-access-azureml-behind-firewall?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure a private endpoint" href="https://learn.microsoft.com/azure/machine-learning/how-to-configure-private-link?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Disable shared key access to the workspace storage account" href="https://learn.microsoft.com/azure/machine-learning/how-to-disable-local-auth-storage?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit and manage Azure Machine Learning" href="https://learn.microsoft.com/azure/machine-learning/how-to-integrate-azure-policy?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Secure an Azure Machine Learning workspace with virtual networks - Azure Machine Learning" href="https://learn.microsoft.com/azure/machine-learning/how-to-secure-workspace-vnet?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot private endpoint connection" href="https://learn.microsoft.com/azure/machine-learning/how-to-troubleshoot-secure-connection-workspace?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to use workspace diagnostics" href="https://learn.microsoft.com/azure/machine-learning/how-to-workspace-diagnostic-api?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Upgrade workspace management to SDK v2" href="https://learn.microsoft.com/azure/machine-learning/migrate-to-v2-resource-workspace?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="CLI (v2) workspace YAML schema" href="https://learn.microsoft.com/azure/machine-learning/reference-yaml-workspace?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (9)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Configure inbound and outbound network traffic" href="https://learn.microsoft.com/azure/machine-learning/how-to-access-azureml-behind-firewall?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure a private endpoint" href="https://learn.microsoft.com/azure/machine-learning/how-to-configure-private-link?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Disable shared key access to the workspace storage account" href="https://learn.microsoft.com/azure/machine-learning/how-to-disable-local-auth-storage?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit and manage Azure Machine Learning" href="https://learn.microsoft.com/azure/machine-learning/how-to-integrate-azure-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Secure an Azure Machine Learning workspace with virtual networks - Azure Machine Learning" href="https://learn.microsoft.com/azure/machine-learning/how-to-secure-workspace-vnet?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot private endpoint connection" href="https://learn.microsoft.com/azure/machine-learning/how-to-troubleshoot-secure-connection-workspace?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to use workspace diagnostics" href="https://learn.microsoft.com/azure/machine-learning/how-to-workspace-diagnostic-api?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Upgrade workspace management to SDK v2" href="https://learn.microsoft.com/azure/machine-learning/migrate-to-v2-resource-workspace?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="CLI (v2) workspace YAML schema" href="https://learn.microsoft.com/azure/machine-learning/reference-yaml-workspace?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 

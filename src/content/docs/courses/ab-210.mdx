@@ -2,7 +2,7 @@
 title: AB-210 Study Guide Course
 description: "Follow a structured AB-210 course organized by study guide task, with Microsoft Learn training and documentation."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 import CourseVersions from '@components/CourseVersions.astro';
 
 :::note
@@ -354,20 +354,24 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Configure the Sales Accelerator for Daily Work Lists" href="https://learn.microsoft.com/dynamics365/sales/enable-configure-sales-accelerator?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Manage access and record types for sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/manage-access-record-type-sales-accelerator?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Add steps to define activities for sequences" href="https://learn.microsoft.com/dynamics365/sales/steps-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add condition steps to sequences" href="https://learn.microsoft.com/dynamics365/sales/adaptive-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign a sequence to a user or a team" href="https://learn.microsoft.com/dynamics365/sales/assign-sequence-other-users?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Sales Accelerator Settings for Sellers" href="https://learn.microsoft.com/dynamics365/sales/customize-sales-accelerator-sellers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Clone and edit a sequence in sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/edit-a-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Edit an active sequence and view version history" href="https://learn.microsoft.com/dynamics365/sales/edit-active-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add LinkedIn activities to a sequence" href="https://learn.microsoft.com/dynamics365/sales/linkedin-activities-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore the sales accelerator with sample data" href="https://learn.microsoft.com/dynamics365/sales/manage-sample-data?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage your sequences in the sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/manage-sequences-seller?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage tags for sequences" href="https://learn.microsoft.com/dynamics365/sales/manage-tags-for-sequences?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Personalize sales accelerator settings" href="https://learn.microsoft.com/dynamics365/sales/personalize-sales-accelerator?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Prioritize sales pipeline with work lists" href="https://learn.microsoft.com/dynamics365/sales/prioritize-sales-pipeline-through-work-list?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understand the up next widget on records" href="https://learn.microsoft.com/dynamics365/sales/understand-the-up-next-widget?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View details of sequence and its connected records" href="https://learn.microsoft.com/dynamics365/sales/view-sequence-details-connected-records?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (13)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Add condition steps to sequences" href="https://learn.microsoft.com/dynamics365/sales/adaptive-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Assign a sequence to a user or a team" href="https://learn.microsoft.com/dynamics365/sales/assign-sequence-other-users?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Sales Accelerator Settings for Sellers" href="https://learn.microsoft.com/dynamics365/sales/customize-sales-accelerator-sellers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Clone and edit a sequence in sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/edit-a-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Edit an active sequence and view version history" href="https://learn.microsoft.com/dynamics365/sales/edit-active-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add LinkedIn activities to a sequence" href="https://learn.microsoft.com/dynamics365/sales/linkedin-activities-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Explore the sales accelerator with sample data" href="https://learn.microsoft.com/dynamics365/sales/manage-sample-data?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage your sequences in the sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/manage-sequences-seller?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage tags for sequences" href="https://learn.microsoft.com/dynamics365/sales/manage-tags-for-sequences?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Personalize sales accelerator settings" href="https://learn.microsoft.com/dynamics365/sales/personalize-sales-accelerator?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Prioritize sales pipeline with work lists" href="https://learn.microsoft.com/dynamics365/sales/prioritize-sales-pipeline-through-work-list?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Understand the up next widget on records" href="https://learn.microsoft.com/dynamics365/sales/understand-the-up-next-widget?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View details of sequence and its connected records" href="https://learn.microsoft.com/dynamics365/sales/view-sequence-details-connected-records?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -1215,20 +1219,24 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Configure the Sales Accelerator for Daily Work Lists" href="https://learn.microsoft.com/dynamics365/sales/enable-configure-sales-accelerator?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Manage access and record types for sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/manage-access-record-type-sales-accelerator?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Add steps to define activities for sequences" href="https://learn.microsoft.com/dynamics365/sales/steps-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add condition steps to sequences" href="https://learn.microsoft.com/dynamics365/sales/adaptive-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign a sequence to a user or a team" href="https://learn.microsoft.com/dynamics365/sales/assign-sequence-other-users?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Sales Accelerator Settings for Sellers" href="https://learn.microsoft.com/dynamics365/sales/customize-sales-accelerator-sellers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Clone and edit a sequence in sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/edit-a-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Edit an active sequence and view version history" href="https://learn.microsoft.com/dynamics365/sales/edit-active-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add LinkedIn activities to a sequence" href="https://learn.microsoft.com/dynamics365/sales/linkedin-activities-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore the sales accelerator with sample data" href="https://learn.microsoft.com/dynamics365/sales/manage-sample-data?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage your sequences in the sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/manage-sequences-seller?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage tags for sequences" href="https://learn.microsoft.com/dynamics365/sales/manage-tags-for-sequences?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Personalize sales accelerator settings" href="https://learn.microsoft.com/dynamics365/sales/personalize-sales-accelerator?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Prioritize sales pipeline with work lists" href="https://learn.microsoft.com/dynamics365/sales/prioritize-sales-pipeline-through-work-list?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understand the up next widget on records" href="https://learn.microsoft.com/dynamics365/sales/understand-the-up-next-widget?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View details of sequence and its connected records" href="https://learn.microsoft.com/dynamics365/sales/view-sequence-details-connected-records?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (13)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Add condition steps to sequences" href="https://learn.microsoft.com/dynamics365/sales/adaptive-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Assign a sequence to a user or a team" href="https://learn.microsoft.com/dynamics365/sales/assign-sequence-other-users?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Sales Accelerator Settings for Sellers" href="https://learn.microsoft.com/dynamics365/sales/customize-sales-accelerator-sellers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Clone and edit a sequence in sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/edit-a-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Edit an active sequence and view version history" href="https://learn.microsoft.com/dynamics365/sales/edit-active-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add LinkedIn activities to a sequence" href="https://learn.microsoft.com/dynamics365/sales/linkedin-activities-sequence?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Explore the sales accelerator with sample data" href="https://learn.microsoft.com/dynamics365/sales/manage-sample-data?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage your sequences in the sales accelerator" href="https://learn.microsoft.com/dynamics365/sales/manage-sequences-seller?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage tags for sequences" href="https://learn.microsoft.com/dynamics365/sales/manage-tags-for-sequences?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Personalize sales accelerator settings" href="https://learn.microsoft.com/dynamics365/sales/personalize-sales-accelerator?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Prioritize sales pipeline with work lists" href="https://learn.microsoft.com/dynamics365/sales/prioritize-sales-pipeline-through-work-list?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Understand the up next widget on records" href="https://learn.microsoft.com/dynamics365/sales/understand-the-up-next-widget?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View details of sequence and its connected records" href="https://learn.microsoft.com/dynamics365/sales/view-sequence-details-connected-records?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 

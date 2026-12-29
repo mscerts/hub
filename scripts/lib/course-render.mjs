@@ -7,7 +7,8 @@
  * "Documentation" (docs pages). Core picks come first in each tab; a supporting pick follows them (maintainer,
  * 2026-10-20: no separate tab for them; 2026-10-21: no description on any button, the relation and the reason
  * stay in the course file). A tab with nothing in it is left out; a task with no pick at all says that none is
- * picked yet (it never says that Microsoft has none: Learn covers most of these tasks).
+ * picked yet (it never says that Microsoft has none: Learn covers most of these tasks). A task with many pages
+ * shows its core ones and keeps the supporting ones behind "More pages" (since 2026-12-29, foldSupporting).
  *
  * There are no draft pages (maintainer, 2026-10-21): a generated page is an ordinary page of the site, and it is
  * only reachable from the exam pages, the sidebar or the landing page when the maintainer links it there.
@@ -86,19 +87,67 @@ function card(pick, indent, mark, change = null) {
   return `${base} tone="review" description="${attr(text)}"/>`;
 }
 
+/** A task with more pages than this shows its core pages; the supporting ones are behind "More pages". */
+export const MANY_PAGES = 20;
+/** Fewer supporting pages than this stay with the others: a button that hides two cards saves nobody anything. */
+const FOLD_AT_LEAST = 4;
+/** How many pages a tab without a core page shows: the first ones, in the order of the builder. */
+const SHOWN_WITHOUT_CORE = 4;
+
+/**
+ * The pages of one tab of a task with many pages, split into those the reader sees and those behind "More pages": the
+ * supporting ones that `mayFold(pick)` lets go.
+ */
+function foldSupporting(picks, mayFold) {
+  const supporting = picks.filter((p) => p.class === "supporting");
+  const first =
+    supporting.length === picks.length
+      ? supporting.slice(0, SHOWN_WITHOUT_CORE)
+      : [];
+  const folded = supporting.filter((p) => !first.includes(p) && mayFold(p));
+  return folded.length < FOLD_AT_LEAST
+    ? { seen: picks, folded: [] }
+    : { seen: picks.filter((p) => !folded.includes(p)), folded };
+}
+
 /**
  * The tab of a task. `markOf(pick)` returns the numbered review mark of a pick, or null; `changeOf(pick)` the
- * { change, tag } of a card that only one version of the course has, or null.
+ * { change, tag } of a card that only one version of the course has, or null; `mayFold` (see foldSupporting) is given
+ * for a task with many pages.
  */
-function tab(label, picks, markOf, changeOf = () => null) {
+function tab(label, picks, markOf, changeOf = () => null, mayFold = null) {
   if (picks.length === 0) return [];
+  const { seen, folded } = mayFold
+    ? foldSupporting(picks, mayFold)
+    : { seen: picks, folded: [] };
+  const grid = (list, indent) => [
+    `${indent}<CardGrid>`,
+    ...list.map((p) => card(p, `${indent}  `, markOf(p), changeOf(p))),
+    `${indent}</CardGrid>`,
+  ];
   return [
     `  <TabItem label="${label}">`,
-    "    <CardGrid>",
-    ...picks.map((p) => card(p, "      ", markOf(p), changeOf(p))),
-    "    </CardGrid>",
+    ...grid(seen, "    "),
+    ...(folded.length
+      ? [
+          `    <Dropdown title="More pages (${folded.length})" description="Related steps and deeper details. Read the pages above first." icon="ph:books">`,
+          ...grid(folded, "      "),
+          "    </Dropdown>",
+        ]
+      : []),
     "  </TabItem>",
   ];
+}
+
+const DOCS_IMPORT =
+  "import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';";
+
+/** The finished page: its lines as text, with the drop-down among the imports when a task needs one. */
+function pageOf(lines) {
+  const text = `${lines.join("\n").replace(/\n+$/, "")}\n`;
+  return text.includes("<Dropdown ")
+    ? text.replace(DOCS_IMPORT, DOCS_IMPORT.replace("Tabs,", "Dropdown, Tabs,"))
+    : text;
 }
 
 /** Picks split into the two tabs of the page: the Learning tab (modules and units), then the Documentation tab. */
@@ -454,6 +503,16 @@ function courseBody(
   },
 ) {
   const taskIds = shown ?? headingIds(course, only);
+  const pointedTo = new Set(
+    course.domains
+      .flatMap((domain) => domain.groups)
+      .flatMap((group) => group.tasks)
+      .flatMap((task) => [
+        ...(task.overlaps ?? []),
+        ...(task.docOverlaps ?? []),
+      ])
+      .map((o) => `${o.shownUnder}|${o.path}`),
+  );
   const out = [];
   if (course.audience)
     out.push(
@@ -490,9 +549,18 @@ function courseBody(
         const markOf = (pick) =>
           marks.get(`${task.key}|${pick.target.path}`) ?? null;
         const change = (pick) => (changeOf ? changeOf(task, pick) : null);
+        // what the page counts or points to stays in view: a marked card, and a page that the note of another task
+        // says is listed here
+        const mayFold =
+          learning.length + docs.length > MANY_PAGES
+            ? (pick) =>
+                !markOf(pick) &&
+                !change(pick) &&
+                !pointedTo.has(`${task.key}|${pick.target.path}`)
+            : null;
         const tabs = [
-          ...tab("Learning", learning, markOf, change),
-          ...tab("Documentation", docs, markOf, change),
+          ...tab("Learning", learning, markOf, change, mayFold),
+          ...tab("Documentation", docs, markOf, change, mayFold),
         ];
         const overlap = overlapNote(task, taskIds);
         if (tabs.length === 0 && overlap.length) out.push(...overlap);
@@ -511,14 +579,26 @@ function courseBody(
 }
 
 /**
+ * What the opening note says about the fundamentals, with a space before it, or "": not every skill group has some, and
+ * the sentence has to be true of the page. `courses` are the versions of the course the page shows.
+ */
+function fundamentalsSentence(...courses) {
+  const groups = courses.flatMap((course) =>
+    course.domains.flatMap((domain) => domain.groups ?? []),
+  );
+  const open = groups.filter((group) => group.foundations?.length).length;
+  if (open === 0) return "";
+  if (open === groups.length)
+    return " Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks.";
+  return ` ${open > groups.length / 2 ? "Most" : "Some"} skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks.`;
+}
+
+/**
  * The opening of a course that follows a blueprint survey: a caution that Microsoft has not confirmed the exam and
  * where the skills come from, then what the course is. `studyGuide` is the address of the hub's own page with these
  * skills, which stands in for the study guide Microsoft has not published.
  */
-function surveyIntro(
-  course,
-  { examPage, prepare, studyGuide, hasFoundations },
-) {
+function surveyIntro(course, { examPage, prepare, studyGuide, fundamentals }) {
   const { source, posted } = surveyOf(course);
   const manual = [...eachPick(course)].some(
     ({ pick }) => pick.target.kind === "postgresql",
@@ -529,7 +609,7 @@ function surveyIntro(
     ":::",
     "",
     ":::note",
-    `This course is a collection of Microsoft Learn modules and documentation pages${manual ? ", and of pages of the PostgreSQL manual" : ""}, arranged by the skills in the survey${studyGuide ? ` (see our [unofficial ${course.code} study guide](${studyGuide}))` : ""}. Each task of the survey links to the training and the documentation that cover it.${hasFoundations ? " Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks." : ""} Tutorials and quickstarts are left out, and the exercises are inside the modules.`,
+    `This course is a collection of Microsoft Learn modules and documentation pages${manual ? ", and of pages of the PostgreSQL manual" : ""}, arranged by the skills in the survey${studyGuide ? ` (see our [unofficial ${course.code} study guide](${studyGuide}))` : ""}. Each task of the survey links to the training and the documentation that cover it.${fundamentals} Tutorials and quickstarts are left out, and the exercises are inside the modules.`,
     ...introGuidance(course, { examPage, prepare }),
     ":::",
     "",
@@ -539,19 +619,19 @@ function surveyIntro(
 /** The opening note of a course page: what the course is, and how it fits the hub's preparation guidance. */
 function introNote(
   course,
-  { labPage, examPage, prepare, studyGuide, version, hasFoundations },
+  { labPage, examPage, prepare, studyGuide, version, fundamentals },
 ) {
   if (surveyOf(course))
     return surveyIntro(course, {
       examPage,
       prepare,
       studyGuide,
-      hasFoundations,
+      fundamentals,
     });
   const guideUrl = `https://learn.microsoft.com/credentials/certifications/resources/study-guides/${course.code.toLowerCase()}${TRACKING}`;
   return [
     ":::note",
-    `This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official ${course.code} study guide](${guideUrl})${version}. Each task of the guide links to the Microsoft Learn training and the documentation that cover it.${hasFoundations ? " Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks." : ""} Exercises, guided projects, tutorials and quickstarts are on ${labPage ? `the [${course.code} labs page](${labPage})` : "the lab page"}, not here.`,
+    `This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official ${course.code} study guide](${guideUrl})${version}. Each task of the guide links to the Microsoft Learn training and the documentation that cover it.${fundamentals} Exercises, guided projects, tutorials and quickstarts are on ${labPage ? `the [${course.code} labs page](${labPage})` : "the lab page"}, not here.`,
     ...introGuidance(course, { examPage, prepare }),
     ":::",
     "",
@@ -578,9 +658,6 @@ export function renderCourse(
       m,
     ]),
   );
-  const hasFoundations = course.domains.some((d) =>
-    (d.groups ?? []).some((g) => g.foundations?.length),
-  );
   const out = [
     "---",
     `title: ${only ? JSON.stringify(`${course.code} Study Guide Course: ${plain(only)}${review ? " (review copy)" : ""}`) : `${course.code} Study Guide Course${review ? " (review copy)" : ""}`}`,
@@ -592,7 +669,7 @@ export function renderCourse(
           : fullDescription(course),
     )}"`,
     "---",
-    "import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';",
+    DOCS_IMPORT,
     "",
     ...introNote(course, {
       labPage,
@@ -600,7 +677,7 @@ export function renderCourse(
       prepare,
       studyGuide,
       version,
-      hasFoundations,
+      fundamentals: fundamentalsSentence(course),
     }),
   ];
   if (only)
@@ -618,7 +695,7 @@ export function renderCourse(
       "",
     );
   out.push(...courseBody(course, { review, only, marks }));
-  return `${out.join("\n").replace(/\n+$/, "")}\n`;
+  return pageOf(out);
 }
 
 /** The markup of a marked task heading: its words, then a badge that says it in words (colour is never the only cue). */
@@ -751,15 +828,12 @@ export function renderCoursePrevious(
   const version = current.inputs?.guideAsOf
     ? ` (${plain(current.inputs.guideAsOf)} version)`
     : "";
-  const hasFoundations = [current, previous].some((c) =>
-    c.domains.some((d) => (d.groups ?? []).some((g) => g.foundations?.length)),
-  );
   const out = [
     "---",
     `title: ${current.code} Study Guide Course`,
     `description: "${attr(fullDescription(current))}"`,
     "---",
-    "import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';",
+    DOCS_IMPORT,
     "import CourseVersions from '@components/CourseVersions.astro';",
     "",
     ...introNote(current, {
@@ -767,7 +841,7 @@ export function renderCoursePrevious(
       examPage,
       prepare,
       version,
-      hasFoundations,
+      fundamentals: fundamentalsSentence(current, previous),
     }),
     `<CourseVersions currentLabel="${attr(labels.current)}" previousLabel="${attr(labels.previous)}">`,
     "",
@@ -793,7 +867,7 @@ export function renderCoursePrevious(
     "",
     "</CourseVersions>",
   ];
-  return `${out.join("\n").replace(/\n+$/, "")}\n`;
+  return pageOf(out);
 }
 
 /**
@@ -811,18 +885,21 @@ export function renderCourseVersions(
   const version = next.inputs?.guideAsOf
     ? ` (${plain(next.inputs.guideAsOf)} version)`
     : "";
-  const hasFoundations = [current, next].some((c) =>
-    c.domains.some((d) => (d.groups ?? []).some((g) => g.foundations?.length)),
-  );
   const out = [
     "---",
     `title: ${next.code} Study Guide Course`,
     `description: "${attr(fullDescription(next))}"`,
     "---",
-    "import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';",
+    DOCS_IMPORT,
     "import CourseVersions from '@components/CourseVersions.astro';",
     "",
-    ...introNote(next, { labPage, examPage, prepare, version, hasFoundations }),
+    ...introNote(next, {
+      labPage,
+      examPage,
+      prepare,
+      version,
+      fundamentals: fundamentalsSentence(current, next),
+    }),
     `<CourseVersions effective="${effective}" currentLabel="${attr(labels.current)}" upcomingLabel="${attr(labels.upcoming)}">`,
     "",
     '<div slot="current">',
@@ -848,7 +925,7 @@ export function renderCourseVersions(
     "",
     "</CourseVersions>",
   ];
-  return `${out.join("\n").replace(/\n+$/, "")}\n`;
+  return pageOf(out);
 }
 
 /**
@@ -864,9 +941,6 @@ export function renderCourseSingle(
   const version = course.inputs?.guideAsOf
     ? ` (${plain(course.inputs.guideAsOf)} version)`
     : "";
-  const hasFoundations = course.domains.some((d) =>
-    (d.groups ?? []).some((g) => g.foundations?.length),
-  );
   const headings = htmlHeadings(
     course,
     null,
@@ -887,7 +961,7 @@ export function renderCourseSingle(
     `title: ${course.code} Study Guide Course`,
     `description: "${attr(fullDescription(course))}"`,
     "---",
-    "import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';",
+    DOCS_IMPORT,
     "import CourseVersions from '@components/CourseVersions.astro';",
     "",
     ...introNote(course, {
@@ -895,7 +969,7 @@ export function renderCourseSingle(
       examPage,
       prepare,
       version,
-      hasFoundations,
+      fundamentals: fundamentalsSentence(course),
     }),
     "<CourseVersions single>",
     "",
@@ -909,5 +983,5 @@ export function renderCourseSingle(
     "",
     "</CourseVersions>",
   ];
-  return `${out.join("\n").replace(/\n+$/, "")}\n`;
+  return pageOf(out);
 }

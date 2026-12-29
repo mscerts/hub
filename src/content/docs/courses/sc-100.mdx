@@ -2,7 +2,7 @@
 title: SC-100 Study Guide Course
 description: "Follow a structured SC-100 course organized by study guide task, with Microsoft Learn training and documentation for Microsoft Cybersecurity Architect."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 
 :::note
 This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official SC-100 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-100?WT.mc_id=studentamb_165290) (October 21, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [SC-100 labs page](/certs/labs/security/sc-100/), not here.
@@ -418,19 +418,23 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Secure autonomous agents with Conditional Access - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/conditional-access/policy-autonomous-agents?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Govern agent access to data in Azure Database for PostgreSQL flexible server" href="https://learn.microsoft.com/entra/agent-id/govern-agent-access-azure-postgresql?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Conditional Access Setup: Users, Groups, Agents, and Workload Identities" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-users-groups?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Conditional Access for workload identities" href="https://learn.microsoft.com/entra/identity/conditional-access/workload-identity?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Conditional Access Templates: Simplify Security" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-policy-common?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan Your Microsoft Entra Conditional Access Deployment" href="https://learn.microsoft.com/entra/identity/conditional-access/plan-conditional-access?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What are Microsoft Entra Conditional Access policy plans? (preview) - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-policy-plans?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create a Conditional Access policy plan (preview) - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/conditional-access/how-to-create-conditional-access-policy-plan?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage agent identities in your organization" href="https://learn.microsoft.com/entra/agent-id/manage-agent-identities-admin?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to Use Conditions in Conditional Access Policies" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-conditions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to Configure Grant Controls in Microsoft Entra" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-grant?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Conditional Access insights and reporting workbook" href="https://learn.microsoft.com/entra/identity/conditional-access/howto-conditional-access-insights-reporting?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Conditional Access Policy Insights: Monitoring and Evaluation" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-report-only?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshooting sign-in problems with Conditional Access" href="https://learn.microsoft.com/entra/identity/conditional-access/troubleshoot-conditional-access?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="The Conditional Access What If tool" href="https://learn.microsoft.com/entra/identity/conditional-access/what-if-tool?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (12)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Microsoft Entra Conditional Access for workload identities" href="https://learn.microsoft.com/entra/identity/conditional-access/workload-identity?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Conditional Access Templates: Simplify Security" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-policy-common?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Plan Your Microsoft Entra Conditional Access Deployment" href="https://learn.microsoft.com/entra/identity/conditional-access/plan-conditional-access?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="What are Microsoft Entra Conditional Access policy plans? (preview) - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-policy-plans?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create a Conditional Access policy plan (preview) - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/conditional-access/how-to-create-conditional-access-policy-plan?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage agent identities in your organization" href="https://learn.microsoft.com/entra/agent-id/manage-agent-identities-admin?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to Use Conditions in Conditional Access Policies" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-conditions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to Configure Grant Controls in Microsoft Entra" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-grant?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Conditional Access insights and reporting workbook" href="https://learn.microsoft.com/entra/identity/conditional-access/howto-conditional-access-insights-reporting?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Conditional Access Policy Insights: Monitoring and Evaluation" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-report-only?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshooting sign-in problems with Conditional Access" href="https://learn.microsoft.com/entra/identity/conditional-access/troubleshoot-conditional-access?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="The Conditional Access What If tool" href="https://learn.microsoft.com/entra/identity/conditional-access/what-if-tool?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -575,35 +579,39 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="What is Privileged Identity Management?" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-configure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign eligible group membership and ownership in access packages via Privileged Identity Management for Groups" href="https://learn.microsoft.com/entra/id-governance/entitlement-management-access-package-eligible?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Using groups managed by Privileged Identity Management with access packages" href="https://learn.microsoft.com/entra/id-governance/entitlement-management-access-package-pim-reference?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Security alerts for Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-configure-security-alerts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure security alerts for Azure roles in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-alerts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra roles Discovery and insights (preview) in Privileged Identity Management former Security Wizard" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-security-wizard?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot resource access denied in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign Azure Role-based access control (RBAC) Roles - Entitlement management" href="https://learn.microsoft.com/entra/id-governance/entitlement-management-azure-role-assignments?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Deploying policies for governing access to applications integrated with Microsoft Entra ID" href="https://learn.microsoft.com/entra/id-governance/identity-governance-applications-deploy?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View audit report for Azure resource roles in Privileged Identity Management (PIM)" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/azure-pim-resource-rbac?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Approve activation requests for group members and owners" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-approval-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign eligibility for a group in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-assign-member-owner?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit activity history for group assignments in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-audit?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Bring groups into Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-discover-groups?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Extend or renew PIM for groups assignments" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-renew-extend?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure PIM for Groups settings" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-role-settings?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Approve or deny requests for Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-approval-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan a Privileged Identity Management deployment" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-deployment-plan?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Start using PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-getting-started?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Microsoft Entra role settings in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Renew Microsoft Entra role assignments in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-renew-extend?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View audit log report for Microsoft Entra roles in Microsoft Entra PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-use-audit-log?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Approve requests for Azure resource roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-approval-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign Azure resource roles in Privileged Identity Management - Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Azure resource role settings in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Discover Azure resources to manage in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-discover-resources?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Renew Azure resource role assignments in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-renew-extend?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure custom extensions for PIM role activation (Preview) - Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/privileged-identity-management-custom-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (28)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Assign eligible group membership and ownership in access packages via Privileged Identity Management for Groups" href="https://learn.microsoft.com/entra/id-governance/entitlement-management-access-package-eligible?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Using groups managed by Privileged Identity Management with access packages" href="https://learn.microsoft.com/entra/id-governance/entitlement-management-access-package-pim-reference?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Security alerts for Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-configure-security-alerts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure security alerts for Azure roles in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-alerts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra roles Discovery and insights (preview) in Privileged Identity Management former Security Wizard" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-security-wizard?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot resource access denied in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Assign Azure Role-based access control (RBAC) Roles - Entitlement management" href="https://learn.microsoft.com/entra/id-governance/entitlement-management-azure-role-assignments?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Deploying policies for governing access to applications integrated with Microsoft Entra ID" href="https://learn.microsoft.com/entra/id-governance/identity-governance-applications-deploy?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View audit report for Azure resource roles in Privileged Identity Management (PIM)" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/azure-pim-resource-rbac?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Approve activation requests for group members and owners" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-approval-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Assign eligibility for a group in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-assign-member-owner?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit activity history for group assignments in Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-audit?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Bring groups into Privileged Identity Management" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-discover-groups?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Extend or renew PIM for groups assignments" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-renew-extend?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure PIM for Groups settings" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/groups-role-settings?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Approve or deny requests for Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-approval-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Plan a Privileged Identity Management deployment" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-deployment-plan?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Start using PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-getting-started?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Assign Microsoft Entra roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Microsoft Entra role settings in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Renew Microsoft Entra role assignments in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-renew-extend?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View audit log report for Microsoft Entra roles in Microsoft Entra PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-use-audit-log?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Approve requests for Azure resource roles in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-approval-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Assign Azure resource roles in Privileged Identity Management - Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Azure resource role settings in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Discover Azure resources to manage in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-discover-resources?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Renew Azure resource role assignments in PIM" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-renew-extend?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure custom extensions for PIM role activation (Preview) - Microsoft Entra ID Governance" href="https://learn.microsoft.com/entra/id-governance/privileged-identity-management/privileged-identity-management-custom-extensions?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -867,18 +875,22 @@ The Microsoft Learn module "Design solutions for security posture management in 
       <LinkCard title="Other threat protections" href="https://learn.microsoft.com/azure/defender-for-cloud/other-threat-protections?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is Serverless protection?" href="https://learn.microsoft.com/azure/defender-for-cloud/serverless-protection?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is Microsoft Defender for Storage" href="https://learn.microsoft.com/azure/defender-for-cloud/defender-for-storage-introduction?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Kubernetes data plane hardening" href="https://learn.microsoft.com/azure/defender-for-cloud/kubernetes-workload-protections?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Review workload protection in Microsoft Defender for Cloud" href="https://learn.microsoft.com/azure/defender-for-cloud/workload-protections-dashboard?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore and investigate Defender for SQL security alerts" href="https://learn.microsoft.com/azure/defender-for-cloud/defender-for-sql-alerts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Defender for Storage on-upload malware scanning" href="https://learn.microsoft.com/azure/defender-for-cloud/on-upload-malware-scanning?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Scale a Defender for Servers deployment" href="https://learn.microsoft.com/azure/defender-for-cloud/plan-defender-for-servers-scale?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Serverless protection recommendations" href="https://learn.microsoft.com/azure/defender-for-cloud/recommendations-reference-serverless-protection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot Defender for SQL on Machines Configuration - Microsoft Defender for Cloud" href="https://learn.microsoft.com/azure/defender-for-cloud/troubleshoot-sql-machines-guide?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Verify SQL Machine Protection - Microsoft Defender for Cloud" href="https://learn.microsoft.com/azure/defender-for-cloud/verify-machine-protection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Vulnerability management for containers" href="https://learn.microsoft.com/azure/defender-for-cloud/agentless-vulnerability-assessment-azure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Kubernetes misconfiguration enforcement" href="https://learn.microsoft.com/azure/defender-for-cloud/kubernetes-misconfiguration-enforcement?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of the extensions that collect data from your workloads" href="https://learn.microsoft.com/azure/defender-for-cloud/monitoring-components?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (11)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Kubernetes data plane hardening" href="https://learn.microsoft.com/azure/defender-for-cloud/kubernetes-workload-protections?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Review workload protection in Microsoft Defender for Cloud" href="https://learn.microsoft.com/azure/defender-for-cloud/workload-protections-dashboard?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Explore and investigate Defender for SQL security alerts" href="https://learn.microsoft.com/azure/defender-for-cloud/defender-for-sql-alerts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Defender for Storage on-upload malware scanning" href="https://learn.microsoft.com/azure/defender-for-cloud/on-upload-malware-scanning?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Scale a Defender for Servers deployment" href="https://learn.microsoft.com/azure/defender-for-cloud/plan-defender-for-servers-scale?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Serverless protection recommendations" href="https://learn.microsoft.com/azure/defender-for-cloud/recommendations-reference-serverless-protection?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot Defender for SQL on Machines Configuration - Microsoft Defender for Cloud" href="https://learn.microsoft.com/azure/defender-for-cloud/troubleshoot-sql-machines-guide?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Verify SQL Machine Protection - Microsoft Defender for Cloud" href="https://learn.microsoft.com/azure/defender-for-cloud/verify-machine-protection?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Vulnerability management for containers" href="https://learn.microsoft.com/azure/defender-for-cloud/agentless-vulnerability-assessment-azure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Kubernetes misconfiguration enforcement" href="https://learn.microsoft.com/azure/defender-for-cloud/kubernetes-misconfiguration-enforcement?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Overview of the extensions that collect data from your workloads" href="https://learn.microsoft.com/azure/defender-for-cloud/monitoring-components?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -1163,30 +1175,34 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Learn about Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/concept-private-access?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Private Network Connectors - Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/concept-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to configure per-app access using Global Secure Access applications" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-per-app-access?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to configure Quick Access for Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-quick-access?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to Apply Conditional Access Policies to Microsoft Entra Private Access Apps" href="https://learn.microsoft.com/entra/global-secure-access/how-to-target-resource-private-access-apps?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Learn about the Global Secure Access clients for Microsoft Entra Private Access and Microsoft Entra Internet Access" href="https://learn.microsoft.com/entra/global-secure-access/concept-clients?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Learn about the Global Secure Access Dashboard" href="https://learn.microsoft.com/entra/global-secure-access/concept-traffic-dashboard?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Learn about Universal Conditional Access Through Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/concept-universal-conditional-access?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to configure connectors for Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Microsoft Entra Private Access for Active Directory Domain Controllers" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-domain-controllers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Secure private application access with Privileged Identity Management and Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-global-access-with-pim?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Migrate from DirectAccess to Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-migrate-direct-access-to-private-access?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Operate Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-operate-private-access?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Private Access segmentation strategies for Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-private-access-segmentation-strategies?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Security operations for network access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-security-operations?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to access an Azure Storage account behind Azure Private Link using Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-use-private-link-with-private-access?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to access Azure SQL with a service endpoint using Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-use-with-azure-sql-service-endpoint?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Private Access and Microsoft Entra Internet Access data storage and privacy" href="https://learn.microsoft.com/entra/global-secure-access/reference-data-storage-and-privacy?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Private Access health check checklist" href="https://learn.microsoft.com/entra/global-secure-access/reference-private-access-health-check?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Source IP anchoring with Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/source-ip-anchoring?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot problems installing the Microsoft Entra private network connector" href="https://learn.microsoft.com/entra/global-secure-access/troubleshoot-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to investigate private application access requiring Microsoft Entra Private Access connector" href="https://learn.microsoft.com/entra/identity/monitoring-health/howto-investigate-private-access-connector-signals?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Application Discovery for Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-application-discovery?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to Manage the Private Access Profile" href="https://learn.microsoft.com/entra/global-secure-access/how-to-manage-private-access-profile?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (23)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Microsoft Entra Private Network Connectors - Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/concept-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to configure per-app access using Global Secure Access applications" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-per-app-access?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to configure Quick Access for Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-quick-access?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to Apply Conditional Access Policies to Microsoft Entra Private Access Apps" href="https://learn.microsoft.com/entra/global-secure-access/how-to-target-resource-private-access-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Learn about the Global Secure Access clients for Microsoft Entra Private Access and Microsoft Entra Internet Access" href="https://learn.microsoft.com/entra/global-secure-access/concept-clients?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Learn about the Global Secure Access Dashboard" href="https://learn.microsoft.com/entra/global-secure-access/concept-traffic-dashboard?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Learn about Universal Conditional Access Through Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/concept-universal-conditional-access?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to configure connectors for Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Microsoft Entra Private Access for Active Directory Domain Controllers" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-domain-controllers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Secure private application access with Privileged Identity Management and Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-configure-global-access-with-pim?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Migrate from DirectAccess to Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-migrate-direct-access-to-private-access?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Operate Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-operate-private-access?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Private Access segmentation strategies for Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-private-access-segmentation-strategies?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Security operations for network access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-security-operations?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to access an Azure Storage account behind Azure Private Link using Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-use-private-link-with-private-access?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to access Azure SQL with a service endpoint using Microsoft Entra Private Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-use-with-azure-sql-service-endpoint?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Microsoft Entra Private Access and Microsoft Entra Internet Access data storage and privacy" href="https://learn.microsoft.com/entra/global-secure-access/reference-data-storage-and-privacy?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Private Access health check checklist" href="https://learn.microsoft.com/entra/global-secure-access/reference-private-access-health-check?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Source IP anchoring with Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/source-ip-anchoring?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot problems installing the Microsoft Entra private network connector" href="https://learn.microsoft.com/entra/global-secure-access/troubleshoot-connectors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to investigate private application access requiring Microsoft Entra Private Access connector" href="https://learn.microsoft.com/entra/identity/monitoring-health/howto-investigate-private-access-connector-signals?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Application Discovery for Global Secure Access" href="https://learn.microsoft.com/entra/global-secure-access/how-to-application-discovery?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to Manage the Private Access Profile" href="https://learn.microsoft.com/entra/global-secure-access/how-to-manage-private-access-profile?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -1458,64 +1474,68 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
       <LinkCard title="Rate Limiting on Application Gateway - Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/ag/rate-limiting-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Web Application Firewall on Application Gateway for Containers" href="https://learn.microsoft.com/azure/web-application-firewall/ag/waf-application-gateway-for-containers-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Application (Layer 7) DDoS protection - Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/application-ddos-protection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use API Management in a virtual network with Azure Application Gateway" href="https://learn.microsoft.com/azure/api-management/api-management-howto-integrate-internal-vnet-appgateway?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Deploy a Zero Trust Virtual Network for Web Applications" href="https://learn.microsoft.com/azure/networking/create-zero-trust-network-web-apps?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure network security Zero Trust recommendations" href="https://learn.microsoft.com/azure/networking/security/zero-trust-network-security?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="AS Number Match Condition for Azure Front Door - Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/afds/asn-match-condition?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Automated detection and response for Azure WAF with Microsoft Sentinel" href="https://learn.microsoft.com/azure/web-application-firewall/afds/automated-detection-response-with-sentinel?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Front Door Web Application Firewall CAPTCHA" href="https://learn.microsoft.com/azure/web-application-firewall/afds/captcha-challenge?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Client Fingerprint Match Condition for Azure Front Door - Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/afds/client-fingerprint-match-condition?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Front Door WAF Exceptions List - Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/afds/front-door-exceptions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="HTTP DDoS Ruleset - Front Door WAF" href="https://learn.microsoft.com/azure/web-application-firewall/afds/http-ddos-ruleset?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Protect APIs hosted in APIM using Azure WAF with Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/protect-api-hosted-apim-by-waf?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Protect Azure OpenAI using Azure Web Application Firewall on Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/protect-azure-open-ai?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Service Tag Match Condition for Azure Front Door - Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/afds/service-tag-match-condition?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Web Application Firewall on Azure Front Door - Frequently Asked Questions" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-faq?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure custom responses for Azure Front Door WAF policy" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-configure-custom-response-code?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure an IP restriction WAF Rule For Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-configure-ip-restriction?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure WAF custom rules and the Default Rule Set for Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-custom-rules-powershell?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Web application firewall Exclusion Lists in Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-exclusion?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure WAF exclusion lists for Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-exclusion-configure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Geo-filtering on a domain for Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-geo-filtering?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Monitoring and Logging" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-monitor?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure bot protection for Web Application Firewall with Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-policy-configure-bot-protection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure a WAF Rate-Limit Rule for Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-rate-limit-configure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Tune Azure Web Application Firewall for Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-tuning?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to mask sensitive data on Azure Web Application Firewall on Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-sensitive-data-protection-configure-frontdoor?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Web Application Firewall on Front Door Sensitive Data Protection" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-sensitive-data-protection-frontdoor?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Application Gateway WAF Exceptions List" href="https://learn.microsoft.com/azure/web-application-firewall/ag/application-gateway-exceptions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="WAF Exclusion Lists in Azure Application Gateway" href="https://learn.microsoft.com/azure/web-application-firewall/ag/application-gateway-waf-configuration?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Web Application Firewall on Application Gateway - Frequently Asked Questions" href="https://learn.microsoft.com/azure/web-application-firewall/ag/application-gateway-waf-faq?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Monitoring metrics for Azure Application Gateway Web Application Firewall metrics" href="https://learn.microsoft.com/azure/web-application-firewall/ag/application-gateway-waf-metrics?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="WAF Request Size Limits in Azure Application Gateway" href="https://learn.microsoft.com/azure/web-application-firewall/ag/application-gateway-waf-request-size-limits?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure bot protection for Azure Web Application Firewall (WAF)" href="https://learn.microsoft.com/azure/web-application-firewall/ag/bot-protection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure a Custom Response for Azure Application Gateway" href="https://learn.microsoft.com/azure/web-application-firewall/ag/configure-custom-response-code?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create and use WAF v2 custom rules on Application Gateway" href="https://learn.microsoft.com/azure/web-application-firewall/ag/create-custom-waf-rules?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create WAF Policies for Application Gateway" href="https://learn.microsoft.com/azure/web-application-firewall/ag/create-waf-policy-ag?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="IPv6 Geo-Based Custom Rules (Preview) - Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/ag/custom-rules-geo-based-ipv6?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="HTTP DDoS Ruleset (Preview) - Application Gateway WAF" href="https://learn.microsoft.com/azure/web-application-firewall/ag/ddos-ruleset?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Web Application Firewall (WAF) Geomatch Custom Rules" href="https://learn.microsoft.com/azure/web-application-firewall/ag/geomatch-custom-rules?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Application Gateway WAF Insights" href="https://learn.microsoft.com/azure/web-application-firewall/ag/insights?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use Azure Log Analytics to examine Application Gateway Web Application Firewall logs" href="https://learn.microsoft.com/azure/web-application-firewall/ag/log-analytics?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Upgrade WAF policies for Azure Application Gateway" href="https://learn.microsoft.com/azure/web-application-firewall/ag/migrate-policy?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure per-site WAF policies using PowerShell" href="https://learn.microsoft.com/azure/web-application-firewall/ag/per-site-policies?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create rate limiting custom rules for Application Gateway WAF v2" href="https://learn.microsoft.com/azure/web-application-firewall/ag/rate-limiting-configure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Upgrade to Azure Application Gateway WAF Policy" href="https://learn.microsoft.com/azure/web-application-firewall/ag/upgrade-ag-waf-policy?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Upgrade CRS or DRS Ruleset Version" href="https://learn.microsoft.com/azure/web-application-firewall/ag/upgrade-ruleset-version?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="WAF engine on Azure Application Gateway" href="https://learn.microsoft.com/azure/web-application-firewall/ag/waf-engine?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Web Application Firewall Sensitive Data Protection" href="https://learn.microsoft.com/azure/web-application-firewall/ag/waf-sensitive-data-protection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to mask sensitive data on Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/ag/waf-sensitive-data-protection-configure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Monitor logs for Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/ag/web-application-firewall-logs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use Azure WAF geomatch custom rules to enhance network security" href="https://learn.microsoft.com/azure/web-application-firewall/geomatch-custom-rules-examples?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Managed Ruleset Support Policy" href="https://learn.microsoft.com/azure/web-application-firewall/ruleset-support-policy?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use Azure Firewall Manager to manage Web Application Firewall policies" href="https://learn.microsoft.com/azure/web-application-firewall/shared/manage-policies?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Web Application Firewall and Azure Policy" href="https://learn.microsoft.com/azure/web-application-firewall/shared/waf-azure-policy?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Web Application Firewall JavaScript Challenge" href="https://learn.microsoft.com/azure/web-application-firewall/waf-javascript-challenge?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Detect new threats using Microsoft Sentinel with Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/waf-new-threat-detection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Using Microsoft Sentinel with Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/waf-sentinel?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Design a secure hub-spoke network for regional web applications in Azure" href="https://learn.microsoft.com/azure/networking/cross-service-scenarios/design-secure-hub-spoke-network?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use Application Gateway WAF to protect your application" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-application-gateway-waf?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (57)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Use API Management in a virtual network with Azure Application Gateway" href="https://learn.microsoft.com/azure/api-management/api-management-howto-integrate-internal-vnet-appgateway?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Deploy a Zero Trust Virtual Network for Web Applications" href="https://learn.microsoft.com/azure/networking/create-zero-trust-network-web-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure network security Zero Trust recommendations" href="https://learn.microsoft.com/azure/networking/security/zero-trust-network-security?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="AS Number Match Condition for Azure Front Door - Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/afds/asn-match-condition?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Automated detection and response for Azure WAF with Microsoft Sentinel" href="https://learn.microsoft.com/azure/web-application-firewall/afds/automated-detection-response-with-sentinel?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure Front Door Web Application Firewall CAPTCHA" href="https://learn.microsoft.com/azure/web-application-firewall/afds/captcha-challenge?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Client Fingerprint Match Condition for Azure Front Door - Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/afds/client-fingerprint-match-condition?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure Front Door WAF Exceptions List - Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/afds/front-door-exceptions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="HTTP DDoS Ruleset - Front Door WAF" href="https://learn.microsoft.com/azure/web-application-firewall/afds/http-ddos-ruleset?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Protect APIs hosted in APIM using Azure WAF with Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/protect-api-hosted-apim-by-waf?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Protect Azure OpenAI using Azure Web Application Firewall on Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/protect-azure-open-ai?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Service Tag Match Condition for Azure Front Door - Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/afds/service-tag-match-condition?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure Web Application Firewall on Azure Front Door - Frequently Asked Questions" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-faq?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure custom responses for Azure Front Door WAF policy" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-configure-custom-response-code?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure an IP restriction WAF Rule For Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-configure-ip-restriction?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure WAF custom rules and the Default Rule Set for Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-custom-rules-powershell?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Web application firewall Exclusion Lists in Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-exclusion?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure WAF exclusion lists for Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-exclusion-configure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Geo-filtering on a domain for Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-geo-filtering?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Monitoring and Logging" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-monitor?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure bot protection for Web Application Firewall with Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-policy-configure-bot-protection?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure a WAF Rate-Limit Rule for Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-rate-limit-configure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Tune Azure Web Application Firewall for Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-front-door-tuning?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to mask sensitive data on Azure Web Application Firewall on Azure Front Door" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-sensitive-data-protection-configure-frontdoor?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Web Application Firewall on Front Door Sensitive Data Protection" href="https://learn.microsoft.com/azure/web-application-firewall/afds/waf-sensitive-data-protection-frontdoor?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure Application Gateway WAF Exceptions List" href="https://learn.microsoft.com/azure/web-application-firewall/ag/application-gateway-exceptions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="WAF Exclusion Lists in Azure Application Gateway" href="https://learn.microsoft.com/azure/web-application-firewall/ag/application-gateway-waf-configuration?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure Web Application Firewall on Application Gateway - Frequently Asked Questions" href="https://learn.microsoft.com/azure/web-application-firewall/ag/application-gateway-waf-faq?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Monitoring metrics for Azure Application Gateway Web Application Firewall metrics" href="https://learn.microsoft.com/azure/web-application-firewall/ag/application-gateway-waf-metrics?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="WAF Request Size Limits in Azure Application Gateway" href="https://learn.microsoft.com/azure/web-application-firewall/ag/application-gateway-waf-request-size-limits?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure bot protection for Azure Web Application Firewall (WAF)" href="https://learn.microsoft.com/azure/web-application-firewall/ag/bot-protection?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure a Custom Response for Azure Application Gateway" href="https://learn.microsoft.com/azure/web-application-firewall/ag/configure-custom-response-code?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create and use WAF v2 custom rules on Application Gateway" href="https://learn.microsoft.com/azure/web-application-firewall/ag/create-custom-waf-rules?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create WAF Policies for Application Gateway" href="https://learn.microsoft.com/azure/web-application-firewall/ag/create-waf-policy-ag?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="IPv6 Geo-Based Custom Rules (Preview) - Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/ag/custom-rules-geo-based-ipv6?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="HTTP DDoS Ruleset (Preview) - Application Gateway WAF" href="https://learn.microsoft.com/azure/web-application-firewall/ag/ddos-ruleset?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure Web Application Firewall (WAF) Geomatch Custom Rules" href="https://learn.microsoft.com/azure/web-application-firewall/ag/geomatch-custom-rules?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure Application Gateway WAF Insights" href="https://learn.microsoft.com/azure/web-application-firewall/ag/insights?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use Azure Log Analytics to examine Application Gateway Web Application Firewall logs" href="https://learn.microsoft.com/azure/web-application-firewall/ag/log-analytics?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Upgrade WAF policies for Azure Application Gateway" href="https://learn.microsoft.com/azure/web-application-firewall/ag/migrate-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure per-site WAF policies using PowerShell" href="https://learn.microsoft.com/azure/web-application-firewall/ag/per-site-policies?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create rate limiting custom rules for Application Gateway WAF v2" href="https://learn.microsoft.com/azure/web-application-firewall/ag/rate-limiting-configure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Upgrade to Azure Application Gateway WAF Policy" href="https://learn.microsoft.com/azure/web-application-firewall/ag/upgrade-ag-waf-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Upgrade CRS or DRS Ruleset Version" href="https://learn.microsoft.com/azure/web-application-firewall/ag/upgrade-ruleset-version?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="WAF engine on Azure Application Gateway" href="https://learn.microsoft.com/azure/web-application-firewall/ag/waf-engine?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure Web Application Firewall Sensitive Data Protection" href="https://learn.microsoft.com/azure/web-application-firewall/ag/waf-sensitive-data-protection?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to mask sensitive data on Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/ag/waf-sensitive-data-protection-configure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Monitor logs for Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/ag/web-application-firewall-logs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use Azure WAF geomatch custom rules to enhance network security" href="https://learn.microsoft.com/azure/web-application-firewall/geomatch-custom-rules-examples?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Managed Ruleset Support Policy" href="https://learn.microsoft.com/azure/web-application-firewall/ruleset-support-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use Azure Firewall Manager to manage Web Application Firewall policies" href="https://learn.microsoft.com/azure/web-application-firewall/shared/manage-policies?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure Web Application Firewall and Azure Policy" href="https://learn.microsoft.com/azure/web-application-firewall/shared/waf-azure-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Web Application Firewall JavaScript Challenge" href="https://learn.microsoft.com/azure/web-application-firewall/waf-javascript-challenge?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Detect new threats using Microsoft Sentinel with Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/waf-new-threat-detection?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Using Microsoft Sentinel with Azure Web Application Firewall" href="https://learn.microsoft.com/azure/web-application-firewall/waf-sentinel?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Design a secure hub-spoke network for regional web applications in Azure" href="https://learn.microsoft.com/azure/networking/cross-service-scenarios/design-secure-hub-spoke-network?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use Application Gateway WAF to protect your application" href="https://learn.microsoft.com/entra/identity/app-proxy/application-proxy-application-gateway-waf?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 

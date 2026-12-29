@@ -2,7 +2,7 @@
 title: AI-200 Study Guide Course
 description: "Follow a structured AI-200 course organized by study guide task, with Microsoft Learn training and documentation for Developing AI Cloud Solutions on Azure."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 
 :::note
 This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AI-200 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-200?WT.mc_id=studentamb_165290). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AI-200 labs page](/certs/labs/azure/ai-200/), not here.
@@ -66,29 +66,33 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Lock Images to Prevent Deletion in Azure Container Registry" href="https://learn.microsoft.com/azure/container-registry/container-registry-image-lock?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Import Container Images to ACR using Azure APIs" href="https://learn.microsoft.com/azure/container-registry/container-registry-import-images?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="View Repositories in the Azure portal" href="https://learn.microsoft.com/azure/container-registry/container-registry-repositories?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Container Apps image pull from Azure Container Registry with managed identity" href="https://learn.microsoft.com/azure/container-apps/managed-identity-image-pull?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable artifact cache to cache artifacts from another Azure Container Registry" href="https://learn.microsoft.com/azure/container-registry/artifact-cache-acr-to-acr-cli?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage Public Content in Private Container Registry" href="https://learn.microsoft.com/azure/container-registry/buffer-gate-public-content?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="ACR Transfer with Azure CLI" href="https://learn.microsoft.com/azure/container-registry/container-registry-transfer-cli?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Access Network-Restricted Registry By Trusted Azure Service" href="https://learn.microsoft.com/azure/container-registry/allow-access-trusted-services?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable artifact cache in your Azure Container Registry with Azure CLI" href="https://learn.microsoft.com/azure/container-registry/artifact-cache-cli?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Optimize image pulls with artifact cache in Azure Container Registry" href="https://learn.microsoft.com/azure/container-registry/artifact-cache-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable artifact cache in your Azure Container Registry with Azure portal" href="https://learn.microsoft.com/azure/container-registry/artifact-cache-portal?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Kubernetes Authentication Scenarios for ACR" href="https://learn.microsoft.com/azure/container-registry/authenticate-kubernetes-options?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Kubernetes Pull Secret for ACR Authentication" href="https://learn.microsoft.com/azure/container-registry/container-registry-auth-kubernetes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Service Principal Authentication for ACR" href="https://learn.microsoft.com/azure/container-registry/container-registry-auth-service-principal?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of Signing and Verifying OCI Artifacts" href="https://learn.microsoft.com/azure/container-registry/overview-sign-verify-artifacts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Scan Registry Images with Microsoft Defender for Cloud" href="https://learn.microsoft.com/azure/container-registry/scan-images-defender?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Secure your Azure Container Registry deployment - Azure Container Registry" href="https://learn.microsoft.com/azure/container-registry/secure-container-registry?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot Azure Container Registry authentication issues - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-container-registry/acr-authentication-errors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Authentication required error message in Azure Container Registry - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-container-registry/authentication-required?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Find Azure Container Registry image vulnerability scanning results in Microsoft Defender for Cloud - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-container-registry/image-vulnerability-assessment?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manifest unknown - manifest tagged by <tag> is not found in Azure Container Registry - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-container-registry/manifest-tag-not-found?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot issues when you pull from Azure Container Registry - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-container-registry/troubleshoot-issues-pull-container-registry?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot push errors in Azure Container Registry - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-container-registry/troubleshoot-push-error-operation-disallowed-timeout?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage OCI Artifacts and Supply Chain Artifacts with ORAS" href="https://learn.microsoft.com/azure/container-registry/container-registry-manage-artifact?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Store Helm Charts in Azure Container Registry" href="https://learn.microsoft.com/azure/container-registry/container-registry-helm-repos?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (22)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Azure Container Apps image pull from Azure Container Registry with managed identity" href="https://learn.microsoft.com/azure/container-apps/managed-identity-image-pull?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable artifact cache to cache artifacts from another Azure Container Registry" href="https://learn.microsoft.com/azure/container-registry/artifact-cache-acr-to-acr-cli?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage Public Content in Private Container Registry" href="https://learn.microsoft.com/azure/container-registry/buffer-gate-public-content?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="ACR Transfer with Azure CLI" href="https://learn.microsoft.com/azure/container-registry/container-registry-transfer-cli?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Access Network-Restricted Registry By Trusted Azure Service" href="https://learn.microsoft.com/azure/container-registry/allow-access-trusted-services?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable artifact cache in your Azure Container Registry with Azure CLI" href="https://learn.microsoft.com/azure/container-registry/artifact-cache-cli?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Optimize image pulls with artifact cache in Azure Container Registry" href="https://learn.microsoft.com/azure/container-registry/artifact-cache-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable artifact cache in your Azure Container Registry with Azure portal" href="https://learn.microsoft.com/azure/container-registry/artifact-cache-portal?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Kubernetes Authentication Scenarios for ACR" href="https://learn.microsoft.com/azure/container-registry/authenticate-kubernetes-options?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Kubernetes Pull Secret for ACR Authentication" href="https://learn.microsoft.com/azure/container-registry/container-registry-auth-kubernetes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Service Principal Authentication for ACR" href="https://learn.microsoft.com/azure/container-registry/container-registry-auth-service-principal?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Overview of Signing and Verifying OCI Artifacts" href="https://learn.microsoft.com/azure/container-registry/overview-sign-verify-artifacts?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Scan Registry Images with Microsoft Defender for Cloud" href="https://learn.microsoft.com/azure/container-registry/scan-images-defender?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Secure your Azure Container Registry deployment - Azure Container Registry" href="https://learn.microsoft.com/azure/container-registry/secure-container-registry?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot Azure Container Registry authentication issues - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-container-registry/acr-authentication-errors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Authentication required error message in Azure Container Registry - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-container-registry/authentication-required?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Find Azure Container Registry image vulnerability scanning results in Microsoft Defender for Cloud - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-container-registry/image-vulnerability-assessment?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manifest unknown - manifest tagged by <tag> is not found in Azure Container Registry - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-container-registry/manifest-tag-not-found?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot issues when you pull from Azure Container Registry - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-container-registry/troubleshoot-issues-pull-container-registry?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot push errors in Azure Container Registry - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-container-registry/troubleshoot-push-error-operation-disallowed-timeout?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage OCI Artifacts and Supply Chain Artifacts with ORAS" href="https://learn.microsoft.com/azure/container-registry/container-registry-manage-artifact?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Store Helm Charts in Azure Container Registry" href="https://learn.microsoft.com/azure/container-registry/container-registry-helm-repos?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -256,20 +260,24 @@ The concepts behind the tasks of this skill group. Work through them first: the 
     <CardGrid>
       <LinkCard title="Query Items Using .NET - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-dotnet-query-items?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Query Items Using JavaScript - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-javascript-query-items?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create a Container - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-create-container?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create a Container Using .NET - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-dotnet-create-container?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create a Database Using .NET - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-dotnet-create-database?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create an Item Using .NET - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-dotnet-create-item?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Read an Item Using .NET - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-dotnet-read-item?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create a Container Using JavaScript - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-javascript-create-container?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create a Database Using JavaScript - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-javascript-create-database?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create an Item Using JavaScript - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-javascript-create-item?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create a Container Using Python - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-python-create-container?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create a Database Using Python - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-python-create-database?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL SDK Connectivity Modes - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/sdk-connection-modes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot Query Issues When Using - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/troubleshoot-query-performance?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Connect using role-based access control and Microsoft Entra ID - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-connect-role-based-access-control?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (13)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Create a Container - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-create-container?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create a Container Using .NET - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-dotnet-create-container?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create a Database Using .NET - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-dotnet-create-database?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create an Item Using .NET - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-dotnet-create-item?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Read an Item Using .NET - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-dotnet-read-item?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create a Container Using JavaScript - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-javascript-create-container?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create a Database Using JavaScript - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-javascript-create-database?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create an Item Using JavaScript - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-javascript-create-item?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create a Container Using Python - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-python-create-container?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create a Database Using Python - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-python-create-database?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL SDK Connectivity Modes - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/sdk-connection-modes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot Query Issues When Using - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/troubleshoot-query-performance?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Connect using role-based access control and Microsoft Entra ID - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-connect-role-based-access-control?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -571,53 +579,57 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Continuous deployment for Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/functions-continuous-deployment?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Deployment technologies in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/functions-deployment-technologies?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create and deploy function code to Azure using Visual Studio Code" href="https://learn.microsoft.com/azure/azure-functions/how-to-create-function-vs-code?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure CLI samples for Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/functions-cli-samples?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use Key Vault References as App Settings" href="https://learn.microsoft.com/azure/app-service/app-service-key-vault-references?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use App Configuration References" href="https://learn.microsoft.com/azure/app-service/app-service-configuration-references?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Microsoft Entra Authentication" href="https://learn.microsoft.com/azure/app-service/configure-authentication-provider-aad?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Authentication and Authorization" href="https://learn.microsoft.com/azure/app-service/overview-authentication-authorization?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure monitoring for Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/configure-monitoring?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to use a secured storage account with Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/configure-networking-how-to?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Event-driven scaling in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/event-driven-scaling?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Estimating consumption-based costs in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/functions-consumption-costs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Container Apps hosting of Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/functions-container-apps-hosting?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create Azure Functions in a local Linux container" href="https://learn.microsoft.com/azure/azure-functions/functions-create-container-registry?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create an HTTP endpoint using Azure Functions in the portal" href="https://learn.microsoft.com/azure/azure-functions/functions-create-http-endpoint?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create your first containerized Azure Functions on Azure Container Apps" href="https://learn.microsoft.com/azure/azure-functions/functions-deploy-container-apps?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Develop Azure Functions using Visual Studio" href="https://learn.microsoft.com/azure/azure-functions/functions-develop-vs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Functions diagnostics Overview" href="https://learn.microsoft.com/azure/azure-functions/functions-diagnostics?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Work with Azure Functions in Containers" href="https://learn.microsoft.com/azure/azure-functions/functions-how-to-custom-container?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Connect a function app to Azure SQL with managed identity and SQL bindings" href="https://learn.microsoft.com/azure/azure-functions/functions-identity-access-azure-sql-with-managed-identity?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot Node.js apps in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/functions-node-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Recover a deployment to a Flex Consumption plan in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/functions-rollback-deployments?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Target-based scaling in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/functions-target-based-scaling?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Zone Redundancy for Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/functions-zone-redundancy?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Migrate Consumption plan apps to Flex Consumption in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/migration/migrate-plan-consumption-to-flex?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use OpenTelemetry with Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/opentelemetry-howto?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot Python function apps in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/recover-python-functions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Storage considerations for Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/storage-considerations?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Supported Languages in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/supported-languages?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create a Function App on Azure Container Apps using Code" href="https://learn.microsoft.com/azure/container-apps/functions-container-apps?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage your Azure Functions in Container Apps" href="https://learn.microsoft.com/azure/container-apps/functions-manage?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Store app-level secrets for Azure Functions on Azure Container Apps" href="https://learn.microsoft.com/azure/container-apps/functions-secrets-app-level?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Functions host key storage on Azure Container Apps" href="https://learn.microsoft.com/azure/container-apps/functions-secrets-host-keys?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create an Azure Functions app with auto scaling rules on Azure Container Apps" href="https://learn.microsoft.com/azure/container-apps/functions-usage?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Durable Functions App With Managed Identity" href="https://learn.microsoft.com/azure/durable-task/durable-functions/durable-functions-configure-managed-identity?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Functions App Diagnostics for Durable Functions" href="https://learn.microsoft.com/azure/durable-task/durable-functions/function-app-diagnostics?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot Azure Functions app down or reporting errors - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-functions/availability/functions-troubleshoot-issues?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Upgrade the Azure Functions runtime version or language version - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-functions/config-mgmt/functions-configuring-updateversion?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot post-deployment function app runtime issues in Azure Functions - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-functions/deployment/functions-deploying-runtime-issues-post-deployment?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot Azure Function App issues" href="https://learn.microsoft.com/troubleshoot/azure/azure-functions/welcome-azure-functions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build a scalable web API using Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/create-first-function-azure-developer-cli?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Functions best practices" href="https://learn.microsoft.com/azure/azure-functions/functions-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Develop Azure Functions Locally by using Core Tools" href="https://learn.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Respond to blob storage events using Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/scenario-blob-storage-events?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build a serverless workflow using Durable Functions in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/scenario-build-serverless-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Respond to database changes in Azure Cosmos DB using Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/scenario-database-changes-azure-cosmosdb?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Process real-time events using Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/scenario-real-time-events-processing?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Run scheduled tasks using Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/scenario-scheduled-tasks?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Control Azure Functions outbound IP with an Azure virtual network NAT gateway" href="https://learn.microsoft.com/azure/azure-functions/functions-how-to-use-nat-gateway?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (46)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Azure CLI samples for Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/functions-cli-samples?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use Key Vault References as App Settings" href="https://learn.microsoft.com/azure/app-service/app-service-key-vault-references?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use App Configuration References" href="https://learn.microsoft.com/azure/app-service/app-service-configuration-references?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Microsoft Entra Authentication" href="https://learn.microsoft.com/azure/app-service/configure-authentication-provider-aad?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Authentication and Authorization" href="https://learn.microsoft.com/azure/app-service/overview-authentication-authorization?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure monitoring for Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/configure-monitoring?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to use a secured storage account with Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/configure-networking-how-to?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Event-driven scaling in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/event-driven-scaling?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Estimating consumption-based costs in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/functions-consumption-costs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure Container Apps hosting of Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/functions-container-apps-hosting?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create Azure Functions in a local Linux container" href="https://learn.microsoft.com/azure/azure-functions/functions-create-container-registry?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create an HTTP endpoint using Azure Functions in the portal" href="https://learn.microsoft.com/azure/azure-functions/functions-create-http-endpoint?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create your first containerized Azure Functions on Azure Container Apps" href="https://learn.microsoft.com/azure/azure-functions/functions-deploy-container-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Develop Azure Functions using Visual Studio" href="https://learn.microsoft.com/azure/azure-functions/functions-develop-vs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure Functions diagnostics Overview" href="https://learn.microsoft.com/azure/azure-functions/functions-diagnostics?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Work with Azure Functions in Containers" href="https://learn.microsoft.com/azure/azure-functions/functions-how-to-custom-container?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Connect a function app to Azure SQL with managed identity and SQL bindings" href="https://learn.microsoft.com/azure/azure-functions/functions-identity-access-azure-sql-with-managed-identity?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot Node.js apps in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/functions-node-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Recover a deployment to a Flex Consumption plan in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/functions-rollback-deployments?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Target-based scaling in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/functions-target-based-scaling?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Zone Redundancy for Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/functions-zone-redundancy?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Migrate Consumption plan apps to Flex Consumption in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/migration/migrate-plan-consumption-to-flex?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use OpenTelemetry with Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/opentelemetry-howto?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot Python function apps in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/recover-python-functions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Storage considerations for Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/storage-considerations?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Supported Languages in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/supported-languages?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create a Function App on Azure Container Apps using Code" href="https://learn.microsoft.com/azure/container-apps/functions-container-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage your Azure Functions in Container Apps" href="https://learn.microsoft.com/azure/container-apps/functions-manage?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Store app-level secrets for Azure Functions on Azure Container Apps" href="https://learn.microsoft.com/azure/container-apps/functions-secrets-app-level?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Functions host key storage on Azure Container Apps" href="https://learn.microsoft.com/azure/container-apps/functions-secrets-host-keys?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create an Azure Functions app with auto scaling rules on Azure Container Apps" href="https://learn.microsoft.com/azure/container-apps/functions-usage?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Durable Functions App With Managed Identity" href="https://learn.microsoft.com/azure/durable-task/durable-functions/durable-functions-configure-managed-identity?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure Functions App Diagnostics for Durable Functions" href="https://learn.microsoft.com/azure/durable-task/durable-functions/function-app-diagnostics?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot Azure Functions app down or reporting errors - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-functions/availability/functions-troubleshoot-issues?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Upgrade the Azure Functions runtime version or language version - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-functions/config-mgmt/functions-configuring-updateversion?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot post-deployment function app runtime issues in Azure Functions - Azure" href="https://learn.microsoft.com/troubleshoot/azure/azure-functions/deployment/functions-deploying-runtime-issues-post-deployment?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot Azure Function App issues" href="https://learn.microsoft.com/troubleshoot/azure/azure-functions/welcome-azure-functions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build a scalable web API using Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/create-first-function-azure-developer-cli?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure Functions best practices" href="https://learn.microsoft.com/azure/azure-functions/functions-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Develop Azure Functions Locally by using Core Tools" href="https://learn.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Respond to blob storage events using Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/scenario-blob-storage-events?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Build a serverless workflow using Durable Functions in Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/scenario-build-serverless-workflow?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Respond to database changes in Azure Cosmos DB using Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/scenario-database-changes-azure-cosmosdb?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Process real-time events using Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/scenario-real-time-events-processing?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Run scheduled tasks using Azure Functions" href="https://learn.microsoft.com/azure/azure-functions/scenario-scheduled-tasks?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Control Azure Functions outbound IP with an Azure virtual network NAT gateway" href="https://learn.microsoft.com/azure/azure-functions/functions-how-to-use-nat-gateway?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 

@@ -2,10 +2,10 @@
 title: DP-300 Study Guide Course
 description: "Follow a structured DP-300 course organized by study guide task, with Microsoft Learn training and documentation for Administering Microsoft Azure SQL Solutions."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official DP-300 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-300?WT.mc_id=studentamb_165290) (October 27, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [DP-300 labs page](/certs/labs/azure/dp-300/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official DP-300 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-300?WT.mc_id=studentamb_165290) (October 27, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Most skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [DP-300 labs page](/certs/labs/azure/dp-300/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [DP-300 Study Materials](/certs/azure/dp-300/) page.
 :::
@@ -761,17 +761,21 @@ The Microsoft Learn module "Protect data in-transit and at rest" also covers thi
       <LinkCard title="Configure and use Always Encrypted with secure enclaves - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/configure-always-encrypted-enclaves?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure Column Encryption In-Place with Transact-SQL" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-configure-encryption-tsql?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Provision enclave-enabled keys" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-provision-keys?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Getting Started Using Always Encrypted with Secure Enclaves - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/always-encrypted-enclaves-getting-started?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan for Secure Enclaves - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/always-encrypted-enclaves-plan?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create and use indexes on columns using Always Encrypted with secure enclaves" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-create-use-indexes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Deploy Host Guardian Service" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-host-guardian-service-deploy?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan for Host Guardian Service attestation" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-host-guardian-service-plan?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Register computer with Host Guardian Service" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-host-guardian-service-register?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan for Always Encrypted with secure enclaves in SQL Server without attestation" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-no-attestation-plan?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot common issues for Always Encrypted with secure enclaves - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-troubleshooting?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Always Encrypted with Intel SGX enclaves migration guide - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-migration?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Rotate enclave-enabled keys" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-rotate-keys?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (10)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Getting Started Using Always Encrypted with Secure Enclaves - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/always-encrypted-enclaves-getting-started?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Plan for Secure Enclaves - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/always-encrypted-enclaves-plan?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create and use indexes on columns using Always Encrypted with secure enclaves" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-create-use-indexes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Deploy Host Guardian Service" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-host-guardian-service-deploy?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Plan for Host Guardian Service attestation" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-host-guardian-service-plan?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Register computer with Host Guardian Service" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-host-guardian-service-register?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Plan for Always Encrypted with secure enclaves in SQL Server without attestation" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-no-attestation-plan?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot common issues for Always Encrypted with secure enclaves - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-troubleshooting?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Always Encrypted with Intel SGX enclaves migration guide - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-migration?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Rotate enclave-enabled keys" href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves-rotate-keys?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -859,24 +863,28 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="SQL Server Audit - Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/managed-instance/auditing?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="CREATE SERVER AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/create-server-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="CREATE SERVER AUDIT (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/create-server-audit-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server Audit Action Groups and Actions - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/auditing/sql-server-audit-action-groups-and-actions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server Audit Records - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/auditing/sql-server-audit-records?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View a SQL Server Audit Log - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/auditing/view-a-sql-server-audit-log?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Write SQL Server Audit events to the Security log - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/auditing/write-sql-server-audit-events-to-the-security-log?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.dm_server_audit_status (Transact-SQL) - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-server-audit-status-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.fn_get_audit_file (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-functions/sys-fn-get-audit-file-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.fn_get_audit_file_v2 (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-functions/sys-fn-get-audit-file-v2-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Database audit log format - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/audit-log-format?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use Auditing to Analyze Audit Logs and Reports - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/auditing-analyze-audit-logs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Auditing Best Practices for Production Environments - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/auditing-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Auditing Using Managed Identity - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/auditing-managed-identity?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="ALTER DATABASE AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-database-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="DROP DATABASE AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-database-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="ALTER SERVER AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-server-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="ALTER SERVER AUDIT (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-server-audit-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="DROP SERVER AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-server-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="DROP SERVER AUDIT (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-server-audit-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (17)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="SQL Server Audit Action Groups and Actions - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/auditing/sql-server-audit-action-groups-and-actions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server Audit Records - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/auditing/sql-server-audit-records?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View a SQL Server Audit Log - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/auditing/view-a-sql-server-audit-log?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Write SQL Server Audit events to the Security log - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/auditing/write-sql-server-audit-events-to-the-security-log?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.dm_server_audit_status (Transact-SQL) - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-server-audit-status-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.fn_get_audit_file (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-functions/sys-fn-get-audit-file-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.fn_get_audit_file_v2 (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-functions/sys-fn-get-audit-file-v2-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Database audit log format - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/audit-log-format?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use Auditing to Analyze Audit Logs and Reports - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/auditing-analyze-audit-logs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Auditing Best Practices for Production Environments - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/auditing-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Auditing Using Managed Identity - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/auditing-managed-identity?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="ALTER DATABASE AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-database-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="DROP DATABASE AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-database-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="ALTER SERVER AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-server-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="ALTER SERVER AUDIT (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-server-audit-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="DROP SERVER AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-server-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="DROP SERVER AUDIT (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-server-audit-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -939,23 +947,27 @@ The Microsoft Learn module "Implement compliance controls for sensitive data" al
       <LinkCard title="Create and use updatable ledger tables" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-how-to-updatable-ledger-tables?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Ledger Overview" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Updatable ledger tables" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-updatable-ledger-tables?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Azure SQL Managed Instance NSG rules to work with Azure Confidential Ledger" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-nsg-policies-configure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Database ledger" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-database-ledger?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Database verification" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-database-verification?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Digest management" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-digest-management?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Recover ledger database after tampering" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-how-to-recover-after-tampering?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Ledger considerations and limitations" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-limits?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Monitor digest uploads" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-monitor-digest-uploads?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Verify a Ledger Table to Detect Tampering" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-verify-database?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.database_ledger_blocks (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-database-ledger-blocks-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.database_ledger_digest_locations (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-database-ledger-digest-locations-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.database_ledger_transactions (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-database-ledger-transactions-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.ledger_column_history (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-ledger-column-history-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.ledger_table_history (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-ledger-table-history-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.sp_generate_database_ledger_digest (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sys-sp-generate-database-ledger-digest-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.sp_verify_database_ledger_from_digest_storage (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sys-sp-verify-database-ledger-from-digest-storage-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.sp_verify_database_ledger (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sys-sp-verify-database-ledger-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (16)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Configure Azure SQL Managed Instance NSG rules to work with Azure Confidential Ledger" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-nsg-policies-configure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Database ledger" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-database-ledger?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Database verification" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-database-verification?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Digest management" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-digest-management?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Recover ledger database after tampering" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-how-to-recover-after-tampering?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Ledger considerations and limitations" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-limits?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Monitor digest uploads" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-monitor-digest-uploads?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Verify a Ledger Table to Detect Tampering" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-verify-database?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.database_ledger_blocks (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-database-ledger-blocks-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.database_ledger_digest_locations (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-database-ledger-digest-locations-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.database_ledger_transactions (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-database-ledger-transactions-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.ledger_column_history (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-ledger-column-history-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.ledger_table_history (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-ledger-table-history-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.sp_generate_database_ledger_digest (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sys-sp-generate-database-ledger-digest-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.sp_verify_database_ledger_from_digest_storage (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sys-sp-verify-database-ledger-from-digest-storage-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.sp_verify_database_ledger (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sys-sp-verify-database-ledger-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -1058,51 +1070,55 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
       <LinkCard title="Set up a SQL Server database alert (Windows)" href="https://learn.microsoft.com/sql/relational-databases/performance/set-up-a-sql-server-database-alert-windows?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Start Performance Monitor (Windows)" href="https://learn.microsoft.com/sql/relational-databases/performance/start-system-monitor-windows?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="System Dynamic Management Views and Functions (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/system-dynamic-management-objects?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Databases object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-databases-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, General Statistics object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-general-statistics-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="XTP (In-Memory OLTP) Performance Counters" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-in-memory-oltp-performance-counters?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server XTP Transaction Log object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-transaction-log?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Place Data and Log Files on Separate Drives" href="https://learn.microsoft.com/sql/relational-databases/policy-based-management/place-data-and-log-files-on-separate-drives?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Monitor performance of natively compiled stored procedures" href="https://learn.microsoft.com/sql/relational-databases/in-memory-oltp/monitoring-performance-of-natively-compiled-stored-procedures?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Run Performance Monitor" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/run-system-monitor?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Access Methods object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-access-methods-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server Agent, Alerts object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-agent-alerts-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server Agent, Statistics object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-agent-statistics-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Availability Group Object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-availability-group?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Availability Replica Object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-availability-replica?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Backup Device object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-backup-device-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Batch Resp Statistics object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-batch-resp-statistics-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Buffer Manager object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-buffer-manager-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server:Buffer Node object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-buffer-node?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Catalog Metadata object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-catalog-metadata-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, CLR object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-clr-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Columnstore object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-columnstore-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Cursor Manager by Type object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-cursor-manager-by-type-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Cursor Manager Total object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-cursor-manager-total-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Database Replica Object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-database-replica?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Deprecated Features object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-deprecated-features-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Exec Statistics object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-execstatistics-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, HTTP Storage object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-http-storage-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Latches object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-latches-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Locks object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-locks-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Memory Broker Clerks object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-memory-broker-clerks-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Memory Manager object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-memory-manager-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Memory Node object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-memory-node?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Plan Cache object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-plan-cache-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, SQL Errors object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-sql-errors-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, SQL Statistics Object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-sql-statistics-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Transactions object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-transactions-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, User Settable object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-user-settable-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server, Wait Statistics object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-wait-statistics-object?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server XTP Cursors object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-cursors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server XTP Databases object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-databases?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server XTP Garbage Collection object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-garbage-collection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server XTP IO Governor object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-io-governor?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server XTP Phantom Processor object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-phantom-processor?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server XTP Storage object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-storage?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server XTP Transactions object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-transactions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Using the Query Store with In-Memory OLTP" href="https://learn.microsoft.com/sql/relational-databases/performance/using-the-query-store-with-in-memory-oltp?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (44)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="SQL Server, Databases object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-databases-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, General Statistics object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-general-statistics-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="XTP (In-Memory OLTP) Performance Counters" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-in-memory-oltp-performance-counters?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server XTP Transaction Log object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-transaction-log?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Place Data and Log Files on Separate Drives" href="https://learn.microsoft.com/sql/relational-databases/policy-based-management/place-data-and-log-files-on-separate-drives?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Monitor performance of natively compiled stored procedures" href="https://learn.microsoft.com/sql/relational-databases/in-memory-oltp/monitoring-performance-of-natively-compiled-stored-procedures?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Run Performance Monitor" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/run-system-monitor?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Access Methods object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-access-methods-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server Agent, Alerts object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-agent-alerts-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server Agent, Statistics object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-agent-statistics-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Availability Group Object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-availability-group?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Availability Replica Object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-availability-replica?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Backup Device object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-backup-device-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Batch Resp Statistics object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-batch-resp-statistics-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Buffer Manager object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-buffer-manager-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server:Buffer Node object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-buffer-node?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Catalog Metadata object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-catalog-metadata-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, CLR object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-clr-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Columnstore object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-columnstore-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Cursor Manager by Type object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-cursor-manager-by-type-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Cursor Manager Total object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-cursor-manager-total-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Database Replica Object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-database-replica?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Deprecated Features object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-deprecated-features-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Exec Statistics object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-execstatistics-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, HTTP Storage object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-http-storage-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Latches object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-latches-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Locks object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-locks-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Memory Broker Clerks object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-memory-broker-clerks-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Memory Manager object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-memory-manager-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Memory Node object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-memory-node?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Plan Cache object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-plan-cache-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, SQL Errors object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-sql-errors-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, SQL Statistics Object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-sql-statistics-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Transactions object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-transactions-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, User Settable object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-user-settable-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server, Wait Statistics object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-wait-statistics-object?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server XTP Cursors object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-cursors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server XTP Databases object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-databases?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server XTP Garbage Collection object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-garbage-collection?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server XTP IO Governor object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-io-governor?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server XTP Phantom Processor object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-phantom-processor?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server XTP Storage object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-storage?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server XTP Transactions object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-xtp-transactions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Using the Query Store with In-Memory OLTP" href="https://learn.microsoft.com/sql/relational-databases/performance/using-the-query-store-with-in-memory-oltp?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -1137,26 +1153,30 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
       <LinkCard title="Extended Events Targets" href="https://learn.microsoft.com/sql/relational-databases/extended-events/targets-for-extended-events-in-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use the SSMS XEvent Profiler" href="https://learn.microsoft.com/sql/relational-databases/extended-events/use-the-ssms-xe-profiler?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use the system_health session" href="https://learn.microsoft.com/sql/relational-databases/extended-events/use-the-system-health-session?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Monitor Backup Activity - Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/managed-instance/backup-activity-monitor?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Convert a SQL Trace script to Extended Events session" href="https://learn.microsoft.com/sql/relational-databases/extended-events/convert-an-existing-sql-trace-script-to-an-extended-events-session?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Determine Which Queries Are Holding Locks" href="https://learn.microsoft.com/sql/relational-databases/extended-events/determine-which-queries-are-holding-locks?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Event Tracing for Windows target" href="https://learn.microsoft.com/sql/relational-databases/extended-events/event-tracing-for-windows-target?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Find objects with the most locks using Extended Events" href="https://learn.microsoft.com/sql/relational-databases/extended-events/find-the-objects-that-have-the-most-locks-taken-on-them?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SELECTs and JOINs from System Views for Extended Events" href="https://learn.microsoft.com/sql/relational-databases/extended-events/selects-and-joins-from-system-views-for-extended-events-in-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Extended Events engine" href="https://learn.microsoft.com/sql/relational-databases/extended-events/sql-server-extended-events-engine?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Extended Events packages" href="https://learn.microsoft.com/sql/relational-databases/extended-events/sql-server-extended-events-packages?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use the PowerShell Provider for Extended Events" href="https://learn.microsoft.com/sql/relational-databases/extended-events/use-the-powershell-provider-for-extended-events?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Extended Events Equivalents to SQL Trace Event Classes" href="https://learn.microsoft.com/sql/relational-databases/extended-events/view-the-extended-events-equivalents-to-sql-trace-event-classes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="XEvents related system objects" href="https://learn.microsoft.com/sql/relational-databases/extended-events/xevents-references-system-objects?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Extended Events Catalog Views (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/extended-events-catalog-views-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Extended Events Dynamic Management Views" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/extended-events-dynamic-management-views?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.dm_xe_database_sessions" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-xe-database-sessions-azure-sql-database?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.dm_xe_session_targets (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-xe-session-targets-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.fn_xe_file_target_read_file (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-functions/sys-fn-xe-file-target-read-file-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="ALTER EVENT SESSION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-event-session-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="CREATE EVENT SESSION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/create-event-session-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="DROP EVENT SESSION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-event-session-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (19)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Monitor Backup Activity - Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/managed-instance/backup-activity-monitor?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Convert a SQL Trace script to Extended Events session" href="https://learn.microsoft.com/sql/relational-databases/extended-events/convert-an-existing-sql-trace-script-to-an-extended-events-session?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Determine Which Queries Are Holding Locks" href="https://learn.microsoft.com/sql/relational-databases/extended-events/determine-which-queries-are-holding-locks?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Event Tracing for Windows target" href="https://learn.microsoft.com/sql/relational-databases/extended-events/event-tracing-for-windows-target?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Find objects with the most locks using Extended Events" href="https://learn.microsoft.com/sql/relational-databases/extended-events/find-the-objects-that-have-the-most-locks-taken-on-them?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SELECTs and JOINs from System Views for Extended Events" href="https://learn.microsoft.com/sql/relational-databases/extended-events/selects-and-joins-from-system-views-for-extended-events-in-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Extended Events engine" href="https://learn.microsoft.com/sql/relational-databases/extended-events/sql-server-extended-events-engine?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Extended Events packages" href="https://learn.microsoft.com/sql/relational-databases/extended-events/sql-server-extended-events-packages?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use the PowerShell Provider for Extended Events" href="https://learn.microsoft.com/sql/relational-databases/extended-events/use-the-powershell-provider-for-extended-events?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Extended Events Equivalents to SQL Trace Event Classes" href="https://learn.microsoft.com/sql/relational-databases/extended-events/view-the-extended-events-equivalents-to-sql-trace-event-classes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="XEvents related system objects" href="https://learn.microsoft.com/sql/relational-databases/extended-events/xevents-references-system-objects?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Extended Events Catalog Views (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/extended-events-catalog-views-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Extended Events Dynamic Management Views" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/extended-events-dynamic-management-views?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.dm_xe_database_sessions" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-xe-database-sessions-azure-sql-database?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.dm_xe_session_targets (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-xe-session-targets-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.fn_xe_file_target_read_file (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-functions/sys-fn-xe-file-target-read-file-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="ALTER EVENT SESSION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-event-session-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="CREATE EVENT SESSION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/create-event-session-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="DROP EVENT SESSION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-event-session-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -1545,26 +1565,30 @@ The Microsoft Learn module "Create and manage SQL Agent jobs" also covers this t
       <LinkCard title="SQL Server Agent, Jobs object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-agent-jobs-object?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="SQL Server Agent, JobSteps object" href="https://learn.microsoft.com/sql/relational-databases/performance-monitor/sql-server-agent-jobsteps-object?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="sp_add_job (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-add-job-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_add_jobschedule (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-add-jobschedule-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_add_jobstep (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-add-jobstep-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_delete_job (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-delete-job-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_delete_jobschedule (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-delete-jobschedule-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_delete_jobstep (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-delete-jobstep-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_delete_jobsteplog (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-delete-jobsteplog-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_help_job (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-help-job-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_help_jobactivity (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-help-jobactivity-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_help_jobstep (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-help-jobstep-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_help_jobsteplog (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-help-jobsteplog-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_purge_jobhistory (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-purge-jobhistory-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_start_job (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-start-job-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_stop_job (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-stop-job-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_update_job (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-update-job-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_update_jobschedule (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-update-jobschedule-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_update_jobstep (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-update-jobstep-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="dbo.sysjobhistory (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-tables/dbo-sysjobhistory-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="dbo.sysjobs (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-tables/dbo-sysjobs-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Job Automation with SQL Agent Jobs - Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/managed-instance/job-automation-managed-instance?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (19)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="sp_add_jobschedule (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-add-jobschedule-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_add_jobstep (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-add-jobstep-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_delete_job (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-delete-job-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_delete_jobschedule (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-delete-jobschedule-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_delete_jobstep (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-delete-jobstep-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_delete_jobsteplog (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-delete-jobsteplog-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_help_job (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-help-job-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_help_jobactivity (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-help-jobactivity-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_help_jobstep (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-help-jobstep-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_help_jobsteplog (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-help-jobsteplog-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_purge_jobhistory (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-purge-jobhistory-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_start_job (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-start-job-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_stop_job (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-stop-job-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_update_job (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-update-job-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_update_jobschedule (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-update-jobschedule-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_update_jobstep (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-update-jobstep-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="dbo.sysjobhistory (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-tables/dbo-sysjobhistory-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="dbo.sysjobs (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-tables/dbo-sysjobs-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Job Automation with SQL Agent Jobs - Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/managed-instance/job-automation-managed-instance?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -1764,23 +1788,27 @@ The Microsoft Learn module "Back up and restore databases" also covers this task
       <LinkCard title="Automatic, Geo-Redundant Backups - Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/managed-instance/automated-backups-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Backup and Restore for SQL Server on Azure VMs - SQL Server on Azure VMs" href="https://learn.microsoft.com/azure/azure-sql/virtual-machines/windows/backup-restore?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Recovery Models (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/recovery-models-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Backup encryption" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/backup-encryption?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="PowerShell: Restore geo-backup for Azure SQL Managed Instance - Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/managed-instance/scripts/restore-geo-backup?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Back up and restore: System databases" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/back-up-and-restore-of-system-databases-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Copy-Only Backups" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/copy-only-backups-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable or disable backup checksums during backup or restore (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/enable-or-disable-backup-checksums-during-backup-or-restore-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Full File Backups (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/full-file-backups-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Online Restore (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/online-restore-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Piecemeal Restores (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/piecemeal-restores-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Restore a Database Backup Using SSMS" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/restore-a-database-backup-using-ssms?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Restore a Database to a New Location (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/restore-a-database-to-a-new-location-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Restore a Transaction Log Backup (SQL Server) - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/restore-a-transaction-log-backup-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Restore Pages (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/restore-pages-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Restore the master Database (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/restore-the-master-database-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Schedule a database backup operation using SSMS" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/schedule-database-backup-operation-ssms?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Transaction log backups" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/transaction-log-backups-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set database recovery model" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/view-or-change-the-recovery-model-of-a-database-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (16)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Backup encryption" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/backup-encryption?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="PowerShell: Restore geo-backup for Azure SQL Managed Instance - Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/managed-instance/scripts/restore-geo-backup?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Back up and restore: System databases" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/back-up-and-restore-of-system-databases-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Copy-Only Backups" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/copy-only-backups-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable or disable backup checksums during backup or restore (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/enable-or-disable-backup-checksums-during-backup-or-restore-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Full File Backups (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/full-file-backups-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Online Restore (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/online-restore-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Piecemeal Restores (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/piecemeal-restores-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Restore a Database Backup Using SSMS" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/restore-a-database-backup-using-ssms?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Restore a Database to a New Location (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/restore-a-database-to-a-new-location-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Restore a Transaction Log Backup (SQL Server) - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/restore-a-transaction-log-backup-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Restore Pages (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/restore-pages-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Restore the master Database (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/restore-the-master-database-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Schedule a database backup operation using SSMS" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/schedule-database-backup-operation-ssms?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Transaction log backups" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/transaction-log-backups-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Set database recovery model" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/view-or-change-the-recovery-model-of-a-database-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -1866,47 +1894,51 @@ The Microsoft Learn module "Back up and restore databases" also covers this task
       <LinkCard title="Tail-log backups (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/tail-log-backups-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="BACKUP (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/backup-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="RESTORE Arguments (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/restore-statements-arguments-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="RESTORE HEADERONLY (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/restore-statements-headeronly-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Apply Transaction Log Backups (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/apply-transaction-log-backups-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Back Up Database (Backup Options Page)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/back-up-database-backup-options-page?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Back Up Database (General Page)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/back-up-database-general-page?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Back Up Database (Media Options page)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/back-up-database-media-options-page?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Back Up the Transaction Log When the Database Is Damaged (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/back-up-the-transaction-log-when-the-database-is-damaged-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Back Up to a Mirrored Media Set (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/back-up-to-a-mirrored-media-set-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Backup Compression (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/backup-compression-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Managed backup - configure advanced options" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/configure-advanced-options-for-sql-server-managed-backup-to-microsoft-azure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Backup Compression (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/configure-backup-compression-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Define logical backup device - disk" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/define-a-logical-backup-device-for-a-disk-file-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use managed backup to Azure" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/enable-sql-server-managed-backup-to-microsoft-azure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Offline restore: primary and 1 filegroup" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/example-offline-restore-of-primary-and-one-other-filegroup-full-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Online restore: read-only file (full recovery model)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/example-online-restore-of-a-read-only-file-full-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Online restore: read-only file (simple recovery model)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/example-online-restore-of-a-read-only-file-simple-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Online restore of a read-write file (full recovery model)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/example-online-restore-of-a-read-write-file-full-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Piecemeal restore: simple recovery model" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/example-piecemeal-restore-of-database-simple-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Piecemeal restore: some filegroups (full recovery model)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/example-piecemeal-restore-of-only-some-filegroups-full-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Piecemeal restore: only some filegroups (simple recovery model)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/example-piecemeal-restore-of-only-some-filegroups-simple-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="File Restores (Full Recovery Model)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/file-restores-full-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="File Restores (Simple Recovery Model)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/file-restores-simple-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage the suspect_pages Table (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/manage-the-suspect-pages-table-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Media Sets, Media Families, & Backup Sets" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/media-sets-media-families-and-backup-sets-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Partial Backups (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/partial-backups-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Restore files (and filegroups) over existing" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/restore-files-and-filegroups-over-existing-files-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Restore Files and Filegroups (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/restore-files-and-filegroups-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Restore Files to a New Location (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/restore-files-to-a-new-location-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set the expiration date on a backup (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/set-the-expiration-date-on-a-backup-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Specify disk or tape backup destination" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/specify-a-disk-or-tape-as-a-backup-destination-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set backup or restore after error" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/specify-if-backup-or-restore-continues-or-stops-after-error?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View backup contents (file or tape)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/view-the-contents-of-a-backup-tape-or-file-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View backup set data & Log files" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/view-the-data-and-log-files-in-a-backup-set-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_delete_backuphistory (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-delete-backuphistory-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_delete_database_backuphistory (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-delete-database-backuphistory-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Back up to URL with Managed Identity" href="https://learn.microsoft.com/sql/sql-server/azure-arc/backup-to-url?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Restore to a point-in-time" href="https://learn.microsoft.com/sql/sql-server/azure-arc/point-in-time-restore?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="RESTORE FILELISTONLY (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/restore-statements-filelistonly-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="RESTORE LABELONLY (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/restore-statements-labelonly-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="RESTORE REWINDONLY (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/restore-statements-rewindonly-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="RESTORE VERIFYONLY (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/restore-statements-verifyonly-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (40)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="RESTORE HEADERONLY (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/restore-statements-headeronly-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Apply Transaction Log Backups (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/apply-transaction-log-backups-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Back Up Database (Backup Options Page)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/back-up-database-backup-options-page?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Back Up Database (General Page)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/back-up-database-general-page?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Back Up Database (Media Options page)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/back-up-database-media-options-page?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Back Up the Transaction Log When the Database Is Damaged (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/back-up-the-transaction-log-when-the-database-is-damaged-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Back Up to a Mirrored Media Set (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/back-up-to-a-mirrored-media-set-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Backup Compression (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/backup-compression-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Managed backup - configure advanced options" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/configure-advanced-options-for-sql-server-managed-backup-to-microsoft-azure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Backup Compression (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/configure-backup-compression-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Define logical backup device - disk" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/define-a-logical-backup-device-for-a-disk-file-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use managed backup to Azure" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/enable-sql-server-managed-backup-to-microsoft-azure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Offline restore: primary and 1 filegroup" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/example-offline-restore-of-primary-and-one-other-filegroup-full-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Online restore: read-only file (full recovery model)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/example-online-restore-of-a-read-only-file-full-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Online restore: read-only file (simple recovery model)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/example-online-restore-of-a-read-only-file-simple-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Online restore of a read-write file (full recovery model)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/example-online-restore-of-a-read-write-file-full-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Piecemeal restore: simple recovery model" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/example-piecemeal-restore-of-database-simple-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Piecemeal restore: some filegroups (full recovery model)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/example-piecemeal-restore-of-only-some-filegroups-full-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Piecemeal restore: only some filegroups (simple recovery model)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/example-piecemeal-restore-of-only-some-filegroups-simple-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="File Restores (Full Recovery Model)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/file-restores-full-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="File Restores (Simple Recovery Model)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/file-restores-simple-recovery-model?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage the suspect_pages Table (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/manage-the-suspect-pages-table-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Media Sets, Media Families, & Backup Sets" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/media-sets-media-families-and-backup-sets-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Partial Backups (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/partial-backups-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Restore files (and filegroups) over existing" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/restore-files-and-filegroups-over-existing-files-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Restore Files and Filegroups (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/restore-files-and-filegroups-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Restore Files to a New Location (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/restore-files-to-a-new-location-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Set the expiration date on a backup (SQL Server)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/set-the-expiration-date-on-a-backup-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Specify disk or tape backup destination" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/specify-a-disk-or-tape-as-a-backup-destination-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Set backup or restore after error" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/specify-if-backup-or-restore-continues-or-stops-after-error?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View backup contents (file or tape)" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/view-the-contents-of-a-backup-tape-or-file-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View backup set data & Log files" href="https://learn.microsoft.com/sql/relational-databases/backup-restore/view-the-data-and-log-files-in-a-backup-set-sql-server?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_delete_backuphistory (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-delete-backuphistory-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_delete_database_backuphistory (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-delete-database-backuphistory-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Back up to URL with Managed Identity" href="https://learn.microsoft.com/sql/sql-server/azure-arc/backup-to-url?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Restore to a point-in-time" href="https://learn.microsoft.com/sql/sql-server/azure-arc/point-in-time-restore?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="RESTORE FILELISTONLY (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/restore-statements-filelistonly-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="RESTORE LABELONLY (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/restore-statements-labelonly-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="RESTORE REWINDONLY (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/restore-statements-rewindonly-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="RESTORE VERIFYONLY (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/restore-statements-verifyonly-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 

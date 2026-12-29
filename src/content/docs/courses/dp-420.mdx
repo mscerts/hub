@@ -2,10 +2,10 @@
 title: DP-420 Study Guide Course
 description: "Follow a structured DP-420 course organized by study guide task, with Microsoft Learn training and documentation for Building AI Applications with Azure Cosmos DB."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official DP-420 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-420?WT.mc_id=studentamb_165290) (October 6, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [DP-420 labs page](/certs/labs/azure/dp-420/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official DP-420 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-420?WT.mc_id=studentamb_165290) (October 6, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Most skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [DP-420 labs page](/certs/labs/azure/dp-420/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [DP-420 Study Materials](/certs/azure/dp-420/) page.
 :::
@@ -127,14 +127,18 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Create a Container Using JavaScript - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-javascript-create-container?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create Containers With Large Partition Key - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/large-partition-keys?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Define Unique Keys for a Container - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-define-unique-keys?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Provision Throughput for Containers and Databases - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/set-throughput?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create an Account - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-create-account?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Provision Autoscale Throughput - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-provision-autoscale-throughput?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Resource Manager Templates - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/samples-resource-manager-templates?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Soft Delete (Preview) - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/soft-delete?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Provision Container Throughput - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-provision-container-throughput?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Merge partitions (preview) - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/merge?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (7)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Provision Throughput for Containers and Databases - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/set-throughput?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create an Account - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-create-account?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Provision Autoscale Throughput - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-provision-autoscale-throughput?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure Resource Manager Templates - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/samples-resource-manager-templates?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Soft Delete (Preview) - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/soft-delete?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Provision Container Throughput - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-provision-container-throughput?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Merge partitions (preview) - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/merge?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 

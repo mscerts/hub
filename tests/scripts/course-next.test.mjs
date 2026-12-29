@@ -1276,6 +1276,40 @@ test("renderCourseVersions: two slots, plain HTML headings with their own ids, a
   assert.equal((page.match(/<div class="course-legend">/g) ?? []).length, 2);
 });
 
+test("renderCourseVersions: a card that differs between the versions is never behind the button of a long task", () => {
+  const { course, next } = twoVersions();
+  for (const version of [course, next])
+    version.domains
+      .flatMap((d) => d.groups.flatMap((g) => g.tasks))
+      .find((t) => t.text === "Configure Spark workspace settings")
+      .picks.push(
+        ...Array.from({ length: 25 }, (_, i) => ({
+          ...pagePick(`/p/more-${i}`, `Page ${i}`),
+          class: "supporting",
+        })),
+        // the difference is among the supporting pages, after all the others
+        {
+          ...pagePick(
+            version === next ? "/p/late-new" : "/p/late-old",
+            version === next ? "A late new card" : "A late old card",
+          ),
+          class: "supporting",
+        },
+      );
+  const marks = versionMarks({ current: course, next });
+  const page = renderCourseVersions(course, next, {
+    marks,
+    effective: "2026-12-01",
+    labels: versionLabels({ effective: "2026-12-01", counts: marks.counts }),
+  });
+  assert.equal((page.match(/title="More pages \(25\)"/g) ?? []).length, 2);
+  const folds = page.match(/<Dropdown[\s\S]*?<\/Dropdown>/g);
+  assert.equal(folds.length, 2);
+  for (const fold of folds) assert.doesNotMatch(fold, / change="/);
+  assert.match(page, /title="A late new card"[^>]* change="added"/);
+  assert.match(page, /title="A late old card"[^>]* change="ending"/);
+});
+
 test("course-file render: a complete upcoming course makes the page with two versions, an incomplete one does not", async () => {
   const { root } = world();
   const out = join(root, "page.mdx");
