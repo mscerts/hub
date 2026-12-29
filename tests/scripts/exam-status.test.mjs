@@ -14,6 +14,7 @@ import {
   recentExamStatuses,
   visibleExamStatuses,
 } from "../../src/data_files/exam-status.mjs";
+import { statusNote } from "../../src/utils/status-note.mjs";
 
 const root = join(import.meta.dirname, "..", "..");
 const NEW = (since, extra = {}) => ({
@@ -373,10 +374,9 @@ test("a potential exam is one that carries the POTENTIAL badge, and the landing 
     join(root, "src/components/sections/landing/QuickLinksCenter.astro"),
     "utf8",
   );
-  assert.match(
-    landing,
-    /status === "POTENTIAL"[\s\S]{0,80}Not confirmed by Microsoft/,
-  );
+  // its line under the code (tests/scripts/status-note.test.mjs)
+  assert.match(landing, /note: statusNote\(status\.text, \{/);
+  assert.equal(statusNote("POTENTIAL").text, "Not confirmed by Microsoft");
 });
 
 test("the sidebar lists a page under a four-digit code, the code of a potential exam", () => {

@@ -20,7 +20,8 @@ const SHORT_MONTHS = [
   "Dec",
 ];
 
-const shortDay = (date) =>
+/** "Dec 23" */
+export const shortDay = (date) =>
   `${SHORT_MONTHS[date.getUTCMonth()]} ${date.getUTCDate()}`;
 
 /** "Dec 23 – Dec 30, 2026", or "Dec 23, 2026 – Jan 6, 2027" across a year. */

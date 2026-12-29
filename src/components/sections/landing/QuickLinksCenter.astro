@@ -6,7 +6,7 @@ import MeasureUpBanner from "../../../assets/images/mUdec2026.webp";
 import { recentExamStatuses, examStatusNames } from "@data/exam-status.mjs";
 import retiringExams from "@data/retiring-exams.json";
 import betaExams from "@data/beta-exams.json";
-import { betaGoLiveLabel } from "@utils/beta-go-live.mjs";
+import { statusNote } from "@utils/status-note.mjs";
 import { compareVoucherRecency } from "@utils/voucher-recency";
 import { isUpcomingVoucher } from "@utils/voucher-upcoming.mjs";
 
@@ -70,19 +70,6 @@ const retirementDates = Object.fromEntries(
 const docIds = new Set(docs.map((doc) => doc.id));
 const betaEntries = new Map(betaExams.exams.map((exam) => [exam.code, exam]));
 
-// The line under an exam's code: when a beta exam is expected to go live, and
-// that a potential exam is not confirmed.
-const statusNote = (code: string, status: string) => {
-  if (status === "BETA") return betaGoLiveLabel(betaEntries.get(code));
-  if (status === "POTENTIAL") {
-    return {
-      text: "Not confirmed by Microsoft",
-      title: "Microsoft says it is considering this exam. It may never be released.",
-    };
-  }
-  return null;
-};
-
 const statusChanges = Object.entries(
   recentExamStatuses(retirementDates),
 ).flatMap(([area, exams]) =>
@@ -91,7 +78,10 @@ const statusChanges = Object.entries(
     return {
       code,
       status: status.text,
-      note: statusNote(code, status.text),
+      note: statusNote(status.text, {
+        beta: betaEntries.get(code),
+        retirementDate: retirementDates[code],
+      }),
       href: docIds.has(id) ? `/certs/${id}/` : `/certs/archive/${id}/`,
     };
   }),
@@ -177,7 +167,7 @@ const vouchers = docs
     <div class="min-h-24 rounded-xl bg-neutral-800 bg-[url('/ab-banner.svg')] bg-cover bg-center bg-no-repeat p-4 text-center shadow-sm sm:p-6 dark:bg-blue-900">
       <a
         class="group inline-flex items-center gap-x-2 rounded-full border-2 border-neutral-50 px-4 py-2 text-sm font-semibold text-neutral-50 backdrop-brightness-75 transition duration-300 hover:border-neutral-100/70 hover:text-neutral-50/70 sm:backdrop-brightness-100"
-        href="/certs/"
+        href="/certs/#aibusiness"
       >
         <span class="block sm:hidden">New AI/AB Certs</span>
         <span class="hidden sm:block">New AI/AB Certifications on the Hub</span>
@@ -285,7 +275,7 @@ const vouchers = docs
           </a>
         </div>
         <p class="mt-3 text-sm text-neutral-600 dark:text-neutral-400">
-          Categorized voucher pages appear here automatically as they are added.
+          The discounts that were added or changed most recently.
         </p>
         <ul class="mt-5 divide-y divide-neutral-200 dark:divide-neutral-800">
           {vouchers.map((voucher) => (
