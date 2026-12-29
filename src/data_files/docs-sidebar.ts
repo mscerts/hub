@@ -102,6 +102,10 @@ const guideItems: DocsSidebarItem[] = [
   },
   { label: "Exam Experience", href: docsPath("guide/takingtheexams") },
   {
+    label: "When Something Goes Wrong",
+    href: docsPath("guide/examproblems"),
+  },
+  {
     label: "Opportunities for Students",
     href: docsPath("guide/studentopportunities"),
   },
