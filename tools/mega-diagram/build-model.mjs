@@ -51,6 +51,7 @@ const { TIER_ORDER, examBadges, lastDayOver, prerequisiteNote } = await imp(
 const { relationSteps, interestFor } = await imp(
   "src/utils/cert-relations.mjs",
 );
+const { examFacts } = await imp("src/utils/exam-facts.mjs");
 // guide-change.mjs loads its data with Vite's import.meta.glob, which plain Node lacks: the same
 // banner is built here from the history file with the module that decides it.
 const { detours, versionBefore, versionState } = await imp(
@@ -335,6 +336,10 @@ function buildExam(code, certSlugs, fromCert) {
     name: fm.examName || fromCert?.name || le?.name || null,
     pageTitle: fm.title ?? null,
     description: fm.description ?? null,
+    // the level, exam time and validity, in the words of the exam page
+    facts: examFacts(code, learnExams.certifications)
+      .filter(({ label }) => !label.startsWith("Certification"))
+      .map(({ label, values }) => `${label}: ${values[0].text}`),
     area,
     href: page
       ? `/certs/${page.archived ? "archive/" : ""}${page.area}/${code.toLowerCase()}/`
@@ -479,7 +484,6 @@ for (const c of certs) {
     col: colIds[0],
     cols: colIds,
     type: c.type === "specialty" && c.tier !== "specialty" ? c.tier : c.type,
-    level: c.level,
     roles: c.roles,
     products: c.products,
     beta: !!c.beta,
@@ -541,7 +545,6 @@ for (const [code, page] of pages) {
       }[page.area] ?? "azure-infrastructure",
     cols: [],
     type: "exam",
-    level: "",
     roles: [],
     products: e.learn?.products ?? [],
     beta: false,

@@ -10,6 +10,7 @@ import { test } from "node:test";
 import { Script } from "node:vm";
 import { examStatusNames } from "../../src/data_files/exam-status.mjs";
 import { loadCertPoster } from "../../src/utils/cert-poster-data.mjs";
+import { examFacts } from "../../src/utils/exam-facts.mjs";
 import { detours } from "../../src/utils/guide-changes/state.mjs";
 import {
   hubLink,
@@ -708,6 +709,23 @@ test("a link from a monitor's data has the hub's code and does not lead to a pag
       assert.deepEqual(announcements, [], code);
   }
   assert.ok(links > 100, `${links}`);
+});
+
+test("an exam has the level, the exam time and the validity that its page on the hub shows", () => {
+  const { certifications } = JSON.parse(
+    read("src/data_files/learn-exams.json"),
+  );
+  let timed = 0;
+  for (const [code, { facts }] of Object.entries(today.exams)) {
+    const page = examFacts(code, certifications).map(
+      ({ label, values }) => `${label}: ${values[0].text}`,
+    );
+    // the page has the certification in front of them, which the diagram shows as the tile
+    assert.deepEqual(facts, page.slice(1), code);
+    if (facts.some((fact) => fact.startsWith("Exam time: "))) timed++;
+  }
+  assert.ok(timed > 30, `${timed}`);
+  assert.match(template, /e\.facts/);
 });
 
 test("the page takes every rule that it uses", () => {
