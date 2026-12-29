@@ -110,7 +110,7 @@ They are picks of `target.kind` `github` and the source `P6`:
 
 - `target.path` is `/en/...` for a docs.github.com page or `/well-architected/...` for a learn.github.com page, lower case, with no host, query, fragment or trailing slash (the `github` entry of `OTHER_SITES` in `scripts/lib/course-format.mjs`). The address on the page is the page's own: no `WT.mc_id` parameter. The card shows in the task's Documentation tab, after the Learn pages.
 - The title is the page's heading plus ` - GitHub Docs` (` - GitHub Well-Architected`); `evidence` is a sentence of the page itself (its description). A page is shown once in a course, as for any pick.
-- Only a GH-* course may have one (`validateCourse`). Learn's validator knows nothing of these pages: `isCurrent` and the catalog title are not asked, so **a dead docs.github.com link is found by the [Link Checker](monitors/link-checker.md), not here**. The learn.github.com pages (3 on 2026-12-24) are too few for a host of their own there: open them by hand when you rebuild a GH course, as you do for a changed page.
+- Only a GH-* course may have one (`validateCourse`). Learn's validator knows nothing of these pages: `isCurrent` and the catalog title are not asked, so **a dead docs.github.com link is found by the [Link Checker](monitors/link-checker.md), not here**. The learn.github.com pages are opened there too.
 - The [search](course-search.md) and the [model proposals](course-proposals.md) offer GitHub Docs pages for every task of a GH-* course, and the judge decides like for a Learn page. Most of today's were placed by hand (`scripts/course-add.mjs`): from the pathway of the product (Actions for GH-200, Copilot for GH-300 and GH-600, Advanced Security for GH-500, the platform and enterprise pathways for GH-100), and from GitHub Docs for a task without a page. Each pick has a pinned `accept` in `src/data_files/course-decisions/<CODE>.json` (`kindOfPath` knows `/en/` and `/well-architected/`), so a rebuild keeps it. The learning pathways' Microsoft Learn courses and GitHub Skills are not picks: the first are in the catalog already, the second belong on the lab pages (AGENTS.md > Lab Pages).
 - **Left out on purpose:** the product guides (`learn.github.com/product-guides`, rollout playbooks for administrators, no exam topic), the Code Quality pages (not in GH-500's study guide), the YouTube series and third-party providers on GitHub Learn.
 
@@ -121,9 +121,9 @@ An exam about PostgreSQL measures SQL, PL/pgSQL, data types, indexes and query p
 - `target.path` is `/docs/current/<page>.html`, lower case, with no host, query or fragment. Always the `current` manual and never the manual of one version, so a link moves along with PostgreSQL. The address on the page is the page's own: no `WT.mc_id` parameter. The card shows in the task's Documentation tab, by its class like the Learn pages.
 - The title is the page's heading plus ` - PostgreSQL documentation`; `evidence` is a sentence of the page itself. A page is shown once in a course, as for any pick.
 - Placed by hand: each pick has an `accept` in `src/data_files/course-decisions/<CODE>.json` (`kindOfPath` knows `/docs/current/`), so a rebuild keeps it.
-- Learn's validator knows nothing of these pages, as for GitHub's. The Link Checker opens them every week (`www.postgresql.org` is on its list).
+- Learn's validator knows nothing of these pages, as for GitHub's. The Link Checker opens them every day, like every link to another website.
 
-The sites a course may link besides Microsoft Learn, the shape of their addresses and the exams that may use them are `OTHER_SITES` in `scripts/lib/course-format.mjs`. Another site is an entry there, a line in the include list of `lychee-external.toml` and a section here.
+The sites a course may link besides Microsoft Learn, the shape of their addresses and the exams that may use them are `OTHER_SITES` in `scripts/lib/course-format.mjs`. Another site is an entry there and a section here; the Link Checker opens its links from the first day on.
 
 ## A course that follows a blueprint survey
 

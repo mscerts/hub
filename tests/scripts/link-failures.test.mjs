@@ -23,6 +23,7 @@ import {
   buildSourceIndex,
   classifyStatus,
   collectDistLinks,
+  linkFilter,
   collectResults,
   emptyTracker,
   extractListedRedirects,
@@ -35,7 +36,7 @@ import {
   parseTracker,
   plain,
   readIgnorePatterns,
-  readIncludePatterns,
+  readPatternList,
   redirectRelation,
   reportableEntries,
   reportableRedirects,
@@ -989,7 +990,7 @@ test("the check-failed issue names the failing hosts and says which one to remov
   );
   assert.match(
     body,
-    /\n2\. If one host accounts for most of the failed answers and they are 403 or 429, that host blocks the runner: remove it from `include` in `lychee-external\.toml`\./,
+    /\n2\. If one host accounts for most of the failed answers and they are 403 or 429, that host blocks the runner: add it to `exclude` in `lychee-external\.toml`, with the reason\./,
   );
   assert.match(
     body,
@@ -1160,27 +1161,33 @@ test("a label that cannot be created is forgiven only when it exists; any other 
   assert.ok(!broken.calls.some((c) => c.command === "issue create"));
 });
 
-// --- the allowlist in lychee-external.toml ---------------------------------------------------
+// --- which links are checked: lychee-external.toml and .lycheeignore ---------------------------
 
-test("the real allowlist selects resource links and skips share buttons, Learn and the rest", () => {
-  const patterns = readIncludePatterns(realToml);
-  assert.ok(patterns.length >= 15, `${patterns.length} patterns`);
-  for (const p of patterns) new RegExp(p); // every pattern is valid for the JS engine too
-  // the documentation of other projects that the courses link, which no other check opens
-  for (const page of [
+const realFilter = () =>
+  linkFilter({
+    include: readPatternList(realToml, "include"),
+    exclude: [
+      ...readPatternList(realToml, "exclude"),
+      ...readIgnorePatterns(
+        readFileSync(join(repoRoot, ".lycheeignore"), "utf8"),
+      ).patterns,
+    ],
+  });
+
+test("every link to another website is checked, except the few that the config leaves out", () => {
+  const checked = realFilter();
+  for (const url of [
+    // a website that no list names is checked from its first day on
+    "https://brand-new-trainer.example/courses/az-104",
+    "http://old-blog.example/post",
+    "https://www.gmetrix.com/courses/mo-210", // its name ends like a share button's
     "https://www.postgresql.org/docs/current/ddl-partitioning.html",
     "https://docs.github.com/en/actions/concepts/runners/self-hosted-runners",
-  ])
-    assert.ok(
-      patterns.some((p) => new RegExp(p).test(page)),
-      page,
-    );
-  // GitHub: every link into a repository, but not a bare github.com/<name>/ page and not the "edit
-  // this page" link of the docs pages, which opens GitHub's sign-in whether the file exists or not
-  const checked = (url) => patterns.some((p) => new RegExp(p).test(url));
-  for (const url of [
+    "https://support.microsoft.com/excel",
+    // GitHub: a repository, a file, a profile
     "https://github.com/mscerts/hub",
     "https://github.com/mscerts/hub/",
+    "https://github.com/teriaavibes",
     "https://www.github.com/skills/secure-code-game?tab=readme-ov-file#readme",
     "https://github.com/owner/repo#labs",
     "https://github.com/owner/repo/blob/master/Instructions/Labs/LAB_01.md",
@@ -1188,26 +1195,50 @@ test("the real allowlist selects resource links and skips share buttons, Learn a
     "https://github.com/owner/repo/editor/guide",
     "https://github.com/owner/repo/environments",
     "https://github.com/owner/repo/releases/latest",
+    // the free trials open a sign-in page on purpose: only the redirect check skips them
+    "https://aka.ms/EntraSuiteTrial",
+    "https://go.microsoft.com/fwlink/?linkid=2260943",
+    "https://go.microsoft.com/fwlink/p/?linkid=2222651&clcid=0x409",
   ])
     assert.ok(checked(url), url);
   for (const url of [
+    // checked by something else
+    "https://learn.microsoft.com/training/paths/az-104-manage-storage/",
+    "https://msfthub.com/certs/azure/az-104/",
+    "https://www.measureup.com/microsoft-sc-100.html#u44",
+    // the buttons of every page
     "https://github.com/copilot/?prompt=Explain+AZ-104",
+    "https://chatgpt.com/?q=Explain+AZ-104",
+    "https://claude.ai/new?q=Explain+AZ-104",
+    "https://cursor.com/link/prompt?text=Explain+AZ-104",
+    "https://x.com/intent/tweet?url=https%3A%2F%2Fmsfthub.com%2F",
+    "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmsfthub.com%2F",
+    "https://bsky.app/intent/compose?text=AZ-104",
+    "https://wa.me/?text=AZ-104",
+    "https://www.linkedin.com/sharing/share-offsite/?url=x",
+    // "Edit this page" opens GitHub's sign-in whether the file exists or not
     editPageUrl("src/content/docs/azure/AZ-104.mdx", repoRoot),
     editPageUrl("src/content/docs/labs/github/gh-700.mdx", repoRoot),
+    // affiliate links
+    "https://trk.udemy.com/WO3vJG",
+    "https://amzn.to/3Z7RK4R",
+    "https://tatrck.com/h/0Hu30_OD0tBE",
   ])
     assert.ok(!checked(url), url);
   // the fixture site is not called dist/ (the repo's .gitignore would drop it); the pages are
   // named relative to it
   const site = join(fixtures, "built-site");
-  const links = collectDistLinks(site, patterns, site);
+  const links = collectDistLinks(site, checked, site);
   assert.deepEqual([...links.keys()].sort(), [
     "https://aka.ms/AI-3016onYouTube",
     "https://certiace.com/practice/AZ-104",
     "https://esi.microsoft.com/Search?q=AZ-204&avail=Available",
+    "https://github.com/",
     "https://github.com/Azure/AzureArchitectureExampleScenarios",
     "https://github.com/MicrosoftLearning/AZ-104-MicrosoftAzureAdministrator/blob/master/Instructions/Labs/LAB_01-Manage_Entra_ID_Identities.md",
     "https://github.com/mscerts/hub",
     "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_01-Manage_Entra_ID_Identities.html",
+    "https://old-trainer.example.net/az-104",
     "https://www.pluralsight.com/paths/microsoft-azure-administrator-az-104",
     "https://www.youtube.com/watch?v=MCIon6epv74",
   ]);
@@ -1222,17 +1253,37 @@ test("the real allowlist selects resource links and skips share buttons, Learn a
   );
 });
 
+test("each line that leaves links out names one website: none of them catches another by accident", () => {
+  // an unanchored `x\.com` once left out gmetrix.com as well
+  const lines = [
+    ...readPatternList(realToml, "exclude"),
+    ...readFileSync(join(repoRoot, ".lycheeignore"), "utf8")
+      .split(/\r?\n/)
+      .filter((l) => l.trim() && !l.startsWith("#")),
+  ];
+  assert.ok(lines.length >= 15, `${lines.length} lines`);
+  for (const line of lines) {
+    if (/^(aka|go\\\.microsoft)\\?\./.test(line)) continue; // the three trial links
+    assert.match(line, /^\^https\?:\/\//, line);
+    assert.ok(
+      !new RegExp(line).test("https://brand-new-trainer.example/az-104"),
+      line,
+    );
+  }
+});
+
 test("lychee-external.toml keeps the settings the filter logic depends on", () => {
-  // includes win over excludes and a URL matching neither is checked once .lycheeignore adds
-  // an exclude, so the catch-all exclude and the scheme filter must stay
-  assert.match(realToml, /^exclude = \['\^https\?:\/\/'\]\r?$/m);
-  assert.match(realToml, /^scheme = \["https", "http"\]\r?$/m);
-  assert.doesNotMatch(
-    realToml,
-    /learn\\\.microsoft\\\.com/,
-    "Learn is covered by the Learn URL Check",
+  // an include wins over an exclude: a catch-all include would switch every exclusion off
+  assert.deepEqual(
+    readPatternList(realToml, "include").filter((p) =>
+      new RegExp(p).test("https://brand-new-trainer.example/az-104"),
+    ),
+    [],
   );
-  assert.doesNotMatch(realToml, /^\s*'.*(udemy|measureup|amzn)/m);
+  assert.match(realToml, /^scheme = \["https", "http"\]\r?$/m);
+  // the checker says who it is: azure.microsoft.com lets a visitor that only pretends to be
+  // Chrome wait until the timeout, and answers an honest one at once
+  assert.match(realToml, /^user_agent = "msfthub-link-check \(/m);
   assert.doesNotMatch(realToml, /^cache\s*=\s*true/m);
   assert.match(realToml, /^\[hosts\."github\.com"\]$/m);
   // lychee puts the redirect chains into its JSON report (`redirect_map`) only when it runs
@@ -1279,11 +1330,11 @@ test("lychee-external.toml allows a silent link one timeout and no retry, so eve
   assert.equal(stepLimit, 25);
   // A host whose links all stay silent takes ceil(links / lanes) x the cost of one link; the
   // hosts run side by side. The biggest hosts of the built site, counted with
-  // `node scripts/link-failures.mjs list` on 2026-12-25:
+  // `node scripts/link-failures.mjs list` on 2026-12-29:
   for (const [host, links, minutes] of [
-    ["microsoftlearning.github.io", 335, 21],
-    ["github.com", 159, 20],
-    ["www.youtube.com", 148, 19],
+    ["github.com", 163, 21],
+    ["microsoftlearning.github.io", 300, 19],
+    ["www.youtube.com", 149, 19],
     ["docs.github.com", 178, 11],
   ]) {
     const worst = Math.ceil(links / (lanes[host] ?? lanes.default)) * perLink;
@@ -1295,7 +1346,16 @@ test("lychee-external.toml allows a silent link one timeout and no retry, so eve
   }
 });
 
-test("readIncludePatterns handles comments, quotes and brackets inside patterns", () => {
+test("lychee-external.toml asks GitHub for a page only every three seconds: at one a second it refused a quarter of them", () => {
+  const github = realToml.match(
+    /^\[hosts\."github\.com"\]\s*\n(?:[^[\n]*\n)*?request_interval = "(\d+)s"/m,
+  );
+  assert.equal(Number(github?.[1]), 3);
+  // 163 links at that pace take about 8 of the 25 minutes the step has
+  assert.ok((163 * Number(github[1])) / 60 < 12);
+});
+
+test("readPatternList handles comments, quotes and brackets inside patterns", () => {
   const toml = [
     'scheme = ["https"]',
     "include = [",
@@ -1305,12 +1365,30 @@ test("readIncludePatterns handles comments, quotes and brackets inside patterns"
     "]",
     "exclude = ['x']",
   ].join("\n");
-  assert.deepEqual(readIncludePatterns(toml), [
+  assert.deepEqual(readPatternList(toml, "include"), [
     "^https://a\\.example/[^/?#]+/",
     "^https://b\\.example/",
   ]);
-  assert.throws(() => readIncludePatterns("exclude = []"), /No `include/);
-  assert.throws(() => readIncludePatterns("include = [\n'a'"), /not closed/);
+  assert.deepEqual(readPatternList(toml, "exclude"), ["x"]);
+  assert.throws(
+    () => readPatternList("exclude = []", "include"),
+    /No `include/,
+  );
+  assert.throws(
+    () => readPatternList("include = [\n'a'", "include"),
+    /`include` array .* not closed/,
+  );
+});
+
+test("a link is left out when an exclusion matches it, unless it is included as well", () => {
+  const checked = linkFilter({
+    include: ["^https://short\\.example/trial"],
+    exclude: ["^https://short\\.example/", /^https:\/\/shop\.example\//],
+  });
+  assert.equal(checked("https://other.example/"), true);
+  assert.equal(checked("https://short.example/x"), false);
+  assert.equal(checked("https://short.example/trial"), true);
+  assert.equal(checked("https://shop.example/a"), false);
 });
 
 // --- the command, end to end with a fake gh ----------------------------------------------------
@@ -2049,7 +2127,7 @@ test("a failed run names the failing hosts in the issue, the error file and the 
   );
   assert.match(
     r.issues[0].body,
-    /remove it from `include` in `lychee-external\.toml`/,
+    /add it to `exclude` in `lychee-external\.toml`/,
   );
   // the most-failing host comes first
   assert.ok(
@@ -3645,8 +3723,8 @@ test("the lychee-free check runs the whole pipeline against a local server, week
   const server = await startServer();
   try {
     const world = await makeWorld({ withBuiltSite: false });
-    // a built site that links the local server: 20 good links, 4 problem links, one link the
-    // allowlist must not touch, and a link to a source line
+    // a built site that links the local server: 20 good links, 4 problem links, one link that the
+    // config leaves out, and a link to a source line
     const ok = Array.from(
       { length: 20 },
       (_, i) => `<a href="${server.origin}/allowed/ok-${i}?a=1&amp;b=2">ok</a>`,
@@ -3659,12 +3737,16 @@ test("the lychee-free check runs the whole pipeline against a local server, week
       `<a href="${server.origin}/allowed/flaky">flaky</a>`,
       `<a href="${server.origin}/allowed/slow">slow</a>`,
       `<a href="${server.origin}/allowed/moved">moved</a>`,
-      `<a href="${server.origin}/private/never-requested">not allowlisted</a>`,
+      `<a href="${server.origin}/private/never-requested">left out</a>`,
       '<a href="/certs/local/">internal</a>',
       "</body></html>",
     ].join("\n");
     await mkdir(join(world.hub, "dist/certs/local"), { recursive: true });
     await writeFile(join(world.hub, "dist/certs/local/index.html"), html);
+    await writeFile(
+      join(world.hub, "lychee-external.toml"),
+      `include = []\nexclude = ['/private/']\n`,
+    );
     await mkdir(join(world.hub, "src/content/docs"), { recursive: true });
     await writeFile(
       join(world.hub, "src/content/docs/local.mdx"),
@@ -3673,9 +3755,6 @@ test("the lychee-free check runs the whole pipeline against a local server, week
     const env = {
       REPO_ROOT: world.hub,
       LYCHEE_JSON: world.lychee,
-      INCLUDE_PATTERNS: JSON.stringify([
-        `^${server.origin.replace(/[.]/g, "\\.")}/allowed/`,
-      ]),
       FETCH_DELAY_MS: "0",
       CHECK_TIMEOUT_MS: "400",
       CHECK_RETRIES: "1",
@@ -3685,7 +3764,7 @@ test("the lychee-free check runs the whole pipeline against a local server, week
     // list: nothing is requested
     const listed = await runAsync(["list"], env);
     assert.equal(listed.status, 0, listed.stderr);
-    assert.match(listed.stdout, /25 links on 1 host selected/);
+    assert.match(listed.stdout, /25 links on 1 host to check:/);
     assert.deepEqual(server.hits, []);
 
     const check = async () => {
@@ -3722,7 +3801,7 @@ test("the lychee-free check runs the whole pipeline against a local server, week
     assert.equal(stats.timeout_map[page][0].status.text, "Timeout");
     assert.ok(
       !server.hits.some((h) => h.startsWith("/private")),
-      "only allowlisted links are requested",
+      "a link that the config leaves out is not requested",
     );
     assert.ok(
       server.hits.includes("/allowed/ok-moved"),
@@ -3804,13 +3883,14 @@ test("the lychee-free check writes the redirect chains in lychee's shape, so a l
       join(world.hub, "src/content/docs/local.mdx"),
       `# Local\n\n<LinkCard href="${to("/allowed/section/retired")}" />\n`,
     );
+    await writeFile(
+      join(world.hub, "lychee-external.toml"),
+      `include = []\nexclude = ['/private/']\n`,
+    );
     const summaryFile = join(dirname(world.lychee), "summary.md");
     const env = {
       REPO_ROOT: world.hub,
       LYCHEE_JSON: world.lychee,
-      INCLUDE_PATTERNS: JSON.stringify([
-        `^${server.origin.replace(/[.]/g, "\\.")}/allowed/`,
-      ]),
       FETCH_DELAY_MS: "0",
       CHECK_TIMEOUT_MS: "2000",
       CHECK_RETRIES: "1",
