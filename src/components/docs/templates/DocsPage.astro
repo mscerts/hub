@@ -33,6 +33,7 @@ interface Props {
   };
   trail?: { label: string; href?: string }[];
   searchNames?: import("@utils/search-names.mjs").SearchNames;
+  past?: boolean;
   facts?: import("@utils/exam-facts.mjs").ExamFact[];
 }
 
@@ -52,6 +53,7 @@ const {
   guideChange,
   trail,
   searchNames,
+  past,
   facts,
 } = Astro.props;
 ---
@@ -73,6 +75,7 @@ const {
   {facts}
   {trail}
   {searchNames}
+  {past}
 >
   <slot />
 </DocsShell>

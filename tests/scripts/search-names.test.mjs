@@ -1,13 +1,18 @@
-// The names the site's search knows an exam page by (src/utils/search-names.mjs), and the build's check that every exam
-// page has its official name there (scripts/verify-public-routes.mjs).
+// The site's search: the names it knows an exam page by (src/utils/search-names.mjs), the order of its results
+// (src/utils/search-ranking.ts), and the build's checks that every exam page has its official name and code there and
+// every page that is only a record its mark (scripts/verify-public-routes.mjs).
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { verifyExamSearchNames } from "../../scripts/verify-public-routes.mjs";
+import {
+  verifyExamSearchNames,
+  verifyPastPages,
+} from "../../scripts/verify-public-routes.mjs";
 import { searchNames } from "../../src/utils/search-names.mjs";
+import { rankResults } from "../../src/utils/search-ranking.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = (path) => readFileSync(join(root, path), "utf8");
@@ -33,6 +38,7 @@ test("an exam page is known by its title, the official exam name and the certifi
       CERTIFICATIONS,
     ),
     {
+      code: "AZ-104",
       title: "AZ-104 Study Materials: Microsoft Azure Administrator",
       certification: "Microsoft Certified: Azure Administrator Associate",
     },
@@ -54,7 +60,7 @@ test("a page without an exam name or a certification keeps its title", () => {
       { title: "DP-1000 Study Materials" },
       CERTIFICATIONS,
     ),
-    { title: "DP-1000 Study Materials" },
+    { code: "DP-1000", title: "DP-1000 Study Materials" },
   );
 });
 
@@ -80,6 +86,7 @@ test("live and archived exam pages give the names to the shell", () => {
       page,
     );
   const shell = read("src/components/docs/DocsShell.astro");
+  assert.match(shell, /`exam:\$\{searchNames\.code\}`/);
   assert.match(shell, /`title:\$\{searchNames\.title\}`/);
   assert.match(shell, /`certification:\$\{searchNames\.certification\}`/);
 });
@@ -103,7 +110,7 @@ function scratch(pages) {
 }
 /** A built page: what the site's search gets, and the <title> that search engines show. */
 const page = (searchTitle, title) =>
-  `<title>${title}</title><h1 data-docs-title data-pagefind-meta="title:${searchTitle}">x</h1>`;
+  `<title>${title}</title><header data-pagefind-meta="exam:${searchTitle.split(" ")[0]}"><h1 data-docs-title data-pagefind-meta="title:${searchTitle}">x</h1></header>`;
 
 test("the build check accepts pages that have their name, also with escaped characters", async () => {
   const result = await verifyExamSearchNames(
@@ -149,13 +156,14 @@ test("the build check names a page whose exam name is missing or another one", a
       },
     ]),
   );
-  assert.equal(errors.length, 2);
+  assert.equal(errors.length, 3);
+  assert.match(errors[0], /az-104\/: .* the exam code AZ-104/);
   assert.match(
-    errors[0],
+    errors[1],
     /\/certs\/azure\/az-104\/: .*"Microsoft Azure Administrator" \(it gets none\)/,
   );
   assert.match(
-    errors[1],
+    errors[2],
     /"New Name" \(it gets "AZ-105 Study Materials: Old Name"\)/,
   );
 });
@@ -176,4 +184,82 @@ test("the build check names a page whose title for search engines has only the c
   assert.deepEqual(errors, [
     '/certs/azure/az-104/: the page\'s title "AZ-104 Study Materials | Microsoft Certification Hub" doesn\'t say the exam name "Microsoft Azure Administrator"',
   ]);
+});
+
+test("a page that is only a record comes after the pages that still count, but first for its own name", () => {
+  const order = (results, past) =>
+    rankResults(
+      results.map(([id, score]) => ({ id, score })),
+      new Set(past),
+    ).map(({ id }) => id);
+  // the scores of the site's index on December 29, 2026: the words of a title decide most of them
+  assert.deepEqual(
+    order(
+      [
+        ["courses/ai-500", 18.97],
+        ["archive/vouchers/ai500beta", 18.87],
+        ["azure/ai-500", 18.81],
+        ["archive", 0.55],
+      ],
+      ["archive/vouchers/ai500beta"],
+    ),
+    ["courses/ai-500", "azure/ai-500", "archive/vouchers/ai500beta", "archive"],
+  );
+  assert.deepEqual(
+    order(
+      [
+        ["archive/microsoft365/ms-102", 20.7],
+        ["changelog/ab-650", 1.96],
+      ],
+      ["archive/microsoft365/ms-102"],
+    ),
+    ["archive/microsoft365/ms-102", "changelog/ab-650"],
+  );
+  const found = [{ id: "a", score: 1 }];
+  assert.notEqual(rankResults(found, new Set()), found, "a new list");
+});
+
+test("the search box ranks its results with the marked pages", () => {
+  const box = read("src/components/ui/SiteSearch.astro");
+  assert.match(box, /api\.search\(query, \{ filters: pastPages \}\)/);
+  assert.match(box, /matches = rankResults\(/);
+});
+
+test("archived pages and paused offers are marked for the search, and no other page", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "past-pages-"));
+  const build = (route, mark) => {
+    mkdirSync(join(dir, "certs", route), { recursive: true });
+    writeFileSync(
+      join(dir, "certs", route, "index.html"),
+      `<article data-pagefind-body${mark ? ' data-pagefind-filter="past:yes"' : ""}>x</article>`,
+    );
+  };
+  build("archive", false);
+  build("archive/azure/az-800", true);
+  build("vouchers/datadays", true);
+  build("vouchers/levelup", false);
+  build("azure/az-104", false);
+  assert.deepEqual(await verifyPastPages(dir), { checked: 2, errors: [] });
+  build("archive/vouchers/ai500beta", false);
+  build("azure/ai-500", true);
+  const { errors } = await verifyPastPages(dir);
+  assert.equal(errors.length, 2);
+  assert.match(
+    errors.join("\n"),
+    /archive\/vouchers\/ai500beta.*without the mark/,
+  );
+  assert.match(errors.join("\n"), /certs\/azure\/ai-500.*not archived/);
+});
+
+test("a page of the archive and a paused offer are the pages that the shell marks", () => {
+  const shell = read("src/components/docs/DocsShell.astro");
+  assert.match(shell, /past = archiveNotice !== undefined/);
+  assert.match(
+    shell,
+    /data-pagefind-filter=\{past \? "past:yes" : undefined\}/,
+  );
+  assert.match(
+    read("src/pages/certs/[...slug].astro"),
+    /entry\.id\.startsWith\("vouchers\/"\) && !entry\.data\.voucherCategory/,
+  );
 });

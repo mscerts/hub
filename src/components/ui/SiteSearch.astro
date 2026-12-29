@@ -109,7 +109,7 @@ const searchId = "site-search-dialog";
 </dialog>
 
 <script>
-  import { searchRanking } from "@utils/search-ranking";
+  import { pastPages, rankResults, searchRanking } from "@utils/search-ranking";
   interface PagefindSubResult {
     title?: string;
     url?: string;
@@ -123,13 +123,20 @@ const searchId = "site-search-dialog";
   }
 
   interface PagefindSearchResponse {
-    results: Array<{ data(): Promise<PagefindResultData> }>;
+    results: Array<{
+      id: string;
+      score: number;
+      data(): Promise<PagefindResultData>;
+    }>;
   }
 
   interface PagefindApi {
     init(): Promise<void>;
     options(options: { ranking: typeof searchRanking }): Promise<void>;
-    search(query: string): Promise<PagefindSearchResponse>;
+    search(
+      query: string,
+      options?: { filters: Record<string, string> },
+    ): Promise<PagefindSearchResponse>;
   }
 
   type SearchResult = {
@@ -413,8 +420,12 @@ const searchId = "site-search-dialog";
         const api = await loadPagefind();
         if (signal.aborted) return;
         const response = await api.search(query);
+        const past = await api.search(query, { filters: pastPages });
         if (signal.aborted) return;
-        matches = response.results;
+        matches = rankResults(
+          response.results,
+          new Set(past.results.map(({ id }) => id)),
+        );
         if (matches.length === 0) {
           empty.hidden = false;
           empty.textContent = "No results found.";

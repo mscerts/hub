@@ -5,6 +5,7 @@
 
 /**
  * @typedef {object} SearchNames
+ * @property {string} code "AZ-104": a search for the code lists the exam page before the other pages with the code in their title.
  * @property {string} title What the search shows as the page's title: "AZ-104 Study Materials: Microsoft Azure Administrator".
  * @property {string} [certification] "Microsoft Certified: Azure Administrator Associate".
  */
@@ -22,6 +23,7 @@ export function searchNames(code, { title, examName }, certifications) {
     .map((entry) => entry.title)
     .join(", ");
   return {
+    code,
     title: examName ? `${title}: ${examName}` : title,
     ...(certification ? { certification } : {}),
   };

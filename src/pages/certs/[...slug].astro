@@ -51,6 +51,9 @@ const guideChange =
   (examCode && guideChangeFor(examCode)) ||
   (courseCode && guideChangeForCourse(courseCode)) ||
   undefined;
+// An offer that is paused keeps its page without a voucherCategory: the search lists it after what still counts.
+const pausedOffer =
+  entry.id.startsWith("vouchers/") && !entry.data.voucherCategory;
 // The page of an exam that has just left beta tells the people who took it during the beta when their result comes.
 const betaResults = betaResultsNote(examCode ?? undefined);
 const images = import.meta.glob<ImageMetadata>(
@@ -93,6 +96,7 @@ if (heroData?.image) {
         ? searchNames(examCode, entry.data, learnExams.certifications)
         : undefined
     }
+    past={pausedOffer || undefined}
     facts={examFacts(examCode ?? undefined, learnExams.certifications)}
     prev={entry.data.prev}
     next={entry.data.next}

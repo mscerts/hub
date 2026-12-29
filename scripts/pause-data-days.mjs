@@ -13,7 +13,8 @@
  *   - removes voucherCategory, voucherEnds, voucherStarts, reviewBy, linkedExam
  *     (a page without voucherCategory is on no list and is not reviewed; the
  *     sidebar entry drops out by itself, see isVoucherListed);
- *   - replaces the description and sets lastUpdated to today;
+ *   - replaces the description, adds "(Ended)" to the title and sets lastUpdated
+ *     to today;
  *   - puts a :::caution with the end date under the imports;
  *   - removes the request buttons and cards of the closed forms (CLOSED_HREFS),
  *     and a CardGrid left empty by that.
@@ -43,6 +44,9 @@ export const CLOSED_HREFS = [
 
 export const PAUSED_DESCRIPTION =
   "The Microsoft Data Days exam voucher offer has ended and no new round is announced yet. This page will be updated if Data Days vouchers return.";
+
+/** What the title of a paused page ends with: a search result or a browser tab shows nothing else of the page. */
+export const ENDED = "(Ended)";
 
 const FIELDS_TO_REMOVE = [
   "voucherCategory",
@@ -128,6 +132,12 @@ export function decide(text, today) {
   return { action: "pause", ends: offer.ends };
 }
 
+/** A title line of the frontmatter with "(Ended)" at the end, once, inside its quotes when it has some. */
+const endedTitle = (line) =>
+  line.includes(ENDED)
+    ? line
+    : line.replace(/^(title:\s*(["']?).*?)(\2\s*)$/, `$1 ${ENDED}$3`);
+
 /** The text of the page with a paused offer: the frontmatter, the caution and the closed request links. */
 export function pausePage(text, { today, ends }) {
   const match = FRONTMATTER.exec(text);
@@ -142,7 +152,9 @@ export function pausePage(text, { today, ends }) {
     .map((line) =>
       line.startsWith("description:")
         ? `description: "${PAUSED_DESCRIPTION}"`
-        : line,
+        : line.startsWith("title:")
+          ? endedTitle(line)
+          : line,
     );
   kept.push(`lastUpdated: ${today}`);
   const frontmatter = `---\n${kept.join("\n")}\n---`;

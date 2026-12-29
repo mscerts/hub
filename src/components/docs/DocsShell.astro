@@ -30,6 +30,8 @@ interface Props {
   trail?: { label: string; href?: string }[];
   /** The names the site's search knows an exam page by (src/utils/search-names.mjs). */
   searchNames?: import("@utils/search-names.mjs").SearchNames;
+  /** An offer that is paused or over: the search lists it after the pages that still count, like the archive. */
+  past?: boolean;
   /** The certification of an exam page, its level, exam time and validity (src/utils/exam-facts.mjs). */
   facts?: import("@utils/exam-facts.mjs").ExamFact[];
 }
@@ -59,6 +61,7 @@ const {
   guideChange,
   trail,
   searchNames,
+  past = archiveNotice !== undefined,
   facts = [],
 } = Astro.props;
 const currentPath = Astro.url.pathname;
@@ -189,7 +192,10 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
           )}
         </nav>
 
-        <header class="mt-6 border-b border-border pb-8 dark:border-neutral-700">
+        <header
+          data-pagefind-meta={searchNames && `exam:${searchNames.code}`}
+          class="mt-6 border-b border-border pb-8 dark:border-neutral-700"
+        >
           <h1
             data-docs-title
             data-pagefind-meta={searchNames && `title:${searchNames.title}`}
@@ -352,7 +358,11 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
 
         {/* The browser shows the page from here on (MainLayout.astro): a long text must not keep the heading back. */}
         <span id="docs-content-parsed" hidden></span>
-        <article class="docs-content mt-10 max-w-none" data-pagefind-body>
+        <article
+          class="docs-content mt-10 max-w-none"
+          data-pagefind-body
+          data-pagefind-filter={past ? "past:yes" : undefined}
+        >
           <slot />
         </article>
         {pagination && (previous || next) && (
