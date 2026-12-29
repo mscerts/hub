@@ -29,6 +29,18 @@ const legacyDocsPrefixes = [
   "welcome",
 ];
 
+/**
+ * A part of Preline (src/utils/dropdown-menus.ts) starts itself and exports nothing, but the package says that its
+ * parts have no side effects: the build would leave the part out, and the menus would not open.
+ */
+const keepPrelineParts = {
+  name: "keep-preline-parts",
+  transform(code, id) {
+    if (!/[\\/]preline[\\/]dist[\\/]/.test(id)) return;
+    return { code, map: null, moduleSideEffects: true };
+  },
+};
+
 export default defineConfig({
   site: "https://msfthub.com",
   redirects: {
@@ -249,6 +261,6 @@ export default defineConfig({
     clientPrerender: true,
   },
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), keepPrelineParts],
   },
 });

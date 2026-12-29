@@ -50,6 +50,46 @@ function collectLocalJsonLdImages(value, out = []) {
   return out;
 }
 
+/** Whether one of a page's scripts, or a script that it imports, has the code of the menus (Preline's dropdown). */
+function menuScripts(distDir) {
+  const known = new Map();
+  const reaches = async (name) => {
+    if (known.has(name)) return known.get(name);
+    known.set(name, false); // Two scripts may import each other.
+    const code = await readFile(join(distDir, "_astro", name), "utf8").catch(
+      () => "",
+    );
+    const found =
+      code.includes("$hsDropdownCollection") ||
+      (await anyOf(
+        [...code.matchAll(/["']\.\/([\w.-]+\.js)["']/g)].map(([, to]) => to),
+      ));
+    known.set(name, found);
+    return found;
+  };
+  const anyOf = async (names) => {
+    for (const name of names) if (await reaches(name)) return true;
+    return false;
+  };
+  return anyOf;
+}
+
+/** Whether a file of the site exists, asked once per file. */
+function fileCheck(distDir) {
+  const known = new Map();
+  return (path) => {
+    if (!known.has(path))
+      known.set(
+        path,
+        access(join(distDir, path)).then(
+          () => true,
+          () => false,
+        ),
+      );
+    return known.get(path);
+  };
+}
+
 /** Astro's generated `<meta http-equiv="refresh">` page, which only sends the visitor on. */
 const isRedirectStub = (html) =>
   /http-equiv=["']refresh["']/i.test(html) && !/<main\b/i.test(html);
@@ -74,7 +114,10 @@ export async function redirectsInSitemap(distDir) {
 /**
  * Verify across a built `dist/` tree that:
  * 1. Every internal `#fragment` link resolves to an actual `id="..."` on the target HTML page.
- * 2. Every `https://msfthub.com/...` image referenced in `<meta property="og:image">`,
+ * 2. The element a page waits for (`rel="expect"`) comes before the start of its text.
+ * 3. A page with a menu loads the script that opens it.
+ * 4. Every copy of a picture that a page names was made.
+ * 5. Every `https://msfthub.com/...` image referenced in `<meta property="og:image">`,
  *    `<meta name="twitter:image">`, or JSON-LD structured data exists in `dist/`.
  */
 export async function verifyBuiltHtmlAnchorsAndAssets(
@@ -97,6 +140,8 @@ export async function verifyBuiltHtmlAnchorsAndAssets(
   }
 
   const errors = [];
+  const reachesMenus = menuScripts(distDir);
+  const exists = fileCheck(distDir);
 
   for (const [route, { html }] of pageByRoute) {
     // 1. Check internal `#fragment` links
@@ -155,7 +200,20 @@ export async function verifyBuiltHtmlAnchorsAndAssets(
         );
     }
 
-    // 3. Check og:image, twitter:image, and JSON-LD local image URLs
+    // 3. A page with a menu loads the script that opens it. The build once left the code out as unused.
+    if (html.includes("hs-dropdown-toggle")) {
+      const scripts = html.match(/(?<=\/_astro\/)[\w.-]+\.js/g) ?? [];
+      if (!(await reachesMenus(scripts)))
+        errors.push(`${route}: has a menu, but no script that opens it`);
+    }
+
+    // 4. The copies of the pictures exist (src/utils/content-pictures.mjs)
+    for (const [path] of html.matchAll(/\/pictures\/[\w.-]+\.webp/g)) {
+      if (!(await exists(path)))
+        errors.push(`${route}: picture "${path}" does not exist in dist/`);
+    }
+
+    // 5. Check og:image, twitter:image, and JSON-LD local image URLs
     const assetUrls = [];
     for (const m of html.matchAll(
       /<meta\b[^>]*?(?:property|name)="(?:og:image|twitter:image)"[^>]*?\bcontent="([^"]+)"|<meta\b[^>]*?\bcontent="([^"]+)"[^>]*?(?:property|name)="(?:og:image|twitter:image)"/gi,

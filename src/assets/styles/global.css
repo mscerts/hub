@@ -1,4 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600;700&display=swap");
+/* The fonts come with the site: a font service would get the address of every visitor before they have chosen
+   anything, and the first text would wait for its answer. Loading them early (rel="preload") delays that text by as
+   much on a slow phone, so the text starts in the stand-in below. */
+@import "@fontsource-variable/ibm-plex-sans/wght.css";
+@import "@fontsource/ibm-plex-serif/500.css";
+@import "@fontsource/ibm-plex-serif/600.css";
+@import "@fontsource/ibm-plex-serif/700.css";
 @import "tailwindcss";
 @import "preline/variants.css";
 @plugin "@tailwindcss/forms";
@@ -85,9 +91,28 @@
   }
 }
 
+/* What the reader sees until Plex has arrived: a font of their own system at the width of Plex, so that the lines
+   keep their words when the two change places. */
+@font-face {
+  font-family: "Plex stand-in";
+  src:
+    local("Arial"), local("Roboto"), local("Roboto-Regular"),
+    local("Liberation Sans");
+  size-adjust: 101%;
+  ascent-override: 101.5%;
+  descent-override: 27.2%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --site-font:
+    "IBM Plex Sans Variable", "Plex stand-in", "Avenir Next", "Segoe UI",
+    sans-serif;
+}
+
 html,
 body {
-  font-family: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
+  font-family: var(--site-font);
 }
 
 h1,
