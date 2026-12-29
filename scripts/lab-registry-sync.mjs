@@ -14,7 +14,8 @@
  *      (LEARNSYNC_DIR) or from mscerts/learnsync on GitHub, the course list of the Learn catalog API, the hub's exam
  *      pages and lab pages, and the Applied Skills Monitor's cache.
  *   2. Builds the universe of hands-on pages from titles and addresses (no page is read for that), and maps every
- *      page of a module of an exam's official course to that exam ("course"). A lab page that links a page ties it to
+ *      page of a module of an exam's official course to that exam ("course"). A module that the hub's own course of an
+ *      exam puts forward ties its exercises to that exam ("hub-course"), and a lab page that links a page ties it to
  *      its exam ("page"). Decisions of the maintainer ("judged", "maintainer", no-exam, excluded, skip) are kept.
  *   3. Reads the page of every unit of a module that is new or whose unitSig changed, up to MAX_PAGE_READS units
  *      a run, and looks for demo hosts (CloudGuides, Highlights): such a unit is an entry ("demo link"). The catalog
@@ -94,6 +95,7 @@ import {
   demoHostsIn,
   emptyRegistry,
   examOfLabPage,
+  examsByHubCourse,
   examsByModule,
   familiesFromContent,
   familiesFromModuleLinks,
@@ -140,6 +142,7 @@ export function loadConfig(env = process.env) {
     registryFile:
       env.REGISTRY_FILE || join(root, "src/data_files/lab-registry.json"),
     docsDir: env.DOCS_DIR || join(root, "src/content/docs"),
+    hubCoursesDir: env.HUB_COURSES_DIR || join(root, "src/data_files/courses"),
     skillsFile:
       env.APPLIED_SKILLS_FILE ||
       join(root, "src/data_files/applied-skills-cache.json"),
@@ -263,6 +266,26 @@ export function readLabPages(docsDir) {
     }
   }
   return pages;
+}
+
+/**
+ * The course files (<CODE>.json) of the exams that have a lab page. The upcoming and the previous version of a course
+ * (<CODE>.next.json, <CODE>.previous.json) do not count: the lab page serves the course in force.
+ */
+export function readHubCourses(dir, hasLabPage) {
+  const courses = [];
+  for (const file of readDirSafe(dir)) {
+    const code = /^([A-Z]+-\d+)\.json$/.exec(file)?.[1];
+    if (!code || !hasLabPage(code)) continue;
+    try {
+      courses.push(JSON.parse(readFileSync(join(dir, file), "utf8")));
+    } catch (error) {
+      throw new Failsafe(
+        `the course file ${file} cannot be read: ${error.message}`,
+      );
+    }
+  }
+  return courses;
 }
 
 function contentTexts(docsDir) {
@@ -493,6 +516,9 @@ async function runSync(
         moduleLinks: null,
       });
     const courseExams = examsByModule(codes, scopeOf);
+    const hubCourseExams = examsByHubCourse(
+      readHubCourses(cfg.hubCoursesDir, (exam) => pageExams.has(exam)),
+    );
     let moduleLinks = null;
     try {
       const links = await learnsyncFile("module-links.json", cfg, fetchImpl);
@@ -510,7 +536,7 @@ async function runSync(
     ]);
     const universe = buildUniverse({ catalog, docs, skills, families });
     log(
-      `universe: ${universe.entries.size} pages (${JSON.stringify(universe.stats)}), ${universe.modules.length} modules, ${courseExams.size} modules in an exam course`,
+      `universe: ${universe.entries.size} pages (${JSON.stringify(universe.stats)}), ${universe.modules.length} modules, ${courseExams.size} modules in an exam course, ${hubCourseExams.size} in a course of the hub`,
     );
 
     // 5. failsafe against a shrinking universe. The docs pages come from a file of their own, so they are counted on
@@ -570,6 +596,7 @@ async function runSync(
       previous,
       universe,
       courseExams,
+      hubCourseExams,
       pageExams,
       demoUnits: reads.demoUnits,
       scanned: reads.scanned,

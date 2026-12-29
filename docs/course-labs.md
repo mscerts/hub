@@ -20,7 +20,7 @@ node scripts/course-labs.mjs AZ-104 --routing <tmp>/course-build/AZ-104.routing.
 | any | the title has the whole word "exercise" (anywhere, any case), or starts with "Lab" or "Simulation" and a separator (`-`, `–`, `—`, `:`); bare "lab" or "simulation" inside a title is reading |
 | a docs page | the title has the word "tutorial" or "quickstart", or an address segment is `tutorial(s)`, `quickstart(s)`, `quick-create…` or `quick-start…` (a quickstart whose title lost its prefix) |
 
-The first four are the syntax of AGENTS.md ("Hands-on unit/module syntax"). **The tutorial and quickstart rule is the maintainer's** (2026-10-20: a tutorial belongs on the lab page like an exercise); a how-to or a concept page is not hands-on. A module that merely contains exercise units is not hands-on as a whole: it stays in the course, and its exercise units are on the lab page.
+The first four are the syntax of AGENTS.md ("Hands-on unit/module syntax"). **The tutorial and quickstart rule is the maintainer's** (2026-10-20: a tutorial belongs on the lab page like an exercise); a how-to or a concept page is not hands-on. A module that merely contains exercise units is not hands-on as a whole: it stays in the course, and its exercise units belong on the lab page. This tool does not see them; the weekly Lab Registry Monitor does and lists the ones the lab page lacks ([monitors/lab-registry.md](monitors/lab-registry.md), origin `hub-course`). After building a course, run its check instead of waiting: `LEARNSYNC_DIR=<learnsync>/data MAX_PAGE_READS=0 node scripts/lab-registry-sync.mjs --check`, then read `lab-registry-report.md` in the system's temp folder.
 
 ## What the report says
 
