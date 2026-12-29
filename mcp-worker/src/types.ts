@@ -38,7 +38,7 @@ export interface DocPage {
   certification?: string;
   /** Exam pages only: "Beginner", "Intermediate" or "Advanced". */
   level?: string;
-  /** Exam pages only: "100 minutes", when Microsoft states it. */
+  /** Exam pages only: "100 minutes (+20 minutes if you get labs)". */
   examTime?: string;
   /** Exam pages only: how long the certification is valid ("1 year, free online renewal"). */
   validity?: string;

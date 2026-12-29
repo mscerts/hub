@@ -116,7 +116,14 @@ test("an exam whose page lost the (beta) marker is reported once and flagged; th
       run.report.includes(`| AB-650 | Exam AB-650 | [Link](${ab.url}) |`),
     );
     assert.ok(!run.report.includes("AZ-401"));
-    assert.ok(!run.report.includes("GH-700"));
+    assert.ok(!run.report.includes("| GH-700 |"));
+    // the badge it proposes brings the note for the people who took the beta
+    const today = new Date().toISOString().slice(0, 10);
+    assert.ok(
+      run.report.includes(
+        `{ text: "NEW", variant: "success", since: "${today}", leftBeta: true }`,
+      ),
+    );
   } finally {
     await site.close();
   }

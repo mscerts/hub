@@ -16,6 +16,10 @@ import {
   examStatusNames,
   visibleExamStatuses,
 } from "../../src/data_files/exam-status.mjs";
+import {
+  betaResultsMarkdown,
+  betaResultsNote,
+} from "../../src/utils/beta-results.mjs";
 import { certificationFacts } from "../../src/utils/exam-facts.mjs";
 import { changePath } from "../../src/utils/guide-changes/codes.mjs";
 import {
@@ -272,6 +276,14 @@ export async function buildPages(
     const voucherEnds = formatIsoDay(data["voucherEnds"]);
     const text = await textOf(entry);
     const course = slug.startsWith("courses/") ? cutCourse(text) : undefined;
+    // the note for beta takers, which the exam page shows above its content for the first days after the beta
+    const note = betaResultsMarkdown(
+      betaResultsNote(
+        examCodeOfSlug(slug),
+        new Date(`${todayIso}T00:00:00Z`),
+      ),
+      SITE,
+    );
     docs.push({
       slug,
       title: String(data["title"] ?? ""),
@@ -288,7 +300,7 @@ export async function buildPages(
       ...(voucherCategory ? { voucherCategory } : {}),
       ...(voucherStarts ? { voucherStarts } : {}),
       ...(voucherEnds ? { voucherEnds } : {}),
-      body: course?.opening ?? text,
+      body: course?.opening ?? (note ? `${note}\n\n${text}` : text),
       ...(course ? { areas: course.areas } : {}),
     });
   }

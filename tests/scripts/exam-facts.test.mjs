@@ -41,7 +41,10 @@ test("an exam page names the certification, its level, the exam time and its val
       ],
     },
     { label: "Level", values: [{ text: "Intermediate" }] },
-    { label: "Exam time", values: [{ text: "100 minutes" }] },
+    {
+      label: "Exam time",
+      values: [{ text: "100 minutes (+20 minutes if you get labs)" }],
+    },
     {
       label: "Validity",
       values: [
@@ -80,11 +83,48 @@ test("the validity follows Microsoft's rule for the type of the certification", 
 
 test("what Microsoft does not state is left out, and an exam without a certification has no facts", () => {
   const { minutes, level, type, ...bare } = cert();
-  assert.deepEqual(facts([bare]), {
+  assert.deepEqual(facts([{ ...bare, exams: ["AZ-104"] }]), {
     Certification: "Microsoft Certified: Azure Administrator Associate",
   });
   assert.deepEqual(examFacts("DP-1000", [cert()], {}), []);
   assert.deepEqual(examFacts(undefined, [cert()], {}), []);
+});
+
+test("a role-based exam says how much longer it is with labs, an architect exam has none", () => {
+  const time = (fields, code = "AZ-104") =>
+    facts([cert({ exams: [code], ...fields })], {}, code)["Exam time"];
+  const extra = "100 minutes (+20 minutes if you get labs)";
+  assert.equal(time({ level: "advanced" }), extra);
+  assert.equal(time({ type: "specialty" }), extra);
+  // the longer time that some certification pages give is the one with labs
+  assert.equal(
+    time({ minutes: 120 }),
+    "120 minutes (extra time for labs included)",
+  );
+  assert.equal(
+    time({
+      title: "Microsoft Certified: Cybersecurity Architect Expert",
+      level: "advanced",
+    }),
+    "100 minutes",
+  );
+  for (const type of ["fundamentals", "business", "mos"]) {
+    assert.equal(time({ type, minutes: 45 }), "45 minutes");
+  }
+  // GitHub's exams are not in Microsoft's table
+  assert.equal(time({ minutes: 120 }, "GH-600"), "120 minutes");
+});
+
+test("an exam time that the certification page lacks comes from Microsoft's table for the type", () => {
+  const time = (type, code = "AZ-104") =>
+    facts([cert({ type, minutes: undefined, exams: [code] })], {}, code)[
+      "Exam time"
+    ];
+  assert.equal(time("fundamentals"), "45 minutes");
+  assert.equal(time("mos"), "50 minutes");
+  assert.equal(time("role-based"), "100 minutes (+20 minutes if you get labs)");
+  assert.equal(time("business"), undefined);
+  assert.equal(time("role-based", "GH-600"), undefined);
 });
 
 test("a certification that ends can't be renewed, so a retiring exam shows no validity", () => {
@@ -104,7 +144,7 @@ test("an exam of two certifications names both, and only what they agree on", ()
   assert.deepEqual(facts([cert(), second]), {
     Certifications:
       "Microsoft Certified: Azure Administrator Associate + Second",
-    "Exam time": "100 minutes",
+    "Exam time": "100 minutes (+20 minutes if you get labs)",
     Validity: "1 year, free online renewal",
   });
 });
@@ -116,7 +156,7 @@ test("the Markdown list has the same facts, with whole addresses for the server"
     [
       "* Certification: [Microsoft Certified: Azure Administrator Associate](https://learn.microsoft.com/credentials/certifications/azure-administrator/?WT.mc_id=studentamb_165290)",
       "* Level: Intermediate",
-      "* Exam time: 100 minutes",
+      "* Exam time: 100 minutes (+20 minutes if you get labs)",
       "* Validity: [1 year, free online renewal](/certs/guide/certificationrenewal/)",
     ].join("\n"),
   );
@@ -143,7 +183,12 @@ test("the tracker has the facts of every exam page that Learn lists a certificat
     named++;
     if (shown["Exam time"]) timed++;
     assert.ok(shown.Level, `${code} has no level`);
-    if (shown["Exam time"]) assert.match(shown["Exam time"], /^\d+ minutes$/);
+    if (shown["Exam time"]) {
+      assert.match(
+        shown["Exam time"],
+        /^\d+ minutes(?: \(\+20 minutes if you get labs\)| \(extra time for labs included\))?$/,
+      );
+    }
   }
   assert.ok(named > 50, `only ${named} exam pages name a certification`);
   assert.ok(timed > named / 2, `only ${timed} exam pages have an exam time`);

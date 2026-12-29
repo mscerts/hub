@@ -3,6 +3,8 @@ import { getCollection, render } from "astro:content";
 import MainLayout from "@/layouts/MainLayout.astro";
 import DocsPage from "@components/docs/templates/DocsPage.astro";
 import { Aside } from "@components/docs";
+import BetaResultsNote from "@components/BetaResultsNote.astro";
+import { betaResultsNote } from "@utils/beta-results.mjs";
 import { docsSectionLabel } from "@utils/docs";
 import {
   examCodeOfEntry,
@@ -49,6 +51,8 @@ const guideChange =
   (examCode && guideChangeFor(examCode)) ||
   (courseCode && guideChangeForCourse(courseCode)) ||
   undefined;
+// The page of an exam that has just left beta tells the people who took it during the beta when their result comes.
+const betaResults = betaResultsNote(examCode ?? undefined);
 const images = import.meta.glob<ImageMetadata>(
   "/src/assets/images/*.{svg,png,jpg,jpeg,webp,avif}",
   { eager: true, import: "default" },
@@ -93,6 +97,7 @@ if (heroData?.image) {
     prev={entry.data.prev}
     next={entry.data.next}
   >
+    {betaResults && <BetaResultsNote note={betaResults} />}
     <Content components={{ Aside }} />
   </DocsPage>
 </MainLayout>

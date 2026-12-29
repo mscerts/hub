@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { describe, test } from "node:test";
+import { betaResultsNote } from "../../src/utils/beta-results.mjs";
 import { versionState } from "../../src/utils/guide-changes/state.mjs";
 import {
   buildPages,
@@ -151,6 +152,18 @@ describe("the pages of the hub on the server", () => {
     }
   });
 
+  test("the page of an exam that has just left beta opens with the note for the people who took the beta", async () => {
+    const { docs } = await pagesOfToday;
+    const day = new Date(`${today}T00:00:00Z`);
+    for (const { slug, body } of docs) {
+      const code = slug.split("/")[1]?.toUpperCase();
+      const isExam = /^(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)\//.test(slug);
+      const note = isExam ? betaResultsNote(code, day) : null;
+      if (note) assert.ok(body.includes(note[0]!.text), `${slug}: no note for the beta takers`);
+      else assert.doesNotMatch(body, /your result will take (?:up to|about)/, slug);
+    }
+  });
+
   test("an exam comes with its certification, level, exam time and validity, as its page shows them", async () => {
     const hub = await pagesOfToday;
     const get = examTools({
@@ -166,10 +179,11 @@ describe("the pages of the hub on the server", () => {
     assert.deepEqual(await facts("AZ-104"), [
       "Microsoft Certified: Azure Administrator Associate",
       "Intermediate",
-      "100 minutes",
+      "100 minutes (+20 minutes if you get labs)",
       "1 year, free online renewal",
     ]);
-    assert.equal((await facts("AZ-900"))[3], "Does not expire");
+    assert.deepEqual((await facts("AZ-900")).slice(2), ["45 minutes", "Does not expire"]);
+    assert.equal((await facts("AZ-305"))[2], "100 minutes");
     // an exam that Microsoft only considers leads to no certification yet
     assert.deepEqual(await facts("DP-1000"), Array(4).fill(undefined));
   });

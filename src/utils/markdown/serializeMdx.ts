@@ -689,9 +689,9 @@ export function serializeFrontmatter(data: MarkdownEntry["data"]): string {
 
 /**
  * The Markdown copy of a page. `docs` and `archive` are the two collections, which the pages with a list that builds
- * itself need. `notice` and `facts` are what the page shows above its content without having it in its source: the
- * banner of a study guide change (guideChangeMarkdown in ../guide-change.mjs) and the certification of an exam
- * (examFactsMarkdown in ../exam-facts.mjs).
+ * itself need. `notice`, `facts` and `note` are what the page shows above its content without having it in its source:
+ * the banner of a study guide change (guideChangeMarkdown in ../guide-change.mjs), the certification of an exam
+ * (examFactsMarkdown in ../exam-facts.mjs) and when beta takers get their result (../beta-results.mjs).
  */
 export async function serializeEntry(
   entry: MarkdownEntry,
@@ -700,9 +700,11 @@ export async function serializeEntry(
     archive,
     notice = "",
     facts = "",
+    note = "",
   }: Pick<SerializeOptions, "docs" | "archive"> & {
     notice?: string;
     facts?: string;
+    note?: string;
   } = {},
 ): Promise<string> {
   const copy = await serializeMdx(entry.body ?? "", {
@@ -711,5 +713,5 @@ export async function serializeEntry(
     docs,
     archive,
   });
-  return `${serializeFrontmatter(entry.data)}${notice && `${notice}\n`}${facts && `${facts}\n\n`}${copy.trim()}\n`;
+  return `${serializeFrontmatter(entry.data)}${notice && `${notice}\n`}${facts && `${facts}\n\n`}${note && `${note}\n\n`}${copy.trim()}\n`;
 }

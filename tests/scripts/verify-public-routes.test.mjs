@@ -5,6 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 import {
   redirectsInSitemap,
+  verifyBetaResults,
   verifyBuiltHtmlAnchorsAndAssets,
   verifyChangeNotices,
   verifyExamFacts,
@@ -178,6 +179,31 @@ test("verifyExamFacts names the exam pages and the copies that don't say which c
     assert.deepEqual(errors, [
       `/certs/azure/az-700/: the page doesn't name "Certification of AZ-700"`,
       `/certs/azure/az-700.md: the copy doesn't name "Certification of AZ-700"`,
+    ]);
+  } finally {
+    rmSync(dist, { recursive: true, force: true });
+  }
+});
+
+test("verifyBetaResults names the exams that have just left beta without the note for their beta takers", async () => {
+  const words = (code) => `${code} left beta on December 28, 2026.`;
+  const dist = makeScratchDist({
+    "certs/azure/az-401/index.html":
+      '<main id="docs-main"><div data-beta-results>x</div></main>',
+    "certs/azure/az-401.md": `> **${words("AZ-401")}** Text.\n`,
+    "certs/github/gh-700/index.html": '<main id="docs-main">x</main>',
+    "certs/github/gh-700.md": "Text.\n",
+    "certs/azure/az-104/index.html": '<main id="docs-main">x</main>',
+    "certs/azure/az-104.md": "Text.\n",
+  });
+  try {
+    const { checked, errors } = await verifyBetaResults(dist, (code) =>
+      code === "AZ-104" ? null : [{ text: words(code), strong: true }],
+    );
+    assert.equal(checked, 2);
+    assert.deepEqual(errors, [
+      "/certs/github/gh-700/: the page has no note for the people who took the beta",
+      "/certs/github/gh-700.md: the copy has no note for the people who took the beta",
     ]);
   } finally {
     rmSync(dist, { recursive: true, force: true });
