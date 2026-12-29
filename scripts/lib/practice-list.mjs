@@ -1,10 +1,11 @@
 /**
- * Microsoft's own list of the practice assessments, compared with the practice assessment cards of the exam pages.
- * Pure functions; scripts/learn-content-watch.mjs does the reading. Runbook: docs/monitors/learn-content-watch.md.
+ * Microsoft's own list of the practice assessments and the short link of each (aka.ms/AB100-PA), compared with the
+ * practice assessment cards of the exam pages. Pure functions; scripts/learn-content-watch.mjs does the reading.
+ * Runbook: docs/monitors/learn-content-watch.md.
  *
  * A wrong or replaced address cannot be found by opening it: AI Skills Navigator answers 200 to every address, and
- * Learn to every assessment id on the page of an exam that has an assessment. Microsoft's list says which address
- * belongs to which exam.
+ * Learn to every assessment id on the page of an exam that has an assessment. Microsoft's list and the short links say
+ * which address belongs to which exam.
  */
 
 /** The list, without host and locale. */
@@ -74,6 +75,35 @@ export function hubAddress(href) {
   return `${LEARN_BASE}${learn.url.pathname.replace(LOCALE_RE, "")}?${query}&${TRACKING}`;
 }
 
+/** The name of Microsoft's short link for the practice assessment of an exam: AB100-PA. */
+export const shortLinkName = (code) => `${code.replace("-", "")}-PA`;
+export const shortLink = (code) => `https://aka.ms/${shortLinkName(code)}`;
+
+const CREDENTIAL_RE = /^https:\/\/[^/]+\/credentials\/[^/?#]+$/;
+
+/**
+ * What a short link says, from the status and the Location header of its answer (the redirect is not followed):
+ *   { address }     it opens a practice assessment, in the hub's form
+ *   { none: true }  there is no such link (aka.ms sends an unknown name to a Bing page)
+ *   { other }       it opens something else
+ *   { unread }      the answer is no evidence; the reason
+ */
+export function readShortLink(status, location) {
+  if (status === 404 || status === 410) return { none: true };
+  if (!(status >= 300 && status < 400) || !location)
+    return { unread: `status ${status ?? "network error"}` };
+  let url;
+  try {
+    url = new URL(location, "https://aka.ms");
+  } catch {
+    return { unread: `status ${status} with an unusable address` };
+  }
+  if (/(^|\.)bing\.com$/i.test(url.hostname)) return { none: true };
+  const asn = asnAddress(url.href);
+  const address = asn ? CREDENTIAL_RE.test(asn) && asn : hubAddress(url.href);
+  return address ? { address } : { other: url.href };
+}
+
 const plain = (html) =>
   html
     .replace(/<[^>]*>/g, " ")
@@ -105,11 +135,13 @@ export function parsePracticeList(html) {
 /**
  * How the practice assessment cards of one exam page differ from the list, or null when they do not:
  *   missing  listed addresses that no card of the page links
- *   extra    addresses of cards that the list does not have for this exam (a card marked as legacy does not count)
+ *   extra    addresses of cards that the list does not have for this exam (a card marked as legacy does not count, nor
+ *            one that Microsoft's short link for the exam opens: the list is edited by hand and lags behind)
  */
-export function compareWithList(cards, addresses) {
+export function compareWithList(cards, addresses, shortAddress = null) {
   const onPage = new Set(cards.map((card) => practiceKey(card.href)));
   const onList = new Set(addresses.map(practiceKey));
+  if (shortAddress) onList.add(practiceKey(shortAddress));
   const missing = addresses.filter((a) => !onPage.has(practiceKey(a)));
   const extra = cards
     .filter(
@@ -125,6 +157,21 @@ export function daysBetween(from, to) {
   return Number.isFinite(ms) ? Math.floor(ms / 86400000) : 0;
 }
 
+/** The list or the short links could not be read: the open findings stay, and it is said once, after `failureDays` days. */
+function notRead(previous, reason, today, failureDays) {
+  const state = {
+    findings: previous?.findings ?? [],
+    failedSince: previous?.failedSince ?? today,
+  };
+  if (previous?.failureReported)
+    state.failureReported = previous.failureReported;
+  const days = daysBetween(state.failedSince, today) + 1;
+  if (days < failureDays || state.failureReported)
+    return { state, alerts: [], unreadable: null };
+  state.failureReported = today;
+  return { state, alerts: [], unreadable: { days, reason } };
+}
+
 /**
  * The next state of the comparison and what to report. Pure.
  *   previous     the tracker's `practiceList`: { findings: [{ code, missing, extra, since, reported? }],
@@ -132,6 +179,9 @@ export function daysBetween(from, to) {
  *   listed       parsePracticeList(...), or null when the list could not be read (`reason` says why)
  *   pages        [{ code, practiceCards: [{ title, href }] }], the exam pages in code order
  *   known        Map code -> address that the exam's own Learn page already gave (reported on its own)
+ *   short        Map code -> address that Microsoft's short link for the exam opens
+ *   unread       Set of the codes whose short link could not be read: it might confirm an address the list lacks, so
+ *                nothing new is concluded about one
  * Returns { state, alerts, unreadable }: `state` is null when there is nothing to remember. An address the page lacks
  * is reported at once; an address the list lacks only when it is still missing on a later day, because the list is
  * edited by hand. Everything is reported once, until it changes.
@@ -142,29 +192,27 @@ export function evaluatePracticeList({
   reason = "",
   pages,
   known = new Map(),
+  short = new Map(),
+  unread = new Set(),
   today,
   failureDays = 5,
 }) {
-  if (!listed) {
-    const state = {
-      findings: previous?.findings ?? [],
-      failedSince: previous?.failedSince ?? today,
-    };
-    if (previous?.failureReported)
-      state.failureReported = previous.failureReported;
-    const days = daysBetween(state.failedSince, today) + 1;
-    if (days < failureDays || state.failureReported)
-      return { state, alerts: [], unreadable: null };
-    state.failureReported = today;
-    return { state, alerts: [], unreadable: { days, reason } };
-  }
+  if (!listed) return notRead(previous, reason, today, failureDays);
   const before = new Map((previous?.findings ?? []).map((f) => [f.code, f]));
   const findings = [];
   const alerts = [];
   for (const { code, practiceCards } of pages) {
-    const found = compareWithList(practiceCards, listed.get(code) ?? []);
+    const found = compareWithList(
+      practiceCards,
+      listed.get(code) ?? [],
+      short.get(code),
+    );
     if (!found) continue;
     const old = before.get(code);
+    if (unread.has(code)) {
+      found.extra = found.extra.filter((a) => old?.extra.includes(a));
+      if (!found.missing.length && !found.extra.length) continue;
+    }
     const same =
       old &&
       JSON.stringify([old.missing, old.extra]) ===
@@ -182,6 +230,60 @@ export function evaluatePracticeList({
       alerts.push({ code, ...found });
     }
     findings.push(finding);
+  }
+  return {
+    state: findings.length > 0 ? { findings } : null,
+    alerts,
+    unreadable: null,
+  };
+}
+
+/**
+ * The same for the short links: { state, alerts, unreadable }.
+ *   previous     the tracker's `practiceShortLinks`: { findings: [{ code, address, since }], failedSince?,
+ *                failureReported? }, or undefined when nothing was open
+ *   links        Map code -> address the short link opens, or null when they could not be read (`reason` says why)
+ *   unread       Set of the codes whose short link gave no evidence this time: an open finding stays
+ *   known        Map code -> [address] that another part of the watch already remembers for the exam
+ * An address the page lacks is reported at once and once, until the short link opens another one.
+ */
+export function evaluateShortLinks({
+  previous,
+  links,
+  reason = "",
+  unread = new Set(),
+  pages,
+  known = new Map(),
+  today,
+  failureDays = 5,
+}) {
+  if (!links) return notRead(previous, reason, today, failureDays);
+  const before = new Map((previous?.findings ?? []).map((f) => [f.code, f]));
+  const findings = [];
+  const alerts = [];
+  for (const { code, practiceCards } of pages) {
+    const old = before.get(code);
+    const address = links.get(code);
+    if (!address) {
+      if (old && unread.has(code)) findings.push(old);
+      continue;
+    }
+    const key = practiceKey(address);
+    const same = (other) => practiceKey(other) === key;
+    if (practiceCards.some((card) => same(card.href))) continue;
+    if ((known.get(code) ?? []).some(same)) continue;
+    if (old && same(old.address)) {
+      findings.push(old);
+      continue;
+    }
+    findings.push({ code, address, since: today });
+    alerts.push({
+      code,
+      address,
+      alsoOn: pages
+        .filter((page) => page.practiceCards.some((card) => same(card.href)))
+        .map((page) => page.code),
+    });
   }
   return {
     state: findings.length > 0 ? { findings } : null,
