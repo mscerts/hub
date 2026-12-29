@@ -36,6 +36,7 @@ import {
 } from "./course-format.mjs";
 import { FOUNDATION_CLASS, isFoundationKey } from "./course-foundations.mjs";
 import { handsOnReason } from "./course-handson.mjs";
+import { takenIn } from "./course-official.mjs";
 
 export const GATES_SCHEMA_VERSION = 1;
 
@@ -95,6 +96,7 @@ export const emptyDecisions = (code) => ({
  * reason, by: "maintainer", at }; an excluded family is { family, reason, at }. An accept may also carry
  * `pinned: true` (the page is shown under this task; one pinned accept per page) and `title` (the card title of a
  * page the generator does not propose, when learnsync's module catalog cannot supply it: a documentation page).
+ * `leftOut` (optional) lists the modules of Microsoft's own course that the course does without: { target, reason, at }.
  * Returns a list of problems.
  */
 export function validateDecisions(store, code = null) {
@@ -163,6 +165,26 @@ export function validateDecisions(store, code = null) {
     families.add(f?.family);
     if (!present(f?.reason)) errors.push(`${f?.family}: reason is required`);
     if (!isDay(f?.at)) errors.push(`${f?.family}: at must be a YYYY-MM-DD day`);
+  }
+  if (store.leftOut !== undefined && !Array.isArray(store.leftOut))
+    errors.push("leftOut must be a list when given");
+  const left = new Set();
+  for (const m of Array.isArray(store.leftOut) ? store.leftOut : []) {
+    if (kindOfPath(String(m?.target)) !== "module") {
+      errors.push(
+        `a module left out needs a target like /training/modules/intro-to-git: ${JSON.stringify(m)}`,
+      );
+      continue;
+    }
+    if (left.has(m.target)) errors.push(`${m.target}: left out twice`);
+    left.add(m.target);
+    const shown = (store.decisions ?? []).find(
+      (d) => d?.target === m.target && d.decision === "accept",
+    );
+    if (shown)
+      errors.push(`${m.target}: left out, but accepted for ${shown.task}`);
+    if (!present(m.reason)) errors.push(`${m.target}: reason is required`);
+    if (!isDay(m.at)) errors.push(`${m.target}: at must be a YYYY-MM-DD day`);
   }
   return errors;
 }
@@ -712,9 +734,10 @@ export function applyAnswers(store, queue, { today, replace = false }) {
     applied.push(entry);
   }
   if (problems.length) return { store, applied: [], pending, problems };
+  const accepted = applied.filter((d) => d.decision === "accept");
   return {
     store: {
-      ...store,
+      ...takenIn(store, new Set(accepted.map((d) => d.target))),
       decisions: [...decisions.values()].sort(
         (a, b) => byText(a.task, b.task) || byText(a.target, b.target),
       ),

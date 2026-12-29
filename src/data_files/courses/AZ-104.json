@@ -8455,6 +8455,22 @@
                 {
                   "target": {
                     "kind": "module",
+                    "path": "/training/modules/intro-to-azure-cloud-shell"
+                  },
+                  "title": "Introduction to Azure Cloud Shell",
+                  "class": "supporting",
+                  "relation": "prerequisite",
+                  "source": "P1",
+                  "why": "Cloud Shell runs the deployment commands in the browser, without installing anything.",
+                  "evidence": "Recognize how to use Azure Cloud Shell and persist files for multiple sessions.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
                     "path": "/training/modules/extend-resource-manager-template-deployment-scripts"
                   },
                   "title": "Extend Bicep and ARM templates using deployment scripts",
@@ -16229,6 +16245,22 @@
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-15"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/intro-to-azure-application-gateway"
+                  },
+                  "title": "Introduction to Azure Application Gateway",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P1",
+                  "why": "Helps to decide when web traffic needs Application Gateway instead of a load balancer.",
+                  "evidence": "Determine whether Application Gateway meets the needs of your organization.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
                   }
                 },
                 {

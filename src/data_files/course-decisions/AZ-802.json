@@ -5116,5 +5116,27 @@
       "at": "2026-12-27"
     }
   ],
-  "excludedFamilies": []
+  "excludedFamilies": [],
+  "leftOut": [
+    {
+      "target": "/training/modules/implement-hybrid-identity-windows-server",
+      "reason": "Synchronizing AD DS with Microsoft Entra ID is no skill of the study guide.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/manage-security-controls-identity-access",
+      "reason": "Covers Microsoft Entra ID, while the study guide asks for the security of AD DS.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/run-containers-windows-server",
+      "reason": "The study guide has no skill on containers.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/secure-hyper-v-workloads",
+      "reason": "The study guide has no skill on guarded hosts or shielded virtual machines.",
+      "at": "2026-12-29"
+    }
+  ]
 }

@@ -11,7 +11,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { after } from "node:test";
 import { main } from "../../scripts/course-build.mjs";
-import { gateJudged } from "../../scripts/lib/course-gates.mjs";
+import { emptyDecisions, gateJudged } from "../../scripts/lib/course-gates.mjs";
+import { undecidedModules } from "../../scripts/lib/course-official.mjs";
 import { validateCourse } from "../../scripts/lib/course-format.mjs";
 import {
   candidateWorld,
@@ -266,6 +267,37 @@ test("the summary names every skill that has no page, and the step that looks fo
     /12 bare task\(s\): they have no page .* course-search\.mjs NET-100 --gaps/,
   );
   for (const task of more) assert.ok(text.includes(`> ${task} (`), task);
+});
+
+test("the summary names the modules of Microsoft's own course that no skill has, until the decision list says why", async () => {
+  const w = world();
+  const first = await run(["NET-100", "--out", w.out], w);
+  assert.equal(first.code, 0, first.io.err.join("\n"));
+  const shown = first.io.out.join("\n");
+  assert.match(
+    shown,
+    /NET-100: \d+ module\(s\) of Microsoft's own course are under no skill/,
+  );
+  const missing = undecidedModules(readJson(w.out), null);
+  assert.ok(missing.length > 0);
+  for (const path of missing) assert.ok(shown.includes(`  - ${path}`), path);
+
+  const lists = join(w.root, "src", "data_files", "course-decisions");
+  mkdirSync(lists, { recursive: true });
+  writeFileSync(
+    join(lists, "NET-100.json"),
+    JSON.stringify({
+      ...emptyDecisions("NET-100"),
+      leftOut: missing.map((target) => ({
+        target,
+        reason: "The study guide has no skill on it.",
+        at: "2026-10-17",
+      })),
+    }),
+  );
+  const second = await run(["NET-100", "--out", w.out], w);
+  assert.equal(second.code, 0, second.io.err.join("\n"));
+  assert.doesNotMatch(second.io.out.join("\n"), /under no skill/);
 });
 
 test("--urls without a learnsync checkout stops with a message", async () => {

@@ -1541,6 +1541,17 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Scaling Resources in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL"
+    },
+    {
+      "task": "connect-to-and-consume-azure-services/develop-event-and-message-based-ai-solutions/queue-and-process-back-end-operations-by-using-azure-service",
+      "target": "/training/modules/real-time-ai-web-pubsub",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Explain how Azure Web PubSub complements durable backend messaging and workflow coordination.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
   "excludedFamilies": []

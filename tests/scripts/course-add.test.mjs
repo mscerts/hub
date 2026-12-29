@@ -15,6 +15,7 @@ import { entryProblems, main } from "../../scripts/course-add.mjs";
 import {
   addPages,
   dropPages,
+  leaveOut,
   placeOf,
   sourceOf,
   taskOf,
@@ -496,6 +497,69 @@ test("a dropped module takes its signature along, and a dropped basics page is r
   assert.deepEqual(unknown.store.decisions, []);
 });
 
+test("a module of Microsoft's own course is left out with a reason, and comes back when a skill gets it", () => {
+  const module = "/training/modules/intro-to-github";
+  const { course } = exampleCourse();
+  const store = emptyDecisions("GH-900");
+  const leave = (courses, ...entries) =>
+    leaveOut({ courses, store, entries, today: TODAY });
+
+  // the course shows it: it is dropped there instead, and that says why it is left out too
+  const shown = leave({ current: course }, { path: module, reason: "No." });
+  assert.match(shown.problems[0], /the course shows it under .*drop it/);
+  assert.equal(shown.store.leftOut, undefined);
+  const dropped = dropPages({
+    courses: { current: course },
+    store,
+    entries: [{ path: module, reason: "It fits no skill." }],
+    today: TODAY,
+  });
+  const [left] = dropped.store.leftOut;
+  assert.deepEqual(left, {
+    target: module,
+    reason: "It fits no skill.",
+    at: TODAY,
+  });
+  assert.deepEqual(validateDecisions(dropped.store, "GH-900"), []);
+
+  // a page of another course, or a documentation page, is no question
+  const other = leave(
+    { current: course },
+    { path: "/training/modules/git-basics", reason: "No." },
+    { path: "/azure/github/forks", reason: "No." },
+  );
+  assert.equal(other.problems.length, 2);
+  assert.match(other.problems[0], /not a module of Microsoft's own course/);
+
+  // left out once more with better words: one entry, the new reason
+  const again = leaveOut({
+    courses: dropped.courses,
+    store: dropped.store,
+    entries: [{ path: module, reason: "Better words." }],
+    today: "2026-12-26",
+  });
+  assert.deepEqual(again.problems, []);
+  assert.deepEqual(again.store.leftOut, [
+    { target: module, reason: "Better words.", at: "2026-12-26" },
+  ]);
+  assert.equal(dropped.store.leftOut[0].reason, "It fits no skill.");
+
+  // a skill that had no part in the drop takes it after all
+  const key = keysOf(course).find(
+    (k) =>
+      !dropped.store.decisions.some((d) => d.task === k && d.target === module),
+  );
+  const back = addPages({
+    courses: dropped.courses,
+    store: again.store,
+    entries: [entry(key, module)],
+    today: TODAY,
+  });
+  assert.deepEqual(back.problems, []);
+  assert.equal(back.store.leftOut, undefined);
+  assert.deepEqual(validateDecisions(back.store, "GH-900"), []);
+});
+
 // ---------------------------------------------------------------------------
 // The command
 // ---------------------------------------------------------------------------
@@ -790,6 +854,38 @@ test("one list replaces a page: it is dropped everywhere before the other is add
   assert.match(gone.err, /no course of the exam has this page/);
   assert.deepEqual(entryProblems({ drop: "/azure/x", reason: " " }), [
     "a page to drop needs drop (its address) and reason",
+  ]);
+});
+
+test("a module that is left out is written down without a page being read", async () => {
+  const w = world();
+  const module = "/training/modules/intro-to-github";
+  const shown = await w.run(
+    ...["GH-900", "--leave-out", module, "--reason", "No.", "--write"],
+  );
+  assert.equal(shown.code, 1);
+  assert.match(shown.err, /the course shows it under/);
+  assert.ok(!existsSync(w.data("course-decisions", "GH-900.json")));
+
+  const list = join(w.root, "list.json");
+  writeFileSync(
+    list,
+    JSON.stringify([{ drop: module, reason: "It fits no skill." }]),
+  );
+  assert.equal((await w.run("GH-900", "--from", list, "--write")).code, 0);
+  writeFileSync(
+    list,
+    JSON.stringify([{ leaveOut: module, reason: "Better words." }]),
+  );
+  const { code, out, err } = await w.run("GH-900", "--from", list, "--write");
+  assert.equal(code, 0, err);
+  assert.match(out, /left out \/training\/modules\/intro-to-github/);
+  assert.deepEqual(w.read("course-decisions", "GH-900.json").leftOut, [
+    { target: module, reason: "Better words.", at: TODAY },
+  ]);
+  assert.deepEqual(w.asked, []);
+  assert.deepEqual(entryProblems({ leaveOut: module }), [
+    "a module to leave out needs leaveOut (its address) and reason",
   ]);
 });
 

@@ -951,7 +951,30 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Many-to-many relationships in Power BI Desktop - Power BI"
+    },
+    {
+      "task": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-a-star-schema-for-a-semantic-model",
+      "target": "/training/modules/fabric-prepare-semantic-layer",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Design a focused gold layer for AI consumption.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
-  "excludedFamilies": []
+  "excludedFamilies": [],
+  "leftOut": [
+    {
+      "target": "/training/modules/create-ontology-with-fabric-iq",
+      "reason": "The study guide has no skill on ontologies or Fabric IQ.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/understand-fabric-iq-fundamentals",
+      "reason": "The study guide has no skill on ontologies or Fabric IQ.",
+      "at": "2026-12-29"
+    }
+  ]
 }

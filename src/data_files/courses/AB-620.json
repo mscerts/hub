@@ -2240,6 +2240,22 @@
                 },
                 {
                   "target": {
+                    "kind": "module",
+                    "path": "/training/modules/monitor-agents-github-copilot"
+                  },
+                  "title": "Monitor and improve agents in Microsoft Copilot Studio (Microsoft Copilot)",
+                  "class": "supporting",
+                  "relation": "operate",
+                  "source": "P1",
+                  "why": "Shows how to turn problems from real sessions into new test conversations.",
+                  "evidence": "Improve an agent from recurring patterns in its sessions.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "docs",
                     "path": "/microsoft-copilot-studio/agents-experience/authoring-test-bot"
                   },
@@ -2657,6 +2673,19 @@
               "key": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/create-a-solution",
               "text": "Create a solution",
               "picks": [
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/implement-alm-agents-power-platform"
+                  },
+                  "title": "Implement application lifecycle management for agents in Microsoft Copilot Studio with Power Platform",
+                  "class": "core",
+                  "source": "P1",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",
@@ -3272,6 +3301,11 @@
                 {
                   "path": "/training/modules/manage-solutions-power-automate",
                   "title": "Manage solutions in Power Apps and Power Automate",
+                  "shownUnder": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/create-a-solution"
+                },
+                {
+                  "path": "/training/modules/implement-alm-agents-power-platform",
+                  "title": "Implement application lifecycle management for agents in Microsoft Copilot Studio with Power Platform",
                   "shownUnder": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/create-a-solution"
                 }
               ]

@@ -17,6 +17,7 @@ import {
 } from "./course-format.mjs";
 import { isFoundationKey } from "./course-foundations.mjs";
 import { rekeyBetween } from "./course-next.mjs";
+import { officialModules, takenIn } from "./course-official.mjs";
 import { pickRank } from "./course-build.mjs";
 
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
@@ -51,7 +52,7 @@ export function placeOf(course, path) {
  */
 export function sourceOf(course, { kind, path }, links = new Map()) {
   if (Object.hasOwn(OTHER_SITES, kind)) return { source: "P6" };
-  const own = (course.inputs?.scope?.modules ?? []).map(([module]) => module);
+  const own = officialModules(course);
   if (kind === "module") return { source: own.includes(path) ? "P1" : "P3" };
   const via = own.find((module) => links.get(module)?.includes(path));
   return via ? { source: "P2", via } : { source: "P4" };
@@ -196,9 +197,55 @@ export function dropPages({ courses, store, entries, today }) {
         by: "maintainer",
         at: today,
       });
+    // a module of Microsoft's own course that is taken out is left out on purpose
+    if (isOfficial(files, path)) leftOutEntry(list, { path, reason, today });
     results.push({ entry, files: done });
   }
   return { courses: files, store: list, results, problems };
+}
+
+/** Whether a module belongs to Microsoft's own course of the exam (the previous course is not built again). */
+const isOfficial = (files, path) =>
+  ["current", "next"].some((name) =>
+    officialModules(files[name]).includes(path),
+  );
+
+function leftOutEntry(store, { path, reason, today }) {
+  store.leftOut = [
+    ...(store.leftOut ?? []).filter((m) => m.target !== path),
+    { target: path, reason, at: today },
+  ].sort((a, b) => byText(a.target, b.target));
+}
+
+/**
+ * Records in the decision list that the course leaves out a module of Microsoft's own course on purpose
+ * (docs/course-gates.md > "Microsoft's own modules"). `entries` is [{ path, reason }]; `courses`, `store` and `today`
+ * as in addPages. A page the course shows is dropped instead, which records it too. Returns { store, results: [{
+ * entry }], problems }.
+ */
+export function leaveOut({ courses, store, entries, today }) {
+  const list = clone(store);
+  const results = [];
+  const problems = [];
+  for (const entry of entries) {
+    const { path, reason } = entry;
+    const shown = ["current", "next"]
+      .map((name) => courses[name] && placeOf(courses[name], path))
+      .find(Boolean);
+    if (!isOfficial(courses, path))
+      problems.push(
+        `${path}: not a module of Microsoft's own course for the exam, so there is nothing to leave out`,
+      );
+    else if (shown)
+      problems.push(
+        `${path}: the course shows it under ${shown.task.key} (drop it there instead)`,
+      );
+    else {
+      leftOutEntry(list, { path, reason, today });
+      results.push({ entry });
+    }
+  }
+  return { store: list, results, problems };
 }
 
 /** Remembers in the decision list that a page belongs to a task; `pinned` also fixes that it is shown there. */
@@ -337,5 +384,8 @@ export function addPages({
       { today, pinned: true },
     );
   }
-  return { courses: files, store: list, results, problems };
+  // a module that was left out on purpose has found its skill
+  const accepts = list.decisions.filter((d) => d.decision === "accept");
+  const kept = takenIn(list, new Set(accepts.map((d) => d.target)));
+  return { courses: files, store: kept, results, problems };
 }

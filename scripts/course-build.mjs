@@ -37,6 +37,7 @@ import {
 import { decisionsProblems } from "./lib/course-audience.mjs";
 import { buildCourse } from "./lib/course-build.mjs";
 import { eachPick, isLearnKind } from "./lib/course-format.mjs";
+import { undecidedLines, undecidedModules } from "./lib/course-official.mjs";
 import {
   builtForVersion,
   versionRef,
@@ -335,6 +336,19 @@ export async function main(argv, deps = {}) {
     if (result.audit.heavyTasks.length > 10)
       log(`  ... and ${result.audit.heavyTasks.length - 10} more`);
   }
+  // Microsoft's own modules for the exam that no skill has: easy to miss, so they are named
+  const decisionsFile = join(
+    root,
+    "src",
+    "data_files",
+    "course-decisions",
+    `${code}.json`,
+  );
+  const decided = existsSync(decisionsFile)
+    ? JSON.parse(readFileSync(decisionsFile, "utf8"))
+    : null;
+  for (const line of undecidedLines(code, undecidedModules(course, decided)))
+    log(line);
   log(
     `To use it: move it to src/data_files/courses/${code}.json, then node scripts/course-file.mjs validate ${code} --live`,
   );

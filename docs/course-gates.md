@@ -73,11 +73,12 @@ A skill group's fundamentals ([courses.md](courses.md)) are candidates of the ps
     { "task": "<task key>", "target": "/azure/virtual-network/x", "decision": "accept", "class": "supporting",
       "relation": "operate", "reason": "Worth knowing.", "by": "maintainer", "at": "2026-10-17" }
   ],
-  "excludedFamilies": [ { "family": "/entra/id-governance", "reason": "Identity governance.", "at": "2026-10-17" } ]
+  "excludedFamilies": [ { "family": "/entra/id-governance", "reason": "Identity governance.", "at": "2026-10-17" } ],
+  "leftOut": [ { "target": "/training/modules/x", "reason": "The study guide has no skill on it.", "at": "2026-12-29" } ]
 }
 ```
 
-An `accept` may carry two more fields, both optional: `"pinned": true` (the page is shown under this task) and `"title"` (the card title of a documentation page that is not a candidate); see "Pages added by hand, and pages placed by hand" below.
+An `accept` may carry two more fields, both optional: `"pinned": true` (the page is shown under this task) and `"title"` (the card title of a documentation page that is not a candidate); see "Pages added by hand, and pages placed by hand" below. `leftOut` is optional too; see "Microsoft's own modules".
 
 Decisions are per task and page (the same page can belong under one task and not another). The file is validated every time it is read (a bad one stops the run with exit code 1); `resolve` applies **nothing** when one answer is wrong; an item that is already decided is an error unless `--replace` says the maintainer changed their mind. After `resolve` the answered items leave the queue file, and the next `gate` uses the decisions: what was decided is not asked again, and an excluded sub-product takes its other pages with it.
 
@@ -102,7 +103,8 @@ A course that was edited by hand (a page added, moved to another task, a pointer
 ```bash
 node scripts/course-add.mjs AZ-104 --task "<task key>" --page /azure/storage/common/storage-redundancy --quote "a sentence of the page" [--write]
 node scripts/course-add.mjs AZ-104 --drop /azure/backup/backup-center-overview --reason "why it goes" [--write]
-node scripts/course-add.mjs AZ-104 --from pages.json [--write]     # a JSON list of { task, page, quote } and { drop, reason }
+node scripts/course-add.mjs AZ-104 --leave-out /training/modules/x --reason "the study guide has no skill on it" [--write]
+node scripts/course-add.mjs AZ-104 --from pages.json [--write]     # a JSON list of { task, page, quote }, { drop, reason } and { leaveOut, reason }
 ```
 
 - It reads every page on its site first, one at a time. The page must exist at exactly that address, and the quote, the sentence that shows why the page covers the task, must be on it word for word. A `supporting` page also needs `relation` and `why`.
@@ -115,6 +117,18 @@ node scripts/course-add.mjs AZ-104 --from pages.json [--write]     # a JSON list
 On 2026-12-25 it added the 397 pages and pointers of 265 tasks that had none, in 37 courses; building all 46 courses again from their records gave back every one of them, word for word.
 
 Measured on 2026-11-15 on the 42 course files, with the candidates reconstructed from each course and none of the 357 pinned hand placements offered as a candidate again: the rebuild returned every pick under its task with its class, and every pointer note. Without the two rules the same rebuild lost 340 picks and all 125 hand-written pointer notes. The same day AZ-104 was rebuilt for real from its stored judgments (`gate`, then `build`) after eleven pages had been moved or added by hand: the builder returned the hand-edited course exactly, 1192 picks and 41 pointer notes, twelve of the picks from the `manual` list. What a rebuild does not keep for a page that is no candidate any more: the judge's evidence quote (the maintainer's reason takes its place), the `was` of a moved page, and the exact source label of a module (`P1` when it is in the exam's course, else `P3`).
+
+### Microsoft's own modules
+
+Microsoft made the modules of an exam's own course (`inputs.scope.modules` of the course file) for that exam. A reader of our course expects them, so **each one is under a skill, or the decisions file says in `leftOut` why it is not** (2026-12-29; `scripts/lib/course-official.mjs`). Before that nothing noticed a missing one: 60 modules of 19 exams were nowhere, among them 23 that do fit a skill.
+
+- `course-build.mjs` names the modules nobody has decided on, `course-publish.mjs` refuses a new build that has one, and `tests/scripts/course-official.test.mjs` checks the course files of the repository, the upcoming ones too.
+- Look at the module on Learn first, at the page its address opens. **It fits a skill**: add it there with `course-add.mjs --task`, as `core` or, when it is a neighbouring step, as `supporting`. Choose a skill that already has a module: a skill that only points to the module of another one loses its pointers when it gets one of its own. **It fits none**: `course-add.mjs --leave-out`, with a reason a reader of the file understands ("The study guide has no skill on containers.").
+- A guided or challenge project needs no entry: it is hands-on and belongs on the lab page.
+- Dropping an official module (`--drop`) writes the entry too, with the same reason. Accepting one takes the entry away.
+- `leftOut` is no ban: when the study guide gains a skill, a later build may show the module under it.
+
+Learn sometimes has two modules with one address: `/training/modules/create-workflows` is a Business Central module in the catalog, and the page that opens is one about Copilot Studio. The address is all a card has, so what opens decides.
 
 ## Running it
 
@@ -141,4 +155,4 @@ node scripts/course-gates.mjs gate AZ-104                       # the answered i
 
 ## Tests
 
-`tests/scripts/course-gates.test.mjs` and `course-gates-cli.test.mjs`, offline, on `tests/scripts/helpers/example-judging.mjs` (a judged file of the invented corner of Learn with something for every gate); nothing in them says what a real exam covers.
+`tests/scripts/course-gates.test.mjs` and `course-gates-cli.test.mjs`, offline, on `tests/scripts/helpers/example-judging.mjs` (a judged file of the invented corner of Learn with something for every gate); nothing in them says what a real exam covers. `tests/scripts/course-official.test.mjs` reads the real files: every decisions file is valid, and every course shows each module of Microsoft's own course or says why not.

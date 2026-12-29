@@ -1010,7 +1010,44 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Memory (Microsoft Copilot) - Microsoft Copilot Studio"
+    },
+    {
+      "task": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/create-a-solution",
+      "target": "/training/modules/implement-alm-agents-power-platform",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Package an agent and its required components in a custom solution.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "test-and-manage-agents/implement-application-lifecycle-management-alm-for-agents-in/add-existing-agents-to-a-solution",
+      "target": "/training/modules/implement-alm-agents-power-platform",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Package an agent and its required components in a custom solution.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "test-and-manage-agents/evaluate-agent-performance/create-a-test-set",
+      "target": "/training/modules/monitor-agents-github-copilot",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "operate",
+      "reason": "Improve an agent from recurring patterns in its sessions.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
-  "excludedFamilies": []
+  "excludedFamilies": [],
+  "leftOut": [
+    {
+      "target": "/training/modules/manage-usage-cost-agents-copilot-studio",
+      "reason": "The study guide has no skill on cost or Copilot Credits.",
+      "at": "2026-12-29"
+    }
+  ]
 }

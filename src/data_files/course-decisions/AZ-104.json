@@ -4338,6 +4338,28 @@
       "by": "maintainer",
       "at": "2026-12-27",
       "title": "What is Resiliency?"
+    },
+    {
+      "task": "implement-and-manage-virtual-networking/configure-name-resolution-and-load-balancing/configure-an-internal-or-public-load-balancer",
+      "target": "/training/modules/intro-to-azure-application-gateway",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Determine whether Application Gateway meets the needs of your organization.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "deploy-and-manage-azure-compute-resources/automate-deployment-of-resources-by-using-azure-resource-man/deploy-resources-by-using-an-azure-resource-manager-template",
+      "target": "/training/modules/intro-to-azure-cloud-shell",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "Recognize how to use Azure Cloud Shell and persist files for multiple sessions.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
   "excludedFamilies": []

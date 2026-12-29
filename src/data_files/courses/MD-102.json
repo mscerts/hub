@@ -1239,6 +1239,22 @@
                 },
                 {
                   "target": {
+                    "kind": "module",
+                    "path": "/training/modules/integrate-azure-virtual-desktop-intune"
+                  },
+                  "title": "Integrate Azure Virtual Desktop with Microsoft Intune",
+                  "class": "supporting",
+                  "relation": "deeper",
+                  "source": "P1",
+                  "why": "The session hosts of Azure Virtual Desktop are enrolled in Intune too.",
+                  "evidence": "Enroll Azure Virtual Desktop session hosts in Microsoft Intune",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "docs",
                     "path": "/troubleshoot/mem/intune/device-enrollment/troubleshoot-device-enrollment-in-intune"
                   },
@@ -3094,6 +3110,22 @@
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/explore-azure-virtual-desktop"
+                  },
+                  "title": "Explore Azure Virtual Desktop",
+                  "class": "supporting",
+                  "relation": "prerequisite",
+                  "source": "P1",
+                  "why": "Helps to decide between a Cloud PC and Azure Virtual Desktop.",
+                  "evidence": "Compare Azure Virtual Desktop with Windows 365 to match each option to the right scenario",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
                   }
                 }
               ]

@@ -2,9 +2,10 @@
 /**
  * Publish a built Study Guide Course into the repository in one verified step:
  *   1. Refuses an unreviewed build (non-empty <source>.review.json) unless --allow-review is given, refuses
- *      unresolved queue items (<run-dir>/gates/<CODE>.queue.json) unless --allow-queue is given, and refuses a new
+ *      unresolved queue items (<run-dir>/gates/<CODE>.queue.json) unless --allow-queue is given, refuses a new
  *      build with skills that have no page and that no gap round has looked for (docs/course-search.md) unless
- *      --allow-empty is given.
+ *      --allow-empty is given, and refuses a new build that lacks a module of Microsoft's own course without a
+ *      reason in the decision list (docs/course-gates.md > "Microsoft's own modules").
  *   2. Validates the course file against the stored study guide and learnsync (--live by default; --offline skips
  *      live HTTP probes). Never overwrites src/data_files/courses/<CODE>.json if validation fails.
  *   3. Copies the validated course file to src/data_files/courses/<CODE>.json (when --from or --run-dir is given).
@@ -35,6 +36,7 @@ import {
 } from "./course-cards.mjs";
 import { main as courseFileMain } from "./course-file.mjs";
 import { auditBuiltCourse } from "./lib/course-build.mjs";
+import { undecidedLines, undecidedModules } from "./lib/course-official.mjs";
 import {
   gapsFile,
   gatesDir,
@@ -154,6 +156,28 @@ export async function main(argv, deps = {}) {
         `${code}: ${open.length} skill(s) have no page, and the gap round has not looked for one (or its pages are not judged). Run it (docs/course-search.md: node scripts/course-search.mjs ${code} --gaps), judge, gate and rebuild before publishing (or pass --allow-empty):`,
       );
       for (const t of open) error(`  - ${t.group} > ${t.text}`);
+      return 1;
+    }
+  }
+
+  // a module Microsoft made for the exam is in the course, or somebody has said why not
+  if (resolve(sourceJson) !== resolve(destJson)) {
+    const decisions = join(
+      root,
+      "src",
+      "data_files",
+      "course-decisions",
+      `${code}.json`,
+    );
+    const lines = undecidedLines(
+      code,
+      undecidedModules(
+        readJson(sourceJson, "the course file"),
+        existsSync(decisions) ? readJson(decisions, "the decision list") : null,
+      ),
+    );
+    if (lines.length) {
+      for (const line of lines) error(line);
       return 1;
     }
   }

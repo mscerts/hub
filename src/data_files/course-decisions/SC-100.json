@@ -2127,5 +2127,27 @@
       "title": "Overview - Data security posture management"
     }
   ],
-  "excludedFamilies": []
+  "excludedFamilies": [],
+  "leftOut": [
+    {
+      "target": "/training/modules/case-study-access-control-threat-resilience",
+      "reason": "An interactive case study: it is on the lab page.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/case-study-apps-data",
+      "reason": "An interactive case study: it is on the lab page.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/case-study-endpoints-infrastructure",
+      "reason": "An interactive case study: it is on the lab page.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/case-study-identity-data-security",
+      "reason": "An interactive case study: it is on the lab page.",
+      "at": "2026-12-29"
+    }
+  ]
 }

@@ -2646,5 +2646,12 @@
       "at": "2026-12-09"
     }
   ],
-  "excludedFamilies": []
+  "excludedFamilies": [],
+  "leftOut": [
+    {
+      "target": "/training/modules/create-workflows",
+      "reason": "Learn opens a Copilot Studio module at this address, because two of its modules share it. The skill has documentation of its own.",
+      "at": "2026-12-29"
+    }
+  ]
 }

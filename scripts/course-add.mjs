@@ -6,11 +6,13 @@
  *   node scripts/course-add.mjs <CODE> --task KEY --page PATH --quote TEXT
  *                               [--class supporting --relation NAME --why TEXT] [--write]
  *   node scripts/course-add.mjs <CODE> --drop PATH --reason TEXT [--write]
+ *   node scripts/course-add.mjs <CODE> --leave-out PATH --reason TEXT [--write]
  *   node scripts/course-add.mjs <CODE> --from FILE [--write]
  *
- * FILE is a JSON list of { task, page, quote, class?, relation?, why? } and { drop, reason }. The class is core unless
- * it says otherwise. A dropped page leaves every course file of the exam and is rejected for the tasks that had it, so
- * a rebuild does not bring it back; pages are dropped before others are added.
+ * FILE is a JSON list of { task, page, quote, class?, relation?, why? }, { drop, reason } and { leaveOut, reason }. The
+ * class is core unless it says otherwise. A dropped page leaves every course file of the exam and is rejected for the
+ * tasks that had it, so a rebuild does not bring it back; pages are dropped before others are added. A module that is
+ * left out belongs to Microsoft's own course for the exam but fits none of its skills: the decision list says why.
  * Every page is read on its site first: it must exist at that address, and the quote, the sentence that says why the
  * page covers the task, must be on it word for word. Without --write this says what it would do. With --write it:
  *   1. adds the page to every course file of the exam that has the task (the course in force, the upcoming and the
@@ -29,7 +31,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { courseContentChanges } from "../src/utils/guide-changes/course-content.mjs";
 import { main as renderMain } from "./course-file.mjs";
 import { learnsyncDir } from "./course-source.mjs";
-import { addPages, dropPages } from "./lib/course-add.mjs";
+import { addPages, dropPages, leaveOut } from "./lib/course-add.mjs";
 import {
   CLASSES,
   NEXT_SUFFIX,
@@ -48,6 +50,7 @@ import { readHistory } from "./lib/guide-history.mjs";
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const USAGE = `Usage: node scripts/course-add.mjs <CODE> --task KEY --page PATH --quote TEXT [--class supporting --relation NAME --why TEXT] [--write]
        node scripts/course-add.mjs <CODE> --drop PATH --reason TEXT [--write]
+       node scripts/course-add.mjs <CODE> --leave-out PATH --reason TEXT [--write]
        node scripts/course-add.mjs <CODE> --from FILE [--write]`;
 
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
@@ -66,19 +69,19 @@ function parseArgs(argv) {
       continue;
     }
     const name =
-      /^--(from|task|page|quote|class|relation|why|drop|reason)$/.exec(
+      /^--(from|task|page|quote|class|relation|why|drop|leave-out|reason)$/.exec(
         arg,
       )?.[1];
     if (!name) throw new Error(`Unknown option ${arg}`);
     if (rest[i + 1] === undefined) throw new Error(`${arg} needs a value`);
     if (name === "from") options.from = rest[++i];
-    else one[name] = rest[++i];
+    else one[name === "leave-out" ? "leaveOut" : name] = rest[++i];
   }
   if (!/^[A-Z]{2,3}-\d{3,4}$/.test(options.code ?? ""))
     throw new Error("An exam code is required");
   if (Boolean(options.from) === Boolean(Object.keys(one).length))
     throw new Error(
-      "Give either --from FILE or one page (--task, --page, --quote, or --drop, --reason)",
+      "Give either --from FILE or one page (--task, --page, --quote, or --drop or --leave-out with --reason)",
     );
   options.one = one;
   return options;
@@ -90,6 +93,10 @@ export function entryProblems(entry) {
     return present(entry.drop) && present(entry.reason)
       ? []
       : ["a page to drop needs drop (its address) and reason"];
+  if (entry?.leaveOut !== undefined)
+    return present(entry.leaveOut) && present(entry.reason)
+      ? []
+      : ["a module to leave out needs leaveOut (its address) and reason"];
   const problems = [];
   for (const field of ["task", "page", "quote"])
     if (!present(entry?.[field])) problems.push(`${field} is missing`);
@@ -169,7 +176,7 @@ export async function main(argv, deps = {}) {
   const problems = entries.flatMap((entry) =>
     entryProblems(entry).map(
       (p) =>
-        `${entry?.task ?? "?"} | ${entry?.page ?? entry?.drop ?? "?"}: ${p}`,
+        `${entry?.task ?? "?"} | ${entry?.page ?? entry?.drop ?? entry?.leaveOut ?? "?"}: ${p}`,
     ),
   );
   const complain = (what) => {
@@ -218,7 +225,9 @@ export async function main(argv, deps = {}) {
   });
   problems.push(...dropped.problems);
   // every other page is read on its site: is it there, and does it say what the quote says?
-  const wanted = entries.filter((e) => e.drop === undefined);
+  const wanted = entries.filter(
+    (e) => e.drop === undefined && e.leaveOut === undefined,
+  );
   const pages = await readPages(
     wanted.map((e) => e.page),
     { fetchImpl, text: true, ...(wait ? { wait } : {}) },
@@ -260,7 +269,19 @@ export async function main(argv, deps = {}) {
     today,
     links: known.links,
   });
-  problems.push(...added.problems, ...validateDecisions(added.store, code));
+  const left = leaveOut({
+    courses: added.courses,
+    store: added.store,
+    entries: entries
+      .filter((e) => e.leaveOut !== undefined)
+      .map((e) => ({ path: e.leaveOut.trim(), reason: e.reason.trim() })),
+    today,
+  });
+  problems.push(
+    ...added.problems,
+    ...left.problems,
+    ...validateDecisions(left.store, code),
+  );
   for (const [name, course] of Object.entries(added.courses)) {
     const version = findVersion(history, course.inputs?.guideVersion);
     const { errors } = validateCourse(course, {
@@ -290,6 +311,8 @@ export async function main(argv, deps = {}) {
         )
         .join("; ")}`,
     );
+  for (const { entry } of left.results)
+    log(`left out ${entry.path}\n  ${entry.reason}`);
   // what the banner of the course page says about the last change counts the pages of both courses
   const changes = existsSync(changesFile) ? readJson(changesFile) : {};
   const { current, previous } = added.courses;
@@ -312,8 +335,8 @@ export async function main(argv, deps = {}) {
       writeJson(files[name], course);
       log(`Wrote ${files[name]}`);
     }
-  if (JSON.stringify(added.store) !== JSON.stringify(store)) {
-    writeJson(decisionsFile, added.store);
+  if (JSON.stringify(left.store) !== JSON.stringify(store)) {
+    writeJson(decisionsFile, left.store);
     log(`Wrote ${decisionsFile}`);
   }
   if (recount) {

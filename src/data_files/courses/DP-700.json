@@ -5072,6 +5072,22 @@
                 },
                 {
                   "target": {
+                    "kind": "module",
+                    "path": "/training/modules/create-real-time-dashboards-microsoft-fabric"
+                  },
+                  "title": "Create Real-Time Dashboards with Microsoft Fabric",
+                  "class": "supporting",
+                  "relation": "prerequisite",
+                  "source": "P1",
+                  "why": "An alert can be set on a Real-Time Dashboard, which has to exist first.",
+                  "evidence": "Create a real-time dashboard in Microsoft Fabric",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "docs",
                     "path": "/fabric/data-factory/monitor-pipeline-runs"
                   },
@@ -5664,6 +5680,22 @@
               "key": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-t-sql-errors",
               "text": "Identify and resolve T-SQL errors",
               "picks": [
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/get-started-copilot-fabric-data-warehouse"
+                  },
+                  "title": "Get started with Copilot in Microsoft Fabric for Data Warehouse",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P1",
+                  "why": "Copilot in the warehouse explains and fixes a T-SQL query that fails.",
+                  "evidence": "Generate, refine, explain, and fix T-SQL using chat, inline code completions, and quick actions.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",

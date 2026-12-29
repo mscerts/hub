@@ -738,5 +738,12 @@
       "title": "Cost centers - GitHub Docs"
     }
   ],
-  "excludedFamilies": []
+  "excludedFamilies": [],
+  "leftOut": [
+    {
+      "target": "/training/modules/github-actions-packages",
+      "reason": "Publishing packages is a task of developers (GH-200): the study guide has no skill on it.",
+      "at": "2026-12-29"
+    }
+  ]
 }
