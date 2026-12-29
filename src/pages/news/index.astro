@@ -319,7 +319,7 @@ const structuredData = {
     min-height: 40px;
     padding: 0 12px;
     font-size: 14px;
-    font-weight: 550;
+    font-weight: 600;
     white-space: nowrap;
     color: var(--muted);
     text-decoration: none;
@@ -334,7 +334,7 @@ const structuredData = {
   .reader { display: grid; gap: 32px; align-items: start; }
   .reader:has(aside:not([hidden])) { grid-template-columns: 232px minmax(0,1fr); }
   aside { position: sticky; top: 92px; padding: 12px; border-radius: 14px; }
-  .eyebrow { margin: 6px 10px 12px; color: var(--muted); font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: .1em; }
+  .eyebrow { margin: 6px 10px 12px; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
   .filters { display: grid; gap: 3px; }
   .news #choose { display: none; }
   .news .filters button { padding: 0 10px; gap: 10px; }
@@ -343,7 +343,7 @@ const structuredData = {
   .news button[aria-pressed=true] {
     background: color-mix(in oklab, var(--accent) 15%, var(--paper));
     color: var(--accent);
-    font-weight: 650;
+    font-weight: 700;
   }
   .hint { margin: 12px 10px 4px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
   [data-topic] { --tone: var(--accent); }
@@ -369,7 +369,7 @@ const structuredData = {
   .byline small::before { content: "·"; margin-right: 10px; }
   .news.single .byline span, .news.single .byline small::before { display: none; }
   .news.single .byline:not(:has(small)) { display: none; }
-  .news .story h3 { font-size: 18px; line-height: 1.35; font-weight: 620; letter-spacing: -.012em; text-wrap: pretty; }
+  .news .story h3 { font-size: 18px; line-height: 1.35; font-weight: 700; letter-spacing: -.012em; text-wrap: pretty; }
   .byline:not(:empty) { margin-bottom: 4px; }
   .story h3 a { color: inherit; text-decoration: none; }
   .story h3 a::after { content:""; position: absolute; inset: 0; }
@@ -386,7 +386,7 @@ const structuredData = {
   dialog { margin: auto; width: min(460px,94vw); max-height: 90dvh; border-radius: 16px; padding: 24px; color: var(--ink); }
   dialog::backdrop { background: rgb(0 0 0 / 58%); }
   dialog form { float: right; margin: -8px -10px 0 0; }
-  .news #rss-heading { font-size: 20px; font-weight: 650; }
+  .news #rss-heading { font-size: 20px; font-weight: 700; }
   dialog p { color: var(--muted); margin: 12px 0; }
   fieldset { display: grid; grid-template-columns: 1fr 1fr; }
   label { cursor: pointer; font-size: 14px; min-height: 40px; border-radius: 6px; }
@@ -405,7 +405,7 @@ const structuredData = {
   #copy:disabled { opacity: .55; cursor: default; }
   #feedback { font-size: 14px; }
   #feedback:empty { margin: 0; }
-  #open-feed { border: 1px solid var(--rule); padding: 0 10px; min-height: 40px; border-radius: 8px; font-size: 14px; font-weight: 550; text-decoration: none; }
+  #open-feed { border: 1px solid var(--rule); padding: 0 10px; min-height: 40px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; }
   @media (max-width: 360px) { .copy-row { flex-direction: column; align-items: stretch; } }
   @media (max-height: 650px) {
     aside { position: static; }

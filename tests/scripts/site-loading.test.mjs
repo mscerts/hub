@@ -1,0 +1,39 @@
+// What a visitor's browser fetches for a page, and how long it keeps it.
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { globSync, readdirSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+
+test("no style or font of a page comes from another host", () => {
+  const files = globSync("src/**/*.{css,astro}");
+  assert.ok(files.length > 50);
+  for (const file of files) {
+    const text = readFileSync(file, "utf8");
+    assert.doesNotMatch(
+      text,
+      /(?:@import\s*|url\(\s*)["']?(?:https?:)?\/\/|<link\b[^>]*rel="(?:stylesheet|preconnect|preload)"[^>]*href="(?:https?:)?\/\//i,
+      `${file} asks another host for a style or font`,
+    );
+  }
+});
+
+test("browsers keep a file for a year only when its name follows its content", () => {
+  const rules = readFileSync("public/_headers", "utf8").split(/\n(?=\/)/);
+  const forever = rules
+    .filter((rule) => /max-age=31536000, immutable/.test(rule))
+    .map((rule) => rule.split("\n", 1)[0]);
+  // Astro names its files after their content, and so does content-pictures.mjs.
+  assert.deepEqual(forever, [
+    "/_astro/*",
+    "/pictures/*",
+    "/resource-favicons/*",
+  ]);
+
+  const folder = "public/resource-favicons";
+  for (const name of readdirSync(folder)) {
+    const content = readFileSync(`${folder}/${name}`);
+    const hash = createHash("sha256").update(content).digest("hex");
+    const named = name.match(/-([0-9a-f]{16})\.png$/)?.[1];
+    assert.equal(named, hash.slice(0, 16), `${name}: not its content's hash`);
+  }
+});

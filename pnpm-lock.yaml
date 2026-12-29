@@ -28,6 +28,12 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.7
         version: 3.7.7
+      '@fontsource-variable/ibm-plex-sans':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource/ibm-plex-serif':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@tailwindcss/typography':
         specifier: ^0.5.19
         version: 0.5.20(tailwindcss@4.3.5)
@@ -643,6 +649,12 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fontsource-variable/ibm-plex-sans@6.0.1':
+    resolution: {integrity: sha512-1JKylNcfUTqACAuvHqRrbdDrBOzDWximB7Ja8hkjTccIbOTi71I98LIet5qVmV0UO7HZ7D3r+lc7Yyy+Wo0WCQ==}
+
+  '@fontsource/ibm-plex-serif@6.0.1':
+    resolution: {integrity: sha512-74WftfAvaz/LTooEv81D4zLCqSdgVgJ1JQsRmwc2/O4nBSYo62faegT0rGi4GXZZTYugt5qbtjLeKNsV5Qnz0Q==}
 
   '@iconify-json/arcticons@1.2.62':
     resolution: {integrity: sha512-RdjmvMOMGOn54/7otKkuGdd8Dtg988fZQT+g71ViYPsDSUzNjOw+n+ZRd+McRm2J52fiAN5nkE83ogsr/LEmRQ==}
@@ -3697,6 +3709,10 @@ snapshots:
       '@floating-ui/utils': 0.2.12
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fontsource-variable/ibm-plex-sans@6.0.1': {}
+
+  '@fontsource/ibm-plex-serif@6.0.1': {}
 
   '@iconify-json/arcticons@1.2.62':
     dependencies:

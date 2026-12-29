@@ -239,19 +239,6 @@ interface Props {
 
       cookieConsentManager.subscribe(loadAnalytics);
     </script>
-    <script>
-      // https://preline.co
-      import "preline";
-    </script>
-    <script is:inline>
-      // Initialize Preline for both full loads and Astro page swaps.
-      const initPreline = () => {
-        if (window.HSStaticMethods) {
-          window.HSStaticMethods.autoInit();
-        }
-      };
-      window.addEventListener("load", initPreline, { once: true });
-    </script>
     <style>
       .skip-to-main {
         position: fixed;

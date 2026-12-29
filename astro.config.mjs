@@ -6,6 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import astroIcon from "astro-icon";
 import remarkDirective from "remark-directive";
 import remarkCallouts from "./src/utils/markdown/remark-callouts.mjs";
+import rehypeContentPictures from "./src/utils/markdown/rehype-content-pictures.mjs";
 import rehypeWrapTables from "./src/utils/markdown/rehype-wrap-tables.mjs";
 import deploymentRedirects from "./src/utils/deployment-redirects.mjs";
 import earlyScripts from "./src/utils/early-scripts.mjs";
@@ -29,6 +30,18 @@ const legacyDocsPrefixes = [
   "vouchers",
   "welcome",
 ];
+
+/**
+ * A part of Preline (src/utils/dropdown-menus.ts) starts itself and exports nothing, but the package says that its
+ * parts have no side effects: the build would leave the part out, and the menus would not open.
+ */
+const keepPrelineParts = {
+  name: "keep-preline-parts",
+  transform(code, id) {
+    if (!/[\\/]preline[\\/]dist[\\/]/.test(id)) return;
+    return { code, map: null, moduleSideEffects: true };
+  },
+};
 
 export default defineConfig({
   site: "https://msfthub.com",
@@ -211,7 +224,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkDirective, remarkCallouts],
-      rehypePlugins: [rehypeWrapTables],
+      rehypePlugins: [rehypeWrapTables, rehypeContentPictures],
     }),
   },
   prefetch: true,
@@ -251,6 +264,6 @@ export default defineConfig({
     clientPrerender: true,
   },
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), keepPrelineParts],
   },
 });

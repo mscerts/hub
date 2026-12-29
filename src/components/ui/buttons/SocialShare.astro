@@ -116,6 +116,7 @@ const socialPlatforms: SocialPlatform[] = [
 </div>
 
 <script>
+  import "@utils/dropdown-menus";
   async function copyCurrentUrl(text: string): Promise<void> {
     if (!navigator.clipboard) throw new Error("Clipboard API unavailable");
     await navigator.clipboard.writeText(text);

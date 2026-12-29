@@ -14,3 +14,11 @@
 # The Markdown copies of the pages: assistants may read them, search engines should show the page instead.
 /*.md
   X-Robots-Tag: noindex
+
+# These files get a new name whenever their content changes, so a browser never has to ask for them again.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/pictures/*
+  Cache-Control: public, max-age=31536000, immutable
+/resource-favicons/*
+  Cache-Control: public, max-age=31536000, immutable

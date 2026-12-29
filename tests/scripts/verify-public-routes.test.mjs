@@ -117,6 +117,30 @@ test("a link to a view of the mega diagram is read by the diagram's own rules", 
   }
 });
 
+test("verifyBuiltHtmlAnchorsAndAssets names the pages whose menus nothing opens and the pictures that are missing", async () => {
+  const page = (script) =>
+    `<html><head><script type="module" src="/_astro/${script}"></script></head><body><main><button class="hs-dropdown-toggle">Share</button></main></body></html>`;
+  const dist = makeScratchDist({
+    "opens/index.html": page("Button.a1.js"),
+    "dead/index.html": page("Other.b2.js"),
+    "no-menu/index.html": `<html><body><main><img src="/pictures/a-1-816.webp" srcset="/pictures/a-1-816.webp 816w, /pictures/a-1-1632.webp 1632w"></main></body></html>`,
+    "pictures/a-1-816.webp": "",
+    "_astro/Button.a1.js": `import"./menus.c3.js";`,
+    "_astro/menus.c3.js": `import"./dropdown.d4.js";import"./Button.a1.js";`,
+    "_astro/dropdown.d4.js": `window.$hsDropdownCollection=[];`,
+    "_astro/Other.b2.js": `import"./gone.e5.js";`,
+  });
+  try {
+    const { errors } = await verifyBuiltHtmlAnchorsAndAssets(dist);
+    assert.deepEqual(errors.sort(), [
+      "/dead/: has a menu, but no script that opens it",
+      '/no-menu/: picture "/pictures/a-1-1632.webp" does not exist in dist/',
+    ]);
+  } finally {
+    rmSync(dist, { recursive: true, force: true });
+  }
+});
+
 test("redirectsInSitemap names the addresses of the sitemap that only send the visitor on", async () => {
   const loc = (path) => `<url><loc>https://msfthub.com${path}</loc></url>`;
   const dist = makeScratchDist({
