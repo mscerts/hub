@@ -1,5 +1,13 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
 import { computeMissingResources } from "../../scripts/audit-missing-resources.mjs";
@@ -183,6 +191,50 @@ test("isExempt answers for the resource type and the code, and only for those", 
 test("AGENTS.md says where the exemptions are", () => {
   const agents = lf(readFileSync(join(root, "AGENTS.md"), "utf8"));
   assert.ok(agents.includes("scripts/lib/audit-exemptions.mjs"));
+});
+
+test("an exam whose Tests tab lacks a MeasureUp product of the generated card is listed", (t) => {
+  const repo = mkdtempSync(join(tmpdir(), "audit-measureup-"));
+  t.after(() => rmSync(repo, { recursive: true, force: true }));
+  const dir = join(repo, "src", "content", "docs", "azure");
+  mkdirSync(dir, { recursive: true });
+  mkdirSync(join(repo, "src", "data_files"), { recursive: true });
+  const product = (examCode, type, name) => ({
+    examCode,
+    type,
+    name: `${name} ${examCode}: Test Exam`,
+    url: `https://www.measureup.com/${examCode.toLowerCase()}-${type}.html`,
+  });
+  const codes = ["AZ-101", "AZ-102", "AZ-103", "AZ-105"];
+  const products = codes.flatMap((code) => [
+    product(code, "assessment", "Assessment"),
+    product(code, "practice-test", "Microsoft Practice Test"),
+  ]);
+  writeFileSync(
+    join(repo, "src", "data_files", "measureup-products.json"),
+    JSON.stringify({ products }),
+  );
+  const card = (title) => `<LinkCard title="${title}" href="x"/>`;
+  const pair = `${card("MeasureUp Practice Tests")}${card("MeasureUp Assessment")}`;
+  const page = (code, tests, paid = "") =>
+    writeFileSync(
+      join(dir, `${code}.mdx`),
+      `---\ntitle: "${code}"\n---\n<Tabs>\n<TabItem label="Tests">\n${tests}\n</TabItem>\n<TabItem label="Paid">\n${paid}\n</TabItem>\n</Tabs>\n<MeasureUpCard />\n`,
+    );
+  page("AZ-101", pair);
+  page("AZ-102", card("MeasureUp Assessment"));
+  page("AZ-103", `{/* ${pair} */}`);
+  page("AZ-104", "", ""); // MeasureUp has nothing for this exam
+  page("AZ-105", `${card("AZ-101: MeasureUp Assessment")}`, pair);
+
+  const { results } = computeMissingResources(repo);
+  assert.deepEqual(results["MeasureUp in the Tests tab"], [
+    "AZ-102",
+    "AZ-103",
+    "AZ-105",
+  ]);
+  // the generated card of the page counts for the other list, as before
+  assert.deepEqual(results.MeasureUp, ["AZ-104"]);
 });
 
 test("committed src/data_files/missing-resources.json matches the current exam and lab pages", () => {

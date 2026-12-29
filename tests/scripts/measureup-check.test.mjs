@@ -1545,6 +1545,7 @@ function workflowStep(name) {
 const STEP_CHECK = "Check MeasureUp for product changes";
 const STEP_ISSUE =
   "Create issue if MeasureUp products or exam page links changed";
+const STEP_AUDIT = "Refresh the list of missing resources";
 const STEP_COMMIT = "Commit updated MeasureUp baseline";
 const STEP_FAILED = "Create issue if the check failed";
 const STEP_CLOSE_FAILED = "Close the failure issue once the check runs again";
@@ -1554,6 +1555,7 @@ test("the workflow opens the issue before it commits the baseline, so a failed i
   const at = [
     STEP_CHECK,
     STEP_ISSUE,
+    STEP_AUDIT,
     STEP_COMMIT,
     STEP_FAILED,
     STEP_CLOSE_FAILED,
@@ -1569,9 +1571,15 @@ test("the workflow opens the issue before it commits the baseline, so a failed i
   // No status-check function: the condition keeps the implicit success(), so the
   // commit is skipped when the issue step fails and the product is still new on
   // the next run.
-  assert.equal(
-    workflowStep(STEP_COMMIT).condition,
-    "steps.check.outputs.baseline_updated == 'true'",
+  for (const step of [STEP_AUDIT, STEP_COMMIT]) {
+    assert.equal(
+      workflowStep(step).condition,
+      "steps.check.outputs.baseline_updated == 'true'",
+    );
+  }
+  assert.match(
+    workflowStep(STEP_AUDIT).text,
+    /run: node scripts\/audit-missing-resources\.mjs$/m,
   );
   assert.equal(
     workflowStep(STEP_FAILED).condition,
@@ -1664,20 +1672,21 @@ function commitScript() {
 }
 
 test(
-  "the commit step pushes only the baseline, rebases onto a concurrent push and skips an unchanged baseline",
+  "the commit step pushes only the baseline and the list of missing resources, rebases onto a concurrent push and skips an unchanged baseline",
   { skip: bashSkipReason(bash) },
   async (t) => {
     const baseline = "src/data_files/measureup-products.json";
+    const missing = "src/data_files/missing-resources.json";
     const remote = await makeScratchRemote({
       prefix: "measureup-workflow-",
-      files: { [baseline]: '{"products":[]}\n' },
+      files: { [baseline]: '{"products":[]}\n', [missing]: "{}\n" },
     });
     t.after(() => remote.cleanup());
     const script = commitScript();
     assert.match(
       script,
-      /git add src\/data_files\/measureup-products\.json$/m,
-      "only the baseline is staged",
+      /git add src\/data_files\/measureup-products\.json src\/data_files\/missing-resources\.json$/m,
+      "only the baseline and the list are staged",
     );
     const runStep = () =>
       runBash(bash, script, { cwd: remote.work, env: remote.env });
@@ -1691,6 +1700,7 @@ test(
     // a stray file next to the baseline is not committed.
     await remote.concurrentPush();
     await remote.write(remote.work, baseline, '{"products":[1]}\n');
+    await remote.write(remote.work, missing, '{"MeasureUp":[]}\n');
     await remote.write(remote.work, "stray.txt", "x\n");
     const pushed = await runStep();
     assert.equal(pushed.code, 0, pushed.stderr);
@@ -1700,7 +1710,7 @@ test(
       "init",
     ]);
     assert.equal(await remote.show(baseline), '{"products":[1]}');
-    assert.deepEqual(await remote.changedFiles(), [baseline]);
+    assert.deepEqual(await remote.changedFiles(), [baseline, missing]);
     assert.ok(!(await remote.files()).includes("stray.txt"));
   },
 );
