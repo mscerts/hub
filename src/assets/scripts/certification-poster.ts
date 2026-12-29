@@ -81,6 +81,8 @@ function saveFile(blob: Blob, name: string) {
 }
 
 function setUpPoster(root: HTMLElement) {
+  // The browser shows nothing before this function is done, so the cover over the opening page can go.
+  document.querySelector("[data-poster-cover]")?.setAttribute("hidden", "");
   const toolbar = root.querySelector<HTMLElement>("[data-poster-toolbar]");
   const poster = root.querySelector<HTMLElement>(".cert-poster");
   const dialog = root.querySelector<HTMLDialogElement>("[data-poster-dialog]");
@@ -1996,16 +1998,14 @@ function setUpPoster(root: HTMLElement) {
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ? "auto"
       : "smooth";
-  const locate = (slug: string) => {
-    const item = listItems.find(
+  // Where a certification stands in the view that is open: its item in a phone's list, or its tile.
+  const placeOf = (slug: string) =>
+    [...listItems, ...tiles].find(
       (element) =>
-        element.dataset.slug === slug &&
-        !element.hidden &&
-        element.offsetParent !== null,
+        element.dataset.slug === slug && element.offsetParent !== null,
     );
-    const tile = tileBySlug.get(slug);
-    const target =
-      item ?? (tile && tile.offsetParent !== null ? tile : undefined);
+  const locate = (slug: string) => {
+    const target = placeOf(slug);
     if (!target) return;
     target.scrollIntoView({
       behavior: scrolling(),
@@ -2179,6 +2179,15 @@ function setUpPoster(root: HTMLElement) {
     if (!hovered) restHover();
     if (!dialog.open) dialog.showModal();
   };
+  // A link to a certification, on this page or another: closing its details leaves the visitor where it stands.
+  const openBySlug = (slug: string) => {
+    const tile = tileBySlug.get(slug);
+    if (!tile) return false;
+    reveal(tile);
+    placeOf(slug)?.scrollIntoView({ block: "center", inline: "center" });
+    openTile(tile);
+    return true;
+  };
 
   // What the visitor looks at stays where it is on the screen when the panel above it grows or shrinks: the tile
   // or list item whose button was pressed or, after "Undo", the one nearest to the middle of the screen. Safari
@@ -2331,15 +2340,7 @@ function setUpPoster(root: HTMLElement) {
       return;
     }
     const jump = target.closest<HTMLElement>("[data-tile-jump]");
-    if (jump?.dataset.tileJump) {
-      const tile = tileBySlug.get(jump.dataset.tileJump);
-      if (tile) {
-        event.preventDefault();
-        reveal(tile);
-        tile.scrollIntoView({ block: "center", inline: "center" });
-        openTile(tile);
-      }
-    }
+    if (jump && openBySlug(jump.dataset.tileJump ?? "")) event.preventDefault();
   });
 
   // The address of this poster: what is planned, earned and hidden, and the areas taken off.
@@ -3584,11 +3585,7 @@ a { color: inherit; }
     } catch {
       return; // Not a well-formed address: it names nothing here.
     }
-    const tile = tileBySlug.get(slug);
-    if (!tile) return;
-    reveal(tile);
-    tile.scrollIntoView({ block: "center", inline: "center" });
-    openTile(tile);
+    openBySlug(slug);
   };
   window.addEventListener("hashchange", openHash);
   filter();

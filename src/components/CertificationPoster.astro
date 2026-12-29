@@ -379,6 +379,24 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     }));
 ---
 
+{/* The page does not open at its top: a wide screen opens on the poster in full screen, and a phone on the plan or
+    the certification that a link names. The script of the poster sees to that once the page has been read, and this
+    cover hides the page until then. It stands before the poster, whose data is long. */}
+<div class="cert-poster-cover" data-poster-cover data-pagefind-ignore hidden>
+  <span>Opening the poster…</span>
+</div>
+<script is:inline data-cfasync="false">
+  if (
+    matchMedia("(min-width: 48rem)").matches ||
+    /[?&](?:plan|exams|held)=/.test(location.search) ||
+    location.hash
+  ) {
+    const cover = document.currentScript.previousElementSibling;
+    cover.hidden = false;
+    // Without the poster's script the page is read from its top.
+    addEventListener("load", () => (cover.hidden = true), { once: true });
+  }
+</script>
 <div
   class="cert-poster-wrap not-prose"
   data-cert-poster
@@ -2222,6 +2240,9 @@ const fillersOf = (rowId: string, rowIndex: number) =>
     display: flex;
     flex-direction: column;
     min-height: 4.1rem;
+    /* The browser jumps to the tile that the address names by itself, and would put it at the window's very edge.
+       The same room above and below leaves the script's own scrolling to the middle alone. */
+    scroll-margin-block: 40vh;
     background: var(--tile-bg);
     color: var(--tile-fg);
     border-radius: 3px;
@@ -2507,17 +2528,46 @@ const fillersOf = (rowId: string, rowIndex: number) =>
   }
 
   /* Full screen: the poster fills the window and is scaled to fit its width. */
+  .cert-poster-cover,
   .cert-poster-wrap.is-fullscreen {
     position: fixed;
     inset: 0;
     z-index: 60;
+    background: var(--color-background, #fff);
+  }
+  :global(.dark) :is(.cert-poster-cover, .cert-poster-wrap.is-fullscreen) {
+    background: #0e0f11;
+  }
+  .cert-poster-wrap.is-fullscreen {
     overflow: auto;
     padding: 0.75rem;
     padding-bottom: calc(0.75rem + var(--consent-room, 0px));
-    background: var(--color-background, #fff);
   }
-  :global(.dark) .cert-poster-wrap.is-fullscreen {
-    background: #0e0f11;
+  .cert-poster-cover:not([hidden]) {
+    display: grid;
+    place-items: center;
+  }
+  /* Its words are for a slow connection: they come after a moment. */
+  .cert-poster-cover > span {
+    animation: cert-opening 0.3s 0.8s both;
+  }
+  /* Behind it the poster has left the flow already, as in full screen, so that the page does not move afterwards. */
+  .cert-poster-cover:not([hidden]) ~ .cert-poster-wrap {
+    visibility: hidden;
+  }
+  @media (min-width: 48rem) {
+    .cert-poster-cover:not([hidden]) ~ .cert-poster-wrap {
+      position: fixed;
+      inset: 0;
+    }
+  }
+  @keyframes cert-opening {
+    from {
+      opacity: 0;
+    }
+  }
+  :global(html:has(.cert-poster-cover:not([hidden]))) {
+    overflow: hidden;
   }
   .cert-poster-wrap.is-fullscreen .cert-poster-scroll {
     overflow: visible;

@@ -132,6 +132,18 @@ const notesOf = (
   data-next-steps={JSON.stringify(scopedNextSteps)}
   data-tiers={JSON.stringify(tiers)}
 >
+  {/* The address names a part of the roadmap: until that part is read, no question shows in its place. */}
+  <script is:inline data-cfasync="false">
+    {
+      const { dataset } = document.currentScript.parentElement;
+      if (location.hash.startsWith(`#${dataset.prefix}-`)) {
+        dataset.addressed = "";
+        addEventListener("load", () => delete dataset.addressed, {
+          once: true,
+        });
+      }
+    }
+  </script>
   <div class="roadmap-bar" data-roadmap-bar hidden>
     <button type="button" class="roadmap-back" data-roadmap-back disabled>
       <Icon name="ph:arrow-left" class="size-4" aria-hidden="true" />
@@ -539,11 +551,15 @@ const notesOf = (
   .roadmap:not([data-enhanced]) .roadmap-panel:is(:target, :has(:target)) {
     display: block;
   }
-  .roadmap:not([data-enhanced]):not(
+  .roadmap:not([data-enhanced], [data-addressed]):not(
       :has(.roadmap-panel:is(:target, :has(:target)))
     )
     .roadmap-panel[data-start] {
     display: block;
+  }
+  /* What stands under the roadmap stays out of sight until then. */
+  .roadmap[data-addressed]:not([data-enhanced]) {
+    min-height: 100vh;
   }
   /* With the script: the section the wizard is on, with the trail in it, scrolled to with the edge of the box */
   .roadmap[data-enhanced] .roadmap-panel[data-active] {

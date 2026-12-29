@@ -8,6 +8,7 @@ import remarkDirective from "remark-directive";
 import remarkCallouts from "./src/utils/markdown/remark-callouts.mjs";
 import rehypeWrapTables from "./src/utils/markdown/rehype-wrap-tables.mjs";
 import deploymentRedirects from "./src/utils/deployment-redirects.mjs";
+import earlyScripts from "./src/utils/early-scripts.mjs";
 
 const legacyDocsPrefixes = [
   "aibusiness",
@@ -218,6 +219,7 @@ export default defineConfig({
     mdx(),
     astroIcon(),
     deploymentRedirects(),
+    earlyScripts(),
     sitemap({
       i18n: {
         defaultLocale: "en",
