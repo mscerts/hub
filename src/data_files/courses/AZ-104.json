@@ -4444,7 +4444,7 @@
                     "kind": "docs",
                     "path": "/azure/storage/common/storage-network-security"
                   },
-                  "title": "Azure Storage firewall rules and network access",
+                  "title": "Firewall rules and network access for Azure Blob, Data Lake, Queue, and Table Storage",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Azure Storage firewall rules and network access",
@@ -5198,7 +5198,7 @@
                     "kind": "docs",
                     "path": "/azure/storage/common/scalability-targets-standard-account"
                   },
-                  "title": "Scalability and performance targets for standard storage accounts",
+                  "title": "Scalability and performance targets for Azure Blob storage accounts - Azure Storage",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P4",
@@ -6351,7 +6351,7 @@
                     "kind": "docs",
                     "path": "/azure/storage/files/modify-file-share"
                   },
-                  "title": "Modify an Azure File Share",
+                  "title": "Modify an Azure File Share - Azure Files",
                   "class": "core",
                   "source": "P4",
                   "evidence": "adjust the size, cost, and performance characteristics of Azure file shares",
@@ -6415,7 +6415,7 @@
                     "kind": "docs",
                     "path": "/azure/storage/files/customer-managed-keys"
                   },
-                  "title": "Configure Customer-Managed Keys for Azure Files",
+                  "title": "Configure encryption at rest with customer-managed keys - Azure Files",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P4",
@@ -6479,7 +6479,7 @@
                     "kind": "docs",
                     "path": "/azure/storage/files/secure-files"
                   },
-                  "title": "Secure your Azure Files",
+                  "title": "Secure your Azure file shares",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P4",
@@ -6543,7 +6543,7 @@
                     "kind": "docs",
                     "path": "/azure/storage/files/storage-files-networking-endpoints"
                   },
-                  "title": "Configure Azure Files Network Endpoints",
+                  "title": "Configure network endpoints for Azure file shares",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P4",
@@ -8455,6 +8455,22 @@
                 {
                   "target": {
                     "kind": "module",
+                    "path": "/training/modules/intro-to-azure-cloud-shell"
+                  },
+                  "title": "Introduction to Azure Cloud Shell",
+                  "class": "supporting",
+                  "relation": "prerequisite",
+                  "source": "P1",
+                  "why": "Cloud Shell runs the deployment commands in the browser, without installing anything.",
+                  "evidence": "Recognize how to use Azure Cloud Shell and persist files for multiple sessions.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
                     "path": "/training/modules/extend-resource-manager-template-deployment-scripts"
                   },
                   "title": "Extend Bicep and ARM templates using deployment scripts",
@@ -8881,7 +8897,7 @@
                 "kind": "docs",
                 "path": "/azure/security/fundamentals/virtual-machines-overview"
               },
-              "title": "Azure Virtual Machines security overview",
+              "title": "Azure Virtual Machines security overview - Azure security",
               "class": "foundation",
               "source": "P4",
               "why": "Gives a conceptual overview of the core security features of Azure VMs, which is the background for encryption at host and disk protection tasks.",
@@ -16233,6 +16249,22 @@
                 },
                 {
                   "target": {
+                    "kind": "module",
+                    "path": "/training/modules/intro-to-azure-application-gateway"
+                  },
+                  "title": "Introduction to Azure Application Gateway",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P1",
+                  "why": "Helps to decide when web traffic needs Application Gateway instead of a load balancer.",
+                  "evidence": "Determine whether Application Gateway meets the needs of your organization.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "docs",
                     "path": "/azure/load-balancer/egress-only"
                   },
@@ -16882,7 +16914,7 @@
                     "kind": "docs",
                     "path": "/azure/azure-monitor/data-collection/platform-logs-collect"
                   },
-                  "title": "Collect platform logs using data collection rules (Preview)",
+                  "title": "Platform Logs Export Using Data Collection Rules (Preview) - Azure Monitor",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P4",

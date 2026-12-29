@@ -1239,6 +1239,22 @@
                 },
                 {
                   "target": {
+                    "kind": "module",
+                    "path": "/training/modules/integrate-azure-virtual-desktop-intune"
+                  },
+                  "title": "Integrate Azure Virtual Desktop with Microsoft Intune",
+                  "class": "supporting",
+                  "relation": "deeper",
+                  "source": "P1",
+                  "why": "The session hosts of Azure Virtual Desktop are enrolled in Intune too.",
+                  "evidence": "Enroll Azure Virtual Desktop session hosts in Microsoft Intune",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "docs",
                     "path": "/troubleshoot/mem/intune/device-enrollment/troubleshoot-device-enrollment-in-intune"
                   },
@@ -2228,7 +2244,7 @@
                 "kind": "docs",
                 "path": "/entra/identity/authentication/concept-authentication-methods-manage"
               },
-              "title": "Manage authentication methods",
+              "title": "Authentication methods policy - Microsoft Entra ID",
               "class": "foundation",
               "source": "P4",
               "why": "Explains the authentication methods policy, the concept behind methods such as Windows Hello for Business.",
@@ -3001,7 +3017,7 @@
                     "kind": "docs",
                     "path": "/troubleshoot/mem/intune/device-enrollment/understand-troubleshoot-esp"
                   },
-                  "title": "Troubleshoot the Enrollment Status Page (ESP)",
+                  "title": "Troubleshoot the Enrollment Status Page (ESP) - Intune",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P4",
@@ -3094,6 +3110,22 @@
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/explore-azure-virtual-desktop"
+                  },
+                  "title": "Explore Azure Virtual Desktop",
+                  "class": "supporting",
+                  "relation": "prerequisite",
+                  "source": "P1",
+                  "why": "Helps to decide between a Cloud PC and Azure Virtual Desktop.",
+                  "evidence": "Compare Azure Virtual Desktop with Windows 365 to match each option to the right scenario",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
                   }
                 }
               ]
@@ -7710,7 +7742,7 @@
                     "kind": "docs",
                     "path": "/intune/device-configuration/templates/configure-managed-home-screen-permissions-android"
                   },
-                  "title": "Set permissions to Managed Home Screen using Android Enterprise OEMConfig",
+                  "title": "Grant Android app permissions by using Android Enterprise OEMConfig - Microsoft Intune",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P4",

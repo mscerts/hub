@@ -96,6 +96,7 @@ const KNOWN_PUSHERS = [
   "archive-retired-exams.yml",
   "beta-exam-monitor.yml",
   "channel-watch.yml",
+  "course-ended-pages.yml",
   "course-videos-monitor.yml",
   "data-days-watch.yml",
   "lab-registry-monitor.yml",
@@ -1112,6 +1113,18 @@ test("CI runs on pull requests, on pushes to main and by hand", () => {
   assert.match(ci.code, /^ {2}workflow_dispatch:$/m);
 });
 
+test("CI runs the script tests in a job of their own, which a formatting mistake cannot stop", () => {
+  const ci = workflows.find((workflow) => workflow.name === "ci.yml");
+  const jobs = ci.code.split(/^ {2}(?=[\w-]+:\n {4}name: )/m).slice(1);
+  const having = (command) =>
+    jobs.filter((job) => job.includes(`- run: ${command}\n`));
+  assert.equal(having("pnpm format:check").length, 1);
+  const [tests, ...more] = having("pnpm test:scripts");
+  assert.ok(tests, "no job runs pnpm test:scripts");
+  assert.deepEqual(more, []);
+  assert.doesNotMatch(tests, /format:check|pnpm lint|^ {4}needs:/m);
+});
+
 test("RSS Publish runs after the video check and daily at 20:50 UTC, and cannot publish to staging", () => {
   const rss = workflows.find((workflow) => workflow.name === "rss-publish.yml");
   assert.ok(rss, "no rss-publish.yml");
@@ -1328,6 +1341,22 @@ test("the format scripts quote their globs so that cmd.exe, PowerShell and sh pa
   ]) {
     assert.ok(covered.includes(pattern), `${pattern} is not formatted`);
   }
+});
+
+test("saving a content page in the contributor workspace does not reformat it", () => {
+  // Prettier rewrites most of a page and turns the `{/*` of a commented-out tab into `{/\*`, so
+  // that the build fails.
+  assert.match(
+    read(join(root, ".prettierignore")),
+    /^src\/content\/\*\*\/\*\.mdx$/m,
+  );
+  const settings = JSON.parse(
+    read(join(root, ".devcontainer/devcontainer.json")).replace(
+      /^\s*\/\/.*$/gm,
+      "",
+    ),
+  ).customizations.vscode.settings;
+  assert.equal(settings["[mdx]"]["editor.formatOnSave"], false);
 });
 
 test("nothing uses linkinator any more, so it is not a dependency", () => {

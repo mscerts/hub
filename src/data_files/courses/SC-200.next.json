@@ -3117,6 +3117,38 @@
                     "by": "maintainer",
                     "at": "2026-11-15"
                   }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/connect-azure-assets-to-azure-defender"
+                  },
+                  "title": "Connect Azure assets to Microsoft Defender for Cloud",
+                  "class": "supporting",
+                  "relation": "prerequisite",
+                  "source": "P1",
+                  "why": "Defender for Cloud raises alerts only for resources that are connected to it.",
+                  "evidence": "Explore Azure assets",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/connect-non-azure-machines-to-azure-defender"
+                  },
+                  "title": "Connect non-Azure resources to Microsoft Defender for Cloud",
+                  "class": "supporting",
+                  "relation": "prerequisite",
+                  "source": "P1",
+                  "why": "Defender for Cloud raises alerts for servers outside Azure once they are connected.",
+                  "evidence": "Connect non-Azure machines to Microsoft Defender for Cloud",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
                 }
               ]
             },
@@ -3584,7 +3616,7 @@
                     "kind": "docs",
                     "path": "/purview/audit-log-investigate-accounts"
                   },
-                  "title": "Use Microsoft Purview Audit (Premium) to investigate compromised accounts",
+                  "title": "Use MailItemsAccessed to investigate compromised accounts",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-audit-search-investigate",
@@ -3707,7 +3739,7 @@
                     "kind": "docs",
                     "path": "/purview/edisc-search-query"
                   },
-                  "title": "Create a search query for a case in eDiscovery",
+                  "title": "Create a search for a case in eDiscovery",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-ediscovery-search",
@@ -3975,7 +4007,7 @@
                     "kind": "docs",
                     "path": "/azure/sentinel/normalization-about-parsers"
                   },
-                  "title": "Use Advanced Security Information Model (ASIM) parsers",
+                  "title": "Query normalized data with ASIM",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P4",

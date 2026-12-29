@@ -47,7 +47,9 @@ import {
   guideOfVersion,
   replacedBeforeItsDay,
 } from "./lib/course-version.mjs";
+import { titleReader } from "./lib/course-titles.mjs";
 import { readHistory } from "./lib/guide-history.mjs";
+import { readCatalogs } from "./lib/learnsync-catalog.mjs";
 import { learnsyncDir, parsedGuide, readGuides } from "./course-source.mjs";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -250,6 +252,7 @@ export async function main(argv, deps = {}) {
     write = (text) => process.stdout.write(text),
     root = repoRoot,
     verdictsFor,
+    catalogs,
   } = deps;
   let options;
   try {
@@ -327,14 +330,12 @@ export async function main(argv, deps = {}) {
   }
 
   let isCurrent;
+  let titleNow;
   if (options.command === "validate") {
     try {
+      const dir = learnsyncDir({ root, env }) || join(root, "..", "learnsync");
       const lookup =
-        verdictsFor ??
-        (await learnsyncVerdicts({
-          dir: learnsyncDir({ root, env }) || join(root, "..", "learnsync"),
-          live: options.live,
-        }));
+        verdictsFor ?? (await learnsyncVerdicts({ dir, live: options.live }));
       const verdicts = await lookup([
         ...new Set(
           [...eachPick(course)]
@@ -343,14 +344,25 @@ export async function main(argv, deps = {}) {
         ),
       ]);
       isCurrent = (path) => currentFromVerdict(verdicts.get(path));
+      // a caller with a lookup of its own (the tests) brings the catalogs too, or the titles are not compared
+      if (catalogs || !verdictsFor)
+        titleNow = titleReader(
+          catalogs ?? (await readCatalogs({ env: { LEARNSYNC_DIR: dir } })),
+        );
     } catch (e) {
       error(
-        `Cannot check the URLs (${e.message}). Set LEARNSYNC_DIR to a learnsync checkout.`,
+        `Cannot check the pages (${e.message}). Set LEARNSYNC_DIR to a learnsync checkout.`,
       );
       return 2;
     }
   }
-  const result = validateCourse(course, { guide, isCurrent, history, next });
+  const result = validateCourse(course, {
+    guide,
+    isCurrent,
+    titleNow,
+    history,
+    next,
+  });
 
   if (options.command === "validate") {
     const s = result.stats;

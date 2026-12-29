@@ -120,6 +120,32 @@ test("validate: a good course file is valid (code or path), exit 0, with a summa
   );
 });
 
+test("validate: a title that Learn has changed is a warning, and the course stays valid", async () => {
+  const root = world();
+  const c = capture();
+  const code = await main(["validate", "GH-900"], {
+    root,
+    env: {},
+    catalogs: {
+      docs: [],
+      modules: [
+        {
+          path: "/training/modules/intro-to-github",
+          title: "Get to know GitHub",
+        },
+      ],
+    },
+    verdictsFor: verdicts(),
+    log: c.log,
+    error: c.error,
+  });
+  assert.equal(code, 0, c.err.join("\n"));
+  assert.match(
+    c.out.join("\n"),
+    /warning: 1 title is not Learn's present one, for example "Introduction to GitHub" is "Get to know GitHub" now: node scripts\/course-titles\.mjs GH-900 --write/,
+  );
+});
+
 test("validate: a target that is not current, or that the caches cannot confirm, fails with exit 1", async () => {
   const root = world();
   const c = capture();
@@ -180,7 +206,7 @@ test("validate without a learnsync checkout is a clear input problem, not a cras
   );
   assert.match(
     c.err.join("\n"),
-    /Cannot check the URLs .* Set LEARNSYNC_DIR to a learnsync checkout/,
+    /Cannot check the pages .* Set LEARNSYNC_DIR to a learnsync checkout/,
   );
 });
 

@@ -2,8 +2,8 @@
 // Judges the scheduled EXTERNAL link check (see docs/monitors/link-checker.md).
 //
 // The daily Link Checker workflow runs lychee over the built site (every .html
-// file under dist/) for the host allowlist in lychee-external.toml and writes
-// lychee's JSON report. This script turns that report into one stable,
+// file under dist/), for every link to another website that lychee-external.toml
+// and .lycheeignore do not leave out, and writes lychee's JSON report. This script turns that report into one stable,
 // deduplicated alert:
 //
 //   - a link counts as dead only after it failed on TWO consecutive runs (the
@@ -37,7 +37,8 @@
 //     redirect data (no verbose, REDIRECT_CHECK=0, more than MAX_REDIRECT_FINDINGS candidates at
 //     once) leaves what the check knew as it was. A link that still is the right page (or that is
 //     meant to open a sign-in, like a free trial) goes into .lycheeignore (a regular expression
-//     per line): the redirect check skips what it matches.
+//     per line): the redirect check skips what it matches, and so does lychee itself, unless the
+//     link also matches `include` in lychee-external.toml.
 //
 // The first run is a silent baseline: nothing has failed twice yet. The issue is
 // created BEFORE the tracker is written (the workflow only commits the tracker when
@@ -46,7 +47,7 @@
 //
 // Usage:
 //   node scripts/link-failures.mjs          judge lychee's JSON report (the default)
-//   node scripts/link-failures.mjs list     print the links the allowlist selects in dist/ (no network)
+//   node scripts/link-failures.mjs list     print the links of dist/ that lychee would check (no network)
 //   node scripts/link-failures.mjs check    lychee-free runner for a local run: checks those links with
 //                                           fetch() (following redirects by hand, 10 hops at most, and
 //                                           recording them) and writes a report in lychee's JSON shape
@@ -64,8 +65,8 @@
 //   TRACKER_FILE         src/data_files/link-failures.json
 //   SRC_DIR              src      (where a link is looked up for file:line)
 //   DIST_DIR             dist     (list / check: the built site)
-//   CONFIG_FILE          lychee-external.toml   (list / check: the allowlist is its `include`)
-//   LYCHEE_IGNORE_FILE   .lycheeignore   (the redirect check skips the links its lines match)
+//   CONFIG_FILE          lychee-external.toml   (list / check: which links to leave out)
+//   LYCHEE_IGNORE_FILE   .lycheeignore   (the links its lines match: skipped by the redirect check, list and check)
 //   REPORT_FILE          <tmpdir>/link-failures-report.md   (the issue text, written whenever there is one)
 //   ERROR_FILE           <tmpdir>/link-failures-error.md    (why the check could not be trusted)
 //   MIN_LINKS_CHECKED    300      (fewer links answered = the check is broken, nothing is judged)
@@ -81,8 +82,8 @@
 //   GH_TOKEN / GITHUB_REPOSITORY / GITHUB_SERVER_URL / GITHUB_RUN_ID   used for the gh CLI and run links
 //   GH_CLI_SCRIPT        (unset)  tests only: run this Node script instead of the gh CLI
 //   REPO_ROOT            (unset)  tests only: use another tree for the relative paths above
-//   check only: INCLUDE_PATTERNS (JSON array replacing the toml `include`), FETCH_DELAY_MS (500),
-//               CHECK_TIMEOUT_MS (20000), CHECK_RETRIES (2), CHECK_RETRY_WAIT_MS (2000)
+//   check only: FETCH_DELAY_MS (500), CHECK_TIMEOUT_MS (20000), CHECK_RETRIES (2),
+//               CHECK_RETRY_WAIT_MS (2000)
 //
 // Writes GITHUB_OUTPUT keys: tracker_updated, reported_count (the links of both tables of the
 // issue), warning_count, check_failed.
@@ -503,7 +504,7 @@ export function untrustworthyReason(
   const { successful, errors, timeouts, unknown } = report.counts;
   const checked = successful + errors + timeouts + unknown;
   if (checked < cfg.minLinksChecked) {
-    return `lychee answered for only ${checked} links (at least ${cfg.minLinksChecked} are expected). The allowlist in lychee-external.toml selects roughly 800 links of the built site, so the build, the input glob or the allowlist is probably broken.`;
+    return `lychee answered for only ${checked} links (at least ${cfg.minLinksChecked} are expected). The built site has far more links to other websites, so the build, the input glob or the filters in lychee-external.toml are probably broken.`;
   }
   const tally = failureTally(results);
   const failed = tally.hard + tally.timedOut;
@@ -1263,7 +1264,7 @@ export function buildDeadLinksBody(
     if (entries.length > 0) {
       steps.push(
         "Open the link. If the page moved, replace it with the verified new address and keep the tracking parameters (`?WT.mc_id=studentamb_165290`, `#u44`). If a repository was replaced, use its successor (see Lab Pages in `AGENTS.md`). If nothing replaces it, remove the card and anything on the page that depends on it. Never guess a replacement address.",
-        "A link that works in a browser but is reported here means the host blocks this checker. Do not edit the page: remove the host from `include` in `lychee-external.toml`.",
+        "A link that works in a browser but is reported here means the host blocks this checker. Do not edit the page: add the host to `exclude` in `lychee-external.toml`, with the reason.",
       );
     }
     if (redirects.length > 0) steps.push(REDIRECTS_STEP);
@@ -1354,7 +1355,7 @@ export function buildCheckFailedBody({
     steps.splice(
       1,
       0,
-      "If one host accounts for most of the failed answers and they are 403 or 429, that host blocks the runner: remove it from `include` in `lychee-external.toml`.",
+      "If one host accounts for most of the failed answers and they are 403 or 429, that host blocks the runner: add it to `exclude` in `lychee-external.toml`, with the reason.",
     );
   }
   lines.push(
@@ -1642,7 +1643,7 @@ export function buildSummary({
     }
     lines.push(
       "",
-      "A host that shows up here every week cannot be verified by this check: remove it from `include` in `lychee-external.toml`.",
+      "A host that shows up here every day cannot be verified by this check: add it to `exclude` in `lychee-external.toml`, with the reason.",
     );
   }
   if (redirects) {
@@ -1787,7 +1788,7 @@ export function runReport(cfg) {
     });
     writeFileSync(cfg.errorFile, `${body}\n`);
     annotateRun(cfg, "error", reason);
-    // the job summary names the failing hosts, so the host to remove from `include` is visible
+    // the job summary names the failing hosts, so the host to add to `exclude` is visible
     // without opening the raw lychee log
     appendStepSummary(
       cfg.stepSummary,
@@ -2001,11 +2002,11 @@ export function runReport(cfg) {
 // list / check: the lychee-free runner for a local run
 // ---------------------------------------------------------------------------
 
-/** The strings of the top-level `include` array of lychee-external.toml (TOML literal or basic strings). */
-export function readIncludePatterns(tomlText) {
-  const start = tomlText.search(/^include\s*=\s*\[/m);
+/** The strings of a top-level array of lychee-external.toml (TOML literal or basic strings). */
+export function readPatternList(tomlText, key) {
+  const start = tomlText.search(new RegExp(`^${key}\\s*=\\s*\\[`, "m"));
   if (start < 0) {
-    throw new Error("No `include = [` array found in the lychee config");
+    throw new Error(`No \`${key} = [\` array found in the lychee config`);
   }
   const patterns = [];
   for (let i = tomlText.indexOf("[", start) + 1; i < tomlText.length; i++) {
@@ -2027,7 +2028,19 @@ export function readIncludePatterns(tomlText) {
       i = end;
     }
   }
-  throw new Error("The `include` array of the lychee config is not closed");
+  throw new Error(`The \`${key}\` array of the lychee config is not closed`);
+}
+
+/**
+ * Whether lychee would check a link (v0.24.2): one that matches `exclude`, to which lychee adds
+ * the lines of .lycheeignore, is skipped unless it matches `include` too; every other one is
+ * checked.
+ */
+export function linkFilter({ include, exclude }) {
+  const wanted = include.map((p) => new RegExp(p));
+  const unwanted = exclude.map((p) => new RegExp(p));
+  return (href) =>
+    wanted.some((re) => re.test(href)) || !unwanted.some((re) => re.test(href));
 }
 
 const decodeEntities = (text) =>
@@ -2043,16 +2056,11 @@ const decodeEntities = (text) =>
     .replace(/&amp;/g, "&");
 
 /**
- * Every http(s) link in the built pages that the allowlist selects, as lychee would see
- * it: `Map<normalised URL, Set<page file relative to the repo, e.g. dist/certs/x/index.html>>`.
- * The fragment is dropped (it is never sent to the server).
+ * Every http(s) link in the built pages that `isChecked` (linkFilter) lets through, as lychee
+ * would see it: `Map<normalised URL, Set<page file relative to the repo, e.g.
+ * dist/certs/x/index.html>>`. The fragment is dropped (it is never sent to the server).
  */
-export function collectDistLinks(
-  distDir,
-  includePatterns,
-  root = dirname(distDir),
-) {
-  const include = includePatterns.map((p) => new RegExp(p));
+export function collectDistLinks(distDir, isChecked, root = dirname(distDir)) {
   const links = new Map();
   for (const path of walkFiles(distDir)) {
     if (!path.toLowerCase().endsWith(".html")) continue;
@@ -2071,7 +2079,7 @@ export function collectDistLinks(
       } catch {
         continue;
       }
-      if (!include.some((re) => re.test(href))) continue;
+      if (!isChecked(href)) continue;
       if (!links.has(href)) links.set(href, new Set());
       links.get(href).add(page);
     }
@@ -2251,17 +2259,19 @@ async function runCheckCommand(cfg, e, listOnly) {
   if (!existsSync(cfg.distDir)) {
     throw new Error(`${cfg.distDir} does not exist: run \`pnpm build\` first`);
   }
-  const patterns = e.INCLUDE_PATTERNS
-    ? JSON.parse(e.INCLUDE_PATTERNS)
-    : readIncludePatterns(readFileSync(cfg.configFile, "utf8"));
-  const links = collectDistLinks(cfg.distDir, patterns, cfg.root);
+  const config = readFileSync(cfg.configFile, "utf8");
+  const isChecked = linkFilter({
+    include: readPatternList(config, "include"),
+    exclude: [...readPatternList(config, "exclude"), ...readLycheeIgnore(cfg)],
+  });
+  const links = collectDistLinks(cfg.distDir, isChecked, cfg.root);
   const hosts = new Map();
   for (const url of links.keys()) {
     const host = new URL(url).host;
     hosts.set(host, (hosts.get(host) ?? 0) + 1);
   }
   console.log(
-    `${links.size} links on ${hosts.size} host${hosts.size === 1 ? "" : "s"} selected by the allowlist:`,
+    `${links.size} links on ${hosts.size} host${hosts.size === 1 ? "" : "s"} to check:`,
   );
   for (const [host, n] of [...hosts].sort((a, b) => b[1] - a[1])) {
     console.log(`  ${String(n).padStart(4)}  ${host}`);
@@ -2279,8 +2289,7 @@ async function runCheckCommand(cfg, e, listOnly) {
     timeoutMs: num(e.CHECK_TIMEOUT_MS, 20_000),
     retries: num(e.CHECK_RETRIES, 2),
     retryWaitMs: num(e.CHECK_RETRY_WAIT_MS, 2000),
-    userAgent:
-      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36 msfthub-link-checker",
+    userAgent: "msfthub-link-check (+https://msfthub.com)",
   });
   mkdirSync(dirname(cfg.lycheeJson), { recursive: true });
   writeFileSync(cfg.lycheeJson, `${JSON.stringify(report, null, 2)}\n`);

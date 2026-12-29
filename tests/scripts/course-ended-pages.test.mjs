@@ -16,10 +16,12 @@ import { fileURLToPath } from "node:url";
 import {
   ISSUE_LABEL,
   ISSUE_TITLE,
+  TITLES_ISSUE_TITLE,
   endedPages,
   main,
   pagesOfCourses,
   reportOf,
+  titlesReportOf,
 } from "../../scripts/course-ended-pages.mjs";
 import { fakeIssues } from "./helpers/issues.mjs";
 
@@ -61,6 +63,10 @@ function world(files, catalog) {
       JSON.stringify(list),
     );
   setCatalog(catalog);
+  writeFileSync(
+    join(root, "data", "learn-catalog.json"),
+    JSON.stringify({ modules: [] }),
+  );
   const { gh, issues, calls } = fakeIssues();
   const run = async (env = {}, deps = {}) => {
     const lines = [];
@@ -179,6 +185,109 @@ test("one issue: created, left alone, rewritten when the list changes, closed wh
     /check_failed=false/,
   );
   assert.ok(!existsSync(join(w.root, "error.md")));
+});
+
+test("new titles are written into the course files, unless it is a dry run or the issues cannot be written", async () => {
+  const w = world({ "SC-300": course(["/a"], ["/b"]) }, [
+    page("/a", "First | new <b> @name"),
+    page("/b", "Stored"),
+  ]);
+  const file = join(w.courses, "SC-300.json");
+  const titles = () =>
+    [...readFileSync(file, "utf8").matchAll(/"title": ?"(\w+[^"]*)"/g)].map(
+      ([, title]) => title,
+    );
+  const before = readFileSync(file, "utf8");
+  const summary = join(w.root, "summary.md");
+  const env = { WRITE_TITLES: "1", GITHUB_STEP_SUMMARY: summary };
+  const updated = () =>
+    /titles_updated=(\w+)\s*$/.exec(
+      readFileSync(join(w.root, "output"), "utf8"),
+    )?.[1];
+
+  for (const off of [{ WRITE_TITLES: "" }, { DRY_RUN: "1" }]) {
+    const { code, out } = await w.run({ ...env, ...off });
+    assert.equal(code, 0);
+    assert.match(out, /1 pages have a new title on Learn/);
+    assert.equal(updated(), "false");
+  }
+  const noIssues = await w.run(env, {
+    gh: () => {
+      throw new Error("gh is down");
+    },
+  });
+  assert.equal(noIssues.code, 1);
+  assert.equal(updated(), "false");
+  assert.equal(readFileSync(file, "utf8"), before);
+
+  const { code, out } = await w.run(env);
+  assert.equal(code, 0, out);
+  assert.match(out, /Took 1 new titles over/);
+  assert.equal(updated(), "true");
+  assert.deepEqual(titles(), [
+    "Domain",
+    "Manage groups",
+    "First | new <b> @name",
+    "Stored",
+  ]);
+  const table = readFileSync(summary, "utf8");
+  assert.match(table, /## New titles on the course pages: 1/);
+  assert.match(table, /\| Stored \| \[First .*\]\(.*\/a\) \| SC-300 \|/);
+  assert.doesNotMatch(table, /<b>|@name/);
+
+  assert.match((await w.run(env)).out, /0 pages have a new title/);
+  assert.equal(updated(), "false");
+  assert.deepEqual(w.issues, []);
+});
+
+test("too many new titles at once are not taken over: a second issue asks a person, and goes when they are done", async () => {
+  const w = world({ "SC-300": course(["/a"], ["/b"]) }, [
+    page("/a", "First | new <b> @name"),
+    page("/b", "Stored"),
+  ]);
+  const before = readFileSync(join(w.courses, "SC-300.json"), "utf8");
+  const env = { MAX_TITLES: "1" };
+  assert.match((await w.run(env)).out, /1 pages have a new title on Learn/);
+  assert.deepEqual(w.issues, []);
+
+  w.setCatalog([page("/a", "First | new <b> @name"), page("/b", "Second new")]);
+  const many = await w.run({ ...env, WRITE_TITLES: "1" });
+  assert.match(many.out, /Issue about titles: created the issue/);
+  assert.equal(readFileSync(join(w.courses, "SC-300.json"), "utf8"), before);
+  assert.match(
+    readFileSync(join(w.root, "output"), "utf8"),
+    /titles_updated=false\s*$/,
+  );
+  assert.deepEqual(
+    w.issues.map((issue) => [issue.title, issue.label]),
+    [[TITLES_ISSUE_TITLE, ISSUE_LABEL]],
+  );
+  const { body } = w.issues[0];
+  assert.match(body, /^Microsoft has given 2 pages on our courses a new title/);
+  assert.match(body, /node scripts\/course-titles\.mjs --write/);
+  assert.match(
+    body,
+    /\| Stored \| \[Second new\]\(https:\/\/learn\.microsoft\.com\/b\) \| SC-300 \|/,
+  );
+  assert.doesNotMatch(body, /<b>|@name|First \| new/);
+
+  w.setCatalog([page("/a", "Stored"), page("/b", "Second new")]);
+  assert.match((await w.run(env)).out, /Issue about titles: closed the issue/);
+  assert.equal(w.issues[0].open, false);
+});
+
+test("an issue about many titles shows the first fifty, so that GitHub takes it", () => {
+  const changes = Array.from({ length: 351 }, (_, n) => ({
+    path: `/azure/${n}`,
+    from: "Old title of a page about something",
+    to: "New title of the same page",
+    codes: ["AZ-104", "AZ-305"],
+  }));
+  const body = titlesReportOf(changes);
+  assert.equal(body.match(/^\| Old title/gm).length, 50);
+  assert.match(body, /The first 50 /);
+  assert.ok(body.length < 60_000);
+  assert.doesNotMatch(titlesReportOf(changes.slice(0, 50)), /The first/);
 });
 
 test("a dry run and a run by hand print the list and touch no issue", async () => {

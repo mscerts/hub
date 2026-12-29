@@ -2012,7 +2012,7 @@
                     "kind": "docs",
                     "path": "/fabric/onelake/shortcuts/create-cross-tenant-onelake-shortcut"
                   },
-                  "title": "Create a cross-tenant OneLake shortcut",
+                  "title": "Create a cross-tenant OneLake shortcut (preview) - Microsoft Fabric",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Learn how to create a delegated OneLake shortcut to data in another Microsoft Fabric tenant",
@@ -3952,7 +3952,7 @@
                     "kind": "docs",
                     "path": "/fabric/real-time-intelligence/event-streams/process-events-with-classifier"
                   },
-                  "title": "Classify Unschematized Events in an Eventstream (Preview) - Microsoft Fabric",
+                  "title": "Classify unschematized events in a schema-aware eventstream (preview) - Microsoft Fabric",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P4",
@@ -5072,6 +5072,22 @@
                 },
                 {
                   "target": {
+                    "kind": "module",
+                    "path": "/training/modules/create-real-time-dashboards-microsoft-fabric"
+                  },
+                  "title": "Create Real-Time Dashboards with Microsoft Fabric",
+                  "class": "supporting",
+                  "relation": "prerequisite",
+                  "source": "P1",
+                  "why": "An alert can be set on a Real-Time Dashboard, which has to exist first.",
+                  "evidence": "Create a real-time dashboard in Microsoft Fabric",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "docs",
                     "path": "/fabric/data-factory/monitor-pipeline-runs"
                   },
@@ -5667,6 +5683,22 @@
                 {
                   "target": {
                     "kind": "module",
+                    "path": "/training/modules/get-started-copilot-fabric-data-warehouse"
+                  },
+                  "title": "Get started with Copilot in Microsoft Fabric for Data Warehouse",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P1",
+                  "why": "Copilot in the warehouse explains and fixes a T-SQL query that fails.",
+                  "evidence": "Generate, refine, explain, and fix T-SQL using chat, inline code completions, and quick actions.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
                     "path": "/training/modules/fabric-transform-data-tsql"
                   },
                   "title": "Transform data using T-SQL in Microsoft Fabric",
@@ -5953,7 +5985,7 @@
                     "kind": "docs",
                     "path": "/fabric/data-factory/workspace-monitoring"
                   },
-                  "title": "Enable Workspace Monitoring (Preview) in Microsoft Fabric - Microsoft Fabric",
+                  "title": "Using Pipelines Workspace Monitoring (Preview) in Microsoft Fabric - Microsoft Fabric",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P4",

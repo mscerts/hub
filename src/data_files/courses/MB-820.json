@@ -689,6 +689,22 @@
                 },
                 {
                   "target": {
+                    "kind": "module",
+                    "path": "/training/modules/use-branch-merge-git"
+                  },
+                  "title": "Use branching and merging with Git for Business Central",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P1",
+                  "why": "Branches keep the next version apart from the code in production.",
+                  "evidence": "Decide on the best branching strategy for their projects",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "docs",
                     "path": "/dynamics365/business-central/dev-itpro/terms/lifecycle-policy-on-premises"
                   },
@@ -843,6 +859,22 @@
                   "decision": {
                     "by": "auto",
                     "at": "2026-12-09"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/application-monetization"
+                  },
+                  "title": "Consider application monetization responsibilities in Business Central",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P1",
+                  "why": "How the app is sold has to be settled before it is submitted.",
+                  "evidence": "Understand application monetization responsibilities",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
                   }
                 }
               ]
@@ -1381,10 +1413,26 @@
                 },
                 {
                   "target": {
+                    "kind": "module",
+                    "path": "/training/modules/use-azure-pipelines"
+                  },
+                  "title": "Use Azure Pipelines for CI/CD with Business Central",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P1",
+                  "why": "Builds and deploys the extension automatically.",
+                  "evidence": "Create and configure build pipelines.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "docs",
                     "path": "/dynamics365/business-central/dev-itpro/developer/devenv-export-data-for-extension"
                   },
-                  "title": "Adding data for Extensions",
+                  "title": "Adding Data for Business Central Extensions - Business Central",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P4",
@@ -1955,6 +2003,22 @@
                   "decision": {
                     "by": "auto",
                     "at": "2026-12-09"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/use-al-controlled-barcode-scanning"
+                  },
+                  "title": "Use AL-controlled barcode scanning in Dynamics 365 Business Central",
+                  "class": "supporting",
+                  "relation": "deeper",
+                  "source": "P1",
+                  "why": "A page for the mobile app can fill a field by scanning a barcode.",
+                  "evidence": "How to add a barcode scanning UI button on a field",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
                   }
                 },
                 {
@@ -2691,7 +2755,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/business-central/dev-itpro/developer/devenv-get-report-parameters-with-virtual-tables"
                   },
-                  "title": "Get Report Parameters using Virtual Tables",
+                  "title": "Report Parameters Using Virtual Tables in AL - Business Central",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P4",
@@ -3296,7 +3360,7 @@
                 "kind": "docs",
                 "path": "/dynamics365/business-central/dev-itpro/developer/devenv-query-overview"
               },
-              "title": "Query Overview",
+              "title": "Query Objects in Business Central - Business Central",
               "class": "foundation",
               "source": "P4",
               "why": "The overview of the query object explains what a query is, the core concept of the group.",
@@ -3410,7 +3474,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/business-central/dev-itpro/developer/devenv-query-links-joins"
                   },
-                  "title": "Data Item Links",
+                  "title": "Query Data Item Links and Joins in Business Central - Business Central",
                   "class": "core",
                   "source": "P4",
                   "evidence": "retrieve records from one or more tables and combine the records into rows in a single dataset",
@@ -4175,6 +4239,22 @@
                     "by": "auto",
                     "at": "2026-12-09"
                   }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/work-with-xmlports"
+                  },
+                  "title": "Work with XMLports in Dynamics 365 Business Central",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P1",
+                  "why": "XMLports import and export data as XML and text files.",
+                  "evidence": "define and use XMLports in AL",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
                 }
               ]
             },
@@ -4426,6 +4506,22 @@
                   "decision": {
                     "by": "auto",
                     "at": "2026-12-09"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/send-notifications"
+                  },
+                  "title": "Send notifications in Dynamics 365 Business Central",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P1",
+                  "why": "A notification tells users about a problem without stopping their work.",
+                  "evidence": "Identify the differences between modal and non-modal messages.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
                   }
                 },
                 {
@@ -4994,6 +5090,22 @@
                 },
                 {
                   "target": {
+                    "kind": "module",
+                    "path": "/training/modules/application-performance-monitor"
+                  },
+                  "title": "Learn about application performance and monitoring in Business Central",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P1",
+                  "why": "Uses the telemetry in Application Insights to find slow code.",
+                  "evidence": "Get essential application insights",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "docs",
                     "path": "/dynamics365/business-central/dev-itpro/webservices/web-service-telemetry"
                   },
@@ -5349,6 +5461,22 @@
                     "by": "auto",
                     "at": "2026-12-09"
                   }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/use-azure-functions"
+                  },
+                  "title": "Use Azure Functions with Dynamics 365 Business Central",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P1",
+                  "why": "An Azure function is called from AL with the same HTTP classes.",
+                  "evidence": "Use an Azure function in Business Central.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
                 }
               ]
             },
@@ -5455,6 +5583,22 @@
                   "decision": {
                     "by": "auto",
                     "at": "2026-12-09"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/create-custom-connector-power-platform"
+                  },
+                  "title": "Create a custom connector to extend Microsoft Power Platform functionalities with Business Central",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P1",
+                  "why": "A custom connector makes your own API available in Power Apps and Power Automate.",
+                  "evidence": "Create custom connectors for Business Central.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
                   }
                 },
                 {

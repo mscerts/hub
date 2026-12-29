@@ -81,7 +81,7 @@ The validator refuses a course whose audience differs from the guide's (`the aud
 ## Not covered
 
 - Prose-only audience profiles have no concepts.
-- No check that an external address still answers; the Link Checker's allowlist is not extended to these.
+- No check of its own that an external address still answers: the Link Checker opens the ones that a course page shows.
 - The options are not judged and not ranked beyond the order above; asking a judge would mean the AI decides.
 
 ## Tests

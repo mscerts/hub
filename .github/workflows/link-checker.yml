@@ -7,10 +7,9 @@ name: Link Checker
 #             comes from), and the daily run. Checks the links between the pages of the built
 #             site (dist/) with lychee. A broken internal link fails the job on every event
 #             (it used to be ignored on the schedule, which hid broken sidebar links for weeks).
-#   external  the daily run and manual runs only. Checks the external resource links
-#             (GitHub, lab sites, YouTube, training providers, ...) of the host allowlist in
-#             lychee-external.toml and opens ONE deduplicated issue for links that failed on
-#             two runs in a row (scripts/link-failures.mjs, tracker
+#   external  the daily run and manual runs only. Checks every link to another website, except
+#             the few that lychee-external.toml and .lycheeignore leave out with a reason, and
+#             opens ONE deduplicated issue for links that failed on two runs in a row (scripts/link-failures.mjs, tracker
 #             src/data_files/link-failures.json). learn.microsoft.com is not checked here:
 #             the Learn URL Check owns it.
 #
@@ -132,11 +131,11 @@ jobs:
       # No cache: the runs are a day apart (the internal job's --max-cache-age 1d would
       # discard it anyway) and a cached "ok" must never hide a link that died since.
       # lychee exits with 2 when a link fails, which is normal here: fail is off and the
-      # next step judges the report. lychee-external.toml holds the allowlist and the rate
-      # limits; the options below are the same as in the documented local command.
+      # next step judges the report. lychee-external.toml says which links to leave out and holds
+      # the rate limits; the options below are the same as in the documented local command.
       # lychee writes its report only when it has finished, so the step must end inside its
       # 25 minutes: the toml gives a silent link one timeout (15 s) and zero retries, which keeps
-      # even the biggest host (about 340 links on 4 lanes, all silent) at about 21 minutes.
+      # even the slowest host (GitHub, about 160 links on 2 lanes, all silent) at about 21 minutes.
       # token: by default the action hands the job token to lychee, a program it downloads on every
       # run, and this job may push to main. lychee only uses it against GitHub's rate limit for
       # anonymous requests, and a 429 is a warning here, never a dead link: so it gets none.

@@ -4552,7 +4552,188 @@
       "at": "2026-12-27",
       "pinned": true,
       "title": "Upgrading Extensions in Business Central - Business Central"
+    },
+    {
+      "task": "design-business-central-solutions/analyze-business-central-apps/validate-an-app-for-microsoft-marketplace-submission",
+      "target": "/training/modules/application-monetization",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Understand application monetization responsibilities",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "test-and-monitor-al-code/manage-and-analyze-telemetry/monitor-and-analyze-telemetry",
+      "target": "/training/modules/application-performance-monitor",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Get essential application insights",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "develop-user-experiences-and-logic-by-using-al/extend-business-central-by-using-al/manage-errors",
+      "target": "/training/modules/send-notifications",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Identify the differences between modal and non-modal messages.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "integrate-business-central-with-other-applications/access-external-rest-services/apply-http-classes-and-their-functions",
+      "target": "/training/modules/use-azure-functions",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Use an Azure function in Business Central.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "install-develop-and-deploy-for-business-central/create-debug-and-deploy-an-extension/deploy-an-extension",
+      "target": "/training/modules/use-azure-pipelines",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Create and configure build pipelines.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-business-central-solutions/assess-the-business-central-architecture/plan-the-update-lifecycle-for-customizations-of-business-cen",
+      "target": "/training/modules/use-branch-merge-git",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Decide on the best branching strategy for their projects",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "develop-user-experiences-and-logic-by-using-al/extend-business-central-by-using-al/manage-files",
+      "target": "/training/modules/work-with-xmlports",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "define and use XMLports in AL",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "integrate-business-central-with-other-applications/implement-apis-by-using-al/develop-apis",
+      "target": "/training/modules/create-custom-connector-power-platform",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Create custom connectors for Business Central.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "develop-objects-by-using-al/build-and-extend-tables-and-pages/build-and-extend-page-objects",
+      "target": "/training/modules/use-al-controlled-barcode-scanning",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "deeper",
+      "reason": "How to add a barcode scanning UI button on a field",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
-  "excludedFamilies": []
+  "excludedFamilies": [],
+  "leftOut": [
+    {
+      "target": "/training/modules/analyze-list-data",
+      "reason": "Data analysis mode is used in the client: no skill of the study guide.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/business-central-teams-integration",
+      "reason": "The study guide has no skill on Microsoft Teams.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/create-canvas-app",
+      "reason": "The study guide has no skill on Power Apps.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/create-new-companies-dynamics-365-business-central",
+      "reason": "A set-up task of consultants (MB-800): no skill of the study guide.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/create-workflows",
+      "reason": "Approval workflows are no skill of the study guide, and Learn opens a Copilot Studio module at this address.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/email-integration-dynamics-365-business-central",
+      "reason": "The study guide has no skill on Outlook or email.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/introduction-dataverse-integrate",
+      "reason": "The study guide has no skill on Dataverse.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/introduction-power-platform-business-central",
+      "reason": "The study guide has no skill on Power Platform.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/migrate-data-dynamics-365-business-central",
+      "reason": "A set-up task of consultants (MB-800): no skill of the study guide.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/set-up-email",
+      "reason": "The study guide has no skill on Outlook or email.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/trial-dynamics-365-business-central",
+      "reason": "How to start a free trial: no skill of the study guide.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/use-approval-workflows",
+      "reason": "Approval workflows are no skill of the study guide.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/use-model-driven-apps-common-data-service",
+      "reason": "The study guide has no skill on Power Apps or Dataverse.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/use-power-automate",
+      "reason": "The study guide has no skill on Power Automate.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/users-security-dynamics-365-business-central",
+      "reason": "Managing users in the client is a task of consultants (MB-800); the skills on permission sets have modules of their own.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/work-azure-boards",
+      "reason": "Planning work in Azure Boards is no skill of the study guide.",
+      "at": "2026-12-29"
+    }
+  ]
 }

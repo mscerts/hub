@@ -715,7 +715,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-04",
-      "title": "Classify Unschematized Events in an Eventstream (Preview) - Microsoft Fabric"
+      "title": "Classify unschematized events in a schema-aware eventstream (preview) - Microsoft Fabric"
     },
     {
       "task": "ingest-and-transform-data/ingest-and-transform-streaming-data/process-data-by-using-eventstream",
@@ -1606,6 +1606,28 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Validate and Clean Up Data in the Warehouse"
+    },
+    {
+      "task": "monitor-and-optimize-an-analytics-solution/monitor-fabric-items/configure-alerts",
+      "target": "/training/modules/create-real-time-dashboards-microsoft-fabric",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "Create a real-time dashboard in Microsoft Fabric",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-t-sql-errors",
+      "target": "/training/modules/get-started-copilot-fabric-data-warehouse",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Generate, refine, explain, and fix T-SQL using chat, inline code completions, and quick actions.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
   "excludedFamilies": []

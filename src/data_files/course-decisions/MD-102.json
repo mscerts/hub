@@ -1422,6 +1422,28 @@
       "at": "2026-12-27",
       "pinned": true,
       "title": "Use MemberOf Next and Transitive Reports To in dynamic membership groups (preview) - Microsoft Entra ID"
+    },
+    {
+      "task": "manage-and-maintain-devices/deploy-and-upgrade-windows-clients-by-using-cloud-based-tool/provision-and-configure-windows-365-cloud-pcs-by-using-intun",
+      "target": "/training/modules/explore-azure-virtual-desktop",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "Compare Azure Virtual Desktop with Windows 365 to match each option to the right scenario",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/enroll-devices-to-microsoft-intune/configure-enrollment-settings-in-microsoft-intune",
+      "target": "/training/modules/integrate-azure-virtual-desktop-intune",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "deeper",
+      "reason": "Enroll Azure Virtual Desktop session hosts in Microsoft Intune",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
   "excludedFamilies": []

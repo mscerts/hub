@@ -25,6 +25,7 @@ import {
   docsFamily,
   emptyRegistry,
   examOfLabPage,
+  examsByHubCourse,
   examsByModule,
   familiesFromContent,
   familiesFromModuleLinks,
@@ -672,6 +673,105 @@ test("a first sync maps the pages of an official course and of a lab page, and l
   assert.equal(again.changes.added.length, 0);
 });
 
+/** A course file of the hub with one skill; `picks` are [kind, path, class]. */
+const hubCourse = (code, picks) => ({
+  code,
+  domains: [
+    {
+      groups: [
+        {
+          tasks: [
+            {
+              picks: picks.map(([kind, path, rank = "core"]) => ({
+                target: { kind, path },
+                class: rank,
+              })),
+            },
+          ],
+        },
+      ],
+    },
+  ],
+});
+
+test("the exercises of a module that our own course puts forward belong to its exam", () => {
+  const hubCourseExams = examsByHubCourse([
+    hubCourse("SC-300", [
+      ["module", "/training/modules/admin-basics"],
+      ["module", "/training/modules/guests-demo"],
+      ["module", "/training/modules/guided-project-build-api", "supporting"],
+      ["docs", "/azure/virtual-network/tutorial-filter"],
+    ]),
+    hubCourse("AZ-104", [["module", "/training/modules/admin-basics"]]),
+  ]);
+  assert.deepEqual(
+    [...hubCourseExams].map(([path, exams]) => [path, [...exams]]),
+    [
+      ["/training/modules/admin-basics", ["SC-300", "AZ-104"]],
+      ["/training/modules/guests-demo", ["SC-300"]],
+    ],
+    "an extra module and a docs page tie nothing",
+  );
+  const key = "/training/modules/admin-basics/exercise-create-vm";
+  const { registry } = syncRegistry({
+    previous: {
+      ...emptyRegistry(),
+      entries: [
+        entry("/training/modules/admin-basics/exercise-monitor-vm", {
+          skip: ["SC-300"],
+        }),
+      ],
+    },
+    universe: universeOf(),
+    courseExams: examsByModule(
+      ["AZ-104"],
+      scopeFor({ "AZ-104": ["/training/modules/admin-basics"] }),
+    ),
+    hubCourseExams,
+    // a unit that is only here because its page links a demo: the course uses the module for its text
+    demoUnits: new Map([
+      [
+        "/training/modules/guests-demo/introduction",
+        {
+          hosts: ["cloudguides"],
+          path: "/training/modules/guests-demo/1-introduction",
+          title: "Introduction",
+          module: "/training/modules/guests-demo",
+        },
+      ],
+    ]),
+    today: "2026-12-29",
+  });
+  const examsOf = (k) => registry.entries.find((e) => e.key === k).exams;
+  assert.deepEqual(
+    examsOf(key),
+    { "AZ-104": "course", "SC-300": "hub-course" },
+    "Microsoft's own course is named first",
+  );
+  assert.deepEqual(
+    examsOf("/training/modules/admin-basics/exercise-monitor-vm"),
+    { "AZ-104": "course" },
+    "skip keeps SC-300 out",
+  );
+  assert.deepEqual(examsOf("/training/modules/guests-demo/demo-guest-users"), {
+    "SC-300": "hub-course",
+  });
+  assert.deepEqual(examsOf("/training/modules/guests-demo/introduction"), {});
+  parseRegistry(serializeRegistry(registry));
+  const { missing } = checkLabPages({
+    registry,
+    pageExams: new Map([
+      ["SC-300", cardIndex(["/training/modules/guests-demo"])],
+    ]),
+    hasLabPage: (exam) => exam === "SC-300",
+  });
+  assert.deepEqual(
+    missing.map((m) => [m.exam, m.key]),
+    [["SC-300", key]],
+    "the lab page is told what it lacks",
+  );
+});
+
 test("decisions stay: skip, no-exam, excluded and the exams a person set are never undone", () => {
   const universe = universeOf();
   const courseExams = examsByModule(
@@ -1129,6 +1229,7 @@ async function world({
   labCards = [],
   catalog = CATALOG,
   coursesCount = 1,
+  hubCourses = {},
 } = {}) {
   const base = await mkdtemp(join(tmpdir(), "lab-registry-test-"));
   tempDirs.push(base);
@@ -1204,12 +1305,15 @@ async function world({
     `---\ntitle: AZ-104 Labs\n---\n${labCards.map((href) => `<LinkCard title="x" href="${href}" />`).join("\n")}\n`,
   );
   put("skills.json", JSON.stringify(SKILLS));
+  for (const [file, text] of Object.entries(hubCourses))
+    put(`hub-courses/${file}`, text);
   const registryFile = join(base, "lab-registry.json");
   if (registry) writeFileSync(registryFile, registry);
   const env = {
     LEARNSYNC_DIR: learnsync,
     COURSES_FILE: join(base, "courses.json"),
     DOCS_DIR: join(base, "docs"),
+    HUB_COURSES_DIR: join(base, "hub-courses"),
     APPLIED_SKILLS_FILE: join(base, "skills.json"),
     REGISTRY_FILE: registryFile,
     REPORT_FILE: join(base, "report.md"),
@@ -1614,6 +1718,50 @@ test("failsafe: tutorials that vanish at once from docs data that was read stop 
   });
   assert.equal(result.extractionFailed, false);
   assert.ok(!/tutorial-59/.test(w.read("lab-registry.json")));
+});
+
+test("a run reads our course files of the exams with a lab page, never a version that is not in force", async () => {
+  const course = (code, path) =>
+    JSON.stringify(hubCourse(code, [["module", path]]));
+  const project = "/training/modules/guided-project-build-api";
+  const guests = "/training/modules/guests-demo";
+  const w = await world({
+    hubCourses: {
+      "AZ-104.json": course("AZ-104", guests),
+      "AZ-104.next.json": course("AZ-104", project),
+      "AZ-900.json": course("AZ-900", project),
+    },
+  });
+  const github = memoryGh();
+  const result = await run(loadConfig({ ...w.env, MAX_PAGE_READS: "0" }), {
+    fetchImpl: fakeLearn().impl,
+    gh: github.gh,
+  });
+  assert.equal(result.extractionFailed, false);
+  const byKey = new Map(
+    parseRegistry(w.read("lab-registry.json")).entries.map((e) => [e.key, e]),
+  );
+  assert.deepEqual(byKey.get(`${guests}/demo-guest-users`).exams, {
+    "AZ-104": "hub-course",
+  });
+  assert.deepEqual(
+    byKey.get(project).exams,
+    {},
+    "AZ-900 has no lab page, and the upcoming AZ-104 course does not count yet",
+  );
+  assert.match(w.read("report.md"), /\| AZ-104 \| Demo - manage guest users /);
+
+  const broken = await world({ hubCourses: { "AZ-104.json": "{" } });
+  const failed = await run(loadConfig(broken.env), {
+    fetchImpl: fakeLearn().impl,
+    gh: memoryGh().gh,
+  });
+  assert.equal(failed.extractionFailed, true);
+  assert.match(
+    broken.read("error.md"),
+    /course file AZ-104\.json cannot be read/,
+  );
+  assert.equal(existsSync(broken.registryFile), false);
 });
 
 test("a unit page that cannot be read is no evidence: the module stays unscanned and nothing is invented", async () => {

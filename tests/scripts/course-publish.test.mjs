@@ -13,6 +13,8 @@ import test, { after } from "node:test";
 import { courseCard } from "../../scripts/course-cards.mjs";
 import { main as publishMain } from "../../scripts/course-publish.mjs";
 import { auditBuiltCourse } from "../../scripts/lib/course-build.mjs";
+import { emptyDecisions } from "../../scripts/lib/course-gates.mjs";
+import { fingerprintOfSnapshot } from "../../scripts/lib/course-scope.mjs";
 import {
   REQUIRED_CACHE_FILES,
   checkLearnsyncCaches,
@@ -263,6 +265,43 @@ test("course-publish: refuses a new build with skills that have no page until a 
     0,
     io.err.join("\n"),
   );
+});
+
+test("course-publish: refuses a new build that lacks a module of Microsoft's own course without a reason", async () => {
+  const root = makeWorld();
+  const { course } = exampleCourse();
+  const module = "/training/modules/github-billing";
+  course.inputs.scope.modules.push([module, "sig-billing", "sig-links"]);
+  course.inputs.scopeFingerprint = fingerprintOfSnapshot(course.inputs.scope);
+  const built = join(root, "GH-900.json");
+  writeFileSync(built, JSON.stringify(course));
+  const publish = async () => {
+    const io = capture();
+    const code = await publishMain(
+      ["GH-900", "--from", built, "--offline", "--allow-empty"],
+      { root, env: {}, verdictsFor: verdicts(), ...io },
+    );
+    return { code, err: io.err.join("\n") };
+  };
+  const published = join(root, "src", "data_files", "courses", "GH-900.json");
+  const first = await publish();
+  assert.equal(first.code, 1);
+  assert.match(first.err, /1 module\(s\) of Microsoft's own course/);
+  assert.ok(first.err.includes(module));
+  assert.ok(!existsSync(published));
+
+  const lists = join(root, "src", "data_files", "course-decisions");
+  mkdirSync(lists, { recursive: true });
+  writeFileSync(
+    join(lists, "GH-900.json"),
+    JSON.stringify({
+      ...emptyDecisions("GH-900"),
+      leftOut: [{ target: module, reason: "No skill.", at: "2026-12-29" }],
+    }),
+  );
+  const second = await publish();
+  assert.equal(second.code, 0, second.err);
+  assert.ok(existsSync(published));
 });
 
 test("course-publish: a build without a run folder is checked against the files in the temp folder", async () => {

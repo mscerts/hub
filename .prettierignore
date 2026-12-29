@@ -4,3 +4,6 @@ node_modules/
 pnpm-lock.yaml
 src/data_files/measureup-products.json
 mcp-worker/content-bundle.json
+# Content pages keep the layout they were written in: Prettier rewrites most of a page and
+# breaks its commented-out tabs ({/* becomes {/\*, and the build fails)
+src/content/**/*.mdx

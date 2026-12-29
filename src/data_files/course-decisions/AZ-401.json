@@ -3503,6 +3503,17 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Pipeline runs - Azure Pipelines"
+    },
+    {
+      "task": "design-and-implement-build-and-release-pipelines/design-and-implement-deployments/implement-deployment-by-using-containers-binaries-scripts-an",
+      "target": "/training/modules/create-azure-resources-by-using-azure-cli",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "create Bash automation scripts",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
   "excludedFamilies": []

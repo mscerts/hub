@@ -110,7 +110,7 @@ They are picks of `target.kind` `github` and the source `P6`:
 
 - `target.path` is `/en/...` for a docs.github.com page or `/well-architected/...` for a learn.github.com page, lower case, with no host, query, fragment or trailing slash (the `github` entry of `OTHER_SITES` in `scripts/lib/course-format.mjs`). The address on the page is the page's own: no `WT.mc_id` parameter. The card shows in the task's Documentation tab, after the Learn pages.
 - The title is the page's heading plus ` - GitHub Docs` (` - GitHub Well-Architected`); `evidence` is a sentence of the page itself (its description). A page is shown once in a course, as for any pick.
-- Only a GH-* course may have one (`validateCourse`). Learn's validator knows nothing of these pages: `isCurrent` and the catalog title are not asked, so **a dead docs.github.com link is found by the [Link Checker](monitors/link-checker.md), not here**. The learn.github.com pages (3 on 2026-12-24) are too few for a host of their own there: open them by hand when you rebuild a GH course, as you do for a changed page.
+- Only a GH-* course may have one (`validateCourse`). Learn's validator knows nothing of these pages: `isCurrent` and the catalog title are not asked, so **a dead docs.github.com link is found by the [Link Checker](monitors/link-checker.md), not here**. The learn.github.com pages are opened there too.
 - The [search](course-search.md) and the [model proposals](course-proposals.md) offer GitHub Docs pages for every task of a GH-* course, and the judge decides like for a Learn page. Most of today's were placed by hand (`scripts/course-add.mjs`): from the pathway of the product (Actions for GH-200, Copilot for GH-300 and GH-600, Advanced Security for GH-500, the platform and enterprise pathways for GH-100), and from GitHub Docs for a task without a page. Each pick has a pinned `accept` in `src/data_files/course-decisions/<CODE>.json` (`kindOfPath` knows `/en/` and `/well-architected/`), so a rebuild keeps it. The learning pathways' Microsoft Learn courses and GitHub Skills are not picks: the first are in the catalog already, the second belong on the lab pages (AGENTS.md > Lab Pages).
 - **Left out on purpose:** the product guides (`learn.github.com/product-guides`, rollout playbooks for administrators, no exam topic), the Code Quality pages (not in GH-500's study guide), the YouTube series and third-party providers on GitHub Learn.
 
@@ -121,9 +121,9 @@ An exam about PostgreSQL measures SQL, PL/pgSQL, data types, indexes and query p
 - `target.path` is `/docs/current/<page>.html`, lower case, with no host, query or fragment. Always the `current` manual and never the manual of one version, so a link moves along with PostgreSQL. The address on the page is the page's own: no `WT.mc_id` parameter. The card shows in the task's Documentation tab, by its class like the Learn pages.
 - The title is the page's heading plus ` - PostgreSQL documentation`; `evidence` is a sentence of the page itself. A page is shown once in a course, as for any pick.
 - Placed by hand: each pick has an `accept` in `src/data_files/course-decisions/<CODE>.json` (`kindOfPath` knows `/docs/current/`), so a rebuild keeps it.
-- Learn's validator knows nothing of these pages, as for GitHub's. The Link Checker opens them every week (`www.postgresql.org` is on its list).
+- Learn's validator knows nothing of these pages, as for GitHub's. The Link Checker opens them every day, like every link to another website.
 
-The sites a course may link besides Microsoft Learn, the shape of their addresses and the exams that may use them are `OTHER_SITES` in `scripts/lib/course-format.mjs`. Another site is an entry there, a line in the include list of `lychee-external.toml` and a section here.
+The sites a course may link besides Microsoft Learn, the shape of their addresses and the exams that may use them are `OTHER_SITES` in `scripts/lib/course-format.mjs`. Another site is an entry there and a section here; the Link Checker opens its links from the first day on.
 
 ## A course that follows a blueprint survey
 
@@ -244,9 +244,25 @@ What `validate` checks (`validateCourse`):
 2. **The tree is the study guide's tree**, domain by domain, group by group, task by task, with the same task `key`s in the same order. A changed guide shows up here (and as a warning when `inputs.guideHash` is no longer the guide's hash).
 3. Every pick: a canonical path of the right shape for its kind, a title, a class and a source from the lists above, `relation`/`why`/`evidence` where required, a `decision` of `{ by, at }`, and the approval policy.
 4. **No target twice in the course** (a page is shown once, under one task), **no classic or ended page**, **no hands-on page** (it belongs on the lab page, see above; the check reads the pick's title and address), and nothing from `rejected` back under the task it was rejected for.
-5. **Every target is a current Learn page** (the CLI asks learnsync's validator; `--live` also asks learn.microsoft.com about what the caches cannot settle, and a page of a documentation set learnsync does not cache, such as .NET, EF Core or Semantic Kernel, is only accepted with it). A moved page is an error, with where it went. A title that is not the catalog title is a warning.
+5. **Every target is a current Learn page** (the CLI asks learnsync's validator; `--live` also asks learn.microsoft.com about what the caches cannot settle, and a page of a documentation set learnsync does not cache, such as .NET, EF Core or Semantic Kernel, is only accepted with it). A moved page is an error, with where it went. Titles that Learn has changed are one warning (next section).
 
 `render` refuses a file that fails the checks that need no network, so a page is never generated from a broken file. The rendered page has exactly the guide's tree (`course-source.mjs --check <page>` confirms it).
+
+## Titles
+
+A card has the title that learnsync's catalogs gave the page when the course was built. Microsoft gives pages new titles all the time, and renames its products: on 2026-12-29, seven weeks after most courses were built, 351 of their 12,800 pages had another title on Learn, and nine modules said GitHub Copilot where Microsoft now says Microsoft Copilot.
+
+```bash
+node scripts/course-titles.mjs                          # prints the titles that changed (LEARNSYNC_DIR as below)
+node scripts/course-titles.mjs AZ-104 --write           # takes them over, for one exam or (without a code) for all
+```
+
+- `--write` changes the title in the course files (the upcoming and the previous course too) and in the decision lists, because a rebuild takes a documentation page's title from there, and then renders the pages. The pages themselves, their order and every decision stay.
+- **What counts as a new title** (`titleReader` in `scripts/lib/course-titles.mjs`): other words. Case, punctuation and spaces do not count, and neither does the name of the product at the end of a documentation page's title (" - Azure Storage", " - Finance | Dynamics 365"), which the catalogs have for some pages and not for others. The words at the end count as a product when at least five pages of the documentation set end with them. A tool or a kind of page ("Azure CLI", "portal", "overview") is no product, however many titles end with it: it tells two pages apart.
+- The new title is the catalog's, with the product: many of Learn's titles say nothing without it ("Overview - Microsoft Copilot Studio"). Only what the page itself does not show is taken off: a note for Microsoft's writers behind the title, and "| Microsoft Docs", the old name of the site.
+- **A title that marks the page as ended, or as an exercise, is not taken over**, because a course cannot have such a page. The command names it; replace the page ([course-ended-pages.md](monitors/course-ended-pages.md), "Working the list").
+- A page whose title changed completely can be about something else now. On 2026-12-29 the 54 pages whose title had changed most were read against their skills. All of them still fitted, except two: the classic version of DSPM for AI (SC-100, SC-401), and a page on MS-721 that had been about compliance recording and is now about every kind of recording.
+- The weekly [Course Ended Pages](monitors/course-ended-pages.md) check does all this by itself and pushes the new titles to `main`; it asks a person only when more than 100 change at once. `validate` says how many titles of a course are old.
 
 ## The rebuild check
 
@@ -276,6 +292,7 @@ node scripts/course-file.mjs validate AZ-104 --live
 node scripts/course-file.mjs render AZ-104 --out src/content/docs/courses/az-104.mdx
 node scripts/course-source.mjs AZ-104 --check src/content/docs/courses/az-104.mdx
 node scripts/course-status.mjs AZ-104                   # is the course still right? (--all, --urls, --json)
+node scripts/course-titles.mjs                          # which titles has Learn changed? (--write)
 node scripts/course-versions-backfill.mjs               # names the guide version of every course (--write)
 node scripts/course-next.mjs build AZ-104               # the upcoming course, carried forward (course-next.md)
 node scripts/course-promote.mjs AZ-104                  # on the day: the upcoming course takes over (--write)
@@ -287,7 +304,7 @@ Exit codes: 0 done, 1 the course file has errors, 2 an input problem (no such fi
 
 ## Tests
 
-`tests/scripts/course-format.test.mjs`, `course-render.test.mjs`, `course-file.test.mjs` and `course-status.test.mjs`, offline. They use a small synthetic course built on the real GH-900 guide's tree (`tests/scripts/helpers/example-course.mjs`); the picks in it are made up and say nothing about what GH-900 learners should read.
+`tests/scripts/course-format.test.mjs`, `course-render.test.mjs`, `course-file.test.mjs`, `course-titles.test.mjs` and `course-status.test.mjs`, offline. They use a small synthetic course built on the real GH-900 guide's tree (`tests/scripts/helpers/example-course.mjs`); the picks in it are made up and say nothing about what GH-900 learners should read.
 
 ## Not covered here
 

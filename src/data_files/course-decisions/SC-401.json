@@ -119,7 +119,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-04",
-      "title": "Get started with the data loss prevention on-premises repositories"
+      "title": "Get started with data loss prevention for on-premises repositories"
     },
     {
       "task": "implement-data-loss-prevention-and-retention/create-and-configure-data-loss-prevention-policies/create-and-manage-data-loss-prevention-policies",
@@ -1050,6 +1050,71 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Get started with Insider Risk Management forensic evidence"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/@foundations",
+      "target": "/purview/dspm-for-ai",
+      "decision": "reject",
+      "reason": "Microsoft calls this version classic and has replaced it with the new Data Security Posture Management, whose pages are on the tasks.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/implement-pre-requisites-for-data-security-posture-managemen",
+      "target": "/purview/data-security-posture-management-considerations",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use this section to identify prerequisites that aren't included in setup tasks.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Considerations for deploying Microsoft Purview Data Security Posture Management"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/implement-pre-requisites-for-data-security-posture-managemen",
+      "target": "/purview/data-security-posture-management-learn-about",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "This solution provides unified visibility and control for both traditional applications and AI apps and agents, supporting data governance across Microsoft 365, Azure, and Fabric.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Learn about Microsoft Purview Data Security Posture Management (DSPM)"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/implement-pre-requisites-for-data-security-posture-managemen",
+      "target": "/purview/data-security-posture-management-setup",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Some of these setup tasks include creating preconfigured policies with just one click so you can more quickly gain insights and protect your data.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Setup tasks for Microsoft Purview Data Security Posture Management"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/manage-roles-and-permissions-for-dspm-for-ai",
+      "target": "/purview/data-security-posture-management-permissions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Roles and role groups that can view, create, and edit in Data Security Posture Management:",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Permissions for Microsoft Purview Data Security Posture Management"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/monitor-activities-in-dspm-for-ai",
+      "target": "/purview/dspm-task-mapping",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "To help you navigate the new Data Security Posture Management for the tasks you used to do in previous versions, use the following tables.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Map tasks that you used to do in Microsoft Purview Data Security Posture Management (DSPM) for AI, or in Microsoft Purview Data Security Posture Management (DSPM), to the new version of DSPM"
     }
   ],
   "excludedFamilies": []

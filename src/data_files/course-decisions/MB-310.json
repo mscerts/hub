@@ -1261,7 +1261,25 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Copy customers by using shared number sequences"
+    },
+    {
+      "task": "implement-financial-management/design-and-configure-the-chart-of-accounts-and-financial-dim/configure-main-account-categories-ledger-account-aliases-and",
+      "target": "/training/modules/work-analytics-reporting-finance-operations",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "operate",
+      "reason": "Different types of reports and inquiries in finance and operations apps",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
-  "excludedFamilies": []
+  "excludedFamilies": [],
+  "leftOut": [
+    {
+      "target": "/training/modules/implement-cost-management",
+      "reason": "Inventory costing is no skill of the study guide.",
+      "at": "2026-12-29"
+    }
+  ]
 }

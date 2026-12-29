@@ -33,6 +33,7 @@ on:
   workflow_run:
     workflows:
       - Archive Retired Exams
+      - Course Ended Pages
       - Data Days Watch
       - MeasureUp Monitor
       - New Exam Monitor

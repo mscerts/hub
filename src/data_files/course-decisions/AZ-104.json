@@ -1504,7 +1504,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-15",
-      "title": "Scalability and performance targets for standard storage accounts"
+      "title": "Scalability and performance targets for Azure Blob storage accounts - Azure Storage"
     },
     {
       "task": "implement-and-manage-storage/configure-and-manage-storage-accounts/create-and-configure-storage-accounts",
@@ -1873,7 +1873,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-15",
-      "title": "Configure Customer-Managed Keys for Azure Files"
+      "title": "Configure encryption at rest with customer-managed keys - Azure Files"
     },
     {
       "task": "implement-and-manage-storage/configure-azure-files-and-azure-blob-storage/create-and-configure-a-file-share-in-azure-files",
@@ -3452,7 +3452,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-15",
-      "title": "Collect platform logs using data collection rules (Preview)"
+      "title": "Platform Logs Export Using Data Collection Rules (Preview) - Azure Monitor"
     },
     {
       "task": "monitor-and-maintain-azure-resources/monitor-resources-in-azure/configure-log-settings-in-azure-monitor",
@@ -4338,6 +4338,28 @@
       "by": "maintainer",
       "at": "2026-12-27",
       "title": "What is Resiliency?"
+    },
+    {
+      "task": "implement-and-manage-virtual-networking/configure-name-resolution-and-load-balancing/configure-an-internal-or-public-load-balancer",
+      "target": "/training/modules/intro-to-azure-application-gateway",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Determine whether Application Gateway meets the needs of your organization.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "deploy-and-manage-azure-compute-resources/automate-deployment-of-resources-by-using-azure-resource-man/deploy-resources-by-using-an-azure-resource-manager-template",
+      "target": "/training/modules/intro-to-azure-cloud-shell",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "Recognize how to use Azure Cloud Shell and persist files for multiple sessions.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
   "excludedFamilies": []

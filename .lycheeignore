@@ -1,19 +1,23 @@
-# Known flaky / rate-limited domains
-measureup\.com
-discord\.gg
-discord\.com
-linkedin\.com
-x\.com
-threads\.net
-reddit\.com
-news\.ycombinator\.com
-chatgpt\.com
-claude\.ai
-# The scheduled external check (lychee-external.toml) only checks hosts that are
-# allowlisted there, so these lines are a second safety net for the share buttons.
+# Links that the scheduled external check does not open, one regular expression per line; the other
+# exclusions, with their reasons, are in lychee-external.toml. The redirect check of
+# scripts/link-failures.mjs skips these too.
+
+# Discounts of the exam pages: the MeasureUp Monitor reads the shop itself
+^https?://([\w-]+\.)*measureup\.com(/|$)
+
+# Share buttons, and networks that answer every automated visit the same way
+^https?://([\w-]+\.)*discord\.(gg|com)(/|$)
+^https?://([\w-]+\.)*linkedin\.com(/|$)
+^https?://([\w-]+\.)*x\.com(/|$)
+^https?://([\w-]+\.)*threads\.net(/|$)
+^https?://([\w-]+\.)*reddit\.com(/|$)
+^https?://news\.ycombinator\.com(/|$)
+^https?://([\w-]+\.)*chatgpt\.com(/|$)
+^https?://([\w-]+\.)*claude\.ai(/|$)
+
 # Links that are meant to open a sign-in page: the free trials on /certs/prepare/labs/. The redirect
-# check of the external check would call them "probably gone" (docs/monitors/link-checker.md); lychee
-# still checks that they answer.
+# check would call them "probably gone" (docs/monitors/link-checker.md); lychee still checks that
+# they answer, because lychee-external.toml includes the two short-link hosts.
 aka\.ms/EntraSuiteTrial
 go\.microsoft\.com/fwlink/\?linkid=2260943
 go\.microsoft\.com/fwlink/p/\?linkid=2222651

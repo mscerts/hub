@@ -440,7 +440,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-04",
-      "title": "Use Advanced Security Information Model (ASIM) parsers"
+      "title": "Query normalized data with ASIM"
     },
     {
       "task": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/interpret-threat-analytics-in-microsoft-defender-xdr",
@@ -1338,7 +1338,41 @@
       "at": "2026-12-27",
       "pinned": true,
       "title": "Manage incident cases in the Microsoft Defender portal - Microsoft Defender XDR"
+    },
+    {
+      "task": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-xdr/investigate-and-remediate-alerts-and-incidents-identified-by",
+      "target": "/training/modules/connect-azure-assets-to-azure-defender",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "Explore Azure assets",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-xdr/investigate-and-remediate-alerts-and-incidents-identified-by",
+      "target": "/training/modules/connect-non-azure-machines-to-azure-defender",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "Connect non-Azure machines to Microsoft Defender for Cloud",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
     }
   ],
-  "excludedFamilies": []
+  "excludedFamilies": [],
+  "leftOut": [
+    {
+      "target": "/training/modules/manage-cloud-security-posture-management",
+      "reason": "The study guide has no skill on security posture.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/use-threat-vulnerability-management-microsoft-defender-for-endpoint",
+      "reason": "The study guide has no skill on vulnerability management.",
+      "at": "2026-12-29"
+    }
+  ]
 }
