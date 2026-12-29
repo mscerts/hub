@@ -346,8 +346,11 @@ export function routePicks({ accepted, taskKeys, rejected = new Map() }) {
           (m, r) => (fitOrder(r, m) < 0 ? r : m),
           pool[0],
         );
-        // a module introduces the skill group's first task it fits, whatever the load; a docs page goes to the thinnest task
-        const byGuide = pool[0].pick.target.kind === "module";
+        // a module introduces the skill group's first task it fits, whatever the load; a docs page goes to the
+        // thinnest task, but one that is only an introduction is read before the first skill group that needs it
+        const byGuide =
+          pool[0].pick.target.kind === "module" ||
+          pool.every((r) => isFoundationKey(r.taskKey));
         winner = pool
           .filter((r) => fitOrder(r, top) === 0)
           .sort(

@@ -395,6 +395,24 @@ test("a module in group 1 fundamentals does not steal a core pick from group 2, 
   assert.deepEqual(pathsAt(nonCoreInLater, "d/g2/t1"), []);
 });
 
+test("a documentation page that only introduces several skill groups stands in the first of them, not in the thinnest", () => {
+  const introduction = () =>
+    row("/azure/what-is", { class: "foundation", why: "Concept." });
+  const result = routePicks({
+    accepted: accepted({
+      "d/g1/@foundations": [
+        introduction(),
+        row("/azure/one", { class: "foundation", why: "Concept." }),
+        row("/azure/two", { class: "foundation", why: "Concept." }),
+      ],
+      "d/g8/@foundations": [introduction()],
+    }),
+    taskKeys: ["d/g1/@foundations", "d/g1/t1", "d/g8/@foundations", "d/g8/t1"],
+  });
+  assert.ok(pathsAt(result, "d/g1/@foundations").includes("/azure/what-is"));
+  assert.deepEqual(pathsAt(result, "d/g8/@foundations"), []);
+});
+
 test("a non-core page accepted for both Fundamentals and a bare supporting task rescues the bare task instead of hiding it", () => {
   const bare = routePicks({
     accepted: accepted({
