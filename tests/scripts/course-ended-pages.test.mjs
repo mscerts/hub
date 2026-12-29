@@ -16,10 +16,12 @@ import { fileURLToPath } from "node:url";
 import {
   ISSUE_LABEL,
   ISSUE_TITLE,
+  TITLES_ISSUE_TITLE,
   endedPages,
   main,
   pagesOfCourses,
   reportOf,
+  titlesReportOf,
 } from "../../scripts/course-ended-pages.mjs";
 import { fakeIssues } from "./helpers/issues.mjs";
 
@@ -61,6 +63,10 @@ function world(files, catalog) {
       JSON.stringify(list),
     );
   setCatalog(catalog);
+  writeFileSync(
+    join(root, "data", "learn-catalog.json"),
+    JSON.stringify({ modules: [] }),
+  );
   const { gh, issues, calls } = fakeIssues();
   const run = async (env = {}, deps = {}) => {
     const lines = [];
@@ -179,6 +185,49 @@ test("one issue: created, left alone, rewritten when the list changes, closed wh
     /check_failed=false/,
   );
   assert.ok(!existsSync(join(w.root, "error.md")));
+});
+
+test("a second issue comes when many titles are old, and goes when they are taken over", async () => {
+  const w = world({ "SC-300": course(["/a"], ["/b"]) }, [
+    page("/a", "First | new <b> @name"),
+    page("/b", "Stored"),
+  ]);
+  const env = { MIN_TITLES: "2" };
+  assert.match((await w.run(env)).out, /1 pages have a new title on Learn/);
+  assert.deepEqual(w.issues, []);
+
+  w.setCatalog([page("/a", "First | new <b> @name"), page("/b", "Second new")]);
+  assert.match((await w.run(env)).out, /Issue about titles: created the issue/);
+  assert.deepEqual(
+    w.issues.map((issue) => [issue.title, issue.label]),
+    [[TITLES_ISSUE_TITLE, ISSUE_LABEL]],
+  );
+  const { body } = w.issues[0];
+  assert.match(body, /^Microsoft has given 2 pages on our courses a new title/);
+  assert.match(body, /node scripts\/course-titles\.mjs --write/);
+  assert.match(
+    body,
+    /\| Stored \| \[Second new\]\(https:\/\/learn\.microsoft\.com\/b\) \| SC-300 \|/,
+  );
+  assert.doesNotMatch(body, /<b>|@name|First \| new/);
+
+  w.setCatalog([page("/a", "Stored"), page("/b", "Second new")]);
+  assert.match((await w.run(env)).out, /Issue about titles: closed the issue/);
+  assert.equal(w.issues[0].open, false);
+});
+
+test("an issue about many titles shows the first fifty, so that GitHub takes it", () => {
+  const changes = Array.from({ length: 351 }, (_, n) => ({
+    path: `/azure/${n}`,
+    from: "Old title of a page about something",
+    to: "New title of the same page",
+    codes: ["AZ-104", "AZ-305"],
+  }));
+  const body = titlesReportOf(changes);
+  assert.equal(body.match(/^\| Old title/gm).length, 50);
+  assert.match(body, /The first 50 /);
+  assert.ok(body.length < 60_000);
+  assert.doesNotMatch(titlesReportOf(changes.slice(0, 50)), /The first/);
 });
 
 test("a dry run and a run by hand print the list and touch no issue", async () => {

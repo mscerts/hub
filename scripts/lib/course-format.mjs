@@ -31,7 +31,7 @@ import {
   isFoundationKey,
 } from "./course-foundations.mjs";
 import { handsOnReason } from "./course-handson.mjs";
-import { diffTrees, squish } from "./course-guide.mjs";
+import { diffTrees } from "./course-guide.mjs";
 import { fingerprintOfSnapshot } from "./course-scope.mjs";
 import { firstDayOf } from "../../src/utils/guide-change-date.mjs";
 
@@ -449,12 +449,13 @@ export function courseStats(course) {
  *   guide      the parsed study guide (course-guide.mjs parseGuide), so the tree and the task keys can be compared
  *   isCurrent  (path, kind) => { ok: boolean, reason?: string } | undefined: whether a target is a live,
  *              current Learn page (learnsync's validator in the CLI); left out, URLs are not checked
- *   titleOf    (path) => string | undefined: the catalog title of a target; a different `title` is a warning
+ *   titleNow   (path, title) => { title } | null: what Learn calls a target now, when that is another title than the
+ *              card's (course-titles.mjs titleReader); the courses' old titles are one warning
  * Returns { ok, errors, warnings, stats }. `ok` is true only when there is no error.
  */
 export function validateCourse(
   course,
-  { guide, isCurrent, titleOf, history, next = false } = {},
+  { guide, isCurrent, titleNow, history, next = false } = {},
 ) {
   const errors = [];
   const warnings = [];
@@ -616,6 +617,7 @@ export function validateCourse(
   }
   // a page is shown once in the whole course, and hands-on material is on the lab page instead
   const shownAt = new Map();
+  const outdated = [];
   for (const { task, pick } of eachPick(course)) {
     const path = pick?.target?.path;
     if (!path) continue;
@@ -654,14 +656,13 @@ export function validateCourse(
           `${task.key}: ${path} is not a current Learn page${verdict.reason ? ` (${verdict.reason})` : ""}`,
         );
     }
-    if (titleOf && !other) {
-      const official = titleOf(path);
-      if (official && squish(official) !== squish(pick.title))
-        warnings.push(
-          `${task.key}: the title "${pick.title}" is not the catalog title "${official}"`,
-        );
-    }
+    const now = other ? null : titleNow?.(path, pick.title);
+    if (now) outdated.push(`"${pick.title}" is "${now.title}"`);
   }
+  if (outdated.length)
+    warnings.push(
+      `${outdated.length} ${outdated.length === 1 ? "title is" : "titles are"} not Learn's present one, for example ${outdated[0]} now: node scripts/course-titles.mjs ${course.code} --write`,
+    );
   // the audience profile: the guide's own words with the maintainer's picks; a Learn page also picked for a task is only a warning
   const audienceChecked = audienceProblems(course.audience, {
     guideAudience: guide?.audience ?? null,

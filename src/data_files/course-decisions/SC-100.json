@@ -593,7 +593,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-04",
-      "title": "Learn about Data Security Posture Management"
+      "title": "Learn about Microsoft Purview Data Security Posture Management (DSPM)"
     },
     {
       "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/design-security-for-data-used-in-ai-workloads",
@@ -604,7 +604,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-04",
-      "title": "Security for AI"
+      "title": "Build a strong security posture for AI"
     },
     {
       "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/design-security-for-data-used-in-ai-workloads",
@@ -615,7 +615,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-04",
-      "title": "Discover, sanction, and block AI apps"
+      "title": "How do I discover AI apps and the sensitive data these use in my organization?"
     },
     {
       "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/design-security-for-data-used-in-ai-workloads",
@@ -905,7 +905,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-04",
-      "title": "Mobile Application Management (MAM) for unenrolled devices in Microsoft Intune"
+      "title": "Mobile Application Management for Unenrolled Devices in Microsoft Intune - Microsoft Intune"
     },
     {
       "task": "design-security-solutions-for-applications-and-data/evaluate-solutions-for-securing-microsoft-365/evaluate-device-management-solutions-that-include-microsoft",
@@ -972,7 +972,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-04",
-      "title": "Deploy an information protection solution"
+      "title": "Deploy an information protection solution with Microsoft Purview"
     },
     {
       "task": "design-security-solutions-for-applications-and-data/evaluate-solutions-for-securing-microsoft-365/evaluate-solutions-for-securing-data-in-microsoft-365-by-usi",
@@ -2003,7 +2003,7 @@
       "by": "maintainer",
       "at": "2026-11-14",
       "pinned": true,
-      "title": "Microsoft Cybersecurity Reference Architecture (MCRA)"
+      "title": "Microsoft Cybersecurity Reference Architectures (MCRA)"
     },
     {
       "task": "design-security-solutions-for-applications-and-data/evaluate-solutions-for-securing-microsoft-365/@foundations",
@@ -2047,7 +2047,7 @@
       "by": "maintainer",
       "at": "2026-11-14",
       "pinned": true,
-      "title": "Microsoft Copilot data protection architecture"
+      "title": "Data protection and auditing for Microsoft Copilot"
     },
     {
       "task": "design-solutions-that-align-with-security-best-practices-and/design-solutions-that-align-with-the-microsoft-cloud-adoptio/design-a-devsecops-process-that-aligns-with-best-practices-i",
@@ -2125,6 +2125,14 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "Overview - Data security posture management"
+    },
+    {
+      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/design-security-for-data-used-in-ai-workloads",
+      "target": "/purview/dspm-for-ai",
+      "decision": "reject",
+      "reason": "Microsoft calls this version classic and has replaced it with the new Data Security Posture Management, which is on this task.",
+      "by": "maintainer",
+      "at": "2026-12-29"
     }
   ],
   "excludedFamilies": [],

@@ -215,7 +215,7 @@ test("Learn's validator and its catalog are not asked about a page of another si
       asked.push(path);
       return { ok: true };
     },
-    titleOf: (path) => {
+    titleNow: (path) => {
       asked.push(path);
       return null;
     },
@@ -586,15 +586,15 @@ test("URLs: a target that is not a current Learn page is an error with the reaso
   assert.equal(result.errors.length, 1);
   const titles = validateCourse(course, {
     guide,
-    titleOf: (path) =>
+    titleNow: (path) =>
       path === "/training/modules/intro-to-github"
-        ? "Introduction to GitHub (updated)"
-        : undefined,
+        ? { title: "Introduction to GitHub (updated)" }
+        : null,
   });
   assert.equal(titles.ok, true);
   assert.match(
     titles.warnings.join("|"),
-    /the title "Introduction to GitHub" is not the catalog title "Introduction to GitHub \(updated\)"/,
+    /1 title is not Learn's present one, for example "Introduction to GitHub" is "Introduction to GitHub \(updated\)" now/,
   );
 });
 

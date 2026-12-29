@@ -244,9 +244,25 @@ What `validate` checks (`validateCourse`):
 2. **The tree is the study guide's tree**, domain by domain, group by group, task by task, with the same task `key`s in the same order. A changed guide shows up here (and as a warning when `inputs.guideHash` is no longer the guide's hash).
 3. Every pick: a canonical path of the right shape for its kind, a title, a class and a source from the lists above, `relation`/`why`/`evidence` where required, a `decision` of `{ by, at }`, and the approval policy.
 4. **No target twice in the course** (a page is shown once, under one task), **no classic or ended page**, **no hands-on page** (it belongs on the lab page, see above; the check reads the pick's title and address), and nothing from `rejected` back under the task it was rejected for.
-5. **Every target is a current Learn page** (the CLI asks learnsync's validator; `--live` also asks learn.microsoft.com about what the caches cannot settle, and a page of a documentation set learnsync does not cache, such as .NET, EF Core or Semantic Kernel, is only accepted with it). A moved page is an error, with where it went. A title that is not the catalog title is a warning.
+5. **Every target is a current Learn page** (the CLI asks learnsync's validator; `--live` also asks learn.microsoft.com about what the caches cannot settle, and a page of a documentation set learnsync does not cache, such as .NET, EF Core or Semantic Kernel, is only accepted with it). A moved page is an error, with where it went. Titles that Learn has changed are one warning (next section).
 
 `render` refuses a file that fails the checks that need no network, so a page is never generated from a broken file. The rendered page has exactly the guide's tree (`course-source.mjs --check <page>` confirms it).
+
+## Titles
+
+A card has the title that learnsync's catalogs gave the page when the course was built. Microsoft gives pages new titles all the time, and renames its products: on 2026-12-29, seven weeks after most courses were built, 351 of their 12,800 pages had another title on Learn, and nine modules said GitHub Copilot where Microsoft now says Microsoft Copilot.
+
+```bash
+node scripts/course-titles.mjs                          # prints the titles that changed (LEARNSYNC_DIR as below)
+node scripts/course-titles.mjs AZ-104 --write           # takes them over, for one exam or (without a code) for all
+```
+
+- `--write` changes the title in the course files (the upcoming and the previous course too) and in the decision lists, because a rebuild takes a documentation page's title from there, and then renders the pages. The pages themselves, their order and every decision stay.
+- **What counts as a new title** (`titleReader` in `scripts/lib/course-titles.mjs`): other words. Case, punctuation and spaces do not count, and neither does the name of the product at the end of a documentation page's title (" - Azure Storage", " - Finance | Dynamics 365"), which the catalogs have for some pages and not for others. The words at the end count as a product when at least five pages of the documentation set end with them. A tool or a kind of page ("Azure CLI", "portal", "overview") is no product, however many titles end with it: it tells two pages apart.
+- The new title is the catalog's, as it is, with the product: many of Learn's titles say nothing without it ("Overview - Microsoft Copilot Studio").
+- **A title that marks the page as ended, or as an exercise, is not taken over**, because a course cannot have such a page. The command names it; replace the page ([course-ended-pages.md](monitors/course-ended-pages.md), "Working the list").
+- Read the diff. A page whose title changed completely can be about something else now. On 2026-12-29 the 54 pages whose title had changed most were read against their skills. All of them still fitted, except the classic version of DSPM for AI on SC-100 and SC-401.
+- `validate` says how many titles of a course are old, and the weekly [Course Ended Pages](monitors/course-ended-pages.md) check opens an issue when there are 100 or more in all courses.
 
 ## The rebuild check
 
@@ -276,6 +292,7 @@ node scripts/course-file.mjs validate AZ-104 --live
 node scripts/course-file.mjs render AZ-104 --out src/content/docs/courses/az-104.mdx
 node scripts/course-source.mjs AZ-104 --check src/content/docs/courses/az-104.mdx
 node scripts/course-status.mjs AZ-104                   # is the course still right? (--all, --urls, --json)
+node scripts/course-titles.mjs                          # which titles has Learn changed? (--write)
 node scripts/course-versions-backfill.mjs               # names the guide version of every course (--write)
 node scripts/course-next.mjs build AZ-104               # the upcoming course, carried forward (course-next.md)
 node scripts/course-promote.mjs AZ-104                  # on the day: the upcoming course takes over (--write)
@@ -287,7 +304,7 @@ Exit codes: 0 done, 1 the course file has errors, 2 an input problem (no such fi
 
 ## Tests
 
-`tests/scripts/course-format.test.mjs`, `course-render.test.mjs`, `course-file.test.mjs` and `course-status.test.mjs`, offline. They use a small synthetic course built on the real GH-900 guide's tree (`tests/scripts/helpers/example-course.mjs`); the picks in it are made up and say nothing about what GH-900 learners should read.
+`tests/scripts/course-format.test.mjs`, `course-render.test.mjs`, `course-file.test.mjs`, `course-titles.test.mjs` and `course-status.test.mjs`, offline. They use a small synthetic course built on the real GH-900 guide's tree (`tests/scripts/helpers/example-course.mjs`); the picks in it are made up and say nothing about what GH-900 learners should read.
 
 ## Not covered here
 

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Print the pages, but create, rewrite and close no issue"
+        description: "Print the result, but create, rewrite and close no issue"
         type: boolean
         default: false
 
@@ -36,9 +36,10 @@ jobs:
           package-manager-cache: false
 
       # Compares the pages of every course with their titles on Learn (learnsync's
-      # documentation catalog) and keeps ONE issue with the pages that Microsoft
-      # marks as ended. Nothing is written into the repository.
-      - name: Look for course pages that Microsoft marks as ended
+      # catalogs) and keeps ONE issue with the pages that Microsoft marks as ended,
+      # and a second one when many cards have an old title. Nothing is written into
+      # the repository.
+      - name: Look for ended pages and old titles on the courses
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
