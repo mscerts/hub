@@ -71,6 +71,24 @@ export function compareTitles({ data, titleNow, codes = null }) {
   };
 }
 
+/** Writes the files of compareTitles and renders the pages of their courses. Returns the codes whose page failed. */
+export async function writeTitles({ files, root, env, error }) {
+  for (const { file, value } of files)
+    writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
+  const quiet = { env, root, log() {}, error, write() {} };
+  const failed = [];
+  for (const code of new Set(
+    files.filter((f) => f.course).map((f) => f.code),
+  )) {
+    const name = `${code.toLowerCase()}.mdx`;
+    const page = join(root, "src", "content", "docs", "courses", name);
+    if (!existsSync(page)) continue;
+    if ((await renderMain(["render", code, "--out", page], quiet)) !== 0)
+      failed.push(code);
+  }
+  return failed;
+}
+
 export async function main(argv, deps = {}) {
   const {
     env = process.env,
@@ -114,26 +132,7 @@ export async function main(argv, deps = {}) {
     `${changes.length} of ${pages} pages have a new title on Learn${changes.length && !write ? " (--write takes them over)" : ""}.`,
   );
   if (!write) return 0;
-  for (const { file, value } of files)
-    writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
-  let failed = 0;
-  for (const code of new Set(
-    files.filter((f) => f.course).map((f) => f.code),
-  )) {
-    const page = join(
-      root,
-      "src",
-      "content",
-      "docs",
-      "courses",
-      `${code.toLowerCase()}.mdx`,
-    );
-    if (!existsSync(page)) continue;
-    const quiet = { env, root, log() {}, error, write() {} };
-    if ((await renderMain(["render", code, "--out", page], quiet)) !== 0)
-      failed = 1;
-  }
-  return failed;
+  return (await writeTitles({ files, root, env, error })).length ? 1 : 0;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
