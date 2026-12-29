@@ -256,6 +256,42 @@ test("Microsoft's course recordings, readiness zone and exam prep videos share t
   }
 });
 
+test("what a resource of another website costs is only said when somebody has looked", () => {
+  const cost = (group, href, title = "A resource") =>
+    examResource(group, title, href).access;
+  // nobody has looked at this website: "Free" was a guess, and wrong for three of the ten websites it was said of
+  assert.equal(cost("Videos", "https://unknown.example/x"), "Check provider");
+  assert.equal(cost("Misc", "https://www.kodekloud.com/x"), "Check provider");
+  // a website with free and paid material: the free card says so itself (AZ-900, AZ-104, AZ-700)
+  assert.equal(
+    cost("Videos", "https://learn.cloudlee.io/p/x"),
+    "Check provider",
+  );
+  for (const code of ["AZ-900", "AZ-104", "AZ-700"])
+    assert.match(
+      readFileSync(
+        new URL(`../../src/content/docs/azure/${code}.mdx`, import.meta.url),
+        "utf8",
+      ),
+      /href="https:\/\/(?:learn\.cloudlee\.io\/p\/getting-started-with-azure|www\.netacad\.com\/[^"]+)"[^>]*data-resource-access="Free"/,
+      code,
+    );
+  for (const [href, access] of [
+    ["https://kc7cyber.com/", "Free"],
+    ["https://www.youtube.com/watch?v=x", "Free"],
+    ["https://github.com/someone/notes", "Free"],
+    ["https://fabricforge.ai/catalog/", "Paid,Free trial"],
+    ["https://www.exampro.co/x", "Paid,Free preview"],
+    ["https://learn.microsoft.com/training/x", "Free"],
+    ["https://github.com/microsoft/x", "Free"],
+    ["/certs/courses/az-104/", "Free"],
+  ])
+    assert.equal(cost("Videos", href), access, href);
+  // what stands in the Paid tab is paid, whatever the website
+  assert.equal(cost("Paid", "https://unknown.example/x"), "Paid");
+  assert.equal(cost("Paid", "https://www.exampro.co/az-104"), "Paid");
+});
+
 test("non-panel content is preserved and labels cannot inject HTML", () => {
   const result = renderTabPanels(
     '<!-- note --><p>Before</p><div data-docs-tabs-content data-docs-tab-label="&lt;script&gt;alert(1)&lt;/script&gt;">Body</div>',

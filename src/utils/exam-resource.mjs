@@ -29,6 +29,37 @@ const providers = new Map(
     "kodekloud.com": "KodeKloud",
     "cloudguides.com": "Cloudguides",
     "certiport.pearsonvue.com": "Certiport",
+    "aguidetocloud.com": "A Guide to Cloud",
+    "azurecitadel.com": "Azure Citadel",
+    "exampro.co": "ExamPro",
+    "fabricforge.ai": "Fabric Forge",
+    "kc7cyber.com": "KC7",
+    "learn.cloudlee.io": "Cloudlee",
+    "learnintune.net": "Learn Intune",
+    "modelcontextprotocol.io": "Model Context Protocol",
+    "netacad.com": "Cisco Networking Academy",
+  }),
+);
+
+/**
+ * What the material of another website costs, as the site itself says (opened on December 29, 2026). A website that is
+ * not here is "Check provider": nobody has looked, or it has free and paid material, and then the free card says so
+ * itself (`data-resource-access`).
+ */
+const costs = new Map(
+  Object.entries({
+    "youtube.com": "Free",
+    "youtu.be": "Free",
+    "github.com": "Free",
+    "az-204.vercel.app": "Free",
+    "azurecitadel.com": "Free",
+    "kc7cyber.com": "Free",
+    "learnintune.net": "Free",
+    "modelcontextprotocol.io": "Free",
+    "aguidetocloud.com": "Paid,Free preview",
+    "certiace.com": "Paid,Free preview",
+    "exampro.co": "Paid,Free preview",
+    "fabricforge.ai": "Paid,Free trial",
   }),
 );
 
@@ -98,21 +129,17 @@ export function examResource(group, title, href) {
   else if (/documentation/i.test(title)) format = "Documentation";
   else if (/labs\b/i.test(title)) format = "Lab";
 
-  let access = "Free";
+  let access =
+    source === "Third-party" ? (costs.get(host) ?? "Check provider") : "Free";
   if (
     group === "Paid" ||
     format === "Book" ||
     ["MeasureUp", "Whizlabs", "GMetrix", "Udemy"].includes(provider)
   )
     access = "Paid";
-  else if (provider === "CertiAce") access = "Paid,Free preview";
   else if (provider === "Microsoft ESI" || provider === "Microsoft 365")
     access = "Restricted";
   else if (provider === "Azure" || /Sentinel Training Lab/.test(title))
     access = "Free trial";
-  else if (
-    ["KodeKloud", "Certiport", "CramHQ", "SaveMyCert"].includes(provider)
-  )
-    access = "Check provider";
   return { source, provider, format, access };
 }
