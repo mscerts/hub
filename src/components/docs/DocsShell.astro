@@ -30,6 +30,8 @@ interface Props {
   trail?: { label: string; href?: string }[];
   /** The names the site's search knows an exam page by (src/utils/search-names.mjs). */
   searchNames?: import("@utils/search-names.mjs").SearchNames;
+  /** The certification of an exam page, its level, exam time and validity (src/utils/exam-facts.mjs). */
+  facts?: import("@utils/exam-facts.mjs").ExamFact[];
 }
 
 import DocsSidebar from "./DocsSidebar.astro";
@@ -57,6 +59,7 @@ const {
   guideChange,
   trail,
   searchNames,
+  facts = [],
 } = Astro.props;
 const currentPath = Astro.url.pathname;
 const { previous, next } = docsPagination(sidebarItems, currentPath, {
@@ -209,6 +212,40 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
           >
             {hero?.tagline ?? description}
           </p>
+          {facts.length > 0 && (
+            <dl
+              class="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-sm"
+              data-exam-facts
+            >
+              {facts.map(({ label, values }, index) => (
+                <div class:list={[index === 0 && "basis-full"]}>
+                  <dt class="text-xs font-medium text-neutral-600 dark:text-neutral-400">
+                    {label}
+                  </dt>
+                  {values.map(({ text, href }) => (
+                    <dd class="mt-0.5 font-medium text-foreground">
+                      {href ? (
+                        <a
+                          href={href}
+                          target={href.startsWith("/") ? undefined : "_blank"}
+                          rel={
+                            href.startsWith("/")
+                              ? undefined
+                              : "noopener noreferrer"
+                          }
+                          class="underline decoration-1 underline-offset-2 hover:text-blue-700 dark:hover:text-blue-300"
+                        >
+                          {text}
+                        </a>
+                      ) : (
+                        text
+                      )}
+                    </dd>
+                  ))}
+                </div>
+              ))}
+            </dl>
+          )}
           {guideChange?.state && (
             <GuideChangeBanner
               kind={guideChange.state.kind}

@@ -12,6 +12,7 @@ import {
 import { courseCodeOfEntry } from "@utils/guide-changes/course-link.mjs";
 import { courseHeadings } from "@utils/guide-changes/course-headings.mjs";
 import { pageTitle } from "@utils/page-title.mjs";
+import { examFacts } from "@utils/exam-facts.mjs";
 import { searchNames } from "@utils/search-names.mjs";
 import { socialCards } from "@utils/social/catalog";
 import learnExams from "@data/learn-exams.json";
@@ -89,6 +90,7 @@ if (heroData?.image) {
         ? searchNames(examCode, entry.data, learnExams.certifications)
         : undefined
     }
+    facts={examFacts(examCode ?? undefined, learnExams.certifications)}
     prev={entry.data.prev}
     next={entry.data.next}
   >

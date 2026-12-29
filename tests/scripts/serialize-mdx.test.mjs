@@ -535,6 +535,10 @@ test("a box that the page shows above its content stands between the front matte
     await serializeEntry(entry, { notice: "> Box.\n" }),
     '---\ntitle: "T"\n---\n> Box.\n\nText.\n',
   );
+  assert.equal(
+    await serializeEntry(entry, { notice: "> Box.\n", facts: "* Level: X" }),
+    '---\ntitle: "T"\n---\n> Box.\n\n* Level: X\n\nText.\n',
+  );
   assert.equal(await serializeEntry(entry), '---\ntitle: "T"\n---\nText.\n');
 });
 

@@ -3,7 +3,7 @@
 // status badge, retirement date), its prerequisites and the certifications it
 // qualifies toward. Built from data, nothing drawn by hand:
 //   - src/data_files/learn-exams.json (New Exam Monitor): certifications with
-//     their title, products, exams and Learn's type, levels and roles;
+//     their title, products, exams and Learn's type, level and roles;
 //   - the hub's exam pages (live and archived): which exams have a page, and in
 //     which area;
 //   - src/data_files/exam-status.mjs: the badges (NEW, BETA, RETIRING, ...);
@@ -38,7 +38,7 @@ import { lastDayOver, mergeStages, prettyDate } from "./cert-poster-plan.mjs";
  * @property {string} area the hub area most of its exams are in
  * @property {string} tier fundamentals, associate, specialty, expert or business
  * @property {string} type
- * @property {string[]} levels
+ * @property {string} level beginner, intermediate or advanced; empty when Learn states none
  * @property {string[]} roles
  * @property {string[]} products
  * @property {boolean} beta
@@ -106,9 +106,8 @@ export function certTier(cert, overlay = {}) {
   if (suffix) return suffix.toLowerCase();
   if (cert.type === "specialty") return "specialty";
   if (cert.type === "business") return "business";
-  const levels = cert.levels ?? [];
-  if (levels.includes("beginner")) return "fundamentals";
-  if (levels.includes("advanced")) return "expert";
+  if (cert.level === "beginner") return "fundamentals";
+  if (cert.level === "advanced") return "expert";
   return "associate";
 }
 
@@ -362,7 +361,7 @@ export function buildCertPoster({
       area,
       tier: certTier(cert, overlay),
       type: cert.type ?? "",
-      levels: cert.levels ?? [],
+      level: cert.level ?? "",
       roles: cert.roles ?? [],
       products: cert.products ?? [],
       beta: cert.beta === true,

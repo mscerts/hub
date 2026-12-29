@@ -5,13 +5,9 @@
       "slug": "agentic-ai-business-professional",
       "title": "GitHub Certified: Agentic AI Business Professional",
       "beta": true,
-      "products": [
-        "GitHub"
-      ],
       "type": "fundamentals",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "App Maker",
         "Business Analyst",
@@ -19,6 +15,9 @@
         "Business User",
         "Functional Consultant",
         "Technology Manager"
+      ],
+      "products": [
+        "GitHub"
       ],
       "exams": [
         "GH-700"
@@ -30,17 +29,15 @@
       "slug": "agentic-ai-business-solutions-architect",
       "title": "Microsoft Certified: Agentic AI Business Solutions Architect Expert",
       "beta": false,
+      "type": "role-based",
+      "level": "advanced",
+      "roles": [
+        "Solution Architect"
+      ],
       "products": [
         "Dynamics 365",
         "Microsoft Copilot",
         "Microsoft Power Platform"
-      ],
-      "type": "role-based",
-      "levels": [
-        "advanced"
-      ],
-      "roles": [
-        "Solution Architect"
       ],
       "exams": [
         "AB-100"
@@ -52,13 +49,9 @@
       "slug": "agentic-ai-developer",
       "title": "GitHub Certified: Agentic AI Developer",
       "beta": false,
-      "products": [
-        "GitHub"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 120,
       "roles": [
         "AI Engineer",
         "App Maker",
@@ -66,6 +59,9 @@
         "DevOps Engineer",
         "Developer",
         "Solution Architect"
+      ],
+      "products": [
+        "GitHub"
       ],
       "exams": [
         "GH-600"
@@ -77,21 +73,19 @@
       "slug": "agentic-devops-engineer-expert",
       "title": "Microsoft Certified: Agentic DevOps Engineer Expert",
       "beta": true,
-      "products": [
-        "Azure",
-        "Azure DevOps",
-        "GitHub",
-        "GitHub Copilot"
-      ],
       "type": "role-based",
-      "levels": [
-        "advanced"
-      ],
+      "level": "advanced",
       "roles": [
         "DevOps Engineer",
         "Developer",
         "Platform Engineer",
         "Solution Architect"
+      ],
+      "products": [
+        "Azure",
+        "Azure DevOps",
+        "GitHub",
+        "GitHub Copilot"
       ],
       "exams": [
         "AZ-401"
@@ -103,6 +97,13 @@
       "slug": "ai-agent-builder-associate",
       "title": "Microsoft Certified: AI Agent Builder Associate",
       "beta": false,
+      "type": "role-based",
+      "level": "intermediate",
+      "minutes": 120,
+      "roles": [
+        "App Maker",
+        "Developer"
+      ],
       "products": [
         "Azure",
         "Microsoft 365",
@@ -110,14 +111,6 @@
         "Microsoft Copilot",
         "Microsoft Copilot Studio",
         "Microsoft Power Platform"
-      ],
-      "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
-      "roles": [
-        "App Maker",
-        "Developer"
       ],
       "exams": [
         "AB-620"
@@ -129,17 +122,16 @@
       "slug": "ai-business-professional",
       "title": "Microsoft Certified: AI Business Professional",
       "beta": false,
-      "products": [
-        "Microsoft 365",
-        "Microsoft 365 Copilot"
-      ],
       "type": "business",
-      "levels": [
-        "beginner"
-      ],
+      "level": "beginner",
+      "minutes": 45,
       "roles": [
         "Administrator",
         "Business User"
+      ],
+      "products": [
+        "Microsoft 365",
+        "Microsoft 365 Copilot"
       ],
       "exams": [
         "AB-730"
@@ -151,6 +143,12 @@
       "slug": "ai-services-administrator-associate",
       "title": "Microsoft 365 Certified: Microsoft 365 and AI Services Administrator Associate",
       "beta": false,
+      "type": "role-based",
+      "level": "intermediate",
+      "minutes": 100,
+      "roles": [
+        "Administrator"
+      ],
       "products": [
         "Microsoft 365",
         "Microsoft 365 Copilot",
@@ -160,13 +158,6 @@
         "Microsoft Defender",
         "Microsoft Defender XDR",
         "Microsoft Purview"
-      ],
-      "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
-      "roles": [
-        "Administrator"
       ],
       "exams": [
         "AB-650"
@@ -178,16 +169,15 @@
       "slug": "ai-transformation-leader",
       "title": "Microsoft Certified: AI Transformation Leader",
       "beta": false,
+      "type": "business",
+      "level": "beginner",
+      "minutes": 45,
+      "roles": [
+        "Business Leader"
+      ],
       "products": [
         "AI Builder",
         "Microsoft Power Platform"
-      ],
-      "type": "business",
-      "levels": [
-        "beginner"
-      ],
-      "roles": [
-        "Business Leader"
       ],
       "exams": [
         "AB-731"
@@ -199,15 +189,14 @@
       "slug": "azure-administrator",
       "title": "Microsoft Certified: Azure Administrator Associate",
       "beta": false,
-      "products": [
-        "Azure"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Administrator"
+      ],
+      "products": [
+        "Azure"
       ],
       "exams": [
         "AZ-104"
@@ -219,17 +208,16 @@
       "slug": "azure-ai-apps-and-agents-developer-associate",
       "title": "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
       "beta": false,
-      "products": [
-        "Azure",
-        "Microsoft Foundry"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "AI Engineer",
         "Developer"
+      ],
+      "products": [
+        "Azure",
+        "Microsoft Foundry"
       ],
       "exams": [
         "AI-103"
@@ -241,15 +229,14 @@
       "slug": "azure-ai-cloud-developer-associate",
       "title": "Microsoft Certified: Azure AI Cloud Developer Associate",
       "beta": false,
-      "products": [
-        "Azure"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 120,
       "roles": [
         "Developer"
+      ],
+      "products": [
+        "Azure"
       ],
       "exams": [
         "AI-200"
@@ -261,15 +248,13 @@
       "slug": "azure-ai-fundamentals",
       "title": "Microsoft Certified: Azure AI Fundamentals",
       "beta": false,
-      "products": [
-        "Azure"
-      ],
       "type": "fundamentals",
-      "levels": [
-        "beginner"
-      ],
+      "level": "beginner",
       "roles": [
         "AI Engineer"
+      ],
+      "products": [
+        "Azure"
       ],
       "exams": [
         "AI-901"
@@ -281,15 +266,14 @@
       "slug": "azure-cosmos-db-developer-specialty",
       "title": "Microsoft Certified: Azure Cosmos DB AI Developer Associate",
       "beta": false,
-      "products": [
-        "Azure"
-      ],
       "type": "specialty",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Developer"
+      ],
+      "products": [
+        "Azure"
       ],
       "exams": [
         "DP-420"
@@ -301,15 +285,14 @@
       "slug": "azure-data-fundamentals",
       "title": "Microsoft Certified: Azure Data Fundamentals",
       "beta": false,
-      "products": [
-        "Azure"
-      ],
       "type": "fundamentals",
-      "levels": [
-        "beginner"
-      ],
+      "level": "beginner",
+      "minutes": 45,
       "roles": [
         "Data Engineer"
+      ],
+      "products": [
+        "Azure"
       ],
       "exams": [
         "DP-900"
@@ -321,15 +304,14 @@
       "slug": "azure-database-administrator-associate",
       "title": "Microsoft Certified: Azure Database Administrator Associate",
       "beta": false,
-      "products": [
-        "Azure"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Database Administrator"
+      ],
+      "products": [
+        "Azure"
       ],
       "exams": [
         "DP-300"
@@ -341,15 +323,14 @@
       "slug": "azure-for-sap-workloads-specialty",
       "title": "Microsoft Certified: Azure for SAP Workloads Specialty",
       "beta": false,
-      "products": [
-        "Azure"
-      ],
       "type": "specialty",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Solution Architect"
+      ],
+      "products": [
+        "Azure"
       ],
       "exams": [
         "AZ-120"
@@ -361,15 +342,14 @@
       "slug": "azure-fundamentals",
       "title": "Microsoft Certified: Azure Fundamentals",
       "beta": false,
-      "products": [
-        "Azure"
-      ],
       "type": "fundamentals",
-      "levels": [
-        "beginner"
-      ],
+      "level": "beginner",
+      "minutes": 45,
       "roles": [
         "Administrator"
+      ],
+      "products": [
+        "Azure"
       ],
       "exams": [
         "AZ-900"
@@ -381,15 +361,14 @@
       "slug": "azure-network-engineer-associate",
       "title": "Microsoft Certified: Azure Network Engineer Associate",
       "beta": false,
-      "products": [
-        "Azure"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Network Engineer"
+      ],
+      "products": [
+        "Azure"
       ],
       "exams": [
         "AZ-700"
@@ -401,15 +380,13 @@
       "slug": "azure-solutions-architect",
       "title": "Microsoft Certified: Azure Solutions Architect Expert",
       "beta": false,
-      "products": [
-        "Azure"
-      ],
       "type": "role-based",
-      "levels": [
-        "advanced"
-      ],
+      "level": "advanced",
       "roles": [
         "Solution Architect"
+      ],
+      "products": [
+        "Azure"
       ],
       "exams": [
         "AZ-305"
@@ -421,15 +398,14 @@
       "slug": "azure-virtual-desktop-specialty",
       "title": "Microsoft Certified: Azure Virtual Desktop Specialty",
       "beta": false,
-      "products": [
-        "Azure"
-      ],
       "type": "specialty",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Administrator"
+      ],
+      "products": [
+        "Azure"
       ],
       "exams": [
         "AZ-140"
@@ -441,17 +417,16 @@
       "slug": "cloud-and-ai-security-engineer-associate",
       "title": "Microsoft Certified: Cloud and AI Security Engineer Associate",
       "beta": false,
+      "type": "role-based",
+      "level": "intermediate",
+      "minutes": 120,
+      "roles": [
+        "Security Engineer"
+      ],
       "products": [
         "Azure",
         "Microsoft Defender",
         "Microsoft Defender XDR"
-      ],
-      "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
-      "roles": [
-        "Security Engineer"
       ],
       "exams": [
         "SC-500"
@@ -463,16 +438,15 @@
       "slug": "copilot-and-agent-administration-fundamentals",
       "title": "Microsoft 365 Certified: Copilot and Agent Administration Fundamentals",
       "beta": false,
+      "type": "fundamentals",
+      "level": "beginner",
+      "minutes": 45,
+      "roles": [
+        "Administrator"
+      ],
       "products": [
         "Azure",
         "Foundry Tools"
-      ],
-      "type": "fundamentals",
-      "levels": [
-        "beginner"
-      ],
-      "roles": [
-        "Administrator"
       ],
       "exams": [
         "AB-900"
@@ -484,6 +458,14 @@
       "slug": "cybersecurity-architect-expert",
       "title": "Microsoft Certified: Cybersecurity Architect Expert",
       "beta": false,
+      "type": "role-based",
+      "level": "advanced",
+      "roles": [
+        "Administrator",
+        "Security Engineer",
+        "Security Operations Analyst",
+        "Solution Architect"
+      ],
       "products": [
         "Microsoft Defender",
         "Microsoft Defender for Cloud",
@@ -492,16 +474,6 @@
         "Microsoft Entra",
         "Microsoft Entra ID",
         "Microsoft Sentinel"
-      ],
-      "type": "role-based",
-      "levels": [
-        "advanced"
-      ],
-      "roles": [
-        "Administrator",
-        "Security Engineer",
-        "Security Operations Analyst",
-        "Solution Architect"
       ],
       "exams": [
         "SC-100"
@@ -513,13 +485,9 @@
       "slug": "d365-business-central-developer-associate",
       "title": "Microsoft Certified: Dynamics 365 Business Central Developer Associate",
       "beta": false,
-      "products": [
-        "Dynamics 365"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Business Analyst",
         "Business Owner",
@@ -528,6 +496,9 @@
         "Solution Architect",
         "Support Engineer",
         "Technology Manager"
+      ],
+      "products": [
+        "Dynamics 365"
       ],
       "exams": [
         "MB-820"
@@ -539,17 +510,16 @@
       "slug": "d365-business-central-functional-consultant-associate",
       "title": "Microsoft Certified: Dynamics 365 Business Central Functional Consultant Associate",
       "beta": false,
+      "type": "role-based",
+      "level": "intermediate",
+      "minutes": 100,
+      "roles": [
+        "Functional Consultant"
+      ],
       "products": [
         "Business Central",
         "Dynamics 365",
         "Microsoft Power Platform"
-      ],
-      "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
-      "roles": [
-        "Functional Consultant"
       ],
       "exams": [
         "MB-800"
@@ -561,19 +531,18 @@
       "slug": "d365-contact-center-ai-engineer-associate",
       "title": "Microsoft Certified: Dynamics 365 Contact Center AI Engineer Associate",
       "beta": false,
-      "products": [
-        "Dynamics 365",
-        "Dynamics 365 Contact Center"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 120,
       "roles": [
         "Administrator",
         "Business Analyst",
         "Functional Consultant",
         "Platform Engineer"
+      ],
+      "products": [
+        "Dynamics 365",
+        "Dynamics 365 Contact Center"
       ],
       "exams": [
         "AB-250"
@@ -585,15 +554,14 @@
       "slug": "d365-finance-and-operations-apps-developer-associate",
       "title": "Microsoft Certified: Dynamics 365: Finance and Operations Apps Developer Associate",
       "beta": false,
-      "products": [
-        "Dynamics 365"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Developer"
+      ],
+      "products": [
+        "Dynamics 365"
       ],
       "exams": [
         "MB-500"
@@ -605,15 +573,14 @@
       "slug": "d365-functional-consultant-customer-service-v3",
       "title": "Microsoft Certified: Dynamics 365 Customer Service Functional Consultant Associate",
       "beta": false,
-      "products": [
-        "Dynamics 365"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Functional Consultant"
+      ],
+      "products": [
+        "Dynamics 365"
       ],
       "exams": [
         "MB-230"
@@ -625,15 +592,14 @@
       "slug": "d365-functional-consultant-financials",
       "title": "Microsoft Certified: Dynamics 365 Finance Functional Consultant Associate",
       "beta": false,
-      "products": [
-        "Dynamics 365"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Functional Consultant"
+      ],
+      "products": [
+        "Dynamics 365"
       ],
       "exams": [
         "MB-310"
@@ -645,15 +611,14 @@
       "slug": "d365-functional-consultant-supply-chain-management",
       "title": "Microsoft Certified: Dynamics 365 Supply Chain Management Functional Consultant Associate",
       "beta": false,
-      "products": [
-        "Dynamics 365"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Functional Consultant"
+      ],
+      "products": [
+        "Dynamics 365"
       ],
       "exams": [
         "MB-330"
@@ -665,17 +630,16 @@
       "slug": "d365-sales-ai-consultant-associate",
       "title": "Microsoft Certified: Dynamics 365 Sales AI Consultant Associate",
       "beta": false,
-      "products": [
-        "Dynamics 365",
-        "Sales"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 120,
       "roles": [
         "Business Analyst",
         "Functional Consultant"
+      ],
+      "products": [
+        "Dynamics 365",
+        "Sales"
       ],
       "exams": [
         "AB-210"
@@ -687,16 +651,15 @@
       "slug": "data-analyst-associate",
       "title": "Microsoft Certified: Power BI Data Analyst Associate",
       "beta": false,
+      "type": "role-based",
+      "level": "intermediate",
+      "minutes": 100,
+      "roles": [
+        "Data Analyst"
+      ],
       "products": [
         "Microsoft Power Platform",
         "Power BI"
-      ],
-      "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
-      "roles": [
-        "Data Analyst"
       ],
       "exams": [
         "PL-300"
@@ -708,15 +671,14 @@
       "slug": "developing-ai-enabled-database-solutions",
       "title": "Microsoft Certified: SQL AI Developer Associate",
       "beta": false,
-      "products": [
-        "Azure"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 120,
       "roles": [
         "Developer"
+      ],
+      "products": [
+        "Azure"
       ],
       "exams": [
         "DP-800"
@@ -728,19 +690,17 @@
       "slug": "devops-engineer",
       "title": "Microsoft Certified: DevOps Engineer Expert",
       "beta": false,
+      "type": "role-based",
+      "level": "advanced",
+      "roles": [
+        "DevOps Engineer"
+      ],
       "products": [
         "Azure",
         "Azure Automation",
         "Azure Container Instances",
         "Azure DevOps",
         "Azure Kubernetes Service (AKS)"
-      ],
-      "type": "role-based",
-      "levels": [
-        "advanced"
-      ],
-      "roles": [
-        "DevOps Engineer"
       ],
       "exams": [
         "AZ-400"
@@ -752,16 +712,15 @@
       "slug": "fabric-analytics-engineer-associate",
       "title": "Microsoft Certified: Fabric Analytics Engineer Associate",
       "beta": false,
-      "products": [
-        "Microsoft Fabric"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Data Analyst",
         "Data Engineer"
+      ],
+      "products": [
+        "Microsoft Fabric"
       ],
       "exams": [
         "DP-600"
@@ -773,15 +732,14 @@
       "slug": "fabric-data-engineer-associate",
       "title": "Microsoft Certified: Fabric Data Engineer Associate",
       "beta": false,
-      "products": [
-        "Microsoft Fabric"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Data Engineer"
+      ],
+      "products": [
+        "Microsoft Fabric"
       ],
       "exams": [
         "DP-700"
@@ -793,19 +751,18 @@
       "slug": "github-actions",
       "title": "GitHub Actions",
       "beta": false,
-      "products": [
-        "GitHub"
-      ],
       "type": "fundamentals",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Administrator",
         "DevOps Engineer",
         "Developer",
         "Solution Architect",
         "Student"
+      ],
+      "products": [
+        "GitHub"
       ],
       "exams": [
         "GH-200"
@@ -817,17 +774,16 @@
       "slug": "github-administration",
       "title": "GitHub Administration",
       "beta": false,
-      "products": [
-        "GitHub"
-      ],
       "type": "fundamentals",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Administrator",
         "DevOps Engineer",
         "Technology Manager"
+      ],
+      "products": [
+        "GitHub"
       ],
       "exams": [
         "GH-100"
@@ -839,19 +795,18 @@
       "slug": "github-advanced-security",
       "title": "GitHub Advanced Security",
       "beta": false,
-      "products": [
-        "GitHub"
-      ],
       "type": "fundamentals",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Administrator",
         "DevOps Engineer",
         "Developer",
         "Solution Architect",
         "Student"
+      ],
+      "products": [
+        "GitHub"
       ],
       "exams": [
         "GH-500"
@@ -863,18 +818,17 @@
       "slug": "github-copilot",
       "title": "GitHub Copilot",
       "beta": false,
-      "products": [
-        "GitHub"
-      ],
       "type": "fundamentals",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "App Maker",
         "DevOps Engineer",
         "Developer",
         "Technology Manager"
+      ],
+      "products": [
+        "GitHub"
       ],
       "exams": [
         "GH-300"
@@ -886,19 +840,18 @@
       "slug": "github-foundations",
       "title": "GitHub Foundations",
       "beta": false,
-      "products": [
-        "GitHub"
-      ],
       "type": "fundamentals",
-      "levels": [
-        "beginner"
-      ],
+      "level": "beginner",
+      "minutes": 100,
       "roles": [
         "Administrator",
         "App Maker",
         "DevOps Engineer",
         "Developer",
         "Solution Architect"
+      ],
+      "products": [
+        "GitHub"
       ],
       "exams": [
         "GH-900"
@@ -910,15 +863,14 @@
       "slug": "identity-and-access-administrator",
       "title": "Microsoft Certified: Identity and Access Administrator Associate",
       "beta": false,
-      "products": [
-        "Azure"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Security Engineer"
+      ],
+      "products": [
+        "Azure"
       ],
       "exams": [
         "SC-300"
@@ -930,16 +882,15 @@
       "slug": "implementing-data-engineering-solutions-using-azure-databricks",
       "title": "Microsoft Certified: Azure Databricks Data Engineer Associate",
       "beta": false,
+      "type": "role-based",
+      "level": "intermediate",
+      "minutes": 120,
+      "roles": [
+        "Data Engineer"
+      ],
       "products": [
         "Azure",
         "Azure Databricks"
-      ],
-      "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
-      "roles": [
-        "Data Engineer"
       ],
       "exams": [
         "DP-750"
@@ -951,16 +902,15 @@
       "slug": "information-security-administrator",
       "title": "Microsoft Certified: Information Security Administrator Associate",
       "beta": false,
+      "type": "role-based",
+      "level": "intermediate",
+      "minutes": 100,
+      "roles": [
+        "Administrator"
+      ],
       "products": [
         "Microsoft 365",
         "Microsoft 365 Security Center"
-      ],
-      "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
-      "roles": [
-        "Administrator"
       ],
       "exams": [
         "SC-401"
@@ -972,19 +922,18 @@
       "slug": "intelligent-applications-builder-associate",
       "title": "Microsoft Certified: Intelligent Applications Builder Associate",
       "beta": false,
+      "type": "role-based",
+      "level": "intermediate",
+      "minutes": 120,
+      "roles": [
+        "Developer"
+      ],
       "products": [
         "Microsoft Power Platform",
         "Power Apps",
         "Power Automate",
         "Power BI",
         "Power Pages"
-      ],
-      "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
-      "roles": [
-        "Developer"
       ],
       "exams": [
         "AB-410"
@@ -1002,9 +951,6 @@
         "Microsoft Entra ID",
         "Office 365"
       ],
-      "type": "",
-      "levels": [],
-      "roles": [],
       "exams": [
         "MS-102"
       ],
@@ -1015,15 +961,14 @@
       "slug": "m365-collaboration-communications-systems-engineer",
       "title": "Microsoft 365 Certified: Collaboration Communications Systems Engineer Associate",
       "beta": false,
-      "products": [
-        "Microsoft 365"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Administrator"
+      ],
+      "products": [
+        "Microsoft 365"
       ],
       "exams": [
         "MS-721"
@@ -1035,15 +980,14 @@
       "slug": "m365-teams-administrator-associate",
       "title": "Microsoft 365 Certified: Teams Administrator Associate",
       "beta": false,
-      "products": [
-        "Microsoft 365"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Administrator"
+      ],
+      "products": [
+        "Microsoft 365"
       ],
       "exams": [
         "MS-700"
@@ -1055,15 +999,14 @@
       "slug": "microsoft-certified-educator",
       "title": "Microsoft Certified Educator",
       "beta": false,
-      "products": [
-        "Windows"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 60,
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "Windows"
       ],
       "exams": [
         "62-193"
@@ -1075,15 +1018,13 @@
       "slug": "microsoft-office-specialist-associate-2019",
       "title": "Microsoft Office Specialist: Associate (Office 2019)",
       "beta": false,
-      "products": [
-        "Office"
-      ],
       "type": "mos",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "Office"
       ],
       "exams": [
         "MO-100",
@@ -1097,17 +1038,15 @@
       "slug": "microsoft-office-specialist-associate-m365-apps",
       "title": "Microsoft Office Specialist: Associate (Microsoft 365 Apps)",
       "beta": false,
+      "type": "mos",
+      "level": "intermediate",
+      "roles": [
+        "Business User"
+      ],
       "products": [
         "Excel",
         "PowerPoint",
         "Word"
-      ],
-      "type": "mos",
-      "levels": [
-        "intermediate"
-      ],
-      "roles": [
-        "Business User"
       ],
       "exams": [
         "MO-110"
@@ -1119,17 +1058,15 @@
       "slug": "microsoft-office-specialist-expert-2019",
       "title": "Microsoft Office Specialist: Expert (Office 2019)",
       "beta": false,
+      "type": "mos",
+      "level": "advanced",
+      "roles": [
+        "Business User"
+      ],
       "products": [
         "Excel",
         "Office",
         "Office 365"
-      ],
-      "type": "mos",
-      "levels": [
-        "advanced"
-      ],
-      "roles": [
-        "Business User"
       ],
       "exams": [
         "MO-101",
@@ -1143,16 +1080,14 @@
       "slug": "microsoft-office-specialist-expert-m365-apps",
       "title": "Microsoft Office Specialist: Expert (Microsoft 365 Apps)",
       "beta": false,
+      "type": "mos",
+      "level": "advanced",
+      "roles": [
+        "Business User"
+      ],
       "products": [
         "Excel",
         "Word"
-      ],
-      "type": "mos",
-      "levels": [
-        "advanced"
-      ],
-      "roles": [
-        "Business User"
       ],
       "exams": [
         "MO-211"
@@ -1164,15 +1099,14 @@
       "slug": "modern-desktop",
       "title": "Microsoft 365 Certified: Endpoint Administrator Associate",
       "beta": false,
-      "products": [
-        "Microsoft 365"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Administrator"
+      ],
+      "products": [
+        "Microsoft 365"
       ],
       "exams": [
         "MD-102"
@@ -1184,15 +1118,14 @@
       "slug": "mos-access-expert-2019",
       "title": "Microsoft Office Specialist: Access Expert (Office 2019)",
       "beta": false,
-      "products": [
-        "Access"
-      ],
       "type": "mos",
-      "levels": [
-        "advanced"
-      ],
+      "level": "advanced",
+      "minutes": 50,
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "Access"
       ],
       "exams": [
         "MO-500"
@@ -1204,15 +1137,14 @@
       "slug": "mos-excel-2019",
       "title": "Microsoft Office Specialist: Excel Associate (Office 2019)",
       "beta": false,
-      "products": [
-        "Excel"
-      ],
       "type": "mos",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 50,
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "Excel"
       ],
       "exams": [
         "MO-200"
@@ -1224,15 +1156,14 @@
       "slug": "mos-excel-associate-m365-apps",
       "title": "Microsoft Office Specialist: Excel Associate (Microsoft 365 Apps)",
       "beta": false,
-      "products": [
-        "Excel"
-      ],
       "type": "mos",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 50,
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "Excel"
       ],
       "exams": [
         "MO-210"
@@ -1244,15 +1175,14 @@
       "slug": "mos-excel-expert-2019",
       "title": "Microsoft Office Specialist: Excel Expert (Office 2019)",
       "beta": false,
-      "products": [
-        "Excel"
-      ],
       "type": "mos",
-      "levels": [
-        "advanced"
-      ],
+      "level": "advanced",
+      "minutes": 50,
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "Excel"
       ],
       "exams": [
         "MO-201"
@@ -1264,15 +1194,14 @@
       "slug": "mos-excel-expert-m365-apps",
       "title": "Microsoft Office Specialist: Excel Expert (Microsoft 365 Apps)",
       "beta": false,
-      "products": [
-        "Excel"
-      ],
       "type": "mos",
-      "levels": [
-        "advanced"
-      ],
+      "level": "advanced",
+      "minutes": 50,
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "Excel"
       ],
       "exams": [
         "MO-211"
@@ -1284,15 +1213,14 @@
       "slug": "mos-excel-for-accounting-associate",
       "title": "Microsoft Office Specialist: Excel for Accounting Associate",
       "beta": false,
-      "products": [
-        "Excel"
-      ],
       "type": "mos",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 50,
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "Excel"
       ],
       "exams": [
         "MO-220"
@@ -1304,15 +1232,14 @@
       "slug": "mos-excel-for-business-finance-associate",
       "title": "Microsoft Office Specialist: Excel for Business Finance Associate",
       "beta": false,
-      "products": [
-        "Excel"
-      ],
       "type": "mos",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 50,
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "Excel"
       ],
       "exams": [
         "MO-230"
@@ -1324,15 +1251,13 @@
       "slug": "mos-excel-for-operational-management-associate",
       "title": "Microsoft Office Specialist: Excel for Operational Management Associate",
       "beta": false,
-      "products": [
-        "Excel"
-      ],
       "type": "mos",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "Excel"
       ],
       "exams": [
         "MO-240"
@@ -1344,15 +1269,14 @@
       "slug": "mos-outlook-2019",
       "title": "Microsoft Office Specialist: Outlook Associate (Office 2019)",
       "beta": false,
-      "products": [
-        "Outlook"
-      ],
       "type": "mos",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 50,
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "Outlook"
       ],
       "exams": [
         "MO-400"
@@ -1364,15 +1288,14 @@
       "slug": "mos-powerpoint-2019",
       "title": "Microsoft Office Specialist: PowerPoint Associate (Office 2019)",
       "beta": false,
-      "products": [
-        "PowerPoint"
-      ],
       "type": "mos",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 50,
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "PowerPoint"
       ],
       "exams": [
         "MO-300"
@@ -1384,15 +1307,14 @@
       "slug": "mos-powerpoint-associate-m365-apps",
       "title": "Microsoft Office Specialist: PowerPoint Associate (Microsoft 365 Apps)",
       "beta": false,
-      "products": [
-        "PowerPoint"
-      ],
       "type": "mos",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 50,
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "PowerPoint"
       ],
       "exams": [
         "MO-310"
@@ -1404,15 +1326,14 @@
       "slug": "mos-word-2019",
       "title": "Microsoft Office Specialist: Word Associate (Office 2019)",
       "beta": false,
-      "products": [
-        "Word"
-      ],
       "type": "mos",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 50,
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "Word"
       ],
       "exams": [
         "MO-100"
@@ -1424,15 +1345,14 @@
       "slug": "mos-word-associate-m365-apps",
       "title": "Microsoft Office Specialist: Word Associate (Microsoft 365 Apps)",
       "beta": false,
-      "products": [
-        "Word"
-      ],
       "type": "mos",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 50,
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "Word"
       ],
       "exams": [
         "MO-110"
@@ -1444,15 +1364,14 @@
       "slug": "mos-word-expert-2019",
       "title": "Microsoft Office Specialist: Word Expert (Office 2019)",
       "beta": false,
-      "products": [
-        "Word"
-      ],
       "type": "mos",
-      "levels": [
-        "advanced"
-      ],
+      "level": "advanced",
+      "minutes": 50,
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "Word"
       ],
       "exams": [
         "MO-101"
@@ -1464,15 +1383,14 @@
       "slug": "mos-word-expert-m365-apps",
       "title": "Microsoft Office Specialist: Word Expert (Microsoft 365 Apps)",
       "beta": false,
-      "products": [
-        "Word"
-      ],
       "type": "mos",
-      "levels": [
-        "advanced"
-      ],
+      "level": "advanced",
+      "minutes": 50,
       "roles": [
         "Business User"
+      ],
+      "products": [
+        "Word"
       ],
       "exams": [
         "MO-111"
@@ -1484,19 +1402,17 @@
       "slug": "multi-agent-ai-solutions-expert",
       "title": "Microsoft Certified: Multi-Agent AI Solutions Expert",
       "beta": false,
-      "products": [
-        "Azure",
-        "Microsoft Foundry"
-      ],
       "type": "role-based",
-      "levels": [
-        "advanced"
-      ],
+      "level": "advanced",
       "roles": [
         "AI Edge Engineer",
         "AI Engineer",
         "Developer",
         "Solution Architect"
+      ],
+      "products": [
+        "Azure",
+        "Microsoft Foundry"
       ],
       "exams": [
         "AI-500"
@@ -1508,17 +1424,16 @@
       "slug": "operationalizing-machine-learning-and-generative-ai-solutions",
       "title": "Microsoft Certified: Machine Learning Operations Engineer Associate",
       "beta": false,
+      "type": "role-based",
+      "level": "intermediate",
+      "minutes": 120,
+      "roles": [
+        "AI Engineer"
+      ],
       "products": [
         "Azure",
         "Azure Machine Learning",
         "Microsoft Foundry"
-      ],
-      "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
-      "roles": [
-        "AI Engineer"
       ],
       "exams": [
         "AI-300"
@@ -1530,17 +1445,16 @@
       "slug": "power-platform-developer-associate",
       "title": "Microsoft Certified: Power Platform Developer Associate",
       "beta": false,
+      "type": "role-based",
+      "level": "intermediate",
+      "minutes": 100,
+      "roles": [
+        "Developer"
+      ],
       "products": [
         "Microsoft Dataverse",
         "Microsoft Power Platform",
         "Power Apps"
-      ],
-      "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
-      "roles": [
-        "Developer"
       ],
       "exams": [
         "AB-400"
@@ -1552,15 +1466,14 @@
       "slug": "power-platform-fundamentals",
       "title": "Microsoft Certified: Power Platform Fundamentals",
       "beta": false,
-      "products": [
-        "Microsoft Power Platform"
-      ],
       "type": "fundamentals",
-      "levels": [
-        "beginner"
-      ],
+      "level": "beginner",
+      "minutes": 45,
       "roles": [
         "App Maker"
+      ],
+      "products": [
+        "Microsoft Power Platform"
       ],
       "exams": [
         "PL-900"
@@ -1572,15 +1485,14 @@
       "slug": "security-compliance-and-identity-fundamentals",
       "title": "Microsoft Certified: Security, Compliance, and Identity Fundamentals",
       "beta": false,
-      "products": [
-        "Azure"
-      ],
       "type": "fundamentals",
-      "levels": [
-        "beginner"
-      ],
+      "level": "beginner",
+      "minutes": 45,
       "roles": [
         "Security Engineer"
+      ],
+      "products": [
+        "Azure"
       ],
       "exams": [
         "SC-900"
@@ -1592,15 +1504,14 @@
       "slug": "security-operations-analyst",
       "title": "Microsoft Certified: Security Operations Analyst Associate",
       "beta": false,
-      "products": [
-        "Azure"
-      ],
       "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
+      "level": "intermediate",
+      "minutes": 100,
       "roles": [
         "Security Operations Analyst"
+      ],
+      "products": [
+        "Azure"
       ],
       "exams": [
         "SC-200"
@@ -1612,17 +1523,16 @@
       "slug": "supply-chain-management-ai-consultant-associate",
       "title": "Microsoft Certified: Supply Chain Management AI Consultant Associate",
       "beta": true,
+      "type": "role-based",
+      "level": "intermediate",
+      "minutes": 100,
+      "roles": [
+        "Functional Consultant"
+      ],
       "products": [
         "Dynamics 365",
         "Microsoft Copilot",
         "Supply Chain Management"
-      ],
-      "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
-      "roles": [
-        "Functional Consultant"
       ],
       "exams": [
         "AB-330"
@@ -1634,6 +1544,18 @@
       "slug": "windows-server-hybrid-administrator",
       "title": "Microsoft Certified: Windows Server Administrator Associate",
       "beta": false,
+      "type": "role-based",
+      "level": "intermediate",
+      "minutes": 120,
+      "roles": [
+        "Administrator",
+        "Identity and Access Administrator",
+        "Information Protection and Compliance Administrator",
+        "Network Engineer",
+        "Security Engineer",
+        "Support Engineer",
+        "Technology Manager"
+      ],
       "products": [
         "Azure",
         "Azure Arc",
@@ -1651,19 +1573,6 @@
         "Microsoft Entra ID",
         "Microsoft Sentinel",
         "Windows Server"
-      ],
-      "type": "role-based",
-      "levels": [
-        "intermediate"
-      ],
-      "roles": [
-        "Administrator",
-        "Identity and Access Administrator",
-        "Information Protection and Compliance Administrator",
-        "Network Engineer",
-        "Security Engineer",
-        "Support Engineer",
-        "Technology Manager"
       ],
       "exams": [
         "AZ-802"

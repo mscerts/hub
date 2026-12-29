@@ -1232,7 +1232,7 @@ function renderNode(n) {
   const { products = [], technologies = [] } = n.productPills ?? {}, pills = (list, look) => `<div class="tags">${list.map((p) => `<span class="tag ${look}">${esc(p.name)}${p.n > 1 ? ` <span class="cnt">${p.n}</span>` : ""}</span>`).join("")}</div>`;
   if (products.length || technologies.length) h += part("Products and technologies", `<p>What the study guide names, and how often where it is more than once.</p>${products.length ? pills(products, "prod") : ""}${technologies.length ? pills(technologies, "tech") : ""}`);
   if (n.partner?.length) h += part("Partner designations", `<p>It counts toward these designations of the Microsoft AI Cloud Partner Program.</p><ul class="d-short">${n.partner.map((p) => `<li>${esc(p.designation)}${p.required ? ` <span class="muted">required</span>` : ""}</li>`).join("")}</ul>`);
-  if (filters.full) h += part("Everything on the hub", `<p class="muted">${esc([typeName(n), ...(n.levels ?? []), ...(n.products ?? [])].join(" · "))}</p>${codes.map(renderExamFull).join("")}`);
+  if (filters.full) h += part("Everything on the hub", `<p class="muted">${esc([typeName(n), n.level, ...(n.products ?? [])].filter(Boolean).join(" · "))}</p>${codes.map(renderExamFull).join("")}`);
   return h + `<nav class="d-walk" id="detailWalk" aria-label="Read on"></nav>`;
 }
 function renderExamFull(code) {

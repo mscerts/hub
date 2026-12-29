@@ -46,38 +46,32 @@ test("the tier comes from the overlay, then Learn's type, then its level, then t
   const overlay = { tiers: { forced: "business" } };
   assert.equal(
     certTier(
-      { slug: "forced", type: "fundamentals", levels: ["intermediate"] },
+      { slug: "forced", type: "fundamentals", level: "intermediate" },
       overlay,
     ),
     "business",
   );
   assert.equal(
-    certTier({ type: "specialty", levels: ["intermediate"] }),
+    certTier({ type: "specialty", level: "intermediate" }),
     "specialty",
   );
+  assert.equal(certTier({ type: "business", level: "beginner" }), "business");
   assert.equal(
-    certTier({ type: "business", levels: ["beginner"] }),
-    "business",
-  );
-  assert.equal(
-    certTier({ type: "fundamentals", levels: ["beginner"] }),
+    certTier({ type: "fundamentals", level: "beginner" }),
     "fundamentals",
   );
+  assert.equal(certTier({ type: "role-based", level: "advanced" }), "expert");
   assert.equal(
-    certTier({ type: "role-based", levels: ["advanced"] }),
-    "expert",
-  );
-  assert.equal(
-    certTier({ type: "role-based", levels: ["intermediate"] }),
+    certTier({ type: "role-based", level: "intermediate" }),
     "associate",
   );
   // GitHub's certifications are "fundamentals" at the intermediate level on Learn.
   assert.equal(
-    certTier({ type: "fundamentals", levels: ["intermediate"] }),
+    certTier({ type: "fundamentals", level: "intermediate" }),
     "associate",
   );
-  assert.equal(certTier({ type: "mos", levels: ["advanced"] }), "expert");
-  // A tracker without levels: the title decides.
+  assert.equal(certTier({ type: "mos", level: "advanced" }), "expert");
+  // A tracker without a level: the title decides.
   assert.equal(
     certTier({ title: "Microsoft Certified: Azure Fundamentals" }),
     "fundamentals",
@@ -133,7 +127,7 @@ test("a map is built from the tracker, the pages and the requirements, and repor
         slug: "admin",
         title: "Microsoft Certified: Admin Associate",
         type: "role-based",
-        levels: ["intermediate"],
+        level: "intermediate",
         roles: ["Administrator"],
         exams: ["AZ-104"],
       },
@@ -141,20 +135,20 @@ test("a map is built from the tracker, the pages and the requirements, and repor
         slug: "architect",
         title: "Microsoft Certified: Architect Expert",
         type: "role-based",
-        levels: ["advanced"],
+        level: "advanced",
         exams: ["AZ-305"],
       },
       {
         slug: "old",
         title: "Microsoft Certified: Old Associate",
-        levels: ["intermediate"],
+        level: "intermediate",
         exams: ["AZ-800"],
       },
       // No exam the hub covers: not on the poster.
       {
         slug: "educator",
         title: "Microsoft Certified Educator",
-        levels: ["intermediate"],
+        level: "intermediate",
         exams: [],
       },
       {
@@ -162,7 +156,7 @@ test("a map is built from the tracker, the pages and the requirements, and repor
         title:
           "Microsoft Office Specialist: Word Associate (Microsoft 365 Apps)",
         type: "mos",
-        levels: ["intermediate"],
+        level: "intermediate",
         exams: [],
       },
     ],
@@ -279,7 +273,7 @@ test("nothing counts toward a retired Expert certification, here as in the dropd
   const certification = (slug, level, exam) => ({
     slug,
     title: `Microsoft Certified: ${slug}`,
-    levels: [level],
+    level,
     exams: [exam],
   });
   const codes = ["XX-100", "XX-500", "XX-600"];
