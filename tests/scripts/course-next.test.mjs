@@ -1675,6 +1675,43 @@ test("the switch that hides unchanged tasks leaves the headings of a course page
   );
 });
 
+test("a link to a task that the switch hides turns the switch off, so that there is a place to go to", () => {
+  const component = readFileSync(
+    join(import.meta.dirname, "../../src/components/CourseVersions.astro"),
+    "utf8",
+  );
+  const reveal = /const reveal = [\s\S]*?\n    \};/.exec(component)[0];
+  // only for a hidden task: a link to one that is shown leaves the switch as it is
+  assert.match(
+    reveal,
+    /if \(!target\.closest\("\[data-course-unchanged\]"\)\) return null;\s*toggle\.checked = false;\s*update\(\);/,
+  );
+  // the click comes before the browser goes to the anchor; an address with an anchor needs the way there too
+  assert.match(component, /if \(link\) reveal\(link\.hash\);/);
+  assert.match(
+    component,
+    /addEventListener\("hashchange", \(\) =>\s*reveal\(location\.hash\)\?\.scrollIntoView\(\)/,
+  );
+});
+
+test("the tabs of the two versions have a mark of their own: a page that is one course has the tabs of its tasks in their place", () => {
+  const component = readFileSync(
+    join(import.meta.dirname, "../../src/components/CourseVersions.astro"),
+    "utf8",
+  );
+  // both kinds of pages with two versions carry it
+  assert.equal((component.match(/<Tabs data-course-strip>/g) ?? []).length, 2);
+  assert.equal((component.match(/<Tabs[ >]/g) ?? []).length, 2);
+  // the script and the styles go by it: with the general mark of a tabs component, "On this page" was empty after a
+  // reader of a course with one version used the switch or opened a "Documentation" tab
+  assert.doesNotMatch(component, /\[data-docs-tabs\]/);
+  assert.equal(
+    (component.match(/> \[data-course-strip\] > \[data-docs-tabs-/g) ?? [])
+      .length,
+    3,
+  );
+});
+
 test("course-file render: a change of wording only makes one course, a change of content two tabs", async () => {
   const { root } = world({ rewordOnly: true });
   const out = join(root, "page.mdx");

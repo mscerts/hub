@@ -40,7 +40,7 @@ const flipped = effective !== undefined && daysUntil(effective) <= 0;
         <input type="checkbox" data-course-only />
         <span>Show only the tasks that changed</span>
       </label>
-      <Tabs>
+      <Tabs data-course-strip>
         <TabItem label={currentLabel ?? ""}>
           <slot name="current" />
         </TabItem>
@@ -68,7 +68,7 @@ const flipped = effective !== undefined && daysUntil(effective) <= 0;
             <input type="checkbox" data-course-only />
             <span>Show only the tasks that changed</span>
           </label>
-          <Tabs>
+          <Tabs data-course-strip>
             <TabItem label={currentLabel ?? ""}>
               <slot name="current" />
             </TabItem>
@@ -94,11 +94,12 @@ const flipped = effective !== undefined && daysUntil(effective) <= 0;
     "[data-course-versions]",
   );
 
-  // the strip of the two tabs of one course page, not the tabs of a task inside them
+  // The strip of the two tabs of one course page. It has a mark of its own: a page that is one course (`single`, or
+  // from the effective day on) has the "Learning | Documentation" tabs of its tasks in the same place.
   const triggersOf = (root: HTMLElement) =>
     Array.from(
       root.querySelectorAll<HTMLElement>(
-        ":scope > [data-docs-tabs] > [data-docs-tabs-scroll] [data-docs-tabs-trigger]",
+        ":scope > [data-course-strip] > [data-docs-tabs-scroll] [data-docs-tabs-trigger]",
       ),
     );
 
@@ -163,6 +164,14 @@ const flipped = effective !== undefined && daysUntil(effective) <= 0;
         );
     });
   };
+  /** The heading of the task that the anchor of an address names. */
+  const linkedTask = (hash: string) => {
+    try {
+      return document.getElementById(decodeURIComponent(hash.slice(1)));
+    } catch {
+      return null;
+    }
+  };
   for (const root of document.querySelectorAll<HTMLElement>(".course-versions")) {
     const toggle = root.querySelector<HTMLInputElement>("[data-course-only]");
     if (!toggle) continue;
@@ -179,7 +188,7 @@ const flipped = effective !== undefined && daysUntil(effective) <= 0;
     // entry for a task of the other version, or for one that the switch hides, would go nowhere.
     const versions = Array.from(
       root.querySelectorAll<HTMLElement>(
-        ":scope > [data-docs-tabs] > [data-docs-tabs-content-wrapper] > [data-docs-tabs-content]",
+        ":scope > [data-course-strip] > [data-docs-tabs-content-wrapper] > [data-docs-tabs-content]",
       ),
     );
     let listed: HTMLElement | undefined = versions[0] ?? root;
@@ -204,6 +213,28 @@ const flipped = effective !== undefined && daysUntil(effective) <= 0;
       tabs.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
     toggle.addEventListener("change", update);
     update();
+    // A note of a task links another task ("It is listed once, under ..."), and the switch hides most of those. Such
+    // a link, or an address with the anchor of a hidden task, turns the switch off, so that there is a place to go to.
+    const reveal = (hash: string) => {
+      const target = linkedTask(hash);
+      if (!onlyChanges || !target || !root.contains(target)) return null;
+      if (!target.closest("[data-course-unchanged]")) return null;
+      toggle.checked = false;
+      update();
+      return target;
+    };
+    root.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+        return;
+      const link = (event.target as Element).closest<HTMLAnchorElement>(
+        'a[href^="#"]',
+      );
+      // before the browser follows the link: it then goes there by itself
+      if (link) reveal(link.hash);
+    });
+    window.addEventListener("hashchange", () =>
+      reveal(location.hash)?.scrollIntoView(),
+    );
   }
 </script>
 
@@ -217,7 +248,7 @@ const flipped = effective !== undefined && daysUntil(effective) <= 0;
   .course-versions[data-flipped] .course-toggle,
   .course-versions[data-flipped] .course-mark,
   .course-versions[data-flipped] .docs-link-card__tag,
-  .course-versions[data-flipped] > [data-docs-tabs] > [data-docs-tabs-scroll] {
+  .course-versions[data-flipped] > [data-course-strip] > [data-docs-tabs-scroll] {
     display: none;
   }
 
