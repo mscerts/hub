@@ -808,8 +808,10 @@ export function rekeyDecisions(store, rekey) {
  * { counts, current: { task, card, moves }, upcoming: { task, card, moves } }. `task` maps a task key to what the
  * heading says ("new", "reworded-upcoming", "reworded-current", "leaves"). `card` maps `<task key>|<page path>` to
  * "added" (only the upcoming course has the page), "removed" (only the course in force has it) or "moved" (both
- * have it, under different tasks: `moves` maps the same key to the text of the task on the other side, where the
- * page goes or where it came from). The cards of a new or a leaving task are marked like any other: a page that
+ * have it, in different places: `moves` maps the same key to the task on the other side, or the skill group whose
+ * fundamentals it is, where the page goes or where it came from). The fundamentals a skill group opens with are
+ * compared like a task (their key is foundationKey), so the marks add up to the numbers of courseContentChanges in the
+ * banner. The cards of a new or a leaving task are marked like any other: a page that
  * only moves to another task is "moved", not removed and added. Every change is marked, however much of the
  * course it touches: showing what differs is the point of the page, so there is no limit (a rewrite is marked
  * like any other change; MAJOR_SHARE only stops `buildNext` from patching one).
@@ -835,23 +837,52 @@ export function versionMarks({ current, next }) {
   );
   marks.current.audience = audience;
   marks.upcoming.audience = audience;
-  const pathsOf = (task) =>
+  // A place that lists pages: a task, or the fundamentals a skill group opens with. A page is listed once in a course.
+  const placeOfTask = (row) =>
+    row && { key: row.key, name: row.text, picks: row.task.picks };
+  const placeOfBasics = (group) =>
+    group?.key &&
+    group.node.foundations?.length && {
+      key: foundationKey(group.key),
+      name: `Fundamentals of ${group.group}`,
+      picks: group.node.foundations,
+    };
+  const pathsOf = (place) =>
     new Set(
-      (task.picks ?? []).map((pick) => pick.target?.path).filter(Boolean),
+      ((place && place.picks) || [])
+        .map((pick) => pick.target?.path)
+        .filter(Boolean),
     );
-  // the task of a course that links a page (a page is listed once in a course)
-  const placeOf = (course) => {
-    const place = new Map();
-    for (const row of rowsOf(course))
-      for (const path of pathsOf(row.task))
-        if (!place.has(path)) place.set(path, row.text);
-    return place;
-  };
-  const wasAt = placeOf(current);
-  const nowAt = placeOf(next);
+  const namesOf = (course) =>
+    new Map(
+      [
+        ...rowsOf(course).map(placeOfTask),
+        ...groupsOf(course).map(placeOfBasics),
+      ]
+        .reverse()
+        .flatMap((place) =>
+          [...pathsOf(place)].map((path) => [path, place.name]),
+        ),
+    );
+  const wasAt = namesOf(current);
+  const nowAt = namesOf(next);
   const mark = (side, key, path, kind, elsewhere) => {
     marks[side].card.set(`${key}|${path}`, kind);
     if (elsewhere) marks[side].moves.set(`${key}|${path}`, elsewhere);
+  };
+  const compare = (old, now) => {
+    const before = pathsOf(old);
+    const after = pathsOf(now);
+    for (const path of after)
+      if (!before.has(path))
+        if (wasAt.has(path))
+          mark("upcoming", now.key, path, "moved", wasAt.get(path));
+        else mark("upcoming", now.key, path, "added");
+    for (const path of before)
+      if (!after.has(path))
+        if (nowAt.has(path))
+          mark("current", old.key, path, "moved", nowAt.get(path));
+        else mark("current", old.key, path, "removed");
   };
   for (const pair of pairs) {
     if (pair.kind === "added") marks.upcoming.task.set(pair.new.key, "new");
@@ -863,25 +894,23 @@ export function versionMarks({ current, next }) {
       marks.upcoming.was.set(pair.new.key, pair.old.text);
       marks.current.was.set(pair.old.key, pair.new.text);
     }
-    const before = pair.old ? pathsOf(pair.old.task) : new Set();
-    const after = pair.new ? pathsOf(pair.new.task) : new Set();
-    for (const path of after)
-      if (!before.has(path))
-        if (wasAt.has(path))
-          mark("upcoming", pair.new.key, path, "moved", wasAt.get(path));
-        else mark("upcoming", pair.new.key, path, "added");
-    for (const path of before)
-      if (!after.has(path))
-        if (nowAt.has(path))
-          mark("current", pair.old.key, path, "moved", nowAt.get(path));
-        else mark("current", pair.old.key, path, "removed");
+    compare(placeOfTask(pair.old), placeOfTask(pair.new));
   }
+  // the fundamentals of a group are compared with those of the group it continues
+  const oldGroups = groupsOf(current);
+  const newGroups = groupsOf(next);
+  const continued = continuedGroups(oldGroups, newGroups, pairs);
+  const kept = new Set(continued.values());
+  for (const group of newGroups)
+    compare(placeOfBasics(continued.get(group)), placeOfBasics(group));
+  for (const group of oldGroups)
+    if (!kept.has(group)) compare(placeOfBasics(group), null);
   return marks;
 }
 
 /**
  * Whether the two courses differ in more than wording: a task that is new or leaves, or a card that is added, removed
- * or moves to another task. When they do not (the guide only reworded some tasks, or moved them around), the page
+ * or moves to another place. When they do not (the guide only reworded some tasks, or moved them around), the page
  * is one course with the reworded tasks marked, not two tabs with the same pages in both (docs/course-next.md).
  */
 export function versionsDiffer(marks) {
@@ -931,8 +960,8 @@ export function previousLabels({ effective }) {
   return {
     current: `Current, from ${day}`,
     previous: `Previous, ${until}`,
-    currentLegend: `For exams taken from ${day}. Green is new since the previous course and yellow moved here from another task.`,
-    previousLegend: `For exams taken ${until}. Red is no longer in the course, yellow moved to another task, and a reworded task keeps its old wording.`,
+    currentLegend: `For exams taken from ${day}. Green is new since the previous course and yellow moved here from another place.`,
+    previousLegend: `For exams taken ${until}. Red is no longer in the course, yellow moved to another place, and a reworded task keeps its old wording.`,
     added: `New from ${day}`,
     reworded: "Reworded",
     rewordedCurrent: `Reworded from ${day}`,
@@ -969,8 +998,8 @@ export function versionLabels({ effective }) {
   return {
     current: `Current, ${until}`,
     upcoming: `Upcoming, from ${day}`,
-    currentLegend: `For exams taken ${until}. Grey ends ${isMonth(effective) ? end : `on ${end}`}, yellow moves to another task, and a reworded task keeps its old wording here.`,
-    upcomingLegend: `For exams taken from ${day}. Green is new, and yellow moves here from another task.`,
+    currentLegend: `For exams taken ${until}. Grey ends ${isMonth(effective) ? end : `on ${end}`}, yellow moves to another place, and a reworded task keeps its old wording here.`,
+    upcomingLegend: `For exams taken from ${day}. Green is new, and yellow moves here from another place.`,
     added: `New from ${day}`,
     reworded: "Reworded",
     rewordedCurrent: `Reworded from ${day}`,

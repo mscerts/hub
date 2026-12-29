@@ -36,7 +36,11 @@ import {
   versionsDiffer,
 } from "../../scripts/lib/course-next.mjs";
 import { buildAudience } from "../../scripts/lib/course-audience.mjs";
-import { groupKeyOf } from "../../scripts/lib/course-foundations.mjs";
+import {
+  foundationKey,
+  groupKeyOf,
+} from "../../scripts/lib/course-foundations.mjs";
+import { courseContentChanges } from "../../src/utils/guide-changes/course-content.mjs";
 import { validateCourse } from "../../scripts/lib/course-format.mjs";
 import { parseGuide } from "../../scripts/lib/course-guide.mjs";
 import { asOfOfHeading } from "../../scripts/lib/guide-history.mjs";
@@ -1150,6 +1154,79 @@ test("versionMarks: new and reworded tasks, leaving tasks and the cards only one
   });
 });
 
+test("versionMarks: the fundamentals of a skill group are compared too, so the marks add up to the numbers of the banner", () => {
+  const { course, next } = twoVersions();
+  const basics = (tree, title) => {
+    const group = tree.domains
+      .flatMap((d) => d.groups)
+      .find((g) => g.title === title);
+    return {
+      group,
+      key: foundationKey(groupKeyOf(group.tasks[0].key)),
+      add: (path) =>
+        (group.foundations = [
+          ...(group.foundations ?? []),
+          { ...pagePick(path, `Card ${path}`), class: "foundation" },
+        ]),
+    };
+  };
+  const [first, second] = course.domains
+    .flatMap((d) => d.groups)
+    .map((g) => g.title);
+  const was = basics(course, first);
+  const now = basics(next, first);
+  was.add("/f/gone");
+  was.add("/f/stays");
+  now.add("/f/stays");
+  now.add("/f/fresh");
+  // from the fundamentals of one group to those of another, and from the fundamentals to a task
+  was.add("/f/other-group");
+  basics(next, second).add("/f/other-group");
+  was.add("/f/to-a-task");
+  const task = now.group.tasks[0];
+  task.picks.push(pagePick("/f/to-a-task", "Card /f/to-a-task"));
+
+  const marks = versionMarks({ current: course, next });
+  const kind = (side, key, path) => marks[side].card.get(`${key}|${path}`);
+  assert.equal(kind("current", was.key, "/f/gone"), "removed");
+  assert.equal(kind("upcoming", now.key, "/f/fresh"), "added");
+  for (const [side, key] of [
+    ["current", was.key],
+    ["upcoming", now.key],
+  ])
+    assert.equal(kind(side, key, "/f/stays"), undefined);
+  assert.equal(kind("current", was.key, "/f/other-group"), "moved");
+  assert.equal(
+    marks.current.moves.get(`${was.key}|/f/other-group`),
+    `Fundamentals of ${second}`,
+  );
+  assert.equal(
+    marks.upcoming.moves.get(`${task.key}|/f/to-a-task`),
+    `Fundamentals of ${first}`,
+  );
+  const changes = Object.values(courseContentChanges(course, next));
+  const total = (side) => changes.reduce((n, kinds) => n + kinds[side], 0);
+  assert.equal(sideCounts(marks.upcoming).cardNew, total("added"));
+  assert.equal(sideCounts(marks.current).cardGone, total("removed"));
+
+  // the page tags them, in the block of the fundamentals
+  const page = renderCoursePrevious(next, course, {
+    marks,
+    labels: previousLabels({ effective: "2026-12-01" }),
+  });
+  assert.match(
+    page,
+    /title="Card \/f\/fresh"[^>]* change="added" tag="New from December 1, 2026"\/>/,
+  );
+  assert.match(
+    page,
+    /title="Card \/f\/gone"[^>]* change="removed" tag="Until November 30, 2026"\/>/,
+  );
+  assert.ok(page.includes(`tag="Moved here from: Fundamentals of ${first}"`));
+  assert.match(page, /title="Card \/f\/stays" href="[^"]*"[^>]*\/>/);
+  assert.doesNotMatch(page, /title="Card \/f\/stays"[^>]* change=/);
+});
+
 test("versionMarks: a rewrite is marked like any other change, there is no limit", () => {
   const course = courseOf(V1);
   const target = upcoming(rewriteEdit);
@@ -1484,8 +1561,8 @@ test("a page that moves to another task is yellow on both sides and says which t
     upcomingPage,
     /<LinkCard title="\/p\/workflow"[^>]* change="added" tag="New from December 1, 2026"\/>/,
   );
-  assert.match(upcomingPage, /yellow moves to another task/);
-  assert.match(upcomingPage, /yellow moves here from another task/);
+  assert.match(upcomingPage, /yellow moves to another place/);
+  assert.match(upcomingPage, /yellow moves here from another place/);
 
   // the page with a previous course says it in the past tense
   const previousPage = renderCoursePrevious(next, course, {
@@ -1500,7 +1577,7 @@ test("a page that moves to another task is yellow on both sides and says which t
     previousPage,
     /title="A card that changes task"[^>]* change="moved" tag="Moved here from: Implement database projects"\/>/,
   );
-  assert.match(previousPage, /yellow moved here from another task/);
+  assert.match(previousPage, /yellow moved here from another place/);
 });
 
 test("the task named on a moved card is cut when it is long", () => {

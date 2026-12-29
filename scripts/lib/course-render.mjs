@@ -531,14 +531,16 @@ function courseBody(
       if (foundations) {
         const markOf = (pick) =>
           marks.get(`${foundations.key}|${pick.target.path}`) ?? null;
+        const change = (pick) =>
+          changeOf ? changeOf(foundations, pick) : null;
         out.push(
           headings.h(4, "Fundamentals"),
           "",
           "The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.",
           "",
           "<Tabs>",
-          ...tab("Learning", foundations.learning, markOf),
-          ...tab("Documentation", foundations.docs, markOf),
+          ...tab("Learning", foundations.learning, markOf, change),
+          ...tab("Documentation", foundations.docs, markOf, change),
           "</Tabs>",
           "",
         );
@@ -739,8 +741,8 @@ const shorten = (text) =>
 
 /**
  * One version of a course inside a tab: plain HTML headings with marked tasks, and the cards marked that only this
- * version has ("added", green), that only the other version has ("removed", red) or that sit under another task in
- * the other version ("moved", yellow, the tag says which task). `side` is one side of versionMarks; `moved` is the
+ * version has ("added", green), that only the other version has ("removed", red) or that sit in another place in the
+ * other version ("moved", yellow, the tag names the task or whose fundamentals it is). `side` is one side of versionMarks; `moved` is the
  * start of the tag of a moved card ("Moves to" on the old side, "Moves here from" on the new one). `ending` is
  * the course in force while the change is only upcoming: what leaves is still right for the exam until the day, so
  * it is grey ("ends"), not red; red is for the previous course once the change has taken effect.
