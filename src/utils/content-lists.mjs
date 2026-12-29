@@ -53,6 +53,11 @@ const VOUCHER_CARDS = {
       "Save on Microsoft certification exams after verifying your student status.",
     chips: ["30% Fundamentals", "45% role-based", "Verified students"],
   },
+  "vouchers/educators": {
+    summary:
+      "Request a voucher for the exam of the course you teach, or book as a certified trainer.",
+    chips: ["Free or discounted", "Teachers", "Trainers"],
+  },
   "vouchers/betaexams": {
     summary:
       "Find out how Microsoft beta exam offers work and where to find codes.",

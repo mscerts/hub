@@ -24,11 +24,12 @@ const FOREVER = "Does not expire";
  * https://learn.microsoft.com/credentials/support/credential-expiration-policy, and for GitHub's certifications the
  * Microsoft Credentials Roundup of December 2026 (one year, only GitHub Foundations does not expire). Learn lists
  * those as "fundamentals" too, but above the beginner level. Business certifications are not in the policy: they do
- * not expire (maintainer, 2026-12-29).
+ * not expire (maintainer, 2026-12-29), except GitHub's: https://learn.github.com/certification/agenticbusiness gives
+ * the certification of GH-700 a validity of 12 months (read on 2026-12-29).
  */
 function validityOf({ slug, type, level }) {
-  // GitHub's business certification (GH-700): Microsoft has not said which of the two rules it follows.
-  if (slug === "agentic-ai-business-professional") return "";
+  // GitHub's business certification (GH-700), whichever type Learn gives it
+  if (slug === "agentic-ai-business-professional") return YEARLY;
   switch (type) {
     case "role-based":
     case "specialty":

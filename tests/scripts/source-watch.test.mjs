@@ -1977,8 +1977,8 @@ test("the committed watch list leaves the pages another monitor owns to that mon
     /measureup\.com/,
     /\/credentials\/certifications\/exams\//,
     /\/resources\/study-guides\//,
-    // training content; the training FAQ under support/ is a policy page
-    /learn\.microsoft\.com\/training\/(?!support\/)/,
+    // training content; the training FAQ under support/ and the programmes for educators are policy pages
+    /learn\.microsoft\.com\/training\/(?!support\/|educator-center\/programs\/)/,
     /github\.com\/MicrosoftLearning/i,
     /learn\.microsoft\.com\/credentials\/applied-skills/,
   ];

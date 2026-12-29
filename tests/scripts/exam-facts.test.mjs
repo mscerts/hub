@@ -70,14 +70,13 @@ test("the validity follows Microsoft's rule for the type of the certification", 
   );
   assert.equal(validity({ type: "business" }), "Does not expire");
   assert.equal(validity({ type: "mos" }), "5 years");
-  // GitHub's business certification: Microsoft has not said which rule it follows
-  assert.equal(
-    validity({
-      slug: "agentic-ai-business-professional",
-      type: "fundamentals",
-    }),
-    undefined,
-  );
+  // GitHub's business certification is valid for a year, whichever type Learn gives it
+  for (const type of ["fundamentals", "business"]) {
+    assert.equal(
+      validity({ slug: "agentic-ai-business-professional", type }),
+      "1 year, free online renewal",
+    );
+  }
   assert.equal(validity({ type: "something-new" }), undefined);
 });
 

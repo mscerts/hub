@@ -189,6 +189,11 @@ const voucherItems: DocsSidebarItem[] = [
     badge: { text: "30%/*45%", variant: "note" },
   },
   {
+    label: "Teachers and Trainers",
+    href: docsPath("vouchers/educators"),
+    badge: { text: "*100%", variant: "note" },
+  },
+  {
     label: "Replay/Retake Vouchers",
     href: docsPath("vouchers/mindhubreplayvoucherbundles"),
   },
