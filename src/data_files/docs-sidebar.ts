@@ -107,6 +107,10 @@ const guideItems: DocsSidebarItem[] = [
   },
   { label: "Exam Experience", href: docsPath("guide/takingtheexams") },
   {
+    label: "When Something Goes Wrong",
+    href: docsPath("guide/examproblems"),
+  },
+  {
     label: "Opportunities for Students",
     href: docsPath("guide/studentopportunities"),
   },
@@ -188,6 +192,11 @@ const voucherItems: DocsSidebarItem[] = [
     label: "Student Discount",
     href: docsPath("vouchers/studentdiscount"),
     badge: { text: "30%/*45%", variant: "note" },
+  },
+  {
+    label: "Teachers and Trainers",
+    href: docsPath("vouchers/educators"),
+    badge: { text: "*100%", variant: "note" },
   },
   {
     label: "Replay/Retake Vouchers",

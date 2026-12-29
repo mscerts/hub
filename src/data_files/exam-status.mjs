@@ -3,7 +3,12 @@ export const examStatuses = {
     "AI-300": { text: "NEW", variant: "success", since: "2026-09-24" },
     "AI-500": { text: "NEW", variant: "success", since: "2026-09-30" },
     "AZ-400": { text: "RETIRING", variant: "danger" },
-    "AZ-401": { text: "BETA", variant: "tip" },
+    "AZ-401": {
+      text: "NEW",
+      variant: "success",
+      since: "2026-12-28",
+      leftBeta: true,
+    },
     "AZ-800": { text: "RETIRED", variant: "note" },
     "AZ-801": { text: "RETIRED", variant: "note" },
     "AZ-802": { text: "NEW", variant: "success", since: "2026-09-24" },
@@ -51,6 +56,13 @@ export const examStatuses = {
 // shows it through `visibleExamStatuses`, which leaves it out from the 90th
 // day on, at the next build. The entry can stay in this file afterwards or be
 // deleted; nothing needs to remove it.
+//
+// `leftBeta: true` on a NEW exam says that it came out of beta on its `since`
+// day. For the next 10 business days its page then tells the people who took it
+// during the beta when to expect their result (src/utils/beta-results.mjs).
+// Take it off when Microsoft has released the results earlier. When Microsoft
+// announced another time for an exam's results, `betaResultWeeks: 8` next to it
+// says so (GH-700, "approximately eight weeks after the beta period concludes").
 export const NEW_BADGE_DAYS = 90;
 
 const DAY_MS = 86_400_000;

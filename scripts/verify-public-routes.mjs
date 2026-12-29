@@ -2,6 +2,7 @@ import { access, readdir, readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { betaResultsNote } from "../src/utils/beta-results.mjs";
 import { examFacts } from "../src/utils/exam-facts.mjs";
 import { readExamName } from "../src/utils/exam-name.mjs";
 import {
@@ -355,6 +356,44 @@ export async function verifyExamFacts(distDir, certifications) {
 }
 
 /**
+ * The page of an exam that has just left beta, and its Markdown copy, tell the people who took the beta when their
+ * result comes (src/utils/beta-results.mjs).
+ */
+export async function verifyBetaResults(
+  distDir,
+  noteOf = (code) => betaResultsNote(code),
+) {
+  const errors = [];
+  let checked = 0;
+  for (const area of EXAM_AREAS) {
+    const folder = join(distDir, "certs", area);
+    for (const code of await readdir(folder).catch(() => [])) {
+      const html = await readFile(
+        join(folder, code, "index.html"),
+        "utf8",
+      ).catch(() => "");
+      const note = html.includes('id="docs-main"')
+        ? noteOf(code.toUpperCase())
+        : null;
+      if (!note) continue;
+      checked++;
+      const copy = await readFile(join(folder, `${code}.md`), "utf8").catch(
+        () => "",
+      );
+      if (!html.includes("data-beta-results"))
+        errors.push(
+          `/certs/${area}/${code}/: the page has no note for the people who took the beta`,
+        );
+      if (!copy.includes(note[0].text))
+        errors.push(
+          `/certs/${area}/${code}.md: the copy has no note for the people who took the beta`,
+        );
+    }
+  }
+  return { checked, errors };
+}
+
+/**
  * A page with the banner of a study guide change says the same at the top of its Markdown copy, which assistants
  * read in place of the page (guideChangeMarkdown in src/utils/guide-change.mjs). The change page has no copy.
  */
@@ -464,6 +503,8 @@ export async function verifyPublicRoutes(
   const facts = await verifyExamFacts(distDir, certifications);
   assert.deepEqual(facts.errors, []);
   assert.ok(facts.checked > 0, "no exam page names its certification");
+  const betaResults = await verifyBetaResults(distDir);
+  assert.deepEqual(betaResults.errors, []);
   const notices = await verifyChangeNotices(distDir);
   assert.deepEqual(notices.errors, []);
 

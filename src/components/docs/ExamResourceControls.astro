@@ -1,4 +1,12 @@
-<form data-resource-controls data-collapsed hidden class="mb-5">
+---
+interface Props {
+  /** The groups that have resources, each with the address of its heading. */
+  groups?: { label: string; id: string }[];
+}
+const { groups = [] } = Astro.props;
+---
+
+<form data-resource-controls data-collapsed hidden class="mb-3">
   <div class="flex flex-wrap items-center gap-2">
     <label class="relative min-w-0 flex-1">
       <span class="sr-only">Search resources</span>
@@ -108,6 +116,26 @@
     </button>
   </div>
 </form>
+{
+  groups.length > 1 && (
+    <nav
+      data-resource-jumps
+      data-pagefind-ignore
+      aria-label="Kinds of resources"
+      class="mb-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"
+    >
+      <span class="text-muted-foreground">Go to</span>
+      {groups.map(({ label, id }) => (
+        <a
+          href={`#${id}`}
+          class="rounded-sm py-1 font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  )
+}
 
 <style>
   :global([data-resource-box] [data-resource-group]) {
@@ -116,7 +144,9 @@
     gap: 1rem;
   }
   :global(
-    [data-resource-box] [data-resource-group] > :is(.docs-link-card, .grid)
+    [data-resource-box]
+      [data-resource-group]
+      > :is(.docs-link-card, .grid, aside)
   ) {
     margin-block: 0;
   }
@@ -254,8 +284,7 @@
   }
 
   [data-filters-toggle],
-  :global([data-resource-controls] label[data-tone]:not(:has(input:checked))),
-  :global([data-resource-tag]) {
+  :global([data-resource-controls] label[data-tone]:not(:has(input:checked))) {
     border-color: var(--nb-border-strong);
     color: var(--nb-foreground);
     background: var(--nb-muted);
@@ -265,7 +294,6 @@
       [data-resource-box]
       :is(
         [data-filters-toggle],
-        [data-resource-tag][aria-pressed="false"],
         label[data-tone]:not(:has(input:checked))
       )
   ) {
@@ -274,21 +302,11 @@
     color: #eef5ff;
   }
   :global(
-    [data-resource-box]
-      :is([data-filters-toggle], label[data-tone], [data-resource-tag]):hover
+    [data-resource-box] :is([data-filters-toggle], label[data-tone]):hover
   ) {
     outline: 2px solid var(--nb-primary);
     outline-offset: 1px;
   }
-  :global([data-resource-box] button[data-resource-tag][aria-pressed="true"]) {
-    color: var(--nb-background);
-    background: var(--nb-primary);
-    border-color: var(--nb-primary);
-  }
-  :global([data-resource-tag][aria-pressed="true"]::before) {
-    content: "✓ ";
-  }
-  :global([data-resource-tag]:focus-visible),
   :global([data-resource-controls] [data-chips] button:focus-visible) {
     outline: 2px solid var(--nb-primary);
     outline-offset: 1px;
@@ -296,7 +314,6 @@
 </style>
 
 <script>
-  import { examResource } from "@utils/exam-resource.mjs";
   for (const box of document.querySelectorAll<HTMLElement>(
     "[data-resource-box]",
   )) {
@@ -316,6 +333,9 @@
     const groups = [
       ...box.querySelectorAll<HTMLElement>("[data-resource-group]"),
     ];
+    const jumps = [
+      ...box.querySelectorAll<HTMLAnchorElement>("[data-resource-jumps] a"),
+    ];
     const parse = (value: string | undefined) =>
       (value ?? "")
         .split(",")
@@ -332,92 +352,19 @@
       Restricted: "restricted",
     };
     const toneFor = (value: string) => TONE[value] ?? "format";
-    const filters = new Map<string, HTMLInputElement>();
-    // A label filters the list, so the cards above its card go or come back: the card stays where it was in the
-    // window. When the filter hides that card too, the nearest one that is left takes its place.
-    const keepInPlace = (card: HTMLElement, top: number) => {
-      const cards: HTMLElement[] = resources.map((resource) => resource.card);
-      const at = cards.indexOf(card);
-      const next =
-        cards.slice(at).find((other) => !other.hidden) ??
-        cards.slice(0, at).findLast((other) => !other.hidden);
-      if (!next) return;
-      if (next !== card) next.querySelector("a")?.focus({ preventScroll: true });
-      window.scrollBy({
-        top: next.getBoundingClientRect().top - top,
-        behavior: "instant",
-      });
-    };
-    const resources = groups.flatMap((group) => {
-      return [
-        ...group.querySelectorAll<HTMLAnchorElement>("a.docs-link-card"),
-      ].map((card) => {
-        const copy = card.querySelector<HTMLElement>(".min-w-0:not(.flex)")!;
-        const title = copy.firstElementChild!;
-        const defaults = examResource(
-          group.dataset.resourceGroup,
-          title.textContent,
-          card.getAttribute("href"),
-        );
-        const source = parse(card.dataset.resourceSource ?? defaults.source);
-        const format = parse(
-          card.dataset.resourceFormat ??
-            group.dataset.resourceFormat ??
-            defaults.format,
-        );
-        const access = parse(
-          card.dataset.resourceAccess ??
-            group.dataset.resourceAccess ??
-            defaults.access,
-        );
-        const provider = parse(
-          card.dataset.resourceProvider ?? defaults.provider,
-        );
-        // Stretch the title link across the card, keeping buttons outside the link.
-        const wrapper = document.createElement("div");
-        wrapper.className = `${card.className} relative`;
-        card.replaceWith(wrapper);
-        wrapper.append(...card.childNodes);
-        card.className =
-          "block no-underline! after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-primary";
-        title.replaceWith(card);
-        card.append(title);
-        const tags = document.createElement("span");
-        tags.className = "mt-2 flex flex-wrap gap-1.5";
-        for (const [kind, value] of [
-          ...source.map((value) => ["source", value] as const),
-          ...provider
-            .filter((value) => !source.includes(value))
-            .map((value) => ["provider", value] as const),
-          ...format.map((value) => ["format", value] as const),
-          ...access.map((value) => ["access", value] as const),
-        ]) {
-          const tag = document.createElement("button");
-          tag.type = "button";
-          tag.className =
-            "relative min-h-9 md:min-h-8 cursor-pointer rounded-md border px-2.5 py-1 text-sm font-medium";
-          const key = `${kind}:${value}`;
-          tag.dataset.resourceTag = key;
-          tag.setAttribute("aria-label", `Filter by ${kind}: ${value}`);
-          tag.addEventListener("click", () => {
-            const { top } = wrapper.getBoundingClientRect();
-            filters.get(key)!.click();
-            keepInPlace(wrapper, top);
-          });
-          tag.textContent = value;
-          tags.append(tag);
-        }
-        copy.append(tags);
-        return {
-          card: wrapper,
-          source,
-          provider,
-          format,
-          access,
-          text: `${copy.textContent} ${new URL(card.href).hostname} ${provider.join(" ")} ${source.join(" ")} ${format.join(" ")} ${access.join(" ")}`.toLowerCase(),
-        };
-      });
-    });
+    // The properties and the line that shows them are written into the cards by src/utils/render-tabs.mjs.
+    const resources = groups.flatMap((group) =>
+      [...group.querySelectorAll<HTMLAnchorElement>("a.docs-link-card")].map(
+        (card) => ({
+          card,
+          source: parse(card.dataset.resourceSource),
+          format: parse(card.dataset.resourceFormat),
+          access: parse(card.dataset.resourceAccess),
+          provider: parse(card.dataset.resourceProvider),
+          text: `${card.textContent} ${card.hostname}`.toLowerCase(),
+        }),
+      ),
+    );
     const keys = ["source", "format", "access", "provider"] as const;
     for (const key of keys) {
       const options = form.querySelector(
@@ -434,7 +381,6 @@
         checkbox.type = "checkbox";
         checkbox.name = key;
         checkbox.value = value;
-        filters.set(`${key}:${value}`, checkbox);
         checkbox.className = "sr-only cursor-pointer";
         const mark = document.createElement("span");
         mark.setAttribute("aria-hidden", "true");
@@ -461,14 +407,6 @@
         key,
         values: selected.getAll(key),
       }));
-      for (const tag of box.querySelectorAll<HTMLElement>(
-        "[data-resource-tag]",
-      )) {
-        tag.setAttribute(
-          "aria-pressed",
-          String(filters.get(tag.dataset.resourceTag!)!.checked),
-        );
-      }
       let count = 0;
       for (const resource of resources) {
         const matches =
@@ -481,6 +419,11 @@
         resource.card.hidden = !matches;
         if (matches) count++;
       }
+      countBadge.textContent = String(
+        form.querySelectorAll("input:checked").length,
+      );
+      countBadge.hidden = countBadge.textContent === "0";
+      const filtered = Boolean(query.value.trim()) || !countBadge.hidden;
       for (const group of groups) {
         for (const grid of group.querySelectorAll<HTMLElement>(
           ":scope > .grid",
@@ -489,6 +432,11 @@
             Boolean(grid.querySelector(".docs-link-card")) &&
             !grid.querySelector(".docs-link-card:not([hidden])");
         }
+        // While the list is filtered, a group without a match goes, with its heading, its notes and its link.
+        group.hidden =
+          filtered && !group.querySelector(".docs-link-card:not([hidden])");
+        const jump = jumps.find(({ hash }) => hash === `#${group.id}`);
+        if (jump) jump.hidden = group.hidden;
       }
       status.textContent =
         count === 0
@@ -496,11 +444,7 @@
           : count === resources.length
             ? `${count} resources`
             : `${count} of ${resources.length} resources`;
-      countBadge.textContent = String(
-        form.querySelectorAll("input:checked").length,
-      );
-      countBadge.hidden = countBadge.textContent === "0";
-      clearButton.hidden = !query.value.trim() && countBadge.hidden;
+      clearButton.hidden = !filtered;
       rebuildChips();
     };
 

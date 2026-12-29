@@ -150,8 +150,10 @@ function buildReport(wentGA) {
     `${rows}\n\n` +
     'See the "Beta and Retiring Exam Tracking" runbook (`docs/monitors/beta-and-retiring-exams.md`) for how to process these ' +
     "(replace the BETA badge in `src/data_files/exam-status.mjs` with " +
-    `\`{ text: "NEW", variant: "success", since: "${new Date().toISOString().slice(0, 10)}" }\`, ` +
-    "which the site hides by itself after 90 days (use the day Microsoft announced the exam as generally available if you know it), " +
+    `\`{ text: "NEW", variant: "success", since: "${new Date().toISOString().slice(0, 10)}", leftBeta: true }\`, ` +
+    "which the site hides by itself after 90 days (use the day Microsoft announced the exam as generally available if you know it; " +
+    "`leftBeta` puts a note on the exam page for the people who took the beta: their results take up to 10 business days. " +
+    "When the exam's beta note names another time for them, as GH-700's does, add it as `betaResultWeeks: 8`), " +
     "remove the beta `:::tip` and `:::note` from the exam page and update its Get Started card).\n"
   );
 }

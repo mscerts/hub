@@ -6,6 +6,7 @@ import MeasureUpBanner from "../../../assets/images/mUdec2026.webp";
 import { recentExamStatuses, examStatusNames } from "@data/exam-status.mjs";
 import retiringExams from "@data/retiring-exams.json";
 import betaExams from "@data/beta-exams.json";
+import { betaResultsDue } from "@utils/beta-results.mjs";
 import { statusNote } from "@utils/status-note.mjs";
 import { compareVoucherRecency } from "@utils/voucher-recency";
 import { isUpcomingVoucher } from "@utils/voucher-upcoming.mjs";
@@ -80,6 +81,7 @@ const statusChanges = Object.entries(
       status: status.text,
       note: statusNote(status.text, {
         beta: betaEntries.get(code),
+        betaResults: betaResultsDue(code),
         retirementDate: retirementDates[code],
       }),
       href: docIds.has(id) ? `/certs/${id}/` : `/certs/archive/${id}/`,

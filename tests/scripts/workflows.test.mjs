@@ -1181,6 +1181,8 @@ test("the MCP server is deployed again when a file changes that its content is m
     const source = read(join(root, file));
     for (const [, path] of source.matchAll(/\bfrom\s+"(\.[^"]+)"/g))
       follow(relative(root, join(root, dirname(file), path)));
+    // the server takes its date format from this one, which only names its tracker in the messages of its checks
+    if (file === join("scripts", "lib", "beta-note.mjs")) return;
     for (const [, name] of source.matchAll(/["/]([\w-]+\.json)"/g))
       if (existsSync(join(root, "src", "data_files", name)))
         files.add(`src/data_files/${name}`);

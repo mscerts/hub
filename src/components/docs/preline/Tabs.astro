@@ -9,7 +9,7 @@ const { syncKey, class: className, ...attrs } = Astro.props;
 const state = Astro.locals as { docsTabsCount?: number };
 const ordinal = (state.docsTabsCount ?? 0) + 1;
 state.docsTabsCount = ordinal;
-const { html, tabs, resourceBox } = renderTabPanels(
+const { html, tabs, resourceBox, groups } = renderTabPanels(
   await Astro.slots.render("default"),
   `docs-tabs-${ordinal}`,
   Astro.url.pathname,
@@ -20,7 +20,7 @@ const { html, tabs, resourceBox } = renderTabPanels(
   <section class="not-prose" aria-label="Resources">
     <h3 class="mb-4 text-xl font-semibold text-foreground">Resources</h3>
     <div data-resource-box>
-      <ExamResourceControls />
+      <ExamResourceControls groups={groups} />
       <Fragment set:html={html} />
     </div>
   </section>

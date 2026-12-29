@@ -1,0 +1,28 @@
+---
+// The note on the page of an exam that has just left beta: when the people who took it during the beta get their
+// result. The exam page shows it by itself (src/pages/certs/[...slug].astro); the words are in beta-results.mjs.
+import { Aside } from "@components/docs";
+import type { betaResultsNote } from "@utils/beta-results.mjs";
+
+interface Props {
+  note: NonNullable<ReturnType<typeof betaResultsNote>>;
+}
+
+const { note } = Astro.props;
+---
+
+<Aside type="note" data-beta-results>
+  <p>
+    {
+      note.map(({ text, href, strong }) =>
+        href ? (
+          <a href={href}>{text}</a>
+        ) : strong ? (
+          <strong>{text}</strong>
+        ) : (
+          <Fragment>{text}</Fragment>
+        ),
+      )
+    }
+  </p>
+</Aside>

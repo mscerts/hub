@@ -1,7 +1,8 @@
 // The facts of the certification an exam leads to: its name, level, exam time and how long it is valid. An exam page
 // shows them under its title (DocsShell.astro), its Markdown copy and the MCP server give them in words. The New Exam
 // Monitor records them from Microsoft Learn (`certifications` in src/data_files/learn-exams.json), so nobody writes
-// them into a page. What Microsoft does not state is left out.
+// them into a page. What Microsoft does not state is left out; an exam time that the certification page lacks comes
+// from Microsoft's table of exam times by type.
 import { examStatuses } from "../data_files/exam-status.mjs";
 
 const LEARN = "https://learn.microsoft.com/credentials/certifications/";
@@ -23,11 +24,12 @@ const FOREVER = "Does not expire";
  * https://learn.microsoft.com/credentials/support/credential-expiration-policy, and for GitHub's certifications the
  * Microsoft Credentials Roundup of December 2026 (one year, only GitHub Foundations does not expire). Learn lists
  * those as "fundamentals" too, but above the beginner level. Business certifications are not in the policy: they do
- * not expire (maintainer, 2026-12-29).
+ * not expire (maintainer, 2026-12-29), except GitHub's: https://learn.github.com/certification/agenticbusiness gives
+ * the certification of GH-700 a validity of 12 months (read on 2026-12-29).
  */
 function validityOf({ slug, type, level }) {
-  // GitHub's business certification (GH-700): Microsoft has not said which of the two rules it follows.
-  if (slug === "agentic-ai-business-professional") return "";
+  // GitHub's business certification (GH-700), whichever type Learn gives it
+  if (slug === "agentic-ai-business-professional") return YEARLY;
   switch (type) {
     case "role-based":
     case "specialty":
@@ -41,6 +43,47 @@ function validityOf({ slug, type, level }) {
     default:
       return "";
   }
+}
+
+/**
+ * Microsoft's exam times by type: https://learn.microsoft.com/credentials/support/exam-duration-exam-experience
+ * (business certifications and GitHub's are not in that table). An associate or expert exam takes 100 minutes, and 120
+ * when it may contain labs.
+ */
+const MINUTES_BY_TYPE = {
+  fundamentals: 45,
+  mos: 50,
+  "role-based": 100,
+  specialty: 100,
+};
+const WITHOUT_LABS = 100;
+const WITH_LABS = 120;
+
+/**
+ * "100 minutes (+20 minutes if you get labs)". Microsoft gives no list of the exams with labs: they can come in every
+ * role-based exam except the architect ones (maintainer, 2026-12-29).
+ */
+function examTimeOf(code, certs) {
+  const github = code.startsWith("GH-");
+  const minutes =
+    agreed(certs.map((cert) => cert.minutes)) ||
+    (github ? "" : agreed(certs.map(({ type }) => MINUTES_BY_TYPE[type])));
+  if (!minutes) return "";
+  const labs =
+    !github &&
+    certs.every(
+      ({ type, title }) =>
+        ["role-based", "specialty"].includes(type) &&
+        !/\barchitect\b/i.test(title),
+    );
+  if (labs && minutes === WITHOUT_LABS) {
+    return `${minutes} minutes (+${WITH_LABS - WITHOUT_LABS} minutes if you get labs)`;
+  }
+  // The certification page already gives the longer time.
+  if (labs && minutes === WITH_LABS) {
+    return `${minutes} minutes (extra time for labs included)`;
+  }
+  return `${minutes} minutes`;
 }
 
 /** The one value that all certifications of an exam that state one agree on, else "". */
@@ -65,7 +108,6 @@ export function certificationFacts(
 ) {
   const certs = certifications.filter(({ exams }) => exams.includes(code));
   if (!code || certs.length === 0) return undefined;
-  const minutes = agreed(certs.map((cert) => cert.minutes));
   // A retired certification can't be renewed: the notice at the top of such a page says what applies.
   const badge = Object.values(statuses).find((exams) => exams[code])?.[code];
   const ending = ["RETIRING", "RETIRED"].includes(badge?.text ?? "");
@@ -75,7 +117,7 @@ export function certificationFacts(
       href: `${LEARN}${slug}/${TRACKING}`,
     })),
     level: agreed(certs.map((cert) => LEVELS[cert.level])),
-    examTime: minutes ? `${minutes} minutes` : "",
+    examTime: examTimeOf(code, certs),
     validity: ending ? "" : agreed(certs.map(validityOf)),
   };
 }
