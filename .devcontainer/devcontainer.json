@@ -29,8 +29,10 @@
         "[astro]": {
           "editor.defaultFormatter": "astro-build.astro-vscode"
         },
+        // A content page keeps the layout it was written in: Prettier would rewrite
+        // most of it on every save and break the commented-out tabs of 25 pages
         "[mdx]": {
-          "editor.defaultFormatter": "esbenp.prettier-vscode"
+          "editor.formatOnSave": false
         }
       }
     }
