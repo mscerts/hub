@@ -221,7 +221,7 @@
 
   @media (hover: none) { .f-only { opacity: 1; } }
   @media (max-width: 760px) {
-    #bar { padding: 8px 10px; gap: 6px 8px; } #bar h1, #built, .home .logo { display: none; } .home .mark { display: block; height: 30px; }
+    #bar { padding: 8px 10px; gap: 6px 8px; } #built, .home .logo { display: none; } #bar h1 { position: absolute; clip-path: inset(50%); } /* still read out */ .home .mark { display: block; height: 30px; }
     #search { flex: 1 1 0; min-width: 0; gap: 6px; } #q { font-size: 16px; height: 40px; } #bar > .btn { min-height: 40px; }
     #strip { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -10px; padding: 0 10px; } #strip::-webkit-scrollbar { display: none; } #strip > * { flex: none; }
     .chip { min-height: 32px; max-width: 250px; flex: none; } #strip .plain { min-height: 32px; }

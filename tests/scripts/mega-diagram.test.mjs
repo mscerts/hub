@@ -785,8 +785,10 @@ test("the page of the site is the diagram, with links that stay on the site", ()
     assert.doesNotMatch(tag, /target=/, tag);
     assert.ok(routes.has(href), `${href} is no page of the site`);
   }
-  // the site's search knows the page by its name and its description
+  // the title is there for a screen reader, also on a phone, where nobody sees it
   assert.match(written, /<h1>Mega Diagram<\/h1>/);
+  assert.doesNotMatch(head, /\bh1\b[^{}]*\{[^}]*(?:display: ?none|visibility)/);
+  // the site's search knows the page by its name and its description
   assert.match(
     read("src/pages/certs/mega-diagram.astro"),
     /<p data-pagefind-body hidden>\{description\}<\/p>/,
