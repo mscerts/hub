@@ -43,12 +43,8 @@ const searchId = "site-search-dialog";
           />
           <input
             data-search-input
-            role="combobox"
-            aria-expanded="false"
-            aria-haspopup="listbox"
-            aria-autocomplete="list"
-            aria-controls="search-listbox"
             type="text"
+            aria-label="Search documentation"
             placeholder="Search documentation..."
             class="min-w-0 flex-1 border-0 bg-transparent text-sm text-neutral-100 placeholder:text-neutral-400 focus:outline-none"
             autocomplete="off"
@@ -67,9 +63,6 @@ const searchId = "site-search-dialog";
 
         <div
           data-search-results
-          role="listbox"
-          id="search-listbox"
-          aria-orientation="vertical"
           class="max-h-[min(32rem,55vh)] min-h-40 overflow-y-auto p-2"
         >
           <p
@@ -78,7 +71,10 @@ const searchId = "site-search-dialog";
           >
             Type to search...
           </p>
+          <ul data-search-list role="list" aria-label="Search results" hidden></ul>
         </div>
+        {/* For screen readers. It is always there, because a line that only appears with its text is often not read out. */}
+        <p data-search-status role="status" class="sr-only"></p>
         <div
           data-search-pagination
           hidden
@@ -86,7 +82,6 @@ const searchId = "site-search-dialog";
         >
           <p
             data-search-count
-            role="status"
             class="mb-2 text-xs text-neutral-400"
           ></p>
           <button
@@ -152,7 +147,7 @@ const searchId = "site-search-dialog";
   const getElements = () => ({
     dialog: document.querySelector<HTMLDialogElement>("[data-search-dialog]"),
     input: document.querySelector<HTMLInputElement>("[data-search-input]"),
-    results: document.querySelector<HTMLElement>("[data-search-results]"),
+    results: document.querySelector<HTMLElement>("[data-search-list]"),
     empty: document.querySelector<HTMLElement>("[data-search-empty]"),
     overlay: document.querySelector<HTMLElement>("[data-search-overlay]"),
   });
@@ -171,14 +166,6 @@ const searchId = "site-search-dialog";
     await pagefind.init();
     await pagefind.options({ ranking: searchRanking });
     return pagefind;
-  };
-
-  const clearResults = (input: HTMLInputElement, results: HTMLElement) => {
-    results
-      .querySelectorAll<HTMLElement>("[role='option']")
-      .forEach((result) => result.remove());
-    input.setAttribute("aria-expanded", "false");
-    input.removeAttribute("aria-activedescendant");
   };
 
   const appendSafeSnippetNode = (node: Node, parent: Node) => {
@@ -206,12 +193,10 @@ const searchId = "site-search-dialog";
     );
   };
 
-  const buildResult = (result: SearchResult, index: number) => {
-    const option = document.createElement("div");
-    option.id = `search-result-${index}`;
-    option.setAttribute("role", "option");
-    option.setAttribute("aria-selected", "false");
-    option.className =
+  // A result is a plain list entry: the link to the page and, in a list of their own, the links to its sections.
+  const buildResult = (result: SearchResult) => {
+    const item = document.createElement("li");
+    item.className =
       "cursor-pointer rounded-lg px-2 py-2 transition-colors hover:bg-[#2d2d2d] focus-within:bg-[#2d2d2d]";
 
     const link = document.createElement("a");
@@ -219,36 +204,39 @@ const searchId = "site-search-dialog";
     link.className =
       "block truncate text-sm font-medium text-neutral-100 no-underline outline-none";
     link.textContent = result.title;
-    option.appendChild(link);
+    item.appendChild(link);
 
     if (result.snippet) {
       const snippet = document.createElement("p");
       snippet.className =
         "mt-1 line-clamp-2 text-xs leading-relaxed text-neutral-400";
       renderSafeSnippet(snippet, result.snippet);
-      option.appendChild(snippet);
+      item.appendChild(snippet);
     }
 
     if (result.subResults.length > 0) {
-      const subList = document.createElement("div");
+      const subList = document.createElement("ul");
+      subList.setAttribute("role", "list");
       subList.className = "mt-2 border-l border-neutral-700 pl-3";
       result.subResults.slice(0, 3).forEach((subResult) => {
+        const subItem = document.createElement("li");
         const subLink = document.createElement("a");
         subLink.href = subResult.url;
         subLink.className =
           "block truncate py-0.5 text-xs text-neutral-400 no-underline hover:text-neutral-200";
         subLink.textContent = subResult.title;
-        subList.appendChild(subLink);
+        subItem.appendChild(subLink);
+        subList.appendChild(subItem);
       });
-      option.appendChild(subList);
+      item.appendChild(subList);
     }
 
-    option.addEventListener("click", (event) => {
+    item.addEventListener("click", (event) => {
       if ((event.target as Element | null)?.closest("a")) return;
       link.click();
     });
 
-    return option;
+    return item;
   };
 
   const initializeSearch = () => {
@@ -278,6 +266,7 @@ const searchId = "site-search-dialog";
       "[data-search-pagination]",
     )!;
     const count = dialog.querySelector<HTMLElement>("[data-search-count]")!;
+    const status = dialog.querySelector<HTMLElement>("[data-search-status]")!;
     const more = dialog.querySelector<HTMLButtonElement>("[data-search-more]")!;
 
     const nav = navigator as Navigator & {
@@ -293,12 +282,29 @@ const searchId = "site-search-dialog";
       });
     }
 
-    let activeIndex = -1;
     let searchTimer: ReturnType<typeof setTimeout> | undefined;
     let activeController: AbortController | undefined;
     let matches: PagefindSearchResponse["results"] = [];
     let shown = 0;
     let loading = false;
+
+    const clearResults = () => {
+      results.replaceChildren();
+      results.hidden = true;
+      status.textContent = "";
+    };
+
+    /** The line in place of the results. A search that ends without any is read out, one that still runs is not. */
+    const showMessage = (text: string, readOut = false) => {
+      empty.hidden = false;
+      empty.textContent = text;
+      if (readOut) status.textContent = text;
+    };
+
+    const showCount = (text: string) => {
+      count.textContent = text;
+      status.textContent = text;
+    };
 
     const resetPagination = () => {
       matches = [];
@@ -322,35 +328,33 @@ const searchId = "site-search-dialog";
           matches.slice(shown, shown + 10).map((result) => result.data()),
         );
         if (signal.aborted) return;
-        data.forEach((result, index) =>
+        data.forEach((result) =>
           results.appendChild(
-            buildResult(
-              {
-                title: result.meta?.title ?? "Untitled",
-                url: result.url,
-                snippet: result.excerpt,
-                subResults: (result.sub_results ?? []).filter(
-                  (subResult): subResult is Required<PagefindSubResult> =>
-                    Boolean(subResult.title && subResult.url),
-                ),
-              },
-              shown + index,
-            ),
+            buildResult({
+              title: result.meta?.title ?? "Untitled",
+              url: result.url,
+              snippet: result.excerpt,
+              subResults: (result.sub_results ?? []).filter(
+                (subResult): subResult is Required<PagefindSubResult> =>
+                  Boolean(subResult.title && subResult.url),
+              ),
+            }),
           ),
         );
         shown += data.length;
         empty.hidden = true;
-        input.setAttribute("aria-expanded", "true");
+        results.hidden = false;
         pagination.hidden = false;
-        count.textContent = `Showing ${shown} of ${matches.length} results`;
+        showCount(`Showing ${shown} of ${matches.length} results`);
         more.hidden = shown >= matches.length;
       } catch {
         if (signal.aborted) return;
         if (shown === 0) {
-          empty.hidden = false;
-          empty.textContent = "Search is temporarily unavailable.";
+          showMessage("Search is temporarily unavailable.", true);
         } else {
-          count.textContent = `Showing ${shown} of ${matches.length} results. Could not load more; try again.`;
+          showCount(
+            `Showing ${shown} of ${matches.length} results. Could not load more; try again.`,
+          );
         }
       } finally {
         if (!signal.aborted) {
@@ -372,49 +376,31 @@ const searchId = "site-search-dialog";
       if (activeController) void appendBatch(activeController.signal);
     });
 
-    const options = () =>
-      Array.from(results.querySelectorAll<HTMLElement>("[role='option']"));
+    /** The link of every result, without those to its sections. */
+    const links = () =>
+      Array.from(results.querySelectorAll<HTMLAnchorElement>(":scope > li > a"));
 
-    const updateActive = (nextIndex: number) => {
-      const items = options();
-      activeIndex =
-        items.length === 0
-          ? -1
-          : Math.max(-1, Math.min(nextIndex, items.length - 1));
-      items.forEach((item, index) => {
-        if (index === activeIndex) {
-          item.dataset.highlighted = "true";
-          item.setAttribute("aria-selected", "true");
-          item.scrollIntoView({ block: "nearest" });
-          input.setAttribute("aria-activedescendant", item.id);
-        } else {
-          delete item.dataset.highlighted;
-          item.setAttribute("aria-selected", "false");
-        }
-      });
-      if (activeIndex < 0) input.removeAttribute("aria-activedescendant");
+    const focusLink = (link: HTMLAnchorElement | undefined) => {
+      link?.focus({ preventScroll: true });
+      link?.closest("li")?.scrollIntoView({ block: "nearest" });
     };
 
     const reset = () => {
       activeController?.abort();
       if (searchTimer) clearTimeout(searchTimer);
       input.value = "";
-      clearResults(input, results);
+      clearResults();
       resetPagination();
-      empty.hidden = false;
-      empty.textContent = "Type to search...";
-      activeIndex = -1;
+      showMessage("Type to search...");
     };
 
     const runSearch = async (query: string) => {
       activeController?.abort();
       activeController = new AbortController();
       const signal = activeController.signal;
-      empty.hidden = false;
-      empty.textContent = "Searching...";
-      clearResults(input, results);
+      showMessage("Searching...");
+      clearResults();
       resetPagination();
-      activeIndex = -1;
 
       try {
         const api = await loadPagefind();
@@ -427,16 +413,14 @@ const searchId = "site-search-dialog";
           new Set(past.results.map(({ id }) => id)),
         );
         if (matches.length === 0) {
-          empty.hidden = false;
-          empty.textContent = "No results found.";
+          showMessage("No results found.", true);
           return;
         }
 
         await appendBatch(signal);
       } catch {
         if (signal.aborted) return;
-        empty.hidden = false;
-        empty.textContent = "Search is temporarily unavailable.";
+        showMessage("Search is temporarily unavailable.", true);
       }
     };
 
@@ -451,6 +435,12 @@ const searchId = "site-search-dialog";
       if (searchTimer) clearTimeout(searchTimer);
       if (dialog.open) dialog.close();
     };
+    // A result on the page the reader is on opens no new page, so nothing else would take the window away.
+    results.addEventListener("click", (event) => {
+      const link = (event.target as Element).closest("a");
+      const elsewhere = event.ctrlKey || event.metaKey || event.shiftKey;
+      if (link?.pathname === location.pathname && !elsewhere) close();
+    });
     dialog.addEventListener("close", () => {
       activeController?.abort();
       if (searchTimer) clearTimeout(searchTimer);
@@ -474,24 +464,40 @@ const searchId = "site-search-dialog";
         void runSearch(query);
       }, 150);
     });
+    // The arrow keys walk from the search field through the results, Enter opens the one with the focus, and typing
+    // goes on in the field. The links to the sections of a result are reached with Tab.
     dialog.addEventListener("keydown", (event) => {
-      if (event.target !== input) return;
-      const items = options();
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.target === input) {
+        if (event.key !== "ArrowDown" || shown === 0) return;
+        event.preventDefault();
+        focusLink(links()[0]);
+        return;
+      }
+      if (!results.contains(event.target as Node)) return;
+      const all = links();
+      const index = all.findIndex((link) =>
+        link.closest("li")!.contains(event.target as Node),
+      );
       if (event.key === "ArrowDown") {
         event.preventDefault();
-        updateActive(activeIndex + 1);
+        focusLink(all[Math.min(index + 1, all.length - 1)]);
       } else if (event.key === "ArrowUp") {
         event.preventDefault();
-        updateActive(activeIndex - 1);
+        if (event.target !== all[index]) focusLink(all[index]);
+        else if (index > 0) focusLink(all[index - 1]);
+        else input.focus();
       } else if (event.key === "Home") {
         event.preventDefault();
-        updateActive(0);
+        focusLink(all[0]);
       } else if (event.key === "End") {
         event.preventDefault();
-        updateActive(items.length - 1);
-      } else if (event.key === "Enter" && activeIndex >= 0) {
-        event.preventDefault();
-        items[activeIndex]?.querySelector<HTMLAnchorElement>("a")?.click();
+        focusLink(all.at(-1));
+      } else if (
+        event.key === "Backspace" ||
+        (event.key.length === 1 && event.key !== " ")
+      ) {
+        input.focus();
       }
     });
   };
@@ -524,16 +530,13 @@ const searchId = "site-search-dialog";
     backdrop-filter: blur(6px);
   }
 
-  [data-search-results] [data-highlighted="true"] {
-    background: #2d2d2d;
-  }
-
-  [data-search-results] mark {
+  /* The script makes the results, so these rules have to be global. */
+  [data-search-results] :global(mark) {
     background: #e7d84b;
     color: #171717;
   }
 
-  [data-search-results] a:focus-visible {
+  [data-search-results] :global(a:focus-visible) {
     border-radius: 0.25rem;
     outline: 2px solid #60a5fa;
     outline-offset: 2px;
