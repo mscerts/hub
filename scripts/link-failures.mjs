@@ -1315,7 +1315,7 @@ export function buildDeadLinksBody(
     const steps = [];
     if (entries.length > 0) {
       steps.push(
-        "Open the link. If the page moved, replace it with the verified new address and keep the tracking parameters (`?WT.mc_id=studentamb_165290`, `#u44`). If a repository was replaced, use its successor (see Lab Pages in `AGENTS.md`). If nothing replaces it, remove the card and anything on the page that depends on it. Never guess a replacement address.",
+        "Open the link. If the page moved, replace it with the verified new address and keep the tracking parameters (`?WT.mc_id=studentamb_165290`, `#u44`). If a repository was replaced, use its successor (see `docs/pages/labs.md`). If nothing replaces it, remove the card and anything on the page that depends on it. Never guess a replacement address.",
         "A link that works in a browser but is reported here means the host blocks this checker. Do not edit the page: add the host to `exclude` in `lychee-external.toml`, with the reason.",
       );
     }

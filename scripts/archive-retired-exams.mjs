@@ -4,7 +4,7 @@
  *
  * An exam is retired when examStatuses (src/data_files/exam-status.mjs) gives it the RETIRED badge. Its page
  * lives in src/content/docs/<area>/<CODE>.mdx until this script moves it, together with its lab page, to
- * src/content/archive/ (AGENTS.md > Docs Rendering, docs/monitors/archive-retired-exams.md).
+ * src/content/archive/ (docs/site.md > Docs Rendering, docs/monitors/archive-retired-exams.md).
  *
  * Per retired exam it:
  *   - moves the exam page and its lab page into the archive and marks both "(Retired)" in their title,

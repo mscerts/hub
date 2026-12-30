@@ -343,8 +343,8 @@ function buildBody(rows, reason) {
     "- [ ] 1. Optional: keep a copy outside the repository (`tar -czf ../monitor-tests.tgz tests`). The files stay in git history either way.",
     `- [ ] 2. Delete the monitor tests and the samples only they read: \`git rm -r ${[...tests, ...fixtures].join(" ")}\`.`,
     "- [ ] 3. Leave `package.json` and the `pnpm test:scripts` step of `.github/workflows/ci.yml` as they are: the tests that stay run through them.",
-    `- [ ] 4. In \`AGENTS.md\` and the runbooks in \`docs/\`: remove the mentions of the deleted tests (their file paths, "tests:" notes, test-only hooks such as \`GH_CLI_SCRIPT\`); mentions of the other tests stay. Sections that mention tests (grep run on ${TODAY}): ${testMentionSections()}`,
-    "- [ ] 5. Delete this reminder: `.github/workflows/tests-review-reminder.yml`, `scripts/tests-review-reminder.mjs`, its runbook `docs/monitors/tests-review-reminder.md` and its rows in `docs/monitors/README.md` and in the Monitors table of `AGENTS.md`.",
+    `- [ ] 4. In \`AGENTS.md\` and the files in \`docs/\`: remove the mentions of the deleted tests (their file paths, "tests:" notes, test-only hooks such as \`GH_CLI_SCRIPT\`); mentions of the other tests stay. Sections that mention tests (grep run on ${TODAY}): ${testMentionSections()}`,
+    "- [ ] 5. Delete this reminder: `.github/workflows/tests-review-reminder.yml`, `scripts/tests-review-reminder.mjs`, its runbook `docs/monitors/tests-review-reminder.md` and its row in `docs/monitors/README.md`.",
     '- [ ] 6. Run `pnpm build`, `pnpm format:check` and `pnpm test:scripts`. `git grep -n -E "tests/|test:scripts" -- . ":(exclude)mcp-worker" ":(exclude)pnpm-lock.yaml"` lists what is left: comments in script headers that name the tests are harmless, but text a monitor writes into its own issues (for example the retiring-exam monitor\'s "page changed shape" steps) should be edited.',
   ].join("\n");
 }

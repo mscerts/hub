@@ -1347,7 +1347,7 @@ export function buildReport({
       "- **Removed modules** (the link redirects to *Browse all training*, a docs page or a learning path): remove the card, or find the module that replaced it. Do not leave the dead link in place.",
       "- **Moved pages** (the link answers HTTP 200 but redirects to a different page): if the suggested destination is the same content, update the URL to it; if it is a generic landing page or unrelated, find the right page or remove the link.",
       "- **Documentation pages**: search Learn for the page title; if the page moved, update the URL, otherwise remove the link.",
-      "- Lab pages must keep only verified hands-on exercises (see AGENTS.md, Lab Pages). Run `pnpm build` after editing.",
+      "- Lab pages must keep only verified hands-on exercises (see `docs/pages/labs.md`). Run `pnpm build` after editing.",
       "",
       "### Coverage of this run",
       "",

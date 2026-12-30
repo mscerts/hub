@@ -1846,7 +1846,7 @@ const STEPS =
   "Copy numbers, dates, names and conditions only after checking them on the source; do not invent any, and never copy an exam question or dump.\n" +
   "3. A change that does not touch anything the hub says (wording, layout, a rotated date, an event page that moved on to the next week) needs no edit.\n" +
   `4. If the source moved (a "redirects to" note), update the links in the hub pages and the \`url\` of the entry in \`${WATCH_FILE_DISPLAY}\`; if a PDF now lives at a new address, the entry keeps working through its alias.\n` +
-  '5. If an offer or event page is over, follow "Ended offers" under "Voucher Pages" in `AGENTS.md` and remove the entry from the watch list.\n' +
+  '5. If an offer or event page is over, follow "Ended offers" in `docs/pages/vouchers.md` and remove the entry from the watch list.\n' +
   "6. Nothing needs to be dismissed: the new text is already recorded in the tracker, and a source that changes again produces a new issue.\n\n" +
   'See the "Source Watch" runbook (`docs/monitors/source-watch.md`) for the full process.';
 

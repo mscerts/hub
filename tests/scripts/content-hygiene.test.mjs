@@ -129,7 +129,7 @@ export function checkContentLink({
     if (LOCALE_RE.test(parsed.pathname)) {
       problems.push(`${loc}: Learn URL contains locale segment: "${href}"`);
     }
-    // Pearson VUE handoff links intentionally carry no tracking parameter (AGENTS.md > Beta voucher format).
+    // Pearson VUE handoff links intentionally carry no tracking parameter (docs/pages/vouchers.md > Beta voucher format).
     if (
       !parsed.pathname.includes("/schedule-through-pearson-vue") &&
       parsed.searchParams.get("WT.mc_id") !== "studentamb_165290"

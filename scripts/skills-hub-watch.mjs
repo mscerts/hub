@@ -2,8 +2,8 @@
 /**
  * Watches the Microsoft Skills Hub blog, the channel where Microsoft announces
  * new, renamed and retiring exams and certifications, beta windows and vouchers
- * weeks before the Microsoft Learn pages change. The hub's beta rule ("Beta Exam
- * Pages" in AGENTS.md) takes the beta start date, and the go-live month when
+ * weeks before the Microsoft Learn pages change. The hub's beta rule
+ * (docs/pages/beta-exams.md) takes the beta start date, and the go-live month when
  * Microsoft names one, from exactly such an official announcement, and nothing
  * else watched it.
  *
@@ -53,7 +53,7 @@
  *  3. ONE issue per run lists the new relevant posts (title, date, link, the
  *     exam codes in the post with the hub page and hub status of each, a short
  *     escaped excerpt, the dates the post states) and a checklist that points at
- *     AGENTS.md and docs/monitors/ (beta announcement, voucher, retirement, new exam).
+ *     AGENTS.md, docs/pages/ and docs/monitors/ (beta announcement, voucher, retirement, new exam).
  *     A post that names the code of a tracked beta exam (src/data_files/beta-exams.json,
  *     not flaggedGA) whose `announcement` is still "pending" or "unannounced" is the
  *     announcement that exam's beta note is waiting for: its entry in the issue starts
@@ -1656,7 +1656,7 @@ function betaAction(post, exam, ctx) {
     [
       `- [ ] Set \`announcement\` of ${span} in \`${BETA_TRACKER_DISPLAY}\` to the URL of this post${url ? `: \`${url}\`` : ` (its address with \`?${TRACKING_PARAM}\` added)`}. ${start}`,
       `- [ ] Regenerate the note with \`node scripts/beta-note.mjs --code ${code} --expects "<Microsoft's go-live wording from the post, if it gives one>"\` (leave \`--expects\` out when the post gives no go-live date or month) and replace the \`:::note\` that follows the beta \`:::tip\` on ${page} with its output.`,
-      `- [ ] Add the beta voucher page (\`node scripts/new-beta-voucher.mjs\`, "Beta voucher format" under "Voucher Pages" in \`AGENTS.md\`, with \`voucherEnds\` and \`linkedExam: ${code}\`) and link it from the exam page.`,
+      `- [ ] Add the beta voucher page (\`node scripts/new-beta-voucher.mjs\`, "Beta voucher format" in \`docs/pages/vouchers.md\`, with \`voucherEnds\` and \`linkedExam: ${code}\`) and link it from the exam page.`,
       "- [ ] Re-run the tests (`pnpm test:scripts`).",
     ].join("\n"),
   ].join("\n\n");
@@ -1716,23 +1716,23 @@ function checklist(posts, ctx) {
     posts.some((post) => betaAnnouncements(post, ctx).length > 0)
   ) {
     items.push(
-      'Beta exam: `src/data_files/beta-exams.json` holds, for each beta exam, the day the beta period began (`betaStart`) and the state of its announcement (`announcement`: `pending`, `unannounced` or the URL of the Skills Hub post; "Beta Exam Pages" in `AGENTS.md`). ' +
+      'Beta exam: `src/data_files/beta-exams.json` holds, for each beta exam, the day the beta period began (`betaStart`) and the state of its announcement (`announcement`: `pending`, `unannounced` or the URL of the Skills Hub post; "Beta Exam Pages" in `docs/pages/beta-exams.md`). ' +
         "A post that announces the beta of an exam that is still `pending` or `unannounced` is the announcement its `:::note` is waiting for (the post then starts with an ACTION line and the steps); while an exam is `pending` no announcement exists yet, so a post that does not announce it changes nothing. " +
         "The beta start date comes from the post only when the post states it: the date the beta period began or the first day the exam could be scheduled; the day the post was published is not that date unless the post says so. " +
         "If the post gives no start date, keep the `betaStart` of the tracker, and if the tracker has none either, ask for it instead of publishing a date. " +
-        'If the post also gives an expected go-live date or month, the note states it exactly as Microsoft wrote it, linked to the post, next to the calculated 10-12 week window and not instead of it (`--expects`, "Beta Exam Pages" in `AGENTS.md`); never make it more precise than the post. ' +
+        'If the post also gives an expected go-live date or month, the note states it exactly as Microsoft wrote it, linked to the post, next to the calculated 10-12 week window and not instead of it (`--expects`, "Beta Exam Pages" in `docs/pages/beta-exams.md`); never make it more precise than the post. ' +
         'For an exam the hub does not track yet, add `{ text: "BETA", variant: "tip" }` to `src/data_files/exam-status.mjs` and an entry with `betaStart` and `announcement` to `src/data_files/beta-exams.json` ("Adding a new exam to either tracker" in `docs/monitors/beta-and-retiring-exams.md`).',
     );
   }
   if (terms.has("voucher") || terms.has("discount")) {
     items.push(
-      'Voucher or discount: add or update the voucher page ("Voucher Pages" in `AGENTS.md`; the beta voucher format when it is a beta discount). ' +
+      'Voucher or discount: add or update the voucher page ("Voucher Pages" in `docs/pages/vouchers.md`; the beta voucher format when it is a beta discount). ' +
         'Verify the percentage, code, candidate limit, deadline and country exclusions on the official source, set `voucherEnds` to the last day the post states and `linkedExam` to the exam code, and link the post from the "Read Official Announcement" button.',
     );
   }
   if (terms.has("retir")) {
     items.push(
-      'Retirement or transition: follow the retirement rules in `docs/monitors/beta-and-retiring-exams.md` (a `:::caution` banner with the verified replacement, the `RETIRING` badge in `src/data_files/exam-status.mjs`, an entry in `src/data_files/retiring-exams.json`; "At Risk Exam Treatment" in `AGENTS.md` when nothing is confirmed). Use dates from the official source only.',
+      'Retirement or transition: follow the retirement rules in `docs/monitors/beta-and-retiring-exams.md` (a `:::caution` banner with the verified replacement, the `RETIRING` badge in `src/data_files/exam-status.mjs`, an entry in `src/data_files/retiring-exams.json`; "At Risk Exam Treatment" in `docs/pages/potential-and-at-risk-exams.md` when nothing is confirmed). Use dates from the official source only.',
     );
   }
   if (terms.has("renew")) {
@@ -1866,13 +1866,13 @@ function surveyChecklist(posts, ctx) {
   ];
   if (kinds.has("considering") || kinds.has("")) {
     items.push(
-      'An exam Microsoft is considering: decide whether the hub gets a page for it now, with a study guide of its own and a course that follow the skills in the survey. If it does, follow "Potential Exam Treatment" in `AGENTS.md` (the `POTENTIAL` badge and never `UPCOMING`, the boxes at the top of the page, no card that passes for Microsoft\'s study guide). ' +
+      'An exam Microsoft is considering: decide whether the hub gets a page for it now, with a study guide of its own and a course that follow the skills in the survey. If it does, follow "Potential Exam Treatment" in `docs/pages/potential-and-at-risk-exams.md` (the `POTENTIAL` badge and never `UPCOMING`, the boxes at the top of the page, no card that passes for Microsoft\'s study guide). ' +
         'If it could replace an exam the hub covers, see "At Risk Exam Treatment" for the page of that exam.',
     );
   }
   if (kinds.has("updating") || kinds.has("")) {
     items.push(
-      'An exam Microsoft is updating: it exists, so it gets no potential exam page. "At Risk Exam Treatment" in `AGENTS.md` says when its own page needs a notice. The New Exam Monitor reports its new skills once Microsoft puts them into the study guide.',
+      'An exam Microsoft is updating: it exists, so it gets no potential exam page. "At Risk Exam Treatment" in `docs/pages/potential-and-at-risk-exams.md` says when its own page needs a notice. The New Exam Monitor reports its new skills once Microsoft puts them into the study guide.',
     );
   }
   items.push(

@@ -30,7 +30,7 @@ export const EXEMPT = Object.freeze({
   }),
   "GitHub Labs": Object.freeze({
     "AB-100":
-      "design/architect-tier exam with no lab page by design (AGENTS.md, Lab Pages)",
+      "design/architect-tier exam with no lab page by design (docs/pages/labs.md)",
     "AZ-305":
       "design/architect-tier exam with no lab page by design; its repository holds case studies, linked from the exam page",
     "AB-731":
@@ -42,7 +42,7 @@ export const EXEMPT = Object.freeze({
     "DP-750":
       "the course repository's labs are the Learn exercise units that wrap them, already on the Microsoft Learn tab (checked 2026-10-16)",
     "AI-901":
-      "the labs of mslearn-ai-fundamentals and mslearn-ai-concepts are the Learn exercise units that wrap them (each unit opens the lab through a go.microsoft.com link), all on the Microsoft Learn tab; the GitHub cards were replaced by them on 2026-10-21 (AGENTS.md, Lab Page Workflow)",
+      "the labs of mslearn-ai-fundamentals and mslearn-ai-concepts are the Learn exercise units that wrap them (each unit opens the lab through a go.microsoft.com link), all on the Microsoft Learn tab; the GitHub cards were replaced by them on 2026-10-21 (docs/pages/labs.md > Lab Page Workflow)",
     "AB-730":
       "the four labs of AB-730-AI-business-professional are the Learn exercise units that open them, already on the Microsoft Learn tab (checked 2026-12-26)",
     "AI-200":

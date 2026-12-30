@@ -303,8 +303,8 @@ function buildReport(newlyFound) {
     "| Challenge | URL |\n|-----------|-----|\n" +
     rows +
     "\n\nVerify the details (discount, deadline, eligibility, country exclusions) on the linked " +
-    "page, then decide whether it's worth a voucher page per the Voucher Pages conventions in " +
-    '`AGENTS.md`. See the "Voucher Challenge Monitor" runbook (`docs/monitors/voucher-challenge.md`) for the full process.\n'
+    "page, then decide whether it's worth a voucher page per the conventions in " +
+    '`docs/pages/vouchers.md`. See the "Voucher Challenge Monitor" runbook (`docs/monitors/voucher-challenge.md`) for the full process.\n'
   );
 }
 

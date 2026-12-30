@@ -27,4 +27,4 @@ category filters, subject-enrichment rules, per-repo URL gotchas, the
 automated link-checking/quarantine model, and the auto-filed
 "investigate newly broken URLs" issue flow. If you're doing content research
 that needs either cache (e.g. the hands-on unit/module syntax convention in
-`AGENTS.md > Lab Page Workflow`), clone that repo or fetch the file directly from its `main` branch.
+`docs/pages/labs.md > Lab Page Workflow`), clone that repo or fetch the file directly from its `main` branch.

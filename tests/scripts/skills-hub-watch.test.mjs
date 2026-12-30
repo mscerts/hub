@@ -1728,10 +1728,10 @@ test("the report lists the new relevant posts with codes, hub state, excerpt and
     report,
     /```text\n(?:- .*\n)*- The first 300 people who take Exam AZ-802 \(beta\) on or before July 22, 2026, can get 80% off\./,
   );
-  // The checklist points at AGENTS.md and the runbooks in docs/monitors/.
+  // The checklist points at AGENTS.md, the page rules in docs/pages/ and the runbooks in docs/monitors/.
   assert.match(report, /### What to do/);
   assert.match(report, /- \[ \] Open each post and read it in full/);
-  assert.match(report, /"Beta Exam Pages" in `AGENTS\.md`/);
+  assert.match(report, /"Beta Exam Pages" in `docs\/pages\/beta-exams\.md`/);
   assert.match(
     report,
     /the day the post was published is not that date unless the post says so/,
@@ -1740,7 +1740,7 @@ test("the report lists the new relevant posts with codes, hub state, excerpt and
     report,
     /If the post also gives an expected go-live date or month, the note states it exactly as Microsoft wrote it, linked to the post, next to the calculated 10-12 week window and not instead of it/,
   );
-  assert.match(report, /"Voucher Pages" in `AGENTS\.md`/);
+  assert.match(report, /"Voucher Pages" in `docs\/pages\/vouchers\.md`/);
   assert.match(report, /`voucherEnds`.*`linkedExam`/);
   assert.match(report, /"Working the list" under "New Exam Monitor"/);
   assert.match(report, /node scripts\/new-exam\.mjs --code <CODE>/);
@@ -1827,7 +1827,7 @@ test("the beta checklist item follows the states of beta-exams.json: betaStart, 
   assert.ok(item, "the beta item is there");
   for (const part of [
     "`src/data_files/beta-exams.json` holds, for each beta exam, the day the beta period began (`betaStart`) and the state of its announcement (`announcement`: `pending`, `unannounced` or the URL of the Skills Hub post",
-    '"Beta Exam Pages" in `AGENTS.md`',
+    '"Beta Exam Pages" in `docs/pages/beta-exams.md`',
     "is still `pending` or `unannounced` is the announcement its `:::note` is waiting for",
     "while an exam is `pending` no announcement exists yet, so a post that does not announce it changes nothing",
     "The beta start date comes from the post only when the post states it",
@@ -2009,7 +2009,7 @@ test("a new post that is the announcement a beta exam waits for starts with an A
     "`betaStart` stays 2026-10-14 unless the post states another day the beta period began (the day the post was published is not that date unless the post says so).",
     '- [ ] Regenerate the note with `node scripts/beta-note.mjs --code AZ-401 --expects "<Microsoft\'s go-live wording from the post, if it gives one>"` (leave `--expects` out when the post gives no go-live date or month)',
     "replace the `:::note` that follows the beta `:::tip` on `src/content/docs/azure/AZ-401.mdx` with its output.",
-    '- [ ] Add the beta voucher page (`node scripts/new-beta-voucher.mjs`, "Beta voucher format" under "Voucher Pages" in `AGENTS.md`, with `voucherEnds` and `linkedExam: AZ-401`) and link it from the exam page.',
+    '- [ ] Add the beta voucher page (`node scripts/new-beta-voucher.mjs`, "Beta voucher format" in `docs/pages/vouchers.md`, with `voucherEnds` and `linkedExam: AZ-401`) and link it from the exam page.',
     "- [ ] Re-run the tests (`pnpm test:scripts`).",
   ]) {
     assert.ok(report.includes(step), step);

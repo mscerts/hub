@@ -8353,7 +8353,10 @@ test("drift: a POTENTIAL exam is quiet until Learn lists its code, then its page
     listed[0].edit,
     /remove its two boxes about an unconfirmed exam/,
   );
-  assert.match(listed[0].edit, /"Potential Exam Treatment" in AGENTS\.md/);
+  assert.match(
+    listed[0].edit,
+    /"Potential Exam Treatment" in docs\/pages\/potential-and-at-risk-exams\.md/,
+  );
   assertBetaEntryEdit(listed[0].edit, "DP-1000");
 });
 

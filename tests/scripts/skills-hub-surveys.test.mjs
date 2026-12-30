@@ -209,7 +209,10 @@ test("the issue says for each survey whether the exam is new, which hub page it 
   assert.doesNotMatch(report, /Example Person|person@|starttest/);
 
   assert.match(report, /- \[ \] .*Never submit a survey/);
-  assert.match(report, /"Potential Exam Treatment" in `AGENTS\.md`/);
+  assert.match(
+    report,
+    /"Potential Exam Treatment" in `docs\/pages\/potential-and-at-risk-exams\.md`/,
+  );
   assert.match(report, /`src\/data_files\/skills-hub-surveys\.json`/);
   assert.doesNotMatch(report, /skills-hub-posts/);
 });

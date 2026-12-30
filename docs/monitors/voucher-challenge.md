@@ -8,7 +8,7 @@ Check for new Microsoft "voucher challenge" / sweepstakes pages — limited-time
 - **Script:** `scripts/voucher-challenge-sync.mjs` — Node, no dependencies; run with `node scripts/voucher-challenge-sync.mjs`. Tests, fully offline, in `tests/scripts/voucher-challenge-sync.test.mjs`: the real script runs in a child process against a local server that stands in for the TOC (`TOC_URL`), with the helpers of `tests/fixtures/legacy-monitors/harness.mjs`; they read back what the workflow would see (the `GITHUB_OUTPUT` keys, the report, the error file).
 - **Tracker:** `src/data_files/voucher-challenges.json` — `{ lastSynced, challenges: [{ title, href, firstSeen }] }`, append-only (entries are never removed, since Microsoft appears to keep old campaign pages in the nav indefinitely rather than retiring them)
 - **On a new challenge:** opens a GitHub issue (`enhancement`, titled `New Voucher Challenge Detected — <run id>`) naming the page(s) found
-- **On failure:** opens ONE GitHub issue (`bug`, titled `Voucher Challenge Monitor Failed`, at most one comment a day, closed by the next healthy run, see `AGENTS.md > CI/CD`) — TOC fetch failed (three attempts for a network error, a 429 or a 5xx), response shape changed, or too many previously-known entries vanished at once (likely a schema change, not real retirements)
+- **On failure:** opens ONE GitHub issue (`bug`, titled `Voucher Challenge Monitor Failed`, at most one comment a day, closed by the next healthy run, see `docs/workflows.md`) — TOC fetch failed (three attempts for a network error, a 429 or a 5xx), response shape changed, or too many previously-known entries vanished at once (likely a schema change, not real retirements)
 - **Env:** `TOC_URL`, `BASELINE_FILE`, `REPORT_FILE`, `ERROR_FILE`, `GITHUB_OUTPUT`, `MIN_TOP_LEVEL_ITEMS` (15), `MAX_DROP_PCT` (50), `FETCH_ATTEMPTS` (3) and `RETRY_BASE_MS` (5000); the script header lists the defaults. It writes the `GITHUB_OUTPUT` keys `changes_found`, `baseline_updated` and `extraction_failed`, in lower case. There is no `TODAY` override: `firstSeen` and `lastSynced` come from the real clock, so the tests age the stored `lastSynced` and check that a quiet run leaves it alone.
 
 ## How it works
@@ -21,5 +21,5 @@ These promotional pages have no dedicated API or feed. They show up as entries i
 
 ## Working the list
 1. Open the linked page and verify the details: discount amount, deadline, candidate limit, country exclusions, and the redemption code/process (also check its FAQ/"How to redeem" siblings if it has any).
-2. Decide whether it's worth a voucher page per the `AGENTS.md > Voucher Pages` conventions — most of these fit the Beta voucher format or a plain `100%`/`50%`/`Special` category page depending on the offer.
+2. Decide whether it's worth a voucher page per the `docs/pages/vouchers.md` conventions — most of these fit the Beta voucher format or a plain `100%`/`50%`/`Special` category page depending on the offer.
 3. If it's time-boxed to a specific already-past event, or duplicates an existing tracked offer, no page is needed — the entry stays in the tracker either way (it's a historical record, not a to-do list).

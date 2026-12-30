@@ -23,7 +23,7 @@ ONE GitHub issue per run (`enhancement`, no assignee) titled `Data Days: short l
 
 ## The pause
 
-`scripts/pause-data-days.mjs` follows the "Paused offers" convention of `AGENTS.md > Voucher Pages`. On the first UTC day after `voucherEnds` of `datadays.mdx` (the end day itself is still live) it:
+`scripts/pause-data-days.mjs` follows the "Paused offers" convention of `docs/pages/vouchers.md`. On the first UTC day after `voucherEnds` of `datadays.mdx` (the end day itself is still live) it:
 
 - removes `voucherCategory`, `voucherEnds`, `voucherStarts`, `reviewBy` and `linkedExam` from the frontmatter (a page without `voucherCategory` is not on the voucher index, the landing page or the Voucher Review Monitor), replaces the description, adds "(Ended)" to the title (a search result shows only that) and sets `lastUpdated` to the day;
 - puts a `:::caution` under the imports: "This offer has ended. Data Days voucher requests closed on <date>, and no new round is announced yet. ..." ;

@@ -3260,11 +3260,11 @@ const GUIDE_STEPS =
   '3. If a "Notices" box (a warning, note or important box of the guide, where Microsoft announces a retirement, a ' +
   'transition to another exam, a certification rename or a cancelled beta) or the "Updates to the exam" text announces ' +
   "a retirement or replacement, follow the retirement rules in " +
-  '`docs/monitors/beta-and-retiring-exams.md` ("Retiring exam tracker", "Adding a new exam to either tracker") and "At Risk Exam Treatment" in `AGENTS.md`: the ' +
+  '`docs/monitors/beta-and-retiring-exams.md` ("Retiring exam tracker", "Adding a new exam to either tracker") and "At Risk Exam Treatment" in `docs/pages/potential-and-at-risk-exams.md`: the ' +
   "`:::caution` banner, the `RETIRING` badge in `src/data_files/exam-status.mjs` and the entry in " +
   "`src/data_files/retiring-exams.json`. Do not invent dates: take them from the official announcement.\n" +
   '4. Dates quoted from a study guide are labelled "from the study guide". Never use one as the beta start date of an ' +
-  'exam: that date must come from the official announcement ("Beta Exam Pages" in `AGENTS.md`).\n' +
+  'exam: that date must come from the official announcement ("Beta Exam Pages" in `docs/pages/beta-exams.md`).\n' +
   "5. If you changed resources, run `node scripts/audit-missing-resources.mjs`, commit the regenerated " +
   "`src/data_files/missing-resources.json`, then run `pnpm build`.\n\n" +
   'See the "New Exam Monitor" runbook (`docs/monitors/new-exam-monitor.md`) for the full process.';
@@ -3822,7 +3822,7 @@ export function buildReport({
             )
             .join("\n") +
           "\n\nCompare the names first. If one of the new exams is that exam, move its page to the real code instead of " +
-          'creating a new one ("Potential Exam Treatment" in `AGENTS.md`).',
+          'creating a new one ("Potential Exam Treatment" in `docs/pages/potential-and-at-risk-exams.md`).',
       );
     }
     sections.push(
@@ -4084,7 +4084,7 @@ const mentions = (text, phrase) =>
     .includes(normalizeName(phrase).toLowerCase());
 
 // The badges of an exam that is not on Learn yet: one Microsoft announced, and
-// one it is only considering ("Potential Exam Treatment" in AGENTS.md).
+// one it is only considering ("Potential Exam Treatment" in docs/pages/potential-and-at-risk-exams.md).
 const UNRELEASED_STATUSES = new Set(["UPCOMING", "POTENTIAL"]);
 
 const CERT_PREFIX_RE =
@@ -5000,7 +5000,7 @@ function upcomingItems({ code, page, status, exam, guide, probe }) {
       edit:
         `Fill the placeholder page ${page.path} with verified official resources per "Exam Page Anatomy" in AGENTS.md, ` +
         (status === "POTENTIAL"
-          ? 'remove its two boxes about an unconfirmed exam and add the study guide cards it goes without ("Potential Exam Treatment" in AGENTS.md), '
+          ? 'remove its two boxes about an unconfirmed exam and add the study guide cards it goes without ("Potential Exam Treatment" in docs/pages/potential-and-at-risk-exams.md), '
           : "") +
         `replace the ${status} badge in src/data_files/exam-status.mjs with BETA (or remove it for a generally available exam), ` +
         'and for a beta exam add the beta-exams.json entry (betaStart and announcement: pending, unannounced or the announcement URL), the :::tip and :::note boxes ("Beta Exam Pages") and a voucher page if the announcement has one. ' +
@@ -5040,7 +5040,7 @@ function atRiskItems({ code, page, status, exams }) {
         learn: [examLearnLink(other, listed)],
         edit:
           `Update the banner of ${page.path}: ${other} exists now. Check the announcement for whether ${code} retires or changes ` +
-          'and follow "At Risk Exam Treatment" in AGENTS.md and "Retiring exam tracker" in docs/monitors/beta-and-retiring-exams.md accordingly; keep or drop the AT RISK badge as "At Risk Exam Treatment" says.',
+          'and follow "At Risk Exam Treatment" in docs/pages/potential-and-at-risk-exams.md and "Retiring exam tracker" in docs/monitors/beta-and-retiring-exams.md accordingly; keep or drop the AT RISK badge as "At Risk Exam Treatment" says.',
       }),
     );
   }
@@ -5210,7 +5210,7 @@ const DRIFT_STEPS =
   "### What to do\n\n" +
   "1. Open the Learn source of a row and confirm what it says. The rows say what the hub shows and what Learn shows today; nothing here is an official announcement.\n" +
   '2. Edit the hub files named in the row ("What to edit"). Take names, dates and numbers from Microsoft Learn or the official announcement; ' +
-  'never invent them, and never use a date from this issue as the start of a beta ("Beta Exam Pages" in `AGENTS.md`).\n' +
+  'never invent them, and never use a date from this issue as the start of a beta ("Beta Exam Pages" in `docs/pages/beta-exams.md`).\n' +
   "3. A change of the beta or retirement state (beta, retirement, transition) also touches `src/data_files/exam-status.mjs`, `src/data_files/beta-exams.json` and `src/data_files/retiring-exams.json` " +
   '("Beta exam tracker", "Retiring exam tracker", "Adding a new exam to either tracker" in `docs/monitors/beta-and-retiring-exams.md`). ' +
   "A beta entry has `betaStart` and `announcement` (`pending`, `unannounced` or the announcement URL), and the beta note on the page is printed by `node scripts/beta-note.mjs --code <CODE>`, never computed by hand.\n" +

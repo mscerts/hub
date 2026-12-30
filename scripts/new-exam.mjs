@@ -11,8 +11,8 @@
  *   --code        Exam code (e.g. AZ-104, SC-900)                    [required]
  *   --name        Official exam name from Microsoft Learn            [required]
  *   --beta        The exam is in beta: the page opens with the standard beta
- *                 :::tip and the beta timeline :::note ("Beta Exam Pages" in
- *                 AGENTS.md); needs --beta-start
+ *                 :::tip and the beta timeline :::note
+ *                 (docs/pages/beta-exams.md); needs --beta-start
  *   --beta-start  YYYY-MM-DD, the day the beta period began, from the official
  *                 announcement or the maintainers (never guessed)
  *   --labs        Include an Exam Labs link (assumes /certs/labs/<area>/<code>/ exists)
@@ -44,8 +44,8 @@ export { AREA_MAP };
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-// The standard beta text of the beta exam pages ("Beta Exam Pages" in
-// AGENTS.md), exactly as on src/content/docs/azure/AZ-401.mdx.
+// The standard beta text of the beta exam pages
+// (docs/pages/beta-exams.md), exactly as on src/content/docs/azure/AZ-401.mdx.
 const BETA_TIP = `:::tip
 This is a beta exam. The content is still being developed and there are not many resources available yet. We will update this page as we find more resources and as the exam content is finalized.
 

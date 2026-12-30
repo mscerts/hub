@@ -1,7 +1,7 @@
 /**
  * The beta exam note: the `:::note` box with the beta timeline that every beta
- * exam page carries directly after its beta `:::tip` (AGENTS.md, "Beta Exam
- * Pages"). The dates are calculated here, in UTC, from the day the beta period
+ * exam page carries directly after its beta `:::tip`
+ * (docs/pages/beta-exams.md). The dates are calculated here, in UTC, from the day the beta period
  * began; the wording for the three states of the Skills Hub announcement
  * ("announced", "pending", "unannounced") is generated here, and
  * tests/scripts/beta-pages.test.mjs holds the real pages to it. Pure functions:

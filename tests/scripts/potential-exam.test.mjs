@@ -1,5 +1,5 @@
 // The pages of an exam Microsoft is only considering: the POTENTIAL badge ("Potential Exam Treatment" in
-// AGENTS.md), the exam page, the hub's own study guide and the course. Offline; reads the repository, and passes when
+// docs/pages/potential-and-at-risk-exams.md), the exam page, the hub's own study guide and the course. Offline; reads the repository, and passes when
 // no exam carries the badge.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
