@@ -83,6 +83,8 @@ const structuredData = {
               {entries.map((item) => {
                 const topic = topics.find(t => t.name === item.category)!;
                 const additions = item.additions ?? [];
+                // an article of somebody else says only its title, unless we have a sentence of our own about it
+                const summary = item.publisher ? item.note : item.description;
                 return (
                   <li data-topic={topic.slug} data-news-item>
                     <article id={additions.length ? `resources-${day}` : undefined}>
@@ -98,7 +100,7 @@ const structuredData = {
                             {item.publisher && <span class="sr-only"> (opens in a new tab)</span>}
                           </a>
                         </h3>
-                        {!item.publisher && !additions.length && <p class="summary">{item.description}</p>}
+                        {summary && !additions.length && <p class="summary">{summary}</p>}
                         {additions.length > 0 && (
                           <details>
                             <summary>View {additions.length} resources</summary>

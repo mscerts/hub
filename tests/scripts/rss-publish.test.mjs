@@ -14,7 +14,12 @@ import {
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, describe, test } from "node:test";
-import { digestSunday, MAX_DIGESTS } from "../../scripts/rss-publish.mjs";
+import {
+  digestSunday,
+  MAX_DIGESTS,
+  withFirstDates,
+} from "../../scripts/rss-publish.mjs";
+import { channels } from "../../scripts/lib/official-news.mjs";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const SCRIPT = join(ROOT, "scripts", "rss-publish.mjs");
@@ -583,6 +588,55 @@ describe("the Skills Hub articles", () => {
     assert.ok(kept.includes(posts[34].id) && !kept.includes(posts[1].id));
   });
 
+  test("a post stands under the day it was published, and the feeds keep knowing it by the day it had before", () => {
+    const f = fixture();
+    const article = () => readTracker(f.publications).articles[0];
+    postsFixture(f.repo, [GOOD]);
+    run(f.repo, { TODAY: WEDNESDAY });
+    assert.equal(article().date, SATURDAY);
+    assert.equal("firstDate" in article(), false);
+
+    postsFixture(f.repo, [{ ...GOOD, published: dayStr(-40) }]);
+    assert.equal(
+      run(f.repo, { TODAY: WEDNESDAY }).outputs.published,
+      "true",
+      "the corrected day is written",
+    );
+    assert.equal(article().date, dayStr(-40));
+    assert.equal(article().firstDate, SATURDAY);
+    assert.equal(run(f.repo, { TODAY: WEDNESDAY }).outputs.published, "false");
+
+    // the watch no longer lists the post: both days stay
+    postsFixture(f.repo, []);
+    run(f.repo, { TODAY: WEDNESDAY });
+    assert.deepEqual(
+      [article().date, article().firstDate],
+      [dayStr(-40), SATURDAY],
+    );
+
+    // a day that is none leaves the day of the feed
+    postsFixture(f.repo, [{ ...GOOD, published: "2027-02-31" }]);
+    run(f.repo, { TODAY: WEDNESDAY });
+    assert.equal(article().date, SATURDAY);
+    assert.equal("firstDate" in article(), false);
+  });
+
+  test("withFirstDates: only an article whose day changed has a first one, and it stays the first", () => {
+    const at = (date, extra) => ({ id: "a", date, title: "A", ...extra });
+    assert.deepEqual(withFirstDates([at("2027-01-02")], []), [
+      at("2027-01-02"),
+    ]);
+    const moved = withFirstDates([at("2027-01-05")], [at("2027-01-02")]);
+    assert.deepEqual(moved, [at("2027-01-05", { firstDate: "2027-01-02" })]);
+    assert.deepEqual(withFirstDates([at("2027-01-09")], moved), [
+      at("2027-01-09", { firstDate: "2027-01-02" }),
+    ]);
+    assert.deepEqual(withFirstDates([at("2027-01-02")], moved), [
+      at("2027-01-02"),
+    ]);
+    assert.deepEqual(withFirstDates(moved, moved), moved);
+  });
+
   test("an unchanged article list writes nothing", () => {
     const f = fixture();
     postsFixture(f.repo, [GOOD]);
@@ -967,6 +1021,58 @@ describe("the credential notices", () => {
     f.page(CARD("Microsoft Learn Practice Assessment", "https://x/"));
     run(f.repo, { TODAY: FAR_AHEAD });
     assert.equal(readTracker(f.publications).notices.length, 1);
+  });
+
+  test("a retirement that is moved leaves one notice, with the new day", () => {
+    const f = newsFixture();
+    const retires = (retirementDate) => {
+      writeFileSync(
+        join(f.repo, "src/data_files/retiring-exams.json"),
+        JSON.stringify({
+          exams: [{ area: "aibusiness", code: "AB-210", retirementDate }],
+        }),
+      );
+      f.page(CARD(`Until ${retirementDate}`, "https://x/"));
+    };
+    const titles = () =>
+      readTracker(f.publications).notices.map(
+        ({ date, title }) => `${date} ${title}`,
+      );
+    retires("2027-06-30");
+    run(f.repo, { TODAY: WEDNESDAY });
+    assert.deepEqual(titles(), [
+      `${WEDNESDAY} Exam AB-210 retires on June 30, 2027`,
+    ]);
+    retires("2027-09-30");
+    run(f.repo, { TODAY: FAR_AHEAD });
+    assert.deepEqual(titles(), [
+      `${FAR_AHEAD} Exam AB-210 now retires on September 30, 2027`,
+    ]);
+  });
+
+  test("a video of an official channel stands under the day that the channel says now", () => {
+    const f = newsFixture();
+    const feeds = join(f.repo, "feeds");
+    const collected = (published) => {
+      mkdirSync(join(feeds, "1"), { recursive: true });
+      writeFileSync(
+        join(feeds, "1", "official-videos.json"),
+        JSON.stringify([
+          {
+            channelId: [...channels][0][0],
+            videos: [{ id: "abcdefghijk", title: "AB-210 course", published }],
+          },
+        ]),
+      );
+    };
+    const article = () => readTracker(f.publications).articles[0];
+    const env = { TODAY: WEDNESDAY, OFFICIAL_VIDEO_DIR: feeds };
+    collected(`${SUNDAY}T00:00:00Z`);
+    run(f.repo, env);
+    assert.equal(article().date, SUNDAY);
+    collected(`${SATURDAY}T00:00:00Z`);
+    run(f.repo, env);
+    assert.deepEqual([article().date, article().firstDate], [SATURDAY, SUNDAY]);
   });
 
   test("the comparison starts anew with each digest, so it is never much older than a week", () => {

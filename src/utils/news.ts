@@ -9,6 +9,7 @@ import { getCollection } from "astro:content";
 import { SITE } from "@data/constants";
 import { examStatuses } from "@data/exam-status.mjs";
 import betaExams from "@data/beta-exams.json";
+import newsNotes from "@data/news-notes.json";
 import retiringExams from "@data/retiring-exams.json";
 import rssPublications from "@data/rss-publications.json";
 import { guideChangeLog } from "@utils/guide-change.mjs";
@@ -40,6 +41,8 @@ export interface NewsItem {
   category: string;
   tags?: string[];
   publisher?: string;
+  /** What the title of somebody else's article does not say, in our own words. */
+  note?: string;
   additions?: NewsAddition[];
 }
 
@@ -101,7 +104,7 @@ async function collectNews(
     }),
     ...publicationDigestEvents(rssPublications.digests, now),
     ...credentialEvents(rssPublications.notices, now, retiringExams.exams),
-    ...publicationArticleEvents(rssPublications.articles, now),
+    ...publicationArticleEvents(rssPublications.articles, now, newsNotes),
   ]);
 
   const items: NewsItem[] = [
@@ -124,6 +127,7 @@ async function collectNews(
       pubDate: event.pubDate,
       category: event.category,
       publisher: event.publisher,
+      note: event.note,
       additions: event.additions,
     })),
   ];

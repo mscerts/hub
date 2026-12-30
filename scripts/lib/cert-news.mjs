@@ -39,8 +39,9 @@ export function isCertificationTitle(title) {
   if (/\bcertified\b/.test(text)) {
     return true;
   }
-  // Applied Skills are their own content type on Learn.
-  if (/\bapplied\s+skills?\b/.test(text)) {
+  // Applied Skills are their own content type on Learn, and practice
+  // assessments are how most people prepare for an exam.
+  if (/\b(?:applied\s+skills?|practice\s+assessments?)\b/.test(text)) {
     return true;
   }
   const tokens = text.split(/[^\p{L}\p{N}]+/u).filter(Boolean);

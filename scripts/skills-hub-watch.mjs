@@ -34,7 +34,9 @@
  *     identified by its numeric Tech Community id when the guid/link has one
  *     (`/ba-p/<id>`, `/blog/<board>/<slug>/<id>`; on the Discussions board
  *     `/m-p/<id>`, `/discussions/<board>/<slug>/<id>`), else by the guid or link, so
- *     an edited title or slug is never a new post.
+ *     an edited title or slug is never a new post. The feed's date is that of the
+ *     last edit, so the page of a new relevant post is read once for the day it was
+ *     published; an earlier day is kept as `published` and shown on the News page.
  *  2. A NEW post is relevant when RELEVANCE_RE matches its title, its summary
  *     (the first SUMMARY_CHARS characters of the text, which is the teaser: the
  *     feed's description is the whole article, and matching the whole article
@@ -98,6 +100,8 @@
  * Env overrides (defaults shown):
  *   SOURCE              blog   or discussions, see above
  *   FEED_URL            the verified feed URL of the source
+ *   POST_ORIGIN         (unset: the post's own address) where the page of a
+ *                       post is read instead, for the tests
  *   TRACKER_FILE        src/data_files/skills-hub-posts.json
  *                       (discussions: src/data_files/skills-hub-surveys.json)
  *   DOCS_DIR            src/content/docs   (hub pages, voucher pages)
@@ -191,7 +195,7 @@ const isSurveySource = (source) => source === SOURCES.discussions;
 // matches "example"): a post reported for nothing costs a glance, a missed
 // announcement costs an outdated page. No `g` flag, so .test() has no state.
 export const RELEVANCE_RE =
-  /exam|certif|retir|beta|voucher|renew|roundup|credential|applied skill|badge|discount/i;
+  /exam|certif|retir|beta|voucher|renew|roundup|credential|applied skill|practice assessment|badge|discount/i;
 
 // The stricter pass over the WHOLE article, for what the title and the teaser
 // can miss: a post about a skills festival that announces free exam vouchers in
@@ -280,6 +284,7 @@ export function loadConfig(env = process.env) {
   return {
     source,
     feedUrl: env.FEED_URL || source.feedUrl,
+    postOrigin: env.POST_ORIGIN || "",
     trackerFile: resolveFromRoot(env.TRACKER_FILE ?? source.tracker),
     docsDir: resolveFromRoot(env.DOCS_DIR ?? "src/content/docs"),
     examStatusFile: resolveFromRoot(
@@ -703,7 +708,7 @@ export function matchedTerms(post) {
 
 /**
  * A raw feed item as a post, or null when it has no title or no id. Not stored
- * as is: the tracker keeps only { id, link, title, pubDate, matched }.
+ * as is: the tracker keeps only { id, link, title, pubDate, published, matched }.
  */
 export function toPost(raw) {
   // Stored as text; every place that shows it escapes it first (plain/safeText).
@@ -872,6 +877,7 @@ export function normalizeTracker(parsed) {
         ? { link: post.link }
         : {}),
       pubDate: post.pubDate ?? null,
+      ...(isIsoDate(post.published) ? { published: post.published } : {}),
       matched: post.matched,
     };
   });
@@ -915,6 +921,7 @@ export function trackerContent(tracker) {
       title: p.title,
       ...(p.link ? { link: p.link } : {}),
       pubDate: p.pubDate ?? null,
+      ...(p.published ? { published: p.published } : {}),
       matched: p.matched,
     });
   const problem = tracker.problem
@@ -1190,6 +1197,65 @@ async function fetchFeed(cfg) {
 }
 
 // ---------------------------------------------------------------------------
+// The publication day
+// ---------------------------------------------------------------------------
+/**
+ * The day (UTC, YYYY-MM-DD) a post was first published, or null: what its page
+ * tells search engines, `"@type":"BlogPosting","datePublished":"6/25/2026,
+ * 4:00:00 PM"` (month first, UTC; checked on 13 posts on 2026-12-30).
+ */
+export function publicationDay(html) {
+  const [, value = ""] =
+    /"@type":"BlogPosting"[^]*?"datePublished":"([^"]+)"/.exec(html) ?? [];
+  const [, month, day, year] =
+    /^(\d{1,2})\/(\d{1,2})\/(\d{4}),/.exec(value) ?? [];
+  const iso = year
+    ? `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`
+    : (parseDate(value) ?? "").slice(0, 10);
+  return isIsoDate(iso) && !Number.isNaN(Date.parse(iso)) ? iso : null;
+}
+
+/**
+ * Sets `published` on the posts that came out before the day in the feed: its
+ * pubDate is the time of the last edit, so a post that was edited before the
+ * watch first saw it would stand under the wrong day (the roundup of June 25,
+ * 2026 stood under August 14). One request for each post, without a second try:
+ * the day of the feed is right for nearly all of them and stays when the page
+ * cannot be read.
+ */
+async function readPublicationDays(posts, cfg) {
+  for (const post of posts) {
+    const link = postLink(post);
+    if (!link.startsWith("https://techcommunity.microsoft.com/")) continue;
+    let day = null;
+    let reason = "no publication day on the page";
+    try {
+      const response = await fetch(
+        cfg.postOrigin
+          ? new URL(new URL(link).pathname, cfg.postOrigin)
+          : new URL(link),
+        {
+          headers: { "User-Agent": USER_AGENT },
+          redirect: "follow",
+          signal: AbortSignal.timeout(cfg.timeoutMs),
+        },
+      );
+      if (response.ok) day = publicationDay(await response.text());
+      else reason = `HTTP ${response.status}`;
+    } catch (error) {
+      reason = error?.message ?? String(error);
+    }
+    if (!day) {
+      console.log(
+        `The publication day of ${link} could not be read (${reason}); the day of the feed stays.`,
+      );
+    } else if (post.pubDate && day < post.pubDate.slice(0, 10)) {
+      post.published = day;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Hub context: which exam codes the hub covers, and in what state
 // ---------------------------------------------------------------------------
 /** A short reason without file paths for a failed read, for a note in the issue. */
@@ -1430,10 +1496,11 @@ function postHeading(post, index) {
     : `### ${index}. ${title}`;
 }
 
-const dateOf = (post) =>
-  post.pubDate
-    ? `${post.pubDate.slice(0, 10)} ${post.pubDate.slice(11, 16)} UTC`
-    : "unknown";
+const dateOf = (post) => {
+  if (!post.pubDate) return "unknown";
+  const time = `${post.pubDate.slice(0, 10)} ${post.pubDate.slice(11, 16)} UTC`;
+  return post.published ? `${post.published} (last edited ${time})` : time;
+};
 
 const codeLink = (entry) => {
   const text = `\`${entry.code}\``;
@@ -1663,6 +1730,10 @@ function checklist(posts, ctx) {
       "Renewal or credential program change: check the certification program pages under `src/content/docs/guide/` against the post and edit them only after verifying the change on Microsoft Learn.",
     );
   }
+  items.push(
+    "News page: a post whose title names an exam code or has a certification word is listed there by its title alone. When the title does not say what changes for candidates (a roundup, an update, a new certification without its exam code), " +
+      'add one or two sentences in our own words, under the address of the post, to `src/data_files/news-notes.json` ("Our own words about a post" in `docs/monitors/rss-publish.md`).',
+  );
   items.push(
     "A post that is not about an exam, certification or voucher the hub covers needs no edit. Nothing needs to be dismissed: every post is recorded in `src/data_files/skills-hub-posts.json` and is not reported again.",
   );
@@ -2060,6 +2131,14 @@ export async function main(cfg) {
 
   const result = applyFeed(tracker, posts, cfg);
   const next = result.tracker;
+  // Only the posts that count can get onto the News page; a survey never does.
+  if (!isSurveySource(cfg.source)) {
+    await readPublicationDays(result.relevant, cfg);
+    for (const { id, published } of result.relevant) {
+      const kept = next.posts.find((post) => post.id === id);
+      if (kept && published) kept.published = published;
+    }
+  }
   const dirty = trackerContent(next) !== trackerContent(tracker);
 
   if (tracker.problem) {

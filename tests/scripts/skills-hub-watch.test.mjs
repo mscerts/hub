@@ -37,6 +37,7 @@ import {
   parseFeed,
   plain,
   postKey,
+  publicationDay,
   readBetaWaiting,
   safeText,
   sortPosts,
@@ -185,7 +186,7 @@ test("the feed address is the one the blog page links, and the relevance filter 
   );
   assert.equal(
     RELEVANCE_RE.source,
-    "exam|certif|retir|beta|voucher|renew|roundup|credential|applied skill|badge|discount",
+    "exam|certif|retir|beta|voucher|renew|roundup|credential|applied skill|practice assessment|badge|discount",
   );
   assert.equal(RELEVANCE_RE.flags, "i", "no g flag: .test() has no state");
   assert.ok(BLOG_URL.startsWith("https://techcommunity.microsoft.com/"));
@@ -1070,6 +1071,7 @@ test("the tracker file has a fixed shape, one line per post, and survives a roun
         id: "https://x.example/a",
         title: 'Quote " and \\ back',
         pubDate: "2026-10-01T00:00:00Z",
+        published: "2026-09-20",
         matched: true,
       },
       {
@@ -1096,7 +1098,10 @@ test("the tracker file has a fixed shape, one line per post, and survives a roun
     lines[2],
     '  "problem": {"kind":"feed","runs":2,"definite":2,"since":"2026-10-10","reportedAt":"2026-10-11"},',
   );
-  JSON.parse(text);
+  assert.deepEqual(
+    JSON.parse(text).posts.map((p) => p.published),
+    [undefined, "2026-09-20", undefined],
+  );
   assert.equal(
     trackerContent(normalizeTracker(JSON.parse(text))),
     text,
@@ -2250,8 +2255,18 @@ async function fakeFeed() {
     status: 200,
     contentType: "text/xml; charset=UTF-8",
     requests: 0,
+    // The pages of the posts, by their number; any other one answers 404.
+    pages: {},
+    pageRequests: [],
   };
-  const server = createServer((_request, response) => {
+  const server = createServer((request, response) => {
+    const post = /\/ba-p\/(\d+)$/.exec(request.url)?.[1];
+    if (post) {
+      state.pageRequests.push(post);
+      response.statusCode = post in state.pages ? 200 : 404;
+      response.end(state.pages[post] ?? "not found");
+      return;
+    }
     state.requests++;
     response.statusCode = state.status;
     response.setHeader("Content-Type", state.contentType);
@@ -2341,6 +2356,7 @@ async function setup(feed, { learn = true } = {}) {
     await rm(files.error, { force: true });
     const result = await runScript({
       FEED_URL: feed.url,
+      POST_ORIGIN: feed.url,
       TRACKER_FILE: files.tracker,
       REPORT_FILE: files.report,
       ERROR_FILE: files.error,
@@ -2505,6 +2521,95 @@ test("end to end: baseline, a quiet second run, a new post, an unrelated post", 
     assert.equal(fifth.report, null);
     assert.equal(JSON.parse(fifth.tracker).posts.length, 11);
     assert.equal(JSON.parse(fifth.tracker).posts[0].matched, false);
+  } finally {
+    await feed.close();
+    await t.cleanup();
+  }
+});
+
+/** What the page of a post tells search engines, as on the real pages. */
+const postPage = (datePublished) =>
+  `<html><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[]}</script>` +
+  `<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","datePublished":"${datePublished}","description":"x"}</script></html>`;
+
+test("the publication day of a post is read from its page: month first, in UTC; anything else is unknown", () => {
+  assert.equal(publicationDay(postPage("6/25/2026, 4:00:00 PM")), "2026-06-25");
+  assert.equal(
+    publicationDay(postPage("12/7/2026, 11:59:59 PM")),
+    "2026-12-07",
+  );
+  assert.equal(publicationDay(postPage("2026-06-25T16:00:00Z")), "2026-06-25");
+  for (const html of [
+    "",
+    "<html></html>",
+    postPage(""),
+    postPage("25/6/2026, 4:00:00 PM"),
+    postPage("yesterday"),
+    '{"@type":"WebPage","datePublished":"6/25/2026, 4:00:00 PM"}',
+  ])
+    assert.equal(publicationDay(html), null, html);
+});
+
+test("end to end: a post that was edited before the watch saw it keeps the day it was published", async () => {
+  const feed = await fakeFeed();
+  const t = await setup(feed);
+  try {
+    await t.run();
+    assert.deepEqual(
+      feed.state.pageRequests,
+      [],
+      "a baseline reads no page of a post",
+    );
+    const edited = (id, slug) => newPost({ id, slug });
+    feed.state.body = withItems(
+      FIXTURE,
+      edited(9999001, "edited-later"),
+      edited(9999003, "same-day"),
+      edited(9999004, "page-without-a-day"),
+      edited(9999005, "page-missing"),
+      quietPost(),
+    );
+    feed.state.pages = {
+      9999001: postPage("10/2/2026, 4:00:00 PM"),
+      9999003: postPage("10/14/2026, 3:30:00 AM"),
+      9999004: "<html></html>",
+    };
+    const run = await t.run();
+    assert.equal(run.code, 0, run.stderr);
+    assert.equal(run.output.posts_relevant, "4");
+    assert.equal(run.output.extraction_failed, "false");
+    assert.deepEqual(
+      feed.state.pageRequests.sort(),
+      ["9999001", "9999003", "9999004", "9999005"],
+      "one request for each post that counts, none for the unrelated one",
+    );
+    const kept = Object.fromEntries(
+      JSON.parse(run.tracker).posts.map((post) => [
+        post.id.split("/").pop(),
+        post.published,
+      ]),
+    );
+    assert.equal(kept[9999001], "2026-10-02");
+    for (const id of [9999002, 9999003, 9999004, 9999005])
+      assert.equal(kept[id], undefined, `${id}: the feed's day is right`);
+    assert.match(
+      run.report,
+      /- Published: 2026-10-02 \(last edited 2026-10-14 03:30 UTC\)/,
+    );
+    assert.equal(
+      run.report.match(/- Published: 2026-10-14 03:30 UTC/g).length,
+      3,
+    );
+    assert.match(
+      run.stdout,
+      /ba-p\/9999004 could not be read \(no publication day on the page\)/,
+    );
+    assert.match(run.stdout, /ba-p\/9999005 could not be read \(HTTP 404\)/);
+
+    // Recorded once: the next run reads no page and changes nothing.
+    const next = await t.run();
+    assert.equal(next.tracker, run.tracker);
+    assert.equal(feed.state.pageRequests.length, 4);
   } finally {
     await feed.close();
     await t.cleanup();

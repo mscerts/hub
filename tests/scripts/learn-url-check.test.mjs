@@ -133,6 +133,7 @@ test("every tracker a script writes is skipped by the repo scan, the hand-edited
     "lab-repos-ignore",
     "cert-roadmap",
     "cert-relations",
+    "news-notes",
   ]);
   const named = new Set();
   const scriptsDir = resolve(import.meta.dirname, "../../scripts");
