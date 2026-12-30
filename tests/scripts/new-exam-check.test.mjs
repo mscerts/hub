@@ -75,6 +75,7 @@ import {
   syncDriftIssue,
   trackerContent,
   guideDateNote,
+  guideExam,
   guideNews,
   guideStepNote,
 } from "../../scripts/new-exam-check.mjs";
@@ -2781,6 +2782,17 @@ test("issue titles say what changed in the study guides", () => {
       guide("AI-300", "notices only"),
     ]),
     "Microsoft Learn study guide updated: AB-100, AZ-120, DP-750, DP-900, SC-200 (skills changed), AI-300 (notices only)",
+  );
+  const address = { code: "AB-200", shows: "AI-200" };
+  assert.equal(
+    buildIssueTitle({
+      exams: [{ code: "AB-651", beta: false }],
+      certs: [],
+      guides: [guide("AI-300", "notices only")],
+      addresses: [address],
+    }),
+    "New Microsoft Learn exam: AB-651; study guide updated: AI-300 (notices only); " +
+      "study guide address: AB-200 shows the guide of AI-200",
   );
   const exams = Array.from({ length: 12 }, (_, i) => ({
     code: `AB-9${10 + i}`,
@@ -6397,6 +6409,171 @@ test("guide_check_failed is true for a tripped failsafe, false for a guide check
     raise: false,
     clear: false,
   });
+});
+
+test("a study guide address that shows the guide of another exam is no new exam: the issue says so once", async () => {
+  const { world, learn, box } = await guideBaselined();
+  // Learn lists AZ-950, and the page is the study guide of AZ-901.
+  const listed = (lastmod) =>
+    Object.assign((world.guides["AZ-950"] ??= guideSpec()), {
+      name: "Designing New Things",
+      lastmod,
+    });
+  const other = (_request, response) => {
+    response.end(
+      "<title>Study guide for Exam AZ-901: Covered AZ-901 | Microsoft Learn</title>",
+    );
+    return true;
+  };
+  const only = (hook) => (request, response, code) =>
+    code === "az-950" && hook(request, response);
+  const lookUps = () =>
+    world.requests.filter((path) =>
+      /^\/credentials\/certifications\/(resources\/study-guides|exams)\/az-950/.test(
+        path,
+      ),
+    ).length;
+  const day = async (today) => {
+    world.requests.length = 0;
+    const result = await runMonitor(box, learn, { TODAY: today });
+    assert.equal(result.code, 0, result.stderr);
+    const tracker = await readTracker(box);
+    return {
+      title: result.outputs.issue_title,
+      changes: result.outputs.changes_found,
+      exam: tracker.exams.some(({ code }) => code === "AZ-950"),
+      guide: guideOf(tracker, "AZ-950"),
+      lookUps: lookUps(),
+    };
+  };
+  const shows = (lastmod) => ({
+    code: "AZ-950",
+    lastmod,
+    hash: null,
+    updatedAt: "",
+    firstSeen: "2026-10-10",
+    lastChanged: null,
+    shows: "AZ-901",
+  });
+  try {
+    listed("2026-10-09");
+    world.studyGuideHook = only(other);
+    assert.deepEqual(await day("2026-10-10"), {
+      title:
+        "Microsoft Learn study guide address: AZ-950 shows the guide of AZ-901",
+      changes: "true",
+      exam: false,
+      guide: shows("2026-10-09"),
+      lookUps: 2, // the guide, and the exam page that does not exist
+    });
+    const report = await readFile(box.report, "utf8");
+    assert.match(report, /^## A study guide address on Microsoft Learn\n/);
+    assert.match(
+      report,
+      /^- \[AZ-950\]\(https:\/\/learn\.microsoft\.com\/credentials\/certifications\/resources\/study-guides\/az-950\?WT\.mc_id=studentamb_165290\): the page is the study guide of AZ-901 \(Covered AZ-901\)\.$/m,
+    );
+    assert.match(report, /This is no new exam: /);
+    assert.doesNotMatch(report, /Checklist|new-exam\.mjs|undefined/);
+    assert.doesNotMatch(report, INTERNAL_WORDS);
+
+    // Known from now on: not looked at again until Learn's sitemap has another date for it.
+    const quiet = (lastmod, asked) => ({
+      title: "",
+      changes: "false",
+      exam: false,
+      guide: shows(lastmod),
+      lookUps: asked,
+    });
+    assert.deepEqual(await day("2026-10-11"), quiet("2026-10-09", 0));
+    // A page that cannot be read then says nothing: the next run looks again.
+    listed("2026-10-12");
+    world.studyGuideHook = only((_request, response) => {
+      response.statusCode = 404;
+      response.end("not found");
+      return true;
+    });
+    assert.deepEqual(await day("2026-10-12"), quiet("2026-10-09", 1));
+    world.studyGuideHook = only(other);
+    assert.deepEqual(await day("2026-10-13"), quiet("2026-10-12", 2));
+
+    // A forced baseline accepts new exams, and this is none.
+    world.requests.length = 0;
+    const forced = await runMonitor(box, learn, {
+      TODAY: "2026-10-13",
+      FORCE_BASELINE: "1",
+    });
+    assert.equal(forced.code, 0, forced.stderr);
+    assert.equal(lookUps(), 0);
+    assert.deepEqual(await day("2026-10-13"), quiet("2026-10-12", 0));
+
+    // Now the address has its own guide: a new exam like any other.
+    listed("2026-10-14");
+    world.studyGuideHook = undefined;
+    const own = await day("2026-10-14");
+    assert.equal(own.title, "New Microsoft Learn exam: AZ-950");
+    assert.equal(own.exam, true);
+    assert.equal(own.guide.lastmod, "2026-10-14");
+    assert.equal("shows" in own.guide, false);
+  } finally {
+    await learn.close();
+  }
+});
+
+test("an exam page, a certification page or a hub page outweighs a study guide address that shows another exam", async () => {
+  const { world, learn, box } = await guideBaselined();
+  try {
+    for (const code of ["AZ-950", "AZ-951", "AZ-952"])
+      world.guides[code] = guideSpec({ name: `Name of ${code}` });
+    world.studyGuideHook = (_request, response, code) => {
+      if (!/^az-95/.test(code)) return false;
+      response.end(
+        "<title>Study guide for Exam AZ-901: Covered AZ-901 | Microsoft Learn</title>",
+      );
+      return true;
+    };
+    world.examPages["AZ-950"] = { name: "Designing Things", beta: false };
+    world.certs.push(cert("azure-new-thing", [exam("AZ-951", "")]));
+    await writeFile(
+      join(box.docs, "azure", "AZ-952.mdx"),
+      "---\ntitle: AZ-952 Study Materials\n---\n",
+    );
+    const result = await runMonitor(box, learn);
+    assert.equal(result.code, 0, result.stderr);
+    assert.equal(
+      result.outputs.issue_title,
+      "New Microsoft Learn exams: AZ-950, AZ-951; 1 new certification",
+    );
+    assert.doesNotMatch(result.stdout, /so AZ-95\d is no exam/);
+    const { exams } = await readTracker(box);
+    for (const code of ["AZ-950", "AZ-951", "AZ-952"])
+      assert.ok(
+        exams.some((e) => e.code === code),
+        code,
+      );
+  } finally {
+    await learn.close();
+  }
+});
+
+test("the exam of a study guide page is read from its title", () => {
+  const page = (title) => guideExam(`<head><title>${title}</title></head>`);
+  assert.deepEqual(
+    page(
+      "Study guide for Exam AI-200: Developing &amp; more | Microsoft Learn",
+    ),
+    { code: "AI-200", name: "Developing & more" },
+  );
+  assert.deepEqual(page("Study guide for GH-500: GitHub Advanced Security"), {
+    code: "GH-500",
+    name: "GitHub Advanced Security",
+  });
+  for (const title of [
+    "Exam AI-200: Developing things - Certifications | Microsoft Learn",
+    "Just a moment...",
+    "",
+  ])
+    assert.equal(page(title), null, title);
+  assert.equal(guideExam("<p>no title</p>"), null);
 });
 
 test("many covered guides with other skills at once stop the guide check: its issue names them with what changed, the exam check goes on, and FORCE_GUIDE_BASELINE reports and records them", async () => {

@@ -96,6 +96,10 @@
  *     `certifications: []`, so the certification page that lists them later only
  *     enriches the record. The report marks the evidence of every new exam:
  *     "certification page", "study guide" or both.
+ *   - A study guide address can show the guide of another exam (Learn lists
+ *     ab-200, and the page is the guide of AI-200). Such a code is no exam: the
+ *     issue says so once, the tracker keeps it only on the guide record
+ *     (`shows`), and the address is looked at again when its sitemap date moves.
  *   - A study guide of a covered exam alerts only when the HASH of its
  *     normalized text changed. The text is the "Updates to the exam" and "Skills
  *     measured" sections plus the notices of the guide: the warning, note and
@@ -240,8 +244,8 @@
  *     exams: [{ code, name, beta, betaEvidence,
  *     certifications, products, url, announcements, firstSeen, lastSeen }],
  *     studyGuides: [{ code, name?, headingName?, lastmod, hash, updatedAt,
- *     lastModified?, firstSeen, lastChanged, unreadSince?, held?, missing?,
- *     lines? }],
+ *     lastModified?, firstSeen, lastChanged, shows?, unreadSince?, held?,
+ *     missing?, lines? }],
  *     certRenames: [{ slug, from, to, firstSeen }], guidesUncheckedSince? }
  *   The file is only rewritten when something other than lastSynced / lastSeen
  *   changed, so an unchanged Learn never produces a daily diff. `lastSeen` is
@@ -262,7 +266,8 @@
  *   Learn republishes the page, with or without a text change), `lastChanged`
  *   the day the hash last changed (null at baseline), `unreadSince` the first
  *   day the guide could not be read (only while it cannot), `held` the hash of a
- *   text that looked damaged and waits for a second look, `missing` the
+ *   text that looked damaged and waits for a second look, `shows` the exam
+ *   whose guide the address shows when that is another one, `missing` the
  *   sections not found in the markup ("updates", "skills") and `lines` the
  *   normalized text the hash covers, kept to render the diff.
  *   `guidesUncheckedSince` is the first day on which no guide was checked at all
@@ -1352,6 +1357,8 @@ function normalizeGuide(guide, today) {
     ...(lastModified ? { lastModified } : {}),
     firstSeen: guide.firstSeen ?? today,
     lastChanged: guide.lastChanged ?? null,
+    // Only while the address shows the guide of another exam (findMisaddressedGuides).
+    ...(typeof guide.shows === "string" ? { shows: guide.shows } : {}),
     // Only while the guide of a covered exam cannot be read.
     ...(typeof guide.unreadSince === "string"
       ? { unreadSince: guide.unreadSince }
@@ -1843,6 +1850,23 @@ export function selectAlerts({ newExamCodes, newCertSlugs, scan, hubPage }) {
   return { alertExams, silentExams, alertCerts, silentCerts };
 }
 
+/** The title of a Learn page without the site's name, "" when it has none. */
+const learnTitle = (html) =>
+  stripTags(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? "")
+    .replace(/\s*\|\s*Microsoft Learn$/i, "")
+    .replace(/\s+-\s+Certifications$/i, "");
+
+/** The exam whose study guide a page is, from its title: `{ code, name }`, or null for any other page. */
+export function guideExam(html) {
+  const [, code, title] =
+    learnTitle(html).match(
+      /^Study guide for\s+(?:Exam\s+)?([A-Z]{2,3}-\d{2,4})\s*:\s*(.+)$/i,
+    ) ?? [];
+  return code
+    ? { code: code.toUpperCase(), name: splitBeta(title).text }
+    : null;
+}
+
 /**
  * "Study guide for Exam AZ-104: Name | Microsoft Learn" or "Exam AB-650: Name
  * (beta) - Certifications | Microsoft Learn" -> { name, beta }. Only the exam
@@ -1850,12 +1874,7 @@ export function selectAlerts({ newExamCodes, newCertSlugs, scan, hubPage }) {
  * "Exam" ("Study guide for PL-600: Name"); an exam page title always has it.
  */
 export function parseExamNameFromTitle(html, code) {
-  const rawTitle = html.match(/<title>([\s\S]*?)<\/title>/i);
-  if (!rawTitle) return null;
-  const title = stripTags(rawTitle[1])
-    .replace(/\s*\|\s*Microsoft Learn$/i, "")
-    .replace(/\s+-\s+Certifications$/i, "");
-  const match = title.match(
+  const match = learnTitle(html).match(
     new RegExp(
       `^(?:Study guide for\\s+(?:Exam\\s+)?|Exam\\s+)${escapeRegExp(code)}\\s*:\\s*(.+)$`,
       "i",
@@ -1864,6 +1883,75 @@ export function parseExamNameFromTitle(html, code) {
   if (!match) return null;
   const { text, beta } = splitBeta(match[1]);
   return text ? { name: text, beta } : null;
+}
+
+/**
+ * The codes that Learn only has a study guide address for although the page behind it is the guide of another exam:
+ * its sitemap lists ab-200, the page is the study guide of AI-200, and no exam page has the code. Reads the page of
+ * every code that would be a new exam without a hub page (`codes`), but one that an earlier run looked at only when
+ * its sitemap date moved, and none without `look`. Returns `[{ code, shows, name?, known, lastmod? }]`: `known` when
+ * the tracker already says so, `lastmod` the old date of an address that was not read again, so that the next run
+ * looks when the sitemap has another one.
+ */
+async function findMisaddressedGuides(cfg, { codes, look, sitemap, previous }) {
+  const records = new Map(previous.studyGuides.map((g) => [g.code, g]));
+  const deadline = makeDeadline(cfg.lookupDeadlineMs);
+  const read = async (path) => {
+    await sleep(cfg.fetchDelayMs);
+    return fetchText(
+      cfg,
+      `${cfg.baseUrl}/credentials/certifications/${path}`,
+      deadline,
+    );
+  };
+  const found = [];
+  for (const code of codes) {
+    const { shows, lastmod } = records.get(code) ?? {};
+    if (shows && (!look || lastmod === sitemap.guides.get(code))) {
+      found.push({ code, shows, known: true, lastmod });
+      continue;
+    }
+    if (!look) continue;
+    const lower = code.toLowerCase();
+    const page = await read(`resources/study-guides/${lower}`);
+    const guide = page.ok ? guideExam(page.text) : null;
+    if (shows && !guide) {
+      found.push({ code, shows, known: true, lastmod });
+      continue;
+    }
+    if (!guide || guide.code === code) continue;
+    const exam = await read(`exams/${lower}/`);
+    if (exam.ok && parseExamNameFromTitle(exam.text, code)) continue;
+    found.push({
+      code,
+      shows: guide.code,
+      name: guide.name,
+      known: shows === guide.code,
+    });
+  }
+  return found;
+}
+
+/**
+ * The study guide records with the exam that each of these addresses shows (`found`, findMisaddressedGuides), and
+ * without the note at an address that the sitemap lists and that is not one of them any more.
+ */
+function withShownExams(guides, found, sitemap, today) {
+  if (!sitemap) return guides;
+  const shown = new Set(found.map(({ code }) => code));
+  const records = new Map(
+    guides.map((guide) => {
+      const { shows, ...own } = guide;
+      const over = shows && sitemap.guides.has(guide.code);
+      return [guide.code, over && !shown.has(guide.code) ? own : guide];
+    }),
+  );
+  for (const { code, shows, lastmod = sitemap.guides.get(code) } of found)
+    records.set(
+      code,
+      normalizeGuide({ code, ...records.get(code), lastmod, shows }, today),
+    );
+  return [...records.values()].sort((a, b) => byCodePoint(a.code, b.code));
 }
 
 /**
@@ -3078,7 +3166,7 @@ const NOTICES_ONLY = "notices only";
  * then fewer codes are named (with "+N more") before anything is cut, so the
  * study guide part survives a long list of new exams.
  */
-export function buildIssueTitle({ exams, certs, guides = [] }) {
+export function buildIssueTitle({ exams, certs, guides = [], addresses = [] }) {
   const limit = 200;
   const clean = (text) => collapse(text.replace(/[\u0000-\u001f\u007f]/g, " "));
   const build = (maxCodes, short) => {
@@ -3120,6 +3208,16 @@ export function buildIssueTitle({ exams, certs, guides = [] }) {
       });
       parts.push(
         `${parts.length > 0 ? "study guide" : "Microsoft Learn study guide"} updated: ${named.join(", ")}`,
+      );
+    }
+    if (addresses.length > 0) {
+      const shown = addresses
+        .slice(0, maxCodes)
+        .map(({ code, shows }) => `${code} shows the guide of ${shows}`);
+      const more = addresses.length - shown.length;
+      parts.push(
+        `${parts.length > 0 ? "study guide" : "Microsoft Learn study guide"} address: ${shown.join(", ")}` +
+          (more > 0 ? ` +${more} more` : ""),
       );
     }
     return clean(parts.join("; "));
@@ -3622,6 +3720,7 @@ export function buildReport({
   exams,
   certs,
   guides = [],
+  addresses = [],
   scan,
   today,
   hubPage = () => false,
@@ -3637,7 +3736,9 @@ export function buildReport({
           "Microsoft announced it.",
       ]
     : [
-        "## Study guides updated on Microsoft Learn",
+        guides.length > 0
+          ? "## Study guides updated on Microsoft Learn"
+          : "## A study guide address on Microsoft Learn",
         `Detected by the New Exam Monitor on ${today} (UTC).`,
       ];
 
@@ -3786,6 +3887,21 @@ export function buildReport({
         "The monitor reports a new exam in its own issue as soon as Learn lists one. " +
         "Check the certification page for an exam code or an announcement.\n\n" +
         'See the "New Exam Monitor" runbook (`docs/monitors/new-exam-monitor.md`) for the full process.',
+    );
+  }
+
+  if (addresses.length > 0) {
+    sections.push(
+      `### Study guide addresses that show the guide of another exam (${addresses.length})\n\n` +
+        addresses
+          .map(
+            ({ code, shows, name }) =>
+              `- [${code}](${studyGuideUrl(code)}): the page is the study guide of ${shows}${name ? ` (${learnCell(name)})` : ""}.`,
+          )
+          .join("\n") +
+        "\n\nThis is no new exam: neither a certification page nor an exam page on Microsoft Learn names the code, so " +
+        "there is nothing to do. The monitor looks at the address again when Microsoft republishes it, and reports the exam " +
+        "as new as soon as Learn has one with this code.",
     );
   }
 
@@ -6084,6 +6200,28 @@ async function main(cfg) {
   // codes only a study guide shows are recorded as exams silently: they are the
   // exams Learn already had, like the baseline of the certification pages.
   const guideBaseline = previous.studyGuides.length === 0;
+  const hubPage = (code) => hasHubPage(cfg, code);
+  // The study guide of another exam under the address of this code is no exam. More of them than the failsafe
+  // below allows are not looked at one by one: it stops the run.
+  const onlyGuides = [...scan.exams]
+    .filter(
+      ([code, seen]) =>
+        seen.guideOnly && !knownExams.has(code) && !hubPage(code),
+    )
+    .map(([code]) => code)
+    .sort(byCodePoint);
+  const misaddressed = await findMisaddressedGuides(cfg, {
+    codes: onlyGuides,
+    look: !silent && !guideBaseline && onlyGuides.length <= cfg.maxNewExams,
+    sitemap,
+    previous,
+  });
+  for (const { code, shows } of misaddressed) {
+    scan.exams.delete(code);
+    console.log(
+      `The study guide address of ${code} shows the guide of ${shows}, so ${code} is no exam.`,
+    );
+  }
   const allNewExamCodes = [...scan.exams.keys()]
     .filter((code) => !knownExams.has(code))
     .sort(byCodePoint);
@@ -6098,7 +6236,6 @@ async function main(cfg) {
     .filter((slug) => !knownCerts.has(slug))
     .sort(byCodePoint);
 
-  const hubPage = (code) => hasHubPage(cfg, code);
   const { alertExams, silentExams, alertCerts, silentCerts } = selectAlerts({
     newExamCodes,
     newCertSlugs,
@@ -6302,7 +6439,12 @@ async function main(cfg) {
     ...(uncheckedSince ? { guidesUncheckedSince: uncheckedSince } : {}),
     certifications: next.certifications,
     exams: next.exams,
-    studyGuides: guideRun ? guideRun.guides : previous.studyGuides,
+    studyGuides: withShownExams(
+      guideRun ? guideRun.guides : previous.studyGuides,
+      misaddressed,
+      sitemap,
+      cfg.today,
+    ),
     certRenames: mergeCertRenames({
       previous,
       scan,
@@ -6365,10 +6507,12 @@ async function main(cfg) {
       described(guide, readHistory(cfg.guideHistoryDir, guide.code)),
     )
     .sort(bySkillsFirst);
+  const alertedAddresses = misaddressed.filter(({ known }) => !known);
   const changesFound =
     alertedExams.length > 0 ||
     alertedCerts.length > 0 ||
-    alertedGuides.length > 0;
+    alertedGuides.length > 0 ||
+    alertedAddresses.length > 0;
 
   let issueTitle = "";
   if (changesFound) {
@@ -6376,6 +6520,7 @@ async function main(cfg) {
       exams: alertedExams,
       certs: alertedCerts,
       guides: alertedGuides,
+      addresses: alertedAddresses,
     });
     writeFileSync(
       cfg.reportFile,
@@ -6383,6 +6528,7 @@ async function main(cfg) {
         exams: alertedExams,
         certs: alertedCerts,
         guides: alertedGuides,
+        addresses: alertedAddresses,
         scan,
         today: cfg.today,
         hubPage,
@@ -6498,7 +6644,7 @@ async function main(cfg) {
     `Tracked: ${next.certifications.length} certifications, ${next.exams.length} exams · ` +
       `New exams: ${newExamCodes.length} · New certifications: ${newCertSlugs.length} · ` +
       `Alerted: ${alertedExams.length} exams, ${alertedCerts.length} certifications, ` +
-      `${alertedGuides.length} study guides`,
+      `${alertedGuides.length} study guides, ${alertedAddresses.length} study guide addresses`,
   );
   if (changesFound) console.log(`Issue title: ${issueTitle}`);
   console.log(`HTTP requests: ${stats.requests}`);
