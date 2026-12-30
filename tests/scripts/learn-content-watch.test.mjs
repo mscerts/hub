@@ -2691,11 +2691,19 @@ test("a practice assessment that only the short link opens is reported once, for
   });
 });
 
-test("an exam whose page has only the older card is reported once when the short link opens another assessment", async () => {
+test("an exam that Microsoft's list does not name is reported once when the short link opens another assessment", async () => {
   await withWorld({}, async (w) => {
-    await w.run();
-    assert.equal(w.tracker().practiceShortLinks, undefined);
+    const naming = w.learn.pages[LIST_PAGE].body;
+    const silent = listPage([["AZ-104", `${ASN_PAGE}104`]]);
     w.akams.links["MB230-PA"] = `${ASN_PAGE}9`;
+    const list = await w.run();
+    assert.equal(w.tracker().practiceShortLinks, undefined);
+    assert.doesNotMatch(list.report ?? "", /Microsoft's short links open/);
+    assert.match(
+      list.stdout,
+      /another practice assessment than the short link: MB-230\. The list counts/,
+    );
+    w.learn.pages[LIST_PAGE].body = silent;
     const res = await w.run({ TODAY: "2026-10-15", MAX_CHANGES: "0" });
     assert.equal(res.code, 0, res.stderr);
     assert.equal(
@@ -2715,9 +2723,11 @@ test("an exam whose page has only the older card is reported once when the short
         { code: "MB-230", address: `${ASN_PAGE}9`, since: "2026-10-15" },
       ],
     });
+    // The next day the list names the older assessment: it counts, and nothing stays open.
+    w.learn.pages[LIST_PAGE].body = naming;
     const quiet = await w.run({ TODAY: "2026-10-16" });
     assert.equal(quiet.outputs.changes_found, "false");
-    assert.equal(quiet.outputs.baseline_updated, "false");
+    assert.equal(w.tracker().practiceShortLinks, undefined);
     // The card is added, the older one stays below it, and the list still has the older address only.
     const page = join(w.docs, "dynamics/MB-230.mdx");
     writeFileSync(
@@ -2731,6 +2741,12 @@ test("an exam whose page has only the older card is reported once when the short
     assert.equal(fixed.outputs.changes_found, "false", fixed.report);
     assert.equal(w.tracker().practiceShortLinks, undefined);
     assert.equal(w.tracker().practiceList, undefined);
+    // Without a list nothing new is said about a short link, because the list may name the exam.
+    w.akams.links["MB230-PA"] = `${ASN_PAGE}10`;
+    w.learn.pages[LIST_PAGE].body = "<html>moved</html>";
+    const blind = await w.run({ TODAY: "2026-10-18" });
+    assert.equal(blind.outputs.changes_found, "false", blind.report);
+    assert.equal(w.tracker().practiceShortLinks, undefined);
   });
 });
 
@@ -2768,6 +2784,7 @@ test("short links that cannot be read, or a made-up one that opens a page, are n
     const third = await w.run({ TODAY: "2026-10-17", FAILURE_DAYS: "2" });
     assert.equal(third.outputs.changes_found, "false", "once");
     // One of them only: nothing is concluded for that exam, the others are compared.
+    w.learn.pages[LIST_PAGE].body = listPage([["AZ-104", `${ASN_PAGE}104`]]);
     w.akams.links = {
       "AI500-PA": { status: 403 },
       "GH700-PA": "https://learn.microsoft.com/credentials/",

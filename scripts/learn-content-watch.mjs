@@ -67,12 +67,13 @@
  *     Microsoft may give every assessment a new address at once.
  *
  * (D) Microsoft's short link of each practice assessment (aka.ms/AB100-PA). It
- *     moves to the new address before the list and the Learn page do, so it is
- *     asked for every exam page (the redirect is read, not followed), after a
+ *     is asked for every exam page (the redirect is read, not followed), after a
  *     name that cannot exist. For an exam without a card the address it opens
  *     counts like a link on the Learn page (A), unless another exam uses it
- *     too. For an exam with a card it is reported once when no card has that
- *     address; an address it confirms is no longer "not on the list" in (C).
+ *     too. For an exam with a card that the list does not name, it is reported
+ *     once when no card has that address. Where the list names the exam, the
+ *     list counts. An address a short link confirms is no longer "not on the
+ *     list" in (C).
  *
  * Rules applied every run:
  *   - First run (no tracker): a silent baseline, EXCEPT that actionable state
@@ -2030,7 +2031,7 @@ function practiceAvailableSection(items, hub) {
   for (const item of items) {
     const page = hub.get(item.code);
     const check = item.spaHost
-      ? "AI Skills Navigator answers HTTP 200 to every address, so this only shows the host is up: open the link by hand (sign-in required)"
+      ? `AI Skills Navigator answers HTTP 200 to every address, so this only shows the host is up: open the link by hand (sign-in required)${item.shortLink ? " and add the card only when it shows the assessment, because a short link can open a page without one" : ""}`
       : item.shortLink
         ? "not requested: open the link once before adding it"
         : "the practice page exists (HTTP 200, no redirect to another page); Learn answers 200 for any assessment id on an existing page, so the id comes from the Learn page: open the link once before adding it";
@@ -2319,7 +2320,7 @@ function whatToDo(alerts) {
   }
   if ((alerts.shortLinks ?? []).length > 0) {
     steps.push(
-      'For a short link, open it signed in to AI Skills Navigator. When it shows the practice assessment of that exam, add its card as the first of the Tests tab, and rename the older Learn version below it to "Microsoft Learn Practice Assessment (Legacy)". When it shows anything else, leave the page as it is: the short link is reported again only when it opens another address.',
+      'For a short link, open it signed in to AI Skills Navigator. When it shows the practice assessment of that exam, add its card as the first of the Tests tab, and rename the older Learn version below it to "Microsoft Learn Practice Assessment (Legacy)". When it shows anything else, or no assessment, leave the page as it is: the short link is reported again only when it opens another address.',
     );
   }
   if (alerts.unlinked.length > 0) {
@@ -2575,12 +2576,15 @@ export async function main(cfg) {
     previous: previous.practiceShortLinks,
     ...short,
     pages: [...hub.values()].filter((page) => page.hasPracticeCard),
-    known: new Map(
-      (list.state?.findings ?? []).map((f) => [f.code, f.missing]),
-    ),
+    listed: read.listed,
     today: cfg.today,
     failureDays: cfg.failureDays,
   });
+  if (shortLinks.elsewhere.length > 0) {
+    console.log(
+      `Microsoft's list names another practice assessment than the short link: ${shortLinks.elsewhere.join(", ")}. The list counts.`,
+    );
+  }
 
   // --- combine -------------------------------------------------------------
   const alerts = {
