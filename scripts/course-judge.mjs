@@ -12,7 +12,7 @@
  *       where <prefix> is <CODE>.<nn>-<group>. A group with more than N candidates (default 150, so that a
  *       prompt stays within one session) is cut into parts <CODE>.<nn>-<group>-p<k>of<n>, each judged on its
  *       own; nothing is left out. Prints the size of each prompt (a rough token count). --gaps judges the gap round
- *       (docs/course-search.md): <CODE>.gaps.json, the skills that ended up without a page, as <CODE>.gaps-....
+ *       (docs/course-search.md): <CODE>.gaps.json, the skills that no page covers yet, as <CODE>.gaps-....
  *   node scripts/course-judge.mjs check <prefix>
  *       Validates <prefix>.judgments.json against the batch: every candidate judged once, a verdict, a reason, a
  *       relation for a supporting pick, and for every pick a quote that is really in the evidence. Exit 1 when

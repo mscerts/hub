@@ -82,6 +82,12 @@ function makeWorld() {
   return root;
 }
 
+/** The skills that no page covers: the ones without a page, and the ones with supporting pages only. */
+const uncoveredTasks = (course) => {
+  const { bareTasks, looseTasks } = auditBuiltCourse(course);
+  return [...bareTasks, ...looseTasks];
+};
+
 test("learnsync-sync: checks all 6 cache files and clones or fast-forwards cleanly", async () => {
   const dir = mkdtempSync(join(tmpdir(), "learnsync-check-"));
   temps.push(dir);
@@ -201,8 +207,8 @@ test("course-publish: refuses a new build with skills that have no page until a 
   };
   const { course } = exampleCourse();
   put("build/GH-900.json", course);
-  const { bareTasks } = auditBuiltCourse(course);
-  assert.ok(bareTasks.length > 1);
+  const uncovered = uncoveredTasks(course);
+  assert.ok(uncovered.length > 1);
   const publish = async () => {
     const io = capture();
     const code = await publishMain(
@@ -218,14 +224,14 @@ test("course-publish: refuses a new build with skills that have no page until a 
   assert.match(
     first.err,
     new RegExp(
-      `${bareTasks.length} skill\\(s\\) have no page.*course-search\\.mjs GH-900 --gaps`,
+      `${uncovered.length} skill\\(s\\) have no page that covers them.*course-search\\.mjs GH-900 --gaps`,
     ),
   );
-  for (const task of bareTasks) assert.ok(first.err.includes(task.text));
+  for (const task of uncovered) assert.ok(first.err.includes(task.text));
   assert.ok(!existsSync(published));
 
   // the gap round found nothing for all but one skill, and nobody has judged that page yet
-  const [found, ...rest] = bareTasks;
+  const [found, ...rest] = uncovered;
   const path = "/en/get-started/learning-about-github";
   put("candidates/GH-900.gaps.json", {
     tasks: [
@@ -326,7 +332,7 @@ test("course-publish: a build without a run folder is checked against the files 
   };
   assert.match((await publish()).err, /skill\(s\) have no page/);
   put("course-candidates/GH-900.gaps.json", {
-    tasks: auditBuiltCourse(course).bareTasks.map(({ key }) => ({
+    tasks: uncoveredTasks(course).map(({ key }) => ({
       key,
       candidates: [],
     })),

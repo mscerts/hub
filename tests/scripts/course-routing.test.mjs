@@ -282,6 +282,7 @@ test("the builder shows a page once, under the task where it fits best, and the 
       kind: "docs",
       shownUnder: original.task.key,
       alsoFits: [copy.task.key],
+      coreFor: [],
     },
   );
 });
@@ -328,6 +329,7 @@ test("a module goes to the earliest skill group where it is core, so an earlier 
       kind: "module",
       shownUnder: "d/g2/t1",
       alsoFits: ["d/g1/t2"],
+      coreFor: [],
     },
   ]);
 
@@ -445,7 +447,7 @@ test("a non-core page accepted for both Fundamentals and a bare supporting task 
   assert.deepEqual(pathsAt(covered, "d/g/t1"), ["/azure/own"]);
 });
 
-test("auditBuiltCourse flags bare tasks (0 picks and 0 overlaps) and heavy tasks (>threshold picks)", () => {
+test("auditBuiltCourse flags bare tasks (0 picks and 0 overlaps), tasks that no page covers and heavy tasks (>threshold picks)", () => {
   const manyPicks = Array.from({ length: 22 }, (_, i) => ({
     target: { kind: "docs", path: `/azure/p${i}` },
   }));
@@ -458,6 +460,29 @@ test("auditBuiltCourse flags bare tasks (0 picks and 0 overlaps) and heavy tasks
             title: "Group 1",
             tasks: [
               { key: "d/g/bare", text: "Bare task", picks: [] },
+              {
+                key: "d/g/loose",
+                text: "Related pages only",
+                picks: [
+                  {
+                    target: { kind: "docs", path: "/azure/step" },
+                    class: "supporting",
+                  },
+                ],
+              },
+              {
+                key: "d/g/pointed",
+                text: "Related pages and a pointer",
+                picks: [
+                  {
+                    target: { kind: "docs", path: "/azure/other-step" },
+                    class: "supporting",
+                  },
+                ],
+                docOverlaps: [
+                  { path: "/azure/p0", title: "P", shownUnder: "d/g/heavy" },
+                ],
+              },
               {
                 key: "d/g/overlap",
                 text: "Covered by overlap",
@@ -481,6 +506,10 @@ test("auditBuiltCourse flags bare tasks (0 picks and 0 overlaps) and heavy tasks
   assert.deepEqual(
     audit.bareTasks.map((t) => t.key),
     ["d/g/bare"],
+  );
+  assert.deepEqual(
+    audit.looseTasks.map((t) => [t.key, t.group, t.domain]),
+    [["d/g/loose", "Group 1", "Domain 1"]],
   );
   assert.deepEqual(
     audit.heavyTasks.map((t) => [t.key, t.count]),
@@ -664,6 +693,49 @@ test("through the builder: a task with no module of its own points to the module
   );
 });
 
+test("through the builder: a task with nothing but supporting pages also points to the page that covers it", () => {
+  const course = (cls) => {
+    const result = build((items) => {
+      const holder = items.find(
+        (i) =>
+          i.target.kind === "module" &&
+          i.task.key === "networking/configure/t0" &&
+          i.gate.class === "core",
+      );
+      const own = items.find(
+        (i) =>
+          i.task.key === "networking/configure/t1" &&
+          i.target.kind === "module",
+      );
+      const loose = structuredClone(own);
+      loose.gate = { ...loose.gate, class: "supporting", relation: "deeper" };
+      const copy = structuredClone(holder);
+      copy.task = own.task;
+      copy.gate = {
+        ...copy.gate,
+        class: cls,
+        ...(cls === "supporting" ? { relation: "deeper" } : {}),
+      };
+      return [...items.filter((i) => i !== own), loose, copy];
+    });
+    assert.equal(result.ok, true, result.problems.join("\n"));
+    return result.course.domains
+      .flatMap((d) => d.groups.flatMap((g) => g.tasks))
+      .find((t) => t.key === "networking/configure/t1");
+  };
+  const covered = course("core");
+  assert.deepEqual(
+    covered.picks.filter((p) => p.target.kind === "module").map((p) => p.class),
+    ["supporting"],
+  );
+  assert.deepEqual(
+    covered.overlaps.map((o) => [o.path, o.shownUnder]),
+    [["/training/modules/manage-traffic-routes", "networking/configure/t0"]],
+  );
+  // one more page that is only related to the task is not worth a pointer
+  assert.equal(course("supporting").overlaps, undefined);
+});
+
 test("a page the maintainer pinned is shown under that task, whatever the rules would choose", () => {
   const pin = { gate: { pinned: true } };
   // a documentation page: core under t1 would win, the pinned supporting row under t3 does
@@ -680,6 +752,7 @@ test("a page the maintainer pinned is shown under that task, whatever the rules 
       kind: "docs",
       shownUnder: "d/g/t3",
       alsoFits: ["d/g/t1"],
+      coreFor: ["d/g/t1"],
     },
   ]);
   // a module: the first skill group where it was accepted would win, the pinned row in a later group does

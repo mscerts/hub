@@ -756,6 +756,49 @@ test("mergeBuilt: a page the upcoming course already shows is not shown twice, a
   );
 });
 
+test("mergeBuilt: a task with nothing but supporting pages left points to the core page that is shown elsewhere", () => {
+  const course = courseOf(V1);
+  const { next } = buildNext({
+    course,
+    guide: upcoming(edits),
+    version: VERSION,
+    today: "2026-11-16",
+  });
+  const tasks = (c) =>
+    c.domains.flatMap((d) => d.groups.flatMap((g) => g.tasks));
+  const page = (path, cls) => ({
+    title: path,
+    class: cls,
+    target: { kind: "docs", path },
+  });
+  const addedKey = next.pending.added[0];
+  const carried = tasks(next).find((t) => t.key !== addedKey);
+  carried.picks = [page("/azure/main", "core"), page("/azure/more", "core")];
+  const built = structuredClone(next);
+  tasks(built).find((t) => t.key === addedKey).picks = [
+    page("/azure/main", "core"),
+    page("/azure/more", "supporting"),
+    page("/azure/own", "supporting"),
+  ];
+  const merged = mergeBuilt(next, built);
+  const task = tasks(merged.next).find((t) => t.key === addedKey);
+  assert.deepEqual(
+    task.picks.map((p) => p.target.path),
+    ["/azure/own"],
+  );
+  assert.deepEqual(task.docOverlaps, [
+    { path: "/azure/main", title: "/azure/main", shownUnder: carried.key },
+  ]);
+  // with a core page of its own it needs none
+  const own = structuredClone(built);
+  tasks(own).find((t) => t.key === addedKey).picks[2].class = "core";
+  assert.equal(
+    tasks(mergeBuilt(next, own).next).find((t) => t.key === addedKey)
+      .docOverlaps,
+    undefined,
+  );
+});
+
 test("rejectPending repairs sibling overlaps pointing to the rejected task, and validateCourse rejects @foundations overlaps", () => {
   const course = courseOf(V1);
   const { next } = buildNext({

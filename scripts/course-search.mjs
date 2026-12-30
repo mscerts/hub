@@ -10,11 +10,11 @@
  *       merge has run). Writes <CODE>.merged.json, which course-judge.mjs prepare reads. The search phrases of the
  *       model's answers (<CODE>.*.proposals.json) are searched for as well.
  *   node scripts/course-search.mjs <CODE> --gaps [--course FILE] [--run-dir DIR] ...
- *       The gap round: only for the skills that a course has no page for (default: the course the run has built, else
- *       the one on the site). Takes more pages per skill and, because only few skills are left, also asks the search
- *       of Microsoft Learn (for GH-* that of GitHub Docs too), which reads the text of the pages. Leaves out what a
- *       judge or the maintainer has already decided. Writes <CODE>.gaps.json, which course-judge.mjs prepare --gaps
- *       reads.
+ *       The gap round: only for the skills that no page of a course covers, because they have none or supporting pages
+ *       only (default: the course the run has built, else the one on the site). Takes more pages per skill and, because
+ *       only few skills are left, also asks the search of Microsoft Learn (for GH-* that of GitHub Docs too), which
+ *       reads the text of the pages. Leaves out what a judge or the maintainer has already decided. Writes
+ *       <CODE>.gaps.json, which course-judge.mjs prepare --gaps reads.
  *   ... --print
  *       Prints the pages per skill with their closest sentence, for a person to choose from, and writes no shortlist.
  *
@@ -157,7 +157,7 @@ export function describeFound(task, shownUnder = new Map()) {
   return lines;
 }
 
-/** What a gap round starts from: the skills of the course that have no page, and what has been decided about them. */
+/** What a gap round starts from: the skills that no page of the course covers, and what has been decided about them. */
 function gapRound(code, options, { root, where }) {
   const course = readJson(
     courseFile(where, code, { root, given: options.course ?? null }),
@@ -303,7 +303,7 @@ export async function main(argv, deps = {}) {
       for (const line of describeFound(task, shownUnder)) log(line);
   const withPhrases = candidates.tasks.filter((t) => phrases.has(t.key)).length;
   log(
-    `${code}: searched the cache${asked ? ` and asked the sites ${asked} questions` : ""} for ${report.tasks} ${gaps ? "skills without a page" : "skills"}${withPhrases ? ` (${withPhrases} with search phrases of a model)` : ""}.`,
+    `${code}: searched the cache${asked ? ` and asked the sites ${asked} questions` : ""} for ${report.tasks} ${gaps ? "skills that no page covers" : "skills"}${withPhrases ? ` (${withPhrases} with search phrases of a model)` : ""}.`,
   );
   log(
     `  ${report.found} pages found: ${report.alreadyCandidates} were on the shortlist, ${report.added} are new (${report.addedByKind.docs} documentation pages, ${report.addedByKind.module} modules${report.addedByKind.github ? `, ${report.addedByKind.github} GitHub Docs pages` : ""}) for ${report.tasksWithNew} skills${report.alreadyJudged ? `; ${report.alreadyJudged} left out because they were judged before` : ""}`,

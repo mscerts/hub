@@ -654,7 +654,7 @@ const emptyTask = (course) =>
 const bareKeys = (course) =>
   gapCandidates({ code: "X-1", course }).tasks.map((t) => t.key);
 
-test("a gap round starts from the skills of a course that have neither a page nor a pointer to one", () => {
+test("a gap round starts from the skills of a course that no page covers and that have no pointer to one", () => {
   const { course } = exampleCourse();
   const task = emptyTask(course);
   task.picks = [];
@@ -662,6 +662,15 @@ test("a gap round starts from the skills of a course that have neither a page no
   task.overlaps = [{ path: "/x", task: "y" }];
   assert.ok(!bareKeys(course).includes(task.key), "a pointer is an answer");
   delete task.overlaps;
+  const page = (cls) => ({
+    target: { kind: "docs", path: "/azure/a/page" },
+    class: cls,
+  });
+  task.picks = [page("supporting")];
+  assert.ok(bareKeys(course).includes(task.key), "a related page is none");
+  task.picks = [page("supporting"), page("core")];
+  assert.ok(!bareKeys(course).includes(task.key), "a core page is an answer");
+  task.picks = [];
 
   const base = {
     schemaVersion: 7,

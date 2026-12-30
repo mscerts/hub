@@ -43,7 +43,7 @@ export function runOf(builtFile) {
 export const mergedFile = (where, code) =>
   join(candidatesDir(where), `${code}.merged.json`);
 
-/** The shortlist of a gap round: the skills that ended up without a page. */
+/** The shortlist of a gap round: the skills that no page covers yet. */
 export const gapsFile = (where, code) =>
   join(candidatesDir(where), `${code}.gaps.json`);
 

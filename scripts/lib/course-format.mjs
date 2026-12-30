@@ -116,6 +116,16 @@ export const PICK_KINDS = Object.freeze([
 /** The kinds of the Documentation tab: Learn's documentation pages and the pages of the other sites. */
 export const DOC_KINDS = Object.freeze(["docs", ...Object.keys(OTHER_SITES)]);
 
+/**
+ * Whether one of the pages (of these kinds) covers the task they stand under. A supporting page does not: it is a step
+ * next to the task or more depth. So a task that has only such pages still points to the page that covers it, when the
+ * course shows that one under another task (docs/courses.md).
+ */
+export const coversTask = (picks, kinds = PICK_KINDS) =>
+  (picks ?? []).some(
+    (p) => kinds.includes(p?.target?.kind) && p.class !== "supporting",
+  );
+
 /** Whether a kind is a page of Microsoft Learn: its validator and its catalogs know the page. */
 export const isLearnKind = (kind) => !Object.hasOwn(OTHER_SITES, kind);
 
@@ -680,7 +690,7 @@ export function validateCourse(
         warnings.push(
           `${concept.text}: ${pick.path} is also shown under ${shownAt.get(pick.path)}`,
         );
-  // a task without a module or docs page of its own may point to one that also covers it and is shown under another task
+  // a task that no module or docs page of its own covers may point to one that does and is shown under another task
   for (const domain of course.domains)
     for (const group of domain.groups ?? [])
       for (const task of group.tasks ?? []) {
@@ -688,9 +698,9 @@ export function validateCourse(
           if (!Array.isArray(task.overlaps) || task.overlaps.length === 0) {
             errors.push(`${task.key}: overlaps must be a non-empty list`);
           } else {
-            if ((task.picks ?? []).some((p) => p?.target?.kind === "module"))
+            if (coversTask(task.picks, ["module"]))
               errors.push(
-                `${task.key}: has a module of its own, so it needs no pointer to another task's module`,
+                `${task.key}: has a module of its own that covers it, so it needs no pointer to another task's module`,
               );
             for (const o of task.overlaps) {
               if (
@@ -723,13 +733,9 @@ export function validateCourse(
           ) {
             errors.push(`${task.key}: docOverlaps must be a non-empty list`);
           } else {
-            if (
-              (task.picks ?? []).some((p) =>
-                DOC_KINDS.includes(p?.target?.kind),
-              )
-            )
+            if (coversTask(task.picks, DOC_KINDS))
               errors.push(
-                `${task.key}: has documentation of its own, so it needs no docOverlaps pointer`,
+                `${task.key}: has documentation of its own that covers it, so it needs no docOverlaps pointer`,
               );
             for (const o of task.docOverlaps) {
               if (

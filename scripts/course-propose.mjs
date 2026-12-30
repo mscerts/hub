@@ -21,7 +21,7 @@
  *       Learn's own redirects find the pages that moved, which learnsync's move list lacks, and the pages without a
  *       text in the catalog (Power BI, Teams, Purview, ... and GitHub Docs) are read so that they can be judged.
  *   ... prepare|merge <CODE> --gaps [--course FILE]
- *       The gap round (docs/course-search.md): only the skills that a course has no page for (default: the course the
+ *       The gap round (docs/course-search.md): only the skills that no page of a course covers (default: the course the
  *       run has built, else the one on the site). The files are named <CODE>.gaps-..., merge writes <CODE>.gaps.json.
  *
  * Inputs: the stored guide (src/data_files/learn-exams.json, LEARN_EXAMS_FILE); for merge also the candidates file
@@ -172,7 +172,7 @@ export async function main(argv, deps = {}) {
 }
 
 /**
- * What a gap round starts from: the skills the course has no page for, as a candidates file, and what a judge or the
+ * What a gap round starts from: the skills no page of the course covers, as a candidates file, and what a judge or the
  * maintainer has already decided about them.
  */
 function gapRound(code, options, { root, where }) {

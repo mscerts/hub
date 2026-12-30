@@ -45,6 +45,7 @@ import {
   DOC_KINDS,
   PICK_KINDS,
   courseStats,
+  coversTask,
   isLearnKind,
   kindOfPath,
   moduleOfPick,
@@ -165,7 +166,7 @@ const fitOrder = (a, b) =>
  * [{ path, module, title, moduleTitle, tasks }] for every accepted unit that became its module, sorted by path;
  * `blocked` [{ path, module, title, tasks }] for every accepted unit whose module the maintainer rejected for that
  * task (`rejected`: the Set or Map of "<task key>|<path>" the builder remembers); `repeats` [{ path, title,
- * shownUnder, alsoFits }] for every page that fitted several tasks.
+ * shownUnder, alsoFits, coreFor }] for every page that fitted several tasks (`coreFor`: those of `alsoFits` it covers).
  */
 export function routePicks({ accepted, taskKeys, rejected = new Map() }) {
   const order = new Map(taskKeys.map((key, i) => [key, i]));
@@ -288,6 +289,8 @@ export function routePicks({ accepted, taskKeys, rejected = new Map() }) {
   const bump = (key) => load.set(key, (load.get(key) ?? 0) + 1);
   const kept = new Map();
   const repeats = [];
+  const inOrder = (rows) =>
+    rows.map((r) => r.taskKey).sort((a, b) => order.get(a) - order.get(b));
   const paths = [...byPath].sort(
     (a, b) => a[1].length - b[1].length || byText(a[0], b[0]),
   );
@@ -367,16 +370,15 @@ export function routePicks({ accepted, taskKeys, rejected = new Map() }) {
           )[0];
       }
     }
-    if (allRows.length > 1)
+    const others = allRows.filter((r) => r !== winner);
+    if (others.length)
       repeats.push({
         path,
         title: winner.pick.title,
         kind: winner.pick.target.kind,
         shownUnder: winner.taskKey,
-        alsoFits: allRows
-          .filter((r) => r !== winner)
-          .map((r) => r.taskKey)
-          .sort((a, b) => order.get(a) - order.get(b)),
+        alsoFits: inOrder(others),
+        coreFor: inOrder(others.filter((r) => r.pick.class === "core")),
       });
     bump(winner.taskKey);
     const list = kept.get(winner.taskKey) ?? [];
@@ -700,38 +702,28 @@ export function buildCourse({
           : {}),
         tasks: g.tasks.map((t) => {
           const picks = rowsOf(t.key).map((r) => r.pick);
-          // a task without a module of its own points to the module that also covers it but is shown under another task
-          const overlaps = picks.some((p) => p.target.kind === "module")
-            ? []
-            : routed.repeats
-                .filter(
-                  (r) =>
-                    r.kind === "module" &&
-                    r.alsoFits.includes(t.key) &&
-                    !isFoundationKey(r.shownUnder),
-                )
-                .map((r) => ({
-                  path: r.path,
-                  title: r.title,
-                  shownUnder: r.shownUnder,
-                }));
-          // likewise, a task without documentation of its own points to accepted docs placed once under sibling tasks
-          const docOverlaps = picks.some((p) =>
-            DOC_KINDS.includes(p.target.kind),
-          )
-            ? []
-            : routed.repeats
-                .filter(
-                  (r) =>
-                    DOC_KINDS.includes(r.kind) &&
-                    r.alsoFits.includes(t.key) &&
-                    !isFoundationKey(r.shownUnder),
-                )
-                .map((r) => ({
-                  path: r.path,
-                  title: r.title,
-                  shownUnder: r.shownUnder,
-                }));
+          // a task that no module (or documentation page) of its own covers points to the one that does and is shown
+          // under another task; when it has related pages of its own, only to a page that covers it (core)
+          const pointers = (kinds) =>
+            coversTask(picks, kinds)
+              ? []
+              : routed.repeats
+                  .filter(
+                    (r) =>
+                      kinds.includes(r.kind) &&
+                      (picks.some((p) => kinds.includes(p.target.kind))
+                        ? r.coreFor
+                        : r.alsoFits
+                      ).includes(t.key) &&
+                      !isFoundationKey(r.shownUnder),
+                  )
+                  .map((r) => ({
+                    path: r.path,
+                    title: r.title,
+                    shownUnder: r.shownUnder,
+                  }));
+          const overlaps = pointers(["module"]);
+          const docOverlaps = pointers(DOC_KINDS);
           return {
             key: t.key,
             text: t.text,
@@ -793,6 +785,7 @@ export const DEFAULT_HEAVY_TASK_THRESHOLD = 20;
 /**
  * Post-build quality check on a finished course:
  *   - bareTasks: tasks with zero picks and zero overlap pointers (likely recall gaps or misrouted modules)
+ *   - looseTasks: tasks with supporting picks only and no pointer: related pages, but none that covers the task
  *   - heavyTasks: tasks exceeding `heavyTaskThreshold` picks (likely reference-stub or uncurated dumps)
  */
 export function auditBuiltCourse(
@@ -800,6 +793,7 @@ export function auditBuiltCourse(
   { heavyTaskThreshold = DEFAULT_HEAVY_TASK_THRESHOLD } = {},
 ) {
   const bareTasks = [];
+  const looseTasks = [];
   const heavyTasks = [];
   for (const domain of course?.domains ?? []) {
     for (const group of domain.groups ?? []) {
@@ -808,25 +802,18 @@ export function auditBuiltCourse(
         const hasOverlap =
           (task.overlaps ?? []).length > 0 ||
           (task.docOverlaps ?? []).length > 0;
-        if (count === 0 && !hasOverlap) {
-          bareTasks.push({
-            key: task.key,
-            text: task.text,
-            group: group.title,
-            domain: domain.title,
-          });
-        } else if (count > heavyTaskThreshold) {
-          heavyTasks.push({
-            key: task.key,
-            text: task.text,
-            group: group.title,
-            domain: domain.title,
-            count,
-          });
-        }
+        const row = {
+          key: task.key,
+          text: task.text,
+          group: group.title,
+          domain: domain.title,
+        };
+        if (!hasOverlap && !coversTask(task.picks))
+          (count === 0 ? bareTasks : looseTasks).push(row);
+        if (count > heavyTaskThreshold) heavyTasks.push({ ...row, count });
       }
     }
   }
   heavyTasks.sort((a, b) => b.count - a.count || byText(a.key, b.key));
-  return { bareTasks, heavyTasks };
+  return { bareTasks, looseTasks, heavyTasks };
 }

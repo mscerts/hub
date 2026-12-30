@@ -328,6 +328,13 @@ export async function main(argv, deps = {}) {
     for (const t of result.audit.bareTasks)
       log(`  - ${t.group} > ${t.text} (${t.key})`);
   }
+  if (result.audit?.looseTasks.length) {
+    log(
+      `${result.audit.looseTasks.length} task(s) have only supporting pages: nothing in the course covers them. The gap round looks for a page for these as well:`,
+    );
+    for (const t of result.audit.looseTasks)
+      log(`  - ${t.group} > ${t.text} (${t.key})`);
+  }
   if (result.audit?.heavyTasks.length) {
     log(
       `audit warning: ${result.audit.heavyTasks.length} overloaded task(s) have more than 20 picks (check for reference-stub dumps):`,

@@ -799,6 +799,42 @@ test("a pointer to a module shown under another task is valid", () => {
   assert.equal(ok, true);
 });
 
+test("a task may point to the page that covers it next to supporting pages of its own, not next to a core one", () => {
+  const { course } = exampleCourse();
+  const tasks = course.domains.flatMap((d) => d.groups.flatMap((g) => g.tasks));
+  const loose = tasks.find((t) =>
+    t.text.startsWith("Describe GitHub accounts"),
+  );
+  assert.deepEqual(
+    loose.picks.map((p) => [p.target.kind, p.class]),
+    [["module", "supporting"]],
+  );
+  loose.overlaps = [pointerTo(course)];
+  assert.deepEqual(validateCourse(course).errors, []);
+  loose.picks[0].class = "core";
+  delete loose.picks[0].relation;
+  assert.match(
+    validateCourse(course).errors.join("\n"),
+    /has a module of its own that covers it/,
+  );
+  // the same for the documentation
+  const docs = tasks.find((t) =>
+    t.text.startsWith("Identify key Git concepts"),
+  );
+  const holder = tasks.find((t) => t.text.startsWith("Explain the difference"));
+  docs.docOverlaps = [
+    {
+      path: holder.picks[0].target.path,
+      title: holder.picks[0].title,
+      shownUnder: holder.key,
+    },
+  ];
+  assert.doesNotMatch(
+    validateCourse(course).errors.join("\n"),
+    /has documentation of its own/,
+  );
+});
+
 test("a pointer is wrong when the module is shown elsewhere, the task has a module of its own, or it points to itself", () => {
   let { course } = exampleCourse();
   pointerTask(course).overlaps = [

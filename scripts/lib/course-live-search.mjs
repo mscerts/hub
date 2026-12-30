@@ -1,5 +1,5 @@
 /**
- * The sites' own searches (docs/course-search.md), for the skills that the cache has no page for:
+ * The sites' own searches (docs/course-search.md), for the skills that no page of a course covers:
  *
  *   Microsoft Learn   its public search for programs (the Learn MCP server), which compares meaning, not words
  *   GitHub Docs       its search API, for the GitHub exams (GH-*) only

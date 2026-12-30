@@ -53,7 +53,7 @@ node scripts/course-propose.mjs merge AZ-104 --run-dir .course-runs/AZ-104 --pro
 node scripts/course-search.mjs AZ-104 --run-dir .course-runs/AZ-104                   # adds what the search finds to the same file
 ```
 
-**In a gap round** (`--gaps [--course FILE]`, [course-search.md](course-search.md)) `prepare` asks only for the tasks that the course has no page for, in batches named `<CODE>.gaps-01-<group>`, and `merge` writes `<CODE>.gaps.json` without the pages a judge has already decided. Useful when the search alone found nothing that fits.
+**In a gap round** (`--gaps [--course FILE]`, [course-search.md](course-search.md)) `prepare` asks only for the tasks that no page of the course covers, in batches named `<CODE>.gaps-01-<group>`, and `merge` writes `<CODE>.gaps.json` without the pages a judge has already decided. Useful when the search alone found nothing that fits.
 
 - **Who proposes:** a local Claude session per few skill groups, given only the prompt. It must not see the exam's existing course page or the shortlist: a proposal is only independent of the word search, and a fair test of the step, if the model answers from its own knowledge.
 - **Judge the new pages only.** `--only-new` makes a candidates file with just the `P5` pages the shortlist did not have. If the earlier shortlist was judged already, judge this file into its own folder and give `course-gates.mjs gate --judged` one folder that holds the judged files of both runs (rename the second run's files so that their prefixes differ, for example `AZ-104.p5-01-...`). A page that both found is judged in the first run only; the flag `alsoProposed` is in the full merged candidates file (without `--only-new`).

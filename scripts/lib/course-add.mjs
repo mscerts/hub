@@ -12,6 +12,7 @@
 import {
   OTHER_SITES,
   DOC_KINDS,
+  coversTask,
   eachPick,
   kindOfPath,
 } from "./course-format.mjs";
@@ -41,8 +42,8 @@ const copiesOf = (courses) =>
 const pointersOf = (kind) =>
   DOC_KINDS.includes(kind) ? "docOverlaps" : "overlaps";
 
-/** Whether two kinds stand in the same tab of the page: the modules, or the documentation. */
-const sameTab = (a, b) => DOC_KINDS.includes(a) === DOC_KINDS.includes(b);
+/** The kinds that stand in the same tab of the page as this one: the modules, or the documentation. */
+const tabOf = (kind) => (DOC_KINDS.includes(kind) ? DOC_KINDS : ["module"]);
 
 export const taskOf = (course, key) => {
   for (const domain of course?.domains ?? [])
@@ -109,9 +110,11 @@ function groupKeysIn(files) {
  * class, relation?, why?, unitSig? }; the task `<domain>/<group>/@foundations` with a `why` stands for the fundamentals
  * of that skill group. Returns { how, under? }:
  *   card     the page is a card of the task now
+ *   raised   the page was a supporting card of the task and is a core one now: it covers the task
  *   pointer  the course shows the page under another task (`under`), so the task points there: a page is shown once
  *   there    the task has the card or the pointer already
- *   own      the page is shown under another task and this one has pages of its own, so nothing is added
+ *   own      the page is shown under another task and this one needs no pointer: a page of its own covers it, or it has
+ *            pages of its own and the page is only a supporting one
  *   absent   the course has no such task
  *   refused  `problem` says why the page can't go there
  */
@@ -130,17 +133,23 @@ export function addToCourse(course, entry, { today, links } = {}) {
       problem: "the maintainer rejected this page for this task",
     };
   const place = placeOf(course, entry.path);
-  if (place?.task.key === entry.task) return { how: "there" };
+  const raised =
+    place?.task.key === entry.task &&
+    place.pick.class === "supporting" &&
+    entry.class === "core";
+  if (place?.task.key === entry.task && !raised) return { how: "there" };
   if (basics && place)
     return {
       how: "refused",
       problem: `the course shows the page under ${place.task.key}, and a page is shown once${isFoundationKey(place.task.key) ? " (move it instead)" : ""}`,
     };
   const field = pointersOf(entry.kind);
-  if (place) {
-    const ownPages = task.picks.filter((p) =>
-      sameTab(p.target.kind, entry.kind),
-    );
+  const tab = tabOf(entry.kind);
+  if (place && !raised) {
+    const enough =
+      entry.class === "supporting"
+        ? task.picks.some((p) => tab.includes(p.target.kind))
+        : coversTask(task.picks, tab);
     if (isFoundationKey(place.task.key))
       return {
         how: "refused",
@@ -148,7 +157,7 @@ export function addToCourse(course, entry, { today, links } = {}) {
       };
     if (task[field]?.some((o) => o.path === entry.path))
       return { how: "there" };
-    if (ownPages.length) return { how: "own", under: place.task.key };
+    if (enough) return { how: "own", under: place.task.key };
     (task[field] ??= []).push({
       path: entry.path,
       title: place.pick.title,
@@ -187,11 +196,12 @@ export function addToCourse(course, entry, { today, links } = {}) {
     intoFoundations(group, pick, course.name);
     return { how: "card" };
   }
+  if (raised) task.picks = task.picks.filter((p) => p !== place.pick);
   const after = task.picks.findLastIndex((p) => pickRank(p) <= pickRank(pick));
   task.picks.splice(after + 1, 0, pick);
-  // a task with a page of its own needs no pointer to another task's
-  delete task[field];
-  return { how: "card" };
+  // a task that a page of its own covers needs no pointer to another task's
+  if (coversTask(task.picks, tab)) delete task[field];
+  return { how: raised ? "raised" : "card" };
 }
 
 /**
@@ -458,6 +468,15 @@ function remember(store, entry, { today, pinned }) {
     (d) => d.target === entry.path && d.pinned === true,
   );
   if (known) {
+    if (known.class === "supporting" && entry.class === "core") {
+      delete known.relation;
+      Object.assign(known, {
+        class: entry.class,
+        reason: entry.reason,
+        by: "maintainer",
+        at: today,
+      });
+    }
     if (pinned && free) known.pinned = true;
     return;
   }
@@ -573,7 +592,9 @@ export function addPages({
       accepted(before.get(entry.task), entry.path)
     )
       continue;
-    const card = live.some((name) => done[name].how === "card");
+    const card = live.some((name) =>
+      ["card", "raised"].includes(done[name].how),
+    );
     remember(
       list,
       isFoundationKey(entry.task)

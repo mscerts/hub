@@ -31,6 +31,7 @@ import { docFamily } from "./course-candidates.mjs";
 import {
   CLASSES,
   RELATIONS,
+  coversTask,
   isLearnKind,
   kindOfPath,
 } from "./course-format.mjs";
@@ -913,6 +914,7 @@ export function formatAuditSheet({
 
   const shownAt = new Map();
   const bareTasks = [];
+  const looseTasks = [];
   const heavyTasks = [];
   const sections = [];
   if (course?.domains?.length) {
@@ -933,15 +935,10 @@ export function formatAuditSheet({
           const count = (t.picks ?? []).length;
           const hasOverlap =
             (t.overlaps ?? []).length > 0 || (t.docOverlaps ?? []).length > 0;
-          if (count === 0 && !hasOverlap)
-            bareTasks.push({ group: grp.title, text: t.text, key: t.key });
-          else if (count > heavyTaskThreshold)
-            heavyTasks.push({
-              group: grp.title,
-              text: t.text,
-              key: t.key,
-              count,
-            });
+          const row = { group: grp.title, text: t.text, key: t.key };
+          if (!hasOverlap && !coversTask(t.picks))
+            (count === 0 ? bareTasks : looseTasks).push(row);
+          if (count > heavyTaskThreshold) heavyTasks.push({ ...row, count });
         }
         domEntry.groups.push({ title: grp.title, groupKey, tasks });
       }
@@ -985,11 +982,17 @@ export function formatAuditSheet({
   if (course) {
     lines.push(
       `- Bare tasks (0 picks, 0 overlaps): **${bareTasks.length}**`,
+      `- Tasks with supporting picks only: **${looseTasks.length}**`,
       `- Heavy tasks (>${heavyTaskThreshold} picks): **${heavyTasks.length}**`,
     );
     if (bareTasks.length) {
       lines.push("", "## Bare tasks");
       for (const t of bareTasks)
+        lines.push(`- ${t.group} > ${t.text} (\`${t.key}\`)`);
+    }
+    if (looseTasks.length) {
+      lines.push("", "## Tasks with supporting picks only");
+      for (const t of looseTasks)
         lines.push(`- ${t.group} > ${t.text} (\`${t.key}\`)`);
     }
     if (heavyTasks.length) {

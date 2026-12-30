@@ -5,7 +5,7 @@
  * The generator (course-candidates.mjs) only takes a page that shares most of a skill's words. That loses the page
  * that says the same thing in other words, the page of an area that learnsync has no titles for, and GitHub Docs
  * altogether. This step ranks everything the cache knows (course-cache-search.mjs) and, for the skills that still end
- * up without a page (the gap round), also asks the sites' own searches (course-live-search.mjs).
+ * up without a page that covers them (the gap round), also asks the sites' own searches (course-live-search.mjs).
  *
  * What a search finds is a page that exists, nothing more: the judge decides whether it belongs. No AI is part of this
  * code, and it is pure: the searches are passed in, and a page whose text the cache lacks is named in the report
@@ -18,7 +18,7 @@ import { OTHER_SITES, eachPick } from "./course-format.mjs";
 import { termCoverage } from "./course-lexical.mjs";
 
 /**
- * How many pages of each site a skill gets: in the first round, and in a gap round (skills without a page). Measured on
+ * How many pages of each site a skill gets: in the first round, and in a gap round (skills that no page covers). Measured on
  * the skills that the word search had left empty (docs/course-search.md): below that the right page is often missing,
  * above it a longer list hardly brings another one.
  */
@@ -572,11 +572,17 @@ export function mergeFound({
 }
 
 // ---------------------------------------------------------------------------
-// The gap round: the skills that ended up without a page
+// The gap round: the skills that ended up without a page that covers them
 // ---------------------------------------------------------------------------
 
+/** The skills no page of `course` covers: they have no page and no pointer to one, or supporting pages only. */
+const openSkills = (course) => {
+  const { bareTasks, looseTasks } = auditBuiltCourse(course);
+  return [...bareTasks, ...looseTasks];
+};
+
 /**
- * The candidates file a gap round starts from: the skills that `course` has no page for, and no pointer to one either.
+ * The candidates file a gap round starts from: the skills that no page of `course` covers (openSkills).
  * `base` is the candidates file the course was built from (its inputs and the exam's product areas go along) and
  * `gaps` the file of an earlier or unfinished gap round, whose candidates are kept unless a judge has decided them.
  */
@@ -588,13 +594,13 @@ export function gapCandidates({
   judged = new Set(),
 }) {
   const earlier = new Map((gaps?.tasks ?? []).map((t) => [t.key, t]));
-  const tasks = auditBuiltCourse(course).bareTasks.map((bare) => ({
-    key: bare.key,
-    text: bare.text,
-    domain: bare.domain,
-    group: bare.group,
-    candidates: (earlier.get(bare.key)?.candidates ?? []).filter(
-      (c) => !judged.has(`${bare.key}|${c.target.path}`),
+  const tasks = openSkills(course).map((skill) => ({
+    key: skill.key,
+    text: skill.text,
+    domain: skill.domain,
+    group: skill.group,
+    candidates: (earlier.get(skill.key)?.candidates ?? []).filter(
+      (c) => !judged.has(`${skill.key}|${c.target.path}`),
     ),
   }));
   return {
@@ -628,16 +634,16 @@ export function judgedPairs(files) {
 }
 
 /**
- * The skills without a page that nobody has looked for: not in a gap round's file, or there with candidates that no
- * judge has seen. An empty list means that every empty skill is empty on purpose.
+ * The skills without a page that covers them that nobody has looked for: not in a gap round's file, or there with
+ * candidates that no judge has seen. An empty list means that every such skill is left like that on purpose.
  */
 export function unsearchedGaps({ course, gaps = null, judged = new Set() }) {
   const looked = new Map((gaps?.tasks ?? []).map((t) => [t.key, t]));
-  return auditBuiltCourse(course).bareTasks.filter((bare) => {
-    const task = looked.get(bare.key);
+  return openSkills(course).filter((skill) => {
+    const task = looked.get(skill.key);
     return (
       !task ||
-      task.candidates.some((c) => !judged.has(`${bare.key}|${c.target.path}`))
+      task.candidates.some((c) => !judged.has(`${skill.key}|${c.target.path}`))
     );
   });
 }

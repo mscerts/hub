@@ -25,7 +25,8 @@
  * says why the page covers the task, must be on it word for word. Without --write this says what it would do. With
  * --write it:
  *   1. adds the page to every course file of the exam that has the task (the course in force, the upcoming and the
- *      previous one): a card, or a pointer when the course shows the page under another task already,
+ *      previous one): a card, or a pointer when the course shows the page under another task already and no page of the
+ *      task's own covers it; a core page that stood there as a supporting one becomes a core card,
  *   2. remembers it in the decision list (src/data_files/course-decisions/<CODE>.json), so a rebuild keeps it,
  *   3. counts again what the course gained and lost at its last change (src/data_files/course-changes.json),
  *   4. renders the page of the course again.
@@ -184,9 +185,10 @@ function learnsyncFacts(dir) {
 
 const WHAT = {
   card: "a card",
+  raised: "covers the task now, was a supporting page of it",
   pointer: "a pointer",
   there: "has it already",
-  own: "not needed: shown under another task, and this one has pages of its own",
+  own: "not needed: shown under another task, and this one has a page of its own",
 };
 
 export async function main(argv, deps = {}) {

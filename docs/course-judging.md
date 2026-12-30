@@ -36,7 +36,7 @@ The fundamentals of a skill group ([courses.md](courses.md)) are judged in the b
 
 ## The gap round
 
-`node scripts/course-judge.mjs prepare <CODE> --gaps` makes batches of `<CODE>.gaps.json` ([course-search.md](course-search.md)): only the tasks that the course has no page for, and only those that the round found something for. Their files are named `<CODE>.gaps-01-<group>.*` (`gaps2-` for a second round, and so on), next to those of the first round, and the gates read all judged files of the exam together. There are no fundamentals in a gap round.
+`node scripts/course-judge.mjs prepare <CODE> --gaps` makes batches of `<CODE>.gaps.json` ([course-search.md](course-search.md)): only the tasks that no page of the course covers, and only those that the round found something for. Their files are named `<CODE>.gaps-01-<group>.*` (`gaps2-` for a second round, and so on), next to those of the first round, and the gates read all judged files of the exam together. There are no fundamentals in a gap round.
 
 ## The files
 

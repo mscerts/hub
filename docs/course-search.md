@@ -4,7 +4,7 @@ _Runbook of the search step (`scripts/course-search.mjs`, `scripts/lib/course-se
 
 The candidate generator is strict on purpose: a page must share most of a skill's words, have a title in learnsync's catalog and belong to a documentation area of the exam's course. That keeps its shortlist clean, and it loses pages. This step has none of these conditions. It ranks **everything learnsync knows** by how well it fits a skill and adds the best pages to the shortlist. It decides nothing: the judge reads them like every other candidate. No AI is part of the code.
 
-**It asks Microsoft Learn as little as possible.** Learn limits how much a program may ask, which is why learnsync exists. The first round searches the cache only. The sites' own searches are asked for the few skills that end up without a page, every question once.
+**It asks Microsoft Learn as little as possible.** Learn limits how much a program may ask, which is why learnsync exists. The first round searches the cache only. The sites' own searches are asked for the few skills that no page covers in the end, every question once.
 
 ## Running it
 
@@ -15,7 +15,7 @@ node scripts/course-search.mjs AB-250 --run-dir .course-runs/AB-250             
 node scripts/course-judge.mjs prepare AB-250 --run-dir .course-runs/AB-250       # reads the merged file
 ```
 
-Then the judge, the gates and the build as always. The build names every skill that has no page. For those:
+Then the judge, the gates and the build as always. The build names every skill that no page covers: it has none, or `supporting` pages only. For those:
 
 ```bash
 node scripts/course-search.mjs AB-250 --gaps --run-dir .course-runs/AB-250            # candidates/AB-250.gaps.json
@@ -23,11 +23,11 @@ node scripts/course-judge.mjs prepare AB-250 --gaps --run-dir .course-runs/AB-25
 # judge, check and merge them, then gate and build again: the gates read the judged files of every round
 ```
 
-`course-publish.mjs` refuses a new build while a skill without a page has not been through a gap round, or while pages the round found are not judged ([The rule for publishing](#the-rule-for-publishing)).
+`course-publish.mjs` refuses a new build while such a skill has not been through a gap round, or while pages the round found are not judged ([The rule for publishing](#the-rule-for-publishing)).
 
 | Option | What it does |
 | --- | --- |
-| `--gaps` | Only the skills the course has no page for and no pointer to one. The course is the one the run (`--run-dir`) has built, else the one on the site; `--course FILE` names another (an upcoming course, `src/data_files/courses/<CODE>.next.json`). |
+| `--gaps` | Only the skills that no page of the course covers and that have no pointer to one. The course is the one the run (`--run-dir`) has built, else the one on the site; `--course FILE` names another (an upcoming course, `src/data_files/courses/<CODE>.next.json`). |
 | `--print` | Prints the pages per skill with the sentence that fits best, for a person to choose from, and writes no shortlist. It also says when a page is already shown under another skill. |
 | `--offline` | Asks no site anything. A page the cache has no text for is not read, so a judge has little to go by. |
 | `--limit N`, `--github-limit N` | Pages kept per skill and site (10 and 15; in a gap round 30 each). |
@@ -36,7 +36,7 @@ node scripts/course-judge.mjs prepare AB-250 --gaps --run-dir .course-runs/AB-25
 
 Exit code 0 done; 1 a site did not answer everything (the file is written with what is known; run it again later and only the rest is asked); 2 usage or input error.
 
-**To fill a skill by hand** (the course is on the site and one skill is empty): `node scripts/course-search.mjs <CODE> --gaps --print`, open the pages that fit, and add the right one with `scripts/course-add.mjs` ([course-gates.md](course-gates.md), "Pages added by hand").
+**To fill a skill by hand** (the course is on the site and no page covers one skill): `node scripts/course-search.mjs <CODE> --gaps --print`, open the pages that fit, and add the right one with `scripts/course-add.mjs` ([course-gates.md](course-gates.md), "Pages added by hand").
 
 ## How it searches
 
@@ -66,7 +66,7 @@ At most three questions run at the same time. A busy answer is asked again after
 
 ## The rule for publishing
 
-A skill without a page is allowed: some skills have none. But it must be **empty on purpose**. `course-publish.mjs` refuses a new build (one that is not the course of the repository itself) when a skill has no page and no pointer to one, and
+A skill that no page covers is allowed: for some skills there is none. But it must be **left like that on purpose**. `course-publish.mjs` refuses a new build (one that is not the course of the repository itself) when a skill has no page, or `supporting` pages only, and no pointer to one, and
 
 - no gap round has looked for it, or
 - the gap round found pages for it that no judge has seen.

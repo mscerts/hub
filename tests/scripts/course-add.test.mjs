@@ -190,10 +190,10 @@ test("a module gets its own kind of pointer, and a supporting page keeps its rel
   assert.equal(pinned.pinned, true);
 });
 
-test("a task with pages of its own gets no pointer, and one with a pointer loses it for its own page", () => {
-  const own = add((k) => [entry(k[2], "/azure/github/overview")]);
+test("a task that a page of its own covers gets no pointer, and one with a pointer loses it for its own page", () => {
+  const own = add((k) => [entry(k[2], "/training/modules/intro-to-github")]);
   assert.equal(own.results[0].files.current.how, "own");
-  assert.equal(taskOf(own.course, own.keys[2]).docOverlaps, undefined);
+  assert.equal(taskOf(own.course, own.keys[2]).overlaps, undefined);
   // the page is remembered for the task all the same
   assert.equal(own.store.decisions[0].task, own.keys[2]);
   assert.equal(own.store.decisions[0].pinned, undefined);
@@ -208,6 +208,96 @@ test("a task with pages of its own gets no pointer, and one with a pointer loses
     validateCourse(both.course, { guide: both.guide }).errors,
     [],
   );
+});
+
+test("a task with nothing but supporting pages keeps them and points to the page that covers it", () => {
+  const path = "/azure/github/overview";
+  const { course, keys, results, guide } = add((k) => [entry(k[2], path)]);
+  assert.deepEqual(results[0].files.current, {
+    how: "pointer",
+    under: keys[1],
+  });
+  assert.deepEqual(taskOf(course, keys[2]), {
+    ...taskOf(exampleCourse().course, keys[2]),
+    docOverlaps: [{ path, title: "What is GitHub?", shownUnder: keys[1] }],
+  });
+  assert.deepEqual(validateCourse(course, { guide }).errors, []);
+  // another supporting page is no reason to send the reader elsewhere
+  const loose = add((k) => [
+    entry(k[2], path, {
+      class: "supporting",
+      relation: "deeper",
+      why: "More about it.",
+    }),
+  ]);
+  assert.equal(loose.results[0].files.current.how, "own");
+  assert.equal(taskOf(loose.course, loose.keys[2]).docOverlaps, undefined);
+  // a supporting page of its own leaves the pointer alone, a core one takes its place
+  const extra = { class: "supporting", relation: "deeper", why: "More." };
+  const both = add((k) => [
+    entry(k[5], path),
+    entry(k[5], "/azure/github/zzz", extra),
+  ]);
+  assert.equal(taskOf(both.course, both.keys[5]).docOverlaps.length, 1);
+  assert.equal(taskOf(both.course, both.keys[5]).picks.length, 1);
+  assert.deepEqual(
+    validateCourse(both.course, { guide: both.guide }).errors,
+    [],
+  );
+});
+
+test("a supporting page that covers the task becomes a core one, in the course and in the decision list", () => {
+  const path = "/azure/github/branches";
+  const { course, store, keys, results, guide } = add((k) => [
+    entry(k[2], "/azure/github/overview"),
+    entry(k[2], path),
+  ]);
+  // the pages of a task go in by address
+  assert.deepEqual(
+    results.map((r) => [r.entry.path, r.files.current.how]),
+    [
+      [path, "raised"],
+      ["/azure/github/overview", "own"],
+    ],
+  );
+  const task = taskOf(course, keys[2]);
+  const raised = task.picks.find((p) => p.target.path === path);
+  assert.equal(raised.class, "core");
+  assert.equal(raised.relation, undefined);
+  assert.equal(raised.why, undefined);
+  assert.equal(raised.decision.by, "maintainer");
+  assert.equal(task.picks.length, 2, "the page is there once");
+  assert.equal(task.docOverlaps, undefined, "it needs no other page now");
+  assert.deepEqual(validateCourse(course, { guide }).errors, []);
+  const decision = store.decisions.find((d) => d.target === path);
+  assert.deepEqual(
+    [decision.task, decision.class, decision.pinned],
+    [keys[2], "core", true],
+  );
+  // an earlier decision that called it supporting is changed, not repeated
+  const before = emptyDecisions("GH-900");
+  before.decisions.push({
+    task: keys[2],
+    target: path,
+    decision: "accept",
+    class: "supporting",
+    relation: "deeper",
+    reason: "An earlier reason.",
+    by: "maintainer",
+    at: "2026-10-17",
+    title: "About branches",
+  });
+  const again = add([entry(keys[2], path)], { store: before });
+  assert.deepEqual(
+    again.store.decisions.map((d) => [d.class, d.relation, d.reason, d.at]),
+    [["core", undefined, "A sentence of the page.", TODAY]],
+  );
+  assert.deepEqual(validateDecisions(again.store, "GH-900"), []);
+  // a core page stays one, whatever the list says
+  const extra = { class: "supporting", relation: "deeper", why: "More." };
+  const kept = add((k) => [entry(k[1], "/azure/github/overview", extra)]);
+  assert.equal(kept.results[0].files.current.how, "there");
+  assert.equal(taskOf(kept.course, kept.keys[1]).picks[0].class, "core");
 });
 
 test("a page is shown once: the first task of the list gets the card, the next one points to it", () => {

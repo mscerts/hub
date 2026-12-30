@@ -355,7 +355,7 @@ function courseOf(w, { picks = [], rejected = [] } = {}) {
   };
 }
 
-test("the gap round looks only for the skills without a page, and asks the site's own search too", async () => {
+test("the gap round looks only for the skills that no page covers, and asks the site's own search too", async () => {
   const w = world();
   const decided = "/entra/id-governance/entitlement-management-external-users";
   write(
@@ -393,7 +393,7 @@ test("the gap round looks only for the skills without a page, and asks the site'
   assert.ok(!paths.includes(decided), "the maintainer has decided about it");
   assert.match(
     result.out,
-    /searched the cache and asked the sites \d+ questions for 1 skills without a page/,
+    /searched the cache and asked the sites \d+ questions for 1 skills that no page covers/,
   );
   assert.match(result.out, /1 left out because they were judged before/);
   assert.equal(existsSync(w.merged), false, "the shortlist stays as it was");

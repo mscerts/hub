@@ -3,7 +3,7 @@
  * Publish a built Study Guide Course into the repository in one verified step:
  *   1. Refuses an unreviewed build (non-empty <source>.review.json) unless --allow-review is given, refuses
  *      unresolved queue items (<run-dir>/gates/<CODE>.queue.json) unless --allow-queue is given, refuses a new
- *      build with skills that have no page and that no gap round has looked for (docs/course-search.md) unless
+ *      build with skills that no page covers and that no gap round has looked for (docs/course-search.md) unless
  *      --allow-empty is given, and refuses a new build that lacks a module of Microsoft's own course without a
  *      reason in the decision list (docs/course-gates.md > "Microsoft's own modules").
  *   2. Validates the course file against the stored study guide and learnsync (--live by default; --offline skips
@@ -143,7 +143,7 @@ export async function main(argv, deps = {}) {
     }
   }
 
-  // a skill without a page is allowed, but only after someone has looked for one with more than the word search
+  // a skill that no page covers is allowed, but only after someone has looked for one with more than the word search
   if (resolve(sourceJson) !== resolve(destJson) && !options.allowEmpty) {
     const gaps = gapsFile(run, code);
     const open = unsearchedGaps({
@@ -153,7 +153,7 @@ export async function main(argv, deps = {}) {
     });
     if (open.length > 0) {
       error(
-        `${code}: ${open.length} skill(s) have no page, and the gap round has not looked for one (or its pages are not judged). Run it (docs/course-search.md: node scripts/course-search.mjs ${code} --gaps), judge, gate and rebuild before publishing (or pass --allow-empty):`,
+        `${code}: ${open.length} skill(s) have no page that covers them, and the gap round has not looked for one (or its pages are not judged). Run it (docs/course-search.md: node scripts/course-search.mjs ${code} --gaps), judge, gate and rebuild before publishing (or pass --allow-empty):`,
       );
       for (const t of open) error(`  - ${t.group} > ${t.text}`);
       return 1;
@@ -201,6 +201,11 @@ export async function main(argv, deps = {}) {
   if (audit.bareTasks.length) {
     log(
       `audit warning: ${code} has ${audit.bareTasks.length} bare task(s) with 0 picks and 0 overlaps.`,
+    );
+  }
+  if (audit.looseTasks.length) {
+    log(
+      `audit warning: ${code} has ${audit.looseTasks.length} task(s) with supporting pages only: no page covers them.`,
     );
   }
   if (audit.heavyTasks.length) {

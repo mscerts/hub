@@ -35,7 +35,7 @@ import {
   isFoundationKey,
 } from "./course-foundations.mjs";
 import { buildAudience, eachConcept } from "./course-audience.mjs";
-import { DOC_KINDS, moduleOfPick } from "./course-format.mjs";
+import { DOC_KINDS, coversTask, moduleOfPick } from "./course-format.mjs";
 import { squish } from "./course-guide.mjs";
 import {
   dayBefore,
@@ -523,7 +523,7 @@ export function rejectPending(next, key) {
 /**
  * A page appears once in a course. The build that made the picks of `mergeBuilt` saw only the tasks it judged, so a
  * page it picked may already be shown under a task or fundamentals list the upcoming course carried over. The
- * carried one stays; the merged pick goes, and a task left without a module (or documentation page) of its own
+ * carried one stays; the merged pick goes, and a task that no module (or documentation page) of its own covers
  * points to where the page is shown when that holder is another task (never a group's fundamentals).
  */
 function dedupeMerged(course, mergedTasks, mergedGroups) {
@@ -558,14 +558,18 @@ function dedupeMerged(course, mergedTasks, mergedGroups) {
         const point = (kinds, field) => {
           const left = t.picks.some((p) => kinds.includes(p.target?.kind));
           const entries = dropped
-            .filter((p) => kinds.includes(p.target?.kind))
+            .filter(
+              (p) =>
+                kinds.includes(p.target?.kind) &&
+                (!left || p.class !== "supporting"),
+            )
             .map((p) => ({
               path: pathOf(p),
               title: p.title,
               shownUnder: holder.get(pathOf(p)),
             }))
             .filter((o) => o.shownUnder && !isFoundationKey(o.shownUnder));
-          if (left) delete t[field];
+          if (coversTask(t.picks, kinds)) delete t[field];
           else if (entries.length) t[field] = [...(t[field] ?? []), ...entries];
         };
         point(["module"], "overlaps");
@@ -578,7 +582,7 @@ function dedupeMerged(course, mergedTasks, mergedGroups) {
 /**
  * Follow every overlap/docOverlap pointer across the course to the task that currently shows the page, dropping
  * pointers to pages shown nowhere or only in a group's fundamentals, self-pointers, duplicates, and pointers on
- * tasks that already have a pick of that kind.
+ * tasks that a pick of that kind already covers.
  */
 function repairOverlaps(course) {
   const taskHolder = new Map();
@@ -588,8 +592,6 @@ function repairOverlaps(course) {
         for (const pick of t.picks ?? [])
           if (pick?.target?.path && !taskHolder.has(pick.target.path))
             taskHolder.set(pick.target.path, t.key);
-  const own = (t, kinds) =>
-    (t.picks ?? []).some((p) => kinds.includes(p.target?.kind));
   for (const d of course.domains)
     for (const g of d.groups)
       for (const t of g.tasks) {
@@ -599,7 +601,7 @@ function repairOverlaps(course) {
         ]) {
           if (!t[field]) continue;
           const seen = new Set();
-          const fixed = own(t, kinds)
+          const fixed = coversTask(t.picks, kinds)
             ? []
             : t[field]
                 .map((o) => ({ ...o, shownUnder: taskHolder.get(o.path) }))
