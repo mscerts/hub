@@ -17,7 +17,7 @@ More than 12 changes stop publication for review. `newsSha` and `newsDay` move t
 
 ## What the News page keeps
 
-The News page and the feeds are built from the tracker, the study guide histories, the badges and the voucher pages (`src/utils/news.ts`). An entry stays for good; a feed holds the newest 100 entries (`FEED_ITEMS`).
+The News page and the feeds are built from the tracker, the study guide histories, the badges and the voucher pages (`src/utils/news.ts`). An entry stays for good; a feed holds the newest 100 entries (`FEED_ITEMS`). Each entry also counts for the exams it names, in the filter of the page and in the feed of each exam (`docs/site.md` > "News Page"): a Microsoft post whose title has no exam code gets there when our sentence about it (`news-notes.json`) names the exam.
 
 - **Study guide changes** are worked out from the recorded versions at each build (`docs/study-guide-changes.md` > "The News page and the feeds").
 - **Exams (`exams`).** A badge says only what an exam is today, so the publisher records each fact once, `{ type, code, date }`: `new-exam` (the `since` day of `NEW`), `potential-exam` (the `since` day of `POTENTIAL`), `beta-exam` (`betaStart` in `beta-exams.json`) and `retired-exam` (`retirementDate` in `retiring-exams.json`, from the day after). A corrected date replaces the recorded one. The page shows today's badges and the recorded facts (`examEvents`), with the texts written at each build, and links the exam page, the archived page, or the list of all exams when neither exists. The beta of AB-650 was added by hand from the git history (2026-12-28).

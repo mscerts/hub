@@ -2,6 +2,8 @@
 import { getImage } from "astro:assets";
 import { OG, SITE } from "@data/constants";
 import faviconSvgSrc from "@images/favicon.svg";
+import { examOfPath } from "@utils/bookmarks-format.mjs";
+import { examFeedPath } from "@utils/news-topics.mjs";
 import { socialCards } from "@utils/social/catalog";
 import { discordPreview } from "@utils/social/cards.mjs";
 
@@ -19,6 +21,7 @@ const pathname = Astro.url.pathname.endsWith("/")
   ? Astro.url.pathname
   : `${Astro.url.pathname}/`;
 const canonical = new URL(pathname, `${siteUrl}/`).href;
+const exam = examOfPath(pathname);
 const card = (await socialCards()).get(pathname);
 const ogTitle = card?.title || customOgTitle || title;
 // A paused offer's own description says so. One whose last day passed before anybody edited its page still promises it.
@@ -148,6 +151,14 @@ const appleTouchIcon = await getImage({
   title={`${SITE.title} News`}
   href={`${siteUrl}/news/rss`}
 />
+{exam && (
+  <link
+    rel="alternate"
+    type="application/rss+xml"
+    title={`${SITE.title} News: Exam ${exam.toUpperCase()}`}
+    href={`${siteUrl}${examFeedPath(exam)}`}
+  />
+)}
 {/* https://docs.astro.build/en/guides/integrations-guide/sitemap/ */}
 <link rel="sitemap" href="/sitemap-index.xml" />
 

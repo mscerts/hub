@@ -3,11 +3,18 @@ import { Icon } from "astro-icon/components";
 import { getImage } from "astro:assets";
 import MainLayout from "@/layouts/MainLayout.astro";
 import { OG, SITE } from "@data/constants";
-import { getNewsItems, type NewsItem } from "@utils/news";
+import { getNewsExams, getNewsItems, type NewsItem } from "@utils/news";
 import { topics } from "@utils/news-topics.mjs";
-import { entryId } from "@utils/news-view.mjs";
+import { entryId, SAVED } from "@utils/news-view.mjs";
+import { examCodesOf } from "@utils/rss-updates.mjs";
 
 const items = await getNewsItems(Astro.site);
+const exams = await getNewsExams();
+const examGroups = [
+  { label: "Exams", list: exams.filter(({archived}) => !archived) },
+  { label: "Archived exams", list: exams.filter(({archived}) => archived) },
+];
+const codes = (list: string[]) => list.join(" ").toLowerCase() || undefined;
 const days = new Map<string, NewsItem[]>();
 const counts = new Map<string, number>();
 for (const item of items) {
@@ -19,7 +26,7 @@ for (const item of items) {
 const dateLabel = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC", month: "short", day: "numeric", year: "numeric",
 });
-const description = "Follow Microsoft certification announcements, exam changes, study guides and vouchers. Choose your topics and subscribe via RSS.";
+const description = "Follow Microsoft certification announcements, exam changes, study guides and vouchers. Choose your topics or your exam and subscribe via RSS.";
 const image = await getImage({ src: OG.image, width: 1200, height: 600, format: "png" });
 const structuredData = {
   "@context": "https://schema.org",
@@ -57,11 +64,25 @@ const structuredData = {
       <a id="subscribe" href="/news/rss"><Icon name="ph:rss-simple" /> Subscribe via RSS</a>
     </header>
     <div class="reader">
-      <aside hidden aria-label="Choose topics">
-        <div class="eyebrow">Topics</div>
-        <button id="choose" aria-controls="topics" aria-expanded="false">
-          <Icon name="ph:sliders-horizontal" /> Topics <span>All updates</span><Icon name="ph:caret-down" />
+      <aside hidden aria-label="Choose exam and topics">
+        <button id="choose" aria-controls="exam-choice topics" aria-expanded="false">
+          <Icon name="ph:sliders-horizontal" /> Filter <span>All updates</span><Icon name="ph:caret-down" />
         </button>
+        <div class="exam" id="exam-choice">
+          <label class="eyebrow" for="exam">Exam</label>
+          <select id="exam">
+            <option value="">All exams</option>
+            <option value={SAVED}>My saved exams</option>
+            {examGroups.map(({label, list}) => (
+              <optgroup label={label}>
+                {list.map(({code, name, page}) => (
+                  <option value={code.toLowerCase()} data-page={page}>{name ? `${code}: ${name}` : code}</option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+        <div class="eyebrow">Topics</div>
         <div class="filters" id="topics" role="group" aria-label="Filter by topic">
           <button data-topic="all" aria-pressed="true">
             <Icon name="ph:squares-four" /> All updates <span>{items.length}</span>
@@ -72,12 +93,13 @@ const structuredData = {
             </button>
           ))}
         </div>
-        <p class="hint">Select one or more topics. Your choices are saved on this device. To share them, copy the page's address.</p>
+        <p class="hint">Select an exam and one or more topics. Your choices are saved on this device. To share them, copy the page's address.</p>
       </aside>
       <div id="timeline">
         <p id="result" class="sr-only" role="status"></p>
+        <p id="about" hidden></p>
         <p id="fresh" hidden></p>
-        <p id="empty" hidden>No updates for these topics yet. <button>Show all updates</button></p>
+        <p id="empty" hidden><span></span> <button>Show all updates</button></p>
         {[...days].map(([day, entries]) => (
           <section class="day">
             <h2><time datetime={day}>{dateLabel.format(entries[0].pubDate)}</time></h2>
@@ -88,7 +110,7 @@ const structuredData = {
                 // an article of somebody else says only its title, unless we have a sentence of our own about it
                 const summary = item.publisher ? item.note : item.description;
                 return (
-                  <li data-topic={topic.slug} data-news-item={entryId(item.guid)}>
+                  <li data-topic={topic.slug} data-news-item={entryId(item.guid)} data-exams={codes(item.exams)}>
                     <article id={additions.length ? `resources-${day}` : undefined}>
                       <span class="symbol"><Icon name={topic.icon} /></span>
                       <div class="story">
@@ -109,7 +131,7 @@ const structuredData = {
                             <summary>View {additions.length} resources</summary>
                             <ul>
                               {additions.map(addition => (
-                                <li>
+                                <li data-exams={codes(examCodesOf(addition.pages))}>
                                   <a href={addition.url} target="_blank" rel="noopener noreferrer">{addition.title}</a>
                                   <small> {addition.pages.map(path => path.split("/").filter(Boolean).pop()?.toUpperCase()).join(", ")}</small>
                                 </li>
@@ -132,6 +154,12 @@ const structuredData = {
       <form method="dialog"><button aria-label="Close"><Icon name="ph:x" /></button></form>
       <h2 id="rss-heading"><Icon name="ph:rss-simple" /> Subscribe via RSS</h2>
       <p>Choose what to receive, then paste the link into your RSS reader.</p>
+      <div class="exam">
+        <label for="feed-exam">Exam</label>
+        <select id="feed-exam"><option value="">All exams, by topic</option></select>
+      </div>
+      <p id="one-exam" hidden>One feed with all news about this exam: its retirement, study guide changes, practice assessment and new resources.</p>
+      <div class="by-topic">
       <div class="topic-tools">
         <strong>Topics <span id="topic-total"></span></strong>
         <button id="all-feeds">
@@ -143,6 +171,7 @@ const structuredData = {
         <legend class="sr-only">Subscription topics</legend>
         {topics.map(({name, slug}) => <label><input type="checkbox" value={slug} /> {name}</label>)}
       </fieldset>
+      </div>
       <input aria-label="RSS feed URL" readonly />
       <div class="copy-row">
         <a id="open-feed" href="/news/rss">Open RSS feed <Icon name="ph:arrow-square-out" /></a>
@@ -154,14 +183,19 @@ const structuredData = {
 </MainLayout>
 
 <script>
-  import { feedPath, topics } from "@utils/news-topics.mjs";
-  import { addressOf, choiceInAddress, cleanChoice, newSince } from "@utils/news-view.mjs";
+  import { BOOKMARKS_CHANGED, readBookmarks } from "@utils/bookmarks-client";
+  import { savedExams } from "@utils/bookmarks-format.mjs";
+  import { examFeedPath, feedPath, topics } from "@utils/news-topics.mjs";
+  import { addressOf, choiceInAddress, cleanChoice, newSince, SAVED } from "@utils/news-view.mjs";
   const root = document.querySelector<HTMLElement>(".news")!;
   const buttons = root.querySelectorAll<HTMLButtonElement>("button[data-topic]");
   const rows = root.querySelectorAll<HTMLElement>("[data-news-item]");
   const compact = root.querySelector<HTMLButtonElement>("#compact")!;
   const choose = root.querySelector<HTMLButtonElement>("#choose")!;
   choose.onclick = () => choose.setAttribute("aria-expanded", String(choose.getAttribute("aria-expanded") !== "true"));
+  const examSelect = root.querySelector<HTMLSelectElement>("#exam")!;
+  const examOption = (code: string) => examSelect.querySelector<HTMLOptionElement>(`option[value="${code}"]`);
+  const examCode = (code: string) => code.toUpperCase();
   const selected = new Set<string>();
   const key = "msfthub:news:v1";
   // A shared address counts more than the saved choice, and does not replace it before the reader changes something.
@@ -172,6 +206,7 @@ const structuredData = {
     root.classList.toggle("compact", prefs?.compact === true);
   } catch { /* Storage can be unavailable in private browsing. */ }
   for (const slug of choice?.topics ?? []) selected.add(slug);
+  if (choice?.exam && examOption(choice.exam)) examSelect.value = choice.exam;
 
   // The entries that were not on the page at the last visit
   let lastVisit: number | null = null;
@@ -188,37 +223,73 @@ const structuredData = {
     }
   } catch { /* Without storage nothing is marked. */ }
 
+  /** "About AZ-104: Microsoft Azure Administrator", or the saved exams, with links to their pages. */
+  function describe(followed: string[]) {
+    const about = root.querySelector<HTMLElement>("#about")!;
+    about.hidden = !followed.length;
+    about.replaceChildren(examSelect.value !== SAVED ? "About " : followed.length > 1 ? "Your saved exams: " : "Your saved exam: ");
+    followed.forEach((code, index) => {
+      const option = examOption(code);
+      const link = document.createElement("a");
+      link.href = option?.dataset.page ?? "/certs/";
+      link.textContent = followed.length > 1 ? examCode(code) : option?.textContent ?? examCode(code);
+      about.append(index ? ", " : "", link);
+    });
+  }
+
   function render(save = true) {
     const dense = root.classList.contains("compact");
+    const exam = examSelect.value;
+    const saved = savedExams(readBookmarks()).filter(examOption);
+    examOption(SAVED)!.textContent = saved.length ? `My saved exams (${saved.length})` : "My saved exams";
+    // The entries of these exams only; null for all of them
+    const followed = exam === SAVED ? saved : exam ? [exam] : null;
+    const isAbout = (element: HTMLElement) =>
+      !followed || (element.dataset.exams?.split(" ") ?? []).some(code => followed.includes(code));
+    const examLabel = exam === SAVED ? "My saved exams" : examCode(exam);
+    const topicLabel = !selected.size ? "All updates" :
+      selected.size === 1 ? topics.find(topic => selected.has(topic.slug))!.name : `${selected.size} topics`;
+    describe(followed ?? []);
     root.classList.toggle("single", selected.size === 1);
-    choose.querySelector("span")!.textContent = !selected.size ? "All updates" :
-      selected.size === 1 ? topics.find(topic => selected.has(topic.slug))!.name : `${selected.size} selected`;
+    choose.querySelector("span")!.textContent = !exam ? topicLabel : selected.size ? `${examLabel}, ${topicLabel}` : examLabel;
     compact.setAttribute("aria-pressed", String(dense));
     for (const button of buttons) {
       const slug = button.dataset.topic!;
       button.setAttribute("aria-pressed", String(slug === "all" ? !selected.size : selected.has(slug)));
+      button.querySelector("span")!.textContent =
+        String([...rows].filter(row => (slug === "all" || row.dataset.topic === slug) && isAbout(row)).length);
     }
     let count = 0;
     let news = 0;
     for (const row of rows) {
-      row.hidden = selected.size > 0 && !selected.has(row.dataset.topic!);
+      row.hidden = !isAbout(row) || (selected.size > 0 && !selected.has(row.dataset.topic!));
       if (row.hidden) continue;
       count++;
+      // of a list of new resources only the ones for these exams
+      const resources = [...row.querySelectorAll<HTMLElement>("details li")];
+      for (const resource of resources) resource.hidden = !isAbout(resource);
+      const left = resources.filter(resource => !resource.hidden).length;
+      if (left) row.querySelector("summary")!.textContent = `View ${left} resource${left === 1 ? "" : "s"}`;
       if (row.querySelector(".new:not([hidden])")) news++;
     }
     for (const group of root.querySelectorAll<HTMLElement>(".day")) {
       group.hidden = !group.querySelector("[data-news-item]:not([hidden])");
     }
-    root.querySelector<HTMLElement>("#empty")!.hidden = count > 0;
+    const empty = root.querySelector<HTMLElement>("#empty")!;
+    empty.hidden = count > 0;
+    empty.querySelector("span")!.textContent =
+      exam === SAVED && !saved.length ? "You have not saved an exam yet. Open the page of an exam and select Save." :
+      exam === SAVED ? "No updates about your saved exams here yet." :
+      exam ? `No updates about ${examLabel} here yet.` : "No updates for these topics yet.";
     root.querySelector("#result")!.textContent = `Showing ${count} of ${rows.length} updates.`;
     const fresh = root.querySelector<HTMLElement>("#fresh")!;
     const day = lastVisit && new Date(lastVisit).toLocaleDateString("en-US", {month: "long", day: "numeric"});
     fresh.hidden = !news;
     fresh.textContent = `${news} new since your last visit${day ? ` on ${day}` : ""}`;
-    const address = addressOf(location.href, {topics: [...selected]});
+    const address = addressOf(location.href, {topics: [...selected], exam});
     if (address !== location.href) history.replaceState(history.state, "", address);
     if (save) {
-      try { localStorage.setItem(key, JSON.stringify({topics: [...selected], compact: dense})); }
+      try { localStorage.setItem(key, JSON.stringify({topics: [...selected], exam, compact: dense})); }
       catch { root.querySelector(".hint")!.textContent = "Preferences apply to this page only."; }
     }
   }
@@ -230,7 +301,10 @@ const structuredData = {
       render();
     };
   }
+  examSelect.onchange = () => render();
+  document.addEventListener(BOOKMARKS_CHANGED, () => render(false));
   root.querySelector<HTMLButtonElement>("#empty button")!.onclick = () => {
+    examSelect.value = "";
     buttons[0].click();
     (choose.offsetHeight ? choose : buttons[0]).focus();
   };
@@ -243,7 +317,7 @@ const structuredData = {
     const article = document.getElementById(location.hash.slice(1));
     const details = article?.querySelector("details");
     if (!details || !article) return;
-    if (article.closest("[hidden]")) { selected.clear(); render(false); }
+    if (article.closest("[hidden]")) { selected.clear(); examSelect.value = ""; render(false); }
     details.open = true;
     article.scrollIntoView();
   }
@@ -273,22 +347,30 @@ const structuredData = {
   const open = dialog.querySelector<HTMLAnchorElement>("#open-feed")!;
   const feedback = dialog.querySelector("#feedback")!;
   const toggleAll = dialog.querySelector<HTMLButtonElement>("#all-feeds")!;
+  const feedExam = dialog.querySelector<HTMLSelectElement>("#feed-exam")!;
+  for (const group of examSelect.querySelectorAll("optgroup")) feedExam.append(group.cloneNode(true));
   function updateLink() {
+    const exam = feedExam.value;
+    dialog.querySelector<HTMLElement>(".by-topic")!.hidden = Boolean(exam);
+    dialog.querySelector<HTMLElement>("#one-exam")!.hidden = !exam;
     const slugs = boxes.filter(box => box.checked).map(box => box.value);
-    const path = feedPath(slugs.length === boxes.length ? [] : slugs);
-    address.value = slugs.length ? new URL(path, location.origin).href : "";
-    copy.disabled = open.hidden = !slugs.length;
+    const path = exam ? examFeedPath(exam) : feedPath(slugs.length === boxes.length ? [] : slugs);
+    const chosen = Boolean(exam) || slugs.length > 0;
+    address.value = chosen ? new URL(path, location.origin).href : "";
+    copy.disabled = open.hidden = !chosen;
     open.href = path;
     dialog.querySelector("#topic-total")!.textContent = `${slugs.length}/${boxes.length}`;
     const [select, clear] = toggleAll.querySelectorAll("span");
     select.hidden = slugs.length === boxes.length;
     clear.hidden = !select.hidden;
-    feedback.textContent = slugs.length ? "" : "Select at least one topic.";
+    feedback.textContent = chosen ? "" : "Select at least one topic.";
   }
   root.querySelector<HTMLAnchorElement>("#subscribe")!.onclick = event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || !dialog.showModal) return;
     event.preventDefault();
     for (const box of boxes) box.checked = !selected.size || selected.has(box.value);
+    const [firstSaved = ""] = savedExams(readBookmarks()).filter(examOption);
+    feedExam.value = examSelect.value === SAVED ? firstSaved : examSelect.value;
     updateLink();
     dialog.showModal();
   };
@@ -336,7 +418,7 @@ const structuredData = {
   .news [hidden] { display: none; }
   .news :is(h1,h2,h3) { font-family: inherit; margin: 0; color: inherit; }
   .news :is(button, a, summary) { cursor: pointer; }
-  .news :is(button, a, input, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .news :is(button, a, input, select, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .news :global(svg) { width: 19px; height: 19px; flex: none; }
   header, .news button, #subscribe, .copy-row, #rss-heading, #open-feed, label {
     display: flex;
@@ -369,6 +451,12 @@ const structuredData = {
   .filters { display: grid; gap: 3px; }
   .news #choose { display: none; }
   .news .filters button { padding: 0 10px; gap: 10px; }
+  aside .exam { margin-bottom: 18px; }
+  aside .exam .eyebrow { display: block; min-height: 0; }
+  .news select { width: 100%; min-height: 40px; padding: 0 34px 0 10px; border: 1px solid var(--rule); border-radius: 8px; background-color: transparent; color: inherit; font-size: 14px; text-overflow: ellipsis; cursor: pointer; }
+  .news select :is(option, optgroup) { background: var(--paper); color: var(--ink); }
+  dialog .exam { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 14px; }
+  dialog .exam label { font-weight: 700; }
   .filters span { font-variant-numeric: tabular-nums; font-size: 12px; margin-left: auto; }
   .news button:hover, .news label:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); }
   .news button[aria-pressed=true] {
@@ -403,6 +491,8 @@ const structuredData = {
   .news .story h3 { font-size: 18px; line-height: 1.35; font-weight: 700; letter-spacing: -.012em; text-wrap: pretty; }
   .byline:not(:empty) { margin-bottom: 4px; }
   .new { padding: 0 7px; border-radius: 999px; background: color-mix(in oklab, var(--accent) 15%, var(--paper)); color: var(--accent); font-size: 12px; line-height: 1.6; }
+  #about { margin: 0 0 16px; font-weight: 600; }
+  #about :global(a) { color: var(--accent); }
   #fresh { margin: 0 0 16px; color: var(--accent); font-size: 14px; font-weight: 600; }
   .story h3 a { color: inherit; text-decoration: none; }
   .story h3 a::after { content:""; position: absolute; inset: 0; }
@@ -446,7 +536,9 @@ const structuredData = {
   @media (max-width: 800px) {
     .reader:has(aside:not([hidden])) { grid-template-columns: minmax(0,1fr); gap: 16px; }
     aside { position: static; padding: 6px; }
-    .eyebrow, #choose[aria-expanded=false] ~ :is(.hint,.filters) { display: none; }
+    .eyebrow:not(label), #choose[aria-expanded=false] ~ :is(.hint,.filters,.exam) { display: none; }
+    aside .exam { margin: 4px 6px 10px; }
+    aside .exam .eyebrow { margin: 6px 0; }
     .news #choose { display: flex; width: 100%; padding: 0 6px; }
     #choose span { margin-left: auto; color: var(--accent); font-size: 13px; }
     #choose[aria-expanded=true] :global(svg:last-child) { transform: rotate(180deg); }

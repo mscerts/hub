@@ -19,6 +19,10 @@ export function feedPath(slugs) {
     .join("-")}.xml`;
 }
 
+/** The feed of one exam. Its address is part of subscriptions too. */
+export const examFeedPath = (code) =>
+  `/news/feeds/exam/${code.toLowerCase()}.xml`;
+
 export function feedSelections() {
   // Each non-empty subset gets a static file so feed readers need no runtime.
   return Array.from({ length: 2 ** topics.length - 1 }, (_, index) =>

@@ -16,7 +16,9 @@ import { guideChangeLog } from "@utils/guide-change.mjs";
 import {
   buildRssXml,
   credentialEvents,
+  examCodesIn,
   examEvents,
+  examPages,
   feedLastBuildDate,
   guideChangeEvents,
   publicationArticleEvents,
@@ -44,6 +46,16 @@ export interface NewsItem {
   /** What the title of somebody else's article does not say, in our own words. */
   note?: string;
   additions?: NewsAddition[];
+  /** The codes of the exams it is about, in capitals. */
+  exams: string[];
+}
+
+/** An exam the News page can be narrowed to: every exam with a page, also an archived one. */
+export interface NewsExam {
+  code: string;
+  name?: string;
+  page: string;
+  archived: boolean;
 }
 
 const siteUrlOf = (site?: URL): string =>
@@ -51,7 +63,7 @@ const siteUrlOf = (site?: URL): string =>
 
 async function collectNews(
   site?: URL,
-): Promise<{ items: NewsItem[]; posts: unknown[] }> {
+): Promise<{ items: NewsItem[]; posts: unknown[]; exams: NewsExam[] }> {
   const siteUrl = siteUrlOf(site);
   const posts = (
     await getCollection("blog", ({ data }) => data.draft !== true)
@@ -118,6 +130,7 @@ async function collectNews(
       pubDate: post.data.pubDate,
       category: "Hub news",
       tags: post.data.tags,
+      exams: examCodesIn(post.data.title, post.data.description),
     })),
     ...events.map((event) => ({
       guid: event.guid,
@@ -129,9 +142,28 @@ async function collectNews(
       publisher: event.publisher,
       note: event.note,
       additions: event.additions,
+      exams: event.exams,
     })),
   ];
-  return { items: sortItems(items), posts };
+  // the page of a retired exam has the name in its description ("... for Exam AZ-800: <name>, retired <day>.")
+  const archivedNames = Object.fromEntries(
+    archive.flatMap(({ data }) => {
+      const [, code, name] =
+        /Exam ([A-Z]{2,3}-\d{3,4}): (.+?), retired /.exec(
+          data.description ?? "",
+        ) ?? [];
+      return code ? [[code, name]] : [];
+    }),
+  );
+  const exams = [...examPages(docsIds, archiveIds)]
+    .map(([code, page]) => ({
+      code,
+      name: examNames[code] ?? archivedNames[code],
+      page,
+      archived: page.startsWith("/certs/archive/"),
+    }))
+    .sort((a, b) => (a.code < b.code ? -1 : 1));
+  return { items: sortItems(items), posts, exams };
 }
 
 /**
@@ -142,6 +174,11 @@ async function collectNews(
  */
 export async function getNewsItems(site?: URL): Promise<NewsItem[]> {
   return (await collectNews(site)).items;
+}
+
+/** The exams that have a feed of their own, and that the News page can be narrowed to. */
+export async function getNewsExams(): Promise<NewsExam[]> {
+  return (await collectNews()).exams;
 }
 
 /** The feed's lastBuildDate: the newest post (its updatedDate wins) or event, deterministic in UTC. */
@@ -157,8 +194,12 @@ export function newsFeedXml({
   items,
   lastBuildDate,
   title = SITE.title,
+  description = SITE.description,
+  link,
 }: {
   title?: string;
+  description?: string;
+  link?: string;
   site?: URL;
   selfHref: string;
   items: NewsItem[];
@@ -170,7 +211,8 @@ export function newsFeedXml({
     items,
     lastBuildDate,
     title,
-    description: SITE.description,
+    description,
+    link,
   });
 }
 

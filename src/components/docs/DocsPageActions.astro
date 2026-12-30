@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import DropdownButton from "@components/ui/DropdownButton.astro";
+import { examOfPath } from "@utils/bookmarks-format.mjs";
 
 interface Action {
   label: string;
@@ -10,6 +11,7 @@ interface Action {
 
 const currentUrl = Astro.url.href;
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const exam = examOfPath(currentPath);
 const encodedUrl = encodeURIComponent(currentUrl);
 const encodedTitle = encodeURIComponent(
   Astro.props.title ?? "Microsoft Certification Hub",
@@ -127,4 +129,13 @@ const shareActions: Action[] = [
     <Icon name="ph:bookmark-simple-fill" class="size-3.5" aria-hidden="true" />
     <span data-bookmark-page-label>Save</span>
   </button>
+  {exam && (
+    <a
+      href={`/news/?exam=${exam}`}
+      class="inline-flex h-8 items-center gap-x-1.5 rounded-md border border-gray-700 bg-gray-800 px-3 text-xs font-semibold text-gray-100 no-underline transition hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+    >
+      <Icon name="ph:newspaper" class="size-3.5" aria-hidden="true" />
+      <span>News<span class="sr-only">{` about Exam ${exam.toUpperCase()}`}</span></span>
+    </a>
+  )}
 </div>

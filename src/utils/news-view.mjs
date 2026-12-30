@@ -1,35 +1,50 @@
-// What the News page shows: the chosen topics, in the address of the page and on the device, and which entries are new
-// since the last visit. Pure, for the page's script (src/pages/news/index.astro) and the tests.
+// What the News page shows: the chosen topics and exam, in the address of the page and on the device, and which entries
+// are new since the last visit. Pure, for the page's script (src/pages/news/index.astro) and the tests.
 import { topics } from "./news-topics.mjs";
 
-/** @typedef {{ topics: string[] }} NewsChoice */
+/** Stands for the reader's saved exams where a choice otherwise has the code of one exam. */
+export const SAVED = "saved";
 
-/** A choice from an address or from the device: the topics in the order of the page, without the unknown ones. */
+/**
+ * `exam` is a code in small letters, SAVED, or "" for all of them.
+ * @typedef {{ topics: string[], exam: string }} NewsChoice
+ */
+
+/**
+ * A choice from an address or from the device: the topics in the order of the page, without the unknown ones.
+ * @param {any} wanted
+ * @returns {NewsChoice}
+ */
 export function cleanChoice(wanted) {
   const slugs = Array.isArray(wanted?.topics) ? wanted.topics : [];
+  const exam = String(wanted?.exam ?? "").toLowerCase();
   return {
     topics: topics.map(({ slug }) => slug).filter((slug) => slugs.includes(slug)),
+    exam: exam === SAVED || /^[a-z]{2,3}-\d{3,4}$/.test(exam) ? exam : "",
   };
 }
 
-/** The choice in an address ("/news/?topics=beta,exams"), or null when the address has none. */
+/** The choice in an address ("/news/?topics=beta,exams", "/news/?exam=az-104"), or null when the address has none. */
 export function choiceInAddress(href) {
   const { searchParams } = new URL(href);
   const choice = cleanChoice({
     topics: (searchParams.get("topics") ?? "").toLowerCase().split(","),
+    exam: searchParams.get("exam"),
   });
-  return choice.topics.length ? choice : null;
+  return choice.topics.length || choice.exam ? choice : null;
 }
 
 /** The same address with this choice, so that a copy of it opens the same view. The rest of the address stays. */
 export function addressOf(href, choice) {
   const url = new URL(href);
-  const { topics: slugs } = cleanChoice(choice);
+  const { topics: slugs, exam } = cleanChoice(choice);
   url.searchParams.delete("topics");
+  url.searchParams.delete("exam");
   // URLSearchParams would write the comma as %2C
   url.search = [
     url.search.slice(1),
     slugs.length && `topics=${slugs.join(",")}`,
+    exam && `exam=${exam}`,
   ]
     .filter(Boolean)
     .join("&");

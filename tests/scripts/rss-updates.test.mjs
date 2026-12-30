@@ -7,12 +7,14 @@ import {
   escapeXml,
   eventGuid,
   eventItemXml,
+  examCodesIn,
   examEvents,
   examFacts,
   FEED_ITEMS,
   feedLastBuildDate,
   guideChangeEvents,
   isoDay,
+  itemsForExam,
   newsItemXml,
   publicationArticleEvents,
   publicationDigestEvents,
@@ -357,6 +359,7 @@ test("examEvents: a POTENTIAL exam is published at the day Microsoft said it, as
     description:
       "Microsoft said on December 20, 2026 that it is considering Exam DP-1000: Developing AI applications with PostgreSQL on Azure. It is not confirmed, and DP-1000 is probably not the real exam code.",
     category: "Exams",
+    exams: ["DP-1000"],
   });
   // three digits may be the real code, and a page can have no exam name
   assert.equal(
@@ -401,6 +404,7 @@ test("guideChangeEvents: a change is published at its effective day with its sum
       pubDate: DAY("2026-08-18"),
       description: "Microsoft added 1 task to the study guide.",
       category: "Study guides",
+      exams: ["AB-400"],
     },
     {
       guid: "urn:msfthub:event:guide-change:ab-400:2026-12-16",
@@ -409,6 +413,7 @@ test("guideChangeEvents: a change is published at its effective day with its sum
       pubDate: DAY("2026-12-16"),
       description: "Microsoft added 3 tasks to the study guide.",
       category: "Study guides",
+      exams: ["AB-400"],
     },
   ]);
 });
@@ -947,6 +952,153 @@ test("publicationDigestEvents: one event per dated digest, naming the exams the 
   );
   assert.equal(events[0].category, "Resources");
   assert.equal(events[0].additions.length, 5);
+});
+
+test("examCodesIn finds the codes a text names, and nothing that only looks like one", () => {
+  assert.deepEqual(
+    examCodesIn(
+      "Earned with Exam AZ-401 and Exam AZ-104 or GH-300.",
+      "AZ-401 again, and DP-1000",
+    ),
+    ["AZ-401", "AZ-104", "GH-300", "DP-1000"],
+  );
+  for (const text of [
+    "",
+    "az-104",
+    "AI-3026-1",
+    "XXAZ-104",
+    "AZ-10",
+    "KB5-1234",
+  ])
+    assert.deepEqual(examCodesIn(text), [], text);
+});
+
+test("every kind of entry says which exams it is about", () => {
+  const exams = (events) => events.map((event) => event.exams);
+  assert.deepEqual(
+    exams(
+      voucherEvents(
+        [
+          voucher("ab330beta", "2026-12-01", {
+            title: "AB-330 Beta Exam",
+            linkedExam: "AB-330",
+          }),
+          voucher("coursera", "2026-12-02", { title: "Coursera" }),
+        ],
+        NOW,
+        {
+          recorded: [
+            { id: "gone", date: "2026-11-01", title: "GH-700 Beta Exam" },
+          ],
+        },
+      ),
+    ),
+    [["AB-330"], [], ["GH-700"]],
+  );
+  assert.deepEqual(
+    exams(
+      publicationArticleEvents(
+        [
+          {
+            id: "post",
+            date: "2026-12-01",
+            title: "New Microsoft Certified: Agentic DevOps Engineer Expert",
+            url: "https://techcommunity.microsoft.com/post",
+            publisher: "Microsoft Skills Hub",
+          },
+          {
+            id: "video",
+            date: "2026-12-01",
+            title: "AZ-900 Study Cram",
+            url: "https://www.youtube.com/watch?v=abc",
+            publisher: "John Savill's Technical Training",
+            category: "Videos",
+          },
+        ],
+        NOW,
+        { post: "Earned with Exam AZ-401. The older Exam AZ-400 retires." },
+      ),
+    ),
+    [["AZ-401", "AZ-400"], ["AZ-900"]],
+  );
+  assert.deepEqual(
+    exams(
+      credentialEvents(
+        [
+          {
+            id: "assessment:AB-400",
+            date: "2026-12-01",
+            title: "Exam AB-400: the free practice assessment is available",
+            url: "/certs/aibusiness/ab-400/",
+            category: "Resources",
+          },
+        ],
+        NOW,
+      ),
+    ),
+    [["AB-400"]],
+  );
+});
+
+test("itemsForExam: the entries that name the exam, and only its own part of a resource digest", () => {
+  const page = "/certs/azure/az-104/";
+  const news = [
+    ...publicationDigestEvents(
+      [
+        {
+          date: "2026-12-16",
+          additions: [
+            {
+              url: "https://learn.microsoft.com/a",
+              title: "Azure lab",
+              pages: ["/certs/labs/azure/az-104/"],
+            },
+            {
+              url: "https://learn.microsoft.com/b",
+              title: "Security module",
+              pages: ["/certs/security/sc-200/"],
+            },
+          ],
+        },
+        // an older digest has only its summary left
+        {
+          date: "2026-11-16",
+          summary:
+            "30 new resources on the hub, by exam: AZ-104 (2), SC-200 (28).",
+        },
+        {
+          date: "2026-10-16",
+          summary: "New resources on the hub. SC-200: Security module",
+        },
+      ],
+      NOW,
+    ),
+    { guid: "g", title: "Hub news", exams: [] },
+  ];
+  assert.deepEqual(news[0].exams, ["AZ-104", "SC-200"]);
+  const [digest, older, ...more] = itemsForExam(news, "AZ-104", page);
+  assert.deepEqual(more, []);
+  assert.equal(digest.guid, news[0].guid);
+  assert.equal(digest.title, "New resources for Exam AZ-104");
+  assert.equal(digest.description, "New on the hub: Azure lab");
+  assert.equal(digest.link, "/certs/labs/azure/az-104/");
+  assert.equal(older.description, news[1].description);
+  // resources on several pages of the exam: the exam page leads to all of them
+  const both = publicationDigestEvents(
+    [
+      {
+        date: "2026-12-16",
+        additions: ["/certs/labs/azure/az-104/", page].map((path, i) => ({
+          url: `https://learn.microsoft.com/${i}`,
+          title: `Resource ${i}`,
+          pages: [path],
+        })),
+      },
+    ],
+    NOW,
+  );
+  assert.equal(itemsForExam(both, "AZ-104", page)[0].link, page);
+  assert.deepEqual(itemsForExam(news, "AZ-1", page), []);
 });
 
 test("publicationDigestEvents: a long digest gives the number of resources per exam instead of every title", () => {

@@ -60,8 +60,15 @@ const toSet = (ids) => new Set(ids ?? []);
 const EXAM_PAGE_ID =
   /^(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)\/([a-z]{2,3}-\d{3,4})$/;
 
+/** The exam codes a text names, in capitals. */
+export const examCodesIn = (...texts) => [
+  ...new Set(
+    texts.join(" ").match(/(?<![A-Za-z0-9-])[A-Z]{2,3}-\d{3,4}(?![\d-])/g) ?? [],
+  ),
+];
+
 /** Where the events of each exam point: code -> its published exam page, else its archived page. */
-function examPages(docsIds, archiveIds) {
+export function examPages(docsIds, archiveIds) {
   const pages = new Map();
   for (const [ids, base] of [
     [docsIds, "/certs/"],
@@ -163,7 +170,7 @@ export function recordExams(recorded, facts) {
  * else the archived one, else the list of all exams (a potential exam whose
  * page is gone).
  * @param {{ statuses?: Record<string, Record<string, { text?: string, since?: string }>>, betaExams?: BetaExamEntry[], retiringExams?: RetiringExamEntry[], recorded?: ExamFact[], docsIds?: Iterable<string>, archiveIds?: Iterable<string>, names?: Record<string, string | undefined>, now?: Date }} options
- * @returns {Array<{ guid: string, title: string, link: string, pubDate: Date, description: string, category: string }>}
+ * @returns {Array<{ guid: string, title: string, link: string, pubDate: Date, description: string, category: string, exams: string[] }>}
  */
 export function examEvents({
   statuses,
@@ -225,6 +232,7 @@ export function examEvents({
         pubDate: new Date(day),
         description: texts.description,
         category: type === "beta-exam" ? "Beta exams" : "Exams",
+        exams: [code],
       },
     ];
   });
@@ -287,6 +295,7 @@ export function guideChangeEvents({
           ...texts,
           pubDate: new Date(day),
           category: "Study guides",
+          exams: [code],
         });
     }
   }
@@ -324,6 +333,12 @@ function offerFacts(vouchers, today) {
         date: new Date(updated).toISOString().slice(0, 10),
         title: data.title,
         description: data.description ?? "",
+        exams: [
+          ...new Set([
+            ...(data.linkedExam ? [data.linkedExam] : []),
+            ...examCodesIn(data.title),
+          ]),
+        ],
         upcoming: starts !== null && starts > today,
       },
     ];
@@ -364,6 +379,7 @@ export function voucherEvents(
       title: `${offer.upcoming ? "Upcoming voucher" : "Voucher"}: ${offer.title}`,
       link: `/certs/vouchers/${offer.id}/`,
       description: offer.description,
+      exams: offer.exams,
     });
 
   const pages = new Map(
@@ -384,6 +400,7 @@ export function voucherEvents(
             ? `/certs/archive/vouchers/${offer.id}/`
             : "/certs/vouchers/",
       description: "This offer has ended.",
+      exams: examCodesIn(offer.title),
     });
   }
   return [...events.values()];
@@ -432,6 +449,33 @@ export function sortItems(items) {
       b.pubDate.valueOf() - a.pubDate.valueOf() ||
       (a.guid < b.guid ? -1 : a.guid > b.guid ? 1 : 0),
   );
+}
+
+/**
+ * The news about one exam (`page` is its page): the entries that name it. A resource digest is for many exams, so its
+ * entry says only what is new for this one; an older digest has no list any more and keeps its summary.
+ */
+export function itemsForExam(items, code, page) {
+  return (items ?? [])
+    .filter(({ exams }) => exams?.includes(code))
+    .map((item) => {
+      const additions = (item.additions ?? []).filter(({ pages }) =>
+        examCodesOf(pages).includes(code),
+      );
+      if (!additions.length) return item;
+      const pages = new Set(
+        additions.map(({ pages: all }) =>
+          all.find((path) => examCodeOfPage(path) === code),
+        ),
+      );
+      return {
+        ...item,
+        title: `New resources for Exam ${code}`,
+        link: pages.size === 1 ? [...pages][0] : page,
+        description: `New on the hub: ${additions.map(({ title }) => title.trim()).join("; ")}`,
+        additions,
+      };
+    });
 }
 
 /** The feed's lastBuildDate: the newest post or event day, deterministic in UTC; `fallback` when the feed is empty. */
@@ -505,7 +549,8 @@ export const FEED_ITEMS = 100;
  * of them are written): `selfHref` is the feed address the
  * reader is on (`/rss.xml` for the legacy endpoint, `/news/rss` for the
  * canonical one), so each endpoint's atom:link names itself. At
- * serialization every item's link is resolved against `siteUrl` (a relative
+ * serialization `link` (the page the feed belongs to) and every item's link
+ * are resolved against `siteUrl` (a relative
  * internal link becomes absolute in the XML; an external one stays as it
  * is), so readers never see a bare `/certs/...`; the item objects, with
  * their relative links and `urn:` GUIDs, are left untouched for the news
@@ -518,6 +563,7 @@ export function buildRssXml({
   lastBuildDate,
   title,
   description,
+  link = "/news/",
 }) {
   const resolveLink = (link) => {
     try {
@@ -530,7 +576,7 @@ export function buildRssXml({
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(title)}</title>
-    <link>${escapeXml(`${siteUrl}/news/`)}</link>
+    <link>${escapeXml(resolveLink(link))}</link>
     <description>${escapeXml(description)}</description>
     <language>en-us</language>
     <lastBuildDate>${lastBuildDate.toUTCString()}</lastBuildDate>
@@ -565,6 +611,11 @@ const examCodeOfPage = (page) =>
     .exec(String(page ?? ""))?.[1]
     .toUpperCase() ?? null;
 
+/** The exams of the pages a resource was added to. */
+export const examCodesOf = (pages) => [
+  ...new Set((pages ?? []).map(examCodeOfPage).filter(Boolean)),
+];
+
 /**
  * The text of a resource digest in a feed, where nothing else says which exam a
  * resource is for (the news page shows the codes next to each one): the titles
@@ -572,8 +623,7 @@ const examCodeOfPage = (page) =>
  * `listed` is false for a digest the news page no longer lists one by one.
  */
 export function digestSummary(additions, { listed = true } = {}) {
-  const codesOf = (addition) =>
-    [...new Set(addition.pages.map(examCodeOfPage).filter(Boolean))].sort();
+  const codesOf = (addition) => examCodesOf(addition.pages).sort();
   const OTHER = "Other pages";
   const sorted = (groups) =>
     [...groups].sort(([a], [b]) =>
@@ -630,6 +680,9 @@ export function publicationDigestEvents(digests, now = new Date()) {
       description: summary,
       category: "Resources",
       additions,
+      exams: additions.length
+        ? [...new Set(additions.flatMap(({ pages }) => examCodesOf(pages)))]
+        : examCodesIn(summary),
     });
   }
   return [...events.values()];
@@ -694,6 +747,7 @@ export function publicationArticleEvents(
       description: note ? `${note} ${source}` : source,
       category,
       publisher: article.publisher,
+      exams: examCodesIn(article.title, note ?? ""),
       ...(note && { note }),
     });
   }
@@ -762,6 +816,7 @@ export function credentialEvents(
             "Check the exam page for retirement details and replacement options.")
           : `Reported by MSFTHub on ${prettyDate(date)}. See Microsoft Learn for details.`,
         publisher: internal ? undefined : "Microsoft Learn",
+        exams: examCodesIn(title),
       },
     ];
   });

@@ -138,6 +138,30 @@ test("verifyBuiltHtmlAnchorsAndAssets names the exam, lab and contact pages with
   }
 });
 
+test("verifyBuiltHtmlAnchorsAndAssets names the pages whose news feed is missing", async () => {
+  const page = (...feeds) =>
+    `<html><head>${feeds.map((feed) => `<link rel="alternate" type="application/rss+xml" title="News" href="${feed}">`).join("")}</head><body><main>Text</main></body></html>`;
+  const dist = makeScratchDist({
+    "news/rss": "<rss/>",
+    "news/feeds/exam/az-104.xml": "<rss/>",
+    "certs/azure/az-104/index.html": page(
+      "https://msfthub.com/news/rss",
+      "https://msfthub.com/news/feeds/exam/az-104.xml",
+    ),
+    "certs/azure/az-305/index.html": page(
+      "https://msfthub.com/news/feeds/exam/az-305.xml",
+    ),
+  });
+  try {
+    const { errors } = await verifyBuiltHtmlAnchorsAndAssets(dist);
+    assert.deepEqual(errors, [
+      '/certs/azure/az-305/: news feed "https://msfthub.com/news/feeds/exam/az-305.xml" does not exist in dist/',
+    ]);
+  } finally {
+    rmSync(dist, { recursive: true, force: true });
+  }
+});
+
 test("redirectsInSitemap names the addresses of the sitemap that only send the visitor on", async () => {
   const loc = (path) => `<url><loc>https://msfthub.com${path}</loc></url>`;
   const dist = makeScratchDist({

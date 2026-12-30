@@ -8,35 +8,67 @@ import {
   cleanChoice,
   entryId,
   newSince,
+  SAVED,
   VISIT_MS,
 } from "../../src/utils/news-view.mjs";
+import { SAVED_EXAMS_NEWS } from "../../src/utils/bookmarks-format.mjs";
 
 const NEWS = "https://msfthub.com/news/";
 
 test("a shared address opens the topics it names", () => {
   assert.deepEqual(choiceInAddress(`${NEWS}?topics=exams,beta`), {
     topics: ["exams", "beta"],
+    exam: "",
   });
   // unknown topics are left out, and an address without a topic says nothing
   assert.deepEqual(choiceInAddress(`${NEWS}?topics=Beta,nonsense`), {
     topics: ["beta"],
+    exam: "",
   });
-  for (const query of ["", "?topics=", "?topics=nonsense", "?utm_source=x"])
+  for (const query of [
+    "",
+    "?topics=",
+    "?topics=nonsense",
+    "?utm_source=x",
+    "?exam=",
+    "?exam=az-104,az-305",
+    "?exam=%22%5D",
+  ])
     assert.equal(choiceInAddress(NEWS + query), null, query);
-  assert.deepEqual(cleanChoice(undefined), { topics: [] });
-  assert.deepEqual(cleanChoice({ topics: "beta" }), { topics: [] });
+  assert.deepEqual(cleanChoice(undefined), { topics: [], exam: "" });
+  assert.deepEqual(cleanChoice({ topics: "beta" }), { topics: [], exam: "" });
+});
+
+test("a shared address opens the news of an exam, or of the reader's saved exams", () => {
+  assert.deepEqual(choiceInAddress(`${NEWS}?exam=AZ-104`), {
+    topics: [],
+    exam: "az-104",
+  });
+  assert.deepEqual(
+    choiceInAddress(new URL(SAVED_EXAMS_NEWS, NEWS).href),
+    { topics: [], exam: SAVED },
+    "the link under the bookmarks",
+  );
 });
 
 test("the address of a choice opens the same view and keeps the rest of the address", () => {
-  const choices = topics.map(({ slug }) => ({ topics: [slug] }));
-  choices.push(cleanChoice({ topics: ["videos", "exams"] }));
+  const choices = topics.map(({ slug }) => ({ topics: [slug], exam: "" }));
+  choices.push(
+    cleanChoice({ topics: ["videos", "exams"] }),
+    { topics: [], exam: "dp-1000" },
+    { topics: ["guides"], exam: SAVED },
+  );
   for (const choice of choices)
     assert.deepEqual(choiceInAddress(addressOf(NEWS, choice)), choice);
   assert.equal(
-    addressOf(`${NEWS}?utm_source=x&topics=hub#resources-2026-12-27`, {
-      topics: ["exams", "beta"],
-    }),
-    `${NEWS}?utm_source=x&topics=exams,beta#resources-2026-12-27`,
+    addressOf(
+      `${NEWS}?utm_source=x&topics=hub&exam=sc-200#resources-2026-12-27`,
+      {
+        topics: ["exams", "beta"],
+        exam: "az-104",
+      },
+    ),
+    `${NEWS}?utm_source=x&topics=exams,beta&exam=az-104#resources-2026-12-27`,
   );
   // the same address whichever topic was chosen first
   assert.equal(

@@ -1,6 +1,8 @@
 import {
   cleanBookmarkTitle,
   normalizeBookmarkPath,
+  SAVED_EXAMS_NEWS,
+  savedExams,
 } from "./bookmarks-format.mjs";
 
 export { cleanBookmarkTitle, normalizeBookmarkPath };
@@ -13,6 +15,9 @@ export interface BookmarkEntry {
 
 const STORAGE_KEY = "msfthub_bookmarks_v1";
 const MAX_BOOKMARKS = 50;
+
+/** Tells other parts of the page that the saved pages have changed. */
+export const BOOKMARKS_CHANGED = "msfthub:bookmarks";
 
 export function readBookmarks(): BookmarkEntry[] {
   try {
@@ -213,7 +218,17 @@ export function initBookmarksUI(): void {
           row.append(link, removeBtn);
           container.appendChild(row);
         }
+
+        if (savedExams(items).length) {
+          const news = document.createElement("a");
+          news.href = SAVED_EXAMS_NEWS;
+          news.className =
+            "mt-1 block border-t border-neutral-200 px-2.5 pt-2.5 pb-1 text-xs font-semibold text-blue-800 no-underline hover:underline focus-visible:ring-2 focus-visible:ring-orange-700 focus-visible:outline-none dark:border-neutral-700 dark:text-blue-300 dark:focus-visible:ring-orange-300";
+          news.textContent = "News about your saved exams";
+          container.appendChild(news);
+        }
       });
+    document.dispatchEvent(new Event(BOOKMARKS_CHANGED));
   };
 
   document.addEventListener("click", (event) => {

@@ -161,6 +161,7 @@ function skippedLevel(html) {
  * 5. The headings that our components write go down one level at a time.
  * 6. Every `https://msfthub.com/...` image referenced in `<meta property="og:image">`,
  *    `<meta name="twitter:image">`, or JSON-LD structured data exists in `dist/`.
+ * 7. Every news feed that a page names exists: the one of all news, and on the pages of an exam the feed of that exam.
  */
 export async function verifyBuiltHtmlAnchorsAndAssets(
   distDir,
@@ -288,6 +289,15 @@ export async function verifyBuiltHtmlAnchorsAndAssets(
           `${route}: metadata/JSON-LD image "${assetUrl}" does not exist in dist/`,
         );
       }
+    }
+
+    // 7. The feeds in the head of the page (Meta.astro)
+    for (const [link] of html.matchAll(
+      /<link\b[^>]*\btype="application\/rss\+xml"[^>]*>/gi,
+    )) {
+      const address = link.match(/\bhref="([^"]+)"/)?.[1] ?? "";
+      if (!(await exists(new URL(address, siteOrigin).pathname)))
+        errors.push(`${route}: news feed "${address}" does not exist in dist/`);
     }
   }
 
