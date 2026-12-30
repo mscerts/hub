@@ -5,6 +5,7 @@ import MainLayout from "@/layouts/MainLayout.astro";
 import { OG, SITE } from "@data/constants";
 import { getNewsItems, type NewsItem } from "@utils/news";
 import { topics } from "@utils/news-topics.mjs";
+import { entryId } from "@utils/news-view.mjs";
 
 const items = await getNewsItems(Astro.site);
 const days = new Map<string, NewsItem[]>();
@@ -71,10 +72,11 @@ const structuredData = {
             </button>
           ))}
         </div>
-        <p class="hint">Select one or more topics. Your choices are saved on this device.</p>
+        <p class="hint">Select one or more topics. Your choices are saved on this device. To share them, copy the page's address.</p>
       </aside>
       <div id="timeline">
         <p id="result" class="sr-only" role="status"></p>
+        <p id="fresh" hidden></p>
         <p id="empty" hidden>No updates for these topics yet. <button>Show all updates</button></p>
         {[...days].map(([day, entries]) => (
           <section class="day">
@@ -86,13 +88,14 @@ const structuredData = {
                 // an article of somebody else says only its title, unless we have a sentence of our own about it
                 const summary = item.publisher ? item.note : item.description;
                 return (
-                  <li data-topic={topic.slug} data-news-item>
+                  <li data-topic={topic.slug} data-news-item={entryId(item.guid)}>
                     <article id={additions.length ? `resources-${day}` : undefined}>
                       <span class="symbol"><Icon name={topic.icon} /></span>
                       <div class="story">
                         <div class="byline">
                           <span>{item.category}</span>
                           {item.publisher && <small>{item.publisher}</small>}
+                          <strong class="new" hidden>New</strong>
                         </div>
                         <h3>
                           <a href={item.link} {...(item.publisher && {target:"_blank",rel:"noopener noreferrer"})}>
@@ -152,6 +155,7 @@ const structuredData = {
 
 <script>
   import { feedPath, topics } from "@utils/news-topics.mjs";
+  import { addressOf, choiceInAddress, cleanChoice, newSince } from "@utils/news-view.mjs";
   const root = document.querySelector<HTMLElement>(".news")!;
   const buttons = root.querySelectorAll<HTMLButtonElement>("button[data-topic]");
   const rows = root.querySelectorAll<HTMLElement>("[data-news-item]");
@@ -160,13 +164,29 @@ const structuredData = {
   choose.onclick = () => choose.setAttribute("aria-expanded", String(choose.getAttribute("aria-expanded") !== "true"));
   const selected = new Set<string>();
   const key = "msfthub:news:v1";
+  // A shared address counts more than the saved choice, and does not replace it before the reader changes something.
+  let choice = choiceInAddress(location.href);
   try {
     const prefs = JSON.parse(localStorage.getItem(key) ?? "{}");
-    for (const {slug} of topics) {
-      if (Array.isArray(prefs?.topics) && prefs.topics.includes(slug)) selected.add(slug);
-    }
+    choice ??= cleanChoice(prefs);
     root.classList.toggle("compact", prefs?.compact === true);
   } catch { /* Storage can be unavailable in private browsing. */ }
+  for (const slug of choice?.topics ?? []) selected.add(slug);
+
+  // The entries that were not on the page at the last visit
+  let lastVisit: number | null = null;
+  try {
+    const seenKey = "msfthub:news:seen:v1";
+    const ids = [...rows].map(row => row.dataset.newsItem!);
+    let stored = null;
+    try { stored = JSON.parse(localStorage.getItem(seenKey) ?? "null"); } catch { /* Not ours: a first visit. */ }
+    const { fresh, since, record } = newSince(stored, ids, Date.now());
+    localStorage.setItem(seenKey, JSON.stringify(record));
+    lastVisit = since;
+    for (const row of rows) {
+      if (fresh.has(row.dataset.newsItem!)) row.querySelector<HTMLElement>(".new")!.hidden = false;
+    }
+  } catch { /* Without storage nothing is marked. */ }
 
   function render(save = true) {
     const dense = root.classList.contains("compact");
@@ -179,15 +199,24 @@ const structuredData = {
       button.setAttribute("aria-pressed", String(slug === "all" ? !selected.size : selected.has(slug)));
     }
     let count = 0;
+    let news = 0;
     for (const row of rows) {
       row.hidden = selected.size > 0 && !selected.has(row.dataset.topic!);
-      if (!row.hidden) count++;
+      if (row.hidden) continue;
+      count++;
+      if (row.querySelector(".new:not([hidden])")) news++;
     }
     for (const group of root.querySelectorAll<HTMLElement>(".day")) {
       group.hidden = !group.querySelector("[data-news-item]:not([hidden])");
     }
     root.querySelector<HTMLElement>("#empty")!.hidden = count > 0;
     root.querySelector("#result")!.textContent = `Showing ${count} of ${rows.length} updates.`;
+    const fresh = root.querySelector<HTMLElement>("#fresh")!;
+    const day = lastVisit && new Date(lastVisit).toLocaleDateString("en-US", {month: "long", day: "numeric"});
+    fresh.hidden = !news;
+    fresh.textContent = `${news} new since your last visit${day ? ` on ${day}` : ""}`;
+    const address = addressOf(location.href, {topics: [...selected]});
+    if (address !== location.href) history.replaceState(history.state, "", address);
     if (save) {
       try { localStorage.setItem(key, JSON.stringify({topics: [...selected], compact: dense})); }
       catch { root.querySelector(".hint")!.textContent = "Preferences apply to this page only."; }
@@ -370,9 +399,11 @@ const structuredData = {
   .byline small, details small { font-size: 13px; font-weight: 400; color: var(--muted); }
   .byline small::before { content: "·"; margin-right: 10px; }
   .news.single .byline span, .news.single .byline small::before { display: none; }
-  .news.single .byline:not(:has(small)) { display: none; }
+  .news.single .byline:not(:has(small, .new:not([hidden]))) { display: none; }
   .news .story h3 { font-size: 18px; line-height: 1.35; font-weight: 700; letter-spacing: -.012em; text-wrap: pretty; }
   .byline:not(:empty) { margin-bottom: 4px; }
+  .new { padding: 0 7px; border-radius: 999px; background: color-mix(in oklab, var(--accent) 15%, var(--paper)); color: var(--accent); font-size: 12px; line-height: 1.6; }
+  #fresh { margin: 0 0 16px; color: var(--accent); font-size: 14px; font-weight: 600; }
   .story h3 a { color: inherit; text-decoration: none; }
   .story h3 a::after { content:""; position: absolute; inset: 0; }
   .news article :global(.direction) { color: var(--muted); align-self: center; }

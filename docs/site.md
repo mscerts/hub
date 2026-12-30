@@ -22,6 +22,13 @@ _The rules for the code of the site: how a page is rendered, the search, picture
 - Legacy bare and `/wiki/` content paths redirect permanently to their canonical destinations. Every `/wiki-next` URL redirects permanently to the `/certs/` index, including old Markdown URLs.
 - `remark-callouts.mjs` converts `:::note`, `:::tip`, `:::caution`, and `:::danger` directives to the local `Aside` component.
 
+## News Page
+
+`src/pages/news/index.astro`; what its entries are and how long they stay is in `docs/monitors/rss-publish.md`.
+
+- The choice is part of the address (`/news/?topics=beta,exams`), so a copy of it opens the same view for somebody else. An address with a choice counts more than the one saved on the device, and does not replace it until the reader changes something. The topic names in an address are the ones of the feeds (`src/utils/news-topics.mjs`): keep them.
+- "New" marks the entries that were not on the page at the last visit. The device keeps short ids of the entries it has seen (`newSince` in `src/utils/news-view.mjs`), not a day, because an entry often carries an earlier day than the one on which it appeared. Opening the page again within 30 minutes is the same visit, so the marks stay after a reload. On the first visit nothing is marked. Nothing of it leaves the browser.
+
 ## Banner System
 
 `AnnouncementBanner.astro` — dismissible banner with localStorage persistence (versioned via `version` prop).
