@@ -12,6 +12,7 @@ import betaExams from "@data/beta-exams.json";
 import newsNotes from "@data/news-notes.json";
 import retiringExams from "@data/retiring-exams.json";
 import rssPublications from "@data/rss-publications.json";
+import { calendarEntries, calendarFile } from "@utils/exam-calendar.mjs";
 import { guideChangeLog } from "@utils/guide-change.mjs";
 import {
   buildRssXml,
@@ -61,6 +62,14 @@ export interface NewsExam {
 const siteUrlOf = (site?: URL): string =>
   (site ?? new URL(SITE.url)).toString().replace(/\/$/, "");
 
+const publishedIds = async (collection: "docs" | "archive") =>
+  (await getCollection(collection, ({ data }) => data.draft !== true)).map(
+    ({ id }) => id,
+  );
+
+const getVouchers = () =>
+  getCollection("docs", ({ id }) => id.startsWith("vouchers/"));
+
 async function collectNews(
   site?: URL,
 ): Promise<{ items: NewsItem[]; posts: unknown[]; exams: NewsExam[] }> {
@@ -71,12 +80,8 @@ async function collectNews(
   const docs = await getCollection("docs");
   const archive = await getCollection("archive");
   const now = new Date();
-  const docsIds = docs
-    .filter(({ data }) => data.draft !== true)
-    .map(({ id }) => id);
-  const archiveIds = archive
-    .filter(({ data }) => data.draft !== true)
-    .map(({ id }) => id);
+  const docsIds = await publishedIds("docs");
+  const archiveIds = await publishedIds("archive");
   const examNames = Object.fromEntries(
     [...archive, ...docs]
       .filter(
@@ -91,7 +96,7 @@ async function collectNews(
         data.examName,
       ]),
   );
-  const vouchers = docs.filter(({ id }) => id.startsWith("vouchers/"));
+  const vouchers = await getVouchers();
 
   const events = sortItems([
     ...examEvents({
@@ -179,6 +184,20 @@ export async function getNewsItems(site?: URL): Promise<NewsItem[]> {
 /** The exams that have a feed of their own, and that the News page can be narrowed to. */
 export async function getNewsExams(): Promise<NewsExam[]> {
   return (await collectNews()).exams;
+}
+
+/** The dates of the exams and the voucher offers as a file for calendar apps. */
+export async function getExamCalendar(site?: URL): Promise<string> {
+  const now = new Date();
+  const entries = calendarEntries({
+    retiringExams: retiringExams.exams,
+    changeLog: guideChangeLog,
+    vouchers: await getVouchers(),
+    docsIds: await publishedIds("docs"),
+    archiveIds: await publishedIds("archive"),
+    now,
+  });
+  return calendarFile(entries, { siteUrl: siteUrlOf(site), now });
 }
 
 /** The feed's lastBuildDate: the newest post (its updatedDate wins) or event, deterministic in UTC. */

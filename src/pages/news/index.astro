@@ -61,7 +61,8 @@ const structuredData = {
       <button id="compact" hidden aria-pressed="false">
         <Icon name="ph:rows" /> Compact
       </button>
-      <a id="subscribe" href="/news/rss"><Icon name="ph:rss-simple" /> Subscribe via RSS</a>
+      <a id="calendar" href="/news/calendar.ics"><Icon name="ph:calendar-plus" /> Calendar</a>
+      <a id="subscribe" href="/news/rss"><Icon name="ph:rss-simple" /> <span><span>Subscribe via</span> RSS</span></a>
     </header>
     <div class="reader">
       <aside hidden aria-label="Choose exam and topics">
@@ -150,7 +151,7 @@ const structuredData = {
         ))}
       </div>
     </div>
-    <dialog aria-labelledby="rss-heading">
+    <dialog id="rss" aria-labelledby="rss-heading">
       <form method="dialog"><button aria-label="Close"><Icon name="ph:x" /></button></form>
       <h2 id="rss-heading"><Icon name="ph:rss-simple" /> Subscribe via RSS</h2>
       <p>Choose what to receive, then paste the link into your RSS reader.</p>
@@ -174,10 +175,26 @@ const structuredData = {
       </div>
       <input aria-label="RSS feed URL" readonly />
       <div class="copy-row">
-        <a id="open-feed" href="/news/rss">Open RSS feed <Icon name="ph:arrow-square-out" /></a>
-        <button id="copy"><Icon name="ph:copy" /> Copy link</button>
+        <a href="/news/rss">Open RSS feed <Icon name="ph:arrow-square-out" /></a>
+        <button><Icon name="ph:copy" /> Copy link</button>
       </div>
-      <p id="feedback" role="status"></p>
+      <p role="status"></p>
+    </dialog>
+
+    <dialog id="dates" aria-labelledby="dates-heading">
+      <form method="dialog"><button aria-label="Close"><Icon name="ph:x" /></button></form>
+      <h2 id="dates-heading"><Icon name="ph:calendar-plus" /> Exam dates in your calendar</h2>
+      <p>The days on which exams retire, study guides change and voucher offers end. Add the link once, and your calendar app updates the dates by itself. That can take more than a day.</p>
+      <ul>
+        <li><strong>Outlook.com or Outlook on the web:</strong> open the calendar, select <b>Add calendar</b> and <b>Subscribe from web</b>, paste the link and select <b>Import</b>.</li>
+        <li><strong>Google Calendar on a computer:</strong> select the plus sign next to <b>Other calendars</b>, then <b>From URL</b>, paste the link and select <b>Add calendar</b>.</li>
+      </ul>
+      <input aria-label="Calendar URL" readonly />
+      <div class="copy-row">
+        <a href="/news/calendar.ics">Open in calendar app <Icon name="ph:arrow-square-out" /></a>
+        <button><Icon name="ph:copy" /> Copy link</button>
+      </div>
+      <p role="status"></p>
     </dialog>
   </section>
 </MainLayout>
@@ -324,28 +341,61 @@ const structuredData = {
   window.addEventListener("hashchange", revealDigest);
   revealDigest();
 
-  const dialog = root.querySelector("dialog")!;
-  dialog.setAttribute("closedby", "any");
-  if (!("closedBy" in HTMLDialogElement.prototype)) {
-    // Older browsers send backdrop clicks to the dialog itself.
-    const outside = (event: MouseEvent) => {
-      const rect = dialog.getBoundingClientRect();
-      return event.target === dialog &&
-        (event.clientX < rect.left || event.clientX > rect.right ||
-         event.clientY < rect.top || event.clientY > rect.bottom);
+  /** A window with a link to copy. The button in the header opens it; without this script it opens the file itself. */
+  function linkWindow(id: string, button: string, prepare: () => void) {
+    const dialog = root.querySelector<HTMLDialogElement>(id)!;
+    const address = dialog.querySelector<HTMLInputElement>("[readonly]")!;
+    const copy = dialog.querySelector<HTMLButtonElement>(".copy-row button")!;
+    const open = dialog.querySelector<HTMLAnchorElement>(".copy-row a")!;
+    const feedback = dialog.querySelector("[role=status]")!;
+    dialog.setAttribute("closedby", "any");
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      // Older browsers send backdrop clicks to the dialog itself.
+      const outside = (event: MouseEvent) => {
+        const rect = dialog.getBoundingClientRect();
+        return event.target === dialog &&
+          (event.clientX < rect.left || event.clientX > rect.right ||
+           event.clientY < rect.top || event.clientY > rect.bottom);
+      };
+      let startedOutside = false;
+      dialog.onpointerdown = event => { startedOutside = outside(event); };
+      dialog.onclick = event => {
+        if (startedOutside && outside(event)) dialog.close();
+        startedOutside = false;
+      };
+    }
+    root.querySelector<HTMLAnchorElement>(button)!.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || !dialog.showModal) return;
+      event.preventDefault();
+      feedback.textContent = "";
+      prepare();
+      dialog.showModal();
     };
-    let startedOutside = false;
-    dialog.onpointerdown = event => { startedOutside = outside(event); };
-    dialog.onclick = event => {
-      if (startedOutside && outside(event)) dialog.close();
-      startedOutside = false;
+    address.onclick = () => address.select();
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(address.value);
+        feedback.textContent = "Link copied.";
+      } catch {
+        address.select();
+        feedback.textContent = "Select Copy to copy the highlighted link.";
+      }
     };
+    return { dialog, address, copy, open, feedback };
   }
+
+  const dates = linkWindow("#dates", "#calendar", () => {});
+  dates.address.value = dates.open.href;
+  // this address opens the calendar app of the device instead of downloading the file
+  dates.open.href = dates.open.href.replace(/^https?:/, "webcal:");
+
+  const { dialog, address, copy, open, feedback } = linkWindow("#rss", "#subscribe", () => {
+    for (const box of boxes) box.checked = !selected.size || selected.has(box.value);
+    const [firstSaved = ""] = savedExams(readBookmarks()).filter(examOption);
+    feedExam.value = examSelect.value === SAVED ? firstSaved : examSelect.value;
+    updateLink();
+  });
   const boxes = [...dialog.querySelectorAll<HTMLInputElement>("[type=checkbox]")];
-  const address = dialog.querySelector<HTMLInputElement>("[readonly]")!;
-  const copy = dialog.querySelector<HTMLButtonElement>("#copy")!;
-  const open = dialog.querySelector<HTMLAnchorElement>("#open-feed")!;
-  const feedback = dialog.querySelector("#feedback")!;
   const toggleAll = dialog.querySelector<HTMLButtonElement>("#all-feeds")!;
   const feedExam = dialog.querySelector<HTMLSelectElement>("#feed-exam")!;
   for (const group of examSelect.querySelectorAll("optgroup")) feedExam.append(group.cloneNode(true));
@@ -365,30 +415,11 @@ const structuredData = {
     clear.hidden = !select.hidden;
     feedback.textContent = chosen ? "" : "Select at least one topic.";
   }
-  root.querySelector<HTMLAnchorElement>("#subscribe")!.onclick = event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || !dialog.showModal) return;
-    event.preventDefault();
-    for (const box of boxes) box.checked = !selected.size || selected.has(box.value);
-    const [firstSaved = ""] = savedExams(readBookmarks()).filter(examOption);
-    feedExam.value = examSelect.value === SAVED ? firstSaved : examSelect.value;
-    updateLink();
-    dialog.showModal();
-  };
   dialog.onchange = updateLink;
   toggleAll.onclick = () => {
     const check = !boxes.every(box => box.checked);
     boxes.forEach(box => box.checked = check);
     updateLink();
-  };
-  address.onclick = () => address.select();
-  copy.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(address.value);
-      feedback.textContent = "Feed link copied.";
-    } catch {
-      address.select();
-      feedback.textContent = "Select Copy to copy the highlighted link.";
-    }
   };
 </script>
 
@@ -420,14 +451,14 @@ const structuredData = {
   .news :is(button, a, summary) { cursor: pointer; }
   .news :is(button, a, input, select, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .news :global(svg) { width: 19px; height: 19px; flex: none; }
-  header, .news button, #subscribe, .copy-row, #rss-heading, #open-feed, label {
+  header, .news button, header a, .copy-row, dialog h2, .copy-row a, label {
     display: flex;
     align-items: center;
     gap: 8px;
   }
   header { margin-bottom: 28px; }
   .news h1 { font-size: clamp(28px,4vw,38px); font-weight: 700; letter-spacing: -.035em; line-height: 1.1; margin-right: auto; }
-  .news button, #subscribe {
+  .news button, header a {
     border-radius: 8px;
     min-height: 40px;
     padding: 0 12px;
@@ -437,11 +468,13 @@ const structuredData = {
     color: var(--muted);
     text-decoration: none;
   }
-  #subscribe, #compact, aside, .day ol, dialog {
+  header a, #compact, aside, .day ol, dialog {
     background: var(--paper);
     border: 1px solid var(--rule);
   }
-  #subscribe { color: var(--ink); }
+  header a { color: var(--ink); }
+  #calendar :global(svg), #dates-heading :global(svg) { color: var(--accent); }
+  #calendar:hover { border-color: var(--accent); }
   #subscribe :global(svg), #rss-heading :global(svg) { color: var(--orange); }
   #subscribe:hover { border-color: var(--orange); }
   .reader { display: grid; gap: 32px; align-items: start; }
@@ -504,13 +537,16 @@ const structuredData = {
   .compact article { padding-block: 12px; align-items: center; }
   .compact .story h3 { font-size: 16px; }
   details { position: relative; margin-top: 8px; overflow-wrap: anywhere; }
-  details a, summary, #open-feed, .news #all-feeds { color: var(--accent); }
+  details a, summary, .copy-row a, .news #all-feeds { color: var(--accent); }
   details ul { margin-top: 8px; display: grid; gap: 8px; }
   dialog { margin: auto; width: min(460px,94vw); max-height: 90dvh; border-radius: 16px; padding: 24px; color: var(--ink); }
   dialog::backdrop { background: rgb(0 0 0 / 58%); }
   dialog form { float: right; margin: -8px -10px 0 0; }
-  .news #rss-heading { font-size: 20px; font-weight: 700; }
+  .news dialog h2 { font-size: 20px; font-weight: 700; }
   dialog p { color: var(--muted); margin: 12px 0; }
+  dialog ul { display: grid; gap: 10px; font-size: 14px; color: var(--muted); }
+  dialog :is(strong, b) { color: var(--ink); }
+  dialog b { font-weight: 600; }
   fieldset { display: grid; grid-template-columns: 1fr 1fr; }
   label { cursor: pointer; font-size: 14px; min-height: 40px; border-radius: 6px; }
   input[type=checkbox] { border-radius: 4px; color: #245aa6; }
@@ -518,17 +554,17 @@ const structuredData = {
   #topic-total { margin-left: 4px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
   .news #all-feeds { min-height: 34px; padding: 0 9px; font-size: 13px; background: color-mix(in oklab, var(--accent) 9%, transparent); }
   #all-feeds span:not([hidden]) { display: flex; align-items: center; gap: 6px; }
-  #all-feeds :global(svg), #open-feed :global(svg) { width: 17px; height: 17px; }
-  .news #all-feeds:hover, #open-feed:hover { background: color-mix(in oklab, var(--accent) 16%, transparent); }
+  #all-feeds :global(svg), .copy-row a :global(svg) { width: 17px; height: 17px; }
+  .news #all-feeds:hover, .copy-row a:hover { background: color-mix(in oklab, var(--accent) 16%, transparent); }
   .copy-row { margin-top: 10px; }
   .copy-row > :is(a,button) { flex: 1 0 auto; justify-content: center; }
   dialog input[readonly] { width: 100%; margin-top: 16px; color: var(--muted); }
   input[readonly] { min-width: 0; flex: 1; background: transparent; border: 1px solid var(--rule); border-radius: 8px; font-size: 14px; }
-  .news #copy { color: var(--paper); background: var(--accent); }
-  #copy:disabled { opacity: .55; cursor: default; }
-  #feedback { font-size: 14px; }
-  #feedback:empty { margin: 0; }
-  #open-feed { border: 1px solid var(--rule); padding: 0 10px; min-height: 40px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .news .copy-row button { color: var(--paper); background: var(--accent); }
+  .copy-row button:disabled { opacity: .55; cursor: default; }
+  dialog [role=status] { font-size: 14px; }
+  dialog [role=status]:empty { margin: 0; }
+  .copy-row a { border: 1px solid var(--rule); padding: 0 10px; min-height: 40px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; }
   @media (max-width: 360px) { .copy-row { flex-direction: column; align-items: stretch; } }
   @media (max-height: 650px) {
     aside { position: static; }
@@ -549,7 +585,9 @@ const structuredData = {
     .news { padding: 22px 14px 52px; }
     header { flex-wrap: wrap; margin-bottom: 16px; }
     .news h1 { flex-basis: 100%; margin-bottom: 5px; }
-    .news #subscribe, .news #compact { padding: 0 8px; font-size: 13px; }
+    .news header a, .news #compact { padding: 0 8px; font-size: 13px; }
+    /* one row of buttons: only "RSS" is shown, a screen reader still says the whole name */
+    #subscribe span span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .byline small::before { display: none; }
     .byline small { width: 100%; }
     article { padding: 14px; gap: 9px; grid-template-columns: 30px minmax(0,1fr); }
