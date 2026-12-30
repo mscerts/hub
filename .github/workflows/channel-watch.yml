@@ -53,7 +53,7 @@ jobs:
       - name: Create issue if the channels have new videos to review
         id: issue
         if: steps.check.outputs.changes_found == 'true'
-        uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6
+        uses: peter-evans/create-issue-from-file@5e825b443e5030d175b69ded68a4ad8c08df6a8d # v6
         with:
           title: "${{ steps.check.outputs.issue_title }}"
           content-filepath: /tmp/channel-watch-report.md
