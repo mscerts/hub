@@ -503,6 +503,8 @@ const { groups = [] } = Astro.props;
       update();
     });
     update();
+    // After "Back" the browser fills in the search and the filters again, once this script has run, and says nothing.
+    window.addEventListener("pageshow", update);
     form.hidden = false;
   }
 </script>

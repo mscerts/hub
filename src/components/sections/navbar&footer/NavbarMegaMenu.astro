@@ -364,7 +364,7 @@ const redditLinks = [
   const HSThemeAppearance = {
     // The reader's choice. It is kept here too: a browser that blocks the storage has it until the next page.
     chosen: "dark",
-    init() {
+    init(saveInStore = true) {
       let theme = this.chosen;
       try {
         theme =
@@ -374,7 +374,8 @@ const redditLinks = [
       } catch {
         // The storage is blocked.
       }
-      this.setAppearance(theme);
+      this.chosen = theme;
+      this.setAppearance(theme, saveInStore);
     },
     _resetStylesOnLoad() {
       const $resetStyles = document.createElement("style");
@@ -469,6 +470,14 @@ const redditLinks = [
         HSThemeAppearance.setAppearance("auto", false);
       }
     });
+
+  // The theme that the reader chooses in another tab, or on the page they come back from.
+  window.addEventListener("storage", (event) => {
+    if (event.key === "hs_theme" && event.newValue) HSThemeAppearance.init(false);
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) HSThemeAppearance.init(false);
+  });
 
   window.addEventListener("load", () => {
     const $clickableThemes = document.querySelectorAll(

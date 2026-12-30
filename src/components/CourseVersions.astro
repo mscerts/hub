@@ -213,6 +213,8 @@ const flipped = effective !== undefined && daysUntil(effective) <= 0;
       tabs.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
     toggle.addEventListener("change", update);
     update();
+    // After "Back" the browser sets the switch again, once this script has run, and says nothing.
+    window.addEventListener("pageshow", update);
     // A note of a task links another task ("It is listed once, under ..."), and the switch hides most of those. Such
     // a link, or an address with the anchor of a hidden task, turns the switch off, so that there is a place to go to.
     const reveal = (hash: string) => {

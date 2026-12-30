@@ -78,9 +78,10 @@ function themePage(storage) {
       contains: (name) => classes.has(name),
     },
   };
+  const listeners = [];
   const window = {
     matchMedia: () => ({ matches: true, addEventListener() {} }),
-    addEventListener() {},
+    addEventListener: (type, listener) => listeners.push([type, listener]),
     dispatchEvent() {},
   };
   const context = {
@@ -100,6 +101,8 @@ function themePage(storage) {
   vm.runInNewContext(code, context);
   return {
     click: () => clicks.forEach((listener) => listener()),
+    fire: (type, event) =>
+      listeners.forEach(([on, listener]) => on === type && listener(event)),
     shown: () => `${html.dataset.theme} | ${attributes["aria-label"]}`,
   };
 }
@@ -125,6 +128,33 @@ test("the theme button goes through the three themes and remembers the choice", 
   }
   assert.equal(stored.get("hs_theme"), "light");
   assert.equal(themePage(storage).shown(), STEPS[1]);
+});
+
+test("a theme chosen in another tab, or before going back, reaches this page and nothing is stored again", () => {
+  const stored = new Map();
+  let writes = 0;
+  const storage = () => ({
+    getItem: (key) => stored.get(key) ?? null,
+    setItem: (key, value) => (writes++, stored.set(key, value)),
+    removeItem: (key) => stored.delete(key),
+  });
+  const page = themePage(storage);
+  const other = themePage(storage);
+  other.click();
+  const before = writes;
+  assert.equal(page.shown(), STEPS[0], "until the browser says so");
+  page.fire("storage", { key: "docs-sidebar:desktop:v1", newValue: "closed" });
+  page.fire("storage", { key: null, newValue: null });
+  page.fire("pageshow", { persisted: false });
+  assert.equal(page.shown(), STEPS[0], "other keys do not count");
+  page.fire("storage", { key: "hs_theme", newValue: "light" });
+  assert.equal(page.shown(), STEPS[1]);
+  assert.equal(writes, before);
+  page.click();
+  assert.equal(page.shown(), STEPS[2], "the button goes on from there");
+  // A page that the browser kept as it was gets no storage event.
+  other.fire("pageshow", { persisted: true });
+  assert.equal(other.shown(), STEPS[2]);
 });
 
 test("the theme button also works in a browser that blocks the storage", () => {
