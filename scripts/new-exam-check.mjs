@@ -116,8 +116,8 @@
  *   - A changed guide that looks damaged (more than half of its skills are gone,
  *     or the page ends right after the skills, see damageOf) is held back: it
  *     keeps its previous record, `held` remembers the hash of the text, and the
- *     run only warns. The next run that reads the same text records and reports
- *     it, with a warning; a repaired page is no news at all.
+ *     run only warns. A run on a later day that reads the same text records and
+ *     reports it, with a warning; a repaired page is no news at all.
  *   - A report says of every changed guide what changed, in its title and its
  *     table (see guideNews): the skills and from when, a correction, an older
  *     guide that is back, or only the notices and exam updates; the ones with
@@ -245,10 +245,10 @@
  *     certifications, products, url, announcements, firstSeen, lastSeen }],
  *     studyGuides: [{ code, name?, headingName?, lastmod, hash, updatedAt,
  *     lastModified?, firstSeen, lastChanged, shows?, unreadSince?, held?,
- *     missing?, lines? }],
+ *     heldOn?, missing?, lines? }],
  *     certRenames: [{ slug, from, to, firstSeen }], guidesUncheckedSince? }
  *   The file is only rewritten when something other than lastSynced / lastSeen
- *   changed, so an unchanged Learn never produces a daily diff. `lastSeen` is
+ *   changed, so an unchanged Learn never produces a commit. `lastSeen` is
  *   refreshed whenever the file is rewritten for another reason: it means
  *   "still listed on that date or later", and a record that stopped being
  *   listed keeps its old date. `name` is empty when Learn does not publish it
@@ -266,7 +266,8 @@
  *   Learn republishes the page, with or without a text change), `lastChanged`
  *   the day the hash last changed (null at baseline), `unreadSince` the first
  *   day the guide could not be read (only while it cannot), `held` the hash of a
- *   text that looked damaged and waits for a second look, `shows` the exam
+ *   text that looked damaged on the day `heldOn` and waits for a second look on
+ *   a later one, `shows` the exam
  *   whose guide the address shows when that is another one, `missing` the
  *   sections not found in the markup ("updates", "skills") and `lines` the
  *   normalized text the hash covers, kept to render the diff.
@@ -416,6 +417,7 @@ import {
   listOpenIssues,
   makeGh,
   readIssueBody,
+  touchedOn,
 } from "./lib/gh.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 import { readExamName } from "../src/utils/exam-name.mjs";
@@ -669,7 +671,7 @@ function writeGuideSummary(cfg, info) {
     }
     for (const entry of applied.held) {
       lines.push(
-        `- The study guide of \`${entry.code}\` looks damaged: ${entry.reason}. Its previous state was kept; the next run that reads the same text records and reports it.`,
+        `- The study guide of \`${entry.code}\` looks damaged: ${entry.reason}. Its previous state was kept; a run on a later day that reads the same text records and reports it.`,
       );
     }
     if (applied.notListed.length > 0) {
@@ -1370,6 +1372,7 @@ function normalizeGuide(guide, today) {
       : {}),
     // Only while a text that looks damaged waits for a second look (damageOf).
     ...(typeof guide.held === "string" ? { held: guide.held } : {}),
+    ...(typeof guide.heldOn === "string" ? { heldOn: guide.heldOn } : {}),
   };
   const missing = Array.isArray(guide.missing)
     ? sortedStrings(guide.missing.map(String))
@@ -2725,8 +2728,8 @@ const bySkillsFirst = (a, b) =>
  *   - a guide that cannot be parsed, or that lost a section it had before, keeps
  *     its record too and is only reported as a warning (see `degraded`);
  *   - so does a changed guide that looks damaged (`damageOf`, reported in
- *     `held`), until a run reads the same text again: then it is a change, and
- *     its entry says since when it was held back and why;
+ *     `held`), until a run on a later day reads the same text again: then it is a
+ *     change, and its entry says since when it was held back and why;
  *   - the same words with other markers of a list in a notice are the same text;
  *   - the first hash of a guide is recorded silently; a date that moved with
  *     identical text is recorded silently; a different hash is a change;
@@ -2752,7 +2755,7 @@ export function applyGuideResults({
       { ...record, unreadSince: record.unreadSince ?? today },
       today,
     );
-  const read = ({ unreadSince, held, ...record }) => record;
+  const read = ({ unreadSince, held, heldOn, ...record }) => record;
   const out = {
     guides: [],
     changes: [],
@@ -2886,12 +2889,15 @@ export function applyGuideResults({
           guide.missing.includes(section),
       );
       const damage = damageOf(before, guide);
-      const seenAgain = before.held === guide.hash;
+      const seenAgain = before.held === guide.hash && before.heldOn !== today;
       if (lost.length > 0 && !accept) {
         guides.set(code, unread(before));
         out.degraded.push({ code, sections: lost });
       } else if (damage && !seenAgain && !accept) {
-        guides.set(code, unread({ ...before, held: guide.hash }));
+        guides.set(
+          code,
+          unread({ ...before, held: guide.hash, heldOn: today }),
+        );
         out.held.push({ code, reason: damage });
       } else {
         guides.set(code, fresh(today));
@@ -2904,7 +2910,12 @@ export function applyGuideResults({
           updatedAt: guide.updatedAt,
           missing: guide.missing,
           ...(damage && seenAgain
-            ? { damage: { reason: damage, since: before.unreadSince } }
+            ? {
+                damage: {
+                  reason: damage,
+                  since: before.heldOn ?? before.unreadSince,
+                },
+              }
             : {}),
           skills:
             !Array.isArray(before.lines) ||
@@ -5623,7 +5634,7 @@ function closedByHand(cfg, gh, items, signature) {
 /**
  * The issue that says the drift check itself could not run (hub files
  * unreadable, an unexpected error, the MAX_DRIFT failsafe): created, then one
- * comment per further failed run, closed after the next healthy run.
+ * comment per further day with a failed run, closed after the next healthy run.
  * `message` is the failure, or null for a healthy run.
  */
 export function syncDriftFailureIssue(cfg, gh, message) {
@@ -5642,11 +5653,14 @@ export function syncDriftFailureIssue(cfg, gh, message) {
   }
   if (failed) {
     if (open.length > 0) {
+      const { number } = open[0];
+      if (touchedOn(gh, number, cfg.today))
+        return issueResult("quiet", { number });
       gh(
-        ["issue", "comment", String(open[0].number), "--body-file", "-"],
+        ["issue", "comment", String(number), "--body-file", "-"],
         `The drift check could not run again on ${cfg.today}:\n\n${message}${runLine(cfg)}`,
       );
-      return issueResult("commented", { number: open[0].number });
+      return issueResult("commented", { number });
     }
     const out = gh(
       [
@@ -5659,7 +5673,7 @@ export function syncDriftFailureIssue(cfg, gh, message) {
         "--body-file",
         "-",
       ],
-      `The hub-vs-Learn drift check of the New Exam Monitor could not run on ${cfg.today}. The running issue "${DRIFT_ISSUE_TITLE}" was not touched, nothing was lost, and the exam and study guide checks ran as usual.\n\n**Why:** ${message}${runLine(cfg)}\n\nThis issue gets one comment per failed run and closes itself after the next healthy run.`,
+      `The hub-vs-Learn drift check of the New Exam Monitor could not run on ${cfg.today}. The running issue "${DRIFT_ISSUE_TITLE}" was not touched, nothing was lost, and the exam and study guide checks ran as usual.\n\n**Why:** ${message}${runLine(cfg)}\n\nThis issue gets at most one comment a day and closes itself after the next healthy run.`,
     );
     return issueResult("created", {
       number: Number(out.match(/\/issues\/(\d+)/)?.[1]) || null,
@@ -5879,6 +5893,9 @@ function reportDrift(cfg, result) {
     }
     if (issue.action === "held") {
       return `${label} not recreated: a maintainer closed it by hand less than ${cfg.driftReminderDays} days ago (#${issue.number}) and no row is new since.`;
+    }
+    if (issue.action === "quiet") {
+      return `${label} (#${issue.number}) has a comment of today already.`;
     }
     if (issue.action === "none") return null;
     return `${label} ${issue.action}${issue.number ? ` (#${issue.number})` : ""}.`;

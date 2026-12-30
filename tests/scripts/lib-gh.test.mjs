@@ -17,6 +17,7 @@ import {
   listOpenIssues,
   makeGh,
   readIssueBody,
+  touchedOn,
 } from "../../scripts/lib/gh.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
@@ -473,6 +474,25 @@ test("readIssueBody reads the text of one issue by its number, as it is", () => 
   });
   const silent = ghFor("");
   assert.equal(readIssueBody(silent, 7), "");
+});
+
+test("touchedOn tells whether something happened on an issue on a day", () => {
+  const { gh, calls } = world({
+    issues: [
+      issue(7, RUNNING, { updatedAt: "2026-10-09T23:59:59Z" }),
+      issue(8, RUNNING),
+    ],
+  });
+  assert.equal(touchedOn(gh, 7, "2026-10-09"), true);
+  assert.equal(touchedOn(gh, 7, "2026-10-10"), false);
+  assert.equal(touchedOn(gh, 8, "2026-10-09"), false, "without a time");
+  assert.deepEqual(calls()[0].args, [
+    "issue",
+    "view",
+    "7",
+    "--json",
+    "updatedAt",
+  ]);
 });
 
 test("ensureLabel creates a label that does not exist yet, with its color and description", () => {

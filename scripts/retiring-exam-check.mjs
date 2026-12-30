@@ -145,7 +145,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
 import { appendStepSummary, warnLoud, writeOutput } from "./lib/actions.mjs";
 import { EXAM_AREAS } from "./lib/areas.mjs";
-import { ensureLabel, listOpenIssues, makeGh } from "./lib/gh.mjs";
+import { ensureLabel, listOpenIssues, makeGh, touchedOn } from "./lib/gh.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 import { readExamName } from "../src/utils/exam-name.mjs";
 
@@ -2178,13 +2178,8 @@ export function syncIssue({
   if (active) {
     if (open.length > 0) {
       const number = open[0].number;
-      if (onceOn) {
-        const view = JSON.parse(
-          gh(["issue", "view", String(number), "--json", "updatedAt"]) || "{}",
-        );
-        if (String(view.updatedAt ?? "").startsWith(onceOn))
-          return result("quiet", { number });
-      }
+      if (onceOn && touchedOn(gh, number, onceOn))
+        return result("quiet", { number });
       gh(["issue", "comment", String(number), "--body-file", "-"], commentBody);
       return result("commented", { number });
     }

@@ -91,6 +91,17 @@ export function readIssueBody(gh, number) {
 }
 
 /**
+ * Whether something happened on an issue on this day (YYYY-MM-DD, UTC): a check that runs several times a day
+ * comments on its issue once a day.
+ */
+export function touchedOn(gh, number, day) {
+  const out = gh(["issue", "view", String(number), "--json", "updatedAt"]);
+  return String(
+    parseJson(out, {}, "gh issue view")?.updatedAt ?? "",
+  ).startsWith(day);
+}
+
+/**
  * The open issues with exactly this title (compared trimmed) and label, oldest
  * first, as { number, title }. The listing asks for number and title only: the
  * text of up to `limit` issues can run to megabytes, and only the oldest match is

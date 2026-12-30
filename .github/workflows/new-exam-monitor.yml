@@ -2,10 +2,11 @@ name: New Exam Monitor
 
 on:
   schedule:
-    # Daily 06:45 UTC (the Applied Skills monitor has 06:30 on Mondays). Distinct
-    # start times are only a convenience, GitHub often starts runs hours late: the
-    # push retry below, which every pusher has, is the protection.
-    - cron: "45 6 * * *"
+    # Three times a day, because a new exam is often a beta whose discount codes
+    # run out within days, and because GitHub often starts runs hours late. Distinct
+    # start times are only a convenience: the push retry below, which every pusher
+    # has, is the protection.
+    - cron: "27 1,9,17 * * *"
   workflow_dispatch:
     inputs:
       force_baseline:
@@ -54,7 +55,7 @@ jobs:
       # `gh` (CREATE_ISSUES and the job token): it creates the issue, edits its
       # text and comments when the list changes, and closes it when nothing is
       # left. A drift check that cannot run raises ONE issue "Learn drift: the
-      # check could not run" (a comment per further failed run, closed by the next
+      # check could not run" (at most one comment a day, closed by the next
       # healthy run). A `gh` failure while those issues are kept up to date does
       # NOT fail this step: the exam issue and the tracker commit below must not
       # wait for it. The step sets drift_issue_failed instead and the last step of
@@ -121,7 +122,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node scripts/failure-issue.mjs raise --title "New Exam Monitor: study guide check stopped" --label bug --file /tmp/new-exam-error.md
+          node scripts/failure-issue.mjs raise --title "New Exam Monitor: study guide check stopped" --label bug --file /tmp/new-exam-error.md --repeat-hours 24
 
       - name: Close the study guide issue once the guide check runs again
         if: steps.check.outputs.guide_check_failed == 'false'
@@ -150,7 +151,7 @@ jobs:
         run: |
           node scripts/failure-issue.mjs clear --title "New Exam Monitor: study guides not read" --label bug --comment "Every study guide was read again. Closing this issue."
 
-      # One issue for a failing check, a comment for every further failed run,
+      # One issue for a failing check, at most one comment a day,
       # closed by the next healthy run (the same pattern as the monitors that look
       # after their own issues).
       - name: Create issue if the check failed
@@ -158,7 +159,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node scripts/failure-issue.mjs raise --title "New Exam Monitor Failed" --label bug --file /tmp/new-exam-error.md
+          node scripts/failure-issue.mjs raise --title "New Exam Monitor Failed" --label bug --file /tmp/new-exam-error.md --repeat-hours 24
 
       - name: Close the failure issue once the check runs again
         if: steps.check.outputs.extraction_failed == 'false'

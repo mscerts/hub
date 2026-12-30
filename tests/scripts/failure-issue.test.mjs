@@ -729,12 +729,14 @@ const WORKFLOWS = [
           "failure() && steps.check.outputs.extraction_failed == 'true'",
         clearWhen: "steps.check.outputs.extraction_failed == 'false'",
         errorFile: "/tmp/new-exam-error.md",
+        repeat: "--repeat-hours 24",
       },
       {
         title: "New Exam Monitor: study guide check stopped",
         raiseWhen: "steps.check.outputs.guide_check_failed == 'true'",
         clearWhen: "steps.check.outputs.guide_check_failed == 'false'",
         errorFile: "/tmp/new-exam-error.md",
+        repeat: "--repeat-hours 24",
       },
       {
         title: "New Exam Monitor: study guides not read",
@@ -791,6 +793,7 @@ const WORKFLOWS = [
           "failure() && steps.check.outputs.extraction_failed == 'true'",
         clearWhen: "steps.check.outputs.extraction_failed == 'false'",
         errorFile: "/tmp/learn-content-watch-error.md",
+        repeat: "--repeat-hours 24",
       },
     ],
   },
