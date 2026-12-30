@@ -1,7 +1,7 @@
 // The entries of the voucher and lab index pages (src/utils/content-lists.mjs) and what keeps the Markdown copies open
 // to assistants but out of search results. Offline.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import test from "node:test";
 import { labEntries, voucherEntries } from "../../src/utils/content-lists.mjs";
@@ -109,4 +109,28 @@ test("robots.txt lets assistants read the Markdown copies, and a header keeps th
   assert.doesNotMatch(robots, /Disallow/);
   const headers = readFileSync(join(root, "public/_headers"), "utf8");
   assert.match(headers, /^\/\*\.md\n {2}X-Robots-Tag: noindex$/m);
+});
+
+test("search engines are told to skip the copies of the site on the hosting service's own addresses", () => {
+  const headers = readFileSync(join(root, "public/_headers"), "utf8");
+  for (const host of [":project.pages.dev", ":version.:project.pages.dev"])
+    assert.ok(
+      headers.includes(`\nhttps://${host}/*\n  X-Robots-Tag: noindex\n`),
+      host,
+    );
+  assert.doesNotMatch(headers, /^\/\*\n(?: {2}.*\n)*? {2}X-Robots-Tag/m);
+});
+
+test("the description of a paused or ended offer does not promise it", () => {
+  const folder = join(root, "src/content/docs/vouchers");
+  const paused = readdirSync(folder)
+    .map((file) => [file, readFileSync(join(folder, file), "utf8")])
+    .filter(([, text]) => !/^voucherCategory:/m.test(text));
+  assert.ok(paused.length > 0);
+  for (const [file, text] of paused)
+    assert.match(
+      /^description: (.*)$/m.exec(text)[1],
+      /\b(ended|closed|no longer|can't be|not available|unavailable)\b/i,
+      `${file}: search engines show this description`,
+    );
 });

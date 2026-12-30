@@ -166,12 +166,12 @@ export function cardsFor({ docs, archive, blog }, now = new Date()) {
         );
       }
     } else if (id === "vouchers" || id.startsWith("vouchers/")) {
-      const inactive =
-        id !== "vouchers" &&
-        (!data.voucherCategory ||
-          (data.voucherEnds &&
-            data.voucherEnds.toISOString().slice(0, 10) <
-              now.toISOString().slice(0, 10)));
+      // The last day has passed, but the page still describes the offer.
+      const over =
+        Boolean(data.voucherCategory && data.voucherEnds) &&
+        data.voucherEnds.toISOString().slice(0, 10) <
+          now.toISOString().slice(0, 10);
+      const inactive = id !== "vouchers" && (!data.voucherCategory || over);
       const upcoming = isUpcomingVoucher(data.voucherStarts, now);
       const status = inactive ? "Inactive" : upcoming ? "Upcoming" : "";
       const discount =
@@ -186,7 +186,12 @@ export function cardsFor({ docs, archive, blog }, now = new Date()) {
         id === "vouchers"
           ? [allOffers, allExams]
           : [["Offer details", path], allOffers],
-        { headline: discount, subtitle: data.title, status },
+        {
+          headline: discount,
+          subtitle: data.title,
+          status,
+          ...(over && { over }),
+        },
       );
     } else if (
       id === "labs/labcollection" ||

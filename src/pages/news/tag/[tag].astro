@@ -42,12 +42,14 @@ const blogPosts: CollectionEntry<"blog">[] = allBlogEntries.sort(
 
 const displayTag = tagName(tag);
 const pageTitle: string = `${displayTag} | News | ${SITE.title}`;
+// Not indexed and not in the sitemap: a list of one or two posts that the News page has as well.
 const metaDescription = `Browse all articles tagged with "${displayTag}" on MSFTHub.`;
 ---
 
 <MainLayout
   title={pageTitle}
   customDescription={metaDescription}
+  noindex
   structuredData={{
     "@context": "https://schema.org",
     "@type": "CollectionPage",

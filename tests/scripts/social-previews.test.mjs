@@ -94,6 +94,12 @@ test("unlisted and expired offers never advertise discounts", () => {
       "/certs/vouchers/test/",
     );
   assert.equal(offer({}).status, "Inactive");
+  assert.equal(offer({}).over, undefined);
+  // The page still describes the offer, so its description is replaced (Meta.astro).
+  assert.equal(
+    offer({ voucherCategory: "50%", voucherEnds: new Date("2026-12-20") }).over,
+    true,
+  );
   assert.equal(
     offer({ voucherCategory: "50%", voucherEnds: new Date("2026-12-20") })
       .headline,

@@ -9,6 +9,7 @@ import remarkCallouts from "./src/utils/markdown/remark-callouts.mjs";
 import rehypeContentPictures from "./src/utils/markdown/rehype-content-pictures.mjs";
 import rehypeWrapTables from "./src/utils/markdown/rehype-wrap-tables.mjs";
 import deploymentRedirects from "./src/utils/deployment-redirects.mjs";
+import { pageDates } from "./src/utils/sitemap-dates.mjs";
 
 const legacyDocsPrefixes = [
   "aibusiness",
@@ -41,6 +42,9 @@ const keepPrelineParts = {
     return { code, map: null, moduleSideEffects: true };
   },
 };
+
+/** When a page last changed, read from the commits once, when the sitemap is written. */
+let lastChange;
 
 export default defineConfig({
   site: "https://msfthub.com",
@@ -252,9 +256,14 @@ export default defineConfig({
             pathname !== "/certs/archive/"
           ) &&
           !pathname.startsWith("/certs/changelog/") &&
+          !pathname.startsWith("/news/tag/") &&
           !pathname.endsWith(".md") &&
           !isLegacyDoc
         );
+      },
+      serialize: (item) => {
+        lastChange ??= pageDates();
+        return { ...item, lastmod: lastChange(item.url) };
       },
     }),
   ],
