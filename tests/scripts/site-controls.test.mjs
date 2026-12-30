@@ -45,4 +45,9 @@ test("filters and switches that the browser sets again after Back are applied", 
       /window\.addEventListener\("pageshow", update\)/,
       file,
     );
+  // The Certification Poster, whose simple view has no filters: they are cleared there instead.
+  assert.match(
+    source("../assets/scripts/certification-poster.ts"),
+    /window\.addEventListener\("pageshow", \(event\) => \{[^}]*applyFilters\(\);/,
+  );
 });

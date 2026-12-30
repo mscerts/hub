@@ -226,8 +226,17 @@ function setUpPoster(root: HTMLElement) {
   const showMyPath =
     draftPanel.querySelector<HTMLInputElement>('[name="my-path"]')!;
   const PATH_STORE = "msfthub.certPoster.path";
-  showNext.checked = storedText(NEXT_STORE) !== "off";
-  showMyPath.checked = storedText(PATH_STORE) !== "off";
+  // As they were left. They stay as they are when nothing is kept, which is also so while storage is blocked.
+  const setSwitches = () => {
+    for (const [box, key] of [
+      [showNext, NEXT_STORE],
+      [showMyPath, PATH_STORE],
+    ] as const) {
+      const kept = storedText(key);
+      if (kept) box.checked = kept !== "off";
+    }
+  };
+  setSwitches();
   // The simple view (the default) shows the poster, the search and the download; advanced mode adds the
   // filters, hiding, next steps, dates and the rest of the planning tools. Kept in the browser.
   const ADVANCED_STORE = "msfthub.certPoster.advanced";
@@ -1240,18 +1249,19 @@ function setUpPoster(root: HTMLElement) {
     ))
       element.hidden = !advanced;
   };
+  // Nothing is filtered by a control the simple view does not show.
+  const clearFilters = () => {
+    role.value = "";
+    retired.checked = false;
+    retiring.checked = false;
+    planOnly.checked = false;
+  };
   const setAdvanced = (on: boolean) => {
     advanced = on;
     storeText(ADVANCED_STORE, on ? "on" : null);
     showAdvanced();
     asked.clear();
-    if (!on) {
-      // Nothing stays filtered by a control the simple view does not show.
-      role.value = "";
-      retired.checked = false;
-      retiring.checked = false;
-      planOnly.checked = false;
-    }
+    if (!on) clearFilters();
     restoreExplanations();
     setEditing(editing);
     fit();
@@ -1547,7 +1557,17 @@ function setUpPoster(root: HTMLElement) {
     else retiring.checked = true;
     filter();
   };
+  // What the filters and switches say, and what they said when the poster was drawn last.
+  const fieldsNow = () =>
+    [
+      role.value,
+      ...[retired, retiring, planOnly, showNext, showMyPath].map(
+        (box) => box.checked,
+      ),
+    ].join("|");
+  let fieldsDrawn = "";
   const filter = () => {
+    fieldsDrawn = fieldsNow();
     const words = searchWords(search.value);
     const matches = (element: HTMLElement) =>
       words.every((word) => (element.dataset.search ?? "").includes(word)) &&
@@ -3569,23 +3589,35 @@ a { color: inherit; }
   window.addEventListener("storage", (event) => {
     if (event.key === STORE || event.key === null) takeOver();
   });
-  window.addEventListener("pageshow", (event) => {
-    if (event.persisted) takeOver();
-  });
 
   // A link to a certification (#azure-administrator) opens it.
-  const openHash = () => {
-    let slug = location.hash.slice(1);
+  const hashSlug = () => {
     try {
-      slug = decodeURIComponent(slug);
+      return decodeURIComponent(location.hash.slice(1));
     } catch {
-      return; // Not a well-formed address: it names nothing here.
+      return ""; // Not a well-formed address: it names nothing here.
     }
-    openBySlug(slug);
   };
+  const openHash = () => openBySlug(hashSlug());
   window.addEventListener("hashchange", openHash);
-  filter();
+  // The filters as the visitor left them: after "Back" the browser fills the fields in again.
+  const applyFilters = () => {
+    if (!advanced) clearFilters();
+    filter();
+  };
+  applyFilters();
   openHash();
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) return takeOver();
+    // Chrome fills them in once this script has run, and says nothing. The switches keep the last choice, which
+    // may have been made in another tab.
+    setSwitches();
+    if (fieldsNow() === fieldsDrawn) return;
+    applyFilters();
+    // The certification that the address opened stays on the poster.
+    const linked = tileBySlug.get(hashSlug());
+    if (linked) reveal(linked);
+  });
   // On a small screen a link with a plan opens on that plan: it would otherwise sit folded under the
   // page's introduction. (A wide screen opens on the poster in full screen.)
   if (arrivedWithPlan && !wide.matches && !location.hash) {
