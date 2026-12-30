@@ -4,7 +4,7 @@ _Runbook of `scripts/course-next.mjs`, `scripts/lib/course-next.mjs`, `scripts/l
 
 When Microsoft announces other skills for an exam, the guide's page carries the new version while the old one is still what the exam measures. A course page that follows one version is then wrong for someone: for people who sit the exam before the day, or after it. The goal is a course page with two tabs while a change is upcoming: the course for the skills measured today, and the course for the skills measured from the announced day.
 
-**It is all built** (seven slices of the plan on the board): the data and the tooling that produce the second course, the page with two tabs and its switch on the day, what serves the version in force (the Markdown copy, Ask AI and search), the Course Guide Watch's part, the promote script and the exam page banner's link. No exam has an upcoming course yet: none of the 43 courses was behind its guide on 2026-11-16, so the tools have run on replays of real history and on test fixtures, not on a real change. "Known limits" at the end lists what to watch for the first time.
+**It is all built and in use:** the data and the tooling that produce the second course, the page with two tabs and its switch on the day, what serves the version in force (the Markdown copy, Ask AI and search), the Course Guide Watch's part, the promote script and the exam page banner's link. The first upcoming courses took over on 2026-12-18 (AB-210, AB-250, AB-410 and AB-620); `ls src/data_files/courses/*.next.json` shows the ones that wait for their day.
 
 ## The files
 
@@ -146,14 +146,11 @@ The watch ([monitors/course-guide-watch.md](monitors/course-guide-watch.md)) rea
 
 ## Known limits
 
-Things to watch the first time a real change comes:
-
-- **The browser-side switch** (a page built before the effective day, opened on or after it) uses the same `daysUntil` as the exam page's banner and was tried only in its build-time form; the first real change is its first real test.
+- **The browser-side switch of the tabs** (a page built before the effective day, opened on or after it) uses the same `daysUntil` as the banner and was tried only in its build-time form. A change that only rewords skills has no tabs, so there is nothing to switch.
 - **The Markdown copy is static**: after the effective day it changes at the next build, not at midnight.
 - **Ask AI** points at the Markdown copy on every course page, not only on pages with two versions (the page actions cannot tell which have versions).
 - **Decisions are moved at promotion**, not before; a full rebuild of the course in force during the window still uses the old keys, which is right.
 - **`course-status.mjs`** still compares a course with the live guide page; the Course Guide Watch is the check that knows about versions.
-- **Replays, not a real change**: the page, the marks and the commands were checked on DP-700's real history replayed as an upcoming change (one direction of it) and on fixtures.
 
 ## Tests
 
