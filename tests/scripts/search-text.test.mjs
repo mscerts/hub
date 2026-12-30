@@ -13,8 +13,9 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
-import { keepTextsApart } from "../../scripts/lib/search-text.mjs";
+import { readableForSearch } from "../../scripts/lib/search-text.mjs";
 import { buildSearchIndex } from "../../scripts/search-index.mjs";
+import { renderTabPanels } from "../../src/utils/render-tabs.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -28,7 +29,7 @@ const TABLE =
 
 test("two texts that stand apart on the page get a space", () => {
   const apart = (body) => {
-    const html = keepTextsApart(page(body));
+    const html = readableForSearch(page(body));
     const start = html.indexOf("</h1>") + "</h1>".length;
     return html.slice(start, html.indexOf("</main>"));
   };
@@ -55,10 +56,91 @@ test("two texts that stand apart on the page get a space", () => {
     assert.equal(apart(body), body);
 });
 
+test("the new words of a changed heading are its name, and a removed one says so", () => {
+  const heading = (inner, attrs = ' id="cmp-x"') => {
+    const html = readableForSearch(page(` <h4${attrs}>${inner}</h4>`));
+    return html.slice(html.indexOf("<h4"), html.indexOf("</main>"));
+  };
+  assert.equal(
+    heading(
+      'Implement <del class="a">old things</del> <ins class="b">new things</ins> (<del>10–15%</del> <ins>15–20%</ins>)',
+    ),
+    '<h4 id="cmp-x">Implement <del class="a">old things </del><span>new things</span> (<del>10–15% </del><span>15–20%</span>)</h4>',
+  );
+  assert.equal(
+    heading("<ins>Whole new area (5–10%)</ins>"),
+    '<h4 id="cmp-x"><span>Whole new area (5–10%)</span></h4>',
+  );
+  assert.equal(
+    heading("Manage <del>all</del> products"),
+    '<h4 id="cmp-x">Manage <del>all</del> products</h4>',
+  );
+  assert.equal(
+    heading("<del>Old area</del> <em><del>(5–10%)</del></em>"),
+    '<h4 id="cmp-x"><span>Removed: Old area</span> <em><span>(5–10%)</span></em></h4>',
+  );
+  assert.equal(
+    heading("<b>One <del>a</del> <ins>b</ins></b>"),
+    '<h4 id="cmp-x"><b>One <del>a </del><span>b</span></b></h4>',
+  );
+  // the marks of a changed skill on a course page are no part of its name
+  assert.equal(
+    heading(
+      '<ins class="course-ins">Configure Teams</ins> <span class="course-mark course-mark--added">Reworded</span><span class="course-was">Was: Set up Teams</span>',
+    ),
+    '<h4 id="cmp-x"><span>Configure Teams</span> <del>Reworded</del><del> Was: Set up Teams</del></h4>',
+  );
+  // a heading without an id is no section, so it needs no name
+  for (const inner of ["<del>Old</del> <ins>New</ins>", "<del>Old</del>"])
+    assert.equal(heading(inner, ""), `<h4>${inner}</h4>`);
+});
+
+test("a tab with headings of its own is a section, one that only holds cards is not", async () => {
+  // the tabs as the site writes them (src/utils/render-tabs.mjs)
+  const tabs = (...panels) =>
+    ` <div data-docs-tabs-content-wrapper>${
+      renderTabPanels(
+        panels
+          .map(
+            ([label, inner]) =>
+              `<div data-docs-tabs-content data-docs-tab-label="${label}">${inner}</div>`,
+          )
+          .join(""),
+        "docs-tabs-1",
+        "/certs/changelog/ai-103/",
+      ).html
+    }</div>`;
+  const sections = (body) =>
+    [
+      ...readableForSearch(page(body)).matchAll(
+        /<h3 hidden="" data-docs-tab-fallback="" id="([^"]+)">([^<]+)/g,
+      ),
+    ].map(([, id, name]) => [id, name.trim()]);
+  assert.deepEqual(
+    sections(
+      tabs(
+        ["Changes", " x"],
+        ["Compared to AI-102", '<h4 id="a">Area</h4>'],
+        ["Current", "<h4>Area</h4>"],
+        ["History", " y"],
+      ),
+    ),
+    [
+      ["docs-tabs-1-panel-1", "Compared to AI-102"],
+      ["docs-tabs-1-panel-2", "Current"],
+      ["docs-tabs-1-panel-3", "History"],
+    ],
+  );
+  const cards = tabs(["Learning", CARDS], ["Documentation", CARDS]);
+  assert.deepEqual(sections(cards), []);
+  // the label of tabs inside a tab is no heading of its own
+  assert.deepEqual(sections(tabs(["One", cards], ["Two", " x"])), []);
+});
+
 test("nothing outside the part that the search reads is changed", () => {
   const html = "<main><b>One</b><b>Two</b></main>";
-  assert.equal(keepTextsApart(html), html);
-  const parts = keepTextsApart(
+  assert.equal(readableForSearch(html), html);
+  const parts = readableForSearch(
     page(
       " <span data-pagefind-ignore><b>One</b><b>Two</b></span><svg><text>A</text><text>B</text></svg>",
     ),
@@ -79,11 +161,17 @@ test("the index has the searched pages, their addresses and every word on its ow
   };
   write("certs/azure/az-104", page(`<div>${CARDS}</div>${TABLE}`));
   write(
+    "certs/changelog/ai-103",
+    page(
+      '<h4 id="a">Implement <del>language</del> <ins>text</ins> solutions (<del>5%</del> <ins>10%</ins>)</h4><p>x</p><h4 id="b"><ins>New area</ins></h4><p>y</p><h4 id="c"><del>Old area</del></h4><p>z</p>',
+    ),
+  );
+  write(
     "certs/azure/az-305",
     page('<p data-pagefind-meta="exam:AZ-305">Text</p>'),
   );
   write("about", "<html><body>Not searched</body></html>");
-  assert.equal(await buildSearchIndex(dist), 2);
+  assert.equal(await buildSearchIndex(dist), 3);
   const folder = join(dist, "pagefind", "fragment");
   const found = new Map(
     readdirSync(folder).map((file) => {
@@ -94,7 +182,11 @@ test("the index has the searched pages, their addresses and every word on its ow
   );
   assert.deepEqual(
     [...found.keys()].sort(),
-    ["/certs/azure/az-104/", "/certs/azure/az-305/"],
+    [
+      "/certs/azure/az-104/",
+      "/certs/azure/az-305/",
+      "/certs/changelog/ai-103/",
+    ],
     "a page without data-pagefind-body is not searched",
   );
   assert.equal(
@@ -102,6 +194,20 @@ test("the index has the searched pages, their addresses and every word on its ow
     "Head. Azure Solutions Validate your skills. Exam Labs. What result Added. 10.",
   );
   assert.equal(found.get("/certs/azure/az-305/").meta.exam, "AZ-305");
+  const changes = found.get("/certs/changelog/ai-103/");
+  assert.deepEqual(
+    changes.anchors.map(({ id, text }) => [id, text]),
+    [
+      ["a", "Implement text solutions (10%)"],
+      ["b", "New area"],
+      ["c", "Removed: Old area"],
+    ],
+  );
+  assert.match(
+    changes.content,
+    /Implement language text solutions \(5% 10%\)/,
+    "the old words are still found",
+  );
   assert.ok(
     readFileSync(join(dist, "pagefind", "pagefind.js"), "utf8").length > 0,
   );

@@ -76,6 +76,8 @@ import {
   syncDriftIssue,
   trackerContent,
   guideDateNote,
+  guideExam,
+  guideNews,
   guideStepNote,
 } from "../../scripts/new-exam-check.mjs";
 import { AREA_BY_PREFIX as SHARED_AREA_BY_PREFIX } from "../../scripts/lib/areas.mjs";
@@ -2249,6 +2251,161 @@ test("guide results: a change says whether it is one of the skills or only of th
   );
 });
 
+/** A guide with this many skills, as its lines are stored. */
+const skillLines = (count) => [
+  "## Skills measured",
+  "### Group A",
+  ...Array.from({ length: count }, (_, i) => `- Do A${i + 1}`),
+];
+
+test("a study guide page that ends after its skills was cut off", () => {
+  const page = fixture("study-guide-az-104.html");
+  assert.equal(parseStudyGuide(page, "AZ-104").cut, false);
+  // Learn's guides go on with their study resources, or only with their change log (MB-310).
+  const log = page.replace('id="study-resources"', 'id="other"');
+  assert.equal(parseStudyGuide(log, "AZ-104").cut, false);
+  const half = page.slice(0, page.indexOf("Implement and manage storage"));
+  const cut = parseStudyGuide(half, "AZ-104");
+  assert.equal(cut.reason, "");
+  assert.deepEqual(cut.missing, []);
+  assert.equal(cut.cut, true);
+  // A guide without skills is not cut off: its missing section says it all.
+  const none = fixture("study-guide-no-skills.html");
+  const code = none.match(/Study guide for Exam (\w+-\d+)/)[1];
+  assert.equal(parseStudyGuide(none, code).cut, false);
+});
+
+test("guide results: a guide that looks damaged is held back until a later run reads the same text", () => {
+  const code = "AZ-901";
+  const day = (previous, today, result, accept = false) =>
+    applyGuideResults({
+      sitemap: new Map([[code, "2026-09-09"]]),
+      previousGuides: new Map([[code, previous]]),
+      selected: new Set([code]),
+      results: new Map([[code, result]]),
+      accept,
+      today,
+    });
+  const before = guideRecord(code, {
+    lines: skillLines(10),
+    hash: hashLines(skillLines(10)),
+  });
+  // Half of the skills can go in one edit, more cannot.
+  const edited = day(before, "2026-10-09", guideOk(skillLines(5)));
+  assert.deepEqual([edited.held, edited.changes.length], [[], 1]);
+  assert.equal("damage" in edited.changes[0], false);
+
+  const damaged = guideOk(skillLines(4));
+  const first = day(before, "2026-10-09", damaged);
+  assert.deepEqual(first.held, [
+    { code, reason: "it lists 4 skills instead of 10" },
+  ]);
+  assert.deepEqual([first.changes, first.degraded], [[], []]);
+  assert.deepEqual(first.guides, [
+    {
+      ...before,
+      unreadSince: "2026-10-09",
+      held: hashLines(skillLines(4)),
+    },
+  ]);
+  const [waiting] = first.guides;
+
+  // The same text again: a change like any other, which says what was odd about it.
+  const again = day(waiting, "2026-10-10", damaged);
+  assert.deepEqual(again.held, []);
+  assert.deepEqual(again.changes[0].damage, {
+    reason: "it lists 4 skills instead of 10",
+    since: "2026-10-09",
+  });
+  assert.equal(again.guides[0].hash, hashLines(skillLines(4)));
+  assert.equal(again.guides[0].lastChanged, "2026-10-10");
+  // Repaired, or read as unchanged: there never was any news.
+  for (const good of [guideOk(skillLines(10)), { status: "notModified" }]) {
+    const repaired = day(waiting, "2026-10-10", good);
+    assert.deepEqual([repaired.held, repaired.changes], [[], []]);
+    assert.equal(repaired.guides[0].hash, before.hash);
+    for (const result of [again, repaired])
+      for (const field of ["held", "unreadSince"])
+        assert.equal(field in result.guides[0], false, field);
+  }
+  // Damaged in another way: it waits on, since the first day. A page that ends early is damaged
+  // whatever the number of its skills.
+  const other = day(
+    waiting,
+    "2026-10-10",
+    guideOk(skillLines(1), { cut: true }),
+  );
+  assert.deepEqual(other.held, [
+    {
+      code,
+      reason:
+        "it lists 1 skill instead of 10, and it ends right after the skills, without study resources or a change log",
+    },
+  ]);
+  assert.equal(other.guides[0].unreadSince, "2026-10-09");
+  assert.equal(other.guides[0].held, hashLines(skillLines(1)));
+  assert.equal(
+    day(before, "2026-10-09", guideOk(skillLines(9), { cut: true })).held
+      .length,
+    1,
+  );
+  // Neither is any news without a change of the text, and a forced baseline accepts it at once.
+  assert.deepEqual(
+    day(before, "2026-10-09", guideOk(skillLines(10), { cut: true })).held,
+    [],
+  );
+  const forced = day(before, "2026-10-09", damaged, true);
+  assert.deepEqual([forced.held, forced.changes.length], [[], 1]);
+});
+
+test("guide results: a notice whose list lost its markers is the same notice", () => {
+  const guide = (notice, skill = "- Do B") => [
+    "## Notices",
+    notice,
+    "## Skills measured",
+    "- Do A",
+    skill,
+  ];
+  const applied = (before, after) =>
+    applyGuideResults({
+      sitemap: new Map([["AZ-901", "2026-09-09"]]),
+      previousGuides: new Map([
+        [
+          "AZ-901",
+          guideRecord("AZ-901", { lines: before, hash: hashLines(before) }),
+        ],
+      ]),
+      selected: new Set(["AZ-901"]),
+      results: new Map([["AZ-901", guideOk(after)]]),
+      accept: false,
+      today: "2026-10-09",
+    });
+  // November 6, 2026: 13 guides at once.
+  const [before, after] = [
+    guide("- A new assessment."),
+    guide("A new assessment."),
+  ];
+  const same = applied(before, after);
+  assert.deepEqual(same.changes, []);
+  assert.deepEqual(same.republished, [
+    {
+      code: "AZ-901",
+      from: "u0",
+      to: "u1",
+      modifiedFrom: "",
+      modifiedTo: "",
+    },
+  ]);
+  assert.deepEqual(same.guides[0].lines, after);
+  assert.equal(same.guides[0].lastChanged, null);
+  // Other words are a change, and so is a skill that is one no longer.
+  assert.equal(applied(before, guide("An assessment.")).changes.length, 1);
+  assert.equal(
+    applied(before, guide("- A new assessment.", "Do B")).changes.length,
+    1,
+  );
+});
+
 test("guide results: a guide that cannot be read says since when, until it is read again or its exam leaves the hub", () => {
   const code = "AZ-901";
   const day = (
@@ -2597,6 +2754,123 @@ test("a tracker written before the study guide check loads, and compares equal t
     "missing",
     "lines",
   ]);
+});
+
+test("the news about a changed guide says what changed and from when", () => {
+  const today = "2026-12-30";
+  const version = (n, asOf, firstSeen, lines, extra = {}) => ({
+    n,
+    asOf,
+    firstSeen,
+    lines,
+    ...extra,
+  });
+  const old = version(1, "2026-04-20", "2026-10-15", ["- Do A"]);
+  const news = (...versions) =>
+    guideNews({ skills: true }, { versions: [old, ...versions] }, today);
+  const next = (asOf) => version(2, asOf, today, ["- Do B"]);
+  assert.equal(news(next("2027-01-11")), "skills change on January 11, 2027");
+  assert.equal(news(next("2026-12-30")), "skills changed on December 30, 2026");
+  assert.equal(news(next("2026-12-18")), "skills changed on December 18, 2026");
+  // GitHub's guides name only the month: from its first day on the change is not ahead any more.
+  assert.equal(news(next("2027-01")), "skills change in January 2027");
+  assert.equal(news(next("2026-12")), "skills changed in December 2026");
+  // A guide without dates; one that had a date before is an older guide.
+  assert.equal(
+    guideNews(
+      { skills: true },
+      { versions: [{ ...old, asOf: null }, next(null)] },
+      today,
+    ),
+    "skills changed",
+  );
+  assert.equal(news(next(null)), "older guide is back");
+  // Other skills under the date of before.
+  const corrections = [{ day: today, before: ["- Do B"] }];
+  assert.equal(
+    news(version(2, "2027-01-11", "2026-12-12", ["- Do B2"], { corrections })),
+    "skills corrected",
+  );
+  // Microsoft's page shows the older guide again, then the newer one.
+  const newer = version(2, "2026-12-01", "2026-12-20", ["- Do B"]);
+  const back = (n, day) => version(n, "2026-04-20", day, ["- Do A"]);
+  assert.equal(news(newer, back(3, today)), "older guide is back");
+  assert.equal(
+    news(
+      newer,
+      back(3, "2026-12-24"),
+      version(4, "2026-12-01", today, ["- Do B"]),
+    ),
+    "newer guide is back",
+  );
+  // Nothing recorded today, or nothing at all.
+  assert.equal(news(newer), "skills changed");
+  assert.equal(
+    guideNews({ skills: true }, { versions: [] }, today),
+    "skills changed",
+  );
+  assert.equal(
+    guideNews(
+      { skills: false },
+      { versions: [old, next("2027-01-11")] },
+      today,
+    ),
+    "notices only",
+  );
+});
+
+test("issue titles say what changed in the study guides", () => {
+  const guide = (code, news) => ({ code, news });
+  const title = (guides, exams = []) =>
+    buildIssueTitle({ exams, certs: [], guides });
+  const january = (day) => `skills change on January ${day}, 2027`;
+  assert.equal(
+    title([
+      guide("AB-100", january(11)),
+      guide("AZ-120", january(12)),
+      guide("AB-730", january(11)),
+      guide("AI-300", "notices only"),
+      guide("GH-500", "notices only"),
+    ]),
+    "Microsoft Learn study guide updated: AB-100, AB-730 (skills change on January 11, 2027), " +
+      "AZ-120 (skills change on January 12, 2027), AI-300, GH-500 (notices only)",
+  );
+  // Too many dates for one line: every guide is still named, and the skills are told apart from the notices.
+  assert.equal(
+    title([
+      guide("AB-100", january(11)),
+      guide("AZ-120", january(12)),
+      guide("DP-750", january(14)),
+      guide("DP-900", january(15)),
+      guide("SC-200", january(19)),
+      guide("AI-300", "notices only"),
+    ]),
+    "Microsoft Learn study guide updated: AB-100, AZ-120, DP-750, DP-900, SC-200 (skills changed), AI-300 (notices only)",
+  );
+  const address = { code: "AB-200", shows: "AI-200" };
+  assert.equal(
+    buildIssueTitle({
+      exams: [{ code: "AB-651", beta: false }],
+      certs: [],
+      guides: [guide("AI-300", "notices only")],
+      addresses: [address],
+    }),
+    "New Microsoft Learn exam: AB-651; study guide updated: AI-300 (notices only); " +
+      "study guide address: AB-200 shows the guide of AI-200",
+  );
+  const exams = Array.from({ length: 12 }, (_, i) => ({
+    code: `AB-9${10 + i}`,
+    beta: true,
+  }));
+  const long = title(
+    [guide("AZ-120", january(12)), guide("AI-300", "notices only")],
+    exams,
+  );
+  assert.ok(long.length <= 200, long);
+  assert.match(
+    long,
+    /; study guide updated: AZ-120 \(skills changed\), AI-300 \(notices only\)$/,
+  );
 });
 
 test("issue titles name the updated study guides and keep them when the list is long", () => {
@@ -5349,7 +5623,7 @@ test("a change published without a new sitemap date is found: the conditional re
     assert.equal(result.outputs.study_guides_changed, "1");
     assert.equal(
       result.outputs.issue_title,
-      "Microsoft Learn study guide updated: AZ-902",
+      "Microsoft Learn study guide updated: AZ-902 (skills change on October 27, 2026)",
     );
     // Only that guide came in full; the others answered 304.
     assert.deepEqual(guideCodesRequested(world), ["AZ-902"]);
@@ -5517,14 +5791,15 @@ test("changed guide text is reported once, with the diff, the hub page, both dat
       drift_issue_failed: "false",
       drift_items: "0",
       study_guides_changed: "1",
-      issue_title: "Microsoft Learn study guide updated: AZ-901",
+      issue_title:
+        "Microsoft Learn study guide updated: AZ-901 (skills change on October 14, 2026)",
     });
     const report = await readFile(box.report, "utf8");
     assert.match(report, /^## Study guides updated on Microsoft Learn\n/);
     assert.match(report, /### Study guides updated \(1\)/);
     assert.match(
       report,
-      /\| AZ-901 Covered AZ-901 \| \[Study guide\]\(https:\/\/learn\.microsoft\.com\/credentials\/certifications\/resources\/study-guides\/az-901\?WT\.mc_id=studentamb_165290\) \| `src\/content\/docs\/azure\/AZ-901\.mdx` \| Skills measured \| \+2 \/ -2 \| 2026-09-01 → 2026-09-15 \| 2026-09-01T10:00:00Z → 2026-09-15T08:00:00Z \|/,
+      /\| AZ-901 Covered AZ-901 \| \[Study guide\]\(https:\/\/learn\.microsoft\.com\/credentials\/certifications\/resources\/study-guides\/az-901\?WT\.mc_id=studentamb_165290\) \| `src\/content\/docs\/azure\/AZ-901\.mdx` \| Skills change on October 14, 2026 \| \+2 \/ -2 \| 2026-09-01 → 2026-09-15 \| 2026-09-01T10:00:00Z → 2026-09-15T08:00:00Z \|/,
     );
     assert.match(report, /^- ## Skills measured as of September 1, 2026$/m);
     assert.match(report, /^\+ ## Skills measured as of October 14, 2026$/m);
@@ -5586,7 +5861,7 @@ test("a retirement notice added to a covered guide is reported as guide text, an
     assert.equal(result.outputs.study_guides_changed, "1");
     assert.equal(
       result.outputs.issue_title,
-      "Microsoft Learn study guide updated: AZ-903",
+      "Microsoft Learn study guide updated: AZ-903 (notices only)",
     );
     const report = await readFile(box.report, "utf8");
     assert.match(
@@ -5619,7 +5894,7 @@ test("a retirement notice added to a covered guide is reported as guide text, an
     assert.equal(removed.code, 0, removed.stderr);
     assert.equal(
       removed.outputs.issue_title,
-      "Microsoft Learn study guide updated: AZ-903",
+      "Microsoft Learn study guide updated: AZ-903 (notices only)",
     );
     assert.match(
       await readFile(box.report, "utf8"),
@@ -5650,7 +5925,7 @@ test("one issue names a new exam, its certification and an updated guide, with t
     assert.equal(result.outputs.study_guides_changed, "1");
     assert.equal(
       result.outputs.issue_title,
-      "New Microsoft Learn exam: AZ-950; 1 new certification; study guide updated: AZ-902",
+      "New Microsoft Learn exam: AZ-950; 1 new certification; study guide updated: AZ-902 (notices only)",
     );
     const report = await readFile(box.report, "utf8");
     assert.match(report, /^## New on Microsoft Learn\n/);
@@ -5857,7 +6132,7 @@ test("a guide that cannot be read keeps its text and is retried; it is never evi
     const retry = await runMonitor(box, learn, { TODAY: "2026-10-13" });
     assert.equal(
       retry.outputs.issue_title,
-      "Microsoft Learn study guide updated: AZ-901",
+      "Microsoft Learn study guide updated: AZ-901 (notices only)",
     );
     assert.match(await readFile(box.report, "utf8"), /^\+ A new sentence\.$/m);
     assert.equal(retry.outputs.guides_unread, "false");
@@ -5866,6 +6141,88 @@ test("a guide that cannot be read keeps its text and is retried; it is never evi
       guideOf(await readTracker(box), "AZ-901").unreadSince,
       undefined,
     );
+  } finally {
+    await learn.close();
+  }
+});
+
+test("a study guide page that looks damaged waits a day: a repaired page is no news, one that stays so is reported with a warning", async () => {
+  const { world, learn, box } = await guideBaselined();
+  const history = async (code) =>
+    JSON.parse(
+      await readFile(join(box.dir, "study-guide-history", `${code}.json`)),
+    ).versions;
+  const summary = join(box.dir, "summary.md");
+  try {
+    const before = await readTracker(box);
+    const versions = await history("AZ-901");
+    // Learn serves two guides with one of their five skills.
+    const whole = world.guides["AZ-901"].groups;
+    const damaged = {
+      modified: "2026-10-10T06:00:00Z",
+      updatedAt: "2026-10-10T06:00:00Z",
+      groups: [{ title: "Group A (20–25%)", bullets: ["Do A1"] }],
+    };
+    for (const code of ["AZ-901", "AZ-902"])
+      Object.assign(world.guides[code], damaged);
+    const first = await runMonitor(box, learn, {
+      TODAY: "2026-10-10",
+      GITHUB_STEP_SUMMARY: summary,
+    });
+    assert.equal(first.code, 0, first.stderr);
+    assert.equal(first.outputs.changes_found, "false");
+    assert.equal(first.outputs.baseline_updated, "true"); // the text it waits for
+    assert.equal(await exists(box.report), false);
+    const reason = "it lists 1 skill instead of 5";
+    assert.match(first.stdout, /, 2 held back\./);
+    for (const code of ["AZ-901", "AZ-902"]) {
+      const { held, ...record } = guideOf(await readTracker(box), code);
+      assert.match(held, /^[0-9a-f]{64}$/);
+      assert.deepEqual(record, {
+        ...guideOf(before, code),
+        unreadSince: "2026-10-10",
+      });
+      assert.ok(
+        first.stderr.includes(
+          `WARNING: the study guide of ${code} looks damaged (${reason}); kept its previous state.`,
+        ),
+        first.stderr,
+      );
+    }
+    assert.deepEqual(await history("AZ-901"), versions);
+    const text = await readFile(summary, "utf8");
+    assert.match(
+      text,
+      /The study guide of `AZ-902` looks damaged: it lists 1 skill instead of 5\. Its previous state was kept/,
+    );
+    assert.doesNotMatch(text, INTERNAL_WORDS);
+
+    // The next day one page is whole again and the other one is not.
+    Object.assign(world.guides["AZ-901"], {
+      modified: "2026-10-10T18:00:00Z",
+      groups: whole,
+    });
+    const second = await runMonitor(box, learn, { TODAY: "2026-10-11" });
+    assert.equal(second.code, 0, second.stderr);
+    assert.equal(
+      second.outputs.issue_title,
+      "Microsoft Learn study guide updated: AZ-902 (skills corrected)",
+    );
+    const report = await readFile(box.report, "utf8");
+    assert.match(
+      report,
+      /^#### AZ-902: Covered AZ-902\n\n\*\*Microsoft's page looks damaged: it lists 1 skill instead of 5\.\*\* The monitor held it back on October 10, 2026, and it still reads the same/m,
+    );
+    assert.doesNotMatch(report, /AZ-901|undefined/);
+    assert.doesNotMatch(report, INTERNAL_WORDS);
+    const after = await readTracker(box);
+    assert.equal(guideOf(after, "AZ-902").lastChanged, "2026-10-11");
+    for (const code of ["AZ-901", "AZ-902"])
+      for (const field of ["held", "unreadSince"])
+        assert.equal(field in guideOf(after, code), false, `${code} ${field}`);
+    assert.equal(guideOf(after, "AZ-901").hash, guideOf(before, "AZ-901").hash);
+    assert.deepEqual(await history("AZ-901"), versions);
+    assert.equal((await history("AZ-902")).at(-1).corrections.length, 1);
   } finally {
     await learn.close();
   }
@@ -6042,7 +6399,7 @@ test("a sitemap problem skips the study guide check loudly and leaves the exam d
     const back = await runMonitor(box, learn);
     assert.equal(
       back.outputs.issue_title,
-      "New Microsoft Learn exam: AZ-950; 1 new certification; study guide updated: AZ-901",
+      "New Microsoft Learn exam: AZ-950; 1 new certification; study guide updated: AZ-901 (notices only)",
     );
   } finally {
     await learn.close();
@@ -6111,6 +6468,171 @@ test("guide_check_failed is true for a tripped failsafe, false for a guide check
   });
 });
 
+test("a study guide address that shows the guide of another exam is no new exam: the issue says so once", async () => {
+  const { world, learn, box } = await guideBaselined();
+  // Learn lists AZ-950, and the page is the study guide of AZ-901.
+  const listed = (lastmod) =>
+    Object.assign((world.guides["AZ-950"] ??= guideSpec()), {
+      name: "Designing New Things",
+      lastmod,
+    });
+  const other = (_request, response) => {
+    response.end(
+      "<title>Study guide for Exam AZ-901: Covered AZ-901 | Microsoft Learn</title>",
+    );
+    return true;
+  };
+  const only = (hook) => (request, response, code) =>
+    code === "az-950" && hook(request, response);
+  const lookUps = () =>
+    world.requests.filter((path) =>
+      /^\/credentials\/certifications\/(resources\/study-guides|exams)\/az-950/.test(
+        path,
+      ),
+    ).length;
+  const day = async (today) => {
+    world.requests.length = 0;
+    const result = await runMonitor(box, learn, { TODAY: today });
+    assert.equal(result.code, 0, result.stderr);
+    const tracker = await readTracker(box);
+    return {
+      title: result.outputs.issue_title,
+      changes: result.outputs.changes_found,
+      exam: tracker.exams.some(({ code }) => code === "AZ-950"),
+      guide: guideOf(tracker, "AZ-950"),
+      lookUps: lookUps(),
+    };
+  };
+  const shows = (lastmod) => ({
+    code: "AZ-950",
+    lastmod,
+    hash: null,
+    updatedAt: "",
+    firstSeen: "2026-10-10",
+    lastChanged: null,
+    shows: "AZ-901",
+  });
+  try {
+    listed("2026-10-09");
+    world.studyGuideHook = only(other);
+    assert.deepEqual(await day("2026-10-10"), {
+      title:
+        "Microsoft Learn study guide address: AZ-950 shows the guide of AZ-901",
+      changes: "true",
+      exam: false,
+      guide: shows("2026-10-09"),
+      lookUps: 2, // the guide, and the exam page that does not exist
+    });
+    const report = await readFile(box.report, "utf8");
+    assert.match(report, /^## A study guide address on Microsoft Learn\n/);
+    assert.match(
+      report,
+      /^- \[AZ-950\]\(https:\/\/learn\.microsoft\.com\/credentials\/certifications\/resources\/study-guides\/az-950\?WT\.mc_id=studentamb_165290\): the page is the study guide of AZ-901 \(Covered AZ-901\)\.$/m,
+    );
+    assert.match(report, /This is no new exam: /);
+    assert.doesNotMatch(report, /Checklist|new-exam\.mjs|undefined/);
+    assert.doesNotMatch(report, INTERNAL_WORDS);
+
+    // Known from now on: not looked at again until Learn's sitemap has another date for it.
+    const quiet = (lastmod, asked) => ({
+      title: "",
+      changes: "false",
+      exam: false,
+      guide: shows(lastmod),
+      lookUps: asked,
+    });
+    assert.deepEqual(await day("2026-10-11"), quiet("2026-10-09", 0));
+    // A page that cannot be read then says nothing: the next run looks again.
+    listed("2026-10-12");
+    world.studyGuideHook = only((_request, response) => {
+      response.statusCode = 404;
+      response.end("not found");
+      return true;
+    });
+    assert.deepEqual(await day("2026-10-12"), quiet("2026-10-09", 1));
+    world.studyGuideHook = only(other);
+    assert.deepEqual(await day("2026-10-13"), quiet("2026-10-12", 2));
+
+    // A forced baseline accepts new exams, and this is none.
+    world.requests.length = 0;
+    const forced = await runMonitor(box, learn, {
+      TODAY: "2026-10-13",
+      FORCE_BASELINE: "1",
+    });
+    assert.equal(forced.code, 0, forced.stderr);
+    assert.equal(lookUps(), 0);
+    assert.deepEqual(await day("2026-10-13"), quiet("2026-10-12", 0));
+
+    // Now the address has its own guide: a new exam like any other.
+    listed("2026-10-14");
+    world.studyGuideHook = undefined;
+    const own = await day("2026-10-14");
+    assert.equal(own.title, "New Microsoft Learn exam: AZ-950");
+    assert.equal(own.exam, true);
+    assert.equal(own.guide.lastmod, "2026-10-14");
+    assert.equal("shows" in own.guide, false);
+  } finally {
+    await learn.close();
+  }
+});
+
+test("an exam page, a certification page or a hub page outweighs a study guide address that shows another exam", async () => {
+  const { world, learn, box } = await guideBaselined();
+  try {
+    for (const code of ["AZ-950", "AZ-951", "AZ-952"])
+      world.guides[code] = guideSpec({ name: `Name of ${code}` });
+    world.studyGuideHook = (_request, response, code) => {
+      if (!/^az-95/.test(code)) return false;
+      response.end(
+        "<title>Study guide for Exam AZ-901: Covered AZ-901 | Microsoft Learn</title>",
+      );
+      return true;
+    };
+    world.examPages["AZ-950"] = { name: "Designing Things", beta: false };
+    world.certs.push(cert("azure-new-thing", [exam("AZ-951", "")]));
+    await writeFile(
+      join(box.docs, "azure", "AZ-952.mdx"),
+      "---\ntitle: AZ-952 Study Materials\n---\n",
+    );
+    const result = await runMonitor(box, learn);
+    assert.equal(result.code, 0, result.stderr);
+    assert.equal(
+      result.outputs.issue_title,
+      "New Microsoft Learn exams: AZ-950, AZ-951; 1 new certification",
+    );
+    assert.doesNotMatch(result.stdout, /so AZ-95\d is no exam/);
+    const { exams } = await readTracker(box);
+    for (const code of ["AZ-950", "AZ-951", "AZ-952"])
+      assert.ok(
+        exams.some((e) => e.code === code),
+        code,
+      );
+  } finally {
+    await learn.close();
+  }
+});
+
+test("the exam of a study guide page is read from its title", () => {
+  const page = (title) => guideExam(`<head><title>${title}</title></head>`);
+  assert.deepEqual(
+    page(
+      "Study guide for Exam AI-200: Developing &amp; more | Microsoft Learn",
+    ),
+    { code: "AI-200", name: "Developing & more" },
+  );
+  assert.deepEqual(page("Study guide for GH-500: GitHub Advanced Security"), {
+    code: "GH-500",
+    name: "GitHub Advanced Security",
+  });
+  for (const title of [
+    "Exam AI-200: Developing things - Certifications | Microsoft Learn",
+    "Just a moment...",
+    "",
+  ])
+    assert.equal(page(title), null, title);
+  assert.equal(guideExam("<p>no title</p>"), null);
+});
+
 test("many covered guides with other skills at once stop the guide check: its issue names them with what changed, the exam check goes on, and FORCE_GUIDE_BASELINE reports and records them", async () => {
   const covered = Array.from(
     { length: 12 },
@@ -6150,7 +6672,7 @@ test("many covered guides with other skills at once stop the guide check: its is
     world.studyGuides["AZ-950"] = "Designing New Things";
     const newExam = "New Microsoft Learn exam: AZ-950; 1 new certification";
     const updated =
-      "study guide updated: AZ-901, AZ-902, AZ-903, AZ-904, AZ-905";
+      "study guide updated: AZ-901, AZ-902, AZ-903, AZ-904 (skills corrected), AZ-905 (notices only)";
     const summary = join(box.dir, "summary.md");
 
     const byPercent = await runMonitor(box, learn, {
@@ -6184,7 +6706,7 @@ test("many covered guides with other skills at once stop the guide check: its is
     const error = await readFile(box.error, "utf8");
     assert.match(
       error,
-      /^4 of the 12 covered study guides looked different in one run \(4 changed skills, 0 no longer parse, 0 lost a section; 33\.3%/,
+      /^4 of the 12 covered study guides looked different in one run \(4 changed skills, 0 no longer parse, 0 lost a section, 0 look damaged; 33\.3%/,
     );
     assert.match(error, /MAX_GUIDE_CHANGES 15 \/ MAX_GUIDE_CHANGE_PCT 25%/);
     assert.match(
@@ -6213,7 +6735,7 @@ test("many covered guides with other skills at once stop the guide check: its is
       [
         ...covered
           .slice(0, 4)
-          .map((code) => [code, "Skills measured", "1", "0"]),
+          .map((code) => [code, "Skills corrected", "1", "0"]),
         ["AZ-905", "Notices or exam updates only", "1", "0"],
       ],
     );
@@ -6356,16 +6878,16 @@ test("a tip that Microsoft adds to many guides at once is news, not a change of 
     assert.equal(result.outputs.study_guides_changed, "12");
     assert.match(
       result.outputs.issue_title,
-      /^Microsoft Learn study guide updated: AZ-904, AZ-909, AZ-901, AZ-902, AZ-903, AZ-905 \+6 more$/,
+      /^Microsoft Learn study guide updated: AZ-904, AZ-909 \(skills corrected\), AZ-901, AZ-902, AZ-903, AZ-905, AZ-906, AZ-907 \+4 more \(notices only\)$/,
     );
     const rows = [
       ...(await readFile(box.report, "utf8")).matchAll(
-        /^\| (AZ-\d+) .*? \| (Skills measured|Notices or exam updates only) \|/gm,
+        /^\| (AZ-\d+) .*? \| (Skills corrected|Notices or exam updates only) \|/gm,
       ),
     ].map(([, code, what]) => [code, what]);
     assert.deepEqual(rows.slice(0, 3), [
-      ["AZ-904", "Skills measured"],
-      ["AZ-909", "Skills measured"],
+      ["AZ-904", "Skills corrected"],
+      ["AZ-909", "Skills corrected"],
       ["AZ-901", "Notices or exam updates only"],
     ]);
     assert.equal(rows.length, 12);
@@ -6393,6 +6915,7 @@ test("the issue of a stopped guide check names every guide and stays under GitHu
       { code: "SC-300", reason: "not the study guide page of SC-300" },
     ],
     degraded: [{ code: "DP-900", sections: ["updates", "skills"] }],
+    held: [{ code: "AI-300", reason: "it lists 3 skills instead of 40" }],
   });
   assert.ok(report.length <= 59000, `${report.length} characters`);
   assert.match(
@@ -6402,6 +6925,10 @@ test("the issue of a stopped guide check names every guide and stays under GitHu
   assert.match(
     report,
     /### Lost a section \(1\)\n\n- DP-900: the "Updates to the exam" and "Skills measured" section is not in the page markup\n/,
+  );
+  assert.match(
+    report,
+    /### Look damaged \(1\)\n\n- AI-300: it lists 3 skills instead of 40\n/,
   );
   assert.match(report, /### Changed text \(40\)/);
   for (const { code } of changes)
@@ -6464,7 +6991,7 @@ test("guide pages that no longer parse, or lost a section, only warn; many of th
     assert.equal(flood.outputs.guide_check_failed, "true");
     assert.match(
       await readFile(box.error, "utf8"),
-      /3 of the 4 covered study guides looked different in one run \(0 changed skills, 2 no longer parse, 1 lost a section;.* No longer parse: AZ-901, AZ-902\. Lost a section: AZ-903\. /,
+      /3 of the 4 covered study guides looked different in one run \(0 changed skills, 2 no longer parse, 1 lost a section, 0 look damaged;.* No longer parse: AZ-901, AZ-902\. Lost a section: AZ-903\. /,
     );
     assert.deepEqual(await readFile(box.tracker), before);
 
@@ -6478,7 +7005,7 @@ test("guide pages that no longer parse, or lost a section, only warn; many of th
     assert.equal(tight.outputs.guide_check_failed, "true");
     assert.match(
       await readFile(box.error, "utf8"),
-      /2 of the 4 covered study guides looked different in one run \(0 changed skills, 2 no longer parse, 0 lost a section;/,
+      /2 of the 4 covered study guides looked different in one run \(0 changed skills, 2 no longer parse, 0 lost a section, 0 look damaged;/,
     );
     assert.deepEqual(await readFile(box.tracker), before);
 
@@ -6513,7 +7040,7 @@ test("guide pages that no longer parse, or lost a section, only warn; many of th
     assert.equal(later.code, 0, later.stderr);
     assert.equal(
       later.outputs.issue_title,
-      "Microsoft Learn study guide updated: AZ-903",
+      "Microsoft Learn study guide updated: AZ-903 (notices only)",
     );
     const report = await readFile(box.report, "utf8");
     assert.match(report, /^\+ A new sentence\.$/m);

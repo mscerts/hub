@@ -3,7 +3,7 @@
  * Builds the index of the site's search from the built pages (`pnpm search:index`, a step of `pnpm build`).
  *
  * The same as `pagefind --site dist`, except that Pagefind reads every page with a space between two texts that stand
- * apart on it (scripts/lib/search-text.mjs). The pages in dist/ are not changed.
+ * apart on it and with a name for every section (scripts/lib/search-text.mjs). The pages in dist/ are not changed.
  *
  * Usage: node scripts/search-index.mjs [folder of the built site, default dist]
  */
@@ -11,7 +11,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { close, createIndex } from "pagefind";
-import { keepTextsApart } from "./lib/search-text.mjs";
+import { readableForSearch } from "./lib/search-text.mjs";
 
 /** Writes <distDir>/pagefind and returns the number of pages in it: the ones with a data-pagefind-body element. */
 export async function buildSearchIndex(distDir) {
@@ -28,7 +28,10 @@ export async function buildSearchIndex(distDir) {
       if (!html.includes("data-pagefind-body")) continue;
       const sourcePath = file.replaceAll("\\", "/");
       check(
-        await index.addHTMLFile({ sourcePath, content: keepTextsApart(html) }),
+        await index.addHTMLFile({
+          sourcePath,
+          content: readableForSearch(html),
+        }),
         sourcePath,
       );
       pages++;

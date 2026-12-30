@@ -113,8 +113,8 @@ const MONITORS = [
   [
     "New Exam Monitor",
     "new-exam-monitor.yml",
-    // New exam or certification, study guide updated, hub-vs-Learn drift.
-    /^(New Microsoft Learn (exams?|certifications?): |Microsoft Learn study guide updated: |Learn drift: hub pages need updating$)/,
+    // New exam or certification, study guide updated, an address that shows another guide, hub-vs-Learn drift.
+    /^(New Microsoft Learn (exams?|certifications?): |Microsoft Learn study guide (updated|address): |Learn drift: hub pages need updating$)/,
     ["new-exam-check"],
   ],
   [

@@ -10,6 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import {
+  hiddenInSitemap,
   redirectsInSitemap,
   verifyBetaResults,
   verifyBuiltHtmlAnchorsAndAssets,
@@ -153,6 +154,24 @@ test("redirectsInSitemap names the addresses of the sitemap that only send the v
   });
   try {
     assert.deepEqual(await redirectsInSitemap(dist), ["/guide/"]);
+  } finally {
+    rmSync(dist, { recursive: true, force: true });
+  }
+});
+
+test("hiddenInSitemap names the pages of the sitemap that search engines are told to leave out", async () => {
+  const loc = (path) => `<url><loc>https://msfthub.com${path}</loc></url>`;
+  const page = (head) =>
+    `<html><head>${head}</head><body><main>Text</main></body></html>`;
+  const dist = makeScratchDist({
+    "sitemap-0.xml": `<urlset>${loc("/")}${loc("/news/tag/ai/")}</urlset>`,
+    "index.html": page(`<meta name="robots" content="max-snippet:200">`),
+    "news/tag/ai/index.html": page(
+      `<meta name="robots" content="noindex, follow">`,
+    ),
+  });
+  try {
+    assert.deepEqual(await hiddenInSitemap(dist), ["/news/tag/ai/"]);
   } finally {
     rmSync(dist, { recursive: true, force: true });
   }

@@ -101,20 +101,35 @@ function fileCheck(distDir) {
 const isRedirectStub = (html) =>
   /http-equiv=["']refresh["']/i.test(html) && !/<main\b/i.test(html);
 
+/** The pages that the sitemap lists: [address, HTML]. */
+async function* sitemapPages(distDir) {
+  const sitemap = await readFile(join(distDir, "sitemap-0.xml"), "utf8");
+  for (const [, address] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const { pathname } = new URL(address);
+    if (!pathname.endsWith("/")) continue;
+    const file = join(distDir, pathname, "index.html");
+    yield [pathname, await readFile(file, "utf8")];
+  }
+}
+
+/** The pages in the sitemap that tell search engines to leave them out: they belong into its filter in astro.config.mjs. */
+export async function hiddenInSitemap(distDir) {
+  const found = [];
+  for await (const [pathname, html] of sitemapPages(distDir))
+    if (/<meta name="robots" content="[^"]*noindex/.test(html))
+      found.push(pathname);
+  return found;
+}
+
 /**
  * The addresses in the sitemap that only send the visitor on. Every page has such a stub at its old address without
  * /certs/ (src/pages/[...slug].astro), and the sitemap leaves them out by folder (`legacyDocsPrefixes` in
  * astro.config.mjs), where a new folder of pages is easily forgotten.
  */
 export async function redirectsInSitemap(distDir) {
-  const sitemap = await readFile(join(distDir, "sitemap-0.xml"), "utf8");
   const found = [];
-  for (const [, address] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-    const { pathname } = new URL(address);
-    if (!pathname.endsWith("/")) continue;
-    const file = join(distDir, pathname, "index.html");
-    if (isRedirectStub(await readFile(file, "utf8"))) found.push(pathname);
-  }
+  for await (const [pathname, html] of sitemapPages(distDir))
+    if (isRedirectStub(html)) found.push(pathname);
   return found;
 }
 
@@ -496,6 +511,11 @@ export async function verifyPublicRoutes(
     await redirectsInSitemap(distDir),
     [],
     "the sitemap lists addresses that only redirect: is a new folder missing in legacyDocsPrefixes of astro.config.mjs?",
+  );
+  assert.deepEqual(
+    await hiddenInSitemap(distDir),
+    [],
+    "the sitemap lists pages that tell search engines to leave them out: add them to its filter in astro.config.mjs",
   );
   const rules = new Map(
     redirects

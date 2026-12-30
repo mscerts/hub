@@ -12,7 +12,7 @@ import {
   verifyPastPages,
 } from "../../scripts/verify-public-routes.mjs";
 import { searchNames } from "../../src/utils/search-names.mjs";
-import { rankResults } from "../../src/utils/search-ranking.ts";
+import { bestSections, rankResults } from "../../src/utils/search-ranking.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = (path) => readFileSync(join(root, path), "utf8");
@@ -219,10 +219,99 @@ test("a page that is only a record comes after the pages that still count, but f
   assert.notEqual(rankResults(found, new Set()), found, "a new list");
 });
 
-test("the search box ranks its results with the marked pages", () => {
+test("the links under a result are the sections that fit the question best", () => {
+  // a page as Pagefind gives it: `sections` are [id, heading, text], a word of a heading weighs 4, any other one 1
+  const page = (question, sections, title) => {
+    const stems = question
+      .toLowerCase()
+      .split(" ")
+      .map((word) => word.replace(/(y|ies|s|ing)$/, ""));
+    const words = [];
+    const sub_results = sections.map(([id, heading, text]) => {
+      const weighted_locations = [];
+      for (const [part, weight] of [
+        [heading, 4],
+        [text, 1],
+      ])
+        for (const word of part.split(" ")) {
+          const plain = word.toLowerCase().replace(/[^a-z0-9-]/g, "");
+          const parts = [plain, ...plain.split("-")];
+          if (stems.some((stem) => parts.some((p) => p.startsWith(stem))))
+            weighted_locations.push({ location: words.length, weight });
+          words.push(word);
+        }
+      return {
+        title: heading,
+        url: id ? `/certs/x/#${id}` : "/certs/x/",
+        weighted_locations,
+      };
+    });
+    return { raw_content: words.join(" "), sub_results, meta: { title } };
+  };
+  const links = (question, sections, title) =>
+    bestSections(page(question, sections, title), question).map(
+      ({ url }) => url.split("#")[1],
+    );
+  const access = [
+    ["", "The page", "conditional access policy"],
+    ["audience", "Audience profile", "access access access access access"],
+    ["fundamentals", "Fundamentals", "Conditional Access policies"],
+    ["implement", "Implement conditional access policies", "text"],
+    ["vault", "Configure access to Key Vault", "policy conditions access"],
+    ["oauth", "Manage OAuth", "access"],
+  ];
+  assert.deepEqual(links("conditional access policy", access), [
+    "implement",
+    "fundamentals",
+    "vault",
+  ]);
+  // words that every section has say nothing, unless there is no other one
+  const booking = [
+    ["rules", "What to do and how", "how to do it to an end"],
+    ["book", "Booking", "the exam-area"],
+  ];
+  assert.deepEqual(links("how to book an area", booking), ["book", "rules"]);
+  assert.deepEqual(links("how to", booking), ["rules", "book"]);
+  // the whole page is about the words of its title: "Study" is no "studio", "Exams" is what "exam" asks for
+  const areas = [
+    ["mentions", "How the areas changed", "AI-103 text analysis"],
+    ["area", "Implement text analysis solutions", "x"],
+  ];
+  const title = "AI-103 Study Guide Changes";
+  assert.deepEqual(links("ai-103 text analysis", areas), ["mentions", "area"]);
+  assert.deepEqual(links("ai-103 text analysis", areas, title), [
+    "area",
+    "mentions",
+  ]);
+  assert.deepEqual(links("ai-103", areas, title), ["mentions", "area"]);
+  const studio = [
+    ["study", "Exam", "exam"],
+    ["studio", "Tools", "studio exam"],
+  ];
+  assert.deepEqual(links("studio exams", studio, "Study for Exam X"), [
+    "studio",
+    "study",
+  ]);
+  // the order of the page among sections that fit alike, and no more than three
+  const alike = ["a", "b", "c", "d"].map((id) => [id, `Exam ${id}`, "text"]);
+  assert.deepEqual(links("exam", alike), ["a", "b", "c"]);
+  // every area of a course has a "Fundamentals" part: the best of them is listed, once
+  assert.deepEqual(
+    links("access policy", [
+      ["first", "Fundamentals", "access"],
+      ["second", "Fundamentals", "access policy"],
+      ["skill", "Configure access", "text"],
+    ]),
+    ["second", "skill"],
+  );
+  assert.deepEqual(bestSections({}, "exam"), []);
+});
+
+test("the search box ranks its results with the marked pages, and shows the best sections of each", () => {
   const box = read("src/components/ui/SiteSearch.astro");
   assert.match(box, /api\.search\(query, \{ filters: pastPages \}\)/);
   assert.match(box, /matches = rankResults\(/);
+  assert.match(box, /subResults: bestSections\(result, question\)/);
 });
 
 test("archived pages and paused offers are marked for the search, and no other page", async () => {

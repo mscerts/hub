@@ -15,8 +15,6 @@ const {
   socialImage: pageImage = null,
 } = Astro.props;
 
-const description = customDescription || meta;
-
 const siteUrl = (Astro.site ?? Astro.url.origin).toString().replace(/\/$/, "");
 const pathname = Astro.url.pathname.endsWith("/")
   ? Astro.url.pathname
@@ -24,9 +22,13 @@ const pathname = Astro.url.pathname.endsWith("/")
 const canonical = new URL(pathname, `${siteUrl}/`).href;
 const card = (await socialCards()).get(pathname);
 const ogTitle = card?.title || customOgTitle || title;
-const ogDescription = card?.status === "Inactive"
+// A paused offer's own description says so. One whose last day passed before anybody edited its page still promises it.
+const description = card?.over
   ? "This offer is currently unavailable. Browse the voucher collection for active offers."
-  : card?.status ? `${card.status}: ${description}` : description;
+  : customDescription || meta;
+const ogDescription = card?.status && card.status !== "Inactive"
+  ? `${card.status}: ${description}`
+  : description;
 const themeColor = card?.color ?? "#222222";
 // A page's own image (a site path) wins over its social card and the site's.
 const imagePath =
