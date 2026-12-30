@@ -109,8 +109,16 @@
  *     keeps its previous record too, with no alert: it warns loudly, every run,
  *     until the section is back or FORCE_GUIDE_BASELINE accepts the new text
  *     (the loss may be a broken page rather than a change).
- *   - A report says of every changed guide whether its "Skills measured" text
- *     changed or only its notices and exam updates, and lists the former first.
+ *   - A changed guide that looks damaged (more than half of its skills are gone,
+ *     or the page ends right after the skills, see damageOf) is held back: it
+ *     keeps its previous record, `held` remembers the hash of the text, and the
+ *     run only warns. The next run that reads the same text records and reports
+ *     it, with a warning; a repaired page is no news at all.
+ *   - A report says of every changed guide what changed, in its title and its
+ *     table (see guideNews): the skills and from when, a correction, an older
+ *     guide that is back, or only the notices and exam updates; the ones with
+ *     changed skills come first. A notice that only lost or gained the marker of
+ *     a list is no change (13 guides on 2026-11-06).
  *   - A guide that was not read for UNREAD_GUIDE_DAYS (for any of the reasons
  *     above, or because the sitemap no longer lists it) is no news either, but
  *     its changes stay unseen: `unreadSince` counts the days, and
@@ -148,7 +156,8 @@
  * code 0, guide records untouched, no guide alert):
  *   - more than MAX_GUIDE_CHANGES covered study guides (or, with at least 10
  *     tracked, more than MAX_GUIDE_CHANGE_PCT of them) look different in one
- *     run: changed skills, a page that no longer parses, or a lost section. A
+ *     run: changed skills, a page that no longer parses, a lost section or a
+ *     page that looks damaged. A
  *     guide whose notices or exam updates alone changed does not count, because
  *     Microsoft adds the same tip to many guides at once (ten of the 14 guides
  *     that stopped the check on 2026-10-31). That many are a markup change on
@@ -231,7 +240,8 @@
  *     exams: [{ code, name, beta, betaEvidence,
  *     certifications, products, url, announcements, firstSeen, lastSeen }],
  *     studyGuides: [{ code, name?, headingName?, lastmod, hash, updatedAt,
- *     lastModified?, firstSeen, lastChanged, unreadSince?, missing?, lines? }],
+ *     lastModified?, firstSeen, lastChanged, unreadSince?, held?, missing?,
+ *     lines? }],
  *     certRenames: [{ slug, from, to, firstSeen }], guidesUncheckedSince? }
  *   The file is only rewritten when something other than lastSynced / lastSeen
  *   changed, so an unchanged Learn never produces a daily diff. `lastSeen` is
@@ -251,7 +261,8 @@
  *   page when it was last read (sent back as If-Modified-Since; it moves when
  *   Learn republishes the page, with or without a text change), `lastChanged`
  *   the day the hash last changed (null at baseline), `unreadSince` the first
- *   day the guide could not be read (only while it cannot), `missing` the
+ *   day the guide could not be read (only while it cannot), `held` the hash of a
+ *   text that looked damaged and waits for a second look, `missing` the
  *   sections not found in the markup ("updates", "skills") and `lines` the
  *   normalized text the hash covers, kept to render the diff.
  *   `guidesUncheckedSince` is the first day on which no guide was checked at all
@@ -299,7 +310,7 @@
  *   MIN_STUDY_GUIDES     40  (fewer certification guides in the sitemap = the
  *                        sitemap is not trusted, study guide logic is skipped)
  *   MAX_GUIDE_CHANGES    15  (covered guides with changed skills, an unparsable
- *                        page or a lost section in one run)
+ *                        or damaged page or a lost section in one run)
  *   MAX_GUIDE_CHANGE_PCT 25  (same, as a share of the covered guides)
  *   MAX_GUIDE_FETCH_FAILURES 10 (stop reading guides after this many failures)
  *   UNREAD_GUIDE_DAYS    3   (days a guide, or every guide, may stay unread
@@ -398,6 +409,7 @@ import { readSkillsOutline, skillsOutlineLink } from "./lib/skills-outline.mjs";
 import { listOpenIssues, makeGh, readIssueBody } from "./lib/gh.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 import { readExamName } from "../src/utils/exam-name.mjs";
+import { firstDayOf } from "../src/utils/guide-change-date.mjs";
 import {
   OUTLINE_PREFIXES,
   UNREAD_OUTLINES,
@@ -410,6 +422,7 @@ import {
   STEP_BACK_DAYS,
   detourPeriods,
   detours,
+  onDate,
   prettyDate,
   stepBackFrom,
   summarise,
@@ -642,6 +655,11 @@ function writeGuideSummary(cfg, info) {
     for (const entry of applied.degraded) {
       lines.push(
         `- The study guide of \`${entry.code}\` lost its ${entry.sections.join(" and ")} section in the markup; its previous state was kept and no change is reported for it. Check the guide by hand; run the workflow with \`force_guide_baseline\` enabled to accept the new text.`,
+      );
+    }
+    for (const entry of applied.held) {
+      lines.push(
+        `- The study guide of \`${entry.code}\` looks damaged: ${entry.reason}. Its previous state was kept; the next run that reads the same text records and reports it.`,
       );
     }
     if (applied.notListed.length > 0) {
@@ -1338,6 +1356,8 @@ function normalizeGuide(guide, today) {
     ...(typeof guide.unreadSince === "string"
       ? { unreadSince: guide.unreadSince }
       : {}),
+    // Only while a text that looks damaged waits for a second look (damageOf).
+    ...(typeof guide.held === "string" ? { held: guide.held } : {}),
   };
   const missing = Array.isArray(guide.missing)
     ? sortedStrings(guide.missing.map(String))
@@ -2290,6 +2310,17 @@ export function parseStudyGuide(html, code) {
     }
   });
 
+  // Every guide goes on after its skills, with its study resources or its change log (all 60 on 2026-12-30):
+  // one that does not was cut off.
+  const lastSkills = headings.findLastIndex(
+    ({ region }) => region === "hashed",
+  );
+  const cut =
+    lastSkills >= 0 &&
+    !headings
+      .slice(lastSkills + 1)
+      .some(({ id }) => /^(?:study-resources|change-log)/i.test(id));
+
   const notices = guideNotices(source, headings, blocks);
   const lines = [
     ...(notices.length > 0 ? ["## Notices", ...notices] : []),
@@ -2324,6 +2355,7 @@ export function parseStudyGuide(html, code) {
     headingName: headingMatch ? splitBeta(headingMatch[1]).text : "",
     updatedAt,
     missing,
+    cut,
     lines,
     hash: reason === "" ? hashLines(lines) : null,
   };
@@ -2543,6 +2575,34 @@ export function selectGuidesToFetch({
 const skillsText = (lines) =>
   (skillsSections(lines)[0]?.lines ?? []).join("\n");
 
+/** The number of skills in the live "Skills measured" section of a stored guide. */
+const skillCount = (lines) =>
+  (skillsSections(lines)[0]?.lines ?? []).filter((line) => /^- /.test(line))
+    .length;
+
+/**
+ * What makes a changed guide look like a damaged page and not like an edit of Microsoft's, in words, else "": more
+ * than half of its skills are gone (the most a real edit took away was 32 of 79, DP-600 in November 2026), or the
+ * page ends right after the skills (`cut`).
+ */
+function damageOf(before, guide) {
+  const [was, now] = [before.lines, guide.lines].map(skillCount);
+  return [
+    ...(now * 2 < was
+      ? [`it lists ${now} ${now === 1 ? "skill" : "skills"} instead of ${was}`]
+      : []),
+    ...(guide.cut
+      ? [
+          "it ends right after the skills, without study resources or a change log",
+        ]
+      : []),
+  ].join(", and ");
+}
+
+/** The words of a stored guide without the markers of its lists, which Microsoft changes without changing the text. */
+const wordsOf = (lines) =>
+  lines.map((line) => line.replace(/^(?:[-*•]|\d+\.) /, "")).join("\n");
+
 /**
  * Whether two reads are of the same edition of a page: Learn moves the page's `updated_at` with every text change
  * (all 92 changes from October 16 to December 23, 2026). A skills outline has only the `Last-Modified` of its PDF.
@@ -2571,6 +2631,10 @@ const bySkillsFirst = (a, b) =>
  *     record and mirrors the sitemap date;
  *   - a guide that cannot be parsed, or that lost a section it had before, keeps
  *     its record too and is only reported as a warning (see `degraded`);
+ *   - so does a changed guide that looks damaged (`damageOf`, reported in
+ *     `held`), until a run reads the same text again: then it is a change, and
+ *     its entry says since when it was held back and why;
+ *   - the same words with other markers of a list in a notice are the same text;
  *   - the first hash of a guide is recorded silently; a date that moved with
  *     identical text is recorded silently; a different hash is a change;
  *   - `accept` (a baseline, FORCE_GUIDE_BASELINE) takes over every text, a lost
@@ -2595,7 +2659,7 @@ export function applyGuideResults({
       { ...record, unreadSince: record.unreadSince ?? today },
       today,
     );
-  const read = ({ unreadSince, ...record }) => record;
+  const read = ({ unreadSince, held, ...record }) => record;
   const out = {
     guides: [],
     changes: [],
@@ -2607,6 +2671,7 @@ export function applyGuideResults({
     failed: [],
     unparsed: [],
     degraded: [],
+    held: [],
     notListed: [],
   };
 
@@ -2708,15 +2773,33 @@ export function applyGuideResults({
     } else if (accept && samePage(before, guide)) {
       guides.set(code, fresh(before.lastChanged));
       out.rebaselined.push(code);
+    } else if (
+      Array.isArray(before.lines) &&
+      skillsText(before.lines) === skillsText(guide.lines) &&
+      wordsOf(before.lines) === wordsOf(guide.lines)
+    ) {
+      guides.set(code, fresh(before.lastChanged));
+      out.republished.push({
+        code,
+        from: before.updatedAt,
+        to: guide.updatedAt,
+        modifiedFrom: before.lastModified ?? "",
+        modifiedTo: guide.lastModified ?? "",
+      });
     } else {
       const lost = ["updates", "skills"].filter(
         (section) =>
           !(before.missing ?? []).includes(section) &&
           guide.missing.includes(section),
       );
+      const damage = damageOf(before, guide);
+      const seenAgain = before.held === guide.hash;
       if (lost.length > 0 && !accept) {
         guides.set(code, unread(before));
         out.degraded.push({ code, sections: lost });
+      } else if (damage && !seenAgain && !accept) {
+        guides.set(code, unread({ ...before, held: guide.hash }));
+        out.held.push({ code, reason: damage });
       } else {
         guides.set(code, fresh(today));
         out.changes.push({
@@ -2727,6 +2810,9 @@ export function applyGuideResults({
           updatedAtBefore: before.updatedAt,
           updatedAt: guide.updatedAt,
           missing: guide.missing,
+          ...(damage && seenAgain
+            ? { damage: { reason: damage, since: before.unreadSince } }
+            : {}),
           skills:
             !Array.isArray(before.lines) ||
             skillsText(before.lines) !== skillsText(guide.lines),
@@ -2747,6 +2833,7 @@ export function applyGuideResults({
     "failed",
     "unparsed",
     "degraded",
+    "held",
   ]) {
     out[key].sort((a, b) => byCodePoint(a.code, b.code));
   }
@@ -2906,7 +2993,10 @@ async function checkStudyGuides(
     ? []
     : applied.changes.filter((change) => change.skills);
   const suspicious =
-    skills.length + applied.unparsed.length + applied.degraded.length;
+    skills.length +
+    applied.unparsed.length +
+    applied.degraded.length +
+    applied.held.length;
   const pct = base > 0 ? (suspicious * 100) / base : 0;
   if (
     suspicious > cfg.maxGuideChanges ||
@@ -2919,13 +3009,14 @@ async function checkStudyGuides(
     const failsafe =
       `${suspicious} of the ${base} covered study guides looked different in one run ` +
       `(${skills.length} changed skills, ${applied.unparsed.length} no longer parse, ` +
-      `${applied.degraded.length} lost a section; ${pct.toFixed(1)}%, limits MAX_GUIDE_CHANGES ${cfg.maxGuideChanges} / ` +
+      `${applied.degraded.length} lost a section, ${applied.held.length} look damaged; ${pct.toFixed(1)}%, limits MAX_GUIDE_CHANGES ${cfg.maxGuideChanges} / ` +
       `MAX_GUIDE_CHANGE_PCT ${cfg.maxGuideChangePct}%). That is either a change of the page markup on Microsoft Learn ` +
       "or many real updates at once, so somebody has to look at the guides first. The study guide results of this run " +
       "were discarded: every study guide record stays as it was; the exam check ran as usual. " +
       named("Changed skills", skills) +
       named("No longer parse", applied.unparsed) +
       named("Lost a section", applied.degraded) +
+      named("Look damaged", applied.held) +
       named(
         "Changed only in the notices or the exam updates, which does not count",
         accept ? [] : applied.changes.filter((change) => !change.skills),
@@ -2975,17 +3066,22 @@ function shellQuote(text) {
   return `"${text.replace(/(["\\$`])/g, "\\$1")}"`;
 }
 
+// The kind of news (guideNews) that is not about the skills of an exam.
+const NOTICES_ONLY = "notices only";
+
 /**
- * "New Microsoft Learn exam: AB-651; study guide updated: AZ-104, SC-300". Names
- * the exams, the certifications and the updated study guides, at most 200
- * characters: when the full list does not fit, fewer codes are named (with "+N
- * more") before anything is cut, so the study guide part survives a long list
- * of new exams.
+ * "New Microsoft Learn exam: AB-651; study guide updated: SC-300 (skills change on
+ * January 26, 2027), AZ-104, AZ-305 (notices only)". Names the exams, the
+ * certifications and the updated study guides, the guides grouped by what
+ * changed (`news`, see guideNews), at most 200 characters: when that does not
+ * fit, the guides are only told apart as "skills changed" and "notices only",
+ * then fewer codes are named (with "+N more") before anything is cut, so the
+ * study guide part survives a long list of new exams.
  */
 export function buildIssueTitle({ exams, certs, guides = [] }) {
   const limit = 200;
   const clean = (text) => collapse(text.replace(/[\u0000-\u001f\u007f]/g, " "));
-  const build = (maxCodes) => {
+  const build = (maxCodes, short) => {
     const parts = [];
     if (exams.length > 0) {
       const shown = exams
@@ -3010,21 +3106,33 @@ export function buildIssueTitle({ exams, certs, guides = [] }) {
       );
     }
     if (guides.length > 0) {
-      const shown = guides.slice(0, maxCodes).map((guide) => guide.code);
-      const more = guides.length - shown.length;
+      const groups = Map.groupBy(guides, ({ news = "" }) =>
+        short && news && news !== NOTICES_ONLY ? "skills changed" : news,
+      );
+      const named = [...groups].map(([news, group]) => {
+        const shown = group.slice(0, maxCodes).map((guide) => guide.code);
+        const more = group.length - shown.length;
+        return (
+          shown.join(", ") +
+          (more > 0 ? ` +${more} more` : "") +
+          (news ? ` (${news})` : "")
+        );
+      });
       parts.push(
-        `${parts.length > 0 ? "study guide" : "Microsoft Learn study guide"} updated: ${shown.join(", ")}` +
-          (more > 0 ? ` +${more} more` : ""),
+        `${parts.length > 0 ? "study guide" : "Microsoft Learn study guide"} updated: ${named.join(", ")}`,
       );
     }
     return clean(parts.join("; "));
   };
 
-  for (const maxCodes of [6, 4, 3, 2, 1]) {
-    const title = build(maxCodes);
+  for (const [maxCodes, short] of [
+    [6, false],
+    ...[6, 4, 3, 2, 1].map((codes) => [codes, true]),
+  ]) {
+    const title = build(maxCodes, short);
     if (title.length <= limit) return title;
   }
-  return `${build(1).slice(0, limit - 1)}…`;
+  return `${build(1, true).slice(0, limit - 1)}…`;
 }
 
 /**
@@ -3151,6 +3259,43 @@ export function guideDateNote(history, today) {
   );
 }
 
+/** The warning for a guide that looked damaged and was recorded because the next run read the same text. */
+const guideDamageNote = ({ damage }) =>
+  damage
+    ? `**Microsoft's page looks damaged: ${damage.reason}.** The monitor held it back on ${formatDate(damage.since)}, and it still ` +
+      "reads the same, so this version is recorded and on the site. Open the study guide before you change anything for it: " +
+      "when it is Microsoft's page that is broken, leave the exam page and the course as they are. The repaired guide is " +
+      "recorded like any other change."
+    : "";
+
+/**
+ * What changed in a guide, in the few words that the issue's title and table have for it, from its recorded versions:
+ * "skills change on January 11, 2027", "skills changed on December 18, 2026", "skills changed" (a version without a
+ * date), "skills corrected" (other lines under the same date), "older guide is back", "newer guide is back", or
+ * "notices only" for the notices and the exam updates.
+ */
+export function guideNews({ skills }, history, today) {
+  if (skills === false) return NOTICES_ONLY;
+  const { versions } = history;
+  const index = versions.length - 1;
+  const version = versions[index];
+  if (version?.corrections?.at(-1).day === today) return "skills corrected";
+  if (version?.firstSeen !== today) return "skills changed";
+  const mistakes = detours(versions);
+  if (stepBackFrom(versions, index, mistakes)) return "older guide is back";
+  if (mistakes.has(index - 1)) return "newer guide is back";
+  if (version.asOf === null) return "skills changed";
+  return `${firstDayOf(version.asOf) > today ? "skills change" : "skills changed"} ${onDate(version.asOf)}`;
+}
+
+/** The same for the table, where there is room to say what counts as a notice. */
+const whatChanged = ({ skills, news }) =>
+  skills === false
+    ? "Notices or exam updates only"
+    : news
+      ? news[0].toUpperCase() + news.slice(1)
+      : "Skills measured";
+
 /** The table of the changed guides, the ones with changed skills first, and what changed in each of them. */
 function guideTableAndBlocks(guides, { perGuide, total }) {
   const sorted = [...guides].sort(bySkillsFirst);
@@ -3163,7 +3308,7 @@ function guideTableAndBlocks(guides, { perGuide, total }) {
       `| ${guide.code}${guide.name ? ` ${learnCell(guide.name)}` : ""} | ` +
       `[Study guide](${markdownUrl(studyGuideUrl(guide.code))}) | ` +
       `${hubPath ? `\`${hubPath}\`` : "—"} | ` +
-      `${guide.skills === false ? "Notices or exam updates only" : "Skills measured"} | ${lines} | ` +
+      `${whatChanged(guide)} | ${lines} | ` +
       `${arrowCell(guide.lastmodBefore, guide.lastmod)} | ` +
       `${arrowCell(guide.updatedAtBefore, guide.updatedAt)} |`
     );
@@ -3269,7 +3414,13 @@ const SECTION_NAMES = {
  * The issue of a stopped guide check: the message of the failsafe, then every guide that looks different with its
  * changed lines, so that somebody can tell a change of Learn's markup from real updates before accepting them.
  */
-export function buildStoppedReport({ message, changes, unparsed, degraded }) {
+export function buildStoppedReport({
+  message,
+  changes,
+  unparsed,
+  degraded,
+  held = [],
+}) {
   const list = (title, entries, line) =>
     entries.length
       ? [
@@ -3289,6 +3440,7 @@ export function buildStoppedReport({ message, changes, unparsed, degraded }) {
           (entry) =>
             `the ${entry.sections.map((name) => SECTION_NAMES[name]).join(" and ")} section is not in the page markup`,
         ),
+        ...list("Look damaged", held, (entry) => entry.reason),
         ...(changes.length
           ? [
               `### Changed text (${changes.length})`,
@@ -3320,7 +3472,7 @@ export function unreadGuides({ guides, reasons, today, days }) {
 }
 
 /** Why each guide could not be read in this run, by code. */
-function unreadReasons({ failed, unparsed, degraded, notListed }) {
+function unreadReasons({ failed, unparsed, degraded, held, notListed }) {
   const outline = (code) => OUTLINE_PREFIXES.has(code.split("-")[0]);
   return new Map([
     ...failed.map(({ code, reason }) => [code, reason]),
@@ -3331,6 +3483,10 @@ function unreadReasons({ failed, unparsed, degraded, notListed }) {
     ...degraded.map(({ code, sections }) => [
       code,
       `the ${sections.map((name) => SECTION_NAMES[name]).join(" and ")} section is not in the page markup`,
+    ]),
+    ...held.map(({ code, reason }) => [
+      code,
+      `the page looks damaged (${reason}) and has not read the same twice`,
     ]),
     ...notListed.map((code) => [
       code,
@@ -6000,11 +6156,14 @@ async function main(cfg) {
       warnLoud(`Study guides were not checked this run: ${guideSkipped}.`);
     }
   }
-  // What the recorded versions of a guide say about its change, for the issue.
-  const withNote = (guide, history) => ({
+  // What changed in a guide and what its recorded versions say about it, for the issue.
+  const described = (guide, history) => ({
     ...guide,
-    note: [guideDateNote, guideStepNote]
-      .map((note) => note(history, cfg.today))
+    news: guideNews(guide, history, cfg.today),
+    note: [
+      guideDamageNote(guide),
+      ...[guideDateNote, guideStepNote].map((note) => note(history, cfg.today)),
+    ]
       .filter(Boolean)
       .join("\n\n"),
   });
@@ -6019,7 +6178,7 @@ async function main(cfg) {
         buildStoppedReport({
           message: guideRun.failsafe,
           changes: changes.map((guide) =>
-            withNote(
+            described(
               guide,
               recordVersion(
                 readHistory(cfg.guideHistoryDir, guide.code),
@@ -6030,6 +6189,7 @@ async function main(cfg) {
           ),
           unparsed: guideRun.unparsed,
           degraded: guideRun.degraded,
+          held: guideRun.held,
         }),
       );
     } catch {
@@ -6202,7 +6362,7 @@ async function main(cfg) {
   // A baseline, a skipped check and a tripped failsafe have no changes.
   const alertedGuides = (guideRun ? guideRun.changes : [])
     .map((guide) =>
-      withNote(guide, readHistory(cfg.guideHistoryDir, guide.code)),
+      described(guide, readHistory(cfg.guideHistoryDir, guide.code)),
     )
     .sort(bySkillsFirst);
   const changesFound =
@@ -6386,7 +6546,7 @@ function reportStudyGuides(
       `${guideRun.republished.length} republished with the same text, ` +
       `${guideRun.baselined.length} first hashes, ${guideRun.rebaselined.length} re-recorded, ` +
       `${guideRun.failed.length} unreadable, ${guideRun.unparsed.length} unparsable, ` +
-      `${guideRun.degraded.length} degraded.`,
+      `${guideRun.degraded.length} degraded, ${guideRun.held.length} held back.`,
   );
   if (coveredWithoutGuide.length > 0) {
     console.log(
@@ -6427,6 +6587,12 @@ function reportStudyGuides(
     warnLoud(
       `the study guide of ${entry.code} lost its ${entry.sections.join(" and ")} section in the markup; kept its previous state. ` +
         "No change is reported for it until the section is back or FORCE_GUIDE_BASELINE=1 accepts the new text; check the guide by hand.",
+    );
+  }
+  for (const entry of guideRun.held) {
+    warnLoud(
+      `the study guide of ${entry.code} looks damaged (${entry.reason}); kept its previous state. ` +
+        "The next run that reads the same text records and reports it.",
     );
   }
 
