@@ -937,6 +937,19 @@ const WORKFLOWS = [
     ],
   },
   {
+    file: "learn-url-check.yml",
+    issues: [
+      {
+        title: "Learn URL Check Failed",
+        raiseWhen:
+          "failure() && (needs.check.outputs.check_failed == 'true' || steps.publish.outputs.check_failed == 'true') && !inputs.dry_run",
+        clearWhen:
+          "needs.check.outputs.check_failed == 'false' && steps.publish.outputs.check_failed == 'false' && !inputs.dry_run",
+        errorFile: "/tmp/learn-url-check-error.md",
+      },
+    ],
+  },
+  {
     file: "beta-exam-monitor.yml",
     issues: [
       {

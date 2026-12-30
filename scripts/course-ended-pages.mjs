@@ -6,13 +6,13 @@
  *
  * Microsoft says in the title of a page that what it describes has ended or was replaced: "(legacy)", "(retired)",
  * "Deprecated ...". A course never takes such a page (scripts/lib/course-classic.mjs), but the mark can come after the
- * course was built. Once a week this compares the pages of every course (src/data_files/courses, without the previous
+ * course was built. Twice a week this compares the pages of every course (src/data_files/courses, without the previous
  * courses) with the titles in learnsync's documentation catalog, and keeps ONE issue with the pages to replace:
  * created with the first one, rewritten with a comment when the list changes, closed when the list is empty.
  *
  * It also takes over the new titles that Learn gave our pages (course-titles.mjs): with WRITE_TITLES=1 the course files,
  * the decision lists and the course pages are written, and the workflow commits them. More than MAX_TITLES at once look
- * like a change of the catalog and not like the work of a week: nothing is written then, and a second issue asks a
+ * like a change of the catalog and not like the work of a few days: nothing is written then, and a second issue asks a
  * person to look.
  *
  * Nothing is asked of Learn. Failsafe: a catalog that cannot be read or has fewer than MIN_PAGES pages stops the run with
@@ -113,13 +113,13 @@ export const reportOf = (ended) =>
     "node scripts/course-add.mjs <CODE> --task <task key> --page <address of the current page> --quote <a sentence of it> --write",
     "```",
     "",
-    "The check runs every week and closes this issue when no course has such a page any more ([runbook](https://github.com/mscerts/hub/blob/main/docs/monitors/course-ended-pages.md)).",
+    "The check runs twice a week and closes this issue when no course has such a page any more ([runbook](https://github.com/mscerts/hub/blob/main/docs/monitors/course-ended-pages.md)).",
     "",
   ].join("\n");
 
 export const titlesReportOf = (changes) =>
   [
-    `Microsoft has given ${changes.length} pages on our courses a new title. That is more than usual for a week, so the program that takes new titles over has changed nothing. The links work.`,
+    `Microsoft has given ${changes.length} pages on our courses a new title. That is more than usual, so the program that takes new titles over has changed nothing. The links work.`,
     "",
     "1. Look at the list below. Are these real titles? Then take them over:",
     "",
@@ -135,7 +135,7 @@ export const titlesReportOf = (changes) =>
     "",
     ...titleRows(changes.slice(0, TITLES_SHOWN)),
     "",
-    "The check runs every week and closes this issue when there are fewer again ([runbook](https://github.com/mscerts/hub/blob/main/docs/monitors/course-ended-pages.md)).",
+    "The check runs twice a week and closes this issue when there are fewer again ([runbook](https://github.com/mscerts/hub/blob/main/docs/monitors/course-ended-pages.md)).",
     "",
   ].join("\n");
 
@@ -216,7 +216,7 @@ export async function main(env = process.env, deps = {}) {
     output({ check_failed: "false", titles_updated: String(update) });
     return 0;
   } catch (error) {
-    const message = `The weekly check for ended course pages stopped: ${error.message}`;
+    const message = `The check for ended course pages stopped: ${error.message}`;
     log(message);
     if (env.ERROR_FILE) writeFileSync(env.ERROR_FILE, `${message}\n`);
     output({ check_failed: "true", titles_updated: "false" });

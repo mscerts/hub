@@ -3,7 +3,7 @@
  * One failure issue per problem instead of one per failed run.
  *
  * The monitors whose workflows used to open "<Monitor> Failed — <run id>" made a
- * new bug issue for every failing run: a check that fails every 6 hours (a tracker
+ * new bug issue for every failing run: a check that failed every 6 hours (a tracker
  * that needs a force_baseline, a failsafe that stays tripped) filled the issue list
  * with 4 issues a day, and a study guide check that stays stopped with one a day.
  * The monitors that look after their own issues (Retiring Exam Monitor, Voucher
@@ -18,8 +18,8 @@
  *       repository lacks it (`gh issue create --label` fails for a missing one),
  *       then the issue with the message. One is open: add the message as a
  *       comment, unless the issue had activity within --repeat-hours (default 0 =
- *       always comment), so a check that fails every 6 hours does not add 4
- *       comments a day. With several open copies only the oldest gets the comment.
+ *       always comment), so a check that runs several times a day does not add
+ *       several comments a day. With several open copies only the oldest gets the comment.
  *
  *   node scripts/failure-issue.mjs clear --title "<title>" --comment "<text>" \
  *        [--label bug]

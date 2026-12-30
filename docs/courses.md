@@ -268,7 +268,7 @@ node scripts/course-titles.mjs AZ-104 --write           # takes them over, for o
 - The new title is the catalog's, with the product: many of Learn's titles say nothing without it ("Overview - Microsoft Copilot Studio"). Only what the page itself does not show is taken off: a note for Microsoft's writers behind the title, "| Microsoft Docs" (the old name of the site), and characters nobody sees, such as a zero-width space.
 - **A title that marks the page as ended, or as an exercise, is not taken over**, because a course cannot have such a page. The command names it; replace the page ([course-ended-pages.md](monitors/course-ended-pages.md), "Working the list").
 - A page whose title changed completely can be about something else now. On 2026-12-29 the 54 pages whose title had changed most were read against their skills. All of them still fitted, except two: the classic version of DSPM for AI (SC-100, SC-401), and a page on MS-721 that had been about compliance recording and is now about every kind of recording.
-- The weekly [Course Ended Pages](monitors/course-ended-pages.md) check does all this by itself and pushes the new titles to `main`; it asks a person only when more than 100 change at once. `validate` says how many titles of a course are old.
+- The [Course Ended Pages](monitors/course-ended-pages.md) check, twice a week, does all this by itself and pushes the new titles to `main`; it asks a person only when more than 100 change at once. `validate` says how many titles of a course are old.
 
 ## The rebuild check
 

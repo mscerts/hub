@@ -1,4 +1,4 @@
-// Tests of the weekly check for course pages that Microsoft marks as ended (docs/monitors/course-ended-pages.md).
+// Tests of the check for course pages that Microsoft marks as ended (docs/monitors/course-ended-pages.md).
 // Fully offline: small course files, a small catalog and an in-memory `gh`.
 import assert from "node:assert/strict";
 import {

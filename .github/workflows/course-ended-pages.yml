@@ -2,9 +2,9 @@ name: Course Ended Pages
 
 on:
   schedule:
-    # Weekly, Tuesday 10:40 UTC, after learnsync's runs on Monday, in a slot of its
+    # Tuesday and Friday 10:40 UTC, the day after learnsync's runs, in a slot of its
     # own among the workflows that push to main (tests/scripts/workflows.test.mjs).
-    - cron: "40 10 * * 2"
+    - cron: "40 10 * * 2,5"
   workflow_dispatch:
     inputs:
       dry_run:

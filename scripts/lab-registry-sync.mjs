@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Weekly sync of the lab registry (src/data_files/lab-registry.json): every Microsoft Learn hands-on page and the
+ * Sync of the lab registry, twice a week (src/data_files/lab-registry.json): every Microsoft Learn hands-on page and the
  * exams it belongs to, so that no exercise, project, demonstration, quickstart or Applied Skill is missed, and the
  * new ones that Learn publishes are found. Runbook: docs/monitors/lab-registry.md. What counts as hands-on, and what
  * an entry is, is in scripts/lib/lab-registry.mjs.
