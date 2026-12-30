@@ -15,6 +15,17 @@ function walkMdx(dir, out = []) {
   return out;
 }
 
+/** The files of a folder of the repository, those in its subfolders too, whose names match. */
+function walkFiles(dir, name, out = []) {
+  for (const ent of readdirSync(join(root, dir), { withFileTypes: true })) {
+    const path = `${dir}/${ent.name}`;
+    if (ent.isDirectory()) {
+      if (ent.name !== "node_modules") walkFiles(path, name, out);
+    } else if (name.test(ent.name)) out.push(path);
+  }
+  return out;
+}
+
 function stripCommentsAndFences(raw) {
   return raw
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, (m) =>
@@ -34,6 +45,9 @@ const THIRD_PARTY_NO_TRACKING_HOSTS = new Set([
   "microsoftlearning.github.io",
   "microsoft.github.io",
 ]);
+
+/** The language in an address, such as /en-us/. */
+const LOCALE_RE = /^\/[a-z]{2}-[a-z]{2}(?:\/|$)/i;
 
 const LEGACY_INTERNAL_PREFIX_RE =
   /^\/(?:wiki|wiki-next|azure|aibusiness|dynamics|github|microsoft365|power|security|guide|prepare|vouchers|labs|courses)(?:\/|$)/;
@@ -102,8 +116,17 @@ export function checkContentLink({
   }
 
   const host = parsed.hostname.toLowerCase();
+  // Without a language AI Skills Navigator opens in the visitor's own, like Learn.
+  if (host === "aiskillsnavigator.microsoft.com") {
+    if (LOCALE_RE.test(parsed.pathname)) {
+      problems.push(
+        `${loc}: AI Skills Navigator URL contains locale segment: "${href}"`,
+      );
+    }
+  }
+
   if (host === "learn.microsoft.com" || host.endsWith(".learn.microsoft.com")) {
-    if (/^\/[a-z]{2}-[a-z]{2}(?:\/|$)/i.test(parsed.pathname)) {
+    if (LOCALE_RE.test(parsed.pathname)) {
       problems.push(`${loc}: Learn URL contains locale segment: "${href}"`);
     }
     // Pearson VUE handoff links intentionally carry no tracking parameter (AGENTS.md > Beta voucher format).
@@ -167,6 +190,14 @@ test("checkContentLink catches the URL, tracking, affiliate and archive mistakes
     }).join("\n"),
     /locale segment/,
   );
+  const navigator = (path) =>
+    checkContentLink({
+      file: "a.mdx",
+      line: 3,
+      href: `https://aiskillsnavigator.microsoft.com${path}`,
+    });
+  assert.match(navigator("/en-us/labs/lab-1").join("\n"), /locale segment/);
+  assert.deepEqual(navigator("/labs/lab-1"), []);
   assert.match(
     checkContentLink({
       file: "a.mdx",
@@ -354,4 +385,46 @@ test("every exam page keeps practice tests out of Paid and ends Get Started with
   }
 
   assert.deepEqual(problems, []);
+});
+
+test("no page and no course holds a character that nobody sees", () => {
+  // Copied titles bring them along: a search for the words then misses the card.
+  const unseen = /[\u00ad\u200b-\u200f\u2060\ufeff]/;
+  const files = [
+    ...walkFiles("src/content", /\.mdx?$/i),
+    ...walkFiles("src/data_files/courses", /\.json$/),
+    ...walkFiles("src/data_files/course-decisions", /\.json$/),
+  ];
+  const problems = [];
+  for (const file of files)
+    readFileSync(join(root, file), "utf8")
+      .split("\n")
+      .forEach((line, i) => {
+        const found = line.match(unseen)?.[0];
+        if (found)
+          problems.push(
+            `${file}:${i + 1}: U+${found.codePointAt(0).toString(16).padStart(4, "0")} in ${line.trim().slice(0, 120)}`,
+          );
+      });
+  assert.ok(files.length > 200);
+  assert.deepEqual(problems, []);
+});
+
+test("no text file holds a zero byte: git and grep would treat it as a picture and show no change in it", () => {
+  const text = /\.(?:mdx?|mjs|ts|js|astro|css|json|ya?ml)$/;
+  const files = [
+    "src",
+    "scripts",
+    "tests",
+    "docs",
+    "mcp-worker/src",
+    "mcp-worker/scripts",
+    "mcp-worker/tests",
+    ".github",
+  ].flatMap((dir) => walkFiles(dir, text));
+  assert.ok(files.length > 500);
+  assert.deepEqual(
+    files.filter((file) => readFileSync(join(root, file)).includes(0)),
+    [],
+  );
 });

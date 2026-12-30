@@ -129,7 +129,7 @@ How to run it:
 - **The quote check is on the cached text only** (titles, unit titles, descriptions, link texts). It proves the judge did not make a quote up, not that the page's body says what the judge infers; it cannot be stricter without fetching the live page. If quotes prove too loose, a live check at judge time is the next step.
 - **Rejections are not challenged.** A wrong rejection is only caught when the judge itself was unsure (`low` confidence), which sends it to the maintainer; a confident wrong rejection costs recall, not correctness.
 - **`judgedBy` is free text.** Nothing checks which model answered.
-- **One exam has been judged, once.** AZ-104, on 2026-10-17 with the shortlist capped, at the maintainer's request (30 subagent sessions). The rubric and the shortlist have changed since (see above); the formal pilot ([course-playbook.md](course-playbook.md)) has not been run.
+- **No measurement against a gold set.** The numbers above come from AZ-104, the first exam that was judged (2026-10-17); the rubric and the shortlist have changed since, and the formal pilot ([course-playbook.md](course-playbook.md)) has not been run.
 
 ## Tests
 

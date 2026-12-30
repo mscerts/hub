@@ -48,7 +48,7 @@ A skill group's fundamentals ([courses.md](courses.md)) are candidates of the ps
 
 ## The queue
 
-`gate` writes `<CODE>.queue.json` next to `<CODE>.gated.json`, in `<tmp>/course-gates` unless `--out` says otherwise. The queue is **a file the maintainer edits by hand** (the format of the open decision on the board item: no page, no GitHub issue). Each item carries what is needed to decide: the task, the page and its address to open, the proposal (class and relation), every reason it waits, and the judge's reason, confidence, flags and quote. To answer, set:
+`gate` writes `<CODE>.queue.json` next to `<CODE>.gated.json`, in `<tmp>/course-gates` unless `--out` says otherwise. The queue is **a file the maintainer edits by hand** (there is no page and no GitHub issue for it). Each item carries what is needed to decide: the task, the page and its address to open, the proposal (class and relation), every reason it waits, and the judge's reason, confidence, flags and quote. To answer, set:
 
 | Field | Meaning |
 |-------|---------|
@@ -155,7 +155,6 @@ node scripts/course-gates.mjs gate AZ-104                       # the answered i
 - **From decisions to picks.** The gated file lists every candidate with its decision, class, relation and who decided; the builder ([course-build.md](course-build.md)) turns the accepted ones into the picks of a course file, with `by: auto` or `maintainer` and the remembered rejections in its `rejected` list.
 - **Per-task rejections only.** A page rejected under one task can come up under another; only a whole documentation family can be excluded for an exam.
 - **Freshness of a decision.** A remembered `accept` is kept while the page is current; it is not asked again when the page changes. The rebuild check ([courses.md](courses.md)) is what notices a changed module.
-- **One exam has been gated, with no answers yet.** AZ-104, on 2026-10-17, 2026-10-19 and 2026-10-20 (the third time with the rule above and the model proposals). The queue now holds what the AI is unsure about (an unsure judge, an out-of-scope flag, an unsure reject); the pilot's "at most 25% queued" target can be measured again.
 
 ## Tests
 

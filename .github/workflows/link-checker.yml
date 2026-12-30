@@ -89,7 +89,7 @@ jobs:
   external:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    # build about 1 minute, lychee about 5 (about 800 links, one lane per host), a slow or
+    # build about 2 minutes, lychee about 12 (1,438 links on 82 hosts on 2026-12-30), a slow or
     # blocked host can stretch that; the lychee step has its own limit below
     timeout-minutes: 45
     permissions:

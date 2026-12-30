@@ -342,7 +342,7 @@ function pairMovedTasks(domains, stats) {
 }
 
 /** The key of an allowed move: from an old domain to a new one. */
-export const moveEdge = (oldDomain, newDomain) => `${oldDomain} ${newDomain}`;
+export const moveEdge = (oldDomain, newDomain) => `${oldDomain}\0${newDomain}`;
 
 /**
  * Align the domains of two guides by a hand-made pairing: `pairs` maps an old domain title to the new domain
