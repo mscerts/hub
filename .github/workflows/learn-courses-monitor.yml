@@ -2,10 +2,9 @@ name: Learn Course Tracker
 
 on:
   schedule:
-    # Wednesday 09:40 UTC, after Monday's learnsync runs (the learning paths and modules the placement reads) so
-    # that the data it reads is fresh. Every pusher starts at a different minute (a test keeps it that way); that
-    # is only a convenience as runs often start hours late. The push retry below is the protection.
-    - cron: "40 9 * * 3"
+    # Daily 09:40 UTC. Every pusher starts at a different minute (a test keeps it that way); that is only a
+    # convenience as runs often start hours late. The push retry below is the protection.
+    - cron: "40 9 * * *"
   workflow_dispatch:
     inputs:
       force_baseline:

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Weekly sync of the Microsoft Applied Skills cache.
+ * Daily sync of the Microsoft Applied Skills cache.
  *
  * Usage:
  *   node scripts/applied-skills-sync.mjs

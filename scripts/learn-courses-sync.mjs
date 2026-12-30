@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Weekly sync of the Learn course tracker (src/data_files/learn-courses.json): every course of the Microsoft Learn
+ * Daily sync of the Learn course tracker (src/data_files/learn-courses.json): every course of the Microsoft Learn
  * catalog and the hub exam pages it is assigned to. Runbook: docs/monitors/learn-courses.md. What a course entry is,
  * and every rule that decides, is in scripts/lib/learn-courses.mjs.
  *
@@ -21,7 +21,7 @@
  *   3. Compares the file with the hub: a confirmed page without the course card, a course Learn removed that hub
  *      pages (active or archived) still link, a temporary assignment that is due, a course whose learning paths
  *      changed, a retiring Applied Skill built on a tracked course.
- *   4. Writes the file when something changed (never for lastSynced alone), writes the report, and keeps ONE running
+ *   4. Writes the file when something changed (never for lastSynced and lastSeen alone), writes the report, and keeps ONE running
  *      issue with a stable title: created when something needs a person, commented when the list changed, closed when
  *      nothing is left.
  *

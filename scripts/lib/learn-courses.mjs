@@ -24,7 +24,7 @@
  *   review      set by the sync when the learning paths of a course with a confirmed page changed; the maintainer
  *               deletes it after looking
  *   ack         a removed course that hub pages deliberately still link (its recording still works)
- *   firstSeen, lastSeen, goneSince, note
+ *   firstSeen, lastSeen, goneSince, note   lastSeen is refreshed only when the file is written for another reason
  *   missingSince  the catalog does not list the course, but its page is not gone either
  */
 
@@ -249,9 +249,13 @@ export function serializeFile(file) {
   );
 }
 
-/** The same file without `lastSynced`: what "did anything change" compares. */
+/** The same file without `lastSynced` and `lastSeen`, the days of the runs: what "did anything change" compares. */
 export const comparable = (file) =>
-  serializeFile({ ...file, lastSynced: null });
+  serializeFile({
+    ...file,
+    lastSynced: null,
+    courses: file.courses.map(({ lastSeen, ...course }) => course),
+  });
 
 export const hasConfirmed = (course) =>
   (course.pages ?? []).some((p) => p.state === "confirmed");

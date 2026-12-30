@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Weekly change check for the Microsoft Partner Center pages that back
+ * Daily change check for the Microsoft Partner Center pages that back
  * src/content/docs/guide/partneremployees.mdx (the skilling tabs of the new
  * Partner designations, the program introduction and the Learn account
  * association steps). Those texts are typed by hand, so a change on one of the

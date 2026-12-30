@@ -1351,8 +1351,8 @@ test("a second run with nothing new changes nothing; an issue that a person clos
   await on("2026-10-21");
   const before = w.read("learn-courses.json");
   github.calls.length = 0;
-  const second = await on("2026-10-21");
-  assert.equal(second.baselineUpdated, false);
+  const second = await on("2026-10-22");
+  assert.equal(second.baselineUpdated, false, "a new day is no news");
   assert.equal(second.changesFound, false);
   assert.deepEqual(github.calls, ["issue list"], "it only looks");
   assert.equal(w.read("learn-courses.json"), before);

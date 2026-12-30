@@ -2,13 +2,13 @@
 
 *Runbook of the Applied Skills Monitor. Repo-wide rules live in [AGENTS.md](../../AGENTS.md); the other monitors are listed in the [index](README.md).*
 
-Weekly sync of a cache of every Microsoft Applied Skills credential, cross-referenced with the pages that link to it. Not rendered on the site, not part of the build.
+Daily sync of a cache of every Microsoft Applied Skills credential, cross-referenced with the pages that link to it. Not rendered on the site, not part of the build.
 
-- **Workflow:** `.github/workflows/applied-skills-monitor.yml` — runs Monday 06:30 UTC + manual trigger; the issue step runs BEFORE the cache commit (a failed issue step skips the commit, so the next run reports the same skills again) and the commit retries its push three times
+- **Workflow:** `.github/workflows/applied-skills-monitor.yml` — runs daily 06:30 UTC (on Mondays only until 2026-12-30) + manual trigger; the issue step runs BEFORE the cache commit (a failed issue step skips the commit, so the next run reports the same skills again) and the commit retries its push three times
 - **Script:** `scripts/applied-skills-sync.mjs` — Node, no dependencies; run with `node scripts/applied-skills-sync.mjs`. Tests, fully offline, in `tests/scripts/applied-skills-sync.test.mjs`: the script runs from a scratch copy of itself next to a copy of `scripts/lib` (it finds the pages relative to its own location, so the test supplies its own pages and cache), with `tests/fixtures/legacy-monitors/fake-fetch.mjs` preloaded through `node --import` because the skill pages are read from a fixed `learn.microsoft.com` address (an address without a route is a 404 that says so on stderr, so a run never leaves the machine); the helpers are in `tests/fixtures/legacy-monitors/harness.mjs`. The retries after an HTTP error (three attempts, 5 and 10 seconds apart) are not covered, because the pauses have no override.
 - **Cache:** `src/data_files/applied-skills-cache.json` — `{ lastSynced, active: [...], new: [...], retiring: [...] }`
 - **On new or retired skills, and on a retirement date that appears, moves or is withdrawn:** opens a GitHub issue (`enhancement`, titled `Applied Skills Changes Detected — <run id>`) listing them with products / affected pages
-- **On failure:** opens a GitHub issue (`bug`, titled `Applied Skills Monitor Failed — <run id>`: one per failing run, see `AGENTS.md > CI/CD`) — listing API down or reshaped, too many detail pages failing, corrupt cache
+- **On failure:** opens ONE GitHub issue (`bug`, titled `Applied Skills Monitor Failed`, a comment per further failed run, closed by the next healthy run, see `AGENTS.md > CI/CD`) — listing API down or reshaped, too many detail pages failing, corrupt cache
 - **Env:** `LISTING_URL`, `BASELINE_FILE`, `REPORT_FILE`, `ERROR_FILE`, `GITHUB_OUTPUT`, `MIN_SKILLS` (10), `MAX_RETIRED_PCT` (50), `MAX_PAGE_FAILURE_PCT` (50) and `FETCH_DELAY_MS` (500); the script header lists the defaults. It writes the `GITHUB_OUTPUT` keys `changes_found`, `baseline_updated` and `extraction_failed`, in lower case. There is no `TODAY` override: `lastSynced` comes from the real clock, so the tests age the stored one and check that a quiet run leaves it alone.
 
 ## Data sources

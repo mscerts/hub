@@ -913,6 +913,30 @@ const WORKFLOWS = [
     ],
   },
   {
+    file: "applied-skills-monitor.yml",
+    issues: [
+      {
+        title: "Applied Skills Monitor Failed",
+        raiseWhen:
+          "failure() && steps.sync.outputs.extraction_failed == 'true'",
+        clearWhen: "steps.sync.outputs.extraction_failed == 'false'",
+        errorFile: "/tmp/applied-skills-error.md",
+      },
+    ],
+  },
+  {
+    file: "partner-designations-monitor.yml",
+    issues: [
+      {
+        title: "Partner Designations Monitor Failed",
+        raiseWhen:
+          "failure() && steps.check.outputs.extraction_failed == 'true'",
+        clearWhen: "steps.check.outputs.extraction_failed == 'false'",
+        errorFile: "/tmp/partner-designations-error.md",
+      },
+    ],
+  },
+  {
     file: "beta-exam-monitor.yml",
     issues: [
       {

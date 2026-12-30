@@ -2,7 +2,7 @@ name: MeasureUp Monitor
 
 on:
   schedule:
-    - cron: "0 6 * * 1" # Monday 06:00 UTC
+    - cron: "0 7 * * *" # Daily 07:00 UTC
   workflow_dispatch:
     inputs:
       force_baseline:

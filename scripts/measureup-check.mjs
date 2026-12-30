@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Weekly check of the MeasureUp Microsoft catalog (not Microsoft Learn), so the
+ * Daily check of the MeasureUp Microsoft catalog (not Microsoft Learn), so the
  * MeasureUp blocks of the exam pages stay complete and their links keep working.
  *
  * Usage:
@@ -16,16 +16,16 @@
  *      on the exam pages) are not tracked: that is why "162 listed" is 93
  *      products followed, with 52 retired and 17 bundles.
  *   2. Compares the active products with the baseline by SET of product ids, never
- *      by count: a new product alerts even when more products retired in the same
- *      week. Products that disappear (retired or no longer listed) are reported
+ *      by count: a new product alerts even when more products retired at the same
+ *      time. Products that disappear (retired or no longer listed) are reported
  *      separately and informationally, and never open an issue on their own.
  *   3. Rewrites the baseline whenever the active set (or a name/type/URL) changed,
  *      silently when nothing new appeared, so it cannot go stale. An unchanged
- *      listing never produces a write, so there are no commits on quiet weeks.
+ *      listing never produces a write, so there are no commits on quiet days.
  *   4. Checks the hub's own MeasureUp links (src/content/docs): a link whose
  *      product is not in the active listing is probed with one GET and reported as
  *      retired, redirected, or not found. Findings are remembered in the baseline
- *      (`staleHubLinks`) so a link is reported once, not every week.
+ *      (`staleHubLinks`) so a link is reported once, not every day.
  *
  * Failsafes (extraction_failed, nothing written):
  *   - the listing is unreachable, malformed or has fewer than MIN_LISTED products;
