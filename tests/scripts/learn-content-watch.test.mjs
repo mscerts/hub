@@ -298,7 +298,12 @@ async function fakeLearn(init = {}) {
     }
     const page = state.pages[url.pathname];
     if (!page) return send(404, "not found");
-    return send(page.status, page.body ?? "");
+    return send(
+      page.status,
+      page.body ?? "",
+      "text/html",
+      page.location ? { location: page.location } : {},
+    );
   });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
   state.origin = `http://127.0.0.1:${server.address().port}`;
@@ -1472,12 +1477,7 @@ test("a course whose address has no suffix is linked, reported and tracked by th
   );
   const courseMap = mapOf(["AZ-104", [suffixed]]);
   const evaluate = (hub, previous = [], overrides = {}, today = TODAY) =>
-    evaluateCourses({
-      previous,
-      courseMap: overrides.courseMap ?? courseMap,
-      hub,
-      today,
-    });
+    evaluateCourses({ previous, courseMap, hub, today, ...overrides });
 
   // The page links the address Learn serves: linked, nothing to report. (The
   // number in lower case, az-104t00-a, is not what it links.)
@@ -1535,13 +1535,10 @@ test("a course whose address has no suffix is linked, reported and tracked by th
   );
   assert.equal(moved.availability[0].slug, "az-104t00");
   // A course that left the catalog is known by its uid only.
-  const gone = evaluate(linkedHub, linked.records, { courseMap: new Map() });
-  const removed = evaluate(
-    linkedHub,
-    gone.records,
-    { courseMap: new Map() },
-    "2026-10-15",
-  );
+  const removed = evaluate(linkedHub, linked.records, {
+    courseMap: new Map(),
+    coursePages: new Map([["AZ-104T00-A", "gone"]]),
+  });
   assert.equal(removed.removed[0].number, "AZ-104T00-A");
   assert.equal(removed.removed[0].slug, "az-104t00");
 });
@@ -1686,7 +1683,7 @@ test("a renamed course or a moved last_modified is not an alert, and the order o
   assert.equal(result.records[0].title, "New title");
 });
 
-test("a course that disappears is reported only when it is still missing on a later day", () => {
+test("a course that disappears is reported when its own page is gone, not before", () => {
   const hub = hubOf({ "AB-650": { courses: ["ab-650t00"] } });
   const base = {
     code: "AB-650",
@@ -1697,65 +1694,52 @@ test("a course that disappears is reported only when it is still missing on a la
     firstSeen: "2026-10-01",
     lastSeen: "2026-10-13",
   };
+  const without = (previous, today, page) =>
+    evaluateCourses({
+      previous,
+      courseMap: empty,
+      hub,
+      today,
+      coursePages: new Map(page ? [["AB-650T00", page]] : []),
+    });
   const empty = new Map();
-  const day1 = evaluateCourses({
-    previous: [base],
-    courseMap: empty,
-    hub,
-    today: "2026-10-14",
-  });
-  assert.deepEqual(day1.removed, []);
+  // Its page has to be asked first.
+  const first = without([base], "2026-10-14");
+  assert.deepEqual(first.needPages, [base]);
+  assert.deepEqual(first.removed, []);
+  // The page answers, or gives no usable answer: the course stays, however long it takes.
+  const day1 = without([base], "2026-10-14", "there");
+  assert.deepEqual([day1.removed, day1.needPages], [[], []]);
   assert.equal(day1.records[0].missingSince, "2026-10-14");
-  assert.match(day1.warnings[0], /not in the catalog today/);
-  // Same day again: still not reported.
-  const sameDay = evaluateCourses({
-    previous: day1.records,
-    courseMap: empty,
-    hub,
-    today: "2026-10-14",
-  });
-  assert.deepEqual(sameDay.removed, []);
-  const day2 = evaluateCourses({
-    previous: day1.records,
-    courseMap: empty,
-    hub,
-    today: "2026-10-15",
-  });
-  assert.equal(day2.removed.length, 1);
-  assert.deepEqual(day2.removed[0], {
-    code: "AB-650",
-    number: "AB-650T00",
-    slug: "ab-650t00",
-    title: "T",
-    missingSince: "2026-10-14",
-  });
-  assert.equal(day2.records[0].removedAt, "2026-10-15");
-  const day3 = evaluateCourses({
-    previous: day2.records,
-    courseMap: empty,
-    hub,
-    today: "2026-10-16",
-  });
-  assert.deepEqual(day3.removed, [], "reported once");
+  assert.match(
+    day1.warnings[0],
+    /AB-650T00 is not in the catalog \(since 2026-10-14\), but its page still answers/,
+  );
+  const day9 = without(day1.records, "2026-10-22", "unknown");
+  assert.deepEqual(day9.removed, []);
+  assert.equal(day9.records[0].missingSince, "2026-10-14");
+  assert.match(day9.warnings[0], /its page could not be read/);
+  // The page is gone: reported at once, and once.
+  const gone = without(day1.records, "2026-10-15", "gone");
+  assert.deepEqual(gone.removed, [
+    { code: "AB-650", number: "AB-650T00", slug: "ab-650t00", title: "T" },
+  ]);
+  assert.equal(gone.records[0].removedAt, "2026-10-15");
+  assert.equal(gone.records[0].missingSince, undefined);
+  const later = without(gone.records, "2026-10-16");
+  assert.deepEqual([later.removed, later.needPages], [[], []]);
   // It comes back: silently tracked again, the marks are gone.
-  const back = evaluateCourses({
-    previous: day2.records,
-    courseMap: mapOf(["AB-650", [course("AB-650T00", [])]]),
-    hub,
-    today: "2026-10-17",
-  });
-  assert.deepEqual([back.removed, back.unlinked], [[], []]);
-  assert.equal(back.records[0].removedAt, undefined);
-  assert.equal(back.records[0].missingSince, undefined);
-  // A single odd response (back on the next day) never counts.
-  const blip = evaluateCourses({
-    previous: day1.records,
-    courseMap: mapOf(["AB-650", [course("AB-650T00", [])]]),
-    hub,
-    today: "2026-10-15",
-  });
-  assert.deepEqual(blip.removed, []);
-  assert.equal(blip.records[0].missingSince, undefined);
+  for (const { records } of [gone, day1]) {
+    const back = evaluateCourses({
+      previous: records,
+      courseMap: mapOf(["AB-650", [course("AB-650T00", [])]]),
+      hub,
+      today: "2026-10-17",
+    });
+    assert.deepEqual([back.removed, back.unlinked], [[], []]);
+    assert.equal(back.records[0].removedAt, undefined);
+    assert.equal(back.records[0].missingSince, undefined);
+  }
   // When the exam page is gone the course is forgotten.
   const forgotten = evaluateCourses({
     previous: [base],
@@ -2088,7 +2072,6 @@ function reportAlerts(extra = {}) {
         code: "MB-230",
         number: "MB-230T01",
         title: "Gone",
-        missingSince: "2026-10-13",
       },
     ],
     ...extra,
@@ -2992,12 +2975,14 @@ test("course alerts across days: a new learning path, a removed one, and a cours
       title: "A brand new path",
       url: "https://learn.microsoft.com/en-us/training/paths/brand-new-path/?WT.mc_id=api_CatalogApi",
     });
+    const coursePage = "/en-us/training/courses/ai-500t00";
+    w.learn.pages[coursePage] = { status: 200 };
     const day2 = await w.run({ TODAY: "2026-10-15" });
     assert.equal(day2.code, 0, day2.stderr);
     assert.equal(
       day2.outputs.course_alerts,
       "1",
-      "the vanished course waits one more day",
+      "the page of the vanished course still answers",
     );
     assert.equal(
       day2.outputs.issue_title,
@@ -3012,10 +2997,21 @@ test("course alerts across days: a new learning path, a removed one, and a cours
       new RegExp(`\\| removed \\| .*\\(learning path\\) \\| - \\| - \\|`),
     );
     assert.ok(removedUid);
-    assert.match(day2.stderr, /AI-500T00 is not in the catalog today/);
+    assert.match(
+      day2.stderr,
+      /AI-500T00 is not in the catalog .* still answers/,
+    );
+    const asked = () =>
+      w.learn.requests.filter(({ path }) => path === coursePage).length;
+    assert.equal(asked(), 1);
     assert.doesNotMatch(day2.report, /Courses removed/);
 
-    // Day 3: still missing: reported now. The path change is not reported again.
+    // Day 3: the page leads to the list of all courses: reported now. The path change is not reported again.
+    w.learn.pages[coursePage] = {
+      status: 301,
+      location: "/en-us/training/browse/?resource_type=course",
+    };
+    w.learn.pages["/en-us/training/browse/"] = { status: 200 };
     const day3 = await w.run({ TODAY: "2026-10-16" });
     assert.equal(
       day3.outputs.issue_title,
@@ -3024,13 +3020,14 @@ test("course alerts across days: a new learning path, a removed one, and a cours
     assert.match(day3.report, /## Courses removed from the Learn catalog/);
     assert.match(
       day3.report,
-      /\| AI-500 \| \[AI-500T00\]\(https:\/\/learn\.microsoft\.com\/training\/courses\/ai-500t00\?WT\.mc_id=studentamb_165290\) \| .* \| 2026-10-15 \|/,
+      /\| AI-500 \| \[AI-500T00\]\(https:\/\/learn\.microsoft\.com\/training\/courses\/ai-500t00\?WT\.mc_id=studentamb_165290\) \| .* \|/,
     );
     assert.doesNotMatch(day3.report, /Course learning paths changed/);
 
     // Day 4: nothing new.
     const day4 = await w.run({ TODAY: "2026-10-17" });
     assert.equal(day4.outputs.changes_found, "false");
+    assert.equal(asked(), 2, "a removed course is not asked about again");
   });
 });
 
@@ -3386,8 +3383,8 @@ test("a hand-edited date that is not YYYY-MM-DD stops the run instead of silentl
     assert.equal(await readFile(w.trackerFile, "utf8"), before, "untouched");
     assert.equal(res.report, null);
 
-    // Fixed by hand: the removal is reported on this run, since the course has
-    // been missing since before today.
+    // Fixed by hand: the removal is reported on this run, since the page of the
+    // course answers 404.
     tracker.courses.find((c) => c.number === "AI-500T00").missingSince =
       "2026-10-15";
     await writeFile(w.trackerFile, JSON.stringify(tracker, null, 2));

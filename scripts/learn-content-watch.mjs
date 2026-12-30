@@ -49,8 +49,9 @@
  *       2. the learning path / module list of a tracked course changed (added
  *          and removed uids, titles resolved through the catalog uid query,
  *          and whether the hub page already links an added path);
- *       3. a tracked course disappeared from a healthy catalog on two UTC days
- *          in a row (a single odd response never counts).
+ *       3. a tracked course is no longer in the catalog and its own page is gone
+ *          (scripts/lib/page-gone.mjs); while the page still answers, or
+ *          cannot be read, nothing is reported.
  *       4. the announced availability date of a future-dated course ("This
  *          course will be available on 10/30/2026" in the catalog summary)
  *          moved or was withdrawn; the exam page states that date in its card
@@ -166,6 +167,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
 import { appendStepSummary, warnLoud, writeOutput } from "./lib/actions.mjs";
 import { EXAM_AREAS } from "./lib/areas.mjs";
+import { pageState } from "./lib/page-gone.mjs";
 import {
   asnAddress,
   daysBetween,
@@ -823,7 +825,9 @@ async function resolveTitles(cfg, uids, deadline) {
  * course).
  * Pure: `titles` is a Map uid -> { title, url, slug } of resolved lookups, and
  * `needTitles` is the set of uids that still have no title (the caller fetches
- * them and calls again).
+ * them and calls again). In the same way `coursePages` is a Map course number ->
+ * what the page of a course says that the catalog does not list (pageState),
+ * and `needPages` are the records whose page has to be asked.
  */
 export function evaluateCourses({
   previous,
@@ -831,6 +835,7 @@ export function evaluateCourses({
   hub,
   today,
   titles = new Map(),
+  coursePages = new Map(),
 }) {
   const prevByKey = new Map(previous.map((r) => [`${r.code}|${r.number}`, r]));
   const prevUidOwners = new Map(); // uid -> Set(course numbers) before this run
@@ -849,6 +854,7 @@ export function evaluateCourses({
   const removed = [];
   const warnings = [];
   const needTitles = new Set();
+  const needPages = [];
   const seen = new Set();
 
   for (const [code, courses] of courseMap) {
@@ -997,23 +1003,23 @@ export function evaluateCourses({
       records.push(prev); // already reported
       continue;
     }
-    const record = { ...prev };
-    if (!prev.missingSince) {
-      record.missingSince = today;
-      warnings.push(
-        `${prev.number} is not in the catalog today; it is reported if it is still missing on a later day.`,
-      );
-    } else if (prev.missingSince < today) {
+    const record = { ...prev, missingSince: prev.missingSince ?? today };
+    const page = coursePages.get(prev.number);
+    if (!page) needPages.push(prev);
+    else if (page === "gone") {
       removed.push({
         code: prev.code,
         number: prev.number,
         slug: courseSlug(prev),
         title: prev.title,
-        missingSince: prev.missingSince,
       });
       delete record.missingSince;
       record.removedAt = today;
       record.lastChanged = today;
+    } else {
+      warnings.push(
+        `${prev.number} is not in the catalog (since ${record.missingSince}), but its page ${page === "there" ? "still answers" : "could not be read"}, so it is not reported.`,
+      );
     }
     records.push(record);
   }
@@ -1028,6 +1034,7 @@ export function evaluateCourses({
     availability,
     removed,
     needTitles,
+    needPages,
     warnings,
   };
 }
@@ -1255,6 +1262,12 @@ async function checkResolves(cfg, url, deadline) {
   }
   if (response.status === 404 || response.status === 410) return "missing";
   return "unverified";
+}
+
+/** What the page of a course says that the catalog does not list any more (pageState). */
+async function askCoursePage(cfg, record, deadline) {
+  const address = `${cfg.baseUrl}/en-us/training/courses/${courseSlug(record)}`;
+  return pageState(await fetchText(cfg, address, deadline), address);
 }
 
 /** The request address of a public Learn path on the configured base. */
@@ -1783,8 +1796,7 @@ function emptyTracker() {
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-// The dates a record stores. They are compared as text ("missingSince < today",
-// "two days in a row"), so a hand-edited value that is not YYYY-MM-DD would
+// The dates a record stores. They are compared as text and shown to people, so a hand-edited value that is not YYYY-MM-DD would
 // break those comparisons without a sound: it is a corrupt tracker.
 const COURSE_DATES = [
   "firstSeen",
@@ -2286,15 +2298,15 @@ function removedSection(items) {
   const lines = [
     "## Courses removed from the Learn catalog",
     "",
-    "The course below was missing from the catalog on two consecutive days. Open the course page: the exam may have a new course number, or the course was retired.",
+    "Learn no longer lists the course below, and its address answers 404 or leads to another page. The exam may have a new course number, or the course was retired.",
     "",
-    "| Exam | Course | Title | Missing since |",
-    "| --- | --- | --- | --- |",
+    "| Exam | Course | Title |",
+    "| --- | --- | --- |",
   ];
   for (const item of items) {
     const url = courseUrl(item);
     lines.push(
-      `| ${item.code} | [${item.number}](${markdownUrl(url)}) | ${safeText(item.title)} | ${item.missingSince} |`,
+      `| ${item.code} | [${item.number}](${markdownUrl(url)}) | ${safeText(item.title)} |`,
     );
   }
   lines.push("");
@@ -2457,11 +2469,19 @@ export async function main(cfg) {
   };
   let courseResult = evaluateCourses(input);
   let titles = new Map();
-  if (courseResult.needTitles.size > 0) {
-    console.log(`Resolving ${courseResult.needTitles.size} path titles...`);
-    titles = await resolveTitles(cfg, courseResult.needTitles, deadline);
-    courseResult = evaluateCourses({ ...input, titles });
+  const { needTitles, needPages } = courseResult;
+  if (needTitles.size > 0) {
+    console.log(`Resolving ${needTitles.size} path titles...`);
+    titles = await resolveTitles(cfg, needTitles, deadline);
   }
+  const coursePages = new Map();
+  for (const record of needPages) {
+    const state = await askCoursePage(cfg, record, deadline);
+    console.log(`${record.number} is not in the catalog, its page: ${state}.`);
+    coursePages.set(record.number, state);
+  }
+  if (needTitles.size > 0 || needPages.length > 0)
+    courseResult = evaluateCourses({ ...input, titles, coursePages });
   for (const warning of courseResult.warnings) {
     warnLoud(warning, { title: ANNOTATION_TITLE });
   }

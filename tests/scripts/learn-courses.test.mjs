@@ -21,7 +21,6 @@ import {
 import { describeSuggestion } from "../../scripts/lib/course-placement.mjs";
 import {
   EDUCATION_ROLES,
-  REMOVED_AFTER_RUNS,
   buildReport,
   catalogFields,
   checkHub,
@@ -373,32 +372,48 @@ test("a proposal names at most four pages, the hub's own, and never an archived 
 // Removal, changes, ghosts
 // ---------------------------------------------------------------------------
 
-test("a course is removed only after it is missing two runs in a row, and is back when listed again", () => {
-  assert.equal(REMOVED_AFTER_RUNS, 2);
+test("a course is removed only when its page is gone too, and is back when listed again", () => {
   const courses = [course("AZ-104T00"), course("AI-3026")];
-  let file = sync(emptyFile(), courses).file;
-  const without = [course("AZ-104T00")];
-  const once = sync(file, without);
-  assert.equal(byKey(once.file).get("ai-3026").missingRuns, 1);
-  assert.equal(
-    byKey(once.file).get("ai-3026").state,
-    "new",
-    "one miss proves nothing",
-  );
-  assert.deepEqual(once.changes.removed, []);
-  const twice = sync(once.file, without);
-  assert.equal(byKey(twice.file).get("ai-3026").state, "removed");
-  assert.equal(byKey(twice.file).get("ai-3026").goneSince, "2026-10-21");
-  assert.deepEqual(twice.changes.removed, ["ai-3026"]);
+  const file = sync(emptyFile(), courses).file;
+  const without = (previous, page) =>
+    sync(previous, [course("AZ-104T00")], {
+      coursePages: new Map(page ? [["ai-3026", page]] : []),
+    });
+  let waiting = file;
+  for (const page of ["there", "unknown", null]) {
+    waiting = without(waiting, page).file;
+    const entry = byKey(waiting).get("ai-3026");
+    assert.equal(entry.missingSince, "2026-10-21");
+    assert.equal(entry.state, "new", "the list alone proves nothing");
+  }
+  const gone = without(waiting, "gone");
+  assert.equal(byKey(gone.file).get("ai-3026").state, "removed");
+  assert.equal(byKey(gone.file).get("ai-3026").goneSince, "2026-10-21");
+  assert.equal(byKey(gone.file).get("ai-3026").missingSince, undefined);
+  assert.deepEqual(gone.changes.removed, ["ai-3026"]);
   // listed again
-  const back = sync(twice.file, courses);
+  const back = sync(gone.file, courses);
   assert.deepEqual(back.changes.back, ["ai-3026"]);
   assert.notEqual(byKey(back.file).get("ai-3026").state, "removed");
   assert.equal(byKey(back.file).get("ai-3026").goneSince, undefined);
-  // one miss and then listed again: no trace
-  const blink = sync(sync(file, without).file, courses);
-  assert.equal(byKey(blink.file).get("ai-3026").missingRuns, undefined);
-  void file;
+  // missing for a while and then listed again: no trace
+  const blink = sync(waiting, courses);
+  assert.equal(byKey(blink.file).get("ai-3026").missingSince, undefined);
+});
+
+test("nobody is asked for a decision or a card while the catalog does not list the course", () => {
+  const hubPages = new Map([
+    ["AZ-104", { file: "src/content/docs/azure/AZ-104.mdx", archived: false }],
+  ]);
+  const listed = sync(emptyFile(), [course("AZ-104T00"), course("AI-3026")], {
+    hubPages,
+  }).file;
+  const ask = (file) => {
+    const view = checkHub({ file, hubPages, cards: [], today: "2026-10-28" });
+    return [view.fresh.length, view.missing.length, view.gone.length];
+  };
+  assert.deepEqual(ask(listed), [1, 1, 0]);
+  assert.deepEqual(ask(sync(listed, [], { hubPages }).file), [0, 0, 0]);
 });
 
 test("a changed learning path list is noted, and a course with a confirmed page is flagged for a look", () => {
@@ -1316,6 +1331,45 @@ test("the first run builds the file, opens ONE issue and writes the file after i
   assert.match(w.read("report.md"), /Learn courses 2026-10-21/);
   assert.match(w.read("output"), /changes_found=true/);
   assert.match(w.read("output"), /baseline_updated=true/);
+});
+
+test("a course that the catalog does not list is looked up on its own page before it counts as removed", async () => {
+  const w = world({ courses: COURSES, skills: SKILLS, minCourses: 3 });
+  const asked = [];
+  let page = () => ({ status: 503 });
+  const deps = {
+    fetchImpl: async (url) => {
+      asked.push(url);
+      return { url, headers: new Headers(), ...page(url) };
+    },
+    world: worldOf(() => []),
+  };
+  await run(loadConfig(w.env), { ...deps, gh: memoryGh().gh });
+  assert.deepEqual(asked, [], "nothing is missing yet");
+  writeFileSync(
+    w.env.COURSES_FILE,
+    JSON.stringify({
+      courses: COURSES.filter((c) => c.course_number !== "AZ-104T00"),
+    }),
+  );
+  const entry = async () => {
+    await run(loadConfig({ ...w.env, FETCH_ATTEMPTS: "1" }), {
+      ...deps,
+      gh: memoryGh().gh,
+    });
+    return byKey(parseFile(w.read("learn-courses.json"))).get("az-104t00");
+  };
+  assert.equal((await entry()).missingSince, "2026-10-21", "no answer");
+  assert.deepEqual(asked, [
+    "https://learn.microsoft.com/en-us/training/courses/az-104t00",
+  ]);
+  page = () => ({ status: 200 });
+  assert.equal((await entry()).state, "active", "the page still answers");
+  page = () => ({
+    status: 200,
+    url: "https://learn.microsoft.com/en-us/training/browse/?resource_type=course",
+  });
+  assert.equal((await entry()).state, "removed");
 });
 
 test("a second run with nothing new changes nothing and calls gh not at all", async () => {
