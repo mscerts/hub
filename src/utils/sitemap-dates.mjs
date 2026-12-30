@@ -13,8 +13,14 @@ const git = (cwd, ...args) =>
     stdio: ["ignore", "pipe", "pipe"],
   });
 
-/** Lists whose own file stays the same while the pages they list come and go. */
-const LISTS = new Set(["/certs/labs/", "/certs/vouchers/"]);
+/** Pages whose own file stays the same while what they show changes: the lists of pages, and the maps made from data. */
+const LISTS = new Set([
+  "/certs/labs/",
+  "/certs/vouchers/",
+  "/certs/guide/roadmap/",
+  "/certs/guide/certification-poster/",
+  "/certs/mega-diagram/",
+]);
 
 /**
  * The file a page is written in, in small letters like its address, or null. For the start page, the exam index and the
