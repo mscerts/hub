@@ -111,6 +111,7 @@ import {
 } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { annotate, appendStepSummary, writeOutput } from "./lib/actions.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 import { ensureLabel, listOpenIssues, makeGh } from "./lib/gh.mjs";
 import { closedByHand } from "./lib/list-issue.mjs";
 import {
@@ -2130,18 +2131,6 @@ export function linkFilter({ include, exclude }) {
   return (href) =>
     wanted.some((re) => re.test(href)) || !unwanted.some((re) => re.test(href));
 }
-
-const decodeEntities = (text) =>
-  text
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) =>
-      String.fromCodePoint(parseInt(h, 16)),
-    )
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&");
 
 /**
  * Every http(s) link in the built pages that `isChecked` (linkFilter) lets through, as lychee

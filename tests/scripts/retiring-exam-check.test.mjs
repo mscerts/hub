@@ -31,7 +31,6 @@ import {
   createEventIssue,
   daysBetween,
   dayBefore,
-  decodeEntities,
   diffRows,
   diffRowsIgnoringStatus,
   emptySchedule,
@@ -316,11 +315,6 @@ test("html text: tags go, entities decode, invisible characters and wraps disapp
     htmlToText("&lt;script&gt;x&lt;/script&gt;"),
     "<script>x</script>",
   );
-  assert.equal(
-    decodeEntities("&#x41;&#66;&bogus;&constructor;"),
-    "AB&bogus;&constructor;",
-  );
-  assert.equal(decodeEntities("&#0;&#1114112;"), "");
 });
 
 test("extractMain returns the article only, without comments and scripts", () => {

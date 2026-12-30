@@ -167,6 +167,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
 import { appendStepSummary, warnLoud, writeOutput } from "./lib/actions.mjs";
 import { EXAM_AREAS } from "./lib/areas.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 import { pageState } from "./lib/page-gone.mjs";
 import {
   asnAddress,
@@ -287,30 +288,6 @@ function collapse(text) {
   return String(text ?? "")
     .replace(/\s+/g, " ")
     .trim();
-}
-
-export function decodeEntities(str) {
-  return str
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&#x27;/gi, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&#(\d+);/g, (_, code) => safeCodePoint(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code) =>
-      safeCodePoint(parseInt(code, 16)),
-    )
-    .replace(/&amp;/g, "&");
-}
-
-function safeCodePoint(code) {
-  try {
-    return String.fromCodePoint(code);
-  } catch {
-    return "";
-  }
 }
 
 export function stripTags(html) {

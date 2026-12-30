@@ -20,7 +20,6 @@ import {
   buildReport,
   classifyCodes,
   datedStatements,
-  decodeEntities,
   emptyTracker,
   extractExamCodes,
   feedPosts,
@@ -748,10 +747,6 @@ test("html becomes text blocks: tags, scripts, comments and entities are gone", 
   assert.deepEqual(
     htmlToBlocks("<p>&amp;lt;b&amp;gt; and &lt;b&gt;bold&lt;/b&gt;</p>"),
     ["&lt;b&gt; and <b>bold</b>"],
-  );
-  assert.equal(
-    decodeEntities("&amp;lt; &#x41;&#66; &bogus; &constructor;"),
-    "&lt; AB &bogus; &constructor;",
   );
 });
 

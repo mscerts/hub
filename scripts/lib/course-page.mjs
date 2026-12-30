@@ -7,6 +7,7 @@
  */
 
 import { learnPath } from "./course-scope.mjs";
+import { decodeEntities } from "./entities.mjs";
 
 /** The name the course tooling gives itself when it asks a site for a page. */
 export const USER_AGENT = "course-search/1.0";
@@ -14,21 +15,8 @@ export const USER_AGENT = "course-search/1.0";
 /** How a course names a GitHub Docs page: its title and the site, as Learn's catalog does for its products. */
 export const githubTitle = (title) => `${title} - GitHub Docs`;
 
-const ENTITIES = {
-  amp: "&",
-  lt: "<",
-  gt: ">",
-  quot: '"',
-  apos: "'",
-  nbsp: " ",
-};
-
 const text = (value) =>
-  String(value ?? "")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&(?:#(\d+)|(amp|lt|gt|quot|apos|nbsp));/g, (_, code, name) =>
-      code ? String.fromCodePoint(Number(code)) : ENTITIES[name],
-    )
+  decodeEntities(String(value ?? "").replace(/<[^>]+>/g, ""))
     .replace(/\s+/g, " ")
     .trim();
 

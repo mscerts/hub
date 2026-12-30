@@ -123,6 +123,7 @@ import {
   warnLoud as warn,
   writeOutput,
 } from "./lib/actions.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 import { makeGh } from "./lib/gh.mjs";
 import { dueAgain } from "./lib/list-issue.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
@@ -229,68 +230,11 @@ function sleep(ms) {
  */
 const warnLoud = (message) => warn(message, { title: "Source Watch" });
 
-// The text helpers below (entities, htmlToLines, the line diff and its
-// rendering) are kept in step with
-// scripts/partner-designations-check.mjs on purpose by copying and NOT
-// importing: a tweak of one monitor's normalization must never look like a
+// The text helpers below (htmlToLines, the line diff and its rendering) are kept
+// in step with scripts/partner-designations-check.mjs on purpose by copying and
+// NOT importing: a tweak of one monitor's normalization must never look like a
 // change of the pages in the other, and each tracker versions its own format.
-const ENTITIES = {
-  amp: "&",
-  lt: "<",
-  gt: ">",
-  quot: '"',
-  apos: "'",
-  nbsp: " ",
-  ndash: "–",
-  mdash: "—",
-  lsquo: "‘",
-  rsquo: "’",
-  ldquo: "“",
-  rdquo: "”",
-  hellip: "…",
-  bull: "•",
-  middot: "·",
-  copy: "©",
-  reg: "®",
-  trade: "™",
-  times: "×",
-  laquo: "«",
-  raquo: "»",
-  // Invisible or space-like characters, written as code points on purpose (they
-  // cannot be told apart in a source file). htmlToLines drops or collapses them.
-  shy: String.fromCharCode(0xad),
-  zwnj: String.fromCharCode(0x200c),
-  zwj: String.fromCharCode(0x200d),
-  ensp: String.fromCharCode(0x2002),
-  emsp: String.fromCharCode(0x2003),
-  thinsp: String.fromCharCode(0x2009),
-  hairsp: String.fromCharCode(0x200a),
-  lrm: String.fromCharCode(0x200e),
-  rlm: String.fromCharCode(0x200f),
-};
-
-function safeCodePoint(code) {
-  try {
-    return String.fromCodePoint(code);
-  } catch {
-    return "";
-  }
-}
-
-/** One pass, so "&amp;lt;" becomes "&lt;" and never "<". */
-export function decodeEntities(str) {
-  return String(str).replace(
-    /&(?:#(\d+)|#x([0-9a-f]+)|([a-z][a-z0-9]*));/gi,
-    (whole, dec, hex, name) => {
-      if (dec !== undefined) return safeCodePoint(Number(dec));
-      if (hex !== undefined) return safeCodePoint(parseInt(hex, 16));
-      // hasOwn: "&constructor;" must stay text, not become Object's constructor.
-      const key = name.toLowerCase();
-      return Object.hasOwn(ENTITIES, key) ? ENTITIES[key] : whole;
-    },
-  );
-}
-
+// Only the decoding of character references is shared (scripts/lib/entities.mjs).
 const collapse = (text) =>
   String(text ?? "")
     .replace(/\s+/g, " ")

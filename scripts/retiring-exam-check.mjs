@@ -145,6 +145,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
 import { appendStepSummary, warnLoud, writeOutput } from "./lib/actions.mjs";
 import { EXAM_AREAS } from "./lib/areas.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 import { ensureLabel, listOpenIssues, makeGh, touchedOn } from "./lib/gh.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 import { readExamName } from "../src/utils/exam-name.mjs";
@@ -396,44 +397,6 @@ export function formatLongDate(iso) {
 // ---------------------------------------------------------------------------
 // HTML helpers (Learn pages are server rendered, the tables are plain <table>s)
 // ---------------------------------------------------------------------------
-
-const ENTITIES = {
-  amp: "&",
-  lt: "<",
-  gt: ">",
-  quot: '"',
-  apos: "'",
-  nbsp: " ",
-  ndash: "–",
-  mdash: "—",
-  hellip: "…",
-  lsquo: "‘",
-  rsquo: "’",
-  ldquo: "“",
-  rdquo: "”",
-  shy: "",
-  zwnj: "",
-  zwj: "",
-};
-
-function safeCodePoint(n) {
-  return Number.isInteger(n) && n > 0 && n <= 0x10ffff
-    ? String.fromCodePoint(n)
-    : "";
-}
-
-export function decodeEntities(str) {
-  return String(str).replace(
-    /&(?:#(\d+)|#x([0-9a-f]+)|([a-z][a-z0-9]*));/gi,
-    (whole, dec, hex, name) => {
-      if (dec !== undefined) return safeCodePoint(Number(dec));
-      if (hex !== undefined) return safeCodePoint(parseInt(hex, 16));
-      const key = name.toLowerCase();
-      // hasOwn: "&constructor;" must stay text
-      return Object.hasOwn(ENTITIES, key) ? ENTITIES[key] : whole;
-    },
-  );
-}
 
 const INVISIBLE = /[­​-‍⁠﻿]/g;
 

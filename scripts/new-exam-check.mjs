@@ -404,6 +404,7 @@ import {
   writeOutput,
 } from "./lib/actions.mjs";
 import { AREA_BY_PREFIX, UNCOVERED_CODES } from "./lib/areas.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 import {
   readHistory,
   recordGuides,
@@ -700,38 +701,6 @@ const warnLoud = (message) =>
 // Plain code-point order, independent of the runner's locale.
 const byCodePoint = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const sortedStrings = (values) => [...new Set(values)].sort(byCodePoint);
-
-export function decodeEntities(str) {
-  return str
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&#x27;/gi, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&ndash;/g, "–")
-    .replace(/&mdash;/g, "—")
-    .replace(/&lsquo;/g, "‘")
-    .replace(/&rsquo;/g, "’")
-    .replace(/&ldquo;/g, "“")
-    .replace(/&rdquo;/g, "”")
-    .replace(/&hellip;/g, "…")
-    .replace(/&bull;/g, "•")
-    .replace(/&#(\d+);/g, (_, code) => safeCodePoint(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code) =>
-      safeCodePoint(parseInt(code, 16)),
-    )
-    .replace(/&amp;/g, "&");
-}
-
-function safeCodePoint(code) {
-  try {
-    return String.fromCodePoint(code);
-  } catch {
-    return "";
-  }
-}
 
 export function stripTags(html) {
   return decodeEntities(html.replace(/<[^>]*>/g, ""))

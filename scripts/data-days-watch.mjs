@@ -37,6 +37,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { decodeEntities } from "./lib/entities.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -182,30 +183,6 @@ async function readLink(link, config) {
 // ---------------------------------------------------------------------------
 // The feed
 // ---------------------------------------------------------------------------
-
-const ENTITIES = {
-  amp: "&",
-  lt: "<",
-  gt: ">",
-  quot: '"',
-  apos: "'",
-  nbsp: " ",
-};
-
-function decodeEntities(text) {
-  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, name) => {
-    if (name[0] === "#") {
-      const code =
-        name[1].toLowerCase() === "x"
-          ? parseInt(name.slice(2), 16)
-          : parseInt(name.slice(1), 10);
-      return Number.isFinite(code) && code > 0 && code < 0x110000
-        ? String.fromCodePoint(code)
-        : "";
-    }
-    return ENTITIES[name.toLowerCase()] ?? whole;
-  });
-}
 
 const tagText = (block, tag) => {
   const start = block.indexOf(`<${tag}>`);

@@ -58,6 +58,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
 import { appendStepSummary, warnLoud, writeOutput } from "./lib/actions.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 
 export { retryDelayMs };
@@ -127,63 +128,6 @@ export function loadConfig(env = process.env) {
 // ---------------------------------------------------------------------------
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-const ENTITIES = {
-  amp: "&",
-  lt: "<",
-  gt: ">",
-  quot: '"',
-  apos: "'",
-  nbsp: " ",
-  ndash: "–",
-  mdash: "—",
-  lsquo: "‘",
-  rsquo: "’",
-  ldquo: "“",
-  rdquo: "”",
-  hellip: "…",
-  bull: "•",
-  middot: "·",
-  copy: "©",
-  reg: "®",
-  trade: "™",
-  times: "×",
-  laquo: "«",
-  raquo: "»",
-  // Invisible or space-like characters, written as code points on purpose (they
-  // cannot be told apart in a source file). htmlToLines drops or collapses them.
-  shy: String.fromCharCode(0xad),
-  zwnj: String.fromCharCode(0x200c),
-  zwj: String.fromCharCode(0x200d),
-  ensp: String.fromCharCode(0x2002),
-  emsp: String.fromCharCode(0x2003),
-  thinsp: String.fromCharCode(0x2009),
-  hairsp: String.fromCharCode(0x200a),
-  lrm: String.fromCharCode(0x200e),
-  rlm: String.fromCharCode(0x200f),
-};
-
-function safeCodePoint(code) {
-  try {
-    return String.fromCodePoint(code);
-  } catch {
-    return "";
-  }
-}
-
-/** One pass, so "&amp;lt;" becomes "&lt;" and never "<". */
-export function decodeEntities(str) {
-  return String(str).replace(
-    /&(?:#(\d+)|#x([0-9a-f]+)|([a-z][a-z0-9]*));/gi,
-    (whole, dec, hex, name) => {
-      if (dec !== undefined) return safeCodePoint(Number(dec));
-      if (hex !== undefined) return safeCodePoint(parseInt(hex, 16));
-      // hasOwn: "&constructor;" must stay text, not become Object's constructor.
-      const key = name.toLowerCase();
-      return Object.hasOwn(ENTITIES, key) ? ENTITIES[key] : whole;
-    },
-  );
 }
 
 const collapse = (text) =>

@@ -154,6 +154,7 @@ import {
 } from "./lib/actions.mjs";
 import { AREA_BY_PREFIX, UNCOVERED_CODES } from "./lib/areas.mjs";
 import { announcementState } from "./lib/beta-note.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -345,52 +346,6 @@ function sleep(ms) {
  * on a GitHub runner, as a workflow annotation shown on the run summary page.
  */
 const warnLoud = (message) => warn(message, { title: "Skills Hub Watch" });
-
-const ENTITIES = {
-  amp: "&",
-  lt: "<",
-  gt: ">",
-  quot: '"',
-  apos: "'",
-  nbsp: " ",
-  ndash: "–",
-  mdash: "—",
-  lsquo: "‘",
-  rsquo: "’",
-  ldquo: "“",
-  rdquo: "”",
-  hellip: "…",
-  bull: "•",
-  middot: "·",
-  copy: "©",
-  reg: "®",
-  trade: "™",
-  times: "×",
-  laquo: "«",
-  raquo: "»",
-};
-
-function safeCodePoint(code) {
-  try {
-    return String.fromCodePoint(code);
-  } catch {
-    return "";
-  }
-}
-
-/** One pass, so "&amp;lt;" becomes "&lt;" and never "<". */
-export function decodeEntities(str) {
-  return String(str).replace(
-    /&(?:#(\d+)|#x([0-9a-f]+)|([a-z][a-z0-9]*));/gi,
-    (whole, dec, hex, name) => {
-      if (dec !== undefined) return safeCodePoint(Number(dec));
-      if (hex !== undefined) return safeCodePoint(parseInt(hex, 16));
-      // hasOwn: "&constructor;" must stay text, not become Object's constructor.
-      const key = name.toLowerCase();
-      return Object.hasOwn(ENTITIES, key) ? ENTITIES[key] : whole;
-    },
-  );
-}
 
 const collapse = (text) =>
   String(text ?? "")

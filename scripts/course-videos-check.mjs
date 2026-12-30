@@ -116,6 +116,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { appendStepSummary, warnLoud, writeOutput } from "./lib/actions.mjs";
 import { EXAM_AREAS } from "./lib/areas.mjs";
 import { courseCode, describeSuggestion } from "./lib/course-placement.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 import { PLAYLIST_PAGE, readPlaylistPage } from "./lib/playlist-page.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 
@@ -236,20 +237,6 @@ function sleep(ms) {
 
 // Plain code-point order, independent of the runner's locale.
 const byCodePoint = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
-
-export function decodeEntities(text) {
-  return String(text ?? "")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#0*39;|&apos;/gi, "'")
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) =>
-      String.fromCodePoint(parseInt(hex, 16)),
-    )
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)));
-}
 
 function cleanText(text) {
   return String(text ?? "")

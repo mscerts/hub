@@ -31,6 +31,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { appendStepSummary, warnLoud, writeOutput } from "./lib/actions.mjs";
 import { EXAM_AREAS } from "./lib/areas.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -334,27 +335,13 @@ export function videoKind(video, guides) {
 
 // --- The feed ---------------------------------------------------------------------------------------------------
 
-const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
-export function decodeXml(text) {
-  return String(text ?? "").replace(
-    /&(?:#x([0-9a-f]+)|#(\d+)|(amp|lt|gt|quot|apos));/gi,
-    (whole, hex, dec, name) => {
-      if (name) return ENTITIES[name.toLowerCase()];
-      const point = hex ? parseInt(hex, 16) : Number(dec);
-      return Number.isFinite(point) && point > 0 && point <= 0x10ffff
-        ? String.fromCodePoint(point)
-        : whole;
-    },
-  );
-}
-
 const tag = (block, name) => {
   const match = new RegExp(
     `<${name}\\b[^>]*>([\\s\\S]*?)<\\/${name}\\s*>`,
     "i",
   ).exec(block);
   return match
-    ? decodeXml(match[1].replace(/<!\[CDATA\[|\]\]>/g, "")).trim()
+    ? decodeEntities(match[1].replace(/<!\[CDATA\[|\]\]>/g, "")).trim()
     : "";
 };
 
