@@ -644,7 +644,7 @@ Scheduled GitHub Actions workflows, each with a dependency-free Node script in `
 | Schedule Watch                            | Daily, one issue with the scheduled workflows that have had no good run for longer than their timetable allows (a crash, a time-out, a rejected push, a job GitHub does not start)                   | `docs/monitors/schedule-watch.md`          |
 | Archive Retired Exams                     | Not a monitor: moves the page and the lab page of every exam with the `RETIRED` badge into the archive (links, redirects, route baseline), after a build and the content tests                       | `docs/monitors/archive-retired-exams.md`   |
 
-`docs/monitors/learn-research-caches.md` is not a monitor: it records where the Microsoft Learn research caches live (`mscerts/learnsync`) and which monitor reads them. The Missing Resources Audit stays in this file: it is a script run by hand, not a workflow.
+`docs/monitors/learn-research-caches.md` is not a monitor: it records where the Microsoft Learn research caches live (`mscerts/learnsync`) and which monitors read them. The Missing Resources Audit stays in this file: it is a script run by hand, not a workflow.
 
 Rules:
 

@@ -41,7 +41,7 @@ Scripts are in `scripts/`, workflows in `.github/workflows/`, trackers in `src/d
 | Schedule Watch | GitHub itself: every workflow with a schedule that has had no good run for longer than its timetable allows (a crash, a time-out, a rejected push, a job that GitHub does not start) goes onto one issue | `schedule-watch.mjs` | `schedule-watch.yml` | none | [schedule-watch.md](schedule-watch.md) |
 | Archive Retired Exams | Not a monitor: moves the page and the lab page of every exam with the `RETIRED` badge into the archive, with its links, redirects and route baseline, and builds the site before it commits | `archive-retired-exams.mjs` | `archive-retired-exams.yml` | none (it edits `src/content/`, `astro.config.mjs` and `public-routes.json`) | [archive-retired-exams.md](archive-retired-exams.md) |
 
-[learn-research-caches.md](learn-research-caches.md) is not a monitor: it records where the Microsoft Learn research caches live (`mscerts/learnsync`) and which monitor reads them.
+[learn-research-caches.md](learn-research-caches.md) is not a monitor: it records where the Microsoft Learn research caches live (`mscerts/learnsync`) and which monitors read them.
 
 ## Shared conventions
 
