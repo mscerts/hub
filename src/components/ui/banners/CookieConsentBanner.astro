@@ -14,6 +14,7 @@ interface Props {
     role="region"
     aria-label="Cookie Consent Banner"
     id="cookie-consent-banner"
+    data-nosnippet
     style="visibility: hidden; opacity: 0;"
   >
     <div
@@ -92,6 +93,7 @@ interface Props {
 </cookie-consent-banner>
 <script>
   import { cookieConsentManager } from '../../../utils/cookieConsent.ts';
+  import { focusMainContent } from '../../../utils/focus-main-content.ts';
   
   class CookieConsentBanner extends HTMLElement {
     connectedCallback() {
@@ -107,6 +109,7 @@ interface Props {
          acceptMobile.addEventListener('click', () => {
            this.hideBanner();
            cookieConsentManager.acceptAll();
+           focusMainContent();
         });
       }
       
@@ -114,6 +117,7 @@ interface Props {
          acceptDesktop.addEventListener('click', () => {
            this.hideBanner();
            cookieConsentManager.acceptAll();
+           focusMainContent();
         });
       }
 
@@ -135,6 +139,7 @@ interface Props {
          rejectMobile.addEventListener('click', () => {
            this.hideBanner();
            cookieConsentManager.rejectAll();
+           focusMainContent();
          });
        }
 
@@ -142,26 +147,30 @@ interface Props {
          rejectDesktop.addEventListener('click', () => {
            this.hideBanner();
            cookieConsentManager.rejectAll();
+           focusMainContent();
          });
        }
       
        this.showBannerIfNeeded();
-       window.addEventListener('cookiePreferencesClosed', () => this.showBannerIfNeeded());
+       // Closed without a choice: the banner is back at once, so that the focus can return to its Customize button
+       window.addEventListener('cookiePreferencesClosed', () => this.showBannerIfNeeded(0));
      }
 
-     showBannerIfNeeded() {
+     showBannerIfNeeded(delay = 1000) {
        const state = cookieConsentManager.getState();
        const banner = this.querySelector('#cookie-consent-banner') as HTMLElement;
        if (!banner) return;
 
        if (!state.preferences) {
-         setTimeout(() => {
+         const show = () => {
            if (!cookieConsentManager.getState().preferences) {
              banner.style.visibility = 'visible';
              banner.style.opacity = '1';
              banner.style.transition = 'opacity 0.3s ease-in-out';
            }
-         }, 1000);
+         };
+         if (delay > 0) setTimeout(show, delay);
+         else show();
        } else {
          this.hideBanner();
        }

@@ -138,6 +138,10 @@ interface Props {
     <a class="skip-to-main" href={wide ? "#docs-main" : "#main-content"}>
       Skip to main content
     </a>
+    {/*
+    The banner covers the lower part of the screen, so it comes early for the keyboard too: right after the skip link.
+    */}
+    <CookieConsentBanner />
     {ANNOUNCEMENT.enabled && <AnnouncementBanner {...ANNOUNCEMENT} />}
     {/*
     Setting up the main structure of the page.
@@ -152,14 +156,12 @@ interface Props {
       ]}
     >
       <Navbar />
-      <main id="main-content" tabindex="-1">
+      <main id="main-content" tabindex="-1" class="outline-hidden">
         <slot />
       </main>
     </div>
     <FooterSection />
 
-    <!-- Cookie Consent Components -->
-    <CookieConsentBanner />
     <CookieConsentModal />
 
     <script>

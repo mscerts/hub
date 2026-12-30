@@ -150,6 +150,7 @@
 
 <script>
   import { cookieConsentManager } from '../../../utils/cookieConsent.ts';
+  import { focusMainContent } from '../../../utils/focus-main-content.ts';
   
   class CookieConsentModal {
     private modal: HTMLElement;
@@ -290,8 +291,9 @@
           previous?.isConnected &&
           previous.getClientRects().length > 0 &&
           getComputedStyle(previous).visibility !== 'hidden';
-        const fallback = document.getElementById('cookie-preferences-btn');
-        (previousIsVisible ? previous : fallback)?.focus();
+        // The Customize button of the banner is gone after a choice, and the reader stays where they are
+        if (previousIsVisible) previous.focus({ preventScroll: true });
+        else focusMainContent();
       };
       const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches
         ? 0

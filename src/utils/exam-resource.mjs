@@ -77,15 +77,15 @@ const isDocumentation = (host, path) =>
  */
 const kinds = [
   ["Study guide", /study guide(?! course)/i],
-  ["Applied Skills", (title, host, path) => /\/applied-skills\//.test(path)],
+  ["Applied Skills", (_title, _host, path) => /\/applied-skills\//.test(path)],
   ["Certification", (title) => /^Microsoft Certified:/.test(title)],
-  ["Exam booking", (title, host) => host === "certiport.pearsonvue.com"],
+  ["Exam booking", (_title, host) => host === "certiport.pearsonvue.com"],
   ["Free account", /free account/i],
   ["Practice environment", /developer tenant|playground|demo environment/i],
   ["Code sample", /solution accelerator/i],
   ["Blog", /\bblog\b/i],
   ["Documentation", /documentation/i],
-  ["Documentation", (title, host, path) => isDocumentation(host, path)],
+  ["Documentation", (_title, host, path) => isDocumentation(host, path)],
   ["Lab", /\blabs?\b/i],
   ["Game", /\bgame\b/i],
   ["Course", /\b(course|academy)\b|for beginners/i],

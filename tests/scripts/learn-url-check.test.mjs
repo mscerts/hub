@@ -2707,7 +2707,7 @@ test("the issue names every check that works with the stale part of the data, an
   const named = (status, ledger) =>
     affectedReaders(judge(status, ledger).problems).map((r) => r.name);
   const all = DATA_READERS.map((r) => r.name);
-  const [urls, labs, ended, courses, tools] = all;
+  const [urls, labs, ended, , tools] = all;
   assert.equal(all.length, 5);
   assert.deepEqual(named(freshStatus()), []);
   // Learn's modules and courses are read by all of them, the documentation pages by all but the course tracker
