@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parseFragment, serializeOuter } from "parse5";
-import { readFileSync } from "node:fs";
+import { globSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { renderTabPanels } from "../../src/utils/render-tabs.mjs";
@@ -45,6 +45,123 @@ test("exam filters distinguish paid tests, books, hub courses and restricted tra
     examResource("Videos", "ESI", "https://esi.microsoft.com/").access,
     "Restricted",
   );
+});
+
+test("a resource is called what it is, not after the tab it stands in", () => {
+  const learn = "https://learn.microsoft.com";
+  for (const [group, title, href, format] of [
+    [
+      "Misc",
+      "Microsoft Azure Free Account",
+      "https://azure.microsoft.com/free",
+      "Free account",
+    ],
+    [
+      "Misc",
+      "Microsoft 365 E5 Developer Tenant",
+      "https://developer.microsoft.com/x",
+      "Practice environment",
+    ],
+    [
+      "Misc",
+      "KodeKloud Azure Playground",
+      "https://kodekloud.com/x",
+      "Practice environment",
+    ],
+    [
+      "Misc",
+      "Schedule a Certiport Exam",
+      "https://certiport.pearsonvue.com/x",
+      "Exam booking",
+    ],
+    [
+      "Misc",
+      "Microsoft Applied Skills: Load Testing",
+      `${learn}/credentials/applied-skills/x`,
+      "Applied Skills",
+    ],
+    [
+      "Misc",
+      "Study guide for the Applied Skills assessment",
+      `${learn}/credentials/applied-skills/resources/study-guides/x`,
+      "Study guide",
+    ],
+    [
+      "Misc",
+      "Microsoft Agent Academy",
+      "https://microsoft.github.io/agent-academy/",
+      "Course",
+    ],
+    [
+      "Misc",
+      "Python, John Savill",
+      "https://www.youtube.com/watch?v=x",
+      "Video",
+    ],
+    ["Misc", "A thing nobody has named", "https://unknown.example/x", "Misc"],
+    // "labs" is a word of its own: Whizlabs sells courses
+    [
+      "Paid",
+      "WhizLabs Coursera Course",
+      "https://www.coursera.org/x",
+      "Course",
+    ],
+    [
+      "Paid",
+      "Cloudguides Follow Labs AZ-104",
+      "https://www.cloudguides.com/x",
+      "Lab",
+    ],
+    // a page of Microsoft's documentation or help is no course; training and our own courses are
+    [
+      "Text",
+      "AI Agent Orchestration Patterns",
+      `${learn}/azure/architecture/x`,
+      "Documentation",
+    ],
+    [
+      "Text",
+      "Excel Help & Learning",
+      "https://support.microsoft.com/excel",
+      "Documentation",
+    ],
+    ["Text", "Manage your tenant", `${learn}/training/paths/x`, "Course"],
+    ["Text", "AZ-104 Study Guide Course", "/certs/courses/az-104/", "Course"],
+  ])
+    assert.equal(examResource(group, title, href).format, format, title);
+});
+
+test("no resource of an exam page only says Misc", () => {
+  const root = join(import.meta.dirname, "../..");
+  let cards = 0;
+  for (const file of globSync("src/content/{docs,archive}/*/*.mdx", {
+    cwd: root,
+  })) {
+    const page = readFileSync(join(root, file), "utf8").replace(
+      /\{\/\*[\s\S]*?\*\/\}/g,
+      "",
+    );
+    for (const [, own, content] of page.matchAll(
+      /<TabItem([^>]*\blabel="Misc"[^>]*)>([\s\S]*?)<\/TabItem>/g,
+    ))
+      for (const [, attributes] of content.matchAll(
+        /<LinkCard\s([^>]*?)\/>/g,
+      )) {
+        const read = (name, text = attributes) =>
+          text.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
+        const written = "data-resource-format";
+        const format =
+          read(written) ??
+          read(written, own) ??
+          examResource("Misc", read("title"), read("href")).format;
+        cards++;
+        assert.ok(
+          format && format !== "Misc",
+          `${file}: "${read("title")}" only says "Misc". Say what it is, with a line in the table "kinds" of src/utils/exam-resource.mjs or with ${written} on the card.`,
+        );
+      }
+  }
+  assert.ok(cards > 60, `${cards} cards read`);
 });
 
 test("exam resources stay visible and preserve old tab targets", () => {

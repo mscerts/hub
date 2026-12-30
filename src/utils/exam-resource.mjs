@@ -63,6 +63,39 @@ const costs = new Map(
   }),
 );
 
+/** Everything on Microsoft Learn except its training, its credentials and its videos is documentation. */
+const isDocumentation = (host, path) =>
+  host === "support.microsoft.com" ||
+  host === "docs.github.com" ||
+  (host === "learn.microsoft.com" &&
+    !/^\/(training|credentials|shows|events|collections)(\/|$)/.test(path));
+
+/**
+ * What a resource is when the tab does not say it: the first name whose words are in the title, or whose address fits.
+ * A resource of the Misc tab that no line fits says "Misc"; a test names it, so that a line or the card's own
+ * `data-resource-format` can say what it is.
+ */
+const kinds = [
+  ["Study guide", /study guide(?! course)/i],
+  ["Applied Skills", (title, host, path) => /\/applied-skills\//.test(path)],
+  ["Certification", (title) => /^Microsoft Certified:/.test(title)],
+  ["Exam booking", (title, host) => host === "certiport.pearsonvue.com"],
+  ["Free account", /free account/i],
+  ["Practice environment", /developer tenant|playground|demo environment/i],
+  ["Code sample", /solution accelerator/i],
+  ["Blog", /\bblog\b/i],
+  ["Documentation", /documentation/i],
+  ["Documentation", (title, host, path) => isDocumentation(host, path)],
+  ["Lab", /\blabs?\b/i],
+  ["Game", /\bgame\b/i],
+  ["Course", /\b(course|academy)\b|for beginners/i],
+];
+
+const kindOf = (title, { host, path }) =>
+  kinds.find(([, fits]) =>
+    fits instanceof RegExp ? fits.test(title) : fits(title, host, path),
+  )?.[0];
+
 /** The properties a reader can filter the resources by, in the order in which a card shows them. */
 export const RESOURCE_FACETS = ["source", "provider", "format", "access"];
 
@@ -116,9 +149,8 @@ export function examResource(group, title, href) {
   else if (/John Savill/i.test(title)) provider = "John Savill";
   else if (host === "aka.ms") provider = "Microsoft";
 
-  let format = "Course";
+  let format = group === "Misc" ? "Misc" : "Course";
   if (group === "Tests") format = "Practice test";
-  else if (group === "Misc") format = "Misc";
   else if (host === "amzn.to" || /\bbook\b|Exam Ref/i.test(title))
     format = "Book";
   else if (provider === "Microsoft ESI") format = "Course,Instructor-led";
@@ -126,8 +158,9 @@ export function examResource(group, title, href) {
   else if (provider === "Udemy") format = "Course,Video";
   else if (group === "Videos")
     format = /course/i.test(title) ? "Course,Video" : "Video";
-  else if (/documentation/i.test(title)) format = "Documentation";
-  else if (/labs\b/i.test(title)) format = "Lab";
+  else if (group === "Misc" && /(^|\.)youtu(be\.com|\.be)$/.test(host))
+    format = "Video";
+  else format = kindOf(title, { host, path: url.pathname }) ?? format;
 
   let access =
     source === "Third-party" ? (costs.get(host) ?? "Check provider") : "Free";
