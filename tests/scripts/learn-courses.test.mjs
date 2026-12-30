@@ -1036,6 +1036,15 @@ test("the cards a person would add: the Learn page, and the recording when there
     ],
   );
   // a four-digit course's code says nothing about its topic: the Learn card carries the course title
+  // the short link leads to a playlist that is gone, or to another course: no card for it
+  for (const wrong of [{ missing: true }, { other: "AI-901: AI" }])
+    assert.equal(
+      suggestedCards(
+        other,
+        new Map([["AI-3026", { playlist: "PL", ...wrong }]]),
+      ).length,
+      1,
+    );
   assert.deepEqual(
     suggestedCards({ ...other, title: 'Build "agents" with Foundry' }),
     [

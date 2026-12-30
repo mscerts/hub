@@ -708,7 +708,9 @@ export function suggestedCards(course, videos = new Map()) {
       ? `<LinkCard title="Microsoft Learn" href="${href}" target="_blank"/>`
       : `<LinkCard title="Microsoft Learn ${label} Course" href="${href}" target="_blank"${topic}/>`,
   );
-  if (course.code && videos.get(course.code)?.playlist)
+  const video = videos.get(course.code);
+  // not while the short link leads to a playlist that does not exist or is another course's
+  if (course.code && video?.playlist && !video.missing && !video.other)
     cards.push(
       `<LinkCard title="Microsoft Learn ${course.code} Course on YouTube" href="https://aka.ms/${course.code}onYouTube" target="_blank"/>`,
     );
