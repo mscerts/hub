@@ -17,9 +17,13 @@ const PRODUCT_PAGES = 5;
 const NO_PRODUCT =
   /\b(cli|powershell|portal|bicep|terraform|template|overview|preview|classic)\b/;
 
+/** Characters nobody sees: some of Learn's titles end with a zero-width space. */
+const UNSEEN = /[\u00ad\u200b-\u200f\u2060\ufeff]/g;
+
 /** The title as the page shows it: a catalog title can have the site's old name and a note for Microsoft's writers. */
 const shown = (title) =>
   title
+    .replace(UNSEEN, "")
     .replace(/\s+/g, " ")
     .trim()
     .replace(/^(["'])(.+)\1 #.*$/, "$2")
@@ -58,9 +62,10 @@ function productReader(titles) {
 
 /**
  * What Learn calls a page now. `docs` is learnsync's documentation catalog ([{ url, title }]) and `modules` its module
- * catalog ([{ path, title }]). Returns (path, title) => null when the title still says the same, else { title }: the
- * catalog's title with the product, the way the builder takes it. A course cannot hold every title: { title, held } says that
- * the new one marks the page as ended or as an exercise, so a person has to decide about the page.
+ * catalog ([{ path, title }]). Returns (path, title) => null when the title still says the same (and has no character
+ * that nobody sees), else { title }: the catalog's title with the product, the way the builder takes it. A course
+ * cannot hold every title: { title, held } says that the new one marks the page as ended or as an exercise, so a
+ * person has to decide about the page.
  *
  * Most titles end with the name of the product, and whether the catalog has it depends on where it found the title:
  * that alone is no new title. An address that two modules share has no title that can be trusted.
@@ -85,7 +90,8 @@ export function titleReader({ docs = [], modules = [] }) {
     const kind = path.startsWith("/training/modules/") ? "module" : "docs";
     const plain = (text) =>
       words(kind === "docs" ? products(path, text) : text);
-    if (plain(title) === plain(ours)) return null;
+    if (plain(title) === plain(ours) && ours === ours.replace(UNSEEN, ""))
+      return null;
     const held = isClassic({ title, path })
       ? "Microsoft marks the page as ended"
       : handsOnReason({ kind, path, title });

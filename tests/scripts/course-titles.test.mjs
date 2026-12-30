@@ -35,6 +35,7 @@ const titleNow = titleReader({
     doc("/azure/renamed", "Copy blobs with AzCopy v10 - Azure Storage"),
     doc("/azure/kms", "Enable KMS (preview) - Azure Storage"),
     doc("/azure/tools", "Create a vault - Azure CLI"),
+    doc("/azure/unseen", "Manage your\u00ad posture\u200b - Azure Storage"),
     doc(
       "/dynamics365/orders",
       "Post orders - Supply Chain Management | Dynamics 365",
@@ -60,6 +61,7 @@ test("a title that says the same is right, whatever its case, its marks and the 
     ["/azure/blobs", "Access tiers for blob data - Azure Storage"],
     ["/azure/blobs", "Access Tiers for Blob Data"],
     ["/azure/blobs", "Access tiers  for blob-data – Azure Storage"],
+    ["/azure/unseen", "Manage your posture"],
     ["/dynamics365/orders", "Post orders"],
     ["/dynamics365/orders", "Post orders - Supply Chain Management"],
     ["/training/modules/agents", "Agents (Microsoft Copilot)"],
@@ -91,6 +93,12 @@ test("another title is Learn's own, as the catalog has it", () => {
       "/power-platform/dependencies",
       '"Check for dependencies | Microsoft Docs" # Intent and product brand in a unique string',
       "Check for dependencies",
+    ],
+    // nobody sees a zero-width space, so it goes, in Learn's title and in ours
+    [
+      "/azure/unseen",
+      "Manage your posture\u200b",
+      "Manage your posture - Azure Storage",
     ],
     // the title of a module has no product at its end
     ["/training/modules/sql", "Query data", "Query data - Azure Storage"],
