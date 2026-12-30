@@ -13,6 +13,8 @@ export function pageState({ status, url }, address) {
   const asked = new URL(address);
   const answered = URL.parse(url ?? "");
   if (status !== 200 || answered?.host !== asked.host) return "unknown";
-  const page = ({ pathname }) => pathname.replace(/\/$/, "").toLowerCase();
+  // Learn puts the language in front of an address without one
+  const page = ({ pathname }) =>
+    pathname.toLowerCase().replace(/^\/[a-z]{2}-[a-z]{2}(?=\/)|\/$/g, "");
   return page(answered) === page(asked) ? "there" : "gone";
 }

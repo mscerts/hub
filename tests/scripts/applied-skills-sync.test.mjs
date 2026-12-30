@@ -98,7 +98,7 @@ function setup() {
   return {
     run: monitor.run,
     addPage,
-    /** What Learn says: the listing, and the page of each skill (a number is an HTTP status). */
+    /** What Learn says: the listing, and the page of each skill (a number is an HTTP status, an object a route). */
     serve: ({ listing, pages = {}, listingBody }) => {
       const routes = {
         [LISTING_URL]: {
@@ -109,7 +109,11 @@ function setup() {
       };
       for (const [slug, page] of Object.entries(pages)) {
         routes[detailUrl(slug)] =
-          typeof page === "number" ? { status: page } : { body: page };
+          typeof page === "number"
+            ? { status: page }
+            : typeof page === "string"
+              ? { body: page }
+              : page;
       }
       writeFileSync(routesFile, JSON.stringify(routes));
     },
@@ -202,7 +206,7 @@ test("a change is reported once: the same listing again says nothing and does no
   }
 });
 
-test("a skill that leaves the listing while a lab page still links it is reported as retired, once, and kept for the lab page", async () => {
+test("a skill whose page is gone while a lab page still links it is reported as retired, once, and kept for the lab page", async () => {
   const site = setup();
   const pages = {
     "skill-a": detailPage("Skill A"),
@@ -330,10 +334,66 @@ test("a page of Learn that cannot be read does not withdraw a retirement date", 
   const listing = [listed(...A), listed(...B)];
   site.serve({ listing, pages });
   await site.run();
-  site.serve({ listing, pages: { ...pages, "skill-a": 404 } });
+  site.serve({ listing, pages: { ...pages, "skill-a": "<p>Try again</p>" } });
   const run = await site.run();
+  assert.match(run.stderr, /could not read .* "skill-a"/);
   assert.equal(run.outputs.changes_found, "false", run.report);
   assert.equal(site.cache().active[0].retirementDate, "2099-03-31");
+});
+
+test("the skill's own page decides: the listing may still name a skill that is gone, or leave out one that works", async () => {
+  const site = setup();
+  const pages = {
+    "skill-a": detailPage("Skill A"),
+    "skill-b": detailPage("Skill B"),
+    "skill-c": detailPage("Skill C"),
+  };
+  const all = [listed(...A), listed(...B), listed(...C)];
+  site.serve({ listing: all, pages });
+  await site.run();
+
+  // left out, but its page works: nothing happens
+  site.serve({ listing: all.slice(1), pages });
+  assert.deepEqual((await site.run()).outputs, QUIET);
+  assert.deepEqual(names(site.cache().active), ["Skill A", "Skill B"]);
+
+  // listed, but its address leads somewhere else
+  const elsewhere = {
+    url: "https://learn.microsoft.com/en-us/credentials/browse/",
+    body: detailPage("Browse credentials"),
+  };
+  for (const page of [elsewhere, 404]) {
+    site.serve({ listing: all, pages: { ...pages, "skill-a": page } });
+    const gone = await site.run();
+    assert.match(gone.report, /### Retired Applied Skills \(1\)/);
+    assert.ok(gone.report.includes("| Skill A | — | labs/azure/lab-a | "));
+    assert.deepEqual(names(site.cache().retiring), ["Skill A"]);
+
+    // a day on which its page cannot be read does not bring it back, and nothing is said twice
+    site.serve({ listing: all, pages: { ...pages, "skill-a": "" } });
+    assert.deepEqual((await site.run()).outputs, QUIET);
+
+    // the page works again
+    site.serve({ listing: all, pages });
+    assert.equal((await site.run()).outputs.changes_found, "false");
+    assert.deepEqual(names(site.cache().active), ["Skill A", "Skill B"]);
+  }
+});
+
+test("a skill that only a page of ours names is left alone until its page can be read", async () => {
+  const site = setup();
+  const listing = [listed(...B), listed(...C), listed(...D)];
+  const pages = {
+    "skill-b": detailPage("Skill B"),
+    "skill-c": detailPage("Skill C"),
+    "skill-d": detailPage("Skill D"),
+  };
+  site.serve({ listing, pages: { ...pages, "skill-a": "" } });
+  const first = await site.run();
+  assert.doesNotMatch(first.report, /skill-a/);
+  assert.doesNotMatch(site.cacheText(), /skill-a/);
+  site.serve({ listing, pages: { ...pages, "skill-a": 404 } });
+  assert.match((await site.run()).report, /### Retired Applied Skills \(1\)/);
 });
 
 test("a skill can be taken on its retirement day, and is retired from the day after", async () => {
@@ -383,7 +443,10 @@ test("a skill on an exam page is watched as well: its retirement names the page,
   assert.deepEqual(first.active[1].otherPages, ["azure/AZ-104"]);
   assert.deepEqual(first.new[0].otherPages, ["azure/AZ-104"]);
 
-  site.serve({ listing: others, pages });
+  site.serve({
+    listing: others,
+    pages: { ...pages, "skill-b": 404, "skill-c": 404 },
+  });
   const run = await site.run();
   assert.ok(
     run.report.includes("| Skill B | — | labs/azure/lab-a, azure/AZ-104 | "),
@@ -422,6 +485,16 @@ test("a listing or a cache that cannot be trusted fails the run with extraction_
       "too few skills",
       { listing: [listed(...A)], pages },
       /returned only 1 skills \(expected at least 2\)/,
+    ],
+    [
+      "a listing that ends early",
+      { listingBody: JSON.stringify({ count: 3, results: [] }) },
+      /incomplete: 0 of 3 skills arrived/,
+    ],
+    [
+      "a listing without its number of skills",
+      { listingBody: JSON.stringify({ results: [listed(...A)] }) },
+      /incomplete: 1 of undefined skills arrived/,
     ],
   ];
   for (const [what, serve, message] of cases) {

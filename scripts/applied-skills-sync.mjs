@@ -8,11 +8,14 @@
  * Fetches the Applied Skills listing from Microsoft Learn, cross-references
  * it against the pages in this repo that link a skill, and writes
  * src/data_files/applied-skills-cache.json grouped into three categories:
- *   - active   — listed on Microsoft Learn AND linked from a lab page.
- *   - new      — listed on Microsoft Learn but not linked from any lab page
- *                yet; needs to be added to the matching lab page(s).
- *   - retiring — retired or no longer listed on Microsoft Learn but still linked
+ *   - active   — on Microsoft Learn AND linked from a lab page.
+ *   - new      — on Microsoft Learn but not linked from any lab page yet;
+ *                needs to be added to the matching lab page(s).
+ *   - retiring — retired, or its page on Microsoft Learn is gone, but still linked
  *                from a page; needs to be removed from the page(s).
+ * The skill's own page decides whether it is retired or gone (lib/page-gone.mjs).
+ * The listing only names the skills there are: one that it leaves out while its
+ * page works stays where it is.
  * `labPages` are the lab pages that link the skill, and the optional `otherPages`
  * the other live pages that do (some exam pages link one).
  * Entries carry an optional `retirementDate` (YYYY-MM-DD) when the Learn page
@@ -22,9 +25,8 @@
  *
  * Promotion/drop rules applied each run:
  *   - "new" is promoted to "active" once a lab page links to it.
- *   - "active" or "new" becomes "retiring" once it disappears from the
- *     listing.
- *   - "retiring" becomes "active" again if it re-appears in the listing.
+ *   - "active" or "new" becomes "retiring" once its page says so or is gone.
+ *   - "retiring" becomes "active" again if its page works again.
  *   - "retiring" is dropped from the cache once no page links to it anymore
  *     (nothing left to process).
  *
@@ -48,6 +50,7 @@ import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { writeOutput } from "./lib/actions.mjs";
 import { formatLongDate } from "./lib/beta-note.mjs";
+import { pageState } from "./lib/page-gone.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -125,6 +128,7 @@ async function fetchText(url, { attempts = 3, retryOn404 = false } = {}) {
         return {
           ok: true,
           status: response.status,
+          url: response.url,
           text: await response.text(),
         };
       }
@@ -259,6 +263,14 @@ async function fetchListing() {
     if (page.results.length === 0) break;
     results.push(...page.results);
   } while (results.length < count && pagesFetched < 20);
+
+  if (!(results.length >= count)) {
+    fail(
+      `The Applied Skills listing is incomplete: ${results.length} of ${count} skills arrived. ` +
+        "The cache was not modified.",
+    );
+    return null;
+  }
 
   const map = new Map();
   for (const result of results) {
@@ -426,10 +438,6 @@ function parseSkillPage(html) {
   return { name, products, retired, retirementDate };
 }
 
-function isLive(slug, listing, details) {
-  return listing.has(slug) && details.get(slug)?.retired !== true;
-}
-
 async function fetchSkillDetails(universe, listing, baseline) {
   const details = new Map();
   let pageFailures = 0;
@@ -441,33 +449,36 @@ async function fetchSkillDetails(universe, listing, baseline) {
     const slug = slugs[i];
     if (i > 0) await sleep(FETCH_DELAY_MS);
 
-    const response = await fetchText(`${PAGE_BASE}${slug}/`);
+    const address = `${PAGE_BASE}${slug}/`;
+    const response = await fetchText(address);
     const listed = listing.get(slug);
     const prev = baseline.get(slug);
-    const parsed = response.ok ? parseSkillPage(response.text) : null;
+    const state = pageState(response, address);
+    const parsed = state === "there" ? parseSkillPage(response.text) : null;
 
-    if (response.ok && parsed?.name) {
+    if (parsed?.name) {
+      if (!listed && !parsed.retired) {
+        console.log(`"${parsed.name}" is not listed, but its page works.`);
+      }
       details.set(slug, parsed);
       continue;
     }
 
-    if (response.status !== 404) pageFailures++;
-
-    const fallbackName = listed ? listed.title : prev ? prev.entry.name : slug;
-    const fallbackProducts = prev
-      ? prev.entry.products
-      : listed
-        ? listed.displayProducts
-        : [];
-    console.error(
-      `WARNING: could not read Applied Skills page for "${slug}" (status ${
-        response.status ?? "network error"
-      }); using fallback data.`,
-    );
+    const gone = state === "gone";
+    if (!gone) {
+      pageFailures++;
+      console.error(
+        `WARNING: could not read Applied Skills page for "${slug}" (status ${
+          response.status ?? "network error"
+        }); it stays as it was.`,
+      );
+      // only a page of ours names it: nothing to go by before its page can be read
+      if (!listed && !prev) continue;
+    }
     details.set(slug, {
-      name: fallbackName,
-      products: fallbackProducts,
-      retired: false,
+      name: listed ? listed.title : prev ? prev.entry.name : slug,
+      products: prev ? prev.entry.products : (listed?.displayProducts ?? []),
+      retired: gone || prev?.category === "retiring",
       retirementDate: prev?.entry.retirementDate ?? null,
     });
   }
@@ -491,7 +502,7 @@ async function fetchSkillDetails(universe, listing, baseline) {
 // ---------------------------------------------------------------------------
 // Step 5: Categorize
 // ---------------------------------------------------------------------------
-function categorize(universe, listing, baseline, pageScan, details) {
+function categorize(baseline, pageScan, details) {
   const active = [];
   const newArr = [];
   const retiring = [];
@@ -499,12 +510,7 @@ function categorize(universe, listing, baseline, pageScan, details) {
   const newlyRetiring = [];
   const newlyDated = [];
 
-  const slugs = [...universe].sort((a, b) =>
-    a.localeCompare(b, "en", { numeric: true }),
-  );
-
-  for (const slug of slugs) {
-    const detail = details.get(slug);
+  for (const [slug, detail] of details) {
     const prev = baseline.get(slug)?.category;
     const { labPages, otherPages } = pageScan.get(slug) ?? {
       labPages: [],
@@ -522,7 +528,7 @@ function categorize(universe, listing, baseline, pageScan, details) {
         : {}),
     };
 
-    if (isLive(slug, listing, details)) {
+    if (!detail.retired) {
       const dateBefore = baseline.get(slug)?.entry.retirementDate ?? null;
       if (linked && detail.retirementDate !== dateBefore) {
         newlyDated.push({ ...entry, dateBefore });
@@ -532,7 +538,7 @@ function categorize(universe, listing, baseline, pageScan, details) {
         active.push(entry);
       } else if (prev === "retiring") {
         console.log(
-          `"${entry.name}" re-appeared in the listing; moved from retiring back to active.`,
+          `"${entry.name}" works again; moved from retiring back to active.`,
         );
         active.push(entry);
       } else if (prev === "new") {
@@ -561,7 +567,7 @@ function categorize(universe, listing, baseline, pageScan, details) {
 
     if (!linked) {
       console.log(
-        `Dropped "${entry.name}" from the cache (no longer listed, no page links it any more).`,
+        `Dropped "${entry.name}" from the cache (retired, no page links it any more).`,
       );
       continue;
     }
@@ -716,16 +722,16 @@ async function main() {
     newlyNew,
     newlyRetiring,
     newlyDated,
-  } = categorize(universe, listing, baseline, pageScan, details);
+  } = categorize(baseline, pageScan, details);
 
   const baselineKnownCount = baseline.size;
   if (baselineKnownCount >= 1) {
     const pct = (newlyRetiring.length * 100) / baselineKnownCount;
     if (pct > MAX_RETIRED_PCT) {
       fail(
-        `${newlyRetiring.length} of ${baselineKnownCount} previously known Applied Skills disappeared ` +
-          `from the listing at once (${pct.toFixed(1)}%), exceeding MAX_RETIRED_PCT — the listing API ` +
-          "probably changed; the cache was not modified.",
+        `${newlyRetiring.length} of ${baselineKnownCount} previously known Applied Skills are retired or ` +
+          `gone at once (${pct.toFixed(1)}%), exceeding MAX_RETIRED_PCT — the pages of Learn probably ` +
+          "changed; the cache was not modified.",
       );
       return;
     }

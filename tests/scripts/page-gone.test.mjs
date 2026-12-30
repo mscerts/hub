@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { pageState } from "../../scripts/lib/page-gone.mjs";
 
-const learn = "https://learn.microsoft.com/en-us";
+const learn = "https://learn.microsoft.com";
 const address = `${learn}/training/courses/az-104t00`;
 // "gone": where Learn sends the address of MS-102T00, of a course for teachers and of an invented one (2026-12-30)
 const cases = {
-  "there: its own page": [200, address],
+  "there: its own page": [200, `${learn}/en-us/training/courses/az-104t00`],
   "there: its own page, written differently": [
     200,
     `${learn}/training/courses/AZ-104T00/?WT.mc_id=x`,
