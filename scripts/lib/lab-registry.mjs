@@ -852,7 +852,7 @@ export function buildReport({
     lines.push(
       `### Lab pages that lack a page the registry ties to their exam (${check.missing.length})`,
       "",
-      `Add the card to the lab page of the exam (\`AGENTS.md > Lab Page Workflow\`), or put the exam into the entry's \`skip\` list when the page should not have it. ${check.covered} of ${check.pairs} pairs are on their page.`,
+      `Add the card to the lab page of the exam (\`docs/pages/labs.md > Lab Page Workflow\`), or put the exam into the entry's \`skip\` list when the page should not have it. ${check.covered} of ${check.pairs} pairs are on their page.`,
       "",
       ...table(
         ["Exam", "Page", "Type"],

@@ -209,7 +209,10 @@ test("the issue says for each survey whether the exam is new, which hub page it 
   assert.doesNotMatch(report, /Example Person|person@|starttest/);
 
   assert.match(report, /- \[ \] .*Never submit a survey/);
-  assert.match(report, /"Potential Exam Treatment" in `AGENTS\.md`/);
+  assert.match(
+    report,
+    /"Potential Exam Treatment" in `docs\/pages\/potential-and-at-risk-exams\.md`/,
+  );
   assert.match(report, /`src\/data_files\/skills-hub-surveys\.json`/);
   assert.doesNotMatch(report, /skills-hub-posts/);
 });
@@ -336,6 +339,8 @@ async function setup(t) {
           GITHUB_STEP_SUMMARY: file("summary.md"),
           FORCE_BASELINE: "",
           FETCH_ATTEMPTS: "1",
+          // every bad run counts, however soon after the last one
+          FAILURE_COUNT_HOURS: "0",
           TODAY,
           ...extra,
         },
@@ -403,7 +408,10 @@ test("end to end: a silent baseline of the surveys only, nothing for a question 
   assert.match(news.report, /\[`DP-1000`\]\(.*\) \(POTENTIAL\)/);
   assert.equal(JSON.parse(news.tracker).posts.length, 4);
   assert.equal((await run()).output.changes_found, "false", "reported once");
-  assert.deepEqual([...state.paths], ["/feed"], "no page of a survey is read");
+  assert.ok(
+    [...state.paths].every((path) => /^\/feed\?t=\d{10}$/.test(path)),
+    "no page of a survey is read",
+  );
 });
 
 test("end to end: an unreadable feed and a flood of surveys are reported for the board, not for the blog", async (t) => {
@@ -454,15 +462,20 @@ test("the surveys have a job of their own with the steps and conditions of the b
   const [blog, board] = jobs;
   assert.match(board.text, /^ {4}needs: check$/m);
   assert.match(board.text, /^ {4}if: \$\{\{ !cancelled\(\) \}\}$/m);
-  assert.deepEqual(board.permissions, blog.permissions);
+  // The News page has the posts of the blog and not the surveys: only the blog's job starts its update.
+  const { actions, ...permissions } = blog.permissions;
+  assert.equal(actions, "write");
+  assert.deepEqual(board.permissions, permissions);
   assert.equal(board.timeoutMinutes, blog.timeoutMinutes);
   const shape = (job) =>
-    job.steps.map((step) => [
-      step.id,
-      step.condition,
-      step.uses?.ref,
-      step.continueOnError,
-    ]);
+    job.steps
+      .filter((step) => step.name !== "Start the update of the News page")
+      .map((step) => [
+        step.id,
+        step.condition,
+        step.uses?.ref,
+        step.continueOnError,
+      ]);
   assert.deepEqual(shape(board), shape(blog));
 
   assert.equal(blog.env.SOURCE, undefined);

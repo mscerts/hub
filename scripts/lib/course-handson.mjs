@@ -1,8 +1,8 @@
 /**
  * Which pages are hands-on material. The lab pages (src/content/docs/labs/<area>/<code>.mdx) collect it, so a
  * course page does not: an exercise, a simulation, a guided or challenge project, a tutorial or quickstart, an
- * Applied Skill. Pure: no I/O. The rules of exercises, simulations and projects are the ones of AGENTS.md ("Hands-on
- * unit/module syntax"); the tutorial and quickstart rule is the maintainer's (2026-10-20: a tutorial belongs on
+ * Applied Skill. Pure: no I/O. The rules of exercises, simulations and projects are the ones of
+ * docs/pages/labs.md ("Hands-on unit/module syntax"); the tutorial and quickstart rule is the maintainer's (2026-10-20: a tutorial belongs on
  * the lab page like an exercise does).
  *
  * `handsOnReason({ kind, path, title, moduleTitle })` returns null for a page the course keeps, or a short name

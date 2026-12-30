@@ -729,12 +729,14 @@ const WORKFLOWS = [
           "failure() && steps.check.outputs.extraction_failed == 'true'",
         clearWhen: "steps.check.outputs.extraction_failed == 'false'",
         errorFile: "/tmp/new-exam-error.md",
+        repeat: "--repeat-hours 24",
       },
       {
         title: "New Exam Monitor: study guide check stopped",
         raiseWhen: "steps.check.outputs.guide_check_failed == 'true'",
         clearWhen: "steps.check.outputs.guide_check_failed == 'false'",
         errorFile: "/tmp/new-exam-error.md",
+        repeat: "--repeat-hours 24",
       },
       {
         title: "New Exam Monitor: study guides not read",
@@ -791,6 +793,7 @@ const WORKFLOWS = [
           "failure() && steps.check.outputs.extraction_failed == 'true'",
         clearWhen: "steps.check.outputs.extraction_failed == 'false'",
         errorFile: "/tmp/learn-content-watch-error.md",
+        repeat: "--repeat-hours 24",
       },
     ],
   },
@@ -906,6 +909,69 @@ const WORKFLOWS = [
         raiseWhen: "failure()",
         clearWhen: "success()",
         errorFile: "/tmp/archive-retired-exams-error.md",
+      },
+    ],
+  },
+  {
+    file: "applied-skills-monitor.yml",
+    issues: [
+      {
+        title: "Applied Skills Monitor Failed",
+        raiseWhen:
+          "failure() && steps.sync.outputs.extraction_failed == 'true'",
+        clearWhen: "steps.sync.outputs.extraction_failed == 'false'",
+        errorFile: "/tmp/applied-skills-error.md",
+      },
+    ],
+  },
+  {
+    file: "partner-designations-monitor.yml",
+    issues: [
+      {
+        title: "Partner Designations Monitor Failed",
+        raiseWhen:
+          "failure() && steps.check.outputs.extraction_failed == 'true'",
+        clearWhen: "steps.check.outputs.extraction_failed == 'false'",
+        errorFile: "/tmp/partner-designations-error.md",
+      },
+    ],
+  },
+  {
+    file: "learn-url-check.yml",
+    issues: [
+      {
+        title: "Learn URL Check Failed",
+        raiseWhen:
+          "failure() && (needs.check.outputs.check_failed == 'true' || steps.publish.outputs.check_failed == 'true') && !inputs.dry_run",
+        clearWhen:
+          "needs.check.outputs.check_failed == 'false' && steps.publish.outputs.check_failed == 'false' && !inputs.dry_run",
+        errorFile: "/tmp/learn-url-check-error.md",
+      },
+    ],
+  },
+  {
+    file: "beta-exam-monitor.yml",
+    issues: [
+      {
+        title: "Beta Exam Monitor Failed",
+        raiseWhen:
+          "failure() && steps.check.outputs.extraction_failed == 'true'",
+        clearWhen: "steps.check.outputs.extraction_failed == 'false'",
+        errorFile: "/tmp/beta-exam-error.md",
+        repeat: "--repeat-hours 24",
+      },
+    ],
+  },
+  {
+    file: "voucher-challenge-monitor.yml",
+    issues: [
+      {
+        title: "Voucher Challenge Monitor Failed",
+        raiseWhen:
+          "failure() && steps.sync.outputs.extraction_failed == 'true'",
+        clearWhen: "steps.sync.outputs.extraction_failed == 'false'",
+        errorFile: "/tmp/voucher-challenge-error.md",
+        repeat: "--repeat-hours 24",
       },
     ],
   },

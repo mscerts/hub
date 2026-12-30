@@ -358,15 +358,15 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/fabric/data-engineering/spark-admin-settings-faq"
+                    "path": "/fabric/data-engineering/workspace-admin-settings"
                   },
-                  "title": "Apache Spark workspace administration settings FAQ - Microsoft Fabric",
+                  "title": "Workspace administration settings in Microsoft Fabric",
                   "class": "core",
                   "source": "P4",
-                  "evidence": "Apache Spark workspace administration settings",
+                  "evidence": "To make changes to the Apache Spark settings in a workspace, you should have the admin role for that workspace.",
                   "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
+                    "by": "maintainer",
+                    "at": "2026-12-30"
                   }
                 }
               ]
@@ -2319,22 +2319,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/fabric/database/sql/mirroring-faq"
-                  },
-                  "title": "Frequently asked questions for Mirroring Fabric SQL database - Microsoft Fabric",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers common questions about mirroring Fabric SQL database, a sub-product variant.",
-                  "evidence": "This article answers frequently asked questions about Mirroring of Fabric SQL database.",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/fabric/database/sql/mirroring-limitations"
                   },
                   "title": "Limitations of Mirroring for SQL database",
@@ -2423,22 +2407,6 @@
                   "source": "P4",
                   "why": "It describes mirrored databases from Azure Cosmos DB, a source-specific form of the feature.",
                   "evidence": "Learn about the mirrored databases from Azure Cosmos DB in Microsoft Fabric.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/fabric/mirroring/azure-cosmos-db-faq"
-                  },
-                  "title": "Frequently asked questions for Microsoft Fabric mirrored databases from Azure Cosmos DB - Microsoft Fabric",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers common questions a professional meets when mirroring Azure Cosmos DB.",
-                  "evidence": "answers frequently asked questions (FAQ) about mirrored Azure Cosmos DB databases",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -2591,22 +2559,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/fabric/mirroring/azure-database-mysql-mirroring-faq"
-                  },
-                  "title": "Frequently asked questions for Mirroring Azure Database for MySQL in Microsoft Fabric (preview) - Microsoft Fabric",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers common questions about mirroring Azure Database for MySQL, a feature in preview.",
-                  "evidence": "This article answers frequently asked questions about Mirroring Azure Database for MySQL in Microsoft Fabric.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/fabric/mirroring/azure-database-mysql-troubleshoot"
                   },
                   "title": "Troubleshoot Fabric Mirrored Databases from Azure Database for MySQL (Preview)",
@@ -2671,22 +2623,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/fabric/mirroring/azure-database-postgresql-mirroring-faq"
-                  },
-                  "title": "Frequently asked questions for Mirroring Azure Database for PostgreSQL flexible server in Microsoft Fabric - Microsoft Fabric",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers common questions a professional meets when mirroring PostgreSQL.",
-                  "evidence": "This article answers frequently asked questions about Mirroring Azure Database for PostgreSQL flexible server in Microsoft Fabric.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/fabric/mirroring/azure-database-postgresql-troubleshoot"
                   },
                   "title": "Troubleshoot Fabric Mirrored Databases From Azure Database for PostgreSQL flexible server",
@@ -2711,22 +2647,6 @@
                   "source": "P4",
                   "why": "It describes the mirrored catalog from Azure Databricks, a source-specific form of the feature.",
                   "evidence": "Learn about the mirrored databases from Azure Databricks in Microsoft Fabric.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/fabric/mirroring/azure-databricks-faq"
-                  },
-                  "title": "Frequently asked questions for mirrored databases from Azure Databricks in Microsoft Fabric - Microsoft Fabric",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers common questions a professional meets when mirroring Azure Databricks.",
-                  "evidence": "This article answers frequently asked questions about mirrored databases from Azure Databricks in Microsoft Fabric.",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -2847,22 +2767,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/fabric/mirroring/azure-sql-database-mirroring-faq"
-                  },
-                  "title": "Frequently Asked Questions for Mirroring Azure SQL Database in Microsoft Fabric - Microsoft Fabric",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers common questions a professional meets when mirroring Azure SQL Database.",
-                  "evidence": "This article answers frequently asked questions about Mirroring Azure SQL Database in Microsoft Fabric.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/fabric/mirroring/azure-sql-database-troubleshoot"
                   },
                   "title": "Troubleshoot Fabric Mirrored Databases From Azure SQL Database",
@@ -2903,22 +2807,6 @@
                   "source": "P4",
                   "why": "A professional running Azure SQL Managed Instance mirroring configures automatic reseed, which this page explains.",
                   "evidence": "Learn more about automatic reseed for Fabric mirrored databases from Azure SQL Managed Instance.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/fabric/mirroring/azure-sql-managed-instance-faq"
-                  },
-                  "title": "Frequently Asked Questions for Mirroring Azure SQL Managed Instance - Microsoft Fabric",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers common questions a professional meets when mirroring Azure SQL Managed Instance.",
-                  "evidence": "This article answers frequently asked questions about Mirroring Azure SQL Database in Microsoft Fabric.",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -3087,22 +2975,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/fabric/mirroring/google-bigquery-faq"
-                  },
-                  "title": "Frequently asked questions for Google BigQuery mirroring in Fabric - Microsoft Fabric",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers common questions a professional meets when mirroring Google BigQuery.",
-                  "evidence": "This article answers frequently asked questions about mirroring Google BigQuery in Microsoft Fabric.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/fabric/mirroring/google-bigquery-limitations"
                   },
                   "title": "Limitations in Microsoft Fabric mirrored databases from Google BigQuery",
@@ -3207,22 +3079,6 @@
                   "source": "P4",
                   "why": "It gives best practices for publishing open mirroring files and managing schema changes, a deeper topic.",
                   "evidence": "Learn how to publish reliable open mirroring files, choose detection strategies",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/fabric/mirroring/open-mirroring-faq"
-                  },
-                  "title": "Frequently Asked Questions for Open Mirroring in Microsoft Fabric - Microsoft Fabric",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers common questions a professional meets with open mirrored databases.",
-                  "evidence": "This article answers frequently asked questions about open mirrored databases in Microsoft Fabric.",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -3407,22 +3263,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/fabric/mirroring/snowflake-mirroring-faq"
-                  },
-                  "title": "Frequently asked questions for Mirroring Snowflake in Microsoft Fabric - Microsoft Fabric",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers common questions a professional meets when mirroring Snowflake.",
-                  "evidence": "This article answers frequently asked questions about Mirroring Snowflake in Microsoft Fabric.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/fabric/mirroring/sql-server"
                   },
                   "title": "Microsoft Fabric Mirrored Databases From SQL Server",
@@ -3447,22 +3287,6 @@
                   "source": "P4",
                   "why": "A professional running SQL Server mirroring configures automatic reseed to prevent log growth, which this page explains.",
                   "evidence": "Configure automatic reseed for Fabric mirrored databases from SQL Server",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/fabric/mirroring/sql-server-faq"
-                  },
-                  "title": "Frequently Asked Questions for Mirroring SQL Server in Microsoft Fabric - Microsoft Fabric",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers common questions a professional meets when mirroring SQL Server.",
-                  "evidence": "This article answers frequently asked questions about Mirroring SQL Server in Microsoft Fabric.",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -6356,6 +6180,12 @@
       "at": "2026-11-04"
     },
     {
+      "taskKey": "implement-and-manage-an-analytics-solution/configure-microsoft-fabric-workspace-settings/configure-spark-workspace-settings",
+      "path": "/fabric/data-engineering/spark-admin-settings-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
       "taskKey": "implement-and-manage-an-analytics-solution/configure-security-and-governance/@foundations",
       "path": "/fabric/security/power-bi-security",
       "reason": "Power BI security is a separate product area from Fabric security tasks.",
@@ -6933,6 +6763,12 @@
     },
     {
       "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/implement-mirroring",
+      "path": "/fabric/database/sql/mirroring-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/implement-mirroring",
       "path": "/fabric/database/sql/start-stop-mirroring-api",
       "reason": "Dropped in review: individual source-connector page, other-role KQL module, deeper detail than the exam needs, or neighbouring-task page.",
       "at": "2026-11-04"
@@ -6942,6 +6778,42 @@
       "path": "/fabric/fundamentals/table-maintenance-optimization",
       "reason": "Not part of this task; the page fits a neighbouring task, another method or product, or is a generic overview.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/implement-mirroring",
+      "path": "/fabric/mirroring/azure-cosmos-db-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/implement-mirroring",
+      "path": "/fabric/mirroring/azure-database-mysql-mirroring-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/implement-mirroring",
+      "path": "/fabric/mirroring/azure-database-postgresql-mirroring-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/implement-mirroring",
+      "path": "/fabric/mirroring/azure-databricks-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/implement-mirroring",
+      "path": "/fabric/mirroring/azure-sql-database-mirroring-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/implement-mirroring",
+      "path": "/fabric/mirroring/azure-sql-managed-instance-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/implement-mirroring",
@@ -6996,6 +6868,30 @@
       "path": "/fabric/mirroring/extended-capabilities-billing",
       "reason": "It covers billing and metering for extended capabilities, a licensing topic outside implementing mirroring.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/implement-mirroring",
+      "path": "/fabric/mirroring/google-bigquery-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/implement-mirroring",
+      "path": "/fabric/mirroring/open-mirroring-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/implement-mirroring",
+      "path": "/fabric/mirroring/snowflake-mirroring-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/implement-mirroring",
+      "path": "/fabric/mirroring/sql-server-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "ingest-and-transform-data/ingest-and-transform-batch-data/implement-mirroring",

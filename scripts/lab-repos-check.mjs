@@ -1581,13 +1581,13 @@ const TODO_TEXT = {
   "no-pages":
     "Link the repository itself or its successor instead of the github.io pages; do not keep dead cards.",
   notice:
-    "Open the README. If the labs moved or the course retires, switch to the successor before the repository is archived or removed; a retiring exam's page may keep its resources (AGENTS.md).",
+    "Open the README. If the labs moved or the course retires, switch to the successor before the repository is archived or removed; a retiring exam's page may keep its resources (`docs/pages/labs.md`).",
 };
 
 // A retired exam gets no newer labs: its page keeps the ones it has as long as
 // they can be read, and then links a copy, if there is one.
 const ARCHIVED_PAGE_TODO =
-  'Only the archived page of a retired exam links it. When a copy of the repository is prepared (`AGENTS.md`, "Lab Pages", and the reasons in `lab-repos-ignore.json` name them), point the cards at the copy. Without one, keep the cards while the labs can still be read (with an ignore entry) and remove them once they cannot.';
+  "Only the archived page of a retired exam links it. When a copy of the repository is prepared (`docs/pages/labs.md` and the reasons in `lab-repos-ignore.json` name them), point the cards at the copy. Without one, keep the cards while the labs can still be read (with an ignore entry) and remove them once they cannot.";
 
 function todoCell(kind, ref) {
   // a new name is only an address to update, whatever the page
@@ -1709,14 +1709,14 @@ export function buildReport(ctx) {
   out.push("### What to do", "");
   if (sortedLinked.length > 0) {
     out.push(
-      '1. **Linked repository with a problem** (`AGENTS.md`, "Lab Pages"): open the repository and its README first. When a lab repository was superseded, always use the new one; do not list the same lab in both the Microsoft Learn and the Microsoft GitHub tab; add only resources you verified; never invent a URL. Edit the pages in "Linked from", then run `pnpm build`.',
+      '1. **Linked repository with a problem** (`docs/pages/labs.md`): open the repository and its README first. When a lab repository was superseded, always use the new one; do not list the same lab in both the Microsoft Learn and the Microsoft GitHub tab; add only resources you verified; never invent a URL. Edit the pages in "Linked from", then run `pnpm build`.',
       "2. **A repository you decide to keep despite the warning**: add it to `src/data_files/lab-repos-ignore.json` with the problems it covers and a reason (the reason is the record of the decision). A repository that later gets a worse problem is reported again.",
       "",
     );
   }
   if (sortedNew.length > 0) {
     out.push(
-      `${sortedLinked.length > 0 ? "3" : "1"}. **New repository**: open it and confirm on Microsoft Learn that it belongs to the exam. Then add it to the exam's lab page (Microsoft GitHub tab, \`AGENTS.md\` "Lab Page Workflow"; if the course has a Learn module that wraps the same lab, link the Learn one only) or, when the exam has no lab page yet, create it following "Lab Pages" (design and architect exams get none by design). Run \`pnpm build\`. If you decide not to cover it, add it to \`src/data_files/lab-repos-ignore.json\` with \`"problems": ["new-repo"]\` and a reason.`,
+      `${sortedLinked.length > 0 ? "3" : "1"}. **New repository**: open it and confirm on Microsoft Learn that it belongs to the exam. Then add it to the exam's lab page (Microsoft GitHub tab, "Lab Page Workflow" in \`docs/pages/labs.md\`; if the course has a Learn module that wraps the same lab, link the Learn one only) or, when the exam has no lab page yet, create it following \`docs/pages/labs.md\` (design and architect exams get none by design). Run \`pnpm build\`. If you decide not to cover it, add it to \`src/data_files/lab-repos-ignore.json\` with \`"problems": ["new-repo"]\` and a reason.`,
       "",
     );
   }

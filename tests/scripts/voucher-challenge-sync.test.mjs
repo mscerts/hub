@@ -76,6 +76,7 @@ async function setup({ baseline } = {}) {
       TOC_URL: `${server.origin}/toc.json`,
       BASELINE_FILE: baselineFile,
       MIN_TOP_LEVEL_ITEMS: "3",
+      RETRY_BASE_MS: "1",
     },
   });
   return {
@@ -266,6 +267,36 @@ test("a TOC that cannot be trusted fails the run, writes extraction_failed and l
       assert.equal(run.report, null, what);
       assert.equal(site.baselineText(), before, what);
     }
+  } finally {
+    await site.close();
+  }
+});
+
+test("a server error is tried again before the run fails, any other answer is not", async () => {
+  const site = await setup({ baseline: [IGNITE_KNOWN] });
+  try {
+    for (const [status, asked] of [
+      [503, 3],
+      [429, 3],
+      [404, 1],
+    ]) {
+      site.serveToc("nope", status);
+      const before = site.server.hits.length;
+      const run = await site.run();
+      assert.equal(run.code, 1);
+      assert.equal(site.server.hits.length - before, asked, `HTTP ${status}`);
+    }
+
+    // Learn answers again while the run is still trying: nothing is reported.
+    site.serveToc("nope", 503);
+    const trying = site.run({ RETRY_BASE_MS: "400" });
+    const asked = site.server.hits.length;
+    while (site.server.hits.length === asked)
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    site.serveToc(toc(IGNITE));
+    const run = await trying;
+    assert.equal(run.code, 0);
+    assert.deepEqual(run.outputs, QUIET);
   } finally {
     await site.close();
   }

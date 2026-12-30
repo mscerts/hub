@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import {
   mkdir,
   mkdtemp,
@@ -2306,11 +2306,28 @@ test("guide results: a guide that looks damaged is held back until a later run r
       ...before,
       unreadSince: "2026-10-09",
       held: hashLines(skillLines(4)),
+      heldOn: "2026-10-09",
     },
   ]);
   const [waiting] = first.guides;
 
-  // The same text again: a change like any other, which says what was odd about it.
+  // The check runs several times a day: a later run of the same day waits on.
+  const sameDay = day(waiting, "2026-10-09", damaged);
+  assert.deepEqual([sameDay.held.length, sameDay.changes], [1, []]);
+  assert.deepEqual(sameDay.guides, first.guides);
+  // So it does for a guide that nobody could read on the days before.
+  const [late] = day(
+    { ...before, unreadSince: "2026-10-07" },
+    "2026-10-09",
+    damaged,
+  ).guides;
+  assert.equal(day(late, "2026-10-09", damaged).changes.length, 0);
+  assert.deepEqual(
+    day(late, "2026-10-10", damaged).changes[0].damage.since,
+    "2026-10-09",
+  );
+
+  // The same text on a later day: a change like any other, which says what was odd about it.
   const again = day(waiting, "2026-10-10", damaged);
   assert.deepEqual(again.held, []);
   assert.deepEqual(again.changes[0].damage, {
@@ -2325,7 +2342,7 @@ test("guide results: a guide that looks damaged is held back until a later run r
     assert.deepEqual([repaired.held, repaired.changes], [[], []]);
     assert.equal(repaired.guides[0].hash, before.hash);
     for (const result of [again, repaired])
-      for (const field of ["held", "unreadSince"])
+      for (const field of ["held", "heldOn", "unreadSince"])
         assert.equal(field in result.guides[0], false, field);
   }
   // Damaged in another way: it waits on, since the first day. A page that ends early is damaged
@@ -6176,8 +6193,9 @@ test("a study guide page that looks damaged waits a day: a repaired page is no n
     const reason = "it lists 1 skill instead of 5";
     assert.match(first.stdout, /, 2 held back\./);
     for (const code of ["AZ-901", "AZ-902"]) {
-      const { held, ...record } = guideOf(await readTracker(box), code);
+      const { held, heldOn, ...record } = guideOf(await readTracker(box), code);
       assert.match(held, /^[0-9a-f]{64}$/);
+      assert.equal(heldOn, "2026-10-10");
       assert.deepEqual(record, {
         ...guideOf(before, code),
         unreadSince: "2026-10-10",
@@ -6218,7 +6236,7 @@ test("a study guide page that looks damaged waits a day: a repaired page is no n
     const after = await readTracker(box);
     assert.equal(guideOf(after, "AZ-902").lastChanged, "2026-10-11");
     for (const code of ["AZ-901", "AZ-902"])
-      for (const field of ["held", "unreadSince"])
+      for (const field of ["held", "heldOn", "unreadSince"])
         assert.equal(field in guideOf(after, code), false, `${code} ${field}`);
     assert.equal(guideOf(after, "AZ-901").hash, guideOf(before, "AZ-901").hash);
     assert.deepEqual(await history("AZ-901"), versions);
@@ -8388,7 +8406,10 @@ test("drift: a POTENTIAL exam is quiet until Learn lists its code, then its page
     listed[0].edit,
     /remove its two boxes about an unconfirmed exam/,
   );
-  assert.match(listed[0].edit, /"Potential Exam Treatment" in AGENTS\.md/);
+  assert.match(
+    listed[0].edit,
+    /"Potential Exam Treatment" in docs\/pages\/potential-and-at-risk-exams\.md/,
+  );
   assertBetaEntryEdit(listed[0].edit, "DP-1000");
 });
 
@@ -8936,11 +8957,14 @@ function memoryGh({ fail = [], today = DRIFT_TODAY } = {}) {
         body: input,
         state: "open",
         comments: [],
+        updatedAt: `${memory.today}T08:00:00Z`,
         args,
       };
       issues.push(issue);
       return `https://github.com/mscerts/hub/issues/${issue.number}`;
     }
+    if (command === "issue comment" || command === "issue edit")
+      find().updatedAt = `${memory.today}T08:00:00Z`;
     if (command === "issue comment") find().comments.push(input);
     if (command === "issue edit") find().body = input;
     if (command === "issue close") {
@@ -8955,7 +8979,7 @@ function memoryGh({ fail = [], today = DRIFT_TODAY } = {}) {
     gh,
     issues,
     calls,
-    // The day an issue counts as closed on; tests move it.
+    // The day on which something happens to an issue; tests move it.
     today,
     writes: () =>
       calls.filter((c) => !["issue list", "issue view"].includes(c.command)),
@@ -9386,7 +9410,7 @@ test("a gh failure is an error when the issue is needed; a failed lookup or clos
   ]);
 });
 
-test("the 'could not run' issue: created, one comment per further failure, closed by a healthy run", () => {
+test("the 'could not run' issue: created, at most one comment a day, closed by a healthy run", () => {
   const memory = memoryGh();
   const cfg = enabledCfg();
   assert.equal(
@@ -9396,11 +9420,15 @@ test("the 'could not run' issue: created, one comment per further failure, close
   assert.equal(memory.issues[0].title, DRIFT_FAILED_ISSUE_TITLE);
   assert.deepEqual(memory.issues[0].labels, ["bug"]);
   assert.match(memory.issues[0].body, /hub files unreadable/);
-  assert.equal(
-    syncDriftFailureIssue(cfg, memory.gh, "again").action,
-    "commented",
-  );
+  const failAgain = (today) => {
+    memory.today = today;
+    return syncDriftFailureIssue({ ...cfg, today }, memory.gh, "again").action;
+  };
+  assert.equal(failAgain(cfg.today), "quiet");
+  assert.equal(failAgain("2026-10-10"), "commented");
+  assert.equal(failAgain("2026-10-10"), "quiet");
   assert.equal(memory.issues.length, 1);
+  assert.equal(memory.issues[0].comments.length, 1);
   assert.match(memory.issues[0].comments[0], /again/);
   assert.equal(syncDriftFailureIssue(cfg, memory.gh, null).action, "closed");
   assert.equal(memory.issues[0].state, "closed");
@@ -10902,33 +10930,9 @@ test("the study guide failsafe has an issue of its own that does not need a fail
   assert.match(workflowSource, /force_guide_baseline/);
 });
 
-test("the schedule is daily, and no other monitor that pushes to main starts in the same minute", () => {
-  const cron = (source) =>
-    [...source.matchAll(/^\s*- cron: "(\d+) (\d+) (\S+) (\S+) (\S+)"/gm)].map(
-      (match) => match.slice(1, 6),
-    );
-  const [mine, ...extra] = cron(workflowSource);
-  assert.equal(extra.length, 0, "one schedule");
-  assert.deepEqual(mine.slice(2), ["*", "*", "*"], "every day");
-
-  // Two monitors starting in the same minute can reject each other's push.
-  // Distinct start minutes are only a convenience (GitHub often starts scheduled
-  // runs hours late); the protection is the push retry every commit step has
-  // (the tests of the commit step below run it, and workflow-commit-steps.test.mjs
-  // runs it for every workflow that pushes).
-  const dir = join(root, ".github", "workflows");
-  for (const name of readdirSync(dir)) {
-    if (name === "new-exam-monitor.yml" || !name.endsWith(".yml")) continue;
-    const other = readWorkflow(name);
-    if (!/git push/.test(other)) continue;
-    for (const schedule of cron(other)) {
-      assert.notDeepEqual(
-        schedule.slice(0, 2),
-        mine.slice(0, 2),
-        `${name} starts at the same time (${schedule.slice(0, 2).join(" ")})`,
-      );
-    }
-  }
+test("the check runs three times a day", () => {
+  // workflows.test.mjs keeps every other workflow that pushes off these minutes.
+  assert.match(workflowSource, /^ {4}- cron: "27 1,9,17 \* \* \*"$/m);
 });
 
 test("a run is not cancelled between the issue and the tracker commit", () => {

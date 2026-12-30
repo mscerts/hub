@@ -1156,22 +1156,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/azure-sql/database/serverless-tier-faq"
-                  },
-                  "title": "Azure SQL Database serverless FAQ - Azure SQL",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ on serverless scaling, billing and auto-pause, more depth on the serverless tier than the task asks for.",
-                  "evidence": "Frequently asked questions about the serverless compute tier in Azure SQL Database, including billing, auto-pause, auto-resume, and scaling.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/azure-sql/database/database-advisor-find-recommendations-portal"
                   },
                   "title": "Apply Performance Recommendations - Azure SQL Database",
@@ -1875,22 +1859,6 @@
                   "class": "core",
                   "source": "P4",
                   "evidence": "Migrate SQL Server databases to Azure SQL Managed Instance by using Log Replay Service (LRS)",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/azure-sql/migration-guides/modernization"
-                  },
-                  "title": "Migrating SQL Server Workloads FAQ - Azure SQL",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "The FAQ on migrating SQL Server workloads to Azure SQL answers questions a professional meets during the migration.",
-                  "evidence": "Frequently Asked Questions about migrating from SQL Server to Azure SQL",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -7031,22 +6999,6 @@
                   "evidence": "Database watcher setup and configuration details",
                   "decision": {
                     "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/azure-sql/database-watcher-faq"
-                  },
-                  "title": "Database watcher FAQ - Azure SQL Database & SQL Managed Instance",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "A professional using database watcher checks the FAQ for common questions; the evidence is only a description.",
-                  "evidence": "Frequently asked questions about database watcher for Azure SQL",
-                  "decision": {
-                    "by": "maintainer",
                     "at": "2026-11-04"
                   }
                 }
@@ -15253,6 +15205,12 @@
     },
     {
       "taskKey": "monitor-configure-and-optimize-database-resources/monitor-resource-activity-and-performance/monitor-by-using-database-watcher",
+      "path": "/azure/azure-sql/database-watcher-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "monitor-configure-and-optimize-database-resources/monitor-resource-activity-and-performance/monitor-by-using-database-watcher",
       "path": "/training/modules/implement-windows-server-iaas-virtual-machine-network-security",
       "reason": "A Windows Server network security module for AZ-802; another job role and does not cover database watcher.",
       "at": "2026-11-04"
@@ -16741,6 +16699,12 @@
     },
     {
       "taskKey": "plan-and-implement-data-platform-resources/configure-resources-for-scale-and-performance/configure-azure-sql-database-for-scale-and-performance",
+      "path": "/azure/azure-sql/database/serverless-tier-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "plan-and-implement-data-platform-resources/configure-resources-for-scale-and-performance/configure-azure-sql-database-for-scale-and-performance",
       "path": "/azure/azure-sql/managed-instance/automation-manage",
       "reason": "Automation for managed instance, which belongs to the managed instance task.",
       "at": "2026-11-04"
@@ -17962,6 +17926,12 @@
       "path": "/azure/azure-sql/migration-guides/managed-instance/oracle-to-managed-instance-guide",
       "reason": "Migrates Oracle schemas, a different source product.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "plan-and-implement-data-platform-resources/plan-and-implement-a-migration-strategy/implement-a-migration-to-azure",
+      "path": "/azure/azure-sql/migration-guides/modernization",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "plan-and-implement-data-platform-resources/plan-and-implement-a-migration-strategy/implement-a-migration-to-azure",

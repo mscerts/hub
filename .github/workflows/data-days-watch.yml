@@ -2,9 +2,9 @@ name: Data Days Watch
 
 on:
   schedule:
-    # Daily 07:50 UTC. A start time of its own; that is only a convenience as runs often start hours late. The
+    # Every 4 hours. A start time of its own; that is only a convenience as runs often start hours late. The
     # push retry below is the protection.
-    - cron: "50 7 * * *"
+    - cron: "32 */4 * * *"
   workflow_dispatch:
     inputs:
       force_baseline:
@@ -82,7 +82,7 @@ jobs:
           exit 1
 
       # Something the maintainers have to look at: the check could not read the short links or the feed for several
-      # runs, or the voucher page cannot be paused (a voucherCategory without a voucherEnds). Both scripts leave the
+      # days, or the voucher page cannot be paused (a voucherCategory without a voucherEnds). Both scripts leave the
       # run green until here, so the page is paused and the tracker committed anyway.
       - name: Fail the run while something needs attention
         if: steps.check.outputs.extraction_failed == 'true' || steps.pause.outputs.pause_problem == 'true'

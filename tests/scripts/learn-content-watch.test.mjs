@@ -3699,28 +3699,9 @@ test("a manual run can force a baseline with the input the failsafe message name
   );
 });
 
-test("the schedule is daily at 09:20 UTC and no other monitor that pushes to main starts in the same minute", () => {
-  const cron = (source) =>
-    [...source.matchAll(/^\s*- cron: "(\S+) (\S+) (\S+) (\S+) (\S+)"/gm)].map(
-      (match) => match.slice(1, 6),
-    );
-  const mine = cron(workflowSource);
-  assert.deepEqual(mine, [["20", "9", "*", "*", "*"]]);
-  let others = 0;
-  for (const name of readdirSync(workflowDir)) {
-    if (name === "learn-content-watch.yml" || !name.endsWith(".yml")) continue;
-    const text = readFileSync(join(workflowDir, name), "utf8");
-    if (!/git push/.test(text)) continue;
-    others++;
-    for (const schedule of cron(text)) {
-      assert.notDeepEqual(
-        schedule.slice(0, 2),
-        mine[0].slice(0, 2),
-        `${name} starts at the same time (${schedule.slice(0, 2).join(" ")})`,
-      );
-    }
-  }
-  assert.ok(others > 0, "other pushing workflows were checked");
+test("the check runs three times a day", () => {
+  // workflows.test.mjs keeps every other workflow that pushes off these minutes.
+  assert.match(workflowSource, /^ {4}- cron: "47 1,9,17 \* \* \*"$/m);
 });
 
 // The commit step is plain bash: run it for real against a scratch remote
@@ -3843,7 +3824,7 @@ test("the Learn Content Watch runbook documents the monitor and the files it own
     "scripts/learn-content-watch.mjs",
     "src/data_files/learn-content-watch.json",
     "tests/scripts/learn-content-watch.test.mjs",
-    "09:20 UTC",
+    "47 1,9,17 * * *",
     "force_baseline",
     "FORCE_BASELINE",
     "MIN_COURSES",

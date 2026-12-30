@@ -44,6 +44,7 @@ import {
 import { handsOnReason } from "./course-handson.mjs";
 import { buildTocLookup, isConceptPath } from "./course-toc.mjs";
 import { LexicalIndex, queryTerms } from "./course-lexical.mjs";
+import { isCountryLocalization, isFaqPage } from "./course-not-shown.mjs";
 import { learnPath } from "./course-scope.mjs";
 import { flattenTasks } from "./course-status.mjs";
 import { audienceConcepts } from "./course-audience.mjs";
@@ -465,21 +466,6 @@ export function isReferenceStub(path) {
       p,
     ) ||
     /\/dynamics365\/business-central\/reports\/report-\d+$/i.test(p)
-  );
-}
-
-/** Country- or region-specific localization documentation (excluding global localization guides). */
-export function isCountryLocalization(path) {
-  return /\/(localfunctionality|localizations)\/(?!global\/)/i.test(
-    String(path ?? ""),
-  );
-}
-
-/** Frequently asked questions pages that belong outside study courses. */
-export function isFaqPage(path, title) {
-  return (
-    /(^|[-/])faqs?([-/.]|$)/i.test(String(path ?? "")) ||
-    /\b(faq|faqs|frequently asked questions)\b/i.test(String(title ?? ""))
   );
 }
 

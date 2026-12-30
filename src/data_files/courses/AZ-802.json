@@ -3092,22 +3092,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/windows-server/identity/ad-ds/manage/delegated-managed-service-accounts/delegated-managed-service-accounts-faq"
-                  },
-                  "title": "Delegated Managed Service Accounts FAQ",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ that adds depth on delegated Managed Service Accounts, the same feature the task covers.",
-                  "evidence": "Frequently asked questions about Delegated Managed Service Accounts (dMSA).",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/configure-kerberos-delegation-group-managed-service-accounts"
                   },
                   "title": "Configuring Kerberos Delegation for Group Managed Service Accounts",
@@ -8706,22 +8690,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/virtual-machines/faq-for-disks"
-                  },
-                  "title": "Frequently asked questions about Azure managed disks",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "A professional managing Azure managed disks meets these FAQ answers on disk types, snapshots, encryption and migration.",
-                  "evidence": "Get answers to frequently asked questions about Azure managed disks",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/virtual-machines/premium-storage-performance"
                   },
                   "title": "Azure premium storage: Design for high performance",
@@ -8877,20 +8845,6 @@
                   "class": "core",
                   "source": "P4",
                   "evidence": "Migrate a regional virtual machine to an availability zone",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/virtual-machines/move-virtual-machines-regional-zonal-faq"
-                  },
-                  "title": "FAQ - Move Azure single instance Virtual Machines from regional to zonal availability zones",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Move Azure single instance Virtual Machines from regional to zonal availability zones",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-05"
@@ -12219,22 +12173,6 @@
                     "by": "auto",
                     "at": "2026-11-05"
                   }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/windows-server/storage/dfs-replication/dfsr-faq"
-                  },
-                  "title": "DFS Replication - FAQ",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ on DFS Replication, extra depth on the feature beyond what the task asks.",
-                  "evidence": "Frequently asked questions about Distributed File System Replication (DFSR) in Windows Server",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
                 }
               ],
               "overlaps": [
@@ -14489,20 +14427,6 @@
                   "class": "core",
                   "source": "P4",
                   "evidence": "Learn about different deployment options in Defender for Servers",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/defender-for-cloud/faq-defender-for-servers"
-                  },
-                  "title": "Common questions - Defender for Servers - Microsoft Defender for Cloud",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Get answers to frequently asked questions about Microsoft Defender for Servers",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-05"
@@ -21130,20 +21054,6 @@
                 },
                 {
                   "target": {
-                    "kind": "docs",
-                    "path": "/azure/virtual-machines/windows/disk-encryption-faq"
-                  },
-                  "title": "FAQ - Azure Disk Encryption for Windows VMs - Azure Virtual Machines",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "answers to frequently asked questions about Microsoft Azure Disk Encryption for Windows IaaS VMs",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
                     "kind": "module",
                     "path": "/training/modules/implement-disk-encryption-azure-virtual-machines"
                   },
@@ -21963,22 +21873,6 @@
                   "source": "P4",
                   "why": "Files corrupted on a deduplicated volume are a storage fault a professional running Data Deduplication meets.",
                   "evidence": "Discusses that files cannot be opened and are logged as corrupted on deduplicated volumes",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/troubleshoot/windows-server/backup-and-storage/guid-partitioning-table-disk-faq"
-                  },
-                  "title": "FAQs about GUID Partitioning Table disk",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "A GUID Partition Table disk FAQ gives disk architecture depth behind storage work, beyond what the exam asks.",
-                  "evidence": "Provides a list of frequently asked questions about the GUID Partition Table disk architecture",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-05"
@@ -25280,6 +25174,12 @@
       "path": "/windows-server/identity/ad-cs/create-domain-user-account-ndes-service-account",
       "reason": "Service account for the NDES role of AD CS, a role outside the AZ-802 Windows Server scope.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "deploy-and-manage-ad-ds/create-and-manage-ad-ds-security-principals/select-and-manage-service-accounts",
+      "path": "/windows-server/identity/ad-ds/manage/delegated-managed-service-accounts/delegated-managed-service-accounts-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "deploy-and-manage-ad-ds/create-and-manage-ad-ds-security-principals/select-and-manage-service-accounts",
@@ -29015,6 +28915,12 @@
     },
     {
       "taskKey": "manage-storage-and-file-services/configure-and-manage-windows-server-file-shares/implement-and-configure-dfs",
+      "path": "/windows-server/storage/dfs-replication/dfsr-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "manage-storage-and-file-services/configure-and-manage-windows-server-file-shares/implement-and-configure-dfs",
       "path": "/windows-server/storage/dfs-replication/migrate-sysvol-to-dfsr",
       "reason": "Dropped on review: single KB, client, legacy, other-product or niche page.",
       "at": "2026-11-05"
@@ -30053,6 +29959,12 @@
     },
     {
       "taskKey": "manage-virtual-machines/manage-windows-server-vms-in-azure/manage-availability-sets-and-zones",
+      "path": "/azure/virtual-machines/move-virtual-machines-regional-zonal-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "manage-virtual-machines/manage-windows-server-vms-in-azure/manage-availability-sets-and-zones",
       "path": "/azure/well-architected/design-guides/regions-availability-zones",
       "reason": "Neighbouring task, other product, generic or legacy page; not a teaching step for this task.",
       "at": "2026-11-05"
@@ -30428,6 +30340,12 @@
       "path": "/azure/virtual-machines/disks-benchmarks",
       "reason": "Dropped on review: single KB, client, legacy, other-product or niche page.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "manage-virtual-machines/manage-windows-server-vms-in-azure/manage-storage-for-windows-server-vms-in-azure",
+      "path": "/azure/virtual-machines/faq-for-disks",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "manage-virtual-machines/manage-windows-server-vms-in-azure/manage-storage-for-windows-server-vms-in-azure",
@@ -38627,6 +38545,12 @@
     },
     {
       "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-disk-encryption-issues",
+      "path": "/azure/virtual-machines/windows/disk-encryption-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-disk-encryption-issues",
       "path": "/azure/virtual-machines/windows/disk-encryption-overview-aad",
       "reason": "Dropped on review: single KB, client, legacy, other-product or niche page.",
       "at": "2026-11-05"
@@ -43082,6 +43006,12 @@
       "path": "/troubleshoot/windows-server/backup-and-storage/event-id-513-vss-windows-server",
       "reason": "Dropped on review: single KB, client, legacy, other-product or niche page.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-storage-issues",
+      "path": "/troubleshoot/windows-server/backup-and-storage/guid-partitioning-table-disk-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-storage-issues",
@@ -49460,6 +49390,12 @@
       "path": "/azure/defender-for-cloud/faq-defender-for-devops",
       "reason": "DevOps security, a different product area.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "secure-windows-server-infrastructure/secure-windows-server-operating-system/configure-and-manage-defender-for-servers",
+      "path": "/azure/defender-for-cloud/faq-defender-for-servers",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "secure-windows-server-infrastructure/secure-windows-server-operating-system/configure-and-manage-defender-for-servers",

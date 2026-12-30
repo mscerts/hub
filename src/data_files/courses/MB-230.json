@@ -876,22 +876,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/dynamics365/customer-service/administer/faq-teams-chat"
-                  },
-                  "title": "FAQ about Teams chat in Customer Service",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "The FAQ covers problems that come up when Teams chat is set up, which the professional fixes after configuration.",
-                  "evidence": "frequently asked questions (FAQ) about setting up Teams chat",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-06"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/dynamics365/customer-service/use/teams-use-suggested-contacts"
                   },
                   "title": "Use suggested contacts in Teams chats",
@@ -2581,22 +2565,6 @@
                     "by": "auto",
                     "at": "2026-11-06"
                   }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/customer-service/administer/faq-agent-experience-profile"
-                  },
-                  "title": "FAQ about adding users to experience profiles",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Answers questions about adding users to experience profiles, a step after creating a profile.",
-                  "evidence": "Frequently Asked Questions about adding users to experience profiles",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-06"
-                  }
                 }
               ]
             },
@@ -4093,6 +4061,12 @@
     },
     {
       "taskKey": "configure-representative-experience-and-routing/configure-routing/configure-workstreams",
+      "path": "/training/modules/configure-apple-message-business-google-business-messages",
+      "reason": "Learn moved this page to /training/modules/customer-engagement-channels-overview, which is already in the course.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "configure-representative-experience-and-routing/configure-routing/configure-workstreams",
       "path": "/training/modules/configure-routing-contact-center",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-06"
@@ -4102,6 +4076,12 @@
       "path": "/training/modules/configure-voice-channel-contact-center",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-06"
+    },
+    {
+      "taskKey": "configure-representative-experience-and-routing/configure-routing/configure-workstreams",
+      "path": "/training/modules/sms-channels",
+      "reason": "Learn moved this page to /training/modules/customer-engagement-channels-overview, which is already in the course.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "configure-representative-experience-and-routing/configure-routing/manage-capacity-profiles",
@@ -4351,6 +4331,12 @@
     },
     {
       "taskKey": "configure-representative-experience-and-routing/configure-the-copilot-service-workspace/create-experience-profiles",
+      "path": "/dynamics365/customer-service/administer/faq-agent-experience-profile",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "configure-representative-experience-and-routing/configure-the-copilot-service-workspace/create-experience-profiles",
       "path": "/training/modules/enhance-linkedin-profile-with-copilot-ace-your-interview",
       "reason": "A LinkedIn and interview module for students, unrelated to the task.",
       "at": "2026-11-06"
@@ -4372,6 +4358,12 @@
       "path": "/dynamics365/customer-service/administer/voice-channel",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-06"
+    },
+    {
+      "taskKey": "extend-customer-service/capture-customer-feedback-by-using-customer-voice/personalize-a-survey",
+      "path": "/training/modules/create-customer-voice-surveys",
+      "reason": "Learn moved this page to /training/modules/work-customer-voice-projects, which is already in the course.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "extend-customer-service/configure-the-data-model-and-ui-components/@foundations",
@@ -4990,6 +4982,12 @@
       "path": "/dynamics365/customerengagement/on-premises/customize/create-and-edit-nn-many-to-many-relationships",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-06"
+    },
+    {
+      "taskKey": "extend-customer-service/configure-the-data-model-and-ui-components/configure-relationships",
+      "path": "/dynamics365/customerengagement/on-premises/customize/create-edit-entity-relationships",
+      "reason": "Documentation of the on-premises product, which this exam does not cover.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "extend-customer-service/configure-the-data-model-and-ui-components/configure-relationships",
@@ -7188,6 +7186,12 @@
       "at": "2026-11-06"
     },
     {
+      "taskKey": "extend-customer-service/configure-the-data-model-and-ui-components/create-and-manage-email-templates",
+      "path": "/training/modules/send-customer-voice-surveys",
+      "reason": "Learn moved this page to /training/modules/work-customer-voice-projects, which is already in the course.",
+      "at": "2026-11-14"
+    },
+    {
       "taskKey": "extend-customer-service/configure-the-data-model-and-ui-components/create-or-modify-a-table",
       "path": "/dynamics365/business-central/admin-how-to-modify-table-mappings-for-synchronization",
       "reason": "Business Central to Dataverse synchronization mappings, a different integration topic.",
@@ -8911,6 +8915,12 @@
     },
     {
       "taskKey": "manage-cases-in-customer-service/manage-collaboration/configure-microsoft-teams-chat",
+      "path": "/dynamics365/customer-service/administer/faq-teams-chat",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "manage-cases-in-customer-service/manage-collaboration/configure-microsoft-teams-chat",
       "path": "/dynamics365/customer-service/develop/reference/entities/chat",
       "reason": "Developer table reference for the Teams chat entity, not a functional configuration page.",
       "at": "2026-11-06"
@@ -8968,36 +8978,6 @@
       "path": "/training/modules/agents-app-profile-manager",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-06"
-    },
-    {
-      "taskKey": "extend-customer-service/configure-the-data-model-and-ui-components/configure-relationships",
-      "path": "/dynamics365/customerengagement/on-premises/customize/create-edit-entity-relationships",
-      "reason": "Documentation of the on-premises product, which this exam does not cover.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "configure-representative-experience-and-routing/configure-routing/configure-workstreams",
-      "path": "/training/modules/configure-apple-message-business-google-business-messages",
-      "reason": "Learn moved this page to /training/modules/customer-engagement-channels-overview, which is already in the course.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "configure-representative-experience-and-routing/configure-routing/configure-workstreams",
-      "path": "/training/modules/sms-channels",
-      "reason": "Learn moved this page to /training/modules/customer-engagement-channels-overview, which is already in the course.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "extend-customer-service/configure-the-data-model-and-ui-components/create-and-manage-email-templates",
-      "path": "/training/modules/send-customer-voice-surveys",
-      "reason": "Learn moved this page to /training/modules/work-customer-voice-projects, which is already in the course.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "extend-customer-service/capture-customer-feedback-by-using-customer-voice/personalize-a-survey",
-      "path": "/training/modules/create-customer-voice-surveys",
-      "reason": "Learn moved this page to /training/modules/work-customer-voice-projects, which is already in the course.",
-      "at": "2026-11-14"
     }
   ]
 }

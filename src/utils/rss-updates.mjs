@@ -198,7 +198,7 @@ export function examEvents({
       }),
       "potential-exam": () => {
         // Certification exams have three digits: four are the code of the
-        // blueprint survey ("Potential Exam Treatment" in AGENTS.md).
+        // blueprint survey ("Potential Exam Treatment" in docs/pages/potential-and-at-risk-exams.md).
         const doubt = /-\d{4}$/.test(code)
           ? `, and ${code} is probably not the real exam code`
           : "";

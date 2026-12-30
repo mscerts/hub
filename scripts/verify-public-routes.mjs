@@ -10,6 +10,7 @@ import {
   indexModel,
   toAddress,
 } from "../tools/mega-diagram/view.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 
 const EXAM_AREAS = [
   "azure",
@@ -319,15 +320,6 @@ export async function verifyBuiltHtmlAnchorsAndAssets(
   return { checkedPages: pageByRoute.size, errors };
 }
 
-/** The text of an HTML attribute with its character references resolved. */
-const decodeAttribute = (value) =>
-  value
-    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-    .replaceAll("&quot;", '"')
-    .replaceAll("&lt;", "<")
-    .replaceAll("&gt;", ">")
-    .replaceAll("&amp;", "&");
-
 /**
  * Every exam page tells the site's search its official exam name (src/utils/search-names.mjs). Without it nobody who
  * searches for that name finds the page: until December 25, 2026 none of the 62 names brought up its page first. Search
@@ -353,11 +345,11 @@ export async function verifyExamSearchNames(distDir, docsDir) {
         errors.push(
           `/${route}/: the search doesn't get the exam code ${code}, so other pages can stand above it`,
         );
-      if (!title || !decodeAttribute(title).endsWith(`: ${examName}`))
+      if (!title || !decodeEntities(title).endsWith(`: ${examName}`))
         errors.push(
-          `/${route}/: the search doesn't get the exam name "${examName}" (it gets ${title ? `"${decodeAttribute(title)}"` : "none"})`,
+          `/${route}/: the search doesn't get the exam name "${examName}" (it gets ${title ? `"${decodeEntities(title)}"` : "none"})`,
         );
-      const shown = decodeAttribute(html.match(/<title>([^<]*)</)?.[1] ?? "");
+      const shown = decodeEntities(html.match(/<title>([^<]*)</)?.[1] ?? "");
       if (!shown.includes(`: ${examName} `))
         errors.push(
           `/${route}/: the page's title "${shown}" doesn't say the exam name "${examName}"`,

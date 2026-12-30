@@ -3143,6 +3143,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/autopilot/overview"
+                  },
+                  "title": "Overview of Windows Autopilot",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "When new Windows devices are initially deployed, Windows Autopilot uses the OEM-optimized version of Windows client.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/deploy-manage-applications-intune"
                   },
@@ -3152,23 +3166,6 @@
                   "source": "P1",
                   "why": "Applications are deployed to devices that Autopilot has just provisioned, the next step of the same workflow.",
                   "evidence": "Deploy and manage applications using Microsoft Intune",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/autopilot/troubleshooting-faq"
-                  },
-                  "title": "Windows Autopilot Troubleshooting FAQ",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P2",
-                  "via": "/training/modules/deploy-windows-autopilot",
-                  "why": "A professional fixes the common Autopilot issues this deployment meets.",
-                  "evidence": "Windows Autopilot Troubleshooting FAQ",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -5978,22 +5975,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/intune/device-updates/windows/driver-updates-faq"
-                  },
-                  "title": "Frequently Asked Questions About Windows Driver Update Policies - Microsoft Intune",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "FAQ on Windows driver update policies is useful to someone planning driver updates.",
-                  "evidence": "Frequently Asked Questions About Windows Driver Update Policies",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/intune/device-updates/windows/manage-driver-updates"
                   },
                   "title": "Manage Windows Driver Updates",
@@ -8309,6 +8290,12 @@
       "path": "/training/modules/integrate-azure-virtual-desktop-intune",
       "reason": "Azure Virtual Desktop integration, a different product.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "manage-and-maintain-devices/deploy-and-upgrade-windows-clients-by-using-cloud-based-tool/implement-windows-client-deployment-by-using-windows-autopil",
+      "path": "/autopilot/troubleshooting-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "manage-and-maintain-devices/deploy-and-upgrade-windows-clients-by-using-cloud-based-tool/implement-windows-client-deployment-by-using-windows-autopil",
@@ -17081,6 +17068,12 @@
       "path": "/intune/device-updates/apple/deprecated-mdm-policies-macos",
       "reason": "Dropped in review: other-role page, niche platform, narrow troubleshooting, or generic overview.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "protect-devices/manage-device-updates/plan-for-device-updates-by-using-intune",
+      "path": "/intune/device-updates/windows/driver-updates-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "protect-devices/manage-device-updates/plan-for-device-updates-by-using-intune",

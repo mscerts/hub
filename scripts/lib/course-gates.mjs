@@ -14,8 +14,9 @@
  *            maintainer to look at there. What else could be said against a pick (a level, a preview, a weak quote,
  *            another sub-product than the anchor, an old page) is kept in the decision's `warnings`. Hands-on
  *            pages the judge picked are accepted the same way (the builder sends them to the lab page)
- *   reject   remembered before, in an excluded sub-product, not a current Learn page, classic material, a hands-on
- *            page the judge did not pick, or rejected by the judge
+ *   reject   remembered before, in an excluded sub-product, not a current Learn page, a page no course shows
+ *            (classic material, a FAQ page, a page for one country), a hands-on page the judge did not pick, or
+ *            rejected by the judge
  *   queue    everything else (a quote that is not in the evidence, a reject the judge is not sure of), with the
  *            reasons, for the maintainer
  *
@@ -27,7 +28,6 @@
  */
 
 import { docFamily } from "./course-candidates.mjs";
-import { isClassic } from "./course-classic.mjs";
 import {
   CLASSES,
   RELATIONS,
@@ -36,6 +36,7 @@ import {
 } from "./course-format.mjs";
 import { FOUNDATION_CLASS, isFoundationKey } from "./course-foundations.mjs";
 import { handsOnReason } from "./course-handson.mjs";
+import { notShown } from "./course-not-shown.mjs";
 import { takenIn } from "./course-official.mjs";
 
 export const GATES_SCHEMA_VERSION = 1;
@@ -278,13 +279,18 @@ export function gateItem(task, item, ctx) {
 
   const j = item.judge;
 
-  // Classic material is not learned (course-classic.mjs): rejected, nobody is asked.
-  if (isClassic({ title: item.title, path }))
+  // Classic material, FAQ pages and pages for one country (course-not-shown.mjs): rejected, nobody is asked.
+  const unwanted = notShown({
+    kind: item.target.kind,
+    title: item.title,
+    path,
+  });
+  if (unwanted)
     return {
       decision: "reject",
       by: "gates",
-      via: "classic",
-      reasons: ["classic or ended material: a course leaves it out"],
+      via: unwanted.reason,
+      reasons: [`${unwanted.what}: a course leaves it out`],
     };
 
   // A pick is the class the judge gave.

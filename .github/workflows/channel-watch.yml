@@ -2,11 +2,10 @@ name: YouTube Channel Watch
 
 on:
   schedule:
-    # Daily at 13:35 UTC. No other workflow that pushes to main starts at the
-    # same time, and a test over all of them keeps it that way. GitHub often
-    # starts a scheduled run hours late, so the push retry below is the real
-    # protection.
-    - cron: "35 13 * * *"
+    # Every 4 hours. No other workflow that pushes to main starts at the same
+    # time, and a test over all of them keeps it that way. GitHub often starts a
+    # scheduled run hours late, so the push retry below is the real protection.
+    - cron: "42 */4 * * *"
   workflow_dispatch:
     inputs:
       force_baseline:
@@ -61,7 +60,7 @@ jobs:
           labels: enhancement
 
       # Raised when a feed has been unusable for long enough (the script decides
-      # and repeats it every few runs), and when the check itself failed (corrupt
+      # and repeats it once a week), and when the check itself failed (corrupt
       # tracker or watch list, too many new videos at once). It must also run when
       # the check step failed, hence !cancelled() instead of the implicit
       # success(). ONE issue with a stable title: a further failed run adds a
@@ -104,5 +103,5 @@ jobs:
       - name: Fail the run while a feed cannot be read
         if: steps.check.outputs.feed_problem == 'true'
         run: |
-          echo "::error title=YouTube Channel Watch::A watched YouTube channel feed has not been usable for several runs. See the job summary and the YouTube Channel Watch Failed issue."
+          echo "::error title=YouTube Channel Watch::A watched YouTube channel feed has not been usable for several days. See the job summary and the YouTube Channel Watch Failed issue."
           exit 1

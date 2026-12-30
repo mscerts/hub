@@ -12,7 +12,7 @@ A new workflow with a schedule is watched from its first day on; nothing has to 
 
 ## When a job is overdue
 
-How long a job may go without a good run follows from its own timetable: the longest pause between two planned runs, a day on top (two days for a job that runs less than once a day), and six hours because GitHub often starts a job late. That makes 54 hours for a daily job, 36 for one that runs every six hours and nine days for a weekly one.
+How long a job may go without a good run follows from its own timetable: the longest pause between two planned runs, a day on top (two days for a job that runs less than once a day), and six hours because GitHub often starts a job late. That makes 54 hours for a daily job, 34 for one that runs every four hours, a little more than six days for one on Tuesdays and Fridays and nine for a weekly one.
 
 - One failed run of a daily job says nothing, two in a row do. A weekly job is reported two days after its failed run.
 - Cancelled and timed out runs are bad runs. A good run started by hand counts, and so does a failed run that was started again and went well.

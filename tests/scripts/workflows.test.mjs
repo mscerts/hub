@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import test from "node:test";
 import * as prettier from "prettier";
+import { bashSkipReason, findBash, runBash } from "./helpers/git-remote.mjs";
 import {
   codeOf,
   commitStepsOf,
@@ -19,6 +20,8 @@ import {
   scalar,
   workflowDir,
 } from "./helpers/workflows.mjs";
+
+const bash = findBash();
 
 /** Every workflow file (.yml and .yaml) with its text, and whether it pushes to main. */
 const workflows = loadWorkflows();
@@ -1261,6 +1264,54 @@ test("the MCP server is deployed again after every bot that commits a file its c
   // whatever started the run, it deploys the newest main
   assert.match(code, /uses: actions\/checkout@.*\n {8}with:\n {10}ref: main$/m);
 });
+
+test(
+  "after a bot, the MCP server is not deployed again when main is live since earlier the same day",
+  { skip: bashSkipReason(bash) },
+  async (t) => {
+    const jobs = jobsOf(deployMcp());
+    assert.match(
+      jobs.find((job) => job.id === "deploy").text,
+      /^ {4}needs: needed\n {4}if: needs\.needed\.outputs\.deploy == 'true'$/m,
+    );
+    const [step] = jobs.find((job) => job.id === "needed").steps;
+    const dir = await mkdtemp(join(tmpdir(), "deploy-mcp-"));
+    t.after(() => rm(dir, { recursive: true, force: true }));
+    const today = new Date().toISOString().slice(0, 10);
+    // `gh` answers with the commit of main and with the last good deployment
+    const decide = async (event, main, live) => {
+      const output = join(dir, "output");
+      await writeFile(output, "");
+      const fake = `gh() { case "$2" in */commits/main) ${main};; *) ${live};; esac; }\n`;
+      const run = await runBash(bash, fake + step.run, {
+        cwd: dir,
+        env: {
+          GITHUB_EVENT_NAME: event,
+          GITHUB_REPOSITORY: "mscerts/hub",
+          GITHUB_OUTPUT: output,
+          GITHUB_STEP_SUMMARY: join(dir, "summary"),
+        },
+      });
+      assert.equal(run.code, 0, run.stderr);
+      return read(output).trim();
+    };
+    const same = `echo "aaa ${today}"`;
+    assert.equal(
+      await decide("workflow_run", "echo aaa", same),
+      "deploy=false",
+    );
+    for (const [why, event, main, live] of [
+      ["main moved", "workflow_run", "echo bbb", same],
+      ["a new day", "workflow_run", "echo aaa", 'echo "aaa 2026-12-01"'],
+      ["never deployed", "workflow_run", "echo aaa", 'echo " "'],
+      ["GitHub does not answer", "workflow_run", "return 1", "return 1"],
+      ["a push", "push", "echo aaa", same],
+      ["the daily run", "schedule", "echo aaa", same],
+      ["by hand", "workflow_dispatch", "echo aaa", same],
+    ])
+      assert.equal(await decide(event, main, live), "deploy=true", why);
+  },
+);
 
 test("Dependabot keeps the pinned actions current, in one pull request", async () => {
   const text = read(join(root, ".github", "dependabot.yml"));

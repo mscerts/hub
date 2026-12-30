@@ -576,9 +576,9 @@ test("the about text gets its full stop, and a quote in the certification is esc
 // ---------------------------------------------------------------------------
 // The documentation
 // ---------------------------------------------------------------------------
-test("AGENTS.md documents the layout, the script and the guard", () => {
-  const agents = read("AGENTS.md");
-  const section = agents.slice(agents.indexOf("Beta voucher format"));
+test("docs/pages/vouchers.md documents the layout, the script and the guard", () => {
+  const rules = read("docs/pages/vouchers.md");
+  const section = rules.slice(rules.indexOf("Beta voucher format"));
   for (const needle of [
     "node scripts/new-beta-voucher.mjs",
     "scripts/lib/beta-voucher.mjs",
@@ -590,7 +590,7 @@ test("AGENTS.md documents the layout, the script and the guard", () => {
   ]) {
     assert.ok(
       section.includes(needle),
-      `the beta voucher format of AGENTS.md lacks ${needle}`,
+      `the beta voucher format of docs/pages/vouchers.md lacks ${needle}`,
     );
   }
 });

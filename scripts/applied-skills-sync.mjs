@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Weekly sync of the Microsoft Applied Skills cache.
+ * Daily sync of the Microsoft Applied Skills cache.
  *
  * Usage:
  *   node scripts/applied-skills-sync.mjs
@@ -50,6 +50,7 @@ import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { writeOutput } from "./lib/actions.mjs";
 import { formatLongDate } from "./lib/beta-note.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 import { pageState } from "./lib/page-gone.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -152,22 +153,6 @@ async function fetchText(url, { attempts = 3, retryOn404 = false } = {}) {
   }
 
   return { ok: false, status: lastStatus, error: lastError };
-}
-
-function decodeEntities(str) {
-  return str
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&#x27;/gi, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code) =>
-      String.fromCharCode(parseInt(code, 16)),
-    )
-    .replace(/&amp;/g, "&");
 }
 
 function stripTags(html) {

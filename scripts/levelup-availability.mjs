@@ -41,6 +41,7 @@ import {
 } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { decodeEntities } from "./lib/entities.mjs";
 import {
   addFailedEntries,
   collectSuccessfulLinks,
@@ -66,22 +67,14 @@ export function levelupCourse(url) {
   return match ? { id: match[1] } : null;
 }
 
-const ENTITIES = {
-  "&amp;": "&",
-  "&lt;": "<",
-  "&gt;": ">",
-  "&quot;": '"',
-  "&#39;": "'",
-  "&nbsp;": " ",
-};
-
 /** The text lines of an HTML page: no scripts or styles, one line per piece of text. */
 export function textLines(html) {
-  return String(html)
-    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, "")
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/<[^>]+>/g, "\n")
-    .replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g, (entity) => ENTITIES[entity])
+  return decodeEntities(
+    String(html)
+      .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, "")
+      .replace(/<!--[\s\S]*?-->/g, "")
+      .replace(/<[^>]+>/g, "\n"),
+  )
     .split("\n")
     .map((line) => line.replace(/\s+/g, " ").trim())
     .filter(Boolean);

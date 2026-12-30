@@ -111,6 +111,7 @@ import {
 } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { annotate, appendStepSummary, writeOutput } from "./lib/actions.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 import { ensureLabel, listOpenIssues, makeGh } from "./lib/gh.mjs";
 import { closedByHand } from "./lib/list-issue.mjs";
 import {
@@ -1314,7 +1315,7 @@ export function buildDeadLinksBody(
     const steps = [];
     if (entries.length > 0) {
       steps.push(
-        "Open the link. If the page moved, replace it with the verified new address and keep the tracking parameters (`?WT.mc_id=studentamb_165290`, `#u44`). If a repository was replaced, use its successor (see Lab Pages in `AGENTS.md`). If nothing replaces it, remove the card and anything on the page that depends on it. Never guess a replacement address.",
+        "Open the link. If the page moved, replace it with the verified new address and keep the tracking parameters (`?WT.mc_id=studentamb_165290`, `#u44`). If a repository was replaced, use its successor (see `docs/pages/labs.md`). If nothing replaces it, remove the card and anything on the page that depends on it. Never guess a replacement address.",
         "A link that works in a browser but is reported here means the host blocks this checker. Do not edit the page: add the host to `exclude` in `lychee-external.toml`, with the reason.",
       );
     }
@@ -2130,18 +2131,6 @@ export function linkFilter({ include, exclude }) {
   return (href) =>
     wanted.some((re) => re.test(href)) || !unwanted.some((re) => re.test(href));
 }
-
-const decodeEntities = (text) =>
-  text
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) =>
-      String.fromCodePoint(parseInt(h, 16)),
-    )
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&");
 
 /**
  * Every http(s) link in the built pages that `isChecked` (linkFilter) lets through, as lychee

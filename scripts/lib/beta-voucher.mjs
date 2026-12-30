@@ -1,7 +1,7 @@
 /**
  * The beta voucher page: `src/content/docs/vouchers/<code>beta.mdx`, the page of
- * the 80% discount that Microsoft announces for a beta exam (AGENTS.md, "Beta
- * voucher format"). `buildBetaVoucherPage` writes it, `findBetaVoucherProblems`
+ * the 80% discount that Microsoft announces for a beta exam ("Beta voucher
+ * format" in docs/pages/vouchers.md). `buildBetaVoucherPage` writes it, `findBetaVoucherProblems`
  * checks a page against the same layout, and tests/scripts/beta-vouchers.test.mjs
  * holds every real beta voucher page to it. Pure functions: no I/O, no clock.
  */

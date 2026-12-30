@@ -6734,22 +6734,6 @@
                     "by": "auto",
                     "at": "2026-11-04"
                   }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/sql/sql-server/ai/vectors-frequently-asked-questions"
-                  },
-                  "title": "Vector & embeddings frequently asked questions (FAQ) - SQL Server",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "A short FAQ on the same SQL vector feature, deeper than the task asks.",
-                  "evidence": "Answers to common questions about vector search and vector indexes in the SQL Database Engine.",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-04"
-                  }
                 }
               ],
               "overlaps": [
@@ -11226,6 +11210,12 @@
       "path": "/fabric/database/sql/use-case-ai-application",
       "reason": "Building AI apps with SQL database in Fabric, a different product area with LangChain and Semantic Kernel.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-ai-capabilities-in-database-solutions/design-and-implement-intelligent-search/implement-vector-search",
+      "path": "/sql/sql-server/ai/vectors-frequently-asked-questions",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "implement-ai-capabilities-in-database-solutions/design-and-implement-models-and-embeddings/@foundations",

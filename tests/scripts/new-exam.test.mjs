@@ -61,7 +61,7 @@ async function scaffold(args, { today = "2026-10-16", env = {} } = {}) {
 
 const BETA = ["--code", "AZ-998", "--name", "Agentic Things", "--beta"];
 
-// The standard beta tip ("Beta Exam Pages" in AGENTS.md), the text of every beta
+// The standard beta tip (docs/pages/beta-exams.md), the text of every beta
 // page, for example src/content/docs/azure/AZ-401.mdx.
 const TIP = [
   ":::tip",

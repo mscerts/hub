@@ -693,28 +693,6 @@
     },
     {
       "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
-      "target": "/azure/azure-netapp-files/faq-application-resilience",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Application resilience FAQs for Azure NetApp Files"
-    },
-    {
-      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
-      "target": "/azure/azure-netapp-files/faq-backup",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Azure NetApp Files backup FAQs"
-    },
-    {
-      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
       "target": "/azure/azure-netapp-files/faq-clone",
       "decision": "reject",
       "reason": "Dropped in review: T-SQL or catalog reference entry, product-variant detail, FAQ, troubleshooting detail, deeper than the exam needs or neighbouring-task page.",
@@ -2068,17 +2046,6 @@
       "at": "2026-11-04"
     },
     {
-      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/configure-azure-monitor-for-sap-solutions",
-      "target": "/azure/sap/monitor/faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Frequently asked questions about Azure Monitor for SAP solutions"
-    },
-    {
       "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
       "target": "/azure/architecture/operator-guides/aks/aks-backup-and-recovery",
       "decision": "reject",
@@ -2171,17 +2138,6 @@
       "by": "maintainer",
       "at": "2026-11-04",
       "title": "Audit and enforce backup during VM creation automatically using Azure Policy"
-    },
-    {
-      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
-      "target": "/azure/backup/backup-azure-backup-faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "operate",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Answers to common questions - Azure Backup"
     },
     {
       "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
@@ -3992,6 +3948,126 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "Azure Load Balancer Components Overview"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
+      "target": "/azure/azure-netapp-files/faq-application-resilience",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
+      "target": "/azure/azure-netapp-files/faq-application-volume-group",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
+      "target": "/azure/azure-netapp-files/faq-backup",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
+      "target": "/azure/azure-netapp-files/faq-capacity-management",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-data-protection",
+      "target": "/azure/azure-netapp-files/faq-data-migration-protection",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "target": "/azure/backup/backup-azure-backup-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "target": "/azure/backup/backup-azure-vm-backup-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "target": "/azure/backup/sap-hana-faq-backup-azure-vm",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-virtual-instances-by-using-azure-center-for-sap-solut",
+      "target": "/azure/sap/center-sap-solutions/faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/configure-azure-monitor-for-sap-solutions",
+      "target": "/azure/sap/monitor/faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/monitor-storage-by-using-azure-monitor",
+      "target": "/azure/storage/blobs/monitor-blob-storage-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/choose-a-storage-type",
+      "target": "/azure/virtual-machines/faq-for-disks",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/configure-encryption-for-storage-disks-and-data",
+      "target": "/azure/virtual-machines/linux/disk-encryption-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/configure-encryption-for-storage-disks-and-data",
+      "target": "/azure/virtual-machines/windows/disk-encryption-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-networking-for-sap-on-azure-virtual-mac/design-and-implement-virtual-networks-and-subnets",
+      "target": "/azure/virtual-network/virtual-networks-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
     }
   ],
   "excludedFamilies": []

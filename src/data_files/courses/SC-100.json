@@ -8199,22 +8199,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/web-application-firewall/afds/waf-faq"
-                  },
-                  "title": "Azure Web Application Firewall on Azure Front Door - Frequently Asked Questions",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ on Front Door WAF policies; may help but is not task-specific.",
-                  "evidence": "Find answers to common questions about Azure Front Door WAF policies",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/web-application-firewall/afds/waf-front-door-configure-custom-response-code"
                   },
                   "title": "Configure custom responses for Azure Front Door WAF policy",
@@ -8433,22 +8417,6 @@
                   "evidence": "Web Application Firewall exclusion lists configuration in Application Gateway",
                   "decision": {
                     "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/web-application-firewall/ag/application-gateway-waf-faq"
-                  },
-                  "title": "Azure Web Application Firewall on Application Gateway - Frequently Asked Questions",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ with scattered answers; may help but is not task-specific.",
-                  "evidence": "provides answers to frequently asked questions about Azure Web Application Firewall on Application Gateway",
-                  "decision": {
-                    "by": "maintainer",
                     "at": "2026-11-04"
                   }
                 },
@@ -10616,6 +10584,12 @@
     },
     {
       "taskKey": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/design-solutions-that-secure-applications-by-using-azure-web",
+      "path": "/azure/web-application-firewall/afds/waf-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/design-solutions-that-secure-applications-by-using-azure-web",
       "path": "/azure/web-application-firewall/ag/application-gateway-customize-waf-rules-cli",
       "reason": "Dropped in review: implementation detail, outdated or other-role page, video episode, billing or landing page.",
       "at": "2026-11-04"
@@ -10631,6 +10605,12 @@
       "path": "/azure/web-application-firewall/ag/application-gateway-customize-waf-rules-powershell",
       "reason": "Dropped in review: implementation detail, outdated or other-role page, video episode, billing or landing page.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/design-solutions-that-secure-applications-by-using-azure-web",
+      "path": "/azure/web-application-firewall/ag/application-gateway-waf-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/design-solutions-that-secure-applications-by-using-azure-web",

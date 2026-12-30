@@ -55,7 +55,37 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The bots named above run several times a day and mostly commit nothing. After
+  # one of them, a commit that is live since earlier the same day is not deployed
+  # again. On a new day it is, because some answers depend on the day.
+  needed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      deploy: ${{ steps.compare.outputs.deploy }}
+    steps:
+      - name: Compare main with the last deployment
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          deploy=true
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            main="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha || true)"
+            live="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-mcp.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0] | .head_sha + " " + .run_started_at[:10]' || true)"
+            if [ "$live" = "$main $(date -u +%F)" ]; then
+              deploy=false
+              echo "$main is live since earlier today." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+
   deploy:
+    needs: needed
+    if: needs.needed.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     defaults:

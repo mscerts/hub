@@ -68,8 +68,8 @@ A page that fails one is counted per task (`dropped`, with up to three samples e
 | `classic` | The title has the word "classic", or an address segment does (`create-classic-file-share`, `/classic/`): the old way of doing something, which a course does not teach (`scripts/lib/course-classic.mjs`). A title marked "(legacy)" counts here too |
 | `boilerplate` | A documentation page that more than 25 modules list |
 | `reference-stub` | Auto-generated leaf lookup stubs: Base/System App object API pages, individual `methods-auto/*-method` / `*-option` and `triggers-auto/*-trigger` stubs (container overviews like `*-data-type` and `devenv-triggers` stay), individual analyzer/compiler diagnostics (`CodeCop`, `AppSourceCop`, `PTECop`, `ALxxxx`, `AVSxxxx`), and individual built-in `reports/report-NNNN` catalog entries |
-| `localization` | Country- or region-specific localization docs (`/localfunctionality/`, `/localizations/` except `/localizations/global/`) |
-| `faq` | Documentation FAQ pages (`faq`/`faqs` in path or title) |
+| `localization` | Country- or region-specific localization docs (`/localfunctionality/`, `/localizations/` except `/localizations/global/`; `scripts/lib/course-not-shown.mjs`) |
+| `faq` | Documentation FAQ pages (`faq`/`faqs` in path or title; `scripts/lib/course-not-shown.mjs`) |
 | `out-of-scope-product` | The product constraint above |
 
 ## How a page is scored

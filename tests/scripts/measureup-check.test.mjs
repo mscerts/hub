@@ -1657,7 +1657,7 @@ test("a manual run can force a re-baseline with the input the failsafe message n
     workflowStep(STEP_CHECK).text,
     /FORCE_BASELINE: \$\{\{ inputs\.force_baseline && '1' \|\| '' \}\}/,
   );
-  assert.match(workflowSource, /^ {4}- cron: "0 6 \* \* 1"/m);
+  assert.match(workflowSource, /^ {4}- cron: "0 7 \* \* \*"/m);
 });
 
 // The commit step is plain bash: run it for real against a scratch remote

@@ -45,7 +45,7 @@ export const examStatuses = {
 // UTC); the tracker entry stays as history.
 //
 // POTENTIAL is an exam Microsoft says it is considering and has not confirmed
-// ("Potential Exam Treatment" in AGENTS.md). It carries `since`, the day Microsoft
+// ("Potential Exam Treatment" in docs/pages/potential-and-at-risk-exams.md). It carries `since`, the day Microsoft
 // said so: the News page and the feeds publish the exam under that day, and the
 // badge does not expire. UPCOMING is only for an exam that Microsoft has confirmed.
 //

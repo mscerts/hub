@@ -4,7 +4,7 @@
  *
  * Data Days comes back every few months with new dates, exams and request forms,
  * but the page keeps one address (/certs/vouchers/datadays/). Between two rounds
- * it follows the "Paused offers" convention of AGENTS.md > Voucher Pages: the
+ * it follows the "Paused offers" convention of docs/pages/vouchers.md: the
  * page stays as a record, leaves the voucher index, the landing page and the
  * sidebar, and says that nothing new is planned. This script does that on the
  * first UTC day after `voucherEnds`, so nobody has to remember it.

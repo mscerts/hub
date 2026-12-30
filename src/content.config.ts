@@ -55,7 +55,7 @@ export const collections = {
       draft: z.boolean().optional(),
       voucherCategory: z.enum(["100%", "50%", "Special"]).optional(),
       // Optional dates and the linked exam read by the daily voucher review
-      // (scripts/voucher-review-check.mjs); see "Voucher Pages" in AGENTS.md.
+      // (scripts/voucher-review-check.mjs); see "Voucher Pages" in docs/pages/vouchers.md.
       ...voucherReviewFields,
       ...voucherDisplayFields,
       editUrl: z.union([z.string(), z.boolean()]).optional(),

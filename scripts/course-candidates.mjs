@@ -158,9 +158,11 @@ export function describeTask(task) {
   if (dropped.length)
     lines.push(
       `  dropped: ${dropped
-        .map(
-          ([reason, d]) => `${reason} ${d.count} (e.g. ${d.samples[0].path})`,
-        )
+        .map(([reason, d]) => {
+          // the passes that pick fundamentals only count what they left out
+          const example = d.samples?.[0]?.path;
+          return `${reason} ${d.count}${example ? ` (e.g. ${example})` : ""}`;
+        })
         .join("; ")}`,
     );
   return lines;

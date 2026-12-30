@@ -3271,22 +3271,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/dynamics365/channel-integration-framework/faq-channel-integration-framework"
-                  },
-                  "title": "FAQ about Dynamics 365 Channel Integration Framework",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "FAQ a professional uses when running and fixing the framework setup.",
-                  "evidence": "Frequently asked questions about Dynamics 365 Channel Integration Framework and its APIs for Dynamics 365.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-09"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/dynamics365/channel-integration-framework/v1/administer/authenticate-channel-users"
                   },
                   "title": "Authenticate channel users in Dynamics 365 Channel Integration Framework 1.0",
@@ -4401,22 +4385,6 @@
                   "evidence": "Create and manage workstreams",
                   "decision": {
                     "by": "auto",
-                    "at": "2026-11-09"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/contact-center/administer/ai-agents-security-faqs"
-                  },
-                  "title": "Security FAQs about AI agents",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "The security FAQ a designer reads before deciding how AI agents are deployed.",
-                  "evidence": "Security FAQs about AI agents",
-                  "decision": {
-                    "by": "maintainer",
                     "at": "2026-11-09"
                   }
                 },
@@ -11014,6 +10982,12 @@
     },
     {
       "taskKey": "implement-channels/configure-channel-features/configure-the-channel-integration-framework",
+      "path": "/dynamics365/channel-integration-framework/faq-channel-integration-framework",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-channels/configure-channel-features/configure-the-channel-integration-framework",
       "path": "/dynamics365/channel-integration-framework/v1/administer/add-cif-solution-dependent-solution",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-09"
@@ -11695,6 +11669,12 @@
       "path": "/training/modules/specialized-components-model-form",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-09"
+    },
+    {
+      "taskKey": "implement-channels/configure-channel-features/design-the-dynamics-365-contact-center-setup",
+      "path": "/dynamics365/contact-center/administer/ai-agents-security-faqs",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "implement-channels/configure-channel-features/design-the-dynamics-365-contact-center-setup",

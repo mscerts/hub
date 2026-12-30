@@ -1523,17 +1523,6 @@
     },
     {
       "task": "implement-channels/configure-channel-features/design-the-dynamics-365-contact-center-setup",
-      "target": "/dynamics365/contact-center/administer/ai-agents-security-faqs",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09",
-      "title": "Security FAQs about AI agents"
-    },
-    {
-      "task": "implement-channels/configure-channel-features/design-the-dynamics-365-contact-center-setup",
       "target": "/dynamics365/contact-center/administer/configure-copilot-features",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -2531,6 +2520,22 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "Overview of AI agents and Copilot features"
+    },
+    {
+      "task": "implement-channels/configure-channel-features/configure-the-channel-integration-framework",
+      "target": "/dynamics365/channel-integration-framework/faq-channel-integration-framework",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-channels/configure-channel-features/design-the-dynamics-365-contact-center-setup",
+      "target": "/dynamics365/contact-center/administer/ai-agents-security-faqs",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
     }
   ],
   "excludedFamilies": []

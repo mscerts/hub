@@ -911,7 +911,7 @@ test("the workflow opens the issue before it commits the tracker and never cance
   );
 
   assert.match(workflow, /cancel-in-progress: false/);
-  assert.match(workflow, /cron: "0 8 \* \* 1"/);
+  assert.match(workflow, /cron: "0 8 \* \* \*"/);
   assert.match(workflow, /workflow_dispatch:/);
   assert.match(workflow, /REPORT_FILE: \/tmp\/partner-designations-report\.md/);
   assert.match(

@@ -123,6 +123,7 @@ import {
   warnLoud as warn,
   writeOutput,
 } from "./lib/actions.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 import { makeGh } from "./lib/gh.mjs";
 import { dueAgain } from "./lib/list-issue.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
@@ -229,68 +230,11 @@ function sleep(ms) {
  */
 const warnLoud = (message) => warn(message, { title: "Source Watch" });
 
-// The text helpers below (entities, htmlToLines, the line diff and its
-// rendering) are kept in step with
-// scripts/partner-designations-check.mjs on purpose by copying and NOT
-// importing: a tweak of one monitor's normalization must never look like a
+// The text helpers below (htmlToLines, the line diff and its rendering) are kept
+// in step with scripts/partner-designations-check.mjs on purpose by copying and
+// NOT importing: a tweak of one monitor's normalization must never look like a
 // change of the pages in the other, and each tracker versions its own format.
-const ENTITIES = {
-  amp: "&",
-  lt: "<",
-  gt: ">",
-  quot: '"',
-  apos: "'",
-  nbsp: " ",
-  ndash: "–",
-  mdash: "—",
-  lsquo: "‘",
-  rsquo: "’",
-  ldquo: "“",
-  rdquo: "”",
-  hellip: "…",
-  bull: "•",
-  middot: "·",
-  copy: "©",
-  reg: "®",
-  trade: "™",
-  times: "×",
-  laquo: "«",
-  raquo: "»",
-  // Invisible or space-like characters, written as code points on purpose (they
-  // cannot be told apart in a source file). htmlToLines drops or collapses them.
-  shy: String.fromCharCode(0xad),
-  zwnj: String.fromCharCode(0x200c),
-  zwj: String.fromCharCode(0x200d),
-  ensp: String.fromCharCode(0x2002),
-  emsp: String.fromCharCode(0x2003),
-  thinsp: String.fromCharCode(0x2009),
-  hairsp: String.fromCharCode(0x200a),
-  lrm: String.fromCharCode(0x200e),
-  rlm: String.fromCharCode(0x200f),
-};
-
-function safeCodePoint(code) {
-  try {
-    return String.fromCodePoint(code);
-  } catch {
-    return "";
-  }
-}
-
-/** One pass, so "&amp;lt;" becomes "&lt;" and never "<". */
-export function decodeEntities(str) {
-  return String(str).replace(
-    /&(?:#(\d+)|#x([0-9a-f]+)|([a-z][a-z0-9]*));/gi,
-    (whole, dec, hex, name) => {
-      if (dec !== undefined) return safeCodePoint(Number(dec));
-      if (hex !== undefined) return safeCodePoint(parseInt(hex, 16));
-      // hasOwn: "&constructor;" must stay text, not become Object's constructor.
-      const key = name.toLowerCase();
-      return Object.hasOwn(ENTITIES, key) ? ENTITIES[key] : whole;
-    },
-  );
-}
-
+// Only the decoding of character references is shared (scripts/lib/entities.mjs).
 const collapse = (text) =>
   String(text ?? "")
     .replace(/\s+/g, " ")
@@ -1903,7 +1847,7 @@ const STEPS =
   "Copy numbers, dates, names and conditions only after checking them on the source; do not invent any, and never copy an exam question or dump.\n" +
   "3. A change that does not touch anything the hub says (wording, layout, a rotated date, an event page that moved on to the next week) needs no edit.\n" +
   `4. If the source moved (a "redirects to" note), update the links in the hub pages and the \`url\` of the entry in \`${WATCH_FILE_DISPLAY}\`; if a PDF now lives at a new address, the entry keeps working through its alias.\n` +
-  '5. If an offer or event page is over, follow "Ended offers" under "Voucher Pages" in `AGENTS.md` and remove the entry from the watch list.\n' +
+  '5. If an offer or event page is over, follow "Ended offers" in `docs/pages/vouchers.md` and remove the entry from the watch list.\n' +
   "6. Nothing needs to be dismissed: the new text is already recorded in the tracker, and a source that changes again produces a new issue.\n\n" +
   'See the "Source Watch" runbook (`docs/monitors/source-watch.md`) for the full process.';
 

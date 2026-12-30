@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Weekly sync of Microsoft's "voucher challenge" / sweepstakes pages.
+ * Sync of Microsoft's "voucher challenge" / sweepstakes pages, every four hours.
  *
  * Usage:
  *   node scripts/voucher-challenge-sync.mjs
@@ -33,6 +33,8 @@
  *   GITHUB_OUTPUT       <tmpdir>/github-output
  *   MIN_TOP_LEVEL_ITEMS 15
  *   MAX_DROP_PCT        50
+ *   FETCH_ATTEMPTS      3
+ *   RETRY_BASE_MS       5000   the pause before the second attempt, doubled after it
  *
  * Writes GITHUB_OUTPUT keys: changes_found, baseline_updated, extraction_failed.
  */
@@ -42,6 +44,7 @@ import { isAbsolute, join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { writeOutput } from "./lib/actions.mjs";
+import { retryDelayMs } from "./lib/retry.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -68,6 +71,8 @@ const GITHUB_OUTPUT =
 
 const MIN_TOP_LEVEL_ITEMS = Number(process.env.MIN_TOP_LEVEL_ITEMS ?? 15);
 const MAX_DROP_PCT = Number(process.env.MAX_DROP_PCT ?? 50);
+const FETCH_ATTEMPTS = Number(process.env.FETCH_ATTEMPTS ?? 3);
+const RETRY_BASE_MS = Number(process.env.RETRY_BASE_MS ?? 5000);
 
 const KEYWORD_RE = /challenge|voucher|sweepstake/i;
 const TRACKING = "?WT.mc_id=studentamb_165290";
@@ -110,14 +115,43 @@ function sortByHref(entries) {
 // ---------------------------------------------------------------------------
 // Step 1: Fetch and filter the TOC
 // ---------------------------------------------------------------------------
+/** Learn's answer for the TOC. A network error, a 429 and a 5xx are tried again. */
+async function requestToc() {
+  for (let attempt = 1; ; attempt++) {
+    let response = null;
+    let failure = null;
+    try {
+      response = await fetch(TOC_URL, {
+        headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
+        redirect: "follow",
+        signal: AbortSignal.timeout(30000),
+      });
+    } catch (error) {
+      failure = error;
+    }
+    const passing =
+      failure || response.status === 429 || response.status >= 500;
+    if (!passing || attempt >= FETCH_ATTEMPTS) {
+      if (failure) throw failure;
+      return response;
+    }
+    console.error(
+      `WARNING: attempt ${attempt} failed (${failure ? failure.message : response.status})`,
+    );
+    const pause = retryDelayMs({
+      attempt,
+      retryAfter: response?.headers.get("retry-after"),
+      baseMs: RETRY_BASE_MS,
+      maxMs: 60000,
+    });
+    await new Promise((resolve) => setTimeout(resolve, pause));
+  }
+}
+
 async function fetchChallenges() {
   let response;
   try {
-    response = await fetch(TOC_URL, {
-      headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
-      redirect: "follow",
-      signal: AbortSignal.timeout(30000),
-    });
+    response = await requestToc();
   } catch (error) {
     fail(
       `Failed to fetch the credentials TOC from Microsoft Learn (${error.message}). ` +
@@ -269,8 +303,8 @@ function buildReport(newlyFound) {
     "| Challenge | URL |\n|-----------|-----|\n" +
     rows +
     "\n\nVerify the details (discount, deadline, eligibility, country exclusions) on the linked " +
-    "page, then decide whether it's worth a voucher page per the Voucher Pages conventions in " +
-    '`AGENTS.md`. See the "Voucher Challenge Monitor" runbook (`docs/monitors/voucher-challenge.md`) for the full process.\n'
+    "page, then decide whether it's worth a voucher page per the conventions in " +
+    '`docs/pages/vouchers.md`. See the "Voucher Challenge Monitor" runbook (`docs/monitors/voucher-challenge.md`) for the full process.\n'
   );
 }
 

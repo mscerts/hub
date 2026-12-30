@@ -20,7 +20,6 @@ import {
   compareValidators,
   contentFileSet,
   credentialsSitemapFiles,
-  decodeEntities,
   diffLines,
   durationText,
   errorText,
@@ -177,15 +176,6 @@ test("htmlToLines makes one line per block and normalizes entities, spaces and s
     "Cell 1 | Cell 2",
     "softhyphen and zerowidth",
   ]);
-});
-
-test("entities are decoded once, in one pass, and unknown names stay text", () => {
-  assert.equal(decodeEntities("&amp;lt;"), "&lt;");
-  assert.equal(
-    decodeEntities("&constructor; &nosuch; &#x41;&#66;"),
-    "&constructor; &nosuch; AB",
-  );
-  assert.equal(decodeEntities("&#99999999999;"), "");
 });
 
 test("a Learn page yields its article text only, never the page chrome", () => {

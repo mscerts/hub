@@ -188,9 +188,12 @@ test("isExempt answers for the resource type and the code, and only for those", 
   assert.equal(isExempt("GitHub Labs", "toString"), false);
 });
 
-test("AGENTS.md says where the exemptions are", () => {
-  const agents = lf(readFileSync(join(root, "AGENTS.md"), "utf8"));
-  assert.ok(agents.includes("scripts/lib/audit-exemptions.mjs"));
+test("the runbook of the audit says where the exemptions are", () => {
+  const runbook = readFileSync(
+    join(root, "docs", "missing-resources.md"),
+    "utf8",
+  );
+  assert.ok(runbook.includes("scripts/lib/audit-exemptions.mjs"));
 });
 
 test("an exam whose Tests tab lacks a MeasureUp product of the generated card is listed", (t) => {

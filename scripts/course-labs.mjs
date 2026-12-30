@@ -89,7 +89,7 @@ export function main(argv, deps = {}) {
     : labPageFile(options.code, root);
   if (!labFile || !existsSync(labFile)) {
     error(
-      `${options.code} has no lab page${labFile ? ` (${labFile})` : ""}: create one first (AGENTS.md, Lab Pages), then run this again.`,
+      `${options.code} has no lab page${labFile ? ` (${labFile})` : ""}: create one first (docs/pages/labs.md), then run this again.`,
     );
     return 2;
   }

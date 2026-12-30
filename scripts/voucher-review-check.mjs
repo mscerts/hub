@@ -656,7 +656,7 @@ export function trackedBetaExams(beta) {
 
 /**
  * Whether a voucher page is the beta voucher of its exam: the documented title
- * is `Exam <CODE> (beta)` ("Beta voucher format" in AGENTS.md), matched here as
+ * is `Exam <CODE> (beta)` ("Beta voucher format" in docs/pages/vouchers.md), matched here as
  * "(beta)" in any case. A voucher page that only links the exam (an event
  * voucher whose `linkedExam` is there so the review notices when the exam
  * leaves beta) is not one.
@@ -1050,7 +1050,7 @@ function editSection(kinds) {
         "`?WT.mc_id=studentamb_165290` parameter), print the new note with " +
         '`node scripts/beta-note.mjs --code <CODE> --expects "<Microsoft\'s go-live wording>"` (leave out `--expects` when ' +
         "the post names no go-live date or month) and put it on the exam page in place of the old `:::note`, directly after " +
-        'the beta `:::tip`. Then add the beta voucher page ("Beta voucher format" under "Voucher Pages" in `AGENTS.md`, with ' +
+        'the beta `:::tip`. Then add the beta voucher page ("Beta voucher format" in `docs/pages/vouchers.md`, with ' +
         "`voucherEnds` and `linkedExam`) and link it from the exam page.",
       '- **There is no post:** set `announcement` to `"unannounced"` and print the note again with ' +
         "`node scripts/beta-note.mjs --code <CODE>`, so the page stops promising a post.",
@@ -1119,7 +1119,7 @@ export function buildReport({ cfg, today, reviewed, reports, sidebar }) {
   }
 
   out.push(
-    'See the "Voucher Review Monitor" runbook (`docs/monitors/voucher-review.md`) for how the review works and "Voucher Pages" in `AGENTS.md` for the fields.',
+    'See the "Voucher Review Monitor" runbook (`docs/monitors/voucher-review.md`) for how the review works and "Voucher Pages" in `docs/pages/vouchers.md` for the fields.',
     "",
   );
   return out.join("\n");

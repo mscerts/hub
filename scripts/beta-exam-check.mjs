@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Daily check of tracked beta exams against Microsoft Learn.
+ * Check of the tracked beta exams against Microsoft Learn, every four hours.
  *
  * Usage:
  *   node scripts/beta-exam-check.mjs

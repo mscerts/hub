@@ -2048,22 +2048,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/cosmos-db/continuous-backup-restore-frequently-asked-questions"
-                  },
-                  "title": "Frequently asked questions about continuous backup - Azure Cosmos DB",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ on continuous backup point-in-time restore; more depth on the feature than the exam asks for.",
-                  "evidence": "This article lists frequently asked questions about the Azure Cosmos DB point-in-time restore feature",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/cosmos-db/continuous-backup-restore-resource-model"
                   },
                   "title": "Resource Model for the Point-in-Time Restore Feature. - Azure Cosmos DB",
@@ -2104,22 +2088,6 @@
                   "source": "P4",
                   "why": "A professional restoring a continuous backup account uses the latest restorable timestamp, a neighbouring step of the restore workflow.",
                   "evidence": "provides the latest restorable timestamp for containers on accounts with continuous mode backup",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/cosmos-db/restore-in-account-continuous-backup-frequently-asked-questions"
-                  },
-                  "title": "Frequently asked questions about continuous backup point-in-time restore in same account - Azure Cosmos DB",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ on same-account restore; more depth on the restore feature than the task asks for.",
-                  "evidence": "This article lists frequently asked questions about the same account restore feature",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -2725,22 +2693,6 @@
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/implement-full-text-vector-search-azure-cosmos-db-nosql",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/cosmos-db/gen-ai/full-text-search-faq"
-                  },
-                  "title": "Full Text Search FAQ - Azure Cosmos DB",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ gives more depth on full-text indexing and search questions a professional meets.",
-                  "evidence": "Commonly asked questions for full text indexing and search in Azure Cosmos DB",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -3413,22 +3365,6 @@
                   "source": "P4",
                   "why": "Mirrored database operation logs are how a professional monitors the mirror the task sets up.",
                   "evidence": "View a set of Mirrored database operation logs that you can query in your Fabric workspace monitoring database.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/fabric/mirroring/azure-cosmos-db-faq"
-                  },
-                  "title": "Frequently asked questions for Microsoft Fabric mirrored databases from Azure Cosmos DB - Microsoft Fabric",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "The FAQ answers operational questions a professional meets while running Cosmos DB mirroring.",
-                  "evidence": "This article answers frequently asked questions (FAQ) about mirrored Azure Cosmos DB databases in Microsoft Fabric.",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -4490,6 +4426,12 @@
       "path": "/azure/architecture/solution-ideas/articles/ai-search-skillsets",
       "reason": "AI enrichment with Azure AI Search skillsets, a different product area.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-ai-retrieval/design-and-implement-full-text-search",
+      "path": "/azure/cosmos-db/gen-ai/full-text-search-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-ai-retrieval/design-and-implement-full-text-search",
@@ -6227,6 +6169,12 @@
     },
     {
       "taskKey": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/configure-and-monitor-data-mirroring-into-microsoft-fabric",
+      "path": "/fabric/mirroring/azure-cosmos-db-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/configure-and-monitor-data-mirroring-into-microsoft-fabric",
       "path": "/fabric/mirroring/azure-database-mysql",
       "reason": "Overview of MySQL mirroring, a preview of another source product; out of scope.",
       "at": "2026-11-04"
@@ -7277,9 +7225,21 @@
     },
     {
       "taskKey": "secure-optimize-and-deploy-database-solutions/implement-availability-and-recovery-solutions/configure-backup-and-restore-solutions",
+      "path": "/azure/cosmos-db/continuous-backup-restore-frequently-asked-questions",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "secure-optimize-and-deploy-database-solutions/implement-availability-and-recovery-solutions/configure-backup-and-restore-solutions",
       "path": "/azure/cosmos-db/postgresql/concepts-backup",
       "reason": "Backup and restore for Azure Cosmos DB for PostgreSQL, a different Cosmos DB sub-product from the NoSQL API.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "secure-optimize-and-deploy-database-solutions/implement-availability-and-recovery-solutions/configure-backup-and-restore-solutions",
+      "path": "/azure/cosmos-db/restore-in-account-continuous-backup-frequently-asked-questions",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "secure-optimize-and-deploy-database-solutions/implement-availability-and-recovery-solutions/configure-backup-and-restore-solutions",

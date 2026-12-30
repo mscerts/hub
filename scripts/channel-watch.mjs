@@ -18,8 +18,8 @@
  * [src/data_files/study-guide-history], DOCS_DIR [src/content/docs], ARCHIVE_DIR [src/content/archive], REPORT_FILE [/tmp/channel-watch-report.md], ERROR_FILE
  * [/tmp/channel-watch-error.md], GITHUB_OUTPUT, GITHUB_STEP_SUMMARY, FETCH_ATTEMPTS [3], RETRY_BASE_MS [2000],
  * MAX_RETRY_AFTER_MS [60000], FETCH_TIMEOUT_MS [30000], MAX_FEED_BYTES [2000000], MIN_FEED_ITEMS [3],
- * MAX_NEW_VIDEOS [10], MAX_TRACKED_VIDEOS [100], OLD_VIDEO_DAYS [30], DEFINITE_FAILURE_RUNS [2],
- * FETCH_FAILURE_RUNS [4], REMINDER_RUNS [7], FORCE_BASELINE.
+ * MAX_NEW_VIDEOS [10], MAX_TRACKED_VIDEOS [100], OLD_VIDEO_DAYS [30], DEFINITE_FAILURE_DAYS [2],
+ * FETCH_FAILURE_DAYS [4], REMINDER_DAYS [7], FORCE_BASELINE, TODAY (YYYY-MM-DD, tests).
  *
  * Outputs (GITHUB_OUTPUT): changes_found (an issue to open, its text in REPORT_FILE and its title in issue_title),
  * baseline_updated (the tracker was rewritten), extraction_failed (the failure issue is due, its text in ERROR_FILE),
@@ -31,6 +31,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { appendStepSummary, warnLoud, writeOutput } from "./lib/actions.mjs";
 import { EXAM_AREAS } from "./lib/areas.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -66,10 +67,11 @@ export function config(env = process.env) {
     maxNewVideos: int(env.MAX_NEW_VIDEOS, 10),
     maxTrackedVideos: Math.max(1, int(env.MAX_TRACKED_VIDEOS, 100)),
     oldVideoDays: int(env.OLD_VIDEO_DAYS, 30),
-    definiteFailureRuns: Math.max(1, int(env.DEFINITE_FAILURE_RUNS, 2)),
-    fetchFailureRuns: Math.max(1, int(env.FETCH_FAILURE_RUNS, 4)),
-    reminderRuns: Math.max(1, int(env.REMINDER_RUNS, 7)),
+    definiteFailureDays: Math.max(1, int(env.DEFINITE_FAILURE_DAYS, 2)),
+    fetchFailureDays: Math.max(1, int(env.FETCH_FAILURE_DAYS, 4)),
+    reminderDays: Math.max(1, int(env.REMINDER_DAYS, 7)),
     forceBaseline: env.FORCE_BASELINE === "1" || env.FORCE_BASELINE === "true",
+    today: env.TODAY || "",
   };
 }
 
@@ -333,27 +335,13 @@ export function videoKind(video, guides) {
 
 // --- The feed ---------------------------------------------------------------------------------------------------
 
-const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
-export function decodeXml(text) {
-  return String(text ?? "").replace(
-    /&(?:#x([0-9a-f]+)|#(\d+)|(amp|lt|gt|quot|apos));/gi,
-    (whole, hex, dec, name) => {
-      if (name) return ENTITIES[name.toLowerCase()];
-      const point = hex ? parseInt(hex, 16) : Number(dec);
-      return Number.isFinite(point) && point > 0 && point <= 0x10ffff
-        ? String.fromCodePoint(point)
-        : whole;
-    },
-  );
-}
-
 const tag = (block, name) => {
   const match = new RegExp(
     `<${name}\\b[^>]*>([\\s\\S]*?)<\\/${name}\\s*>`,
     "i",
   ).exec(block);
   return match
-    ? decodeXml(match[1].replace(/<!\[CDATA\[|\]\]>/g, "")).trim()
+    ? decodeEntities(match[1].replace(/<!\[CDATA\[|\]\]>/g, "")).trim()
     : "";
 };
 
@@ -698,6 +686,7 @@ export async function run(cfg = config(), { now = new Date() } = {}) {
       `The watch list or the tracker cannot be read: ${error.message}. Nothing was written.`,
     ]);
   }
+  const today = cfg.today || now.toISOString().slice(0, 10);
   const pages = hubPages(cfg.docsDir, cfg.archiveDir);
   const guides = loadGuides(cfg.historyDir, pages);
   const next = { lastSynced: tracker.lastSynced, channels: {} };
@@ -711,6 +700,7 @@ export async function run(cfg = config(), { now = new Date() } = {}) {
     const entry = {
       name: channel.name,
       problem: before?.problem ?? 0,
+      ...(before?.problemOn ? { problemOn: before.problemOn } : {}),
       videos: before?.videos ?? [],
     };
     next.channels[channel.id] = entry;
@@ -718,24 +708,31 @@ export async function run(cfg = config(), { now = new Date() } = {}) {
     const read = await fetchFeed(cfg, channel.id);
     if (read.kind !== "ok") {
       allRead = false;
-      entry.problem += 1;
-      changed = true;
+      // The check runs several times a day, and a bad day counts once, however
+      // many runs fail on it.
+      const counted = entry.problemOn !== today;
+      if (counted) {
+        entry.problem += 1;
+        entry.problemOn = today;
+        changed = true;
+      }
       const threshold =
         read.kind === "definite"
-          ? cfg.definiteFailureRuns
-          : cfg.fetchFailureRuns;
-      const message = `${channel.name} (${channel.id}): the feed could not be used (${read.reason}), ${entry.problem} run(s) in a row.`;
+          ? cfg.definiteFailureDays
+          : cfg.fetchFailureDays;
+      const message = `${channel.name} (${channel.id}): the feed could not be used (${read.reason}), ${entry.problem} day(s) in a row.`;
       console.log(message);
       summary.push(`- ${plain(message)}`);
       if (entry.problem >= threshold) {
         out.feed_problem = true;
-        if ((entry.problem - threshold) % cfg.reminderRuns === 0)
+        if (counted && (entry.problem - threshold) % cfg.reminderDays === 0)
           errors.push(message);
       }
       continue;
     }
     if (entry.problem !== 0) {
       entry.problem = 0;
+      delete entry.problemOn;
       changed = true;
     }
     const known = new Set(entry.videos.map((v) => v.id));

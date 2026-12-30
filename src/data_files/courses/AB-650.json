@@ -746,22 +746,6 @@
                     "by": "auto",
                     "at": "2026-11-18"
                   }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/microsoft-365/domains/domains-faq"
-                  },
-                  "title": "Domains Frequently Asked Questions",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "Answers operational questions on custom domains, fallback onmicrosoft.com domains, DNS propagation, and domain limits in Microsoft 365.",
-                  "evidence": "Learn more about domains (onmicrosoft domain and transfer domain) by finding answers to your questions in FAQ.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-18"
-                  }
                 }
               ]
             },
@@ -1321,22 +1305,6 @@
                   "source": "P4",
                   "why": "Explains how to identify and remediate Exchange Online service advisories for shared mailboxes that violate licensing or direct sign-in compliance rules.",
                   "evidence": "Learn about service advisories for non-compliant shared mailboxes in Exchange Online.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-18"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/microsoft-365/admin/manage/room-equipment-mailboxes-faq"
-                  },
-                  "title": "Room and Equipment Mailboxes FAQ",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "Provides additional detail on scheduling options, calendar processing, availability, and licensing for room and equipment mailboxes.",
-                  "evidence": "Find answers to common questions about room and equipment mailboxes in Microsoft 365, including booking, availability, and licensing.",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-18"
@@ -3933,22 +3901,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/role-based-access-control/admin-units-faq-troubleshoot"
-                  },
-                  "title": "Administrative units troubleshooting and FAQ - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Helps administrators investigate scoped permission boundaries and troubleshoot administrative unit limitations in Microsoft Entra ID.",
-                  "evidence": "Administrative units troubleshooting and FAQ",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-18"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/role-based-access-control/my-staff-configure"
                   },
                   "title": "Use My Staff to delegate user management",
@@ -4641,22 +4593,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/authentication/howto-password-ban-bad-on-premises-faq"
-                  },
-                  "title": "On-premises Microsoft Entra Password Protection FAQ - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "Answers operational edge-case questions about banned password normalization and hybrid enforcement in Microsoft Entra Password Protection.",
-                  "evidence": "frequently asked questions for Microsoft Entra Password Protection",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-18"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/authentication/howto-password-ban-bad-on-premises-monitor"
                   },
                   "title": "Monitor on-premises Microsoft Entra Password Protection",
@@ -4957,22 +4893,6 @@
                   "source": "P4",
                   "why": "Shows how to surface configured Microsoft Entra self-service password reset directly on the Windows sign-in screen for Microsoft 365 users.",
                   "evidence": "enable Microsoft Entra self-service password reset on the Windows sign-in screen",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-18"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/entra/identity/authentication/passwords-faq"
-                  },
-                  "title": "Self-service password reset FAQ - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "Clarifies operational edge cases around administrator SSPR policies, method counts, and registration behavior.",
-                  "evidence": "Frequently asked questions about Microsoft Entra self-service password reset",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-18"
@@ -6723,22 +6643,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/copilot/cowork/responsible-ai/cowork-responsible-ai-faq"
-                  },
-                  "title": "Responsible AI FAQ for Cowork",
-                  "class": "supporting",
-                  "relation": "prerequisite",
-                  "source": "P4",
-                  "why": "Explains Cowork's Responsible AI design, guardrails, and limitations that administrators evaluate when governing Cowork in a tenant.",
-                  "evidence": "Responsible AI FAQ for Cowork",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-18"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/copilot/implement/usage-based-billing-copilot-credits-cost"
                   },
                   "title": "Understand your Copilot Credit usage across usage-based billing features",
@@ -6994,22 +6898,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/copilot/connectors/connector-agent-frequently-asked-questions"
-                  },
-                  "title": "Microsoft Graph connector agent FAQ - Microsoft 365 Copilot connectors",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "Answers detailed operational and architecture questions about the Microsoft Graph connector agent used for on-premises Copilot connectors.",
-                  "evidence": "answers to frequently asked questions about the Microsoft Graph connector agent",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-18"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/microsoft-365/copilot/connectors/connectors-gallery"
                   },
                   "title": "Connectors gallery - Microsoft 365 Copilot connectors",
@@ -7082,22 +6970,6 @@
                   "source": "P4",
                   "why": "Explains how MCP-based federated Microsoft 365 Copilot connectors retrieve live data and perform actions before administrators configure them.",
                   "evidence": "how MCP-based Microsoft 365 Copilot federated connectors retrieve data",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-18"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/microsoft-365/copilot/connectors/frequently-asked-questions"
-                  },
-                  "title": "Microsoft 365 Copilot connectors FAQ - Microsoft 365 Copilot connectors",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "Answers common administrative questions on connector quotas, indexing behavior, security trimming, and supported scenarios.",
-                  "evidence": "answers to frequently asked questions about Microsoft 365 Copilot connectors",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-18"
@@ -9515,6 +9387,12 @@
     },
     {
       "taskKey": "configure-and-manage-microsoft-365-tenants-and-workloads/configure-and-manage-a-microsoft-365-tenant/implement-and-manage-domains",
+      "path": "/microsoft-365/domains/domains-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "configure-and-manage-microsoft-365-tenants-and-workloads/configure-and-manage-a-microsoft-365-tenant/implement-and-manage-domains",
       "path": "/microsoft-365/enterprise/add-a-domain-to-a-client-tenancy-with-windows-powershell-for-delegated-access-pe",
       "reason": "Partner-specific legacy article using retired Delegated Access Permission (DAP) and Windows PowerShell for customer tenants.",
       "at": "2026-11-18"
@@ -9740,6 +9618,12 @@
       "path": "/sharepoint/restricted-sharepoint-search",
       "reason": "Microsoft is closing Restricted SharePoint Search: since July 31, 2026 nobody can switch it on. The course has the page on Restricted Content Discovery, which Microsoft recommends instead.",
       "at": "2026-12-29"
+    },
+    {
+      "taskKey": "configure-and-manage-microsoft-365-tenants-and-workloads/manage-microsoft-365-workloads/create-and-manage-mailboxes-including-shared-mailboxes",
+      "path": "/microsoft-365/admin/manage/room-equipment-mailboxes-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "configure-and-manage-microsoft-365-tenants-and-workloads/manage-microsoft-365-workloads/create-and-manage-teams-in-microsoft-teams-including-channel",
@@ -9994,6 +9878,12 @@
       "at": "2026-11-18"
     },
     {
+      "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/implement-and-manage-authentication-and-access-in-microsoft/configure-self-service-password-reset-sspr",
+      "path": "/entra/identity/authentication/passwords-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/implement-and-manage-authentication-and-access-in-microsoft/implement-and-manage-microsoft-entra-conditional-access-poli",
       "path": "/entra/identity/conditional-access/agent-id",
       "reason": "Covers Conditional Access policies specifically for AI agent identities, which belongs to the dedicated secure agent access task rather than user MFA and ID Protection.",
@@ -10082,6 +9972,12 @@
       "path": "/entra/identity/app-proxy/how-to-configure-sso",
       "reason": "Covers SSO options for on-premises apps published with Application Proxy rather than Microsoft Entra Password Protection.",
       "at": "2026-11-18"
+    },
+    {
+      "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/implement-and-manage-authentication-and-access-in-microsoft/implement-and-manage-microsoft-entra-password-protection",
+      "path": "/entra/identity/authentication/howto-password-ban-bad-on-premises-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/implement-and-manage-authentication-and-access-in-microsoft/implement-and-manage-microsoft-entra-password-protection",
@@ -10406,6 +10302,12 @@
       "path": "/training/modules/entra-ai-understand",
       "reason": "Focuses on Azure AI and Microsoft Foundry endpoint identity architecture rather than managing Microsoft 365 users, groups, guests, and directory roles.",
       "at": "2026-11-18"
+    },
+    {
+      "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-administrative-units",
+      "path": "/entra/identity/role-based-access-control/admin-units-faq-troubleshoot",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-contacts",
@@ -13391,6 +13293,12 @@
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-copilot-connectors",
+      "path": "/microsoft-365/copilot/connectors/connector-agent-frequently-asked-questions",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-copilot-connectors",
       "path": "/microsoft-365/copilot/connectors/dropbox-admin-setup",
       "reason": "External platform prerequisites performed by a Dropbox administrator rather than general Microsoft 365 Copilot connector configuration.",
       "at": "2026-11-18"
@@ -13400,6 +13308,12 @@
       "path": "/microsoft-365/copilot/connectors/egnyte-admin-setup",
       "reason": "External platform prerequisites performed by an Egnyte administrator rather than general Microsoft 365 Copilot connector configuration.",
       "at": "2026-11-18"
+    },
+    {
+      "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-copilot-connectors",
+      "path": "/microsoft-365/copilot/connectors/frequently-asked-questions",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-copilot-connectors",
@@ -16160,6 +16074,12 @@
       "path": "/copilot/cowork/get-started",
       "reason": "End-user onboarding guide for getting started with Cowork rather than tenant administration.",
       "at": "2026-11-18"
+    },
+    {
+      "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/manage-microsoft-365-copilot-cowork",
+      "path": "/copilot/cowork/responsible-ai/cowork-responsible-ai-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/manage-microsoft-365-copilot-cowork",

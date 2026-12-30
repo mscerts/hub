@@ -788,17 +788,6 @@
     },
     {
       "task": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-microsoft-entra-connect-health",
-      "target": "/entra/identity/hybrid/connect/reference-connect-health-faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "operate",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Microsoft Entra Connect Health FAQ - Azure - Microsoft Entra ID"
-    },
-    {
-      "task": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-microsoft-entra-connect-health",
       "target": "/entra/identity/monitoring-health/howto-configure-health-alert-notifications",
       "decision": "accept",
       "class": "supporting",
@@ -3335,6 +3324,134 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "What is Microsoft Entra B2B collaboration?"
+    },
+    {
+      "task": "plan-and-implement-workload-identities/plan-implement-and-monitor-the-integration-of-enterprise-app/design-and-implement-integration-for-on-premises-apps-by-usi",
+      "target": "/entra/identity/app-proxy/application-proxy-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/plan-for-authentication",
+      "target": "/entra/identity/authentication/concept-sms-voice-retirement-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/plan-for-authentication",
+      "target": "/entra/identity/authentication/howto-authentication-passwordless-faqs",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/implement-and-manage-microsoft-entra-password-protection",
+      "target": "/entra/identity/authentication/howto-password-ban-bad-on-premises-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/enable-microsoft-entra-kerberos-authentication-for-hybrid-id",
+      "target": "/entra/identity/authentication/kerberos-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/plan-for-authentication",
+      "target": "/entra/identity/authentication/passkey-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/configure-and-deploy-self-service-password-reset-sspr",
+      "target": "/entra/identity/authentication/passwords-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/plan-for-authentication",
+      "target": "/entra/identity/authentication/self-service-account-recovery",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/plan-for-authentication",
+      "target": "/entra/identity/authentication/telephony-providers-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "plan-and-implement-workload-identities/plan-implement-and-monitor-the-integration-of-enterprise-app/configure-and-manage-user-and-admin-consent",
+      "target": "/entra/identity/enterprise-apps/admin-consent-workflow-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-microsoft-entra-cloud-sync",
+      "target": "/entra/identity/hybrid/cloud-sync/cloud-sync-migration-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-microsoft-entra-cloud-sync",
+      "target": "/entra/identity/hybrid/cloud-sync/reference-cloud-sync-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-pass-through-authentication",
+      "target": "/entra/identity/hybrid/connect/how-to-connect-pta-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-seamless-single-sign-on-sso",
+      "target": "/entra/identity/hybrid/connect/how-to-connect-sso-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-microsoft-entra-connect-health",
+      "target": "/entra/identity/hybrid/connect/reference-connect-health-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-and-manage-user-identities/configure-and-manage-a-microsoft-entra-tenant/recommend-when-to-use-administrative-units",
+      "target": "/entra/identity/role-based-access-control/admin-units-faq-troubleshoot",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
     }
   ],
   "excludedFamilies": []

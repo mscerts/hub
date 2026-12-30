@@ -1786,17 +1786,6 @@
       "at": "2026-11-04"
     },
     {
-      "task": "monitor-configure-and-optimize-database-resources/monitor-resource-activity-and-performance/monitor-by-using-database-watcher",
-      "target": "/azure/azure-sql/database-watcher-faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Database watcher FAQ - Azure SQL Database & SQL Managed Instance"
-    },
-    {
       "task": "monitor-configure-and-optimize-database-resources/monitor-resource-activity-and-performance/monitor-by-using-extended-events",
       "target": "/sql/relational-databases/system-tables/extended-events-tables-trace-xe-action-map",
       "decision": "reject",
@@ -3226,14 +3215,6 @@
     },
     {
       "task": "plan-and-implement-data-platform-resources/plan-and-implement-a-migration-strategy/troubleshoot-a-migration",
-      "target": "/azure/azure-sql/migration-guides/modernization",
-      "decision": "reject",
-      "reason": "Not part of this task; the page fits a neighbouring task, another platform or is a generic overview.",
-      "by": "maintainer",
-      "at": "2026-11-04"
-    },
-    {
-      "task": "plan-and-implement-data-platform-resources/plan-and-implement-a-migration-strategy/troubleshoot-a-migration",
       "target": "/azure/dms/faq",
       "decision": "reject",
       "reason": "Dropped in review: T-SQL or catalog reference page, dialog detail, niche feature, troubleshooting detail or neighbouring-task page.",
@@ -3559,6 +3540,38 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "Cloud Business Continuity - Disaster Recovery - Azure SQL Database"
+    },
+    {
+      "task": "monitor-configure-and-optimize-database-resources/monitor-resource-activity-and-performance/monitor-by-using-database-watcher",
+      "target": "/azure/azure-sql/database-watcher-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "plan-and-implement-data-platform-resources/configure-resources-for-scale-and-performance/configure-azure-sql-database-for-scale-and-performance",
+      "target": "/azure/azure-sql/database/serverless-tier-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "plan-and-implement-data-platform-resources/plan-and-implement-a-migration-strategy/implement-a-migration-to-azure",
+      "target": "/azure/azure-sql/migration-guides/modernization",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "plan-and-implement-data-platform-resources/plan-and-implement-a-migration-strategy/troubleshoot-a-migration",
+      "target": "/azure/azure-sql/migration-guides/modernization",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
     }
   ],
   "excludedFamilies": []
