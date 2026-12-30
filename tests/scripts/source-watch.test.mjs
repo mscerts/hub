@@ -975,7 +975,7 @@ test("a PDF is a change only when a validator both reads have differs or its add
   assert.equal(incomparable.baselined.length, 1);
 });
 
-test("more changed sources than the limit are held back: nothing is recorded for them, unless the change is accepted", () => {
+test("more changed sources of one website than the limit are held back: nothing is recorded for them, unless the change is accepted", () => {
   const sources = watchOf(...["a", "b", "c", "d"].map((n) => htmlEntry(n)));
   const before = sources.map((s) => recordOf(s, article([`${s.label} old`])));
   const reads = sources.map((s, i) =>
@@ -1009,6 +1009,67 @@ test("more changed sources than the limit are held back: nothing is recorded for
     maxChanged: 3,
   });
   assert.equal(atLimit.changed.length, 3);
+});
+
+test("every website is counted for itself: a hold never holds back, or lets the run accept unseen, a change on another one", () => {
+  // three pages of a site change together, one policy of another site changes on
+  // the same day, and a third site has as many changes as the limit allows
+  const sources = watchOf(
+    ...["a", "b", "c"].map((n) =>
+      htmlEntry(n, { url: `https://events.example/${n}` }),
+    ),
+    htmlEntry("policy", { url: "https://learn.example/policy" }),
+    ...["x", "y"].map((n) =>
+      htmlEntry(n, { url: `https://offers.example/${n}` }),
+    ),
+  );
+  const before = sources.map((s) => recordOf(s, article([`${s.label} old`])));
+  const reads = sources.map((s) => readOf(article([`${s.label} new`])));
+  const labels = (entries) => entries.map((entry) => entry.source.label);
+  const run = (options) =>
+    applyResults(trackerOf(before), sources, reads, {
+      ...OPTS,
+      maxChanged: 2,
+      ...options,
+    });
+
+  const held = run({});
+  assert.deepEqual(labels(held.held), ["Page a", "Page b", "Page c"]);
+  assert.deepEqual(
+    labels(held.changed),
+    ["Page policy", "Page x", "Page y"],
+    "the other changes of the day are reported",
+  );
+  const lines = (result) => result.tracker.sources.map((s) => s.lines);
+  assert.deepEqual(
+    lines(held),
+    sources.map((s, i) => article([`${s.label} ${i < 3 ? "old" : "new"}`])),
+  );
+
+  // the run that accepts the three pages still reports the others
+  const accepted = run({ force: true });
+  assert.deepEqual(labels(accepted.accepted), ["Page a", "Page b", "Page c"]);
+  assert.deepEqual(labels(accepted.changed), [
+    "Page policy",
+    "Page x",
+    "Page y",
+  ]);
+  assert.deepEqual(
+    lines(accepted),
+    sources.map((s) => article([`${s.label} new`])),
+  );
+
+  // more changes than the limit, spread over the sites, are no template change
+  const spread = applyResults(
+    trackerOf(before),
+    sources,
+    sources.map((s, i) =>
+      readOf(article([`${s.label} ${i === 0 ? "old" : "new"}`])),
+    ),
+    { ...OPTS, maxChanged: 2 },
+  );
+  assert.equal(spread.held.length, 0);
+  assert.equal(spread.changed.length, 5);
 });
 
 test("a source removed from the watch list leaves the tracker, and a kind that changed is a new baseline", () => {
@@ -1376,7 +1437,6 @@ test("the attention report says what is wrong and what to do, and a held run sho
     citations,
     failureRuns: 3,
     maxChanged: 8,
-    total: 3,
     runUrl: "https://github.com/x/y/actions/runs/1",
   });
   assert.match(report, /^## Source Watch needs attention \(2026-10-14\)/);
@@ -1385,11 +1445,15 @@ test("the attention report says what is wrong and what to do, and a held run sho
     report,
     /\| \[Failing page\]\(https:\/\/example\.test\/a\) \| 2026-10-10 \| HTTP 403 @​everyone \| `src\/content\/docs\/guide\/a\.mdx:4` \|/,
   );
-  assert.match(report, /### Many sources changed at once \(held back\)/);
   assert.match(
     report,
-    /1 of 3 watched sources changed text in one run, more than the limit of 8/,
+    /### Many pages of one website changed at once \(held back\)/,
   );
+  assert.match(
+    report,
+    /On `example\.test`, 1 of 3 watched pages changed text in one run, more than the limit of 8 for one website\. /,
+  );
+  assert.match(report, /changes on other websites are reported as usual/);
   assert.match(report, /force_baseline/);
   assert.match(report, /### Watched sources that no hub page cites/);
   assert.match(report, /### `alsoFeeds` pages that do not exist/);
@@ -3039,14 +3103,20 @@ test("end to end: more sources changing at once than the limit is held back, sho
     assert.equal(held.output.mass_change, "true");
     assert.equal(held.output.attention, "true");
     assert.equal(held.report, null);
-    assert.match(held.stderr, /2 of 3 sources changed at once \(limit 1\)/);
+    assert.match(
+      held.stderr,
+      /more than 1 pages of one website changed at once \(127\.0\.0\.1: 2 of 3\)/,
+    );
     assert.match(held.summary, /CHANGED, HELD BACK/);
     assert.equal(world.issues().length, 1);
     const body = world.issues()[0].body;
-    assert.match(body, /### Many sources changed at once \(held back\)/);
     assert.match(
       body,
-      /2 of 3 watched sources changed text in one run, more than the limit of 1/,
+      /### Many pages of one website changed at once \(held back\)/,
+    );
+    assert.match(
+      body,
+      /On `127\.0\.0\.1`, 2 of 3 watched pages changed text in one run, more than the limit of 1/,
     );
     assert.ok(
       !body.includes("@@") && !body.includes("New A"),
