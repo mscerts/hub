@@ -5,6 +5,7 @@ import {
   channels,
   officialVideos,
   discoveries,
+  withNotices,
 } from "../../scripts/lib/official-news.mjs";
 import { dedupeArticles } from "../../scripts/lib/cert-news.mjs";
 import {
@@ -101,6 +102,43 @@ test("only changes with evidence generate notices, dated when reported", () => {
     changes[0].title,
     "Applied Skills: Test skill retires on January 1, 2027",
   );
+});
+
+test("a retirement that Microsoft moves takes the place of the older notice", () => {
+  const url = "https://learn.microsoft.com/credentials/applied-skills/test/";
+  const on = (retirementDate) => ({
+    ...structuredClone(baseline),
+    skills: {
+      active: [],
+      new: [],
+      retiring: [{ name: "Test skill", url, retirementDate }],
+    },
+    retirements: { exams: [{ area: "azure", code: "AZ-104", retirementDate }] },
+  });
+  const first = discoveries(baseline, on("2027-02-01"), day, exams);
+  assert.deepEqual(
+    first.map(({ title }) => title),
+    [
+      "Applied Skills: Test skill retires on February 1, 2027",
+      "Exam AZ-104 retires on February 1, 2027",
+    ],
+  );
+  const other = [
+    { ...first[1], id: "retirement:MB-500:2027-02-01" },
+    { ...first[1], id: "assessment:AZ-104" },
+  ];
+  const later = "2026-12-28";
+  const moved = discoveries(on("2027-02-01"), on("2027-05-31"), later, exams);
+  const notices = withNotices(moved, [...first, ...other]);
+  assert.deepEqual(
+    notices.map(({ date, title }) => `${date} ${title}`).slice(0, 2),
+    [
+      "2026-12-28 Applied Skills: Test skill now retires on May 31, 2027",
+      "2026-12-28 Exam AZ-104 now retires on May 31, 2027",
+    ],
+  );
+  assert.deepEqual(notices.slice(2), other, "the rest stays");
+  assert.deepEqual(withNotices([], first), first);
 });
 
 test("a practice assessment is announced when our exam page links it, wherever Microsoft has it", () => {

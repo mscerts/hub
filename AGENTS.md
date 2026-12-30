@@ -102,6 +102,7 @@ src/
 │   ├── faqs.json, features.json, mega_link.ts
 │   ├── beta-exams.json, retiring-exams.json   # Beta and retirement trackers (docs/monitors/beta-and-retiring-exams.md)
 │   ├── lab-repos-ignore.json, watched-sources.json, watched-channels.json   # Edited by hand (lab-repo-check.md, source-watch.md, channel-watch.md)
+│   ├── news-notes.json        # Edited by hand: our own sentences under Microsoft's posts on the News page (rss-publish.md)
 │   ├── learn-courses.json     # Written by the Learn Course Tracker; the maintainer's decisions are in it
 │   ├── study-guide-history/   # <CODE>.json: every version of each covered study guide, written by the New Exam Monitor
 │   ├── blueprint-surveys/     # <CODE>.json: the skills of a Microsoft blueprint survey, for the course of a POTENTIAL exam (docs/courses.md)

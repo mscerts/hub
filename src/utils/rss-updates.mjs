@@ -643,8 +643,15 @@ export function publicationDigestEvents(digests, now = new Date()) {
  * not published. John Savill's videos (category "Videos", a youtube.com
  * watch URL) are published as "Videos" and Skills Hub articles as
  * "Certification news"; everything else is a generic "Publications" event.
+ * `notes` (src/data_files/news-notes.json) has what a title does not say, in
+ * our own words, by the id of the article: `note` for the page, and the start
+ * of the description in the feeds.
  */
-export function publicationArticleEvents(articles, now = new Date()) {
+export function publicationArticleEvents(
+  articles,
+  now = new Date(),
+  notes = {},
+) {
   const today = utcMidnight(now);
   const events = new Map();
   for (const article of articles ?? []) {
@@ -661,7 +668,11 @@ export function publicationArticleEvents(articles, now = new Date()) {
       /^https:\/\//i.test(url) &&
       !/\s/.test(url);
     if (!valid) continue;
-    const guid = eventGuid("publication", article.id ?? url, article.date);
+    const guid = eventGuid(
+      "publication",
+      article.id ?? url,
+      article.firstDate ?? article.date,
+    );
     if (events.has(guid)) continue;
     const video =
       article.category === "Videos" &&
@@ -671,16 +682,19 @@ export function publicationArticleEvents(articles, now = new Date()) {
       : /skills hub/i.test(article.publisher)
         ? "Certification news"
         : "Publications";
+    const note = notes[article.id];
+    const source = video
+      ? `A video from ${article.publisher} on ${prettyDate(article.date)}.`
+      : `Published by ${article.publisher} on ${prettyDate(article.date)}.`;
     events.set(guid, {
       guid,
       title: article.title,
       link: url,
       pubDate: new Date(day),
-      description: video
-        ? `A video from ${article.publisher} on ${prettyDate(article.date)}.`
-        : `Published by ${article.publisher} on ${prettyDate(article.date)}.`,
+      description: note ? `${note} ${source}` : source,
       category,
       publisher: article.publisher,
+      ...(note && { note }),
     });
   }
   return [...events.values()];

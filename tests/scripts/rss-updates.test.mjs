@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
   buildRssXml,
@@ -1149,6 +1150,49 @@ test("publicationArticleEvents: external title and URL, credited publisher", () 
     /Published by Example Blog on December 10, 2026\./,
   );
   assert.equal(events[0].category, "Publications");
+});
+
+test("publicationArticleEvents: a corrected day keeps the entry's identity, and a sentence of our own comes first", () => {
+  const article = {
+    id: "post-1",
+    date: "2026-06-25",
+    firstDate: "2026-08-14",
+    title: "Roundup",
+    url: "https://blog.example/roundup",
+    publisher: "Example Blog",
+  };
+  const [event] = publicationArticleEvents([article], NOW, {
+    "post-1": "Two exams are new.",
+  });
+  assert.equal(event.guid, "urn:msfthub:event:publication:post-1:2026-08-14");
+  assert.equal(event.pubDate.toISOString().slice(0, 10), "2026-06-25");
+  assert.equal(event.note, "Two exams are new.");
+  assert.equal(
+    event.description,
+    "Two exams are new. Published by Example Blog on June 25, 2026.",
+  );
+  const [plain] = publicationArticleEvents([article], NOW, { other: "No." });
+  assert.equal("note" in plain, false);
+  assert.equal(
+    plain.description,
+    "Published by Example Blog on June 25, 2026.",
+  );
+});
+
+test("every sentence of news-notes.json is short, plain text about an article of the News page", () => {
+  const read = (name) =>
+    JSON.parse(readFileSync(`src/data_files/${name}`, "utf8"));
+  const ids = new Set(
+    read("rss-publications.json").articles.map(({ id }) => id),
+  );
+  const notes = Object.entries(read("news-notes.json"));
+  assert.ok(notes.length > 5);
+  for (const [id, note] of notes) {
+    assert.ok(ids.has(id), `${id} is no article of rss-publications.json`);
+    assert.match(note, /^[A-Z].*\.$/, `${id}: whole sentences`);
+    assert.ok(note.length <= 240, `${id}: ${note.length} characters`);
+    assert.doesNotMatch(note, /[\u2014<>[\]]|https?:/, `${id}: plain text`);
+  }
 });
 
 test("publicationArticleEvents: future, invalid, unpublisher and non-HTTPS articles are skipped", () => {

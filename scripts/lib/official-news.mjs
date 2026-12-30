@@ -63,6 +63,21 @@ export function officialVideos(feeds, day, exams) {
   return videos;
 }
 
+/** What a notice says about a retirement: "now" when another day had been announced before. */
+const retires = (before, end) =>
+  `${validDay(before) ? "now " : ""}retires on ${longDay(end)}`;
+
+/**
+ * The notices with the newly found ones first. A new one takes the place of the
+ * older one about the same thing: only the date at the end of their ids differs
+ * (`retirement:AZ-400:2027-02-01`) when Microsoft moves a retirement.
+ */
+export function withNotices(found, notices) {
+  const about = (id) => id.replace(/:\d{4}-\d{2}-\d{2}$/, "");
+  const replaced = new Set(found.map(({ id }) => about(id)));
+  return [...found, ...notices.filter(({ id }) => !replaced.has(about(id)))];
+}
+
 /** Whether a day lies at most 30 days before `day`: older things are no news any more. */
 const recent = (date, day) =>
   Date.parse(day) - Date.parse(date) <= 30 * 86400000;
@@ -106,7 +121,7 @@ export function discoveries(before, after, day, exams) {
     if (validDay(end) && end >= day && old?.retirementDate !== end)
       add(
         `skill-end:${skill.url}:${end}`,
-        `Applied Skills: ${skill.name} retires on ${longDay(end)}`,
+        `Applied Skills: ${skill.name} ${retires(old?.retirementDate, end)}`,
         skill.url,
         "Certification news",
       );
@@ -179,16 +194,12 @@ export function discoveries(before, after, day, exams) {
       end <= day
     )
       continue;
-    if (
-      before.retirements.exams.some(
-        (e) => e.code === code && e.retirementDate === end,
-      )
-    )
-      continue;
+    const old = before.retirements.exams.find((e) => e.code === code);
+    if (old?.retirementDate === end) continue;
     items.push({
       id: `retirement:${code}:${end}`,
       date: day,
-      title: `Exam ${code} retires on ${longDay(end)}`,
+      title: `Exam ${code} ${retires(old?.retirementDate, end)}`,
       url: examPage(code),
       category: "Exams",
     });

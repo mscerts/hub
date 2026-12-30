@@ -287,8 +287,9 @@ test("the failure report sends the maintainer to the board's feed, constant and 
 // ---------------------------------------------------------------------------
 async function setup(t) {
   const dir = await mkdtemp(join(tmpdir(), "skills-hub-surveys-"));
-  const state = { body: FEED, status: 200 };
-  const server = createServer((_request, response) => {
+  const state = { body: FEED, status: 200, paths: new Set() };
+  const server = createServer((request, response) => {
+    state.paths.add(request.url);
     response.statusCode = state.status;
     response.end(state.body);
   });
@@ -323,6 +324,7 @@ async function setup(t) {
           ...process.env,
           SOURCE: "discussions",
           FEED_URL: `http://127.0.0.1:${server.address().port}/feed`,
+          POST_ORIGIN: `http://127.0.0.1:${server.address().port}`,
           TRACKER_FILE: file("tracker.json"),
           DOCS_DIR: file("docs"),
           EXAM_STATUS_FILE: file("exam-status.mjs"),
@@ -401,6 +403,7 @@ test("end to end: a silent baseline of the surveys only, nothing for a question 
   assert.match(news.report, /\[`DP-1000`\]\(.*\) \(POTENTIAL\)/);
   assert.equal(JSON.parse(news.tracker).posts.length, 4);
   assert.equal((await run()).output.changes_found, "false", "reported once");
+  assert.deepEqual([...state.paths], ["/feed"], "no page of a survey is read");
 });
 
 test("end to end: an unreadable feed and a flood of surveys are reported for the board, not for the blog", async (t) => {

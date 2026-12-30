@@ -32,7 +32,10 @@
  *    the id is used verbatim. Posts that matched only inside the article
  *    text have no certification title and are skipped, and every skip is
  *    said in the job summary. The articles carry
- *    {id, date, title, url, publisher} and never full text.
+ *    {id, date, title, url, publisher} and never full text; one whose day
+ *    was corrected also {firstDate}, by which the feeds still know it. The
+ *    sentence in our own words that the News page shows under some of them
+ *    is not here but in src/data_files/news-notes.json, edited by hand.
  * 3. John Savill's exam videos, from the YouTube Channel Watch's tracker
  *    (src/data_files/channel-videos.json, optional: a checkout without the
  *    file simply publishes no videos). Only the John Savill channel
@@ -90,7 +93,11 @@ import { appendStepSummary, writeOutput } from "./lib/actions.mjs";
 import { dedupeArticles, isCertificationTitle } from "./lib/cert-news.mjs";
 import { review } from "./resource-digest.mjs";
 import { AREA_BY_PREFIX } from "./lib/areas.mjs";
-import { discoveries, officialVideos } from "./lib/official-news.mjs";
+import {
+  discoveries,
+  officialVideos,
+  withNotices,
+} from "./lib/official-news.mjs";
 import { hubPages } from "./channel-watch.mjs";
 import { parseHubPage } from "./learn-content-watch.mjs";
 import { parseFrontmatter } from "./voucher-review-check.mjs";
@@ -309,7 +316,10 @@ export function articlesFrom(posts, day) {
       skipped.unclassified += 1;
       continue;
     }
-    const date = dateOf(post.pubDate);
+    // The day the watch read on the post's page: the feed's is that of the last edit.
+    const date = isRealDate(post.published)
+      ? post.published
+      : dateOf(post.pubDate);
     if (!date) {
       skipped.undated += 1;
       continue;
@@ -412,6 +422,20 @@ export function videosFrom(tracker, day) {
     a.date < b.date ? 1 : a.date > b.date ? -1 : a.id < b.id ? -1 : 1,
   );
   return { videos, skipped };
+}
+
+/**
+ * The articles with `firstDate`, the day an article was first listed under, where
+ * its day has changed since (Microsoft edits a post, YouTube moves a video). The
+ * feeds name an entry by that day, so a corrected one is not new there again.
+ */
+export function withFirstDates(articles, listed) {
+  const known = new Map(listed.map((article) => [article.id, article]));
+  return articles.map(({ firstDate: _, ...article }) => {
+    const old = known.get(article.id);
+    const first = old?.firstDate ?? old?.date ?? article.date;
+    return first === article.date ? article : { ...article, firstDate: first };
+  });
 }
 
 /** The digests of the tracker, validated one by one (a corrupt entry fails). */
@@ -660,7 +684,7 @@ async function main() {
       exams,
     ).filter(({ id }) => !data.notices.some((notice) => notice.id === id));
     if (found.length) {
-      next.notices = [...found, ...data.notices];
+      next.notices = withNotices(found, data.notices);
       notes.push(`Credential notices: ${found.length}.`);
     }
     // the comparison starts anew with what it found, and at least with each digest
@@ -679,13 +703,13 @@ async function main() {
     }
   }
   const official = officialVideos(feeds, day, exams);
+  // A source that still lists an entry says its day; the rest stays as it was.
+  for (const { id } of official) tracked.add(id);
   const retained = data.articles.filter(({ id }) => !tracked.has(id));
-  const combined = dedupeArticles([
-    ...hubArticles,
-    ...videos,
-    ...official,
-    ...retained,
-  ]);
+  const combined = withFirstDates(
+    dedupeArticles([...hubArticles, ...videos, ...official, ...retained]),
+    data.articles,
+  );
   if (combined.length === 0) {
     notes.push(
       `No trustworthy certification article and no eligible video (Skills Hub skipped: ${counts}); the article list was left unchanged. ${videoNote}`,
