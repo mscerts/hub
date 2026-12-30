@@ -1186,6 +1186,13 @@
                     "at": "2026-11-04"
                   }
                 }
+              ],
+              "docOverlaps": [
+                {
+                  "path": "/dynamics365/supply-chain/cost-management/update-standard-costs-new-manufactured-item",
+                  "title": "Update standard costs for a new manufactured item",
+                  "shownUnder": "implement-the-design-to-retire-process/manage-active-products/configure-items-with-standard-costs"
+                }
               ]
             }
           ]
@@ -3001,6 +3008,34 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/dynamics365/supply-chain/procurement/product-receipt-against-purchase-orders"
+                  },
+                  "title": "Product receipt against purchase orders",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the various options for registering products as received, including an outline on preregistration and registration.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/supply-chain/supply-chain-management-mobile-app/set-up-mobile-device-menu-item-register-received-items"
+                  },
+                  "title": "Set up a mobile device menu item to register received items - Supply Chain Management | Dynamics 365",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to set up a mobile device menu item that warehouse workers use to register the receipt of items that were ordered on a purchase order.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/troubleshoot/dynamics-365/supply-chain/procurement/grn-receiving-error-item-transactions-mandatory-warehouse"
                   },
                   "title": "Mandatory Warehouse Error When You Post a Product Receipt",
@@ -3020,6 +3055,34 @@
               "key": "implement-the-inventory-to-deliver-process/process-inbound-goods/manage-an-inbound-load-planning-workbench",
               "text": "Manage an inbound load planning workbench",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/supply-chain/warehousing/create-or-modify-an-inbound-load"
+                  },
+                  "title": "Create or modify an inbound load",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Go to Warehouse management > Loads > Inbound load planning workbench.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/supply-chain/warehousing/inbound-load-handling"
+                  },
+                  "title": "Warehouse handling of inbound loads for purchase and inbound shipment orders - Supply Chain Management | Dynamics 365",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "On the Inbound load planning workbench page, on the Action Pane, on the Supply and demand tab, select Add > To new load.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",
@@ -5020,6 +5083,34 @@
               "key": "implement-the-plan-to-produce-process/develop-production-strategies/manage-resource-groups-resources-and-resource-capabilities",
               "text": "Manage resource groups, resources, and resource capabilities",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/supply-chain/production-control/operations-resources"
+                  },
+                  "title": "Operations resources",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can also assign a calendar to a resource group to specify the working times for both the resource group and all the operations resources that are assigned to the resource group.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/supply-chain/production-control/resource-capabilities"
+                  },
+                  "title": "Resource capabilities",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about resource capabilities and how capabilities and related concepts are used to select appropriate resources for an activity.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",

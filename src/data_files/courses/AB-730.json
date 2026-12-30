@@ -123,6 +123,10 @@
         "aec9bde81ea493ac9cb4c86432569a4f343991d4"
       ],
       [
+        "/training/modules/make-your-meetings-more-productive-ai",
+        "39148d505f1d675a3a9b501cdb244eef239560d9"
+      ],
+      [
         "/training/modules/run-end-to-end-work-copilot",
         "33f34884658d7a1b21b237cf113293ea02f6470a"
       ],
@@ -989,6 +993,20 @@
               "key": "manage-business-content-and-collaboration-by-using-microsoft/manage-meetings-and-collaboration-by-using-microsoft-365-cop/prepare-for-a-meeting",
               "text": "Prepare for a meeting",
               "picks": [
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/make-your-meetings-more-productive-ai"
+                  },
+                  "title": "Make your meetings more productive with AI",
+                  "class": "core",
+                  "source": "P3",
+                  "evidence": "Prepare for a meeting using Copilot in Teams and Outlook",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",

@@ -695,6 +695,121 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "What is Microsoft Foundry Agent Service? - Microsoft Foundry"
+    },
+    {
+      "task": "architect-multi-agent-solutions/design-logical-architecture-for-multi-agent-solutions/match-task-demands-to-model-family-capacities",
+      "target": "/azure/foundry/foundry-models/how-to/model-choice-guide",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Compare GPT-5 and GPT-4.1 to choose the best Azure OpenAI model for your use case, covering reasoning depth, latency, cost, and ideal scenarios for each",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "GPT-5 vs GPT-4.1 - choosing the right model for your use case"
+    },
+    {
+      "task": "architect-multi-agent-solutions/design-logical-architecture-for-multi-agent-solutions/match-task-demands-to-model-family-capacities",
+      "target": "/azure/foundry/how-to/benchmark-model-in-catalog",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Compare model benchmarks across quality, safety, cost, and throughput using the model leaderboard and side-by-side comparison features in Foundry portal.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Compare models using the model leaderboard"
+    },
+    {
+      "task": "develop-multi-agent-solutions-in-azure/design-and-implement-advanced-prompt-engineering-strategies/design-and-implement-context-aware-multi-agent-behaviors",
+      "target": "/agent-framework/concepts/agents/conversations/context-providers",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Context providers run around each invocation to add context before execution and process data after execution.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Context Providers"
+    },
+    {
+      "task": "develop-multi-agent-solutions-in-azure/design-and-implement-advanced-prompt-engineering-strategies/design-and-implement-context-aware-multi-agent-behaviors",
+      "target": "/training/modules/aaai-design-multi-agent-memory-azure-cosmos-db",
+      "decision": "accept",
+      "class": "core",
+      "reason": "build context-aware agent behaviors based on recalled history",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "architect-multi-agent-solutions/design-logical-architecture-for-multi-agent-solutions/design-short-term-and-long-term-memory-architectures-includi",
+      "target": "/training/modules/aaai-design-multi-agent-memory-azure-cosmos-db",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
+    },
+    {
+      "task": "evaluate-optimize-and-monitor-multi-agent-solutions/optimize-prompt-and-model-performance-for-multi-agent-soluti/optimize-task-duration-including-parallelism-and-rate-limits",
+      "target": "/agent-framework/workflows/orchestrations/concurrent",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Concurrent orchestration enables multiple agents to work on the same task in parallel.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Microsoft Agent Framework Workflows Orchestrations - Concurrent"
+    },
+    {
+      "task": "evaluate-optimize-and-monitor-multi-agent-solutions/optimize-prompt-and-model-performance-for-multi-agent-soluti/optimize-task-duration-including-parallelism-and-rate-limits",
+      "target": "/azure/foundry/foundry-models/quotas-limits",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about quotas, rate limits, and best practices for Foundry Models, including per-model token and request limits, client timeouts, and how to request increases.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Microsoft Foundry Models quotas and limits - Microsoft Foundry"
+    },
+    {
+      "task": "secure-govern-and-deploy-multi-agent-solutions/design-and-implement-guardrails-for-multi-agent-solutions/design-and-implement-a-multi-intervention-guardrail-strategy",
+      "target": "/azure/foundry/guardrails/how-to-create-guardrails",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Select one or many intervention points and one action to configure your control.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "How to configure guardrails and controls in Microsoft Foundry - Microsoft Foundry"
+    },
+    {
+      "task": "secure-govern-and-deploy-multi-agent-solutions/deploy-multi-agent-solutions-to-azure/specify-continuous-integration-and-continuous-deployment-ci",
+      "target": "/azure/foundry/agents/how-to/set-up-ci-cd-cli",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Configure hosted-agent CI/CD with azd, choose Terraform or Bicep infrastructure, and manage remote state, deployment checks, and production version selection.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Set up CI/CD for hosted agents with the Azure Developer CLI - Microsoft Foundry"
+    },
+    {
+      "task": "secure-govern-and-deploy-multi-agent-solutions/deploy-multi-agent-solutions-to-azure/specify-continuous-integration-and-continuous-deployment-ci",
+      "target": "/training/modules/aaai-implement-cicd-multi-agent-systems-github-actions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "configure multi-environment agent deployments with infrastructure as code",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "secure-govern-and-deploy-multi-agent-solutions/deploy-multi-agent-solutions-to-azure/choose-a-release-methodology-including-development-test-acce",
+      "target": "/training/modules/aaai-implement-cicd-multi-agent-systems-github-actions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
     }
   ],
   "excludedFamilies": []

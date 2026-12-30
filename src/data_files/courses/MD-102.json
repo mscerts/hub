@@ -3193,6 +3193,13 @@
                     "at": "2026-11-04"
                   }
                 }
+              ],
+              "docOverlaps": [
+                {
+                  "path": "/intune/device-enrollment/windows/setup-status-page",
+                  "title": "Set up the Enrollment Status Page in the admin center copy",
+                  "shownUnder": "prepare-infrastructure-for-devices/enroll-devices-to-microsoft-intune/configure-enrollment-settings-in-microsoft-intune"
+                }
               ]
             },
             {
@@ -5086,6 +5093,34 @@
               "key": "manage-and-maintain-devices/perform-remote-actions-on-devices/update-microsoft-defender-antivirus-security-intelligence",
               "text": "Update Microsoft Defender Antivirus security intelligence",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-endpoint/manage-protection-updates-microsoft-defender-antivirus"
+                  },
+                  "title": "Manage how and where Microsoft Defender Antivirus receives updates",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Manage the fallback order for how Microsoft Defender Antivirus receives protection updates.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-endpoint/microsoft-defender-antivirus-updates"
+                  },
+                  "title": "Microsoft Defender Antivirus security intelligence and product updates and support",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about security intelligence updates, platform updates, and engine updates for Microsoft Defender Antivirus, including rollback and support options.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -7971,6 +8006,20 @@
               "key": "optimize-endpoint-operations-by-using-automation-monitoring/automate-management-tasks/analyze-device-performance-by-using-security-copilot-agents",
               "text": "Analyze device performance by using Security Copilot agents in Intune",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/intune/copilot/agents"
+                  },
+                  "title": "Security Copilot Agents in Intune - Microsoft Intune",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Discover how Microsoft Security Copilot enhances Microsoft Intune through AI-powered security agents.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",

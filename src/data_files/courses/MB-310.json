@@ -685,14 +685,25 @@
                     "path": "/training/modules/general-ledger-daily-procedures-dyn365-finance"
                   },
                   "title": "Perform general ledger daily procedures in Dynamics 365 Finance",
-                  "class": "supporting",
-                  "relation": "operate",
+                  "class": "core",
                   "source": "P1",
-                  "why": "Daily use of balance control accounts is how a professional works with the accounts the task configures.",
-                  "evidence": "Using balance control accounts",
                   "decision": {
-                    "by": "auto",
-                    "at": "2026-11-09"
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/finance/general-ledger/tasks/set-up-ledger-account-alias"
+                  },
+                  "title": "Set up a ledger account alias - Finance | Dynamics 365",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to create an account alias that provides a shortcut for entering an account number, including a step-by-step process.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
                   }
                 },
                 {
@@ -3809,6 +3820,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/supply-chain/sales-marketing/intercompany-purchase-order-for-internal-use"
+                  },
+                  "title": "Create and invoice an intercompany purchase order for internal use",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to create and invoice an intercompany purchase order for internal use, including a step-by-step process for creating purchase orders.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/supply-chain/sales-marketing/intercompany-sales-order-for-external-customer"
+                  },
+                  "title": "Create and invoice an intercompany sales order for an external customer",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to create and invoice an intercompany sales order for an external customer with an outline on creating original sales orders for external customers.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/describe-sales-processes-dynamics-365-supply-chain-management"
                   },
@@ -3818,22 +3857,6 @@
                   "source": "P3",
                   "why": "Intercompany orders are what generate intercompany invoices, but this is a Supply Chain overview module, so it is only context for the finance task.",
                   "evidence": "Describe intercompany orders",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-12-08"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/supply-chain/sales-marketing/intercompany-purchase-order-for-internal-use"
-                  },
-                  "title": "Create and invoice an intercompany purchase order for internal use",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Walks through creating and invoicing an intercompany purchase order, a step of the intercompany trade flow that ends in intercompany invoices.",
-                  "evidence": "Create and invoice an intercompany purchase order for internal use",
                   "decision": {
                     "by": "auto",
                     "at": "2026-12-08"
@@ -3866,22 +3889,6 @@
                   "source": "P4",
                   "why": "The vendor-side invoice matching of an intercompany trade transaction is the other half of the intercompany invoice process in Finance.",
                   "evidence": "Invoice matching and intercompany purchase orders",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-12-08"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/supply-chain/sales-marketing/intercompany-sales-order-for-external-customer"
-                  },
-                  "title": "Create and invoice an intercompany sales order for an external customer",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Covers creating and invoicing an intercompany sales order, a neighbouring step in the intercompany customer invoicing flow.",
-                  "evidence": "Create and invoice an intercompany sales order for an external customer",
                   "decision": {
                     "by": "auto",
                     "at": "2026-12-08"
@@ -4964,6 +4971,13 @@
                     "by": "auto",
                     "at": "2026-11-09"
                   }
+                }
+              ],
+              "docOverlaps": [
+                {
+                  "path": "/dynamics365/finance/accounts-receivable/create-charges-codes",
+                  "title": "Create charges codes",
+                  "shownUnder": "implement-accounts-receivable-credit-collections-and-subscri/implement-and-manage-accounts-receivable/configure-accounts-receivable-charges-and-apply-changes-to-a"
                 }
               ]
             },

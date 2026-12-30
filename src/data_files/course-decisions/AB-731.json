@@ -577,6 +577,61 @@
       "reason": "A module for schools about responsible AI in classrooms, not for business leaders.",
       "by": "maintainer",
       "at": "2026-12-29"
+    },
+    {
+      "task": "identify-the-business-value-of-generative-ai-solutions/identify-benefits-and-capabilities-of-generative-ai-solution/describe-the-importance-of-secure-ai",
+      "target": "/azure/cloud-adoption-framework/ai/secure",
+      "decision": "accept",
+      "class": "core",
+      "reason": "A secure AI environment supports business objectives and builds stakeholder confidence in AI solutions.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Secure AI - Guidance to set up your organization's AI security process - Cloud Adoption Framework"
+    },
+    {
+      "task": "identify-the-business-value-of-generative-ai-solutions/identify-benefits-and-capabilities-of-generative-ai-solution/identify-scenarios-when-machine-learning-adds-value",
+      "target": "/azure/machine-learning/concept-deep-learning-vs-machine-learning",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about deep learning solutions you can build on Azure Machine Learning, such as fraud detection, voice and facial recognition, sentiment analysis, and time series forecasting.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Deep Learning vs. Machine Learning"
+    },
+    {
+      "task": "identify-the-business-value-of-generative-ai-solutions/identify-benefits-and-capabilities-of-generative-ai-solution/describe-the-lifecycle-of-a-machine-learning-solution",
+      "target": "/azure/databricks/machine-learning/concepts/ml-lifecycle",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This page describes the end-to-end journey for taking a machine learning (ML) project from initial scoping to production, and keeping it performing well over time.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Machine learning lifecycle - Azure Databricks"
+    },
+    {
+      "task": "identify-an-implementation-and-adoption-strategy-for-microso/plan-for-ai-adoption-across-the-organization/understand-copilot-license-types-including-pay-as-you-go-mon",
+      "target": "/copilot/plan/copilot-license-options",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Discover Microsoft Copilot license plans and integration options for your existing Microsoft 365 subscription.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "What you need to use Microsoft Copilot"
+    },
+    {
+      "task": "identify-an-implementation-and-adoption-strategy-for-microso/plan-for-ai-adoption-across-the-organization/understand-copilot-license-types-including-pay-as-you-go-mon",
+      "target": "/copilot/plan/pay-as-you-go-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to set up Microsoft Copilot pay-as-you-go billing, allocate costs, and manage usage.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Microsoft Copilot Pay-as-You-Go Service Overview"
     }
   ],
   "excludedFamilies": []

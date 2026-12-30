@@ -31,6 +31,8 @@ export const pageText = (markdown) =>
       .replace(/`([^`]*)`/g, (_, code) =>
         code.replaceAll("<", "&lt;").replaceAll(">", "&gt;"),
       )
+      // a module lists its units as "[name](address)min": the number of minutes is filled in by a script
+      .replace(/(\]\([^)]*\))min[ \t]*\r?$/gm, "$1")
       .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
       .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
       .replace(/[*`]+/g, ""),

@@ -734,6 +734,91 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "Custom connectors overview"
+    },
+    {
+      "task": "build-microsoft-power-platform-solutions/design-the-technical-architecture/design-authentication-and-authorization-for-solution-compone",
+      "target": "/power-apps/developer/data-platform/authentication",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Introduces authentication options that depend on the software framework you use.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Authenticate with Microsoft Dataverse web services (Dataverse) - Power Apps"
+    },
+    {
+      "task": "build-microsoft-power-platform-solutions/design-the-technical-architecture/design-authentication-and-authorization-for-solution-compone",
+      "target": "/power-platform/well-architected/security/identity-access",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use modern industry standards for all authentication and authorization implementations.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Identity and access management recommendation for Power Platform workloads"
+    },
+    {
+      "task": "build-microsoft-power-platform-solutions/design-the-technical-architecture/determine-where-to-implement-business-logic-including-cloud",
+      "target": "/power-apps/developer/data-platform/apply-business-logic-with-code",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to write code to customize business data processing in Microsoft Dataverse.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Apply business logic using code (Microsoft Dataverse) - Power Apps"
+    },
+    {
+      "task": "build-microsoft-power-platform-solutions/design-the-technical-architecture/determine-where-to-implement-business-logic-including-cloud",
+      "target": "/power-apps/maker/data-platform/processes",
+      "decision": "accept",
+      "class": "core",
+      "reason": "There are several choices available for applying business logic in Dataverse.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Apply business logic in Microsoft Dataverse - Power Apps"
+    },
+    {
+      "task": "build-microsoft-power-platform-solutions/design-solution-components/design-custom-agents-that-integrate-with-microsoft-power-pla",
+      "target": "/training/modules/integrate-custom-agents-power-platform",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Integrate custom agents by using Microsoft Power Platform MCP servers.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "build-microsoft-power-platform-solutions/design-the-technical-architecture/determine-when-to-use-microsoft-foundry-or-microsoft-copilot",
+      "target": "/training/modules/integrate-custom-agents-power-platform",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
+    },
+    {
+      "task": "extend-the-user-experience/apply-business-logic-in-model-driven-apps-by-using-client-sc/create-client-scripting-that-targets-the-dataverse-web-api",
+      "target": "/power-apps/developer/data-platform/webapi/get-started-web-api-client-side-javascript",
+      "decision": "accept",
+      "class": "core",
+      "reason": "JavaScript can be used in HTML web resources, form scripts or ribbon commands to perform operations on Microsoft Dataverse for Apps data using Web API",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Client-side JavaScript using Web API in model-driven apps - Power Apps"
+    },
+    {
+      "task": "extend-the-user-experience/apply-business-logic-in-model-driven-apps-by-using-client-sc/create-client-scripting-that-targets-the-dataverse-web-api",
+      "target": "/power-apps/developer/model-driven-apps/clientapi/reference/xrm-webapi",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use Xrm.WebApi properties and methods to create and manage records and execute Web API actions and functions in model-driven apps.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Xrm.WebApi (Client API Reference) in Model-Driven Apps - Power Apps"
     }
   ],
   "excludedFamilies": []

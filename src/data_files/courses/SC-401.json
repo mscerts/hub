@@ -198,6 +198,10 @@
         "16eb27bc0a5549c2c88e2d6711e4c59a8a5a4638"
       ],
       [
+        "/training/modules/implement-data-classification-sensitive-information",
+        "46d921becbfb6a34ded357952c0c3b8b9c5e21e2"
+      ],
+      [
         "/training/modules/implement-data-loss-prevention-policies-microsoft-365",
         "7ca723262ce2beb729fb0acacfe2616a43d69615"
       ],
@@ -339,6 +343,34 @@
               "key": "implement-information-protection/implement-and-manage-data-classification/identify-sensitive-information-requirements-for-an-organizat",
               "text": "Identify sensitive information requirements for an organization's data",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/sit-sensitive-information-type-learn-about"
+                  },
+                  "title": "Learn about sensitive information types",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/m365-compliance-information-classify-data",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/implement-data-classification-sensitive-information"
+                  },
+                  "title": "Implement data classification of sensitive information",
+                  "class": "core",
+                  "source": "P3",
+                  "evidence": "Identify how data classification of sensitive items is handled in Microsoft 365.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -1810,6 +1842,13 @@
                     "by": "auto",
                     "at": "2026-11-04"
                   }
+                }
+              ],
+              "docOverlaps": [
+                {
+                  "path": "/purview/data-classification-activity-explorer",
+                  "title": "Get started with activity explorer",
+                  "shownUnder": "manage-risks-alerts-and-activities/manage-information-security-alerts-and-activities/analyze-purview-activities-by-using-activity-explorer"
                 }
               ]
             }

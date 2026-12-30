@@ -440,6 +440,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/customer-service/administer/add-enhanced-case-management"
+                  },
+                  "title": "Customize the case resolution experience",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Customize the case resolution experience in Power apps as follows:",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/customer-service/administer/modify-case-resolution-dialog"
+                  },
+                  "title": "Customize the case resolution dialog",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Add custom fields and values to the case resolution dialog to improve case management and organization.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/configure-copilot"
                   },
@@ -770,6 +798,34 @@
               "key": "manage-cases-in-customer-service/create-and-administer-knowledge-management/configure-ai-suggestions-and-copilot-led-knowledge-article-c",
               "text": "Configure AI suggestions and Copilot-led knowledge article creation",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/customer-service/administer/enable-copilot-suggest-knowledge-from-cases"
+                  },
+                  "title": "Enable Copilot to suggest knowledge from cases (preview)",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Enable the use of Copilot to suggest knowledge drafts from cases.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/customer-service/use/use-copilot-knowledge-from-cases"
+                  },
+                  "title": "Use Copilot to generate knowledge drafts from cases (preview)",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use Copilot to generate knowledge drafts from cases.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -1137,6 +1193,20 @@
               "key": "manage-cases-in-customer-service/manage-agents-and-copilot-in-service-features/configure-draft-a-response",
               "text": "Configure Draft a Response",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/customer-service/administer/configure-copilot-features"
+                  },
+                  "title": "Manage Copilot features in Customer Service",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "When you turn on Copilot features, representatives can respond to questions, compose emails, draft chat responses, and summarize cases and conversations in the Copilot Service workspace app.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",

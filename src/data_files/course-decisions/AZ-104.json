@@ -4472,6 +4472,17 @@
       "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
       "by": "maintainer",
       "at": "2026-12-30"
+    },
+    {
+      "task": "monitor-and-maintain-azure-resources/implement-backup-and-recovery/configure-azure-site-recovery-for-azure-resources",
+      "target": "/azure/site-recovery/azure-to-azure-how-to-enable-replication",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to configure replication to another region for Azure VMs, using Site Recovery.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Configure replication for Azure VMs in Azure Site Recovery"
     }
   ],
   "excludedFamilies": []

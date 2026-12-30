@@ -352,6 +352,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-plan-mode"
+                  },
+                  "title": "Using plan mode in your IDE - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Have Copilot research a task and draft an implementation plan for your review before any code is changed.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-on-github/use-copilot-agents/research-plan-iterate"
+                  },
+                  "title": "Research, plan, and iterate on code changes with Copilot - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Perform deep research on a repository, create an implementation plan, and make iterative code changes on a branch, then create a pull request when you're ready.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/multi-agent-systems-orchestration"
                   },
@@ -1070,6 +1098,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment"
+                  },
+                  "title": "Configure the development environment for agents on GitHub Actions - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Sessions can run in a cloud sandbox, on GitHub Actions, or in a custom environment.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/memory-state-evaluation"
                   },
@@ -1102,6 +1144,34 @@
               "key": "implement-tool-use-and-environment-interaction/integrate-agents-within-development-environments/configure-an-agent-to-be-invoked-in-a-ci-workflow",
               "text": "Configure an agent to be invoked in a CI workflow",
               "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/copilot-cli-in-github-actions"
+                  },
+                  "title": "Copilot CLI in GitHub Actions - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can run Copilot CLI in a GitHub Actions workflow using either a personal access token or the built-in GITHUB_TOKEN.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions"
+                  },
+                  "title": "Automating tasks with Copilot CLI and GitHub Actions - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Integrate GitHub Copilot CLI into your GitHub Actions workflows.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -1199,6 +1269,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-sdk/hooks/error-handling"
+                  },
+                  "title": "Error handling hook - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "The onErrorOccurred hook is called when errors occur during session execution.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "docs",
                     "path": "/azure/durable-task/common/durable-task-error-handling"
                   },
@@ -1219,6 +1303,20 @@
               "key": "implement-tool-use-and-environment-interaction/operate-agents-with-safe-execution-paths-and-robust-error-ha/implement-retries",
               "text": "Implement retries",
               "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs"
+                  },
+                  "title": "Re-running workflows and jobs - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can re-run a workflow run, all failed jobs in a workflow run, or specific jobs in a workflow run up to 30 days after its initial run.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",
@@ -1247,15 +1345,20 @@
                     "path": "/training/modules/aaai-implement-cicd-multi-agent-systems-github-actions"
                   },
                   "title": "Implement CI/CD pipelines for multi-agent systems with GitHub Actions",
-                  "class": "supporting",
-                  "relation": "same-workflow",
+                  "class": "core",
                   "source": "P3",
-                  "why": "Covers CI/CD deployment pipelines for multi-agent systems, including an automated rollback unit, a step a professional doing rollbacks for agents meets.",
-                  "evidence": "Automate rollback procedures",
+                  "evidence": "Automate rollback procedures triggered by quality regression detection",
                   "decision": {
-                    "by": "auto",
-                    "at": "2026-11-06"
+                    "by": "maintainer",
+                    "at": "2026-12-30"
                   }
+                }
+              ],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes",
+                  "title": "Canceling operations and rolling back changes in GitHub Copilot CLI - GitHub Docs",
+                  "shownUnder": "orchestrate-multi-agent-coordination/detect-and-respond-to-multi-agent-failures-and-degraded-beha/implement-multi-agent-recovery-patterns-including-rollback-a"
                 }
               ]
             },
@@ -1965,6 +2068,34 @@
               "key": "orchestrate-multi-agent-coordination/manage-the-lifecycle-of-agents-within-multi-agent-workflows/add-agents-to-existing-multi-agent-workflows",
               "text": "Add agents to existing multi-agent workflows",
               "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/create-custom-agents"
+                  },
+                  "title": "Creating custom agents for Copilot cloud agent - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can create specialized agents with tailored expertise for specific development tasks.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-sdk/features/custom-agents"
+                  },
+                  "title": "Custom agents and sub-agent orchestration - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Define specialized agents with scoped tools and prompts, then let Copilot orchestrate them as sub-agents within a single session.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",

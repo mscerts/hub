@@ -845,6 +845,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/agents/how-to/set-up-ci-cd-cli"
+                  },
+                  "title": "Set up CI/CD for hosted agents with the Azure Developer CLI - Microsoft Foundry",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Configure hosted-agent CI/CD with azd, choose Terraform or Bicep infrastructure, and manage remote state, deployment checks, and production version selection.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/how-to/evaluation-github-action"
+                  },
+                  "title": "How to run an evaluation in GitHub Action - Microsoft Foundry",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This GitHub Action enables offline evaluation of Microsoft Foundry Agents within your CI/CD pipelines.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/automated-evaluation-genaiops"
                   },
@@ -936,6 +964,48 @@
               "key": "plan-and-manage-an-azure-ai-solution/manage-monitor-and-secure-ai-systems/configure-security-including-managed-identity-private-networ",
               "text": "Configure security, including managed identity, private networking, keyless credentials, and role policies",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/agents/how-to/virtual-networks"
+                  },
+                  "title": "Set up private networking for Foundry Agent Service - Microsoft Foundry",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Set up private networking for Foundry Agent Service using Bicep or Terraform.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/concepts/rbac-foundry"
+                  },
+                  "title": "Role-based access control for Microsoft Foundry - Microsoft Foundry",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article introduces role-based access control in Microsoft Foundry portal.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/foundry-models/how-to/configure-entra-id"
+                  },
+                  "title": "Configure keyless authentication with Microsoft Entra ID",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to configure keyless authentication with Microsoft Entra ID for Microsoft Foundry Models.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -1335,6 +1405,13 @@
                     "by": "auto",
                     "at": "2026-11-04"
                   }
+                }
+              ],
+              "docOverlaps": [
+                {
+                  "path": "/azure/foundry/how-to/develop/sdk-overview",
+                  "title": "Get started with Microsoft Foundry SDKs and endpoints - Microsoft Foundry",
+                  "shownUnder": "implement-generative-ai-and-agentic-solutions/build-generative-applications-by-using-foundry/configure-an-application-to-connect-to-a-foundry-project"
                 }
               ]
             },
@@ -2192,6 +2269,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/ai-services/content-understanding/concepts/analyzer-reference"
+                  },
+                  "title": "Azure Content Understanding in Foundry Tools - What is an analyzer? Configuration and reference - Foundry Tools",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "to enable agentic mode for enhanced reasoning over complex documents.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/analyze-images-with-content-understanding"
                   },
@@ -2413,6 +2504,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/developer/ai/how-to/extract-entities-using-structured-outputs"
+                  },
+                  "title": "Extract Entities Using Azure OpenAI Structured Outputs Mode",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can then use it to perform entity extraction with the Azure OpenAI structured outputs mode and the Python OpenAI SDK.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/openai/how-to/structured-outputs"
+                  },
+                  "title": "How to use structured outputs with Azure OpenAI in Microsoft Foundry Models",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Structured outputs make a model follow a JSON Schema definition that you provide as part of your inference API call.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/extract-data-with-document-intelligence"
                   },
@@ -2433,6 +2552,34 @@
               "key": "implement-text-analysis-solutions/apply-language-model-text-analysis/configure-detection-of-sentiment-tone-safety-issues-and-sens",
               "text": "Configure detection of sentiment, tone, safety issues, and sensitive content",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/ai-services/content-safety/concepts/harm-categories"
+                  },
+                  "title": "Harm categories in Azure AI Content Safety",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the different content moderation flags and severity levels that the Azure AI Content Safety service returns.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/ai-services/language-service/sentiment-opinion-mining/how-to/call-api"
+                  },
+                  "title": "How to perform sentiment analysis and opinion mining",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article shows you how to detect sentiment, and mine for opinions in text.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -2968,6 +3115,34 @@
               "key": "implement-information-extraction-solutions/build-retrieval-and-grounding-pipelines/ingest-and-index-content-such-as-documents-images-audio-and",
               "text": "Ingest and index content, such as documents, images, audio, and video",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/search/multimodal-search-overview"
+                  },
+                  "title": "Multimodal Search Concepts and Guidance - Foundry IQ (Azure AI Search)",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn what multimodal search is, how Foundry IQ (Azure AI Search) supports it for text and image content, and where to find detailed concepts, tutorials, and samples.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/search/search-how-to-semantic-chunking-content-understanding"
+                  },
+                  "title": "Chunk and Vectorize with Content Understanding - Foundry IQ (Azure AI Search)",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Configure semantic chunking, optional image descriptions, embeddings, and index projections with the Azure Content Understanding skill in Foundry IQ (Azure AI Search).",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",

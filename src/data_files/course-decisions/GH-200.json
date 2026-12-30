@@ -684,6 +684,26 @@
       "at": "2026-12-25",
       "pinned": true,
       "title": "REST API endpoints for GitHub Actions cache - GitHub Docs"
+    },
+    {
+      "task": "author-and-manage-workflows/configure-workflow-triggers-and-events/define-and-validate-workflow-dispatch-inputs-types-required",
+      "target": "/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow",
+      "decision": "accept",
+      "class": "core",
+      "reason": "When a workflow is configured to run on the workflow_dispatch event, you can run the workflow using the Actions tab on GitHub, GitHub CLI, or the REST API.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Manually running a workflow - GitHub Docs"
+    },
+    {
+      "task": "author-and-manage-workflows/configure-workflow-triggers-and-events/define-and-validate-workflow-dispatch-inputs-types-required",
+      "target": "/en/actions/how-tos/reuse-automations/reuse-workflows",
+      "decision": "accept",
+      "class": "core",
+      "reason": "In the reusable workflow, use the inputs and secrets keywords to define inputs or secrets that will be passed from a caller workflow.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Reuse workflows - GitHub Docs"
     }
   ],
   "excludedFamilies": []

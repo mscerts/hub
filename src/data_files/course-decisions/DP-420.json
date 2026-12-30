@@ -230,11 +230,11 @@
       "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-agent-memory-stores/implement-semantic-memory",
       "target": "/training/modules/aaai-design-multi-agent-memory-azure-cosmos-db",
       "decision": "accept",
-      "class": "supporting",
-      "relation": "deeper",
-      "reason": "accepted by the maintainer",
+      "class": "core",
+      "reason": "Implement semantic memory systems using Azure Cosmos DB vector search for knowledge retention across sessions",
       "by": "maintainer",
-      "at": "2026-11-04"
+      "at": "2026-12-30",
+      "pinned": true
     },
     {
       "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-ai-retrieval/@foundations",
@@ -624,6 +624,27 @@
       "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
       "by": "maintainer",
       "at": "2026-12-30"
+    },
+    {
+      "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-agent-memory-stores/implement-semantic-memory",
+      "target": "/azure/cosmos-db/gen-ai/agentic-memories",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to implement agent memories in Azure Cosmos DB for NoSQL.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Agent Memory in Azure Cosmos DB for NoSQL - Azure Cosmos DB for NoSQL"
+    },
+    {
+      "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-agent-memory-stores/design-durable-memory-stores",
+      "target": "/azure/cosmos-db/gen-ai/agentic-memories",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Agent Memory in Azure Cosmos DB for NoSQL - Azure Cosmos DB for NoSQL"
     }
   ],
   "excludedFamilies": []

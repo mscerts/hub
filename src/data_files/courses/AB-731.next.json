@@ -710,6 +710,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/cloud-adoption-framework/ai/secure"
+                  },
+                  "title": "Secure AI - Guidance to set up your organization's AI security process - Cloud Adoption Framework",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/build-effective-generative-ai-solutions-organization",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/leverage-ai-tools"
                   },
@@ -732,6 +746,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/machine-learning/concept-deep-learning-vs-machine-learning"
+                  },
+                  "title": "Deep Learning vs. Machine Learning",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about deep learning solutions you can build on Azure Machine Learning, such as fraud detection, voice and facial recognition, sentiment analysis, and time series forecasting.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/business-value-microsoft-azure-ai-solutions"
                   },
@@ -752,6 +780,20 @@
               "key": "identify-the-business-value-of-generative-ai-solutions/identify-benefits-and-capabilities-of-generative-ai-solution/describe-the-lifecycle-of-a-machine-learning-solution",
               "text": "Describe the lifecycle of a machine learning solution",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/databricks/machine-learning/concepts/ml-lifecycle"
+                  },
+                  "title": "Machine learning lifecycle - Azure Databricks",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This page describes the end-to-end journey for taking a machine learning (ML) project from initial scoping to production, and keeping it performing well over time.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -2470,6 +2512,34 @@
               "key": "identify-an-implementation-and-adoption-strategy-for-microso/plan-for-ai-adoption-across-the-organization/understand-copilot-licensing-and-billing-options-including-p",
               "text": "Understand Copilot licensing and billing options, including pay-as-you-go for agents, paid subscriptions, and chat included with eligible Microsoft 365 subscriptions",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/copilot/plan/copilot-license-options"
+                  },
+                  "title": "What you need to use Microsoft Copilot",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Discover Microsoft Copilot license plans and integration options for your existing Microsoft 365 subscription.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/copilot/plan/pay-as-you-go-overview"
+                  },
+                  "title": "Microsoft Copilot Pay-as-You-Go Service Overview",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to set up Microsoft Copilot pay-as-you-go billing, allocate costs, and manage usage.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",

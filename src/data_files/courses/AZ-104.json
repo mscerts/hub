@@ -19366,6 +19366,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/site-recovery/azure-to-azure-how-to-enable-replication"
+                  },
+                  "title": "Configure replication for Azure VMs in Azure Site Recovery",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to configure replication to another region for Azure VMs, using Site Recovery.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/intro-to-azure-site-recovery"
                   },

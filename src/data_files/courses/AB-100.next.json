@@ -720,6 +720,13 @@
                     "at": "2026-11-09"
                   }
                 }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/analyze-requirements-ai-powered-business-solutions",
+                  "title": "Analyze requirements for AI-powered business solutions",
+                  "shownUnder": "plan-ai-powered-business-solutions/analyze-requirements-for-ai-powered-business-solutions/assess-the-use-of-agents-in-task-automation-data-analytics-a"
+                }
               ]
             }
           ]
@@ -1482,6 +1489,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/ai-builder/model-types"
+                  },
+                  "title": "AI models and business scenarios - AI Builder",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "In general, use custom AI Builder models for applications where you're working with data that's unique to your business.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/manage-testing-ai-powered-business-solutions"
                   },
@@ -1495,6 +1516,13 @@
                     "by": "auto",
                     "at": "2026-11-09"
                   }
+                }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/design-overall-ai-strategy-business-solutions",
+                  "title": "Design overall AI strategy for business solutions",
+                  "shownUnder": "plan-ai-powered-business-solutions/design-overall-ai-strategy-for-business-solutions/implement-the-ai-adoption-process-from-the-cloud-adoption-fr"
                 }
               ]
             },
@@ -1781,6 +1809,13 @@
                     "by": "auto",
                     "at": "2026-11-09"
                   }
+                }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/design-overall-ai-strategy-business-solutions",
+                  "title": "Design overall AI strategy for business solutions",
+                  "shownUnder": "plan-ai-powered-business-solutions/design-overall-ai-strategy-for-business-solutions/implement-the-ai-adoption-process-from-the-cloud-adoption-fr"
                 }
               ]
             }
@@ -2881,6 +2916,13 @@
                     "by": "maintainer",
                     "at": "2026-11-05"
                   }
+                }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/design-ai-agents-business-solutions",
+                  "title": "Design AI agents for business solutions",
+                  "shownUnder": "plan-ai-powered-business-solutions/analyze-requirements-for-ai-powered-business-solutions/organize-business-solution-data-to-be-available-for-other-ai"
                 }
               ]
             },
@@ -8864,6 +8906,13 @@
                     "by": "auto",
                     "at": "2026-11-09"
                   }
+                }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/manage-testing-ai-powered-business-solutions",
+                  "title": "Manage testing AI-powered business solutions",
+                  "shownUnder": "plan-ai-powered-business-solutions/design-overall-ai-strategy-for-business-solutions/determine-when-custom-ai-models-should-be-created"
                 }
               ]
             },

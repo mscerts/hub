@@ -811,11 +811,10 @@
       "task": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-xdr/investigate-and-remediate-threats-or-compromised-entities-id",
       "target": "/defender-xdr/dlp-investigate-alerts-defender",
       "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "Investigating data loss prevention alerts in Defender XDR is how a threat that Microsoft Purview identified is followed up.",
+      "class": "core",
+      "reason": "Investigate Microsoft Purview Data Loss Prevention (DLP) alerts and incidents in Microsoft Defender XDR.",
       "by": "maintainer",
-      "at": "2026-11-14",
+      "at": "2026-12-30",
       "pinned": true,
       "title": "Investigate data loss alerts with Microsoft Defender XDR"
     },
@@ -1382,6 +1381,50 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "What is Microsoft Sentinel SIEM?"
+    },
+    {
+      "task": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-xdr/investigate-and-remediate-threats-or-compromised-entities-id",
+      "target": "/defender-xdr/irm-investigate-alerts-defender",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Investigate insider risk threats in the Microsoft Defender portal with insights from Microsoft Purview Insider Risk Management.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Investigate insider risk threats in the Microsoft Defender portal with insights from Microsoft Purview Insider Risk Management"
+    },
+    {
+      "task": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/identify-the-appropriate-table-to-use-in-a-kql-query",
+      "target": "/defender-xdr/advanced-hunting-schema-tables",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about the tables in the advanced hunting schema to understand the data you can run threat hunting queries on.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Data tables in the Microsoft Defender advanced hunting schema - Microsoft Defender XDR"
+    },
+    {
+      "task": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/identify-threats-by-using-kusto-query-language-kql",
+      "target": "/defender-xdr/advanced-hunting-best-practices",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to construct fast, efficient, and error-free threat hunting queries with advanced hunting in Microsoft Defender XDR.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Advanced hunting query best practices in Microsoft Defender XDR"
+    },
+    {
+      "task": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/identify-threats-by-using-kusto-query-language-kql",
+      "target": "/defender-xdr/advanced-hunting-query-language",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Create your first threat hunting query and learn about common operators and other aspects of the advanced hunting query language",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Learn the advanced hunting query language in Microsoft Defender"
     }
   ],
   "excludedFamilies": [],

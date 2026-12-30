@@ -1024,6 +1024,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-monitor/logs/best-practices-logs"
+                  },
+                  "title": "Best practices for Azure Monitor Logs",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article provides architectural best practices for Azure Monitor Logs.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/design-solutions-security-operations"
                   },
@@ -2702,6 +2716,34 @@
               "key": "design-identity-governance-and-monitoring-solutions/design-governance/recommend-a-solution-for-managing-compliance",
               "text": "Recommend a solution for managing compliance",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/cloud-adoption-framework/govern/enforce-cloud-governance-policies"
+                  },
+                  "title": "Enforce cloud governance policies - Cloud Adoption Framework",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use automated and manual approaches to ensure compliance and maintain cloud governance.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/governance/policy/concepts/regulatory-compliance"
+                  },
+                  "title": "Regulatory Compliance in initiative definitions",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Describes how to use an initiative definition to group policies by regulatory domain such as Access Control, Configuration Management, and others.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",
@@ -6086,7 +6128,36 @@
             {
               "key": "design-business-continuity-solutions/design-for-high-availability/recommend-a-high-availability-solution-for-semi-structured-a",
               "text": "Recommend a high availability solution for semi-structured and unstructured data",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/reliability/reliability-cosmos-db"
+                  },
+                  "title": "Reliability in Azure Cosmos DB",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to make Azure Cosmos DB resilient to various potential outages and problems, including transient faults, availability zone outages, region outages, and service maintenance, and learn about backup and restore.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/storage/common/geo-redundant-design"
+                  },
+                  "title": "Use geo-redundancy to design highly available applications",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use geo-redundant storage to design a highly available application that is flexible enough to handle outages.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -8535,6 +8606,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/private-link/network-security-perimeter-concepts"
+                  },
+                  "title": "What is a network security perimeter? - Azure Private Link",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how Azure Network Security Perimeter secures PaaS resources with logical network boundaries.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/security/fundamentals/network-best-practices"
+                  },
+                  "title": "Azure network security best practices",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn Azure network security best practices for segmentation, Zero Trust, routing, DDoS protection, remote access, and private connectivity.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/implement-windows-server-iaas-virtual-machine-network-security"
                   },
@@ -8555,6 +8654,20 @@
               "key": "design-infrastructure-solutions/design-network-solutions/recommend-a-load-balancing-and-routing-solution",
               "text": "Recommend a load-balancing and routing solution",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/architecture/guide/technology-choices/load-balancing-overview"
+                  },
+                  "title": "Load Balancing Options - Azure Architecture Center",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about Azure load balancing services and considerations to select one for distributing traffic across multiple computing resources.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",

@@ -1439,18 +1439,30 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/devops/service-hooks/services/webhooks"
+                  },
+                  "title": "Webhooks with Azure DevOps - Azure DevOps",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/explore-azure-automation-devops",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/agent-tooling-mcp-execution-environments"
                   },
                   "title": "Tooling, MCP, and Agent Execution Environments",
-                  "class": "supporting",
-                  "relation": "same-workflow",
+                  "class": "core",
                   "source": "P3",
-                  "why": "Explains how agents reach tools through MCP servers, registries and allow lists, the MCP side of the integrations this task configures.",
-                  "evidence": "Explains how agents reach tools through MCP servers, registries and allow lists, the MCP side of the integrations this task configures.",
+                  "evidence": "Explain the role of MCP servers in extending agent capabilities",
                   "decision": {
                     "by": "maintainer",
-                    "at": "2026-11-14"
+                    "at": "2026-12-30"
                   }
                 }
               ]
@@ -1930,6 +1942,48 @@
               "key": "design-and-implement-a-source-control-strategy/configure-and-manage-repositories-for-azure-devops-and-githu/implement-traceability-in-repositories-including-code-qualit",
               "text": "Implement traceability in repositories, including code quality, code coverage, and deep links to the work item or issue",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/devops/boards/github/link-to-from-github"
+                  },
+                  "title": "Link GitHub commits, PRs, branches, and issues to work items - Azure Boards",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/manage-azure-boards-using-github-copilot",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/devops/boards/backlogs/connect-work-items-to-git-dev-ops"
+                  },
+                  "title": "Drive Git development from work items - Azure Boards",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Also, automatically link work items with source control branches, builds, and commits.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/devops/pipelines/test/review-code-coverage-results"
+                  },
+                  "title": "Review and configure code coverage results in Azure Pipelines - Azure Pipelines",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to set up, configure, and troubleshoot code coverage in Azure Pipelines, including diff coverage for pull requests.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -2540,6 +2594,18 @@
                     "by": "maintainer",
                     "at": "2026-12-02"
                   }
+                }
+              ],
+              "docOverlaps": [
+                {
+                  "path": "/azure/devops/pipelines/release/deploy-using-approvals",
+                  "title": "Control deployments with gates and approvals - Azure Pipelines",
+                  "shownUnder": "design-and-implement-build-and-release-pipelines/design-and-implement-a-testing-strategy-for-azure-devops-pip/design-quality-and-release-gates"
+                },
+                {
+                  "path": "/azure/devops/repos/git/copilot-code-reviews",
+                  "title": "Get started with Copilot code review for pull requests - Azure Repos",
+                  "shownUnder": "design-and-implement-a-source-control-strategy/design-and-implement-branching-strategies-for-azure-devops-a/implement-branch-policies-and-branch-protection-rules-for-gi"
                 }
               ]
             },
@@ -3255,6 +3321,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/devops/pipelines/process/approvals"
+                  },
+                  "title": "Pipeline deployment approvals - Azure Pipelines",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Another way to control if and when a stage should run is through approvals and checks.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/github-actions-cd"
                   },
@@ -3306,6 +3386,13 @@
                     "by": "auto",
                     "at": "2026-12-02"
                   }
+                }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/agent-tooling-mcp-execution-environments",
+                  "title": "Tooling, MCP, and Agent Execution Environments",
+                  "shownUnder": "design-and-implement-processes-and-communications/configure-collaboration-and-communication/configure-integration-by-using-webhooks-mcp-servers-and-skil"
                 }
               ]
             }
@@ -3488,6 +3575,48 @@
               "key": "design-and-implement-build-and-release-pipelines/design-and-implement-deployments/implement-deployment-by-using-containers-binaries-scripts-an",
               "text": "Implement deployment by using containers, binaries, scripts, and database tasks",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/devops/pipelines/process/deployment-jobs"
+                  },
+                  "title": "Deployment jobs - Azure Pipelines",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/introduction-to-deployment-patterns",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/app-service/deploy-container-github-action"
+                  },
+                  "title": "Custom Container CI/CD from GitHub Actions",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use GitHub Actions to deploy your custom Linux container to App Service from a CI/CD pipeline.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/devops/pipelines/targets/azure-sqldb"
+                  },
+                  "title": "Deploy to Azure SQL Database - Azure Pipelines",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to deploy an Azure SQL database with Azure Pipelines.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -4157,6 +4286,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/devops/organizations/projects/create-project"
+                  },
+                  "title": "Create a project - Azure DevOps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to create a project in Azure DevOps to plan, track, and collaborate on software development.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/devops/organizations/settings/add-teams"
+                  },
+                  "title": "Add a Team to Your Azure DevOps Project - Azure DevOps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to create or add a team to a project in Azure DevOps to scale your development processes, collaborate effectively, and manage project resources.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/configure-project-repository-structure-support-secure-pipelines"
                   },
@@ -4802,6 +4959,20 @@
               "key": "implement-an-instrumentation-strategy/configure-monitoring-for-azure-devops-and-github-platforms/configure-azure-monitor-and-log-analytics-to-integrate-with",
               "text": "Configure Azure Monitor and Log Analytics to integrate with Azure DevOps and GitHub",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/devops/organizations/audit/auditing-streaming"
+                  },
+                  "title": "Create audit streaming for Azure DevOps - Azure DevOps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Send auditing logs to Azure Monitor Logs.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",

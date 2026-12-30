@@ -867,6 +867,159 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "Azure Content Understanding in Foundry Tools audio overview"
+    },
+    {
+      "task": "plan-and-manage-an-azure-ai-solution/set-up-ai-solutions-in-foundry/integrate-foundry-projects-with-continuous-integration-and-c",
+      "target": "/azure/foundry/agents/how-to/set-up-ci-cd-cli",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Configure hosted-agent CI/CD with azd, choose Terraform or Bicep infrastructure, and manage remote state, deployment checks, and production version selection.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Set up CI/CD for hosted agents with the Azure Developer CLI - Microsoft Foundry"
+    },
+    {
+      "task": "plan-and-manage-an-azure-ai-solution/set-up-ai-solutions-in-foundry/integrate-foundry-projects-with-continuous-integration-and-c",
+      "target": "/azure/foundry/how-to/evaluation-github-action",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This GitHub Action enables offline evaluation of Microsoft Foundry Agents within your CI/CD pipelines.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "How to run an evaluation in GitHub Action - Microsoft Foundry"
+    },
+    {
+      "task": "plan-and-manage-an-azure-ai-solution/manage-monitor-and-secure-ai-systems/configure-security-including-managed-identity-private-networ",
+      "target": "/azure/foundry/agents/how-to/virtual-networks",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Set up private networking for Foundry Agent Service using Bicep or Terraform.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Set up private networking for Foundry Agent Service - Microsoft Foundry"
+    },
+    {
+      "task": "plan-and-manage-an-azure-ai-solution/manage-monitor-and-secure-ai-systems/configure-security-including-managed-identity-private-networ",
+      "target": "/azure/foundry/concepts/rbac-foundry",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This article introduces role-based access control in Microsoft Foundry portal.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Role-based access control for Microsoft Foundry - Microsoft Foundry"
+    },
+    {
+      "task": "plan-and-manage-an-azure-ai-solution/manage-monitor-and-secure-ai-systems/configure-security-including-managed-identity-private-networ",
+      "target": "/azure/foundry/foundry-models/how-to/configure-entra-id",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to configure keyless authentication with Microsoft Entra ID for Microsoft Foundry Models.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Configure keyless authentication with Microsoft Entra ID"
+    },
+    {
+      "task": "implement-generative-ai-and-agentic-solutions/build-generative-applications-by-using-foundry/integrate-generative-workflows-into-applications-by-using-fo",
+      "target": "/azure/foundry/how-to/develop/sdk-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to choose Microsoft Foundry SDKs and endpoints, configure a project endpoint, and start building AI applications with Foundry.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Get started with Microsoft Foundry SDKs and endpoints - Microsoft Foundry"
+    },
+    {
+      "task": "implement-generative-ai-and-agentic-solutions/build-generative-applications-by-using-foundry/configure-an-application-to-connect-to-a-foundry-project",
+      "target": "/azure/foundry/how-to/develop/sdk-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Get started with Microsoft Foundry SDKs and endpoints - Microsoft Foundry"
+    },
+    {
+      "task": "implement-computer-vision-solutions/design-and-implement-multimodal-understanding-workflows/configure-single-task-and-pro-mode-content-understanding-pip",
+      "target": "/azure/ai-services/content-understanding/concepts/analyzer-reference",
+      "decision": "accept",
+      "class": "core",
+      "reason": "to enable agentic mode for enhanced reasoning over complex documents.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Azure Content Understanding in Foundry Tools - What is an analyzer? Configuration and reference - Foundry Tools"
+    },
+    {
+      "task": "implement-text-analysis-solutions/apply-language-model-text-analysis/implement-solutions-to-extract-entities-topics-summaries-and",
+      "target": "/azure/developer/ai/how-to/extract-entities-using-structured-outputs",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can then use it to perform entity extraction with the Azure OpenAI structured outputs mode and the Python OpenAI SDK.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Extract Entities Using Azure OpenAI Structured Outputs Mode"
+    },
+    {
+      "task": "implement-text-analysis-solutions/apply-language-model-text-analysis/implement-solutions-to-extract-entities-topics-summaries-and",
+      "target": "/azure/foundry/openai/how-to/structured-outputs",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Structured outputs make a model follow a JSON Schema definition that you provide as part of your inference API call.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "How to use structured outputs with Azure OpenAI in Microsoft Foundry Models"
+    },
+    {
+      "task": "implement-text-analysis-solutions/apply-language-model-text-analysis/configure-detection-of-sentiment-tone-safety-issues-and-sens",
+      "target": "/azure/ai-services/content-safety/concepts/harm-categories",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about the different content moderation flags and severity levels that the Azure AI Content Safety service returns.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Harm categories in Azure AI Content Safety"
+    },
+    {
+      "task": "implement-text-analysis-solutions/apply-language-model-text-analysis/configure-detection-of-sentiment-tone-safety-issues-and-sens",
+      "target": "/azure/ai-services/language-service/sentiment-opinion-mining/how-to/call-api",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This article shows you how to detect sentiment, and mine for opinions in text.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "How to perform sentiment analysis and opinion mining"
+    },
+    {
+      "task": "implement-information-extraction-solutions/build-retrieval-and-grounding-pipelines/ingest-and-index-content-such-as-documents-images-audio-and",
+      "target": "/azure/search/multimodal-search-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn what multimodal search is, how Foundry IQ (Azure AI Search) supports it for text and image content, and where to find detailed concepts, tutorials, and samples.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Multimodal Search Concepts and Guidance - Foundry IQ (Azure AI Search)"
+    },
+    {
+      "task": "implement-information-extraction-solutions/build-retrieval-and-grounding-pipelines/ingest-and-index-content-such-as-documents-images-audio-and",
+      "target": "/azure/search/search-how-to-semantic-chunking-content-understanding",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Configure semantic chunking, optional image descriptions, embeddings, and index projections with the Azure Content Understanding skill in Foundry IQ (Azure AI Search).",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Chunk and Vectorize with Content Understanding - Foundry IQ (Azure AI Search)"
     }
   ],
   "excludedFamilies": []

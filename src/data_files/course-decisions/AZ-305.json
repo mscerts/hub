@@ -2744,6 +2744,94 @@
       "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
       "by": "maintainer",
       "at": "2026-12-30"
+    },
+    {
+      "task": "design-identity-governance-and-monitoring-solutions/design-solutions-for-logging-and-monitoring/recommend-a-logging-solution",
+      "target": "/azure/azure-monitor/logs/best-practices-logs",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This article provides architectural best practices for Azure Monitor Logs.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Best practices for Azure Monitor Logs"
+    },
+    {
+      "task": "design-identity-governance-and-monitoring-solutions/design-governance/recommend-a-solution-for-managing-compliance",
+      "target": "/azure/cloud-adoption-framework/govern/enforce-cloud-governance-policies",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use automated and manual approaches to ensure compliance and maintain cloud governance.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Enforce cloud governance policies - Cloud Adoption Framework"
+    },
+    {
+      "task": "design-identity-governance-and-monitoring-solutions/design-governance/recommend-a-solution-for-managing-compliance",
+      "target": "/azure/governance/policy/concepts/regulatory-compliance",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Describes how to use an initiative definition to group policies by regulatory domain such as Access Control, Configuration Management, and others.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Regulatory Compliance in initiative definitions"
+    },
+    {
+      "task": "design-business-continuity-solutions/design-for-high-availability/recommend-a-high-availability-solution-for-semi-structured-a",
+      "target": "/azure/reliability/reliability-cosmos-db",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to make Azure Cosmos DB resilient to various potential outages and problems, including transient faults, availability zone outages, region outages, and service maintenance, and learn about backup and restore.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Reliability in Azure Cosmos DB"
+    },
+    {
+      "task": "design-business-continuity-solutions/design-for-high-availability/recommend-a-high-availability-solution-for-semi-structured-a",
+      "target": "/azure/storage/common/geo-redundant-design",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to use geo-redundant storage to design a highly available application that is flexible enough to handle outages.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Use geo-redundancy to design highly available applications"
+    },
+    {
+      "task": "design-infrastructure-solutions/design-network-solutions/recommend-a-solution-to-optimize-network-security",
+      "target": "/azure/private-link/network-security-perimeter-concepts",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how Azure Network Security Perimeter secures PaaS resources with logical network boundaries.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "What is a network security perimeter? - Azure Private Link"
+    },
+    {
+      "task": "design-infrastructure-solutions/design-network-solutions/recommend-a-solution-to-optimize-network-security",
+      "target": "/azure/security/fundamentals/network-best-practices",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn Azure network security best practices for segmentation, Zero Trust, routing, DDoS protection, remote access, and private connectivity.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Azure network security best practices"
+    },
+    {
+      "task": "design-infrastructure-solutions/design-network-solutions/recommend-a-load-balancing-and-routing-solution",
+      "target": "/azure/architecture/guide/technology-choices/load-balancing-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about Azure load balancing services and considerations to select one for distributing traffic across multiple computing resources.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Load Balancing Options - Azure Architecture Center"
     }
   ],
   "excludedFamilies": []

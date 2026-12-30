@@ -1638,6 +1638,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/services-hub/health/remediation-steps-ad/review-the-removal-of-default-members-from-the-denied-rodc-password-replication-group"
+                  },
+                  "title": "Review the removal of the default members from the Denied RODC Password Replication Group - Microsoft Engage Center",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This group is used to ensure that passwords for certain highly-privileged users or groups are not cached on Read-Only Domain Controllers (RODCs).",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/manage-security-active-directory"
                   },
@@ -7493,6 +7507,20 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/windows-server/virtualization/hyper-v/enhanced-session-mode"
+                  },
+                  "title": "Share devices with Hyper-V Windows virtual machines",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can also use this button to switch between Basic Session Mode and Enhanced Session Mode.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/troubleshoot/windows-server/virtualization/copy-paste-not-work-hyper-v-vm-vmconnect-enhanced-session-mode"
                   },
                   "title": "Copy-and-paste operations don't work when you connect to a Hyper-V virtual machine by using VMConnect Enhanced Session Mode",
@@ -7501,22 +7529,6 @@
                   "source": "P4",
                   "why": "A professional who enables enhanced session mode meets this troubleshooting page when clipboard copy fails in that mode.",
                   "evidence": "Describes an issue in which clipboard file copy redirection may not work as expected",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/windows-server/virtualization/hyper-v/enhanced-session-mode"
-                  },
-                  "title": "Share devices with Hyper-V Windows virtual machines",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The enhanced session mode page covers the device sharing that the mode adds, which goes beyond the bare enable step.",
-                  "evidence": "Find out how to give a virtual machine access to USB devices, audio, microphones, and mounted drives.",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-05"
@@ -9333,6 +9345,34 @@
               "key": "implement-and-manage-an-on-premises-and-hybrid-networking-in/implement-on-premises-and-hybrid-name-resolution/integrate-domain-name-system-dns-with-ad-ds",
               "text": "Integrate domain name system (DNS) with AD DS",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows-server/identity/ad-ds/plan/dns-and-ad-ds"
+                  },
+                  "title": "DNS and AD DS",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "AD DS enables easy integration of the Active Directory namespace into an existing DNS namespace.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure"
+                  },
+                  "title": "Integrating AD DS into an Existing DNS Infrastructure",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This involves creating a DNS server and DNS client configuration.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",
@@ -11180,6 +11220,34 @@
               "key": "manage-storage-and-file-services/configure-and-manage-azure-files/migrate-from-file-shares-to-azure-files",
               "text": "Migrate from file shares to Azure Files",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/storage/files/migrate-files-storage-mover"
+                  },
+                  "title": "Migrate to Azure Files using Azure Storage Mover",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to migrate on-premises SMB or NFS file shares to Azure file shares with full fidelity using Azure Storage Mover, a fully managed migration service.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/storage/files/storage-files-migration-overview"
+                  },
+                  "title": "Migration Overview for SMB Azure File Shares",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to migrate to SMB Azure file shares and choose from a table of migration guides using Azure Storage Mover, Robocopy, Azure File Sync, and other tools.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",

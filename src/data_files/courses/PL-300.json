@@ -716,6 +716,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/guidance/star-schema"
+                  },
+                  "title": "Understand star schema and the importance for Power BI - Power BI",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/row-level-security-power-bi",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/guidance/relationships-active-inactive"
+                  },
+                  "title": "Active vs inactive relationship guidance - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Guidance for using active or inactive model relationships.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/dax-power-bi-modify-filter"
                   },
@@ -1313,6 +1341,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/create-reports/power-bi-report-display-settings"
+                  },
+                  "title": "Apply page size and settings in a Power BI report - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can configure your report's page size and display settings to control how content appears across devices.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/power-bi-effective-requirements"
                   },
@@ -1377,6 +1419,20 @@
               "key": "visualize-and-analyze-the-data/enhance-reports-for-usability-and-storytelling/configure-bookmarks",
               "text": "Configure bookmarks",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/create-reports/desktop-bookmarks"
+                  },
+                  "title": "Create report bookmarks in Power BI - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Bookmarks in Power BI let you save views and settings in your reports, and build story-like presentations.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",

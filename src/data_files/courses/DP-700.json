@@ -378,6 +378,20 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/fabric/governance/domains"
+                  },
+                  "title": "Domains - Microsoft Fabric",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "In addition, some tenant-level settings for managing and governing data can be delegated to the domain level, thus allowing domain-specific configuration of those settings.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/fabric/governance/onelake-catalog-manage-settings"
                   },
                   "title": "Manage Fabric settings in OneLake Catalog - Microsoft Fabric",
@@ -4563,6 +4577,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/connect-data/refresh-data"
+                  },
+                  "title": "Data refresh in Power BI - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "In addition to failure notifications, it's a good idea to check your semantic models periodically for refresh errors.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/manage-datasets-power-bi"
                   },
@@ -4968,6 +4996,34 @@
               "key": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-pipeline-errors",
               "text": "Identify and resolve pipeline errors",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-factory/monitoring-hub-pipeline-runs"
+                  },
+                  "title": "Monitor Pipeline Runs in the Legacy Monitoring Hub - Microsoft Fabric",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can rerun the entire pipeline, start from the failed activity, or start from a selected activity.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-factory/pipeline-troubleshoot-guide"
+                  },
+                  "title": "General troubleshooting",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article explores common troubleshooting methods for external control activities for Data Factory in Microsoft Fabric.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",
@@ -5520,6 +5576,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-warehouse/troubleshoot-fabric-data-warehouse"
+                  },
+                  "title": "Troubleshoot the Warehouse",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article provides guidance in troubleshooting common issues in Warehouse in Microsoft Fabric.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-warehouse/troubleshoot-ingestion-errors"
+                  },
+                  "title": "Troubleshoot Transact-SQL Ingestion Errors Using Error Files",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article describes how to troubleshoot ingestion failures in T-SQL ingestion patterns.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/get-started-copilot-fabric-data-warehouse"
                   },
@@ -5897,6 +5981,13 @@
                     "by": "auto",
                     "at": "2026-11-04"
                   }
+                }
+              ],
+              "docOverlaps": [
+                {
+                  "path": "/fabric/data-warehouse/guidelines-warehouse-performance",
+                  "title": "Performance Guidelines",
+                  "shownUnder": "monitor-and-optimize-an-analytics-solution/optimize-performance/optimize-query-performance"
                 }
               ]
             },

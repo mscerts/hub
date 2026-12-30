@@ -327,6 +327,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/network-connectivity"
+                  },
+                  "title": "Understanding Azure Virtual Desktop network connectivity - Azure",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about Azure Virtual Desktop network connectivity.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/required-fqdn-endpoint"
+                  },
+                  "title": "Required FQDNs and endpoints for Azure Virtual Desktop - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article lists the required FQDNs and endpoints you need to allow for your session hosts and users.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/create-configure-host-pools-session-hosts"
                   },
@@ -537,6 +565,13 @@
                     "at": "2026-11-05"
                   }
                 }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/design-azure-virtual-desktop-architecture",
+                  "title": "Design the Azure Virtual Desktop architecture",
+                  "shownUnder": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-implement-and-manage-networking-for-azure-virtual-deskt/assess-network-capacity-and-speed-requirements-for-azure-vir"
+                }
               ]
             },
             {
@@ -581,12 +616,61 @@
                     "at": "2026-11-05"
                   }
                 }
+              ],
+              "docOverlaps": [
+                {
+                  "path": "/azure/virtual-desktop/licensing",
+                  "title": "Licensing Azure Virtual Desktop - Azure Virtual Desktop",
+                  "shownUnder": "plan-and-implement-an-azure-virtual-desktop-infrastructure/implement-host-pools-and-session-hosts/configure-licensing-for-session-hosts-including-user-eligibi"
+                }
               ]
             },
             {
               "key": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-host-pools-and-session-hosts/plan-a-host-pool-architecture",
               "text": "Plan a host pool architecture",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/configure-host-pool-load-balancing"
+                  },
+                  "title": "Configure host pool load balancing in Azure Virtual Desktop - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "How to configure the load balancing method for pooled host pools in Azure Virtual Desktop.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/host-pool-management-approaches"
+                  },
+                  "title": "Host pool management approaches - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can choose one of two host pool management approaches, standard and using a session host configuration.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/regional-host-pools"
+                  },
+                  "title": "Regional Host Pools - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "These are new host pools where the metadata is stored in a more resilient manner that reduces the impact of any future database or Azure region outages.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -670,6 +754,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/add-session-hosts-host-pool"
+                  },
+                  "title": "Add session hosts to a host pool - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to add session host virtual machines to a host pool in Azure Virtual Desktop.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/deploy-azure-virtual-desktop"
+                  },
+                  "title": "Deploy Azure Virtual Desktop - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to deploy Azure Virtual Desktop by creating a host pool, workspace, application group, and session hosts, and then assign users.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/install-configure-apps-session-host"
                   },
@@ -683,6 +795,13 @@
                     "by": "auto",
                     "at": "2026-11-05"
                   }
+                }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/create-configure-host-pools-session-hosts",
+                  "title": "Create and configure host pools and session hosts for Azure Virtual Desktop",
+                  "shownUnder": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-implement-and-manage-networking-for-azure-virtual-deskt/design-network-configuration-for-session-hosts-to-meet-requi"
                 }
               ]
             },
@@ -1173,6 +1292,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/authentication"
+                  },
+                  "title": "Azure Virtual Desktop identities and authentication - Azure - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Identities and authentication methods for Azure Virtual Desktop.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/m365-prepare-for-wvd"
                   },
@@ -1202,6 +1335,13 @@
                     "by": "auto",
                     "at": "2026-11-05"
                   }
+                }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/manage-access",
+                  "title": "Manage access for Azure Virtual Desktop",
+                  "shownUnder": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-host-pools-and-session-hosts/recommend-resource-groups-subscriptions-and-management-group"
                 }
               ]
             },

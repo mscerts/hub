@@ -3038,15 +3038,26 @@
                     "path": "/defender-xdr/dlp-investigate-alerts-defender"
                   },
                   "title": "Investigate data loss alerts with Microsoft Defender XDR",
-                  "class": "supporting",
-                  "relation": "same-workflow",
+                  "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-data-loss-prevention-alerts",
-                  "why": "Investigating data loss prevention alerts in Defender XDR is how a threat that Microsoft Purview identified is followed up.",
-                  "evidence": "Investigate data loss alerts with Microsoft Defender XDR",
                   "decision": {
                     "by": "maintainer",
-                    "at": "2026-11-14"
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/irm-investigate-alerts-defender"
+                  },
+                  "title": "Investigate insider risk threats in the Microsoft Defender portal with insights from Microsoft Purview Insider Risk Management",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/purview-insider-risk-investigate-alerts",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
                   }
                 }
               ]
@@ -3852,6 +3863,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/advanced-hunting-schema-tables"
+                  },
+                  "title": "Data tables in the Microsoft Defender advanced hunting schema - Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the tables in the advanced hunting schema to understand the data you can run threat hunting queries on.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/build-multi-table-statements-kusto-query-language"
                   },
@@ -3968,6 +3993,34 @@
               "key": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/identify-threats-by-using-kusto-query-language-kql",
               "text": "Identify threats by using Kusto Query Language (KQL)",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/advanced-hunting-best-practices"
+                  },
+                  "title": "Advanced hunting query best practices in Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to construct fast, efficient, and error-free threat hunting queries with advanced hunting in Microsoft Defender XDR.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/advanced-hunting-query-language"
+                  },
+                  "title": "Learn the advanced hunting query language in Microsoft Defender",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Create your first threat hunting query and learn about common operators and other aspects of the advanced hunting query language",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",

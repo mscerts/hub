@@ -537,6 +537,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/foundry-models/how-to/model-choice-guide"
+                  },
+                  "title": "GPT-5 vs GPT-4.1 - choosing the right model for your use case",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Compare GPT-5 and GPT-4.1 to choose the best Azure OpenAI model for your use case, covering reasoning depth, latency, cost, and ideal scenarios for each",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/how-to/benchmark-model-in-catalog"
+                  },
+                  "title": "Compare models using the model leaderboard",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Compare model benchmarks across quality, safety, cost, and throughput using the model leaderboard and side-by-side comparison features in Foundry portal.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/model-catalog-evaluate"
                   },
@@ -816,6 +844,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/agent-framework/concepts/agents/conversations/context-providers"
+                  },
+                  "title": "Context Providers",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Context providers run around each invocation to add context before execution and process data after execution.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/aaai-optimize-multi-agent-performance-cost-azure"
                   },
@@ -829,6 +871,13 @@
                     "by": "auto",
                     "at": "2026-11-09"
                   }
+                }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/aaai-design-multi-agent-memory-azure-cosmos-db",
+                  "title": "Design multi-agent memory architectures with Azure Cosmos DB",
+                  "shownUnder": "architect-multi-agent-solutions/design-logical-architecture-for-multi-agent-solutions/design-short-term-and-long-term-memory-architectures-includi"
                 }
               ]
             },
@@ -1297,6 +1346,34 @@
               "key": "evaluate-optimize-and-monitor-multi-agent-solutions/optimize-prompt-and-model-performance-for-multi-agent-soluti/optimize-task-duration-including-parallelism-and-rate-limits",
               "text": "Optimize task duration, including parallelism and rate limits",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/agent-framework/workflows/orchestrations/concurrent"
+                  },
+                  "title": "Microsoft Agent Framework Workflows Orchestrations - Concurrent",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Concurrent orchestration enables multiple agents to work on the same task in parallel.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/foundry-models/quotas-limits"
+                  },
+                  "title": "Microsoft Foundry Models quotas and limits - Microsoft Foundry",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about quotas, rate limits, and best practices for Foundry Models, including per-model token and request limits, client timeouts, and how to request increases.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -1769,6 +1846,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/guardrails/how-to-create-guardrails"
+                  },
+                  "title": "How to configure guardrails and controls in Microsoft Foundry - Microsoft Foundry",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Select one or many intervention points and one action to configure your control.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/azure-ai-foundry-configure-manage-guardrails"
                   },
@@ -1990,6 +2081,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/agents/how-to/set-up-ci-cd-cli"
+                  },
+                  "title": "Set up CI/CD for hosted agents with the Azure Developer CLI - Microsoft Foundry",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Configure hosted-agent CI/CD with azd, choose Terraform or Bicep infrastructure, and manage remote state, deployment checks, and production version selection.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/learn-continuous-integration-github-actions"
                   },
@@ -2019,6 +2124,13 @@
                     "by": "maintainer",
                     "at": "2026-11-04"
                   }
+                }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/aaai-implement-cicd-multi-agent-systems-github-actions",
+                  "title": "Implement CI/CD pipelines for multi-agent systems with GitHub Actions",
+                  "shownUnder": "secure-govern-and-deploy-multi-agent-solutions/deploy-multi-agent-solutions-to-azure/choose-a-release-methodology-including-development-test-acce"
                 }
               ]
             }

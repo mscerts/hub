@@ -308,6 +308,10 @@
         "8c71e5b719ef6afe8ec4ec87f288c2b44bd96e5a"
       ],
       [
+        "/training/modules/intro-to-azure-network-watcher",
+        "bb8dae999bc98328e88ff53057784f281f2651eb"
+      ],
+      [
         "/training/modules/introduction-to-azure-netapp-files",
         "a855a5f07a5508fdf5f937df134713d4a42e485f"
       ],
@@ -987,7 +991,14 @@
             {
               "key": "migrate-sap-workloads-to-azure/identify-requirements-for-target-infrastructure/specify-an-azure-support-plan-for-the-target-infrastructure",
               "text": "Specify an Azure support plan for the target infrastructure",
-              "picks": []
+              "picks": [],
+              "overlaps": [
+                {
+                  "path": "/training/modules/explore-licensing-pricing-support",
+                  "title": "Explore licensing, pricing, and support for SAP on Azure virtual machines",
+                  "shownUnder": "migrate-sap-workloads-to-azure/identify-requirements-for-target-infrastructure/identify-software-licensing-requirements-for-target-workload"
+                }
+              ]
             },
             {
               "key": "migrate-sap-workloads-to-azure/identify-requirements-for-target-infrastructure/choose-between-lift-and-shift-lift-shift-migrate-and-lift-sh",
@@ -4060,23 +4071,6 @@
                   "class": "core",
                   "source": "P4",
                   "evidence": "Learn how to manage the accelerated networking feature of Azure Virtual Machines",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/virtual-network/virtual-network-optimize-network-bandwidth"
-                  },
-                  "title": "Optimize Azure VM network throughput",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P2",
-                  "via": "/training/modules/explore-azure-networking",
-                  "why": "Guest OS tuning for VM network throughput, a performance step after accelerated networking is set up.",
-                  "evidence": "Optimize network throughput for Windows and Linux virtual machines",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -11170,6 +11164,34 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/azure/virtual-network/virtual-network-optimize-network-bandwidth"
+                  },
+                  "title": "Optimize Azure VM network throughput",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/explore-azure-networking",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/troubleshoot/azure/virtual-network/virtual-network-test-latency"
+                  },
+                  "title": "Test network latency between Azure VMs",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to test network latency between Azure virtual machines on a virtual network.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/azure/virtual-network/network-optimized-vm-network-connection-acceleration"
                   },
                   "title": "Network Optimized Virtual Machine Connection Acceleration (Preview) - Azure Virtual Network",
@@ -13205,6 +13227,48 @@
               "key": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/monitor-networking-by-using-azure-monitor-and-azure-network",
               "text": "Monitor networking by using Azure Monitor and Azure Network Watcher",
               "picks": [
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/intro-to-azure-network-watcher"
+                  },
+                  "title": "Introduction to Azure Network Watcher",
+                  "class": "core",
+                  "source": "P3",
+                  "evidence": "This module explains what Azure Network Watcher does, how it works, and when you should choose to use Network Watcher as a solution to meet your organization's needs.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/network-watcher/connection-monitor-overview"
+                  },
+                  "title": "Connection Monitor Overview - Azure Network Watcher",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about Azure Network Watcher connection monitor and how to use it to monitor network communication in a distributed environment.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/network-watcher/network-watcher-overview"
+                  },
+                  "title": "Azure Network Watcher Overview",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about Azure Network Watcher's monitoring, diagnostics, logging, and metrics capabilities in a virtual network.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -18738,6 +18802,12 @@
       "path": "/azure/virtual-network/how-to-virtual-machine-mtu",
       "reason": "Not part of this task; the page fits a neighbouring task, a storage- or product-specific variant, or is a generic overview.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-networking-for-sap-on-azure-virtual-mac/implement-accelerated-networking-for-azure-virtual-machines",
+      "path": "/azure/virtual-network/virtual-network-optimize-network-bandwidth",
+      "reason": "It is about tuning the network throughput of a virtual machine, so it stands under \"Analyze and optimize network performance\".",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-networking-for-sap-on-azure-virtual-mac/implement-accelerated-networking-for-azure-virtual-machines",

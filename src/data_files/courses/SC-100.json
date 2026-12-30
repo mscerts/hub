@@ -584,6 +584,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/update-manager/overview"
+                  },
+                  "title": "Azure Update Manager Overview",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/design-resiliency-strategy-common-cyberthreats-like-ransomware",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/design-solutions-securing-server-client-endpoints"
                   },
@@ -1434,6 +1448,34 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/azure/well-architected/security/checklist"
+                  },
+                  "title": "Design review checklist for Security - Microsoft Azure Well-Architected Framework",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/design-solutions-align-cloud-adoption-framework-well-architected-framework",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/cloud-adoption-framework/govern/assess-cloud-risks"
+                  },
+                  "title": "Assess cloud risks - Cloud Adoption Framework",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to assess cloud risks effectively for cloud governance.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/azure/well-architected/security/data-classification"
                   },
                   "title": "Architecture strategies for data classification - Microsoft Azure Well-Architected Framework",
@@ -1733,6 +1775,34 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/security/zero-trust/siem-xdr-implement"
+                  },
+                  "title": "Zero Trust Security with Microsoft Sentinel and Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Transform your security posture with Microsoft Sentinel and Defender XDR.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/security/zero-trust/siem-xdr-overview"
+                  },
+                  "title": "Incident Response with XDR and Integrated SIEM",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to integrate Microsoft Sentinel and Defender XDR to quickly respond to incidents and improve Zero Trust security.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/azure/sentinel/sentinel-overview"
                   },
                   "title": "What is Microsoft Sentinel?",
@@ -1786,6 +1856,20 @@
               "key": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/design-monitoring-to-support-hybrid-and-multicloud-environme",
               "text": "Design monitoring to support hybrid and multicloud environments",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-monitor/fundamentals/best-practices-multicloud"
+                  },
+                  "title": "Multicloud monitoring with Azure Monitor",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Guidance and recommendations for using Azure Monitor to monitor resources and applications in other clouds.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -1939,6 +2023,34 @@
               "key": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/design-and-evaluate-security-workflows-including-incident-re",
               "text": "Design and evaluate security workflows, including incident response, threat hunting, and incident management",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/plan-incident-response"
+                  },
+                  "title": "Plan an incident response workflow in the Microsoft Defender portal - Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Plan an incident response workflow in the Microsoft Defender portal, including triage, investigation, containment, resolution, and post-incident review.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/security/zero-trust/security-adoption-discipline-security-operations-incidents"
+                  },
+                  "title": "Plan and run SecOps incident operations",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Plan and run incident operations across preparation, investigation, containment, recovery, and continuous improvement.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",
@@ -3999,6 +4111,34 @@
               "key": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-regulatory-compliance/design-azure-policy-solutions-to-address-security-and-compli",
               "text": "Design Azure Policy solutions to address security and compliance requirements",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/governance/policy/overview"
+                  },
+                  "title": "Overview of Azure Policy",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/case-study-apps-data",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/governance/policy/concepts/regulatory-compliance"
+                  },
+                  "title": "Regulatory Compliance in initiative definitions",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Describes how to use an initiative definition to group policies by regulatory domain such as Access Control, Configuration Management, and others.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -9342,6 +9482,48 @@
               "key": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/design-a-security-solution-for-data-in-azure-workloads-inclu",
               "text": "Design a security solution for data in Azure workloads, including Azure SQL, Azure Synapse Analytics, and Azure Cosmos DB",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/database/security-overview"
+                  },
+                  "title": "Security Overview - Azure SQL Database & Azure SQL Managed Instance",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/design-solutions-secure-organization-data",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/cosmos-db/security-considerations"
+                  },
+                  "title": "Security considerations - Azure Cosmos DB",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Review considerations and best practices for securing your Azure Cosmos DB account including features that Microsoft implements for your account's security.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/synapse-analytics/guidance/security-white-paper-introduction"
+                  },
+                  "title": "Azure Synapse Analytics security white paper",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Overview of the Azure Synapse Analytics security white paper series of articles.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",

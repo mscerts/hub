@@ -412,6 +412,28 @@
       "by": "maintainer",
       "at": "2026-12-29",
       "pinned": true
+    },
+    {
+      "task": "configure-and-manage-a-teams-environment/plan-network-settings-for-teams/assess-network-readiness-and-connectivity-by-using-the-micro",
+      "target": "/microsoft-365/networking/assessing-network-connectivity",
+      "decision": "accept",
+      "class": "core",
+      "reason": "The Microsoft 365 connectivity test is a network assessment tool that runs basic connectivity tests against your Microsoft 365 tenant and makes specific network design recommendations for optimal Microsoft 365 performance.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Assessing Microsoft 365 network connectivity"
+    },
+    {
+      "task": "configure-and-manage-a-teams-environment/plan-network-settings-for-teams/assess-network-readiness-and-connectivity-by-using-the-micro",
+      "target": "/microsoft-365/networking/office-365-network-mac-perf-onboarding-tool",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This tests for UDP connectivity to the Microsoft Teams service front door.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Microsoft 365 network connectivity test tool"
     }
   ],
   "excludedFamilies": []

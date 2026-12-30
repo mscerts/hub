@@ -3040,15 +3040,20 @@
                     "path": "/training/modules/aaai-design-multi-agent-memory-azure-cosmos-db"
                   },
                   "title": "Design multi-agent memory architectures with Azure Cosmos DB",
-                  "class": "supporting",
-                  "relation": "deeper",
+                  "class": "core",
                   "source": "P3",
-                  "why": "Covers the same vector-storage semantic memory topic in more depth for multi-agent architectures, aimed at the AI-500 role.",
-                  "evidence": "Implement semantic memory with vector storage",
+                  "evidence": "Implement semantic memory systems using Azure Cosmos DB vector search for knowledge retention across sessions",
                   "decision": {
                     "by": "maintainer",
-                    "at": "2026-11-04"
+                    "at": "2026-12-30"
                   }
+                }
+              ],
+              "docOverlaps": [
+                {
+                  "path": "/azure/cosmos-db/gen-ai/agentic-memories",
+                  "title": "Agent Memory in Azure Cosmos DB for NoSQL - Azure Cosmos DB for NoSQL",
+                  "shownUnder": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-agent-memory-stores/design-durable-memory-stores"
                 }
               ]
             }

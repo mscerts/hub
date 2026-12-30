@@ -2644,6 +2644,37 @@
       "reason": "Auto-generated AL page object reference for developers.",
       "by": "maintainer",
       "at": "2026-12-09"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/use-deferrals-with-purchasing-documents",
+      "target": "/dynamics365/business-central/finance-how-defer-revenue-expenses",
+      "decision": "accept",
+      "class": "core",
+      "reason": "When you post the sales or purchase document, the revenue or expense is deferred to the accounting periods you specify in the deferral template and the posting date.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Defer revenues and expenses"
+    },
+    {
+      "task": "perform-business-central-operations/process-financial-documents/process-purchase-invoices",
+      "target": "/dynamics365/business-central/purchasing-how-record-purchases",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Describes how to purchase inventory, noninventory items, or resources by creating and posting purchase invoices or orders.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Record purchases with purchase invoices - Business Central"
+    },
+    {
+      "task": "perform-business-central-operations/process-purchases/create-a-posted-invoice-from-a-purchase-order",
+      "target": "/dynamics365/business-central/purchasing-how-record-purchases",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Describes how to purchase inventory, noninventory items, or resources by creating and posting purchase invoices or orders.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Record purchases with purchase invoices - Business Central"
     }
   ],
   "excludedFamilies": [],

@@ -4914,6 +4914,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/application-gateway/configure-key-vault-portal"
+                  },
+                  "title": "Configure TLS termination with Key Vault certificates - Portal",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use an Azure portal to integrate your key vault with your application gateway for TLS/SSL termination certificates.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/security-public-access-azure-resources"
                   },
@@ -5650,6 +5664,20 @@
               "key": "design-and-implement-azure-network-security-services/implement-and-manage-network-security-groups/associate-an-asg-to-a-network-interface",
               "text": "Associate an ASG to a network interface",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-network/virtual-network-network-interface"
+                  },
+                  "title": "Create, Change, or Delete Azure Network Interfaces",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can add NICs only to application security groups in the same virtual network and location as the NIC.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",

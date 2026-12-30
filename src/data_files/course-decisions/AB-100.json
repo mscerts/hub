@@ -3783,6 +3783,104 @@
       "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
       "by": "maintainer",
       "at": "2026-12-30"
+    },
+    {
+      "task": "plan-ai-powered-business-solutions/analyze-requirements-for-ai-powered-business-solutions/organize-business-solution-data-to-be-available-for-other-ai",
+      "target": "/training/modules/analyze-requirements-ai-powered-business-solutions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Organize business solution data for AI readiness and scalable consumption.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "plan-ai-powered-business-solutions/analyze-requirements-for-ai-powered-business-solutions/assess-the-use-of-agents-in-task-automation-data-analytics-a",
+      "target": "/training/modules/analyze-requirements-ai-powered-business-solutions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
+    },
+    {
+      "task": "plan-ai-powered-business-solutions/design-overall-ai-strategy-for-business-solutions/determine-when-custom-ai-models-should-be-created",
+      "target": "/ai-builder/model-types",
+      "decision": "accept",
+      "class": "core",
+      "reason": "In general, use custom AI Builder models for applications where you're working with data that's unique to your business.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "AI models and business scenarios - AI Builder"
+    },
+    {
+      "task": "plan-ai-powered-business-solutions/design-overall-ai-strategy-for-business-solutions/determine-when-custom-ai-models-should-be-created",
+      "target": "/training/modules/design-overall-ai-strategy-business-solutions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Determine when custom AI models should be created",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "plan-ai-powered-business-solutions/design-overall-ai-strategy-for-business-solutions/implement-the-ai-adoption-process-from-the-cloud-adoption-fr",
+      "target": "/training/modules/design-overall-ai-strategy-business-solutions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
+    },
+    {
+      "task": "plan-ai-powered-business-solutions/design-overall-ai-strategy-for-business-solutions/design-ai-solutions-that-use-multiple-dynamics-365-apps",
+      "target": "/training/modules/design-overall-ai-strategy-business-solutions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Design AI solutions using multiple Dynamics 365 apps",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-prompt-and-response-agents",
+      "target": "/training/modules/design-ai-agents-business-solutions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Implement prompt-driven conversational agents with adaptive responses.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "plan-ai-powered-business-solutions/analyze-requirements-for-ai-powered-business-solutions/organize-business-solution-data-to-be-available-for-other-ai",
+      "target": "/training/modules/design-ai-agents-business-solutions",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Designing data processing workflows for grounded AI is the step that follows organizing data for AI systems.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
+    },
+    {
+      "task": "deploy-ai-powered-business-solutions/manage-the-testing-of-ai-powered-business-solutions/validate-effective-copilot-prompt-best-practices",
+      "target": "/training/modules/manage-testing-ai-powered-business-solutions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Validate effective Copilot prompt best practices",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "plan-ai-powered-business-solutions/design-overall-ai-strategy-for-business-solutions/determine-when-custom-ai-models-should-be-created",
+      "target": "/training/modules/manage-testing-ai-powered-business-solutions",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Creating validation criteria for custom AI models is the neighbouring testing step after a custom model is created.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
     }
   ],
   "excludedFamilies": []

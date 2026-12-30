@@ -821,6 +821,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-copilot-studio/agents-experience/publication-channels-overview"
+                  },
+                  "title": "Available channels for agents (Microsoft Copilot) - Microsoft Copilot Studio",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Messaging channels can help you meet users in external chat platforms.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-copilot-studio/guidance/agent-design-canvas-framework"
+                  },
+                  "title": "Use the agent design framework - Microsoft Copilot Studio",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Clearly describe why the agent should exist, what it should accomplish, and who the target audience is.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/design-multi-agent-solutions-copilot-studio"
                   },
@@ -1149,6 +1177,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-copilot-studio/advanced-flow-create"
+                  },
+                  "title": "Create an agent flow as a tool - Microsoft Copilot Studio",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Add input parameters to the trigger as needed for your scenario.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/delegate-agent-tasks-child-agents-copilot-studio"
                   },
@@ -1172,6 +1214,34 @@
                 {
                   "target": {
                     "kind": "module",
+                    "path": "/training/modules/error-handling"
+                  },
+                  "title": "Best practices for error handling in Power Automate flows",
+                  "class": "core",
+                  "source": "P3",
+                  "evidence": "Learn how to configure run after options in Microsoft Power Automate to effectively handle errors and gain insight into flow action settings.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-automate/guidance/coding-guidelines/error-handling"
+                  },
+                  "title": "Employ robust error handling - Power Automate",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn strategies for handling errors in your Power Automate flows, including configuring \"Run after\" settings and using retry policies.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
                     "path": "/training/modules/implement-resilient-cloud-flows"
                   },
                   "title": "Implement resilient Power Automate cloud-flow logic",
@@ -1180,22 +1250,6 @@
                   "source": "P3",
                   "why": "A professional building agent flows also handles errors with run-after and retry settings; this is the cloud flow version of that step.",
                   "evidence": "Implement complex expressions and error-handling flow control",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-09"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "module",
-                    "path": "/training/modules/error-handling"
-                  },
-                  "title": "Best practices for error handling in Power Automate flows",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Error handling in Power Automate flows uses the same run-after settings that agent flows rely on; a Power Automate module, not Copilot Studio.",
-                  "evidence": "Best practices for error handling in Power Automate flows",
                   "decision": {
                     "by": "maintainer",
                     "at": "2026-11-09"
@@ -2648,6 +2702,20 @@
               "key": "integrate-and-extend-agents-in-copilot-studio/integrate-agents-with-azure/configure-custom-prompts-to-use-the-foundry-model-catalog",
               "text": "Configure custom prompts to use the Foundry model catalog",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-copilot-studio/bring-your-own-model-prompts"
+                  },
+                  "title": "Bring your own model for your prompts - Microsoft Copilot Studio",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "To use models from Azure AI Foundry, use the Prompt tool.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",

@@ -1200,6 +1200,38 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "Azure Network Watcher Overview"
+    },
+    {
+      "task": "design-and-implement-application-delivery-services/design-and-implement-azure-application-gateway/configure-transport-layer-security-tls",
+      "target": "/azure/application-gateway/configure-key-vault-portal",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to use an Azure portal to integrate your key vault with your application gateway for TLS/SSL termination certificates.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Configure TLS termination with Key Vault certificates - Portal"
+    },
+    {
+      "task": "design-and-implement-application-delivery-services/design-and-implement-azure-application-gateway/configure-transport-layer-security-tls",
+      "target": "/azure/application-gateway/key-vault-certs",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how you can integrate Azure Application Gateway with Key Vault for server certificates that are attached to HTTPS-enabled listeners.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "TLS termination with Azure Key Vault certificates"
+    },
+    {
+      "task": "design-and-implement-azure-network-security-services/implement-and-manage-network-security-groups/associate-an-asg-to-a-network-interface",
+      "target": "/azure/virtual-network/virtual-network-network-interface",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can add NICs only to application security groups in the same virtual network and location as the NIC.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Create, Change, or Delete Azure Network Interfaces"
     }
   ],
   "excludedFamilies": []

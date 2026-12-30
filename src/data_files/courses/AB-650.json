@@ -8423,6 +8423,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-agent-365/guidance/purview-agent-365"
+                  },
+                  "title": "How does Microsoft Purview support Agent 365?",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how Microsoft Purview keeps your organization's data secure and compliant as Agent 365 agents work in real time.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/ai-agent-365"
+                  },
+                  "title": "Use Microsoft Purview to manage data security & compliance for Microsoft Agent 365",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "When you create an agent instance for Agent 365, it's automatically enabled for audit, detection of sensitive data with data classification, and included with the Assessments for AI regulations from Compliance Manager.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/purview-ai-agent-data-security"
                   },

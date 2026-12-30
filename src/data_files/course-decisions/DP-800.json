@@ -1087,6 +1087,104 @@
       "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
       "by": "maintainer",
       "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-develop-database-solutions/write-advanced-t-sql-code/write-correlated-queries",
+      "target": "/sql/relational-databases/performance/subqueries",
+      "decision": "accept",
+      "class": "core",
+      "reason": "In queries that include a correlated subquery (also known as a repeating subquery), the subquery depends on the outer query for its values.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Subqueries (SQL Server) - SQL Server"
+    },
+    {
+      "task": "design-and-develop-database-solutions/write-advanced-t-sql-code/write-correlated-queries",
+      "target": "/training/modules/write-subqueries",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use self-contained or correlated subqueries",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
+    },
+    {
+      "task": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
+      "target": "/fabric/fundamentals/copilot-enable-fabric",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to enable Copilot in Fabric and Power BI by configuring tenant settings, capacity settings, and workspace access for your organization.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Enable and configure Copilot in Microsoft Fabric - Microsoft Fabric"
+    },
+    {
+      "task": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
+      "target": "/ssms/github-copilot/installation-state",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to install GitHub Copilot in SQL Server Management Studio (SSMS).",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Install GitHub Copilot - GitHub Copilot in SQL Server Management Studio"
+    },
+    {
+      "task": "secure-optimize-and-deploy-database-solutions/implement-ci-cd-by-using-sql-database-projects/implement-secrets-management",
+      "target": "/azure/devops/pipelines/library/link-variable-groups-to-key-vaults",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to link a variable group to secrets in Azure Key Vault.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Link a variable group to secrets in Azure Key Vault - Azure Pipelines"
+    },
+    {
+      "task": "secure-optimize-and-deploy-database-solutions/implement-ci-cd-by-using-sql-database-projects/implement-secrets-management",
+      "target": "/azure/devops/pipelines/release/key-vault-in-own-project",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to set up Azure Key Vault with your own project and use it in your Azure pipelines.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Query and Use Azure Key Vault Secrets in Your Pipeline - Azure Pipelines"
+    },
+    {
+      "task": "secure-optimize-and-deploy-database-solutions/integrate-sql-solutions-with-azure-services/recommend-azure-monitor-configurations-including-application",
+      "target": "/azure/azure-monitor/app/app-insights-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how Azure Monitor Application Insights integrates with OpenTelemetry (OTel) for comprehensive application observability.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Application Insights OpenTelemetry observability overview - Azure Monitor"
+    },
+    {
+      "task": "secure-optimize-and-deploy-database-solutions/integrate-sql-solutions-with-azure-services/recommend-azure-monitor-configurations-including-application",
+      "target": "/azure/azure-sql/database/metrics-diagnostic-telemetry-logging-streaming-export-configure",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to configure streaming export of metrics and resource logs, including intelligent diagnostic analysis from Azure SQL Database and Azure SQL Managed Instance to the destination of your choice to store information about resource utilization and query execution statistics.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Configure Streaming Export of Metrics and Resource Logs - Azure SQL Database & Azure SQL Managed Instance"
+    },
+    {
+      "task": "secure-optimize-and-deploy-database-solutions/integrate-sql-solutions-with-azure-services/recommend-azure-monitor-configurations-including-application",
+      "target": "/azure/azure-sql/database/monitoring-sql-database-azure-monitor",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Start here to learn how to monitor Azure SQL Database.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Monitor Azure SQL Database - Azure SQL Database"
     }
   ],
   "excludedFamilies": []

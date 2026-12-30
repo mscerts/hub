@@ -1468,22 +1468,6 @@
                     "by": "auto",
                     "at": "2026-11-04"
                   }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/entra/identity/users/users-revoke-access"
-                  },
-                  "title": "Revoke user access in an emergency in Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Revoking a user's access in an emergency is an operational step on user accounts.",
-                  "evidence": "How to revoke all access for a user in Microsoft Entra ID",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
                 }
               ]
             },
@@ -6831,6 +6815,20 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/entra/identity/users/users-revoke-access"
+                  },
+                  "title": "Revoke user access in an emergency in Microsoft Entra ID",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "How to revoke all access for a user in Microsoft Entra ID",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/entra/identity/devices/troubleshoot-intermittent-status-account-disabled"
                   },
                   "title": "Troubleshoot STATUS_ACCOUNT_DISABLED in Microsoft Entra",
@@ -8352,21 +8350,6 @@
                 "by": "auto",
                 "at": "2026-11-04"
               }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/id-protection/concept-workload-identity-risk"
-              },
-              "title": "Securing workload identities with Microsoft Entra ID Protection",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains workload identity risk, the concept behind the workload identities task.",
-              "evidence": "Workload identity risk in Microsoft Entra ID Protection",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
             }
           ],
           "tasks": [
@@ -8700,6 +8683,34 @@
               "key": "implement-authentication-and-access-management/manage-risk-by-using-microsoft-entra-id-protection/monitor-investigate-and-remediate-risky-workload-identities",
               "text": "Monitor, investigate, and remediate risky workload identities",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/entra/id-protection/concept-workload-identity-risk"
+                  },
+                  "title": "Securing workload identities with Microsoft Entra ID Protection",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Microsoft Entra ID Protection can detect, investigate, and remediate workload identities to protect applications and service principals in addition to user identities.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/entra/identity/conditional-access/workload-identity"
+                  },
+                  "title": "Microsoft Entra Conditional Access for workload identities",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Protecting workload identities with Conditional Access policies",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -17674,6 +17685,12 @@
     },
     {
       "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-users",
+      "path": "/entra/identity/users/users-revoke-access",
+      "reason": "It is about revoking all access of a user, so it stands under \"Disable accounts and revoke user sessions\".",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-users",
       "path": "/intune/fundamentals/assign-licenses",
       "reason": "Assigns Intune licenses so users can enrol, a licensing topic in the Intune product area, outside this task.",
       "at": "2026-11-04"
@@ -22087,6 +22104,12 @@
       "path": "/entra/id-protection/concept-risky-agents",
       "reason": "Risky agents, an advanced specialised topic.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-authentication-and-access-management/manage-risk-by-using-microsoft-entra-id-protection/@foundations",
+      "path": "/entra/id-protection/concept-workload-identity-risk",
+      "reason": "It covers one skill of the group, risky workload identities, so it stands under that skill.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "implement-authentication-and-access-management/manage-risk-by-using-microsoft-entra-id-protection/@foundations",

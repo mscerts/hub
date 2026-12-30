@@ -2205,6 +2205,61 @@
                 {
                   "target": {
                     "kind": "module",
+                    "path": "/training/modules/design-dimensional-models-fabric"
+                  },
+                  "title": "Design dimensional models for analytics in Microsoft Fabric",
+                  "class": "core",
+                  "source": "P1",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-warehouse/dimensional-modeling-overview"
+                  },
+                  "title": "Dimensional Modeling",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/design-dimensional-models-fabric",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-warehouse/dimensional-modeling-dimension-tables"
+                  },
+                  "title": "Modeling Dimension Tables in Warehouse",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about dimension tables in Microsoft Fabric Warehouse.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-warehouse/dimensional-modeling-fact-tables"
+                  },
+                  "title": "Modeling Fact Tables in Warehouse",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about fact tables in Microsoft Fabric Warehouse.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
                     "path": "/training/modules/design-semantic-models-scale"
                   },
                   "title": "Design semantic models for scale in Microsoft Fabric",
@@ -2545,18 +2600,16 @@
               "picks": [
                 {
                   "target": {
-                    "kind": "module",
-                    "path": "/training/modules/design-dimensional-models-fabric"
+                    "kind": "docs",
+                    "path": "/power-bi/guidance/star-schema"
                   },
-                  "title": "Design dimensional models for analytics in Microsoft Fabric",
-                  "class": "supporting",
-                  "relation": "prerequisite",
-                  "source": "P1",
-                  "why": "It teaches schema types, fact tables and dimension tables for the Fabric data store, the dimensional design a star schema in the semantic model is built on, but not the semantic model itself.",
-                  "evidence": "Describe dimensional schema types",
+                  "title": "Understand star schema and the importance for Power BI - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Understand star schema design and its relevance to developing Power BI semantic models optimized for performance and usability.",
                   "decision": {
-                    "by": "auto",
-                    "at": "2026-11-17"
+                    "by": "maintainer",
+                    "at": "2026-12-30"
                   }
                 },
                 {
@@ -2574,6 +2627,13 @@
                     "by": "maintainer",
                     "at": "2026-12-29"
                   }
+                }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/design-semantic-models-scale",
+                  "title": "Design semantic models for scale in Microsoft Fabric",
+                  "shownUnder": "prepare-data/transform-data/implement-a-star-schema-for-a-lakehouse-or-warehouse"
                 }
               ]
             },
@@ -2915,6 +2975,12 @@
       "path": "/training/modules/create-ontology-with-fabric-iq",
       "reason": "Building a Fabric IQ ontology is another product area than modelling a star schema in a Power BI semantic model.",
       "at": "2026-11-17"
+    },
+    {
+      "taskKey": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-a-star-schema-for-a-semantic-model",
+      "path": "/training/modules/design-dimensional-models-fabric",
+      "reason": "It teaches fact and dimension tables of a lakehouse or warehouse, so it stands under that star schema skill.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-calculation-groups-dynamic-format-strings-and-fiel",

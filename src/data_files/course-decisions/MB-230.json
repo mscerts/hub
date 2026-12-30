@@ -1023,6 +1023,61 @@
       "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
       "by": "maintainer",
       "at": "2026-12-30"
+    },
+    {
+      "task": "manage-cases-in-customer-service/define-and-configure-foundational-customer-service-component/configure-and-modify-the-case-resolution-experience",
+      "target": "/dynamics365/customer-service/administer/add-enhanced-case-management",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Customize the case resolution experience in Power apps as follows:",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Customize the case resolution experience"
+    },
+    {
+      "task": "manage-cases-in-customer-service/define-and-configure-foundational-customer-service-component/configure-and-modify-the-case-resolution-experience",
+      "target": "/dynamics365/customer-service/administer/modify-case-resolution-dialog",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Add custom fields and values to the case resolution dialog to improve case management and organization.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Customize the case resolution dialog"
+    },
+    {
+      "task": "manage-cases-in-customer-service/create-and-administer-knowledge-management/configure-ai-suggestions-and-copilot-led-knowledge-article-c",
+      "target": "/dynamics365/customer-service/administer/enable-copilot-suggest-knowledge-from-cases",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Enable the use of Copilot to suggest knowledge drafts from cases.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Enable Copilot to suggest knowledge from cases (preview)"
+    },
+    {
+      "task": "manage-cases-in-customer-service/create-and-administer-knowledge-management/configure-ai-suggestions-and-copilot-led-knowledge-article-c",
+      "target": "/dynamics365/customer-service/use/use-copilot-knowledge-from-cases",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to use Copilot to generate knowledge drafts from cases.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Use Copilot to generate knowledge drafts from cases (preview)"
+    },
+    {
+      "task": "manage-cases-in-customer-service/manage-agents-and-copilot-in-service-features/configure-draft-a-response",
+      "target": "/dynamics365/customer-service/administer/configure-copilot-features",
+      "decision": "accept",
+      "class": "core",
+      "reason": "When you turn on Copilot features, representatives can respond to questions, compose emails, draft chat responses, and summarize cases and conversations in the Copilot Service workspace app.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Manage Copilot features in Customer Service"
     }
   ],
   "excludedFamilies": []

@@ -5286,6 +5286,72 @@
       "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
       "by": "maintainer",
       "at": "2026-12-30"
+    },
+    {
+      "task": "deploy-and-manage-ad-ds/deploy-and-manage-ad-ds-domain-controllers/manage-account-security-on-an-rodc",
+      "target": "/services-hub/health/remediation-steps-ad/review-the-removal-of-default-members-from-the-denied-rodc-password-replication-group",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This group is used to ensure that passwords for certain highly-privileged users or groups are not cached on Read-Only Domain Controllers (RODCs).",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Review the removal of the default members from the Denied RODC Password Replication Group - Microsoft Engage Center"
+    },
+    {
+      "task": "manage-virtual-machines/manage-hyper-v-and-guest-vm/enable-enhanced-session-mode",
+      "target": "/windows-server/virtualization/hyper-v/enhanced-session-mode",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can also use this button to switch between Basic Session Mode and Enhanced Session Mode.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Share devices with Hyper-V Windows virtual machines"
+    },
+    {
+      "task": "implement-and-manage-an-on-premises-and-hybrid-networking-in/implement-on-premises-and-hybrid-name-resolution/integrate-domain-name-system-dns-with-ad-ds",
+      "target": "/windows-server/identity/ad-ds/plan/dns-and-ad-ds",
+      "decision": "accept",
+      "class": "core",
+      "reason": "AD DS enables easy integration of the Active Directory namespace into an existing DNS namespace.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "DNS and AD DS"
+    },
+    {
+      "task": "implement-and-manage-an-on-premises-and-hybrid-networking-in/implement-on-premises-and-hybrid-name-resolution/integrate-domain-name-system-dns-with-ad-ds",
+      "target": "/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This involves creating a DNS server and DNS client configuration.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Integrating AD DS into an Existing DNS Infrastructure"
+    },
+    {
+      "task": "manage-storage-and-file-services/configure-and-manage-azure-files/migrate-from-file-shares-to-azure-files",
+      "target": "/azure/storage/files/migrate-files-storage-mover",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to migrate on-premises SMB or NFS file shares to Azure file shares with full fidelity using Azure Storage Mover, a fully managed migration service.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Migrate to Azure Files using Azure Storage Mover"
+    },
+    {
+      "task": "manage-storage-and-file-services/configure-and-manage-azure-files/migrate-from-file-shares-to-azure-files",
+      "target": "/azure/storage/files/storage-files-migration-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to migrate to SMB Azure file shares and choose from a table of migration guides using Azure Storage Mover, Robocopy, Azure File Sync, and other tools.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Migration Overview for SMB Azure File Shares"
     }
   ],
   "excludedFamilies": [],

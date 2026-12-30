@@ -400,6 +400,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/database/features-comparison"
+                  },
+                  "title": "Compare SQL Database Engine Features - Azure SQL Database & Azure SQL Managed Instance",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article compares the database engine features of Azure SQL Database and Azure SQL Managed Instance",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/design-data-storage-solution-for-relational-data"
                   },
@@ -781,6 +795,20 @@
               "key": "plan-and-implement-data-platform-resources/plan-and-deploy-azure-sql-solutions/deploy-hybrid-sql-server-solutions",
               "text": "Deploy hybrid SQL Server solutions",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/architecture/hybrid/azure-arc-sql-server"
+                  },
+                  "title": "Administer SQL Server with Azure Arc - Azure Architecture Center",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use Azure Arc for management, maintenance, and monitoring of SQL Server instances in on-premises and multicloud environments.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -1776,6 +1804,48 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/data-migration/sql-server/database/overview"
+                  },
+                  "title": "SQL Server to Azure SQL Database: Migration Overview",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/migrate-sql-workloads-azure-sql-databases",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/dms/resource-scenario-status"
+                  },
+                  "title": "Supported Database Migration Scenarios - Azure Database Migration Service",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "In Database Migration Service, you can migrate your databases offline or while they're online.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/data-migration/sql-server/managed-instance/overview"
+                  },
+                  "title": "SQL Server to Azure SQL Managed Instance: Migration Overview",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This feature enables online migration to SQL Managed Instance by using Always On availability technology to replicate changes nearly real time.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/design-migrations"
                   },
@@ -2147,22 +2217,6 @@
                   "source": "P4",
                   "why": "Migrating databases at scale with PowerShell or CLI is one way a professional carries out such a migration.",
                   "evidence": "Migrate Databases at Scale Using Azure PowerShell / CLI",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/dms/resource-scenario-status"
-                  },
-                  "title": "Supported Database Migration Scenarios - Azure Database Migration Service",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "The list of supported migration scenarios helps a professional check whether a move between services is available.",
-                  "evidence": "Supported Database Migration Scenarios - Azure Database Migration Service",
                   "decision": {
                     "by": "maintainer",
                     "at": "2026-11-04"
@@ -17830,6 +17884,12 @@
       "path": "/azure/dms/resource-custom-roles-mysql-database-migration-service",
       "reason": "Custom roles for MySQL migrations, a different product area from Azure SQL.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "plan-and-implement-data-platform-resources/plan-and-implement-a-migration-strategy/implement-a-migration-between-azure-sql-services",
+      "path": "/azure/dms/resource-scenario-status",
+      "reason": "It compares offline with online migration, so it stands under \"Evaluate offline or online migration strategies\".",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "plan-and-implement-data-platform-resources/plan-and-implement-a-migration-strategy/implement-a-migration-between-azure-sql-services",

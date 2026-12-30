@@ -76,6 +76,15 @@ test("the text of a page has its words, without markup, addresses and tags", () 
   );
 });
 
+test("the units of a module are read by their names, without the minutes that Learn leaves open", () => {
+  assert.equal(
+    pageText(
+      "- [Introduction](1-introduction)min\r\n- [Write correlated subqueries](2-write)min\n\nIn 5 [steps](/x)minimum",
+    ),
+    "- Introduction - Write correlated subqueries In 5 stepsminimum",
+  );
+});
+
 test("a page of Learn is read as Markdown, a module at its address with a slash", async () => {
   const { asked, fetchImpl } = site({
     [learn("/fabric/data-factory/pipeline-runs")]: LEARN,

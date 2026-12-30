@@ -36,6 +36,10 @@
         "5964bd30e9acbe3d3ddfa965072c001f2cdab991"
       ],
       [
+        "/training/modules/design-business-processes-agentic-workflows",
+        "84dc1e928da57afb08ae9a8facfec1a9fdce1954"
+      ],
+      [
         "/training/modules/foundations-agentic-ai",
         "d6a4582af6d76fadb08aba1443a4e940cd9d4b33"
       ],
@@ -443,6 +447,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/prompting-and-context/custom-instructions"
+                  },
+                  "title": "Custom instructions for GitHub Copilot - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Customize GitHub Copilot responses to your preferences, project conventions, and organization requirements.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/reference/customization-cheat-sheet"
+                  },
+                  "title": "Copilot customization cheat sheet - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Compare the different customization options for GitHub Copilot.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "docs",
                     "path": "/azure/devops/repos/git/configure-copilot-code-review-instructions"
                   },
@@ -633,6 +665,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "github",
+                    "path": "/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users"
+                  },
+                  "title": "Assigning issues and pull requests to other GitHub users - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Assignees clarify who is working on specific issues and pull requests.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/pull-requests/how-tos/create-pull-requests/requesting-a-pull-request-review"
+                  },
+                  "title": "Requesting a pull request review - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Request reviews for your pull requests from individuals or teams to ensure thorough feedback and collaboration.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/code-reviews-pull-requests-github-copilot"
                   },
@@ -693,6 +753,34 @@
               "key": "use-github-platform-features/track-and-capture-work/create-and-update-wikis",
               "text": "Create and update wikis",
               "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/communities/documenting-your-project-with-wikis/about-wikis"
+                  },
+                  "title": "About wikis - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can host documentation for your repository in a wiki, so that others can use and contribute to your project.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages"
+                  },
+                  "title": "Adding or editing wiki pages - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can add and edit wiki pages directly on GitHub or locally using the command line.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -1146,6 +1234,20 @@
                 {
                   "target": {
                     "kind": "module",
+                    "path": "/training/modules/design-business-processes-agentic-workflows"
+                  },
+                  "title": "Design business processes for agentic workflows",
+                  "class": "core",
+                  "source": "P3",
+                  "evidence": "Map the inputs, steps, decisions, exceptions, and outputs of a process.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
                     "path": "/training/modules/design-agent-architecture-integration"
                   },
                   "title": "Designing Agent Architecture and SDLC Integration",
@@ -1185,6 +1287,20 @@
               "key": "design-and-implement-agentic-workflows-and-automations/design-agentic-workflows-and-automations/align-agentic-workflows-with-common-design-patterns",
               "text": "Align agentic workflows with common design patterns",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+                  },
+                  "title": "AI Agent Orchestration Patterns - Azure Architecture Center",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about fundamental orchestration patterns for AI agent architectures, including sequential, concurrent, group chat, handoff, and magentic patterns.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",
@@ -1375,6 +1491,20 @@
               "key": "design-and-implement-agentic-workflows-and-automations/integrate-skills-and-mcp-servers/install-external-skills",
               "text": "Install external skills",
               "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills"
+                  },
+                  "title": "Adding agent skills for GitHub Copilot CLI - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Adding a skill that someone else has created",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",

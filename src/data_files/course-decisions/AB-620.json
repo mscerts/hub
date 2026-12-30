@@ -308,11 +308,11 @@
       "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/implement-error-handling-in-workflows",
       "target": "/training/modules/error-handling",
       "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
+      "class": "core",
+      "reason": "Learn how to configure run after options in Microsoft Power Automate to effectively handle errors and gain insight into flow action settings.",
       "by": "maintainer",
-      "at": "2026-11-09"
+      "at": "2026-12-30",
+      "pinned": true
     },
     {
       "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/implement-error-handling-in-workflows",
@@ -1109,6 +1109,71 @@
       "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
       "by": "maintainer",
       "at": "2026-12-30"
+    },
+    {
+      "task": "plan-and-configure-agent-solutions/plan-an-agent-solution/design-agents-for-internal-or-external-audiences",
+      "target": "/microsoft-copilot-studio/agents-experience/publication-channels-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Messaging channels can help you meet users in external chat platforms.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Available channels for agents (Microsoft Copilot) - Microsoft Copilot Studio"
+    },
+    {
+      "task": "plan-and-configure-agent-solutions/plan-an-agent-solution/design-agents-for-internal-or-external-audiences",
+      "target": "/microsoft-copilot-studio/guidance/agent-design-canvas-framework",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Clearly describe why the agent should exist, what it should accomplish, and who the target audience is.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Use the agent design framework - Microsoft Copilot Studio"
+    },
+    {
+      "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/add-input-and-output-parameters",
+      "target": "/microsoft-copilot-studio/advanced-flow-create",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Add input parameters to the trigger as needed for your scenario.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Create an agent flow as a tool - Microsoft Copilot Studio"
+    },
+    {
+      "task": "plan-and-configure-agent-solutions/create-and-configure-workflows/implement-error-handling-in-workflows",
+      "target": "/power-automate/guidance/coding-guidelines/error-handling",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn strategies for handling errors in your Power Automate flows, including configuring \"Run after\" settings and using retry policies.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Employ robust error handling - Power Automate"
+    },
+    {
+      "task": "plan-and-configure-agent-solutions/create-and-manage-skills/reference-tools-and-connected-agents-from-within-skill-instr",
+      "target": "/microsoft-copilot-studio/agents-experience/skills-create",
+      "decision": "accept",
+      "class": "core",
+      "reason": "References to tools that the agent should use, if applicable.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Create a skill for an agent (Microsoft Copilot) - Microsoft Copilot Studio"
+    },
+    {
+      "task": "plan-and-configure-agent-solutions/create-and-manage-skills/create-a-new-skill",
+      "target": "/microsoft-copilot-studio/agents-experience/skills-create",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Create a skill for an agent (Microsoft Copilot) - Microsoft Copilot Studio"
     }
   ],
   "excludedFamilies": [],

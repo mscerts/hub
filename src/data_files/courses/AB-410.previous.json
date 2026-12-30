@@ -805,6 +805,20 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/power-platform/guidance/adoption/environment-strategy"
+                  },
+                  "title": "Develop a tenant environment strategy to adopt Power Platform at scale - Power Platform",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "The following table describes the types of environments you can create, their characteristics, and their intended uses.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/power-platform/admin/edit-properties-environment"
                   },
                   "title": "Edit properties of an environment",
@@ -1032,6 +1046,20 @@
               "key": "create-a-foundation-for-intelligent-applications/build-data-models/configure-prompt-columns",
               "text": "Configure prompt columns",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/maker/data-platform/prompt-column"
+                  },
+                  "title": "Prompt columns in Microsoft Dataverse - Power Apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Understand how to create, manage, and use prompt columns with Power Apps and Dataverse.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -2060,6 +2088,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/maker/canvas-apps/add-custom-copilot"
+                  },
+                  "title": "Add a custom Copilot to a canvas app - Power Apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Add a custom Copilot created in Microsoft Copilot Studio and enable it for your canvas app.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/maker/canvas-apps/agent-builder"
+                  },
+                  "title": "Automate your business processes with agent builder in a canvas app - Power Apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "How to create an agent to help automate business processes in a canvas app using agent builder.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/introduction-develop-ai-agents"
                   },
@@ -2162,6 +2218,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/connectors/overview"
+                  },
+                  "title": "Connectors overview",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Get an overview of Power Platform connectors, including the Microsoft products you can use them in.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/maker/canvas-apps/connections-list"
+                  },
+                  "title": "Overview of connectors for canvas apps - Power Apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Overview of all the available connections that you can use to build canvas apps.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/govern-data-policies"
                   },
@@ -2200,6 +2284,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/power-automate/get-started-approvals"
+                  },
+                  "title": "Get started with Power Automate approvals - Power Automate",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the permissions and general details about Power Automate approvals.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-automate/modern-approvals"
+                  },
+                  "title": "Create and test an approval workflow with Power Automate - Power Automate",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to automate approval workflows that integrate with SharePoint, Dynamics CRM, Salesforce, OneDrive for work or school, Zendesk, or WordPress.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/integrate-power-apps-online-workshop"
                   },
@@ -2220,6 +2332,34 @@
               "key": "build-business-application-logic-and-automation/create-cloud-flows/configure-cloud-flow-actions",
               "text": "Configure cloud flow actions",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-automate/multi-step-logic-flow"
+                  },
+                  "title": "Move, delete, and add options to actions in a cloud flow - Power Automate",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Expand a cloud flow to include an advanced option, such as how to add collaboration comments to actions and triggers, set email to high priority, and add another action for the same event.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-automate/scopes"
+                  },
+                  "title": "Use scopes to organize actions in cloud flows - Power Automate",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use scope control actions to group related actions together in Power Automate cloud flows for better organization and error handling.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -2578,6 +2718,34 @@
               "key": "build-business-application-logic-and-automation/implement-business-and-process-logic/evaluate-use-cases-for-business-logic",
               "text": "Evaluate use cases for business logic",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/maker/canvas-apps/app-business-logic"
+                  },
+                  "title": "Build business logic - Power Apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "In this article, you find an overview of the key methods and offer guidance to help determine the most suitable approach building business logic for Power Apps.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/maker/data-platform/processes"
+                  },
+                  "title": "Apply business logic in Microsoft Dataverse - Power Apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the different types of business logic you can use in your app",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",

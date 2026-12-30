@@ -1094,21 +1094,6 @@
                 "by": "maintainer",
                 "at": "2026-11-04"
               }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/manage-right-size-rbac-role-assignments"
-              },
-              "title": "Manage and right-size RBAC role assignments for least privilege",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Right-sizing Azure RBAC role assignments is a neighbouring step of controlling access to resources.",
-              "evidence": "Assign and manage Azure built-in roles",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
             }
           ],
           "tasks": [
@@ -6136,6 +6121,19 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "module",
+                    "path": "/training/modules/manage-right-size-rbac-role-assignments"
+                  },
+                  "title": "Manage and right-size RBAC role assignments for least privilege",
+                  "class": "core",
+                  "source": "P1",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "docs",
                     "path": "/azure/role-based-access-control/overview"
                   },
@@ -7571,6 +7569,48 @@
               "key": "secure-storage-databases-and-networking/implement-security-for-databases/implement-platform-level-security-configurations-in-azure-sq",
               "text": "Implement platform-level security configurations in Azure SQL",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/database/authentication-azure-ad-only-authentication"
+                  },
+                  "title": "Microsoft Entra-Only Authentication - Azure SQL Database & Azure SQL Managed Instance",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article provides information on the Microsoft Entra-only authentication feature with Azure SQL.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/database/connectivity-settings"
+                  },
+                  "title": "Connectivity Settings - Azure SQL Database and SQL database in Fabric",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article introduces settings that control connectivity to the server for Azure SQL Database and SQL database in Microsoft Fabric.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/database/firewall-configure"
+                  },
+                  "title": "IP Firewall Rules - Azure SQL Database",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Configure server-level IP firewall rules for a database in Azure SQL Database firewall.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -25255,6 +25295,12 @@
       "path": "/training/modules/m365-introduction-defender-endpoint",
       "reason": "Defender for Endpoint is an endpoint security product, not access to resources.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/@foundations",
+      "path": "/training/modules/manage-right-size-rbac-role-assignments",
+      "reason": "It covers one skill of the group, overprivileged role assignments, so it stands under that skill.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/@foundations",

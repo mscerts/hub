@@ -3452,6 +3452,55 @@
       "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
       "by": "maintainer",
       "at": "2026-12-30"
+    },
+    {
+      "task": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-users",
+      "target": "/entra/identity/users/users-revoke-access",
+      "decision": "reject",
+      "reason": "It is about revoking all access of a user, so it stands under \"Disable accounts and revoke user sessions\".",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-authentication-and-access-management/manage-risk-by-using-microsoft-entra-id-protection/@foundations",
+      "target": "/entra/id-protection/concept-workload-identity-risk",
+      "decision": "reject",
+      "reason": "It covers one skill of the group, risky workload identities, so it stands under that skill.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/disable-accounts-and-revoke-user-sessions",
+      "target": "/entra/identity/users/users-revoke-access",
+      "decision": "accept",
+      "class": "core",
+      "reason": "How to revoke all access for a user in Microsoft Entra ID",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Revoke user access in an emergency in Microsoft Entra ID"
+    },
+    {
+      "task": "implement-authentication-and-access-management/manage-risk-by-using-microsoft-entra-id-protection/monitor-investigate-and-remediate-risky-workload-identities",
+      "target": "/entra/id-protection/concept-workload-identity-risk",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Microsoft Entra ID Protection can detect, investigate, and remediate workload identities to protect applications and service principals in addition to user identities.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Securing workload identities with Microsoft Entra ID Protection"
+    },
+    {
+      "task": "implement-authentication-and-access-management/manage-risk-by-using-microsoft-entra-id-protection/monitor-investigate-and-remediate-risky-workload-identities",
+      "target": "/entra/identity/conditional-access/workload-identity",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Protecting workload identities with Conditional Access policies",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Microsoft Entra Conditional Access for workload identities"
     }
   ],
   "excludedFamilies": []

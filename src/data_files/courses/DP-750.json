@@ -997,6 +997,62 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/databricks/data-governance/unity-catalog/managed-versus-external"
+                  },
+                  "title": "Managed versus external assets in Unity Catalog - Azure Databricks",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about managed and external tables and volumes in Unity Catalog, including the key differences and when to use each.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-alter-table"
+                  },
+                  "title": "ALTER TABLE - Azure Databricks - Databricks SQL",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Change the schema, properties, or partitions of a table, or convert external and foreign tables to managed tables, with ALTER TABLE.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/databricks/tables/external"
+                  },
+                  "title": "Work with external tables - Azure Databricks",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can create external tables using SQL commands or DataFrame write operations.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/databricks/tables/managed"
+                  },
+                  "title": "Unity Catalog managed tables for Delta Lake and Apache Iceberg - Azure Databricks",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You need certain privileges to create, update, delete, or query managed tables.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/design-implement-data-modeling-unity-catalog"
                   },
@@ -2344,6 +2400,34 @@
               "key": "prepare-and-process-data/cleanse-transform-and-load-data-into-unity-catalog/choose-appropriate-column-data-types",
               "text": "Choose appropriate column data types",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/databricks/sql/language-manual/sql-ref-datatype-rules"
+                  },
+                  "title": "SQL data type rules - Azure Databricks - Databricks SQL",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "The rules Azure Databricks uses to resolve conflicts among data types, including precedence and implicit casting, in Databricks SQL and Databricks Runtime.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/databricks/sql/language-manual/sql-ref-datatypes"
+                  },
+                  "title": "Data types - Azure Databricks - Databricks SQL",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "The SQL data types supported by Databricks SQL and Databricks Runtime, with their value ranges, literals, and usage.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",

@@ -1836,6 +1836,93 @@
       "at": "2026-12-30",
       "pinned": true,
       "title": "Workspace administration settings in Microsoft Fabric"
+    },
+    {
+      "task": "implement-and-manage-an-analytics-solution/configure-microsoft-fabric-workspace-settings/configure-domain-workspace-settings",
+      "target": "/fabric/governance/domains",
+      "decision": "accept",
+      "class": "core",
+      "reason": "In addition, some tenant-level settings for managing and governing data can be delegated to the domain level, thus allowing domain-specific configuration of those settings.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Domains - Microsoft Fabric"
+    },
+    {
+      "task": "monitor-and-optimize-an-analytics-solution/monitor-fabric-items/monitor-semantic-model-refresh",
+      "target": "/power-bi/connect-data/refresh-data",
+      "decision": "accept",
+      "class": "core",
+      "reason": "In addition to failure notifications, it's a good idea to check your semantic models periodically for refresh errors.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Data refresh in Power BI - Power BI"
+    },
+    {
+      "task": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-pipeline-errors",
+      "target": "/fabric/data-factory/monitoring-hub-pipeline-runs",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can rerun the entire pipeline, start from the failed activity, or start from a selected activity.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Monitor Pipeline Runs in the Legacy Monitoring Hub - Microsoft Fabric"
+    },
+    {
+      "task": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-pipeline-errors",
+      "target": "/fabric/data-factory/pipeline-troubleshoot-guide",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This article explores common troubleshooting methods for external control activities for Data Factory in Microsoft Fabric.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "General troubleshooting"
+    },
+    {
+      "task": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-t-sql-errors",
+      "target": "/fabric/data-warehouse/troubleshoot-fabric-data-warehouse",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This article provides guidance in troubleshooting common issues in Warehouse in Microsoft Fabric.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Troubleshoot the Warehouse"
+    },
+    {
+      "task": "monitor-and-optimize-an-analytics-solution/identify-and-resolve-errors/identify-and-resolve-t-sql-errors",
+      "target": "/fabric/data-warehouse/troubleshoot-ingestion-errors",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This article describes how to troubleshoot ingestion failures in T-SQL ingestion patterns.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Troubleshoot Transact-SQL Ingestion Errors Using Error Files"
+    },
+    {
+      "task": "monitor-and-optimize-an-analytics-solution/optimize-performance/optimize-a-data-warehouse",
+      "target": "/fabric/data-warehouse/guidelines-warehouse-performance",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Get performance guidelines for Microsoft Fabric Data Warehouse to optimize queries, ingestion, table design, statistics, caching, and more.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Performance Guidelines"
+    },
+    {
+      "task": "monitor-and-optimize-an-analytics-solution/optimize-performance/optimize-query-performance",
+      "target": "/fabric/data-warehouse/guidelines-warehouse-performance",
+      "decision": "accept",
+      "class": "core",
+      "reason": "to optimize queries, ingestion, table design",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Performance Guidelines"
     }
   ],
   "excludedFamilies": []

@@ -1590,6 +1590,60 @@
       "at": "2026-12-30",
       "pinned": true,
       "title": "Overview of Windows Autopilot"
+    },
+    {
+      "task": "manage-and-maintain-devices/deploy-and-upgrade-windows-clients-by-using-cloud-based-tool/create-an-enrollment-status-page-esp",
+      "target": "/intune/device-enrollment/windows/setup-status-page",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Set up a greeting page for users signing in and enrolling Windows devices",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Set up the Enrollment Status Page in the admin center copy - Microsoft Intune"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/enroll-devices-to-microsoft-intune/configure-enrollment-settings-in-microsoft-intune",
+      "target": "/intune/device-enrollment/windows/setup-status-page",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Set up the Enrollment Status Page in the admin center",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Set up the Enrollment Status Page in the admin center copy"
+    },
+    {
+      "task": "manage-and-maintain-devices/perform-remote-actions-on-devices/update-microsoft-defender-antivirus-security-intelligence",
+      "target": "/defender-endpoint/manage-protection-updates-microsoft-defender-antivirus",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Manage the fallback order for how Microsoft Defender Antivirus receives protection updates.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Manage how and where Microsoft Defender Antivirus receives updates"
+    },
+    {
+      "task": "manage-and-maintain-devices/perform-remote-actions-on-devices/update-microsoft-defender-antivirus-security-intelligence",
+      "target": "/defender-endpoint/microsoft-defender-antivirus-updates",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about security intelligence updates, platform updates, and engine updates for Microsoft Defender Antivirus, including rollback and support options.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Microsoft Defender Antivirus security intelligence and product updates and support"
+    },
+    {
+      "task": "optimize-endpoint-operations-by-using-automation-monitoring/automate-management-tasks/analyze-device-performance-by-using-security-copilot-agents",
+      "target": "/intune/copilot/agents",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Discover how Microsoft Security Copilot enhances Microsoft Intune through AI-powered security agents.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Security Copilot Agents in Intune - Microsoft Intune"
     }
   ],
   "excludedFamilies": []

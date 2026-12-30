@@ -2114,11 +2114,10 @@
       "task": "design-and-implement-processes-and-communications/configure-collaboration-and-communication/configure-integration-by-using-webhooks-mcp-servers-and-skil",
       "target": "/training/modules/agent-tooling-mcp-execution-environments",
       "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "Explains how agents reach tools through MCP servers, registries and allow lists, the MCP side of the integrations this task configures.",
+      "class": "core",
+      "reason": "Explain the role of MCP servers in extending agent capabilities",
       "by": "maintainer",
-      "at": "2026-11-14",
+      "at": "2026-12-30",
       "pinned": true
     },
     {
@@ -3622,6 +3621,158 @@
       "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
       "by": "maintainer",
       "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-processes-and-communications/configure-collaboration-and-communication/configure-integration-by-using-webhooks-mcp-servers-and-skil",
+      "target": "/azure/devops/service-hooks/services/webhooks",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Set up a webhook subscription that sends JSON representations of Azure DevOps events to any service that has a public endpoint.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Webhooks with Azure DevOps - Azure DevOps"
+    },
+    {
+      "task": "design-and-implement-a-source-control-strategy/configure-and-manage-repositories-for-azure-devops-and-githu/implement-traceability-in-repositories-including-code-qualit",
+      "target": "/azure/devops/boards/backlogs/connect-work-items-to-git-dev-ops",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Also, automatically link work items with source control branches, builds, and commits.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Drive Git development from work items - Azure Boards"
+    },
+    {
+      "task": "design-and-implement-a-source-control-strategy/configure-and-manage-repositories-for-azure-devops-and-githu/implement-traceability-in-repositories-including-code-qualit",
+      "target": "/azure/devops/boards/github/link-to-from-github",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to links work items to GitHub commits, pull requests, branches, and issues, and automatically transition work item states in Azure Boards.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Link GitHub commits, PRs, branches, and issues to work items - Azure Boards"
+    },
+    {
+      "task": "design-and-implement-a-source-control-strategy/configure-and-manage-repositories-for-azure-devops-and-githu/implement-traceability-in-repositories-including-code-qualit",
+      "target": "/azure/devops/pipelines/test/review-code-coverage-results",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to set up, configure, and troubleshoot code coverage in Azure Pipelines, including diff coverage for pull requests.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Review and configure code coverage results in Azure Pipelines - Azure Pipelines"
+    },
+    {
+      "task": "design-and-implement-build-and-release-pipelines/design-and-implement-a-testing-strategy-for-azure-devops-pip/implement-quality-and-release-gates-by-using-github-copilot",
+      "target": "/azure/devops/pipelines/release/deploy-using-approvals",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use deployment approvals, gates, and manual intervention to control your deployment",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Control deployments with gates and approvals - Azure Pipelines"
+    },
+    {
+      "task": "design-and-implement-build-and-release-pipelines/design-and-implement-a-testing-strategy-for-azure-devops-pip/design-quality-and-release-gates",
+      "target": "/azure/devops/pipelines/release/deploy-using-approvals",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use deployment approvals, gates, and manual intervention to control your deployment",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Control deployments with gates and approvals - Azure Pipelines"
+    },
+    {
+      "task": "design-and-implement-build-and-release-pipelines/design-and-implement-a-testing-strategy-for-azure-devops-pip/implement-quality-and-release-gates-by-using-github-copilot",
+      "target": "/azure/devops/repos/git/copilot-code-reviews",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to enable, configure, and use GitHub Copilot to review pull requests automatically in Azure Repos.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Get started with Copilot code review for pull requests - Azure Repos"
+    },
+    {
+      "task": "design-and-implement-build-and-release-pipelines/design-and-implement-azure-devops-pipelines-and-github-actio/design-and-implement-checks-and-approvals-by-using-yaml-base",
+      "target": "/azure/devops/pipelines/process/approvals",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Another way to control if and when a stage should run is through approvals and checks.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Pipeline deployment approvals - Azure Pipelines"
+    },
+    {
+      "task": "design-and-implement-build-and-release-pipelines/design-and-implement-deployments/implement-deployment-by-using-containers-binaries-scripts-an",
+      "target": "/azure/app-service/deploy-container-github-action",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to use GitHub Actions to deploy your custom Linux container to App Service from a CI/CD pipeline.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Custom Container CI/CD from GitHub Actions"
+    },
+    {
+      "task": "design-and-implement-build-and-release-pipelines/design-and-implement-deployments/implement-deployment-by-using-containers-binaries-scripts-an",
+      "target": "/azure/devops/pipelines/process/deployment-jobs",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Deploy to resources within an environment",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Deployment jobs - Azure Pipelines"
+    },
+    {
+      "task": "design-and-implement-build-and-release-pipelines/design-and-implement-deployments/implement-deployment-by-using-containers-binaries-scripts-an",
+      "target": "/azure/devops/pipelines/targets/azure-sqldb",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to deploy an Azure SQL database with Azure Pipelines.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Deploy to Azure SQL Database - Azure Pipelines"
+    },
+    {
+      "task": "design-and-implement-a-security-and-compliance-plan/design-and-implement-authentication-and-authorization-method/configure-projects-in-azure-devops-ado-and-github-including",
+      "target": "/azure/devops/organizations/projects/create-project",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to create a project in Azure DevOps to plan, track, and collaborate on software development.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Create a project - Azure DevOps"
+    },
+    {
+      "task": "design-and-implement-a-security-and-compliance-plan/design-and-implement-authentication-and-authorization-method/configure-projects-in-azure-devops-ado-and-github-including",
+      "target": "/azure/devops/organizations/settings/add-teams",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to create or add a team to a project in Azure DevOps to scale your development processes, collaborate effectively, and manage project resources.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Add a Team to Your Azure DevOps Project - Azure DevOps"
+    },
+    {
+      "task": "implement-an-instrumentation-strategy/configure-monitoring-for-azure-devops-and-github-platforms/configure-azure-monitor-and-log-analytics-to-integrate-with",
+      "target": "/azure/devops/organizations/audit/auditing-streaming",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Send auditing logs to Azure Monitor Logs.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Create audit streaming for Azure DevOps - Azure DevOps"
     }
   ],
   "excludedFamilies": []

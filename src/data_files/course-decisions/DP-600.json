@@ -984,6 +984,88 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "What Is Real-Time Intelligence in Microsoft Fabric?"
+    },
+    {
+      "task": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-a-star-schema-for-a-semantic-model",
+      "target": "/training/modules/design-dimensional-models-fabric",
+      "decision": "reject",
+      "reason": "It teaches fact and dimension tables of a lakehouse or warehouse, so it stands under that star schema skill.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "prepare-data/transform-data/implement-a-star-schema-for-a-lakehouse-or-warehouse",
+      "target": "/fabric/data-warehouse/dimensional-modeling-dimension-tables",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about dimension tables in Microsoft Fabric Warehouse.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Modeling Dimension Tables in Warehouse"
+    },
+    {
+      "task": "prepare-data/transform-data/implement-a-star-schema-for-a-lakehouse-or-warehouse",
+      "target": "/fabric/data-warehouse/dimensional-modeling-fact-tables",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about fact tables in Microsoft Fabric Warehouse.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Modeling Fact Tables in Warehouse"
+    },
+    {
+      "task": "prepare-data/transform-data/implement-a-star-schema-for-a-lakehouse-or-warehouse",
+      "target": "/fabric/data-warehouse/dimensional-modeling-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about dimensional modeling in Microsoft Fabric Data Warehouse.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Dimensional Modeling"
+    },
+    {
+      "task": "prepare-data/transform-data/implement-a-star-schema-for-a-lakehouse-or-warehouse",
+      "target": "/training/modules/design-dimensional-models-fabric",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn dimensional schema types, fact and dimension table design, and slowly changing dimension patterns for analytics workloads in Microsoft Fabric.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
+    },
+    {
+      "task": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-a-star-schema-for-a-semantic-model",
+      "target": "/power-bi/guidance/star-schema",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Understand star schema design and its relevance to developing Power BI semantic models optimized for performance and usability.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Understand star schema and the importance for Power BI - Power BI"
+    },
+    {
+      "task": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-a-star-schema-for-a-semantic-model",
+      "target": "/training/modules/design-semantic-models-scale",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Design star schema relationships for clarity and performance in a semantic model.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "prepare-data/transform-data/implement-a-star-schema-for-a-lakehouse-or-warehouse",
+      "target": "/training/modules/design-semantic-models-scale",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "It teaches star schema design for the semantic model, not for the lakehouse or warehouse, but the model is built on those tables, so the engineer designs both sides of the same star schema.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
     }
   ],
   "excludedFamilies": [],
