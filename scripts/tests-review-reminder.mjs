@@ -127,7 +127,12 @@ const MONITORS = [
     "Link Checker",
     "link-checker.yml",
     /^Link Checker: dead external links$/,
-    ["link-failures", "levelup-availability", "youtube-availability"],
+    [
+      "link-failures",
+      "levelup-availability",
+      "skills-navigator-availability",
+      "youtube-availability",
+    ],
   ],
   [
     "Skills Hub Watch",

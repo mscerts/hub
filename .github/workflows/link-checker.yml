@@ -179,6 +179,16 @@ jobs:
         timeout-minutes: 5
         run: node scripts/levelup-availability.mjs
 
+      # AI Skills Navigator (practice assessments, free labs) answers 200 to every address, also for a
+      # page that is gone. This step asks the public catalog the site reads its pages from and adds the
+      # pages that are gone to the report as dead links (same rules as the two steps above: it ends by
+      # itself and never fails).
+      - name: Check that AI Skills Navigator pages still exist
+        id: skills-navigator
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 5
+        run: node scripts/skills-navigator-availability.mjs
+
       # The issue is created (or edited, commented on, closed) inside this step and the
       # tracker commit below only runs when it succeeded: its condition has no status-check
       # function. A failed issue step therefore leaves the tracker uncommitted and the next

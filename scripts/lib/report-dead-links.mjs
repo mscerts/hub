@@ -1,5 +1,5 @@
 // Shared by the availability checks that run between lychee and `scripts/link-failures.mjs`
-// (`youtube-availability.mjs`, `levelup-availability.mjs`): read the links of lychee's report that
+// (`youtube-`, `levelup-` and `skills-navigator-availability.mjs`): read the links of lychee's report that
 // answered fine, and add the ones a platform-specific check found gone to the report as dead links.
 // The Link Checker then judges them like any other dead link: reported after two runs on different
 // days, in the same issue and tracker, with the file and line. The links the check got no clear answer
