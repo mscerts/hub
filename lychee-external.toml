@@ -63,8 +63,9 @@ exclude = [
 ]
 
 # Be polite and tolerate slow hosts. 403, 429 and 5xx answers and timeouts are NOT failures:
-# scripts/link-failures.mjs reports them as warnings that never advance a link's streak, and a
-# dead link needs two runs in a row anyway, so a retry buys nothing: max_retries is 0 (and there
+# scripts/link-failures.mjs reports them as warnings that never advance a link's streak (after
+# ten days without a clear answer a person is asked to open the link), and a dead link needs
+# two runs in a row anyway, so a retry buys nothing: max_retries is 0 (and there
 # is no retry_wait_time, which is only the wait before a retry: add it back with any retries).
 # lychee writes its JSON report only when it has finished, and the workflow stops the step after
 # 25 minutes: no report means "external check failed". So a link on a host that never answers

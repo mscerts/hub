@@ -116,6 +116,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { appendStepSummary, warnLoud, writeOutput } from "./lib/actions.mjs";
 import { EXAM_AREAS } from "./lib/areas.mjs";
 import { courseCode, describeSuggestion } from "./lib/course-placement.mjs";
+import { PLAYLIST_PAGE, readPlaylistPage } from "./lib/playlist-page.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 
 export { retryDelayMs };
@@ -134,9 +135,6 @@ const DEFAULT_LEARN_PAGE =
 const DEFAULT_CATALOG = "https://learn.microsoft.com/api/catalog/?type=courses";
 const DEFAULT_AKAMS = "https://aka.ms";
 const DEFAULT_OEMBED = "https://www.youtube.com/oembed";
-const DEFAULT_PLAYLIST_PAGE = "https://www.youtube.com/playlist";
-// How YouTube's playlist page says that a playlist does not exist.
-const MISSING_PLAYLIST_TEXT = "The playlist does not exist.";
 // YouTube is asked about every playlist once in this many days: each run takes its share.
 const CHECK_DAYS = 7;
 // A page of the exam docs as the issue names it, whatever DOCS_DIR is.
@@ -200,7 +198,7 @@ export function loadConfig(env = process.env) {
     catalogUrl: env.CATALOG_URL || DEFAULT_CATALOG,
     akamsOrigin: (env.AKAMS_ORIGIN || DEFAULT_AKAMS).replace(/\/+$/, ""),
     oembedUrl: env.OEMBED_URL || DEFAULT_OEMBED,
-    playlistPageUrl: env.PLAYLIST_PAGE_URL || DEFAULT_PLAYLIST_PAGE,
+    playlistPageUrl: env.PLAYLIST_PAGE_URL || PLAYLIST_PAGE,
     baselineFile: resolveFromRoot(
       env.BASELINE_FILE ?? "src/data_files/course-videos.json",
     ),
@@ -811,30 +809,13 @@ export async function fetchTitle(cfg, address) {
 export async function checkPlaylist(cfg, playlist) {
   const info = await fetchPlaylistTitle(cfg, playlist);
   if (info.state !== "unreadable") return info;
-  const target = new URL(cfg.playlistPageUrl);
-  target.searchParams.set("list", playlist);
-  target.searchParams.set("hl", "en");
-  try {
-    stats.requests++;
-    const response = await fetch(target, {
-      headers: {
-        "User-Agent": USER_AGENT,
-        "Accept-Language": "en-US,en;q=0.8",
-        // YouTube's own "reject all" choice, so a European runner gets the page, not the consent screen
-        Cookie: "SOCS=CAI",
-      },
-      redirect: "follow",
-      signal: AbortSignal.timeout(cfg.timeoutMs),
-    });
-    if (!response.ok) {
-      await response.body?.cancel().catch(() => {});
-      return info;
-    }
-    const html = await response.text();
-    return html.includes(MISSING_PLAYLIST_TEXT) ? { state: "missing" } : info;
-  } catch {
-    return info;
-  }
+  stats.requests++;
+  const says = await readPlaylistPage(playlist, {
+    pageUrl: cfg.playlistPageUrl,
+    userAgent: USER_AGENT,
+    timeoutMs: cfg.timeoutMs,
+  });
+  return says === "gone" ? { state: "missing" } : info;
 }
 
 /** The day `days` before an ISO day, as an ISO day. */
