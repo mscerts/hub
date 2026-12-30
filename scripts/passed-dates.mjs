@@ -199,6 +199,7 @@ export async function main(env = process.env, deps = {}) {
         body: reportOf(passed),
         changed: `The list changed on ${today}: it has ${passed.length} ${passed.length === 1 ? "sentence" : "sentences"} now.`,
         empty: `No page announces something for a day that has passed (checked on ${today}).`,
+        today,
       });
       log(`Issue: ${done}.`);
     }

@@ -1601,15 +1601,22 @@ test("the attention issue is touched only when its list changed, and closes when
   const active = { active: true, signature: "aaaaaaaaaaaaaaaa" };
   const quiet = { active: false, signature: "bbbbbbbbbbbbbbbb" };
 
-  const same = recordingGh();
+  const before = { signature: "aaaaaaaaaaaaaaaa", since: "2026-10-10" };
+  const again = (gh, config = cfg) =>
+    syncAttentionIssue(config, gh, active, "report", before).action;
+  const same = recordingGh({
+    open: [{ number: 8, title: ATTENTION_ISSUE_TITLE }],
+  });
+  assert.equal(again(same.gh), "none");
+  assert.deepEqual(same.commands(), ["issue list"], "it only looks");
   assert.equal(
-    syncAttentionIssue(cfg, same.gh, active, "report", {
-      signature: "aaaaaaaaaaaaaaaa",
-      since: "2026-10-10",
-    }).action,
-    "none",
+    again(recordingGh().gh),
+    "created",
+    "nobody has the issue open any more",
   );
-  assert.deepEqual(same.calls, [], "an unchanged list makes no call at all");
+  const local = recordingGh();
+  assert.equal(again(local.gh, loadConfig({ TODAY })), "none");
+  assert.deepEqual(local.calls, [], "without CREATE_ISSUES it asks nobody");
 
   const first = recordingGh();
   const created = syncAttentionIssue(cfg, first.gh, active, "report", null);

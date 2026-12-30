@@ -46,7 +46,7 @@ A course that the catalog no longer lists is looked up on its own page (`scripts
 
 ## The running issue
 
-One issue, `Learn courses: decisions needed` (label `enhancement`), created when something needs a person, commented when the list changed since the last report (the fingerprint is in `reported`), closed with a comment when nothing is left. Its tables (at most 60 rows each, the headings give the counts):
+One issue, `Learn courses: decisions needed` (label `enhancement`), created when something needs a person, commented when the list changed since the last report (the fingerprint is in `reported`), closed with a comment when nothing is left. Closed by hand, an unchanged list comes back [after 7 days](README.md#shared-conventions). Its tables (at most 60 rows each, the headings give the counts):
 
 1. **Courses waiting for a decision** — kind `other`, state `new`, with roles and products, the Applied Skills built on it and the proposed pages with their reasons.
 2. **Exam courses proposed for a replacement page** — AZ-400T00 on AZ-401 and the like.

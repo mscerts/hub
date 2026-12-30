@@ -1413,7 +1413,7 @@ const fields = (arg("--json") ?? "").split(",").filter(Boolean);
 const pick = (issue) => Object.fromEntries(fields.map((f) => [f, issue[f]]));
 if (command === "issue list") {
   const label = arg("--label");
-  console.log(JSON.stringify(state.issues.filter((i) => i.state === "open" && i.labels.includes(label)).map(pick)));
+  console.log(JSON.stringify(state.issues.filter((i) => i.state === arg("--state") && i.labels.includes(label)).map(pick)));
 } else if (command === "issue view") {
   console.log(JSON.stringify(pick(find())));
 } else if (command === "label list") {
@@ -1430,6 +1430,8 @@ if (command === "issue list") {
   find().comments.push(stdin); save();
 } else if (command === "issue close") {
   const issue = find(); issue.state = "closed"; issue.comments.push(arg("--comment")); save();
+} else if (args[0] === "api") {
+  console.log(state.issues.find((i) => args[1].endsWith("/issues/" + i.number)).closedBy);
 }
 `;
 
@@ -1758,6 +1760,36 @@ test("a dead link on five pages is described in site order whatever order lychee
     assert.deepEqual(again.writes, [], order.join(" "));
     assert.equal(again.issues[0].body, confirmed.issues[0].body);
   }
+});
+
+test("an issue that a person closed stays closed for a week while its links are the same, and a new dead link opens one at once", async () => {
+  const world = await makeWorld();
+  const on = (today, ...urls) =>
+    judge(world, {
+      report: lycheeReport({ failures: urls.map((u) => fail(u, NOT_FOUND)) }),
+      today,
+    });
+  const closeByHand = (day) => {
+    const state = readJson(world.ghState);
+    Object.assign(state.issues.at(-1), {
+      state: "closed",
+      closedAt: `${day}T09:00:00Z`,
+      closedBy: "User",
+    });
+    writeFileSync(world.ghState, JSON.stringify(state));
+  };
+  on("2026-10-12", DEAD);
+  assert.equal(on("2026-10-13", DEAD).issues.length, 1);
+  closeByHand("2026-10-14");
+  for (const day of ["2026-10-15", "2026-10-20"]) {
+    const quiet = on(day, DEAD);
+    assert.deepEqual(quiet.writes, [], day);
+    assert.match(quiet.stdout, /left closed for now \(#1\)/, day);
+  }
+  assert.equal(on("2026-10-21", DEAD).issues.length, 2);
+  closeByHand("2026-10-21");
+  assert.equal(on("2026-10-22", DEAD, DEAD2).issues.length, 2);
+  assert.equal(on("2026-10-23", DEAD, DEAD2).issues.length, 3);
 });
 
 test("an open issue with a huge text is not listed: its text is read by its number and the run still edits it", async () => {

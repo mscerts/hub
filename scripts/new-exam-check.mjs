@@ -411,7 +411,12 @@ import {
   unreadDateOf,
 } from "./lib/guide-history.mjs";
 import { readSkillsOutline, skillsOutlineLink } from "./lib/skills-outline.mjs";
-import { listOpenIssues, makeGh, readIssueBody } from "./lib/gh.mjs";
+import {
+  lastClosedIssue,
+  listOpenIssues,
+  makeGh,
+  readIssueBody,
+} from "./lib/gh.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 import { readExamName } from "../src/utils/exam-name.mjs";
 import { firstDayOf } from "../src/utils/guide-change-date.mjs";
@@ -5426,40 +5431,6 @@ export function buildDriftComment({ items, previousIds, today, runUrl }) {
   }
   if (runUrl) lines.push("", `Run: ${runUrl}`);
   return lines.join("\n");
-}
-
-/**
- * The most recently closed issue with exactly this title and label, with its
- * text, or null. A lookup that fails is "none found": it only decides whether a
- * closed issue suppresses a new one, and a missing suppression costs at most
- * one early issue, never a lost alert.
- */
-function lastClosedIssue(gh, { title, label }) {
-  try {
-    const out = gh([
-      "issue",
-      "list",
-      "--state",
-      "closed",
-      "--label",
-      label,
-      "--limit",
-      "100",
-      "--json",
-      "number,title,closedAt",
-    ]);
-    const latest = JSON.parse(out || "[]")
-      .filter((issue) => String(issue?.title ?? "").trim() === title)
-      .sort(
-        (a, b) =>
-          String(b.closedAt ?? "").localeCompare(String(a.closedAt ?? "")) ||
-          b.number - a.number,
-      )[0];
-    if (!latest) return null;
-    return { ...latest, body: readIssueBody(gh, latest.number) };
-  } catch {
-    return null;
-  }
 }
 
 const issueResult = (action, extra = {}) => ({

@@ -109,6 +109,7 @@ import {
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { annotate, appendStepSummary, writeOutput } from "./lib/actions.mjs";
 import { ensureLabel, listOpenIssues, makeGh } from "./lib/gh.mjs";
+import { closedByHand } from "./lib/list-issue.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -1385,6 +1386,8 @@ const normalizeBody = (text) =>
  *                       returns, if any (never a second issue; with several open copies, only
  *                       the oldest is touched);
  *   inactive, some open close each with `closeComment`.
+ * With `today`, an issue that a person closed lately (closedByHand) stays closed while
+ * `changeComment` finds nothing new in it.
  * The state is the open issue, not the tracker: every run re-derives it. When the issue is
  * needed a failed lookup or write throws (nothing was written yet); when it is only being
  * closed a failure is reported and the next run tries again. The text of the open issue is
@@ -1401,6 +1404,7 @@ export function syncIssue({
   body,
   changeComment = () => null,
   closeComment,
+  today = null,
 }) {
   const result = (action, extra = {}) => ({
     action,
@@ -1434,6 +1438,10 @@ export function syncIssue({
       return result(changed || comment ? "updated" : "unchanged", {
         number: issue.number,
       });
+    }
+    const closed = today && closedByHand(gh, { title, label, today });
+    if (closed && !changeComment(closed)) {
+      return result("left closed for now", { number: closed.number });
     }
     ensureLabel(gh, label, {
       color: labelColor,
@@ -1917,6 +1925,7 @@ export function runReport(cfg) {
         : null;
     },
     closeComment: buildCloseComment({ today: cfg.today, runUrl: cfg.runUrl }),
+    today: cfg.today,
   });
   if (issue.error) {
     annotateRun(

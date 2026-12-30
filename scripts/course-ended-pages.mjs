@@ -167,7 +167,7 @@ export async function main(env = process.env, deps = {}) {
     if (env.CREATE_ISSUES === "1" && env.DRY_RUN !== "1") {
       const gh = deps.gh ?? makeGh({ ghCliScript: env.GH_CLI_SCRIPT });
       const today = env.TODAY || new Date().toISOString().slice(0, 10);
-      const about = { gh, label: ISSUE_LABEL, look: LABEL_LOOK };
+      const about = { gh, label: ISSUE_LABEL, look: LABEL_LOOK, today };
       const done = keepListIssue({
         ...about,
         title: ISSUE_TITLE,

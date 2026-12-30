@@ -188,7 +188,7 @@ test("one issue: created, left alone, rewritten when the list changes, closed wh
   w.write("azure/AZ-2.mdx", "It opened on February 3, 2027.");
   assert.match((await w.run({ TODAY: "2027-02-05" })).out, /closed the issue/);
   assert.equal(w.issues.length, 1);
-  assert.equal(w.issues[0].open, false);
+  assert.equal(w.issues[0].state, "closed");
   assert.match(
     readFileSync(join(w.root, "output"), "utf8"),
     /check_failed=false/,

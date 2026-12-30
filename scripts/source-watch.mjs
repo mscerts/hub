@@ -122,6 +122,7 @@ import {
   writeOutput,
 } from "./lib/actions.mjs";
 import { makeGh } from "./lib/gh.mjs";
+import { dueAgain } from "./lib/list-issue.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -2240,12 +2241,18 @@ const ghOf = (cfg) => makeGh({ ghCliScript: cfg.ghCliScript });
 /**
  * The running attention issue: a changed list -> create or comment, an empty
  * list after a reported one -> close. The same list as the last report does
- * nothing (no gh call at all).
+ * nothing while its issue is open, and for a week after a person closed it.
  */
 export function syncAttentionIssue(cfg, gh, state, report, previous) {
   const none = { action: "none", number: null, closed: [], error: null };
   if (state.active) {
-    if (previous && previous.signature === state.signature) return none;
+    const same = previous?.signature === state.signature;
+    const about = {
+      title: ATTENTION_ISSUE_TITLE,
+      label: ATTENTION_ISSUE_LABEL,
+      today: cfg.today,
+    };
+    if (same && !(issuesEnabled(cfg) && dueAgain(gh, about))) return none;
     return syncIssue({
       gh,
       enabled: issuesEnabled(cfg),

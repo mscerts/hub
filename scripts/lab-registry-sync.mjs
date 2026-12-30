@@ -86,6 +86,7 @@ import { appendStepSummary, warnLoud, writeOutput } from "./lib/actions.mjs";
 import { EXAM_AREAS } from "./lib/areas.mjs";
 import { buildScopeMap } from "./lib/course-scope.mjs";
 import { makeGh } from "./lib/gh.mjs";
+import { dueAgain } from "./lib/list-issue.mjs";
 import {
   buildReport,
   buildUniverse,
@@ -688,7 +689,8 @@ async function runSync(
 
 /**
  * The running issue: created when something needs a person, a comment when the list changed since the last report,
- * closed when nothing is left. The same list as the last report does nothing (no gh call at all).
+ * closed when nothing is left. The same list as the last report does nothing while its issue is open, and for a week
+ * after a person closed it.
  */
 export function syncIssue(
   cfg,
@@ -700,7 +702,8 @@ export function syncIssue(
     return report ? { action: "skipped", number: null } : none;
   const gh = ghRunner ?? makeGh({ ghCliScript: cfg.ghCliScript });
   if (report) {
-    if (previous?.signature && previous.signature === signature) return none;
+    const about = { title: ISSUE_TITLE, label: ISSUE_LABEL, today: cfg.today };
+    if (previous?.signature === signature && !dueAgain(gh, about)) return none;
     const run = cfg.runUrl ? `\n\nRun: ${cfg.runUrl}` : "";
     const raised = raiseIssue({
       gh,

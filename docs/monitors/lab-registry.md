@@ -52,7 +52,7 @@ A unit's key has no position number (`/training/modules/a/exercise-x`, Learn res
 
 ## The running issue
 
-One issue, `Lab registry: hands-on pages need attention` (label `enhancement`), created when something needs a person, commented when the list changed since the last report (the fingerprint is in `reported`), closed with a comment when nothing is left. Its tables (at most 60 rows each, the headings give the counts): pages a lab page lacks, hands-on pages without an exam (newest first), pages Learn stopped listing that a lab page still links.
+One issue, `Lab registry: hands-on pages need attention` (label `enhancement`), created when something needs a person, commented when the list changed since the last report (the fingerprint is in `reported`), closed with a comment when nothing is left. Closed by hand, an unchanged list comes back [after 7 days](README.md#shared-conventions). Its tables (at most 60 rows each, the headings give the counts): pages a lab page lacks, hands-on pages without an exam (newest first), pages Learn stopped listing that a lab page still links.
 
 ## Working the list
 

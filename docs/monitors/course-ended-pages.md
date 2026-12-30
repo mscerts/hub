@@ -31,7 +31,7 @@ With its title a page can also change its subject, and the program cannot see th
    ```
 
    Both change every course file of the exam and the decision list, so a rebuild keeps the choice ([course-gates.md](../course-gates.md)).
-3. Push the change. The next run closes the issue; close it by hand if you do not want to wait.
+3. Push the change. The next run closes the issue; close it by hand if you do not want to wait (a list on which nothing changed comes back [after 7 days](README.md#shared-conventions)).
 
 A page about a feature that exams still ask for can stay for a while. The issue then stays open as the reminder.
 

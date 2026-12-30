@@ -38,6 +38,7 @@ import {
   summarize,
   syncCourses,
 } from "../../scripts/lib/learn-courses.mjs";
+import { fakeIssues } from "./helpers/issues.mjs";
 
 const dirs = [];
 after(() => {
@@ -1191,42 +1192,6 @@ const learnsync = {
 };
 const worldOf = (propose) => ({ learnsync, propose });
 
-function memoryGh() {
-  const issues = [];
-  const calls = [];
-  const flag = (args, name) => args[args.indexOf(name) + 1];
-  const gh = (args, input) => {
-    const command = args.slice(0, 2).join(" ");
-    calls.push(command);
-    if (command === "issue list")
-      return JSON.stringify(
-        issues
-          .filter(
-            (i) => i.state === "open" && i.label === flag(args, "--label"),
-          )
-          .map((i) => ({ number: i.number, title: i.title })),
-      );
-    if (command === "label create") return "";
-    if (command === "issue create") {
-      issues.push({
-        number: issues.length + 1,
-        title: flag(args, "--title"),
-        label: flag(args, "--label"),
-        body: input,
-        state: "open",
-        comments: [],
-      });
-      return `https://github.com/mscerts/hub/issues/${issues.length}`;
-    }
-    if (command === "issue comment")
-      issues.find((i) => i.number === Number(args[2])).comments.push(input);
-    if (command === "issue close")
-      issues.find((i) => i.number === Number(args[2])).state = "closed";
-    return "";
-  };
-  return { gh, issues, calls };
-}
-
 const COURSES = [
   course("AZ-104T00"),
   course("AZ-400T00"),
@@ -1296,7 +1261,7 @@ test("the hub scan reads exam pages and course cards of the docs and the archive
 
 test("the first run builds the file, opens ONE issue and writes the file after it", async () => {
   const w = world({ courses: COURSES, skills: SKILLS });
-  const github = memoryGh();
+  const github = fakeIssues();
   const result = await run(loadConfig(w.env), {
     fetchImpl: async () => {
       throw new Error("no network in this test");
@@ -1344,7 +1309,7 @@ test("a course that the catalog does not list is looked up on its own page befor
     },
     world: worldOf(() => []),
   };
-  await run(loadConfig(w.env), { ...deps, gh: memoryGh().gh });
+  await run(loadConfig(w.env), { ...deps, gh: fakeIssues().gh });
   assert.deepEqual(asked, [], "nothing is missing yet");
   writeFileSync(
     w.env.COURSES_FILE,
@@ -1355,7 +1320,7 @@ test("a course that the catalog does not list is looked up on its own page befor
   const entry = async () => {
     await run(loadConfig({ ...w.env, FETCH_ATTEMPTS: "1" }), {
       ...deps,
-      gh: memoryGh().gh,
+      gh: fakeIssues().gh,
     });
     return byKey(parseFile(w.read("learn-courses.json"))).get("az-104t00");
   };
@@ -1372,7 +1337,7 @@ test("a course that the catalog does not list is looked up on its own page befor
   assert.equal((await entry()).state, "removed");
 });
 
-test("a second run with nothing new changes nothing and calls gh not at all", async () => {
+test("a second run with nothing new changes nothing; an issue that a person closed comes back after a week", async () => {
   const w = world({ courses: COURSES, skills: SKILLS });
   const deps = {
     fetchImpl: async () => {
@@ -1380,14 +1345,22 @@ test("a second run with nothing new changes nothing and calls gh not at all", as
     },
     world: worldOf(() => [suggestion("AI-103")]),
   };
-  await run(loadConfig(w.env), { ...deps, gh: memoryGh().gh });
+  const github = fakeIssues();
+  const on = (TODAY) =>
+    run(loadConfig({ ...w.env, TODAY }), { ...deps, gh: github.gh });
+  await on("2026-10-21");
   const before = w.read("learn-courses.json");
-  const github = memoryGh();
-  const result = await run(loadConfig(w.env), { ...deps, gh: github.gh });
-  assert.equal(result.baselineUpdated, false);
-  assert.equal(result.changesFound, false);
-  assert.deepEqual(github.calls, []);
+  github.calls.length = 0;
+  const second = await on("2026-10-21");
+  assert.equal(second.baselineUpdated, false);
+  assert.equal(second.changesFound, false);
+  assert.deepEqual(github.calls, ["issue list"], "it only looks");
   assert.equal(w.read("learn-courses.json"), before);
+  github.closeByHand("2026-10-29");
+  assert.equal((await on("2026-11-04")).changesFound, false);
+  assert.equal(github.issues.length, 1);
+  assert.equal((await on("2026-11-11")).changesFound, true);
+  assert.equal(github.issues.length, 2);
 });
 
 test("the maintainer's decisions flow through: a confirmed page without a card is reported, the card closes it, and an empty list closes the issue", async () => {
@@ -1400,7 +1373,7 @@ test("the maintainer's decisions flow through: a confirmed page without a card i
       c.course_number === "AI-3026" ? [suggestion("AI-103")] : [],
     ),
   };
-  const github = memoryGh();
+  const github = fakeIssues();
   await run(loadConfig(w.env), { ...deps, gh: github.gh });
   // decide: AI-3026 on AI-103 (confirmed), MS-4018 belongs to no page, AZ-400T00's replacement page rejected, AZ-400 gets its card
   const file = parseFile(w.read("learn-courses.json"));
@@ -1462,14 +1435,14 @@ test("a local run without CREATE_ISSUES does not mark the list as reported, so t
     parseFile(w.read("learn-courses.json")).reported.signature,
     null,
   );
-  const github = memoryGh();
+  const github = fakeIssues();
   await run(loadConfig(w.env), { ...deps, gh: github.gh });
   assert.equal(github.issues.length, 1);
 });
 
 test("--check writes no file and touches no issue", async () => {
   const w = world({ courses: COURSES });
-  const github = memoryGh();
+  const github = fakeIssues();
   const result = await run(loadConfig(w.env), {
     fetchImpl: async () => {
       throw new Error("offline");
@@ -1489,7 +1462,7 @@ test("failsafes: a catalog that is too small, a mass disappearance, a corrupt fi
     fetchImpl: async () => {
       throw new Error("offline");
     },
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
     world: worldOf(() => []),
     courses,
   });
@@ -1509,7 +1482,7 @@ test("failsafes: a catalog that is too small, a mass disappearance, a corrupt fi
     fetchImpl: async () => {
       throw new Error("x");
     },
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
     world: worldOf(() => []),
   });
   const before = w.read("learn-courses.json");
@@ -1518,7 +1491,7 @@ test("failsafes: a catalog that is too small, a mass disappearance, a corrupt fi
     fetchImpl: async () => {
       throw new Error("x");
     },
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
     world: worldOf(() => []),
   });
   assert.equal(r2.extractionFailed, true);
@@ -1528,7 +1501,7 @@ test("failsafes: a catalog that is too small, a mass disappearance, a corrupt fi
     fetchImpl: async () => {
       throw new Error("x");
     },
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
     world: worldOf(() => []),
   });
   assert.equal(forced.extractionFailed, false);
@@ -1554,7 +1527,7 @@ test("when the Applied Skills list cannot be read the run goes on and the skills
     fetchImpl: async () => {
       throw new Error("offline");
     },
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
     world: worldOf(() => []),
   };
   await run(loadConfig(w.env), deps);
@@ -1568,17 +1541,9 @@ test("when the Applied Skills list cannot be read the run goes on and the skills
   assert.match(w.read("report.md"), /Applied Skills list could not be read/);
 });
 
-test("the issue helper stays quiet with the same list and closes the issue only if one was reported", () => {
+test("the issue helper closes the issue only if one was reported, and touches none without CREATE_ISSUES", () => {
   const cfg = loadConfig({ CREATE_ISSUES: "1" });
-  const github = memoryGh();
-  assert.equal(
-    syncIssue(
-      cfg,
-      { report: "x", signature: "s", previous: { signature: "s" } },
-      github.gh,
-    ).action,
-    "none",
-  );
+  const github = fakeIssues();
   assert.equal(
     syncIssue(
       cfg,
