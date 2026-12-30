@@ -470,7 +470,10 @@ test("the commit steps are read the way the runner reads them, expressions and s
   assert.equal(link.remoteUrl, JOB_TOKEN_URL);
   assert.doesNotMatch(link.script, /\$\{\{/);
   const measureup = byName("measureup-monitor.yml");
-  assert.deepEqual(measureup.added, ["src/data_files/measureup-products.json"]);
+  assert.deepEqual(measureup.added, [
+    "src/data_files/measureup-products.json",
+    "src/data_files/missing-resources.json",
+  ]);
   assert.equal(measureup.remoteUrl, null);
   assert.equal(measureup.message, "Update MeasureUp product baseline");
 });

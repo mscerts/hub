@@ -13,6 +13,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after } from "node:test";
 import {
+  addShortLinks,
   asnAddress,
   availabilityDate,
   availabilityNote,
@@ -322,6 +323,42 @@ async function fakeAsn(status = 200) {
   return state;
 }
 
+/**
+ * Microsoft's short links: `links` is name -> address (or { status, location }); an unknown name goes to a Bing page,
+ * as on aka.ms.
+ */
+async function fakeAkams(links = {}) {
+  const state = { requests: [], links, status: 0 };
+  const server = createServer((request, response) => {
+    const name = request.url.slice(1);
+    state.requests.push({
+      name,
+      at: Date.now(),
+      agent: request.headers["user-agent"],
+    });
+    if (state.status) {
+      response.writeHead(state.status);
+      return response.end();
+    }
+    const link = state.links[name];
+    if (link?.status) {
+      response.writeHead(
+        link.status,
+        link.location ? { location: link.location } : {},
+      );
+    } else {
+      response.writeHead(link ? 301 : 302, {
+        location: link ?? `https://www.bing.com?ref=aka&shorturl=${name}`,
+      });
+    }
+    response.end();
+  });
+  await new Promise((done) => server.listen(0, "127.0.0.1", done));
+  state.origin = `http://127.0.0.1:${server.address().port}`;
+  state.close = () => new Promise((done) => server.close(done));
+  return state;
+}
+
 function runScript(env) {
   return new Promise((done) => {
     const child = spawn(process.execPath, [script], {
@@ -354,9 +391,11 @@ async function world({ hub = defaultHub(), learn, asn } = {}) {
   const learnServer = learn ?? (await fakeLearn());
   learnServer.pages[LIST_PAGE] ??= { status: 200, body: agreeingList(hub) };
   const asnServer = asn ?? (await fakeAsn());
+  const akams = await fakeAkams();
   const baseEnv = {
     LEARN_BASE_URL: learnServer.origin,
     ASN_BASE_URL: asnServer.origin,
+    AKAMS_ORIGIN: akams.origin,
     TRACKER_FILE: files.trackerFile,
     DOCS_DIR: docs,
     REPORT_FILE: files.report,
@@ -374,6 +413,7 @@ async function world({ hub = defaultHub(), learn, asn } = {}) {
     ...files,
     learn: learnServer,
     asn: asnServer,
+    akams,
     env: baseEnv,
     async run(extra = {}) {
       writeFileSync(files.output, "");
@@ -398,6 +438,7 @@ async function world({ hub = defaultHub(), learn, asn } = {}) {
     async close() {
       if (!learn) await learnServer.close();
       if (!asn) await asnServer.close();
+      await akams.close();
     },
   };
   return api;
@@ -947,6 +988,74 @@ test("a demoted exam is recorded quietly: no alert on first sight, none later", 
   assert.equal(first.record.state, "unknown");
   assert.equal(first.record.detail, "shared-link");
   assert.equal(step(first.record, demoted).alert, null);
+});
+
+test("the short link gives an address to an exam whose Learn page has none, unless another exam uses it", () => {
+  const entries = [
+    { code: "AB-650", observation: obs("unavailable") },
+    { code: "AI-500", observation: { failed: true, reason: "status 503" } },
+    { code: "AZ-802", observation: LINK_OBS },
+    { code: "GH-600", observation: obs("unknown", { detail: "no-mention" }) },
+    { code: "GH-700", observation: obs("unavailable") },
+  ];
+  const links = new Map([
+    ["AB-650", ASN_A],
+    ["AI-500", LINK_OBS.url],
+    ["AZ-802", ASN_A],
+    ["GH-600", ASN_B],
+  ]);
+  const { entries: next, shared } = addShortLinks(entries, {
+    links,
+    hubPages: [{ code: "MB-230", asnUrls: [ASN_B] }],
+  });
+  assert.deepEqual(shared, [
+    { code: "AB-650", address: ASN_A, sharedWith: ["AZ-802"] },
+    { code: "GH-600", address: ASN_B, sharedWith: ["MB-230"] },
+  ]);
+  const kept = ["AB-650", "AZ-802", "GH-600", "GH-700"];
+  assert.deepEqual(
+    next.filter((entry) => kept.includes(entry.code)),
+    entries.filter((entry) => kept.includes(entry.code)),
+    "shared, already on the Learn page, or without a short link",
+  );
+  const found = next[1].observation;
+  assert.deepEqual(
+    [found.state, found.kind, found.url, found.shortLink, found.spaHost],
+    ["link", "learn", LINK_OBS.url, true, false],
+  );
+  assert.match(found.assessmentId, /^\d+$/);
+  assert.equal(entries[1].observation.failed, true, "the input is untouched");
+});
+
+test("an address from a short link stays while the short link cannot be read, and is missed when it is gone", () => {
+  const entries = [{ code: "AB-650", observation: obs("unavailable") }];
+  const see = (previous, extra) => {
+    const { entries: next } = addShortLinks(entries, {
+      records: new Map(previous ? [["AB-650", previous]] : []),
+      hubPages: [],
+      ...extra,
+    });
+    return step(previous, next[0].observation);
+  };
+  const first = see(undefined, { links: new Map([["AB-650", ASN_A]]) });
+  assert.equal(first.alert.kind, "available");
+  assert.equal(first.alert.shortLink, true);
+  assert.equal(first.record.shortLink, true);
+  for (const extra of [
+    { links: null },
+    { links: new Map(), unread: new Set(["AB-650"]) },
+  ]) {
+    const unread = see(first.record, extra);
+    assert.equal(unread.alert, null);
+    assert.equal(unread.record.url, ASN_A);
+  }
+  const moved = see(first.record, { links: new Map([["AB-650", ASN_B]]) });
+  assert.match(moved.alert.reasons[0], /that Microsoft's short link opens/);
+  const gone = see(first.record, { links: new Map() });
+  assert.deepEqual(gone.alert.reasons, [
+    "Microsoft's short link used to open a practice assessment and no longer does",
+  ]);
+  assert.equal(gone.record.shortLink, undefined);
 });
 
 test("the practice route answering 200 is an early signal, reported when it turns on", () => {
@@ -2261,7 +2370,24 @@ test("requests are one at a time, spaced out, with a browser user agent and the 
       !paths.some((p) => /d365-functional-consultant/.test(p)),
       "an exam with the card is not requested",
     );
-    assert.ok(res.stdout.includes(`HTTP requests: ${requests.length}.`));
+    // The short links: a name that cannot exist first, then one for every exam page.
+    const names = w.akams.requests.map((r) => r.name);
+    assert.equal(names[0], "ZZ000-PA");
+    assert.deepEqual(names.slice(1).sort(), [
+      "AB650-PA",
+      "AI500-PA",
+      "AZ802-PA",
+      "GH700-PA",
+      "MB230-PA",
+    ]);
+    assert.ok(w.akams.requests.every((r) => /Mozilla\/5\.0/.test(r.agent)));
+    const pauses = w.akams.requests
+      .slice(1)
+      .map((r, i) => r.at - w.akams.requests[i].at);
+    assert.ok(Math.min(...pauses) >= 40, `pauses: ${pauses}`);
+    assert.ok(
+      res.stdout.includes(`HTTP requests: ${requests.length + names.length}.`),
+    );
   });
 });
 
@@ -2531,7 +2657,134 @@ test("a list that cannot be read, or that names too few exams, is no evidence an
   });
 });
 
-test("a malformed practice list in the tracker is corrupt, a good one is kept", () => {
+const ASN_PAGE = "https://aiskillsnavigator.microsoft.com/credentials/cert-";
+
+test("a practice assessment that only the short link opens is reported once, for an exam without a card", async () => {
+  await withWorld({}, async (w) => {
+    await w.run();
+    w.akams.links["AI500-PA"] =
+      `${ASN_PAGE}5?search=AI-500%20Practice%20Assessment`;
+    const res = await w.run({ TODAY: "2026-10-15" });
+    assert.equal(res.code, 0, res.stderr);
+    assert.equal(
+      res.outputs.issue_title,
+      "Learn content watch: practice assessment available: AI-500",
+    );
+    assert.match(
+      res.report,
+      /\| AI-500 \| `src\/content\/docs\/azure\/AI-500\.mdx` \| \[Learn page\]\([^)]+exams\/ai-500\/[^)]+\) \| Microsoft's short link \[aka\.ms\/AI500-PA\]\(https:\/\/aka\.ms\/AI500-PA\); the Learn page gives no address \| AI Skills Navigator answers/,
+    );
+    assert.match(
+      res.report,
+      /<LinkCard title="Microsoft Learn Practice Assessment \(AI Skills Navigator\)" href="https:\/\/aiskillsnavigator\.microsoft\.com\/credentials\/cert-5" target="_blank"/,
+    );
+    assert.doesNotMatch(res.report, INTERNAL_WORDS);
+    // The day the short links cannot be read is no news, and neither is the same answer again.
+    w.akams.status = 503;
+    const unread = await w.run({ TODAY: "2026-10-16" });
+    assert.equal(unread.outputs.changes_found, "false", unread.report);
+    w.akams.status = 0;
+    const same = await w.run({ TODAY: "2026-10-17" });
+    assert.equal(same.outputs.changes_found, "false");
+    const quiet = await w.run({ TODAY: "2026-10-18" });
+    assert.equal(quiet.outputs.baseline_updated, "false");
+  });
+});
+
+test("an exam whose page has only the older card is reported once when the short link opens another assessment", async () => {
+  await withWorld({}, async (w) => {
+    await w.run();
+    assert.equal(w.tracker().practiceShortLinks, undefined);
+    w.akams.links["MB230-PA"] = `${ASN_PAGE}9`;
+    const res = await w.run({ TODAY: "2026-10-15", MAX_CHANGES: "0" });
+    assert.equal(res.code, 0, res.stderr);
+    assert.equal(
+      res.outputs.issue_title,
+      "Learn content watch: short link opens another practice assessment: MB-230",
+    );
+    assert.equal(res.outputs.practice_alerts, "1");
+    assert.match(
+      res.report,
+      /\| MB-230 \| `src\/content\/docs\/dynamics\/MB-230\.mdx` \| \[aka\.ms\/MB230-PA\]\(https:\/\/aka\.ms\/MB230-PA\) \| `https:\/\/aiskillsnavigator\.microsoft\.com\/credentials\/cert-9` \|/,
+    );
+    assert.match(res.report, /href="[^"]+credentials\/cert-9" target="_blank"/);
+    assert.match(res.report, /For a short link, open it signed in/);
+    assert.doesNotMatch(res.report, INTERNAL_WORDS);
+    assert.deepEqual(w.tracker().practiceShortLinks, {
+      findings: [
+        { code: "MB-230", address: `${ASN_PAGE}9`, since: "2026-10-15" },
+      ],
+    });
+    const quiet = await w.run({ TODAY: "2026-10-16" });
+    assert.equal(quiet.outputs.changes_found, "false");
+    assert.equal(quiet.outputs.baseline_updated, "false");
+    // The card is added, the older one stays below it, and the list still has the older address only.
+    const page = join(w.docs, "dynamics/MB-230.mdx");
+    writeFileSync(
+      page,
+      readFileSync(page, "utf8").replace(
+        '<LinkCard title="Microsoft Learn Practice Assessment"',
+        `<LinkCard title="Microsoft Learn Practice Assessment (AI Skills Navigator)" href="${ASN_PAGE}9"/>\n<LinkCard title="Microsoft Learn Practice Assessment (Legacy)"`,
+      ),
+    );
+    const fixed = await w.run({ TODAY: "2026-10-17" });
+    assert.equal(fixed.outputs.changes_found, "false", fixed.report);
+    assert.equal(w.tracker().practiceShortLinks, undefined);
+    assert.equal(w.tracker().practiceList, undefined);
+  });
+});
+
+test("short links that cannot be read, or a made-up one that opens a page, are no evidence and are reported once", async () => {
+  await withWorld({}, async (w) => {
+    await w.run();
+    w.akams.links["MB230-PA"] = `${ASN_PAGE}9`;
+    w.akams.links["ZZ000-PA"] = ASN_PAGE;
+    const first = await w.run({ TODAY: "2026-10-15", FAILURE_DAYS: "2" });
+    assert.equal(first.code, 0, first.stderr);
+    assert.equal(first.outputs.changes_found, "false");
+    assert.match(
+      first.summary,
+      /short links for practice assessments were not compared \(the short link of an exam that does not exist opens a page too\)/,
+    );
+    assert.deepEqual(w.tracker().practiceShortLinks, {
+      findings: [],
+      failedSince: "2026-10-15",
+    });
+    delete w.akams.links["ZZ000-PA"];
+    // The control name is unknown as it should be, and then nothing usable: three answers in a row are enough.
+    for (const code of ["AB650", "AI500", "AZ802", "GH700", "MB230"])
+      w.akams.links[`${code}-PA`] = { status: 403 };
+    const before = w.akams.requests.length;
+    const second = await w.run({ TODAY: "2026-10-16", FAILURE_DAYS: "2" });
+    assert.equal(w.akams.requests.length - before, 4);
+    assert.equal(
+      second.outputs.issue_title,
+      "Learn content watch: Microsoft's short links for practice assessments: not readable",
+    );
+    assert.match(
+      second.report,
+      /could not be read for 2 days in a row \(status 403\)/,
+    );
+    const third = await w.run({ TODAY: "2026-10-17", FAILURE_DAYS: "2" });
+    assert.equal(third.outputs.changes_found, "false", "once");
+    // One of them only: nothing is concluded for that exam, the others are compared.
+    w.akams.links = {
+      "AI500-PA": { status: 403 },
+      "GH700-PA": "https://learn.microsoft.com/credentials/",
+      "MB230-PA": `${ASN_PAGE}9`,
+    };
+    const back = await w.run({ TODAY: "2026-10-18" });
+    assert.match(back.stdout, /1 of 5 exams have one [^\n]*, 1 could not be/);
+    assert.match(back.stdout, /aka\.ms\/GH700-PA opens something else/);
+    assert.equal(back.outputs.practice_alerts, "1");
+    assert.deepEqual(
+      w.tracker().practiceShortLinks.findings.map((f) => f.code),
+      ["MB-230"],
+    );
+  });
+});
+
+test("a malformed practice list or short link in the tracker is corrupt, a good one is kept", () => {
   const tracker = (practiceList) => ({
     format: 1,
     courses: [],
@@ -2547,6 +2800,24 @@ test("a malformed practice list in the tracker is corrupt, a good one is kept", 
   const good = { findings: [finding], failedSince: "2026-12-30" };
   assert.deepEqual(normalizeTracker(tracker(good)).practiceList, good);
   assert.ok(!("practiceList" in normalizeTracker(tracker(undefined))));
+  const shortLinks = (practiceShortLinks) => ({
+    ...tracker(undefined),
+    practiceShortLinks,
+  });
+  const opened = { code: "GH-100", address: "https://x", since: "2026-12-29" };
+  const kept = { findings: [opened], failureReported: "2026-12-30" };
+  assert.deepEqual(normalizeTracker(shortLinks(kept)).practiceShortLinks, kept);
+  for (const bad of [
+    null,
+    { findings: [{ ...opened, address: undefined }] },
+    { findings: [{ ...opened, since: "yesterday" }] },
+    { findings: [], failedSince: "now" },
+  ])
+    assert.throws(
+      () => normalizeTracker(shortLinks(bad)),
+      /tracker is corrupt/,
+      JSON.stringify(bad),
+    );
   for (const bad of [
     null,
     {},

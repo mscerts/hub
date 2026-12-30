@@ -7,9 +7,13 @@ import {
   asnAddress,
   compareWithList,
   evaluatePracticeList,
+  evaluateShortLinks,
   hubAddress,
   parsePracticeList,
   practiceKey,
+  readShortLink,
+  shortLink,
+  shortLinkName,
 } from "../../scripts/lib/practice-list.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -167,4 +171,148 @@ test("a list that cannot be read changes nothing, and is reported once after som
   const back = day("2027-01-03", three.state, [card(learn(21))], [`${ASN}a`]);
   assert.deepEqual(back.alerts, [], "what was reported stays reported");
   assert.deepEqual(Object.keys(back.state), ["findings"]);
+});
+
+test("a short link is named after the exam, and its answer says where it leads or nothing at all", () => {
+  assert.equal(shortLinkName("AB-100"), "AB100-PA");
+  assert.equal(shortLink("AB-100"), "https://aka.ms/AB100-PA");
+  for (const [status, location, expected] of [
+    [
+      301,
+      "https://aiskillsnavigator.microsoft.com/en-us/credentials/cert-a?search=AB-100",
+      { address: `${ASN}a` },
+    ],
+    [
+      302,
+      "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-104/practice/assessment?assessment-type=practice&assessmentId=21&WT.mc_id=x",
+      { address: learn(21) },
+    ],
+    [302, "https://www.bing.com?ref=aka&shorturl=ZZ000-PA", { none: true }],
+    [404, null, { none: true }],
+    [
+      301,
+      "https://aiskillsnavigator.microsoft.com/",
+      { other: "https://aiskillsnavigator.microsoft.com/" },
+    ],
+    [
+      301,
+      "https://learn.microsoft.com/credentials/",
+      { other: "https://learn.microsoft.com/credentials/" },
+    ],
+    [200, null, { unread: "status 200" }],
+    [503, null, { unread: "status 503" }],
+    [undefined, undefined, { unread: "status network error" }],
+    [302, "http://[", { unread: "status 302 with an unusable address" }],
+  ])
+    assert.deepEqual(
+      readShortLink(status, location),
+      expected,
+      `${status} ${location}`,
+    );
+});
+
+test("a card that Microsoft's short link confirms is no finding, although the list has another address or none", () => {
+  const cards = [card(`${ASN}now`, " (AI Skills Navigator)")];
+  assert.equal(compareWithList(cards, [], `${ASN}now`), null);
+  assert.deepEqual(compareWithList(cards, [], `${ASN}else`), {
+    missing: [],
+    extra: [`${ASN}now`],
+  });
+  // GH-100 after its new card is added: the list still names the older version, which is below it as the legacy one.
+  const both = [...cards, card(learn(21), " (Legacy)")];
+  assert.equal(compareWithList(both, [learn(21)], `${ASN}now`), null);
+});
+
+test("while the short link of an exam cannot be read, the list says nothing new about a card it lacks", () => {
+  const cards = [card(`${ASN}a`)];
+  const unread = new Set(["AZ-104"]);
+  assert.equal(day("2026-12-29", undefined, cards, [], { unread }).state, null);
+  const open = day("2026-12-29", undefined, cards, []);
+  assert.deepEqual(
+    day("2026-12-30", open.state, cards, [], { unread }).alerts,
+    [{ code: "AZ-104", missing: [], extra: [`${ASN}a`] }],
+    "what was open before goes on",
+  );
+  assert.deepEqual(
+    day("2026-12-29", undefined, cards, [`${ASN}b`], { unread }).alerts,
+    [{ code: "AZ-104", missing: [`${ASN}b`], extra: [] }],
+    "an address the page lacks is reported all the same",
+  );
+});
+
+/** One evaluation of the short link of GH-100, whose page links `cards`; `address` null: no such link. */
+const shortDay = (today, previous, cards, address, extra = {}) =>
+  evaluateShortLinks({
+    previous,
+    links: address === undefined ? null : new Map([["GH-100", address]]),
+    pages: [
+      { code: "AZ-104", practiceCards: [card(`${ASN}a`)] },
+      { code: "GH-100", practiceCards: cards },
+    ],
+    today,
+    ...extra,
+  });
+
+test("an address that only the short link opens is reported once, until it opens another one", () => {
+  const cards = [card(learn(21))];
+  const first = shortDay("2026-12-29", undefined, cards, `${ASN}g`);
+  assert.deepEqual(first, {
+    state: {
+      findings: [{ code: "GH-100", address: `${ASN}g`, since: "2026-12-29" }],
+    },
+    alerts: [{ code: "GH-100", address: `${ASN}g`, alsoOn: [] }],
+    unreadable: null,
+  });
+  const quiet = shortDay("2026-12-30", first.state, cards, `${ASN}g`);
+  assert.deepEqual([quiet.alerts, quiet.state], [[], first.state]);
+  const other = shortDay("2026-12-31", quiet.state, cards, `${ASN}a`);
+  assert.deepEqual(
+    other.alerts,
+    [{ code: "GH-100", address: `${ASN}a`, alsoOn: ["AZ-104"] }],
+    "with the exam whose card has the same address",
+  );
+  const fixed = [card(`${ASN}a?x=1`), card(learn(21), " (Legacy)")];
+  for (const [page, address] of [
+    [fixed, `${ASN}a`],
+    [cards, learn(21)],
+    [cards, null],
+  ])
+    assert.deepEqual(
+      shortDay("2027-01-01", other.state, page, address ?? undefined, {
+        links: new Map(address ? [["GH-100", address]] : []),
+      }),
+      { state: null, alerts: [], unreadable: null },
+    );
+});
+
+test("what the list already reports, and a short link that gives no evidence, is no news", () => {
+  const cards = [card(learn(21))];
+  const known = new Map([["GH-100", [`${ASN}g`]]]);
+  assert.deepEqual(
+    shortDay("2026-12-29", undefined, cards, `${ASN}g`, { known }),
+    { state: null, alerts: [], unreadable: null },
+  );
+  const open = shortDay("2026-12-29", undefined, cards, `${ASN}g`);
+  const unread = shortDay("2026-12-30", open.state, cards, undefined, {
+    links: new Map(),
+    unread: new Set(["GH-100"]),
+  });
+  assert.deepEqual([unread.alerts, unread.state], [[], open.state]);
+  // None of them can be read: kept, and said once after some days.
+  const failed = (today, previous) =>
+    shortDay(today, previous, cards, undefined, {
+      reason: "status 503",
+      failureDays: 2,
+    });
+  const one = failed("2026-12-30", open.state);
+  assert.deepEqual(one.state, { ...open.state, failedSince: "2026-12-30" });
+  assert.equal(one.unreadable, null);
+  const two = failed("2026-12-31", one.state);
+  assert.deepEqual(two.unreadable, { days: 2, reason: "status 503" });
+  assert.equal(failed("2027-01-01", two.state).unreadable, null);
+  assert.deepEqual(
+    shortDay("2027-01-02", two.state, cards, `${ASN}g`),
+    { state: open.state, alerts: [], unreadable: null },
+    "what was reported stays reported",
+  );
 });
