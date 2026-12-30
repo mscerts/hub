@@ -8,6 +8,7 @@ import {
   fetchRetry,
   loadConfig,
   pickModulesToRead,
+  readUnitPages,
   run,
   signatureOf,
 } from "../../scripts/lab-registry-sync.mjs";
@@ -40,6 +41,7 @@ import {
   syncRegistry,
   worklist,
 } from "../../scripts/lib/lab-registry.mjs";
+import { fakeIssues } from "./helpers/issues.mjs";
 
 const tempDirs = [];
 after(async () => {
@@ -1353,44 +1355,6 @@ function fakeLearn({ pages = {}, fail = {} } = {}) {
   return { impl, requests };
 }
 
-/** A gh with open issues in memory: list, label, create, comment, close. */
-function memoryGh() {
-  const issues = [];
-  const calls = [];
-  const flag = (args, name) => args[args.indexOf(name) + 1];
-  const gh = (args, input) => {
-    const command = args.slice(0, 2).join(" ");
-    calls.push(command);
-    if (command === "issue list") {
-      return JSON.stringify(
-        issues
-          .filter(
-            (i) => i.state === "open" && i.label === flag(args, "--label"),
-          )
-          .map((i) => ({ number: i.number, title: i.title })),
-      );
-    }
-    if (command === "label create") return "";
-    if (command === "issue create") {
-      issues.push({
-        number: issues.length + 1,
-        title: flag(args, "--title"),
-        label: flag(args, "--label"),
-        body: input,
-        state: "open",
-        comments: [],
-      });
-      return `https://github.com/mscerts/hub/issues/${issues.length}`;
-    }
-    if (command === "issue comment")
-      issues.find((i) => i.number === Number(args[2])).comments.push(input);
-    if (command === "issue close")
-      issues.find((i) => i.number === Number(args[2])).state = "closed";
-    return "";
-  };
-  return { gh, issues, calls };
-}
-
 test("the first run builds the registry, reads the pages, opens ONE issue and writes the registry after it", async () => {
   const w = await world({
     labCards: [
@@ -1403,7 +1367,7 @@ test("the first run builds the registry, reads the pages, opens ONE issue and wr
         '<a href="https://app.highlights.guide/start/x?token=t">demo</a>',
     },
   });
-  const github = memoryGh();
+  const github = fakeIssues();
   const cfg = loadConfig(w.env);
   const result = await run(cfg, { fetchImpl: learn.impl, gh: github.gh });
   assert.equal(result.extractionFailed, false);
@@ -1452,17 +1416,20 @@ test("the first run builds the registry, reads the pages, opens ONE issue and wr
   assert.match(w.read("output"), /baseline_updated=true/);
 });
 
-test("a second run with nothing new changes nothing and calls gh not at all", async () => {
+test("a second run with nothing new changes nothing; an issue that a person closed comes back after a week", async () => {
   const w = await world();
-  const first = fakeLearn();
-  await run(loadConfig(w.env), { fetchImpl: first.impl, gh: memoryGh().gh });
+  const github = fakeIssues();
+  let learn = fakeLearn();
+  const on = (TODAY) =>
+    run(loadConfig({ ...w.env, TODAY }), {
+      fetchImpl: learn.impl,
+      gh: github.gh,
+    });
+  await on("2026-10-21");
   const before = w.read("lab-registry.json");
-  const learn = fakeLearn();
-  const github = memoryGh();
-  const second = await run(loadConfig({ ...w.env, TODAY: "2026-10-28" }), {
-    fetchImpl: learn.impl,
-    gh: github.gh,
-  });
+  github.calls.length = 0;
+  learn = fakeLearn();
+  const second = await on("2026-10-28");
   assert.equal(second.baselineUpdated, false);
   assert.equal(second.changesFound, false);
   assert.equal(
@@ -1470,23 +1437,25 @@ test("a second run with nothing new changes nothing and calls gh not at all", as
     before,
     "lastSynced alone is no change",
   );
-  assert.deepEqual(
-    github.calls,
-    [],
-    "the same list as the last report: no gh call",
-  );
+  assert.deepEqual(github.calls, ["issue list"], "it only looks");
   assert.deepEqual(
     learn.requests,
     [],
     "no module changed, no page is read again",
   );
+  github.closeByHand("2026-10-29");
+  assert.equal((await on("2026-11-04")).changesFound, false);
+  assert.equal(github.issues.length, 1);
+  assert.equal((await on("2026-11-11")).changesFound, true);
+  assert.equal(github.issues.length, 2);
+  assert.equal(w.read("lab-registry.json"), before);
 });
 
 test("a local run without CREATE_ISSUES does not mark the list as reported, so the first run with issues still opens the issue", async () => {
   const w = await world();
   const local = await run(loadConfig({ ...w.env, CREATE_ISSUES: "" }), {
     fetchImpl: fakeLearn().impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.equal(local.extractionFailed, false);
   assert.equal(local.changesFound, false);
@@ -1494,7 +1463,7 @@ test("a local run without CREATE_ISSUES does not mark the list as reported, so t
     parseRegistry(w.read("lab-registry.json")).reported.signature,
     null,
   );
-  const github = memoryGh();
+  const github = fakeIssues();
   const ci = await run(loadConfig(w.env), {
     fetchImpl: fakeLearn().impl,
     gh: github.gh,
@@ -1506,7 +1475,7 @@ test("a local run without CREATE_ISSUES does not mark the list as reported, so t
 
 test("when nothing needs a person any more the running issue is closed", async () => {
   const w = await world();
-  const github = memoryGh();
+  const github = fakeIssues();
   await run(loadConfig(w.env), { fetchImpl: fakeLearn().impl, gh: github.gh });
   assert.equal(github.issues[0].state, "open");
   // The maintainer decides every open page: none belongs to an exam.
@@ -1540,7 +1509,7 @@ test("when nothing needs a person any more the running issue is closed", async (
 
 test("a changed list adds a comment, never a second issue", async () => {
   const w = await world();
-  const github = memoryGh();
+  const github = fakeIssues();
   await run(loadConfig(w.env), { fetchImpl: fakeLearn().impl, gh: github.gh });
   const extra = {
     ...CATALOG,
@@ -1566,7 +1535,7 @@ test("a changed list adds a comment, never a second issue", async () => {
 
 test("--check writes nothing and touches no issue", async () => {
   const w = await world();
-  const github = memoryGh();
+  const github = fakeIssues();
   const result = await run(loadConfig(w.env), {
     fetchImpl: fakeLearn().impl,
     gh: github.gh,
@@ -1582,7 +1551,7 @@ test("failsafes: a catalog or course list that is too small, a mass vanishing, a
   const small = await world();
   let result = await run(loadConfig({ ...small.env, MIN_MODULES: "50" }), {
     fetchImpl: fakeLearn().impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.equal(result.extractionFailed, true);
   assert.match(small.read("error.md"), /fewer than MIN_MODULES \(50\)/);
@@ -1593,7 +1562,7 @@ test("failsafes: a catalog or course list that is too small, a mass vanishing, a
   const noCourses = await world();
   result = await run(loadConfig({ ...noCourses.env, MIN_COURSES: "5" }), {
     fetchImpl: fakeLearn().impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.match(noCourses.read("error.md"), /fewer than MIN_COURSES \(5\)/);
 
@@ -1607,21 +1576,21 @@ test("failsafes: a catalog or course list that is too small, a mass vanishing, a
   const vanish = await world({ registry: registryText });
   result = await run(loadConfig(vanish.env), {
     fetchImpl: fakeLearn().impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.equal(result.extractionFailed, true);
   assert.match(vanish.read("error.md"), /60 of 60 hands-on pages vanished/);
   assert.equal(vanish.read("lab-registry.json"), registryText, "untouched");
   result = await run(loadConfig({ ...vanish.env, FORCE_BASELINE: "1" }), {
     fetchImpl: fakeLearn().impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.equal(result.extractionFailed, false);
 
   const corrupt = await world({ registry: "{ nope" });
   result = await run(loadConfig(corrupt.env), {
     fetchImpl: fakeLearn().impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.equal(result.extractionFailed, true);
   assert.match(corrupt.read("error.md"), /not valid JSON/);
@@ -1637,7 +1606,7 @@ test("a docs catalog or a link list that cannot be read costs no decision: the r
     const w = await world();
     await run(loadConfig(w.env), {
       fetchImpl: fakeLearn().impl,
-      gh: memoryGh().gh,
+      gh: fakeIssues().gh,
     });
     // The maintainer decided about the tutorial, which only a link of the exam course brings in.
     const registry = parseRegistry(w.read("lab-registry.json"));
@@ -1647,17 +1616,18 @@ test("a docs catalog or a link list that cannot be read costs no decision: the r
     tutorial.state = "no-exam";
     tutorial.note = "checked by hand";
     writeFileSync(w.registryFile, serializeRegistry(registry));
+    const github = fakeIssues();
     await run(loadConfig(w.env), {
       fetchImpl: fakeLearn().impl,
-      gh: memoryGh().gh,
+      gh: github.gh,
     });
     const before = w.read("lab-registry.json");
     assert.match(before, /checked by hand/);
+    github.calls.length = 0;
 
     const path = join(w.base, "learnsync", file);
     if (broken === null) await rm(path);
     else writeFileSync(path, broken);
-    const github = memoryGh();
     const result = await run(loadConfig({ ...w.env, TODAY: "2026-10-28" }), {
       fetchImpl: fakeLearn().impl,
       gh: github.gh,
@@ -1666,11 +1636,11 @@ test("a docs catalog or a link list that cannot be read costs no decision: the r
     assert.equal(result.extractionFailed, false, label);
     assert.equal(result.baselineUpdated, false, label);
     assert.equal(w.read("lab-registry.json"), before, label);
-    assert.deepEqual(github.calls, [], label);
+    assert.deepEqual(github.calls, ["issue list"], label);
     // The report says what this run could not see.
     const check = await run(loadConfig(w.env), {
       fetchImpl: fakeLearn().impl,
-      gh: memoryGh().gh,
+      gh: fakeIssues().gh,
       checkOnly: true,
     });
     assert.match(check.report, /stay as they were/, label);
@@ -1704,7 +1674,7 @@ test("failsafe: tutorials that vanish at once from docs data that was read stop 
   const settings = { ...w.env, MAX_PAGE_READS: "0" };
   let result = await run(loadConfig(settings), {
     fetchImpl: fakeLearn().impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.equal(result.extractionFailed, true);
   assert.match(
@@ -1714,7 +1684,7 @@ test("failsafe: tutorials that vanish at once from docs data that was read stop 
   assert.equal(w.read("lab-registry.json"), registryText, "untouched");
   result = await run(loadConfig({ ...settings, FORCE_BASELINE: "1" }), {
     fetchImpl: fakeLearn().impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.equal(result.extractionFailed, false);
   assert.ok(!/tutorial-59/.test(w.read("lab-registry.json")));
@@ -1732,7 +1702,7 @@ test("a run reads our course files of the exams with a lab page, never a version
       "AZ-900.json": course("AZ-900", project),
     },
   });
-  const github = memoryGh();
+  const github = fakeIssues();
   const result = await run(loadConfig({ ...w.env, MAX_PAGE_READS: "0" }), {
     fetchImpl: fakeLearn().impl,
     gh: github.gh,
@@ -1754,7 +1724,7 @@ test("a run reads our course files of the exams with a lab page, never a version
   const broken = await world({ hubCourses: { "AZ-104.json": "{" } });
   const failed = await run(loadConfig(broken.env), {
     fetchImpl: fakeLearn().impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.equal(failed.extractionFailed, true);
   assert.match(
@@ -1771,7 +1741,7 @@ test("a unit page that cannot be read is no evidence: the module stays unscanned
   });
   const result = await run(loadConfig(w.env), {
     fetchImpl: learn.impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.equal(result.extractionFailed, false);
   const registry = parseRegistry(w.read("lab-registry.json"));
@@ -1827,6 +1797,63 @@ test("a run reads at most MAX_PAGE_READS units, official-course modules first, a
       maxUnits: 0,
     }).picked.length,
     0,
+  );
+});
+
+test("the reading ends after its time: a module is read completely or waits for the next run, and the report counts what waits", async () => {
+  // A clock that every page moves on by ten minutes.
+  let minutes = 0;
+  const asked = [];
+  const module = (name, units) => ({
+    path: `/training/modules/${name}`,
+    unitSig: `sig-${name}`,
+    units: Array.from({ length: units }, (_, i) => ({
+      key: `/training/modules/${name}/u${i + 1}`,
+      path: `/training/modules/${name}/${i + 1}-u${i + 1}`,
+      title: `Unit ${i + 1}`,
+    })),
+  });
+  const reads = await readUnitPages(
+    [module("first", 3), module("second", 1), module("third", 1)],
+    {
+      ...loadConfig({
+        PAGE_READ_MINUTES: "25",
+        PAGE_DELAY_MS: "0",
+        FETCH_ATTEMPTS: "1",
+      }),
+      learnOrigin: "https://learn.example",
+    },
+    async (url) => {
+      asked.push(new URL(url).pathname);
+      minutes += 10;
+      return new Response("<p>A page</p>");
+    },
+    () => minutes * 60000,
+  );
+  assert.deepEqual(asked, [
+    "/training/modules/first/1-u1",
+    "/training/modules/first/2-u2",
+    "/training/modules/first/3-u3",
+  ]);
+  assert.deepEqual(
+    [...reads.scanned],
+    [["/training/modules/first", "sig-first"]],
+  );
+  assert.equal(reads.stopped, false);
+
+  // In a whole run every module that was picked and not read waits.
+  const w = await world();
+  const learn = fakeLearn();
+  const result = await run(loadConfig({ ...w.env, PAGE_READ_MINUTES: "0" }), {
+    fetchImpl: learn.impl,
+    gh: fakeIssues().gh,
+  });
+  assert.equal(result.extractionFailed, false);
+  assert.deepEqual(learn.requests, []);
+  assert.deepEqual(parseRegistry(w.read("lab-registry.json")).scanned, {});
+  assert.match(
+    w.read("report.md"),
+    /[1-9]\d* modules still wait for their pages to be read \(up to 3000 pages a run, MAX_PAGE_READS\)/,
   );
 });
 

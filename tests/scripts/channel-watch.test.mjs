@@ -8,6 +8,7 @@ import { join, resolve } from "node:path";
 import test from "node:test";
 import {
   NEWS_RE,
+  buildReport,
   classify,
   config,
   examCodes,
@@ -310,6 +311,71 @@ test("a video is news, an exam video, a topic video or other", async (t) => {
   assert.equal(kind("AZ-900 Study Cram"), "exam");
   assert.equal(kind("Continuous Access Evaluation Deep Dive"), "topic");
   assert.equal(kind("M365 Resilience Overview"), "other");
+});
+
+test("a word that few guides hold in lower case is a hint for a video without a match, never a suggestion", () => {
+  // the two real skill lines about passkeys, and a word that says nothing
+  const guides = [
+    {
+      code: "GH-900",
+      lines: [
+        "Describe how to secure accounts with two-factor authentication (2FA) and passkeys",
+      ],
+    },
+    {
+      code: "SC-300",
+      lines: [
+        "Implement and manage authentication methods, including certificate-based authentication, Temporary Access Pass, Microsoft Authenticator, and passkeys (FIDO2)",
+        "Upgrade a tenant",
+      ],
+    },
+    { code: "MB-820", lines: ["Create installation and upgrade codeunits"] },
+    { code: "MD-102", lines: ["Deploy and upgrade Windows clients"] },
+    { code: "AZ-802", lines: ["Plan an in-place upgrade"] },
+  ];
+  const video = { title: "Tech in Ten - What are Passkeys?" };
+  const verdict = videoKind(video, guides);
+  assert.equal(verdict.kind, "other");
+  assert.deepEqual(verdict.matches, []);
+  assert.deepEqual(
+    verdict.hints.map((hint) => [hint.word, hint.exams.map((e) => e.code)]),
+    [["passkeys", ["GH-900", "SC-300"]]],
+  );
+  // more guides than MAX_HINT_EXAMS: the word says nothing about an exam
+  assert.deepEqual(
+    videoKind({ title: "Azure Files Performance Upgrade" }, guides).hints,
+    [],
+  );
+  // a video that has a match needs no hint
+  assert.equal(
+    videoKind({ title: "Microsoft Authenticator and Passkeys" }, guides).hints,
+    undefined,
+  );
+
+  const report = buildReport(
+    [
+      {
+        channel: { name: "A channel" },
+        video: {
+          ...video,
+          id: "abcdefghijk",
+          published: "2026-12-21T00:00:00Z",
+        },
+        why: verdict,
+      },
+    ],
+    new Map([
+      ["GH-900", { area: "github", archived: false }],
+      ["SC-300", { area: "security", archived: false }],
+    ]),
+  );
+  assert.match(report, /the check found no product or feature of the title/);
+  assert.ok(!/no exam page's study guide names/.test(report));
+  assert.ok(
+    report.includes(
+      `  - hint, "passkeys": **GH${ZWSP}-900**, hub page /certs/github/gh-900/ (Videos tab), skill: Describe how to secure accounts with two-factor authentication (2FA) and passkeys`,
+    ),
+  );
 });
 
 // --- Files and text -----------------------------------------------------------------------------------------------

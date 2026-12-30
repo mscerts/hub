@@ -10,8 +10,9 @@ const lf = (text) => text.replace(/\r\n/g, "\n");
 const stripComments = (text) =>
   text.replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/<!--[\s\S]*?-->/g, "");
 
+// Microsoft says 60 days on its list of practice assessments and 90 days in its credentials roundup of December 2026.
 const NOTE =
-  /about 8 weeks after an exam (?:leaves beta and )?reaches general availability/;
+  /within 60 to 90 days after an exam (?:leaves beta and )?reaches general availability, but it can take longer/;
 const OWN_CARD = /<LinkCard\s+title="Microsoft Learn Practice Assessment/;
 
 /** Every exam page (code, area, text without comments). */
@@ -35,7 +36,7 @@ function examPages() {
 const testsTab = (text) =>
   text.match(/<TabItem label="Tests"[^>]*>([\s\S]*?)<\/TabItem>/)?.[1] ?? "";
 
-test("the 'practice assessment arrives about 8 weeks after general availability' note sits in the Tests tab of an exam that has no assessment of its own yet", () => {
+test("the 'practice assessment arrives within 60 to 90 days after general availability' note sits in the Tests tab of an exam that has no assessment of its own yet", () => {
   const withNote = examPages().filter((page) => NOTE.test(page.text));
   assert.ok(withNote.length > 0, "no exam page carries the note any more");
   for (const { code, text } of withNote) {
@@ -45,7 +46,7 @@ test("the 'practice assessment arrives about 8 weeks after general availability'
     );
     assert.ok(
       !OWN_CARD.test(text),
-      `${code} has its own Microsoft Learn Practice Assessment card now: remove the "about 8 weeks" note from its Tests tab`,
+      `${code} has its own Microsoft Learn Practice Assessment card now: remove the "within 60 to 90 days" note from its Tests tab`,
     );
   }
 });
@@ -53,13 +54,15 @@ test("the 'practice assessment arrives about 8 weeks after general availability'
 test("the note is told apart from a page that simply links an assessment", () => {
   assert.ok(
     NOTE.test(
-      "about 8 weeks after an exam leaves beta and reaches general availability",
+      "within 60 to 90 days after an exam leaves beta and reaches general availability, but it can take longer",
     ),
   );
   assert.ok(
-    NOTE.test("about 8 weeks after an exam reaches general availability"),
+    NOTE.test(
+      "within 60 to 90 days after an exam reaches general availability, but it can take longer",
+    ),
   );
-  assert.ok(!NOTE.test("about 8 weeks after the beta"));
+  assert.ok(!NOTE.test("within 60 to 90 days after the beta"));
   assert.ok(
     OWN_CARD.test(
       '<LinkCard title="Microsoft Learn Practice Assessment" href="x"',

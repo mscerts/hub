@@ -135,10 +135,12 @@ const BRANDS = new Set(["azure", "microsoft", "windows", "365", "m365"]);
 // A product name (capitalised in the skill line) may be named in up to MAX_WORD_EXAMS guides as one word and up to
 // MAX_PHRASE_EXAMS as a phrase. A plain lowercase phrase ("availability zones") counts only when it is rare, in up to
 // MAX_PLAIN_PHRASE_EXAMS guides; a plain lowercase word never does ("default" and "compliant" matched skills that have
-// nothing to do with the video).
+// nothing to do with the video). When nothing else matches, such a word is still a hint ("passkeys") if it is in no
+// more than MAX_HINT_EXAMS guides.
 export const MAX_WORD_EXAMS = 5;
 export const MAX_PHRASE_EXAMS = 12;
 export const MAX_PLAIN_PHRASE_EXAMS = 3;
+export const MAX_HINT_EXAMS = 3;
 
 const titleWords = (title) =>
   String(title ?? "")
@@ -289,14 +291,44 @@ export function topicMatches(title, guides) {
   );
 }
 
-/** What a video is for the hub: `{ kind: "exam" | "topic" | "news" | "other", codes, terms, matches }`. */
+/**
+ * The guides that hold a single word of the title, for a title that matches no guide: `[{ word, exams: [{ code, lines }] }]`.
+ * One lowercase word says little ("upgrade" is also in a skill about Business Central), so only words of a few guides
+ * count, and they are listed as a hint, never as a suggestion.
+ */
+export function wordHints(title, guides) {
+  const hints = [];
+  for (const word of titlePhrases(title)) {
+    if (word.includes(" ")) continue;
+    const exams = guides
+      .map(({ code, lines }) => ({
+        code,
+        lines: lines.filter((line) => namedIn(line, word)),
+      }))
+      .filter((exam) => exam.lines.length > 0);
+    if (exams.length > 0 && exams.length <= MAX_HINT_EXAMS)
+      hints.push({ word, exams });
+  }
+  return hints;
+}
+
+/**
+ * What a video is for the hub: `{ kind: "exam" | "topic" | "news" | "other", codes, terms, matches }`, and `hints` for
+ * the kind "other" (`wordHints`).
+ */
 export function videoKind(video, guides) {
   const why = classify(video.title);
   if (video.short || NEWS_RE.test(video.title))
     return { kind: "news", ...why, matches: [] };
   if (why.exam) return { kind: "exam", ...why, matches: [] };
   const matches = topicMatches(video.title, guides);
-  return { kind: matches.length ? "topic" : "other", ...why, matches };
+  if (matches.length) return { kind: "topic", ...why, matches };
+  return {
+    kind: "other",
+    ...why,
+    matches,
+    hints: wordHints(video.title, guides),
+  };
 }
 
 // --- The feed ---------------------------------------------------------------------------------------------------
@@ -588,13 +620,19 @@ export function buildReport(found, pages) {
     lines.push(
       "## Other videos",
       "",
-      "Not news, but no exam page's study guide names what the title is about. Usually nothing to do; a card is still fine where the video teaches a skill of an exam.",
+      "Not news, but the check found no product or feature of the title in the study guides. It only compares words, so a guide can still cover the topic: a card is fine where the video teaches a skill of an exam. A hint below a video is a single word that a study guide has too, often in another sense.",
       "",
     );
-    for (const { video } of others)
+    for (const { video, why } of others) {
       lines.push(
         `- ${plain(video.title)} (${day(video.published)}): https://www.youtube.com/watch?v=${video.id}`,
       );
+      for (const { word, exams: named } of why.hints ?? [])
+        for (const { code, lines: skills } of named)
+          lines.push(
+            `  - hint, "${plain(word)}": **${plain(code)}**, ${pageOf(code, pages)}, skill: ${plain(skills[0])}`,
+          );
+    }
     lines.push("");
   }
   lines.push(

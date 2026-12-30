@@ -2,11 +2,37 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { parseFeed } from "./channel-watch.mjs";
 import { channels } from "./lib/official-news.mjs";
 import { appendStepSummary } from "./lib/actions.mjs";
+import { retryDelayMs } from "./lib/retry.mjs";
 
+const setting = (name, fallback) =>
+  /^\d+$/.test(process.env[name] ?? "") ? Number(process.env[name]) : fallback;
+const attempts = Math.max(1, setting("FETCH_ATTEMPTS", 5));
+const baseMs = setting("RETRY_BASE_MS", 20000);
+
+/**
+ * The text of an address. YouTube answers every feed with HTTP 503 or 404 for a while now and then, so an error that
+ * can pass is tried again after 20, 40, 80 and 160 seconds.
+ */
 async function load(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  return response.text();
+  for (let attempt = 1; ; attempt++) {
+    let error;
+    let passing = true;
+    let retryAfter = null;
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+      if (response.ok) return await response.text();
+      error = new Error(`${url}: HTTP ${response.status}`);
+      retryAfter = response.headers.get("retry-after");
+      passing =
+        [404, 408, 429].includes(response.status) || response.status >= 500;
+    } catch (cause) {
+      error = new Error(`${url}: ${cause.message}`, { cause });
+    }
+    if (!passing || attempt >= attempts) throw error;
+    const ms = retryDelayMs({ attempt, retryAfter, baseMs, maxMs: 160000 });
+    console.warn(`${error.message}, trying again in ${ms / 1000} s`);
+    await new Promise((done) => setTimeout(done, ms));
+  }
 }
 
 const results = await Promise.allSettled(

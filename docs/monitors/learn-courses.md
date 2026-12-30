@@ -34,7 +34,7 @@ A hub page that **already has a card** for the course (its Learn page `learn.mic
 
 ## An entry
 
-`{ key, uid, number, code, title, kind, exam?, examPage?, url, levels, roles, products, pathsHash, summaryHash, skills, pages, state, review?, ack?, firstSeen, lastSeen, goneSince?, missingRuns?, note? }`
+`{ key, uid, number, code, title, kind, exam?, examPage?, url, levels, roles, products, pathsHash, summaryHash, skills, pages, state, review?, ack?, firstSeen, lastSeen, goneSince?, missingSince?, note? }`
 
 - `key`: the catalog uid without `course.` (`az-104t00`), also the last part of the Learn address. `number`, `code` (the short link name), `title`, `url`, `levels`, `roles`, `products`, the two hashes are refreshed from the catalog every run.
 - `pages`: `[{ page, state, origin, temporary?, confidence?, why?, note? }]`. `state`: `proposed`, `confirmed`, `rejected`. `origin`: `exam`, `replacement`, `card`, `modules`, `guide`, `groups`, `maintainer`.
@@ -42,11 +42,11 @@ A hub page that **already has a card** for the course (its Learn page `learn.mic
 - `review`: set by the sync when the learning path list of a course with a confirmed page changed; delete it after you looked.
 - `ack`: a course that is not (or no longer) in the catalog but whose card stays (the recording still works).
 
-A course is `removed` only after it is **missing two runs in a row**. A four-digit course that a hub YouTube card names but the catalog does not list (AI-3016, AI-3017, AZ-2007, DP-3001, DP-3011, MS-4010, PL-7008, SC-5002 on 2026-10-21) gets a `removed` entry without a `uid`; the first pass set `ack` on them because their recordings work.
+A course that the catalog no longer lists is looked up on its own page (`scripts/lib/page-gone.mjs`). It is `removed` when that address answers 404 or leads to another page of Learn: a retired course leads to the list of all courses. While the page still answers, or cannot be read, the entry stays as it is with `missingSince`, and the issue asks for no decision and no card for it. (Until 2026-12-30 two runs without the course were enough, and seven cards were asked for courses that Microsoft had just retired.) A four-digit course that a hub YouTube card names but the catalog does not list (AI-3016, AI-3017, AZ-2007, DP-3001, DP-3011, MS-4010, PL-7008, SC-5002 on 2026-10-21) gets a `removed` entry without a `uid`; the first pass set `ack` on them because their recordings work.
 
 ## The running issue
 
-One issue, `Learn courses: decisions needed` (label `enhancement`), created when something needs a person, commented when the list changed since the last report (the fingerprint is in `reported`), closed with a comment when nothing is left. Its tables (at most 60 rows each, the headings give the counts):
+One issue, `Learn courses: decisions needed` (label `enhancement`), created when something needs a person, commented when the list changed since the last report (the fingerprint is in `reported`), closed with a comment when nothing is left. Closed by hand, an unchanged list comes back [after 7 days](README.md#shared-conventions). Its tables (at most 60 rows each, the headings give the counts):
 
 1. **Courses waiting for a decision** — kind `other`, state `new`, with roles and products, the Applied Skills built on it and the proposed pages with their reasons.
 2. **Exam courses proposed for a replacement page** — AZ-400T00 on AZ-401 and the like.
@@ -58,7 +58,7 @@ One issue, `Learn courses: decisions needed` (label `enhancement`), created when
 
 ## Working the list
 
-On 2026-11-06 Microsoft listed AB-6007, MS-4002, MS-4017, MS-4023 and PL-400T00 as retired on 2026-10-30, and their Learn course URLs redirected to the training catalog. Their course cards were removed. The MS-4017 and MS-4023 YouTube playlists still worked, so their video cards remain and the tracker acknowledges them; the sync records the course removals after its second missing catalog read.
+On 2026-11-06 Microsoft listed AB-6007, MS-4002, MS-4017, MS-4023 and PL-400T00 as retired on 2026-10-30, and their Learn course URLs redirected to the training catalog. Their course cards were removed. The MS-4017 and MS-4023 YouTube playlists still worked, so their video cards remain and the tracker acknowledges them.
 
 1. **A course waiting for a decision:** in `learn-courses.json` set a proposed page to `"state": "confirmed"` (or `"rejected"`), or set the course to `"state": "no-page"`; you can also add a page by hand with origin `maintainer`. Then add the card to the exam page (`AGENTS.md > Exam Page Anatomy`, Videos and Text tabs, the usual URL rules) and the next run sees it.
 2. **A replacement proposal:** confirm it to keep the course on the replacement page for now, reject it to keep it off. A confirmed one is reported when it is due: then remove the card and the page entry, or delete `temporary` from the entry to keep the course there for good. The sync keeps either decision. Before it is due, set an entry to `rejected` instead of removing it, because a removed one is proposed again while the old exam retires.

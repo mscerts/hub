@@ -51,3 +51,26 @@ test("filters and switches that the browser sets again after Back are applied", 
     /window\.addEventListener\("pageshow", \(event\) => \{[^}]*applyFilters\(\);/,
   );
 });
+
+test("every assistant of the Ask AI menu gets the question under the name that it reads", () => {
+  const addresses = source("docs/DocsPageActions.astro").match(
+    /https:\/\/[^`]*(?=\$\{prompt\})/g,
+  );
+  assert.deepEqual(addresses, [
+    "https://chatgpt.com/?q=",
+    "https://claude.ai/new?q=",
+    // without "text=" Cursor opens with an empty question
+    "https://cursor.com/link/prompt?text=",
+    "https://github.com/copilot/?prompt=",
+  ]);
+});
+
+test("Go Back on the page for a wrong address only shows when there is a page to go back to", () => {
+  const page = source("../pages/404.astro");
+  assert.match(page, /<Btn404 [^>]*id="go-back" hidden \/>/);
+  // not delayed by Cloudflare's Rocket Loader: the other buttons would move
+  const [, script] = page.match(
+    /<script is:inline data-cfasync="false">([\s\S]*?)<\/script>/,
+  );
+  assert.match(script, /if \(history\.length > 1\) \{[\s\S]*hidden = false;/);
+});

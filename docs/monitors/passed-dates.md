@@ -30,7 +30,7 @@ A date without its year ("on December 11"), a date in a table whose heading says
 
 1. Look up what the sentence is about: a course that was announced is there now or late, and a retirement date can have moved.
 2. Say it as it is today ("which retired on February 1, 2027"), or take the sentence out when nobody needs it any more. A new date from Microsoft goes in as it is.
-3. Push the change. The next run closes the issue; close it by hand if you do not want to wait.
+3. Push the change. The next run closes the issue; close it by hand if you do not want to wait (a list on which nothing changed comes back [after 7 days](README.md#shared-conventions)).
 
 ## Failsafes
 

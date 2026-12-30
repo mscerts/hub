@@ -2,14 +2,17 @@ name: Official News Collection
 on:
   schedule:
     - cron: "17 5 * * *"
-    - cron: "17 11,17,23 * * *"
+    # The last run of the day is at 20:17, not at night: GitHub starts a run up
+    # to five hours late, and YouTube often answers every feed with HTTP 503
+    # between 02:30 and 05:00 UTC.
+    - cron: "17 10,15,20 * * *"
   workflow_dispatch:
 
 jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:

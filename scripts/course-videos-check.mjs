@@ -39,13 +39,18 @@
  *      link on Microsoft's side, seen for AI-3025 on 2026-12-11) means there is no
  *      recording to link yet. Such a course is kept in the baseline marked
  *      `missing`, is not reported, and is checked again every run; the run its
- *      playlist exists, it is reported as a new course video. A course recorded
- *      on an earlier day of the last RECHECK_DAYS days gets the same check, so an
- *      entry recorded before this rule existed is caught too.
+ *      playlist exists, it is reported as a new course video. A changed playlist
+ *      gets the same check, and so does, on every day, a seventh of all others
+ *      (CHECK_DAYS). When a hub card uses the short link of a course whose
+ *      playlist does not exist or names another course in its title, the card is
+ *      reported.
  *   6. For a new course whose code is not an exam with a hub page (AI-3026,
  *      SC-5006), suggests the exam pages it could go on, with the evidence
  *      (scripts/course-placement.mjs, docs/course-placement.md). Another courtesy:
- *      when it fails, the issue is written without it.
+ *      when it fails, the issue is written without it. What the maintainer has
+ *      decided about the course in the course tracker (LEARN_COURSES_FILE) comes
+ *      first: a confirmed page is named, a rejected one is not suggested again,
+ *      and a course that belongs on no page is recorded without an issue.
  *   7. Asks aka.ms in the same way for Microsoft's exam prep videos of every exam
  *      with a hub page: https://aka.ms/<CODE without its hyphen>-ExamPrep, the link
  *      "Exam <CODE> prep videos" of the exam's Learn page. A new one is reported
@@ -73,6 +78,7 @@
  *   PLAYLIST_PAGE_URL   https://www.youtube.com/playlist
  *   BASELINE_FILE       src/data_files/course-videos.json
  *   DOCS_DIR            src/content/docs
+ *   LEARN_COURSES_FILE  src/data_files/learn-courses.json
  *   REPORT_FILE         <tmpdir>/course-videos-report.md
  *   ERROR_FILE          <tmpdir>/course-videos-error.md
  *   GITHUB_OUTPUT       <tmpdir>/github-output
@@ -110,6 +116,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { appendStepSummary, warnLoud, writeOutput } from "./lib/actions.mjs";
 import { EXAM_AREAS } from "./lib/areas.mjs";
 import { courseCode, describeSuggestion } from "./lib/course-placement.mjs";
+import { PLAYLIST_PAGE, readPlaylistPage } from "./lib/playlist-page.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 
 export { retryDelayMs };
@@ -128,11 +135,8 @@ const DEFAULT_LEARN_PAGE =
 const DEFAULT_CATALOG = "https://learn.microsoft.com/api/catalog/?type=courses";
 const DEFAULT_AKAMS = "https://aka.ms";
 const DEFAULT_OEMBED = "https://www.youtube.com/oembed";
-const DEFAULT_PLAYLIST_PAGE = "https://www.youtube.com/playlist";
-// How YouTube's playlist page says that a playlist does not exist.
-const MISSING_PLAYLIST_TEXT = "The playlist does not exist.";
-// A course recorded this many days ago or less is checked again for a missing playlist.
-const RECHECK_DAYS = 30;
+// YouTube is asked about every playlist once in this many days: each run takes its share.
+const CHECK_DAYS = 7;
 // A page of the exam docs as the issue names it, whatever DOCS_DIR is.
 const DOCS_PREFIX = "src/content/docs";
 // No such course can exist (no real code has a zero course number): aka.ms must
@@ -194,11 +198,14 @@ export function loadConfig(env = process.env) {
     catalogUrl: env.CATALOG_URL || DEFAULT_CATALOG,
     akamsOrigin: (env.AKAMS_ORIGIN || DEFAULT_AKAMS).replace(/\/+$/, ""),
     oembedUrl: env.OEMBED_URL || DEFAULT_OEMBED,
-    playlistPageUrl: env.PLAYLIST_PAGE_URL || DEFAULT_PLAYLIST_PAGE,
+    playlistPageUrl: env.PLAYLIST_PAGE_URL || PLAYLIST_PAGE,
     baselineFile: resolveFromRoot(
       env.BASELINE_FILE ?? "src/data_files/course-videos.json",
     ),
     docsDir: resolveFromRoot(env.DOCS_DIR ?? DOCS_PREFIX),
+    learnCoursesFile: resolveFromRoot(
+      env.LEARN_COURSES_FILE || "src/data_files/learn-courses.json",
+    ),
     reportFile: env.REPORT_FILE ?? join(tmpdir(), "course-videos-report.md"),
     errorFile: env.ERROR_FILE ?? join(tmpdir(), "course-videos-error.md"),
     githubOutput: env.GITHUB_OUTPUT ?? join(tmpdir(), "github-output"),
@@ -802,37 +809,110 @@ export async function fetchTitle(cfg, address) {
 export async function checkPlaylist(cfg, playlist) {
   const info = await fetchPlaylistTitle(cfg, playlist);
   if (info.state !== "unreadable") return info;
-  const target = new URL(cfg.playlistPageUrl);
-  target.searchParams.set("list", playlist);
-  target.searchParams.set("hl", "en");
-  try {
-    stats.requests++;
-    const response = await fetch(target, {
-      headers: {
-        "User-Agent": USER_AGENT,
-        "Accept-Language": "en-US,en;q=0.8",
-        // YouTube's own "reject all" choice, so a European runner gets the page, not the consent screen
-        Cookie: "SOCS=CAI",
-      },
-      redirect: "follow",
-      signal: AbortSignal.timeout(cfg.timeoutMs),
-    });
-    if (!response.ok) {
-      await response.body?.cancel().catch(() => {});
-      return info;
-    }
-    const html = await response.text();
-    return html.includes(MISSING_PLAYLIST_TEXT) ? { state: "missing" } : info;
-  } catch {
-    return info;
-  }
+  stats.requests++;
+  const says = await readPlaylistPage(playlist, {
+    pageUrl: cfg.playlistPageUrl,
+    userAgent: USER_AGENT,
+    timeoutMs: cfg.timeoutMs,
+  });
+  return says === "gone" ? { state: "missing" } : info;
 }
 
 /** The day `days` before an ISO day, as an ISO day. */
-function daysBefore(day, days) {
-  return new Date(Date.parse(`${day}T00:00:00Z`) - days * 86400000)
-    .toISOString()
-    .slice(0, 10);
+/** Whether the title of a playlist names the course: "AZ-104: Azure Administrator". */
+export function titleNames(title, code) {
+  return new RegExp(`(^|[^A-Z0-9])${code}(?![0-9])`, "i").test(title);
+}
+
+/**
+ * Asks YouTube about the playlists that can be wrong and marks them in `diff.next`:
+ *   missing  YouTube says that the playlist does not exist
+ *   other    the title of the playlist (kept here) does not name the course, and a card of the hub uses it
+ * Asked are the new, the changed and the marked ones and, on every day, a seventh of all others. A new course without
+ * a playlist is not news: it leaves `diff.added` until its playlist exists. A marked course that is right again is
+ * news when the hub has no card for it (it never had one, or it was taken off).
+ *
+ * Returns the answers (code -> info), the courses marked in this run and those that are right again.
+ */
+async function checkPlaylists(cfg, diff, previous, hubCards) {
+  const checked = new Map();
+  const marked = [];
+  const back = [];
+  const added = new Set(diff.added.map(({ code }) => code));
+  const changed = new Set(diff.changed.map(({ code }) => code));
+  const day = Math.floor(Date.parse(`${cfg.today}T00:00:00Z`) / 86400000);
+  const asked = Object.entries(diff.next).filter(
+    ([code, entry], i) =>
+      !entry.missed &&
+      (added.has(code) ||
+        changed.has(code) ||
+        previous[code]?.missing ||
+        previous[code]?.other ||
+        (day + i) % CHECK_DAYS === 0),
+  );
+  let regular = 0;
+  for (const [code, { playlist, since }] of asked) {
+    await sleep(cfg.fetchDelayMs);
+    const info = await checkPlaylist(cfg, playlist);
+    checked.set(code, info);
+    const before = previous[code] ?? {};
+    const wasMarked = Boolean(before.missing || before.other);
+    const card = hubCards.some((one) =>
+      cardCovers(one, code, playlist, diff.next),
+    );
+    if (!added.has(code) && !wasMarked) regular++;
+    // an answer that decides nothing leaves the mark of the same playlist
+    const same = before.playlist === playlist && info.state !== "ok";
+    let mark = {};
+    if (
+      info.state === "missing" ||
+      (before.missing && info.state === "unverified")
+    )
+      mark = { missing: true };
+    else if (same && before.other) mark = { other: before.other };
+    else if (
+      info.state === "ok" &&
+      !added.has(code) &&
+      (card || before.other) &&
+      !titleNames(info.title, code)
+    )
+      mark = { other: info.title };
+    diff.next[code] = { playlist, since, ...mark };
+    if (mark.missing || mark.other) {
+      if (!wasMarked) marked.push({ code, playlist, card, ...mark });
+    } else if (wasMarked) {
+      back.push({ code, playlist, card });
+      if (!card) {
+        // as if the course had just appeared
+        diff.next[code].since = cfg.today;
+        diff.changed = diff.changed.filter((item) => item.code !== code);
+        diff.added.push({ code, playlist });
+      }
+    }
+  }
+  // Half of the playlists wrong at once is a changed YouTube, not news.
+  const odd = marked.filter(({ code }) => !added.has(code));
+  const tooMany = odd.length > 3 && odd.length > regular / 2;
+  if (tooMany) {
+    warnLoud(
+      `YouTube gives ${odd.length} of ${regular} playlists another title or says that they do not exist: that many at once is more likely a change at YouTube, so nothing is reported (${odd.map(({ code }) => code).join(", ")}).`,
+      { title: ANNOTATION_TITLE },
+    );
+    for (const { code } of odd) {
+      const { playlist, since } = diff.next[code];
+      diff.next[code] = { playlist, since };
+    }
+  }
+  const exists = ({ code }) => !diff.next[code].missing;
+  diff.added = diff.added
+    .filter(exists)
+    .sort((a, b) => byCodePoint(a.code, b.code));
+  diff.changed = diff.changed.filter(exists);
+  return {
+    checked,
+    marked: tooMany ? marked.filter((one) => !odd.includes(one)) : marked,
+    back,
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -878,6 +958,7 @@ function loadBaseline(cfg) {
       since: String(entry.since ?? ""),
       ...(entry.missed ? { missed: Number(entry.missed) } : {}),
       ...(entry.missing ? { missing: true } : {}),
+      ...(entry.other ? { other: String(entry.other) } : {}),
     };
   }
   // a baseline from before the prep videos were watched has no such part
@@ -930,7 +1011,7 @@ function baselineText(courses, staleHubCards, examPrep) {
 
 /**
  * The comparison by SET of codes. `previous` is the baseline's courses
- * ({ code: { playlist, since, missed?, missing? } }), `probes` the outcome of every code
+ * ({ code: { playlist, since, missed?, missing?, other? } }), `probes` the outcome of every code
  * asked this run.
  *   added    code now points at a playlist and was not in the baseline
  *   changed  code points at another playlist than before
@@ -964,8 +1045,9 @@ export function diffCourses(previous, probes, today, kind = COURSE_LINK) {
       next[code] = {
         [held]: probe[held],
         since: same ? before.since : today,
-        // a playlist YouTube said does not exist stays marked until it does
+        // a playlist that is wrong stays marked until YouTube says otherwise
         ...(same && before.missing ? { missing: true } : {}),
+        ...(same && before.other ? { other: before.other } : {}),
       };
     } else if (before) {
       if (probe.state === "unverified") {
@@ -999,6 +1081,15 @@ export function diffCourses(previous, probes, today, kind = COURSE_LINK) {
 // ---------------------------------------------------------------------------
 // The hub's cards against the short links
 // ---------------------------------------------------------------------------
+/** The finding for a card that uses a course whose playlist does not exist or is another course's, or null. */
+function wrongPlaylist(card, code, { playlist, missing, other }) {
+  if (!missing && !other) return null;
+  const link = `aka.ms/${code}onYouTube leads to`;
+  return missing
+    ? { card, code, problem: "no-playlist", detail: `${link} ${playlist}` }
+    : { card, code, problem: "other-course", detail: `${link} "${other}"` };
+}
+
 /**
  * What is wrong with the cards, one finding per card:
  *   use-short-link  a direct playlist link where aka.ms/<CODE>onYouTube resolves
@@ -1007,10 +1098,12 @@ export function diffCourses(previous, probes, today, kind = COURSE_LINK) {
  *                   resolves to (the course was re-recorded or replaced)
  *   broken          a short link that does not resolve to a playlist (twice in a
  *                   row for a code that did resolve before)
+ *   no-playlist     the short link leads to a playlist that does not exist
+ *   other-course    it leads to a playlist whose title does not name the course
  * `skipped` are the cards whose code could not be asked this run: their
  * remembered finding is kept.
  *
- * `courses` is the baseline of this run (code -> { playlist, missed? }), `previous`
+ * `courses` is the baseline of this run (code -> { playlist, missed?, missing?, other? }), `previous`
  * the one of the last run: a playlist that was the answer last time still belongs
  * to its code, which is how a card with the OLD playlist is recognised.
  *
@@ -1036,7 +1129,11 @@ export function evaluateHubCards(
   for (const card of cards) {
     if (card.code) {
       const state = probes.get(card.code)?.state;
-      if (courses[card.code] && !courses[card.code].missed) continue;
+      if (courses[card.code] && !courses[card.code].missed) {
+        const wrong = wrongPlaylist(card, card.code, courses[card.code]);
+        if (wrong) findings.push(wrong);
+        continue;
+      }
       if (state === "unverified" || courses[card.code]?.missed) {
         skipped.push(card);
         continue;
@@ -1055,6 +1152,12 @@ export function evaluateHubCards(
     if (!code) continue;
     const current = courses[code];
     if (!current || current.missed) continue;
+    const wrong = wrongPlaylist(card, code, current);
+    if (wrong) {
+      // the short link is no better than another playlist that the card links
+      if (current.playlist === card.playlist) findings.push(wrong);
+      continue;
+    }
     if (current.playlist === card.playlist) {
       findings.push({
         card,
@@ -1158,6 +1261,8 @@ const PROBLEM_TEXT = {
   "use-short-link": "use the short link",
   moved: "points at an older playlist",
   broken: "short link does not resolve",
+  "no-playlist": "the playlist does not exist",
+  "other-course": "leads to another course",
 };
 
 /** The card to add for a new course, in the repo's own wording. */
@@ -1171,17 +1276,49 @@ function suggestedPrepCard(code) {
 }
 
 /**
+ * What the maintainer has decided about the courses in the course tracker: code -> { none, confirmed, rejected }, where
+ * `none` says that the course belongs on no exam page. Empty, with a warning, when the tracker cannot be read.
+ */
+export function readDecisions(file) {
+  const decisions = new Map();
+  try {
+    const { courses } = JSON.parse(readFileSync(file, "utf8"));
+    for (const { code, state, pages = [] } of courses) {
+      const those = (wanted) =>
+        pages.filter((one) => one.state === wanted).map((one) => one.page);
+      if (code)
+        decisions.set(code, {
+          none: state === "no-page",
+          confirmed: those("confirmed"),
+          rejected: those("rejected"),
+        });
+    }
+  } catch (error) {
+    warnLoud(
+      `the course tracker could not be read (${error.message}): pages that were rejected there can be suggested again.`,
+      { title: ANNOTATION_TITLE },
+    );
+  }
+  return decisions;
+}
+
+/**
  * The exam pages a new course without an exam of its own (AI-3026, SC-5006)
  * could go on: Map code -> the result of `placeCourse` of
  * scripts/course-placement.mjs (docs/course-placement.md). A suggestion is a
  * courtesy, never evidence: when the study guides or the learnsync data cannot
  * be read, the issue is written without it (a warning annotation says so).
+ * Nothing is suggested for a course with a confirmed page, and no page that was
+ * rejected for the course (`decisions`, see readDecisions).
  */
 export async function suggestPlacements(
   entries,
-  { catalog, details, examPages },
+  { catalog, details, examPages, decisions = new Map() },
 ) {
-  const wanted = entries.filter(({ code }) => !examPages.has(code));
+  const wanted = entries.filter(
+    ({ code }) =>
+      !examPages.has(code) && !decisions.get(code)?.confirmed.length,
+  );
   const out = new Map();
   if (wanted.length === 0) return out;
   try {
@@ -1207,7 +1344,15 @@ export async function suggestPlacements(
               fromPlaylist: true,
             }
           : null);
-      if (course) out.set(code, placement.placeCourse(world, course));
+      if (!course) continue;
+      const result = placement.placeCourse(world, course);
+      const rejected = decisions.get(code)?.rejected ?? [];
+      out.set(code, {
+        ...result,
+        suggestions: result.suggestions.filter(
+          ({ exam }) => !rejected.includes(exam),
+        ),
+      });
     }
   } catch (error) {
     warnLoud(
@@ -1222,6 +1367,7 @@ export async function suggestPlacements(
  * `view` is everything the text needs: cfg, the diff, the fresh hub findings
  * and how many were known, `details` (code -> { catalogTitle, pageText,
  * playlistTitle }), `placements` (code -> placeCourse result, optional),
+ * `decisions` (what readDecisions gives, optional),
  * `examPages`, `hubCards` and `prepFresh` (the new prep videos that need a card:
  * [{ code, title }], optional).
  */
@@ -1235,11 +1381,14 @@ export function buildReport(view) {
     examPages,
     hubCards,
     placements = new Map(),
+    decisions = new Map(),
     prepFresh = [],
   } = view;
   const suggestionsCell = (code) => {
     const result = placements.get(code);
     if (examPages.has(code)) return "—";
+    const confirmed = decisions.get(code)?.confirmed ?? [];
+    if (confirmed.length > 0) return `${confirmed.join(", ")} (confirmed)`;
     if (!result) return "not available";
     if (result.suggestions.length === 0) return "no clear match";
     return result.suggestions
@@ -1337,7 +1486,7 @@ export function buildReport(view) {
     lines.push(
       `### Exam page cards to review (${hubFresh.length})`,
       "",
-      "These cards in `src/content/docs` link a Microsoft Learn course video in a way that does not follow the short link, or a short link that stopped working. Each is reported once; a fixed card drops out of the baseline by itself.",
+      "These cards in `src/content/docs` link a Microsoft Learn course video in a way that does not follow the short link, or a short link that stopped working or leads to the wrong playlist. Each is reported once; a fixed card drops out of the baseline by itself.",
       "",
       "| Card | Problem | Used in | Suggestion |",
       "|------|---------|---------|------------|",
@@ -1387,6 +1536,7 @@ export function buildReport(view) {
         "A course whose code is not an exam (the four-digit ones, such as AI-3016) goes on the page of the exam whose study guide covers it: " +
         "the suggestions column lists the candidates with the evidence behind each (a course's modules that an exam's own course contains, the words its title shares with the study guide, " +
         "the skill groups it covers; `node scripts/course-placement.mjs <CODE>` shows more), but it is a suggestion, so check it against the course and the study guide. " +
+        "A page marked as confirmed was decided in the course tracker, and the pages rejected there are left out. " +
         "A course without a hub exam page needs no action until that page exists.",
     );
   }
@@ -1398,7 +1548,7 @@ export function buildReport(view) {
   }
   if (hubFresh.length > 0) {
     lines.push(
-      `${step++}. For each card to review, change the \`href\` to the suggested short link (or, for a short link that does not resolve, find the current playlist and ask whether the card should stay).`,
+      `${step++}. For each card to review, change the \`href\` to the suggested short link (or, for a short link that does not resolve or leads to the wrong playlist, find the current playlist and ask whether the card should stay).`,
     );
   }
   if (diff.added.length > 0 || prepFresh.length > 0 || hubFresh.length > 0) {
@@ -1605,6 +1755,20 @@ export async function main(cfg) {
   });
   unverified.push(...prep.unverified);
 
+  // Whether the playlists exist and are the course's own.
+  const { checked, marked, back } = silent
+    ? { checked: new Map(), marked: [], back: [] }
+    : await checkPlaylists(cfg, diff, baseline.courses, hubCards);
+
+  // A course that belongs on no exam page is only recorded.
+  const decisions = silent ? new Map() : readDecisions(cfg.learnCoursesFile);
+  const noPage = silent
+    ? []
+    : diff.added.filter(
+        ({ code }) => !examPages.has(code) && decisions.get(code)?.none,
+      );
+  diff.added = diff.added.filter((entry) => !noPage.includes(entry));
+
   // The hub's own cards against what aka.ms says now.
   const hub = evaluateHubCards(hubCards, diff.next, baseline.courses, probes);
   const prepHub = evaluateHubCards(
@@ -1624,61 +1788,12 @@ export async function main(cfg) {
   );
   const hubFresh = silent ? [] : hubDiff.fresh;
 
-  // A short link can point at a playlist that does not exist (a mistyped link on
-  // Microsoft's side): there is nothing to link yet, so the course is not news.
-  // It stays in the baseline marked `missing` and is asked again every run; the run
-  // its playlist exists, it is reported as new.
-  const checked = new Map();
-  const missingNow = [];
-  if (!silent) {
-    const addedCodes = new Set(diff.added.map((entry) => entry.code));
-    const recentFrom = daysBefore(cfg.today, RECHECK_DAYS);
-    const wasMissing = (code) => Boolean(baseline.courses[code]?.missing);
-    const doubtful = Object.entries(diff.next).filter(
-      ([code, entry]) =>
-        !entry.missed &&
-        (addedCodes.has(code) ||
-          wasMissing(code) ||
-          (entry.since < cfg.today && entry.since >= recentFrom)),
-    );
-    for (const [code, entry] of doubtful) {
-      await sleep(cfg.fetchDelayMs);
-      const info = await checkPlaylist(cfg, entry.playlist);
-      checked.set(code, info);
-      const unconfirmed = info.state === "unverified" && wasMissing(code);
-      if (info.state === "missing" || unconfirmed) {
-        if (!wasMissing(code))
-          missingNow.push({ code, playlist: entry.playlist });
-        diff.next[code] = { ...entry, missing: true };
-      } else if (wasMissing(code)) {
-        // It exists now (the same playlist, or the link was corrected to
-        // another one): news, as if the course had just appeared.
-        const fresh = { ...entry, since: cfg.today };
-        delete fresh.missing;
-        diff.next[code] = fresh;
-        diff.changed = diff.changed.filter((item) => item.code !== code);
-        diff.added.push({ code, playlist: entry.playlist });
-      }
-    }
-    diff.added = diff.added
-      .filter((entry) => !diff.next[entry.code]?.missing)
-      .sort((a, b) => byCodePoint(a.code, b.code));
-    diff.changed = diff.changed.filter(
-      (entry) => !diff.next[entry.code]?.missing,
-    );
-  }
-
   // The titles of the playlists the issue is about (a courtesy).
   const details = new Map();
   if (!silent) {
     for (const entry of [...diff.added, ...diff.changed]) {
       const code = entry.code;
-      const playlist = entry.playlist ?? entry.to;
-      let info = entry.playlist ? checked.get(code) : undefined;
-      if (!info) {
-        await sleep(cfg.fetchDelayMs);
-        info = await fetchPlaylistTitle(cfg, playlist);
-      }
+      const info = checked.get(code);
       details.set(code, {
         catalogTitle: catalog.get(code)?.title ?? page?.get(code) ?? "",
         playlistTitle: info.state === "ok" ? info.title : "",
@@ -1700,6 +1815,7 @@ export async function main(cfg) {
           catalog,
           details,
           examPages,
+          decisions,
         })
       : new Map();
 
@@ -1736,6 +1852,7 @@ export async function main(cfg) {
         hubKnown: hubDiff.known,
         details,
         placements,
+        decisions,
         prepFresh: prep.fresh,
         courses: diff.next,
         examPages,
@@ -1757,11 +1874,21 @@ export async function main(cfg) {
   for (const entry of diff.added) {
     console.log(`New course video: ${entry.code} (${entry.playlist})`);
   }
-  for (const entry of missingNow) {
+  for (const { code, playlist } of noPage) {
+    console.log(
+      `New course video, no issue: ${code} (${playlist}) belongs on no exam page (course tracker).`,
+    );
+  }
+  for (const { code, playlist, card, missing, other } of marked) {
     warnLoud(
-      `aka.ms/${entry.code}onYouTube points at the playlist ${entry.playlist}, which YouTube says does not exist; the course is not reported until it does.`,
+      missing
+        ? `aka.ms/${code}onYouTube points at the playlist ${playlist}, which YouTube says does not exist; ${card ? "a card uses it" : "the course is not reported until it does"}.`
+        : `aka.ms/${code}onYouTube leads to the playlist "${other}", which does not name the course.`,
       { title: ANNOTATION_TITLE },
     );
+  }
+  for (const { code, playlist } of back) {
+    console.log(`Playlist is right again: ${code} (${playlist})`);
   }
   for (const entry of diff.changed) {
     console.log(

@@ -178,7 +178,7 @@ test("one issue: created, left alone, rewritten when the list changes, closed wh
 
   w.setCatalog([page("/a", "A"), page("/b", "B")]);
   assert.match((await w.run()).out, /closed the issue/);
-  assert.equal(w.issues[0].open, false);
+  assert.equal(w.issues[0].state, "closed");
   assert.match((await w.run()).out, /no issue is open/);
   assert.match(
     readFileSync(join(w.root, "output"), "utf8"),
@@ -273,7 +273,7 @@ test("too many new titles at once are not taken over: a second issue asks a pers
 
   w.setCatalog([page("/a", "Stored"), page("/b", "Second new")]);
   assert.match((await w.run(env)).out, /Issue about titles: closed the issue/);
-  assert.equal(w.issues[0].open, false);
+  assert.equal(w.issues[0].state, "closed");
 });
 
 test("an issue about many titles shows the first fifty, so that GitHub takes it", () => {

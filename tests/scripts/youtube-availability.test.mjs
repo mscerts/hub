@@ -11,13 +11,14 @@ import {
   collectResults,
 } from "../../scripts/link-failures.mjs";
 import {
-  addGoneLinks,
+  addLinks,
   canonicalUrl,
   checkAvailability,
   checkReport,
   collectYoutubeLinks,
   goneReason,
   oembedVerdict,
+  unansweredReason,
   youtubeTarget,
 } from "../../scripts/youtube-availability.mjs";
 
@@ -231,7 +232,7 @@ test("checkAvailability: out of time, the links not asked yet stay unanswered", 
   );
 });
 
-test("addGoneLinks: one dead link per page that has it, the counters follow, the reason says what YouTube said", () => {
+test("addLinks: one dead link per page that has it, the counters follow, the reason says what YouTube said", () => {
   const rep = report({
     success: {
       "dist/a/index.html": [ok(GONE_PLAYLIST), ok(VIDEO)],
@@ -246,7 +247,7 @@ test("addGoneLinks: one dead link per page that has it, the counters follow, the
     ],
     [VIDEO, { target: youtubeTarget(VIDEO), status: 200, verdict: "ok" }],
   ]);
-  const result = addGoneLinks(rep, links, answers);
+  const result = addLinks(rep, links, answers, "gone");
   assert.deepEqual(result, { added: 2, links: [GONE_PLAYLIST] });
   assert.equal(rep.errors, 2);
   assert.equal(rep.successful, 1);
@@ -266,10 +267,11 @@ test("addGoneLinks: one dead link per page that has it, the counters follow, the
   const untouched = report({ success: { "dist/a/index.html": [ok(VIDEO)] } });
   const before = JSON.stringify(untouched);
   assert.deepEqual(
-    addGoneLinks(
+    addLinks(
       untouched,
       collectYoutubeLinks(untouched),
       new Map([[VIDEO, { target: youtubeTarget(VIDEO), verdict: "ok" }]]),
+      "gone",
     ),
     { added: 0, links: [] },
   );
@@ -281,7 +283,7 @@ test("a link added to the report is judged as a dead link by the link failure ch
     success: { "dist/a/index.html": [ok(GONE_PLAYLIST), ok(VIDEO)] },
   });
   const links = collectYoutubeLinks(rep);
-  addGoneLinks(
+  addLinks(
     rep,
     links,
     new Map([
@@ -290,6 +292,7 @@ test("a link added to the report is judged as a dead link by the link failure ch
         { target: youtubeTarget(GONE_PLAYLIST), status: 404, verdict: "gone" },
       ],
     ]),
+    "gone",
   );
   const { results } = collectResults(parseLycheeReport(JSON.stringify(rep)));
   assert.deepEqual([...results.keys()], [GONE_PLAYLIST]);
@@ -297,6 +300,96 @@ test("a link added to the report is judged as a dead link by the link failure ch
   assert.equal(result.kind, "broken");
   assert.equal(result.code, 404);
   assert.match(result.reason, /YouTube: this playlist does not exist/);
+});
+
+test("a playlist that oEmbed refuses is judged by its own page", async () => {
+  // the parts of the real pages that count (read 2026-12-30); a page without a playlist is titled "undefined"
+  const titled = (title) => `<meta property="og:title" content="${title}">`;
+  const pages = {
+    PLembedding0: titled("Exam AZ-104: Course Playlist [52 Videos]"),
+    PLremoved000: `${titled("undefined")}"text":"The playlist does not exist."`,
+    PLunclear000: titled("undefined"),
+    PLslowdown00: 429,
+  };
+  const asked = [];
+  const fetchImpl = async (address) => {
+    const url = new URL(address);
+    if (url.pathname === "/oembed") return { status: 401, body: null };
+    asked.push(url.href);
+    const page = pages[url.searchParams.get("list")];
+    return typeof page === "string"
+      ? { ok: true, status: 200, text: async () => page }
+      : { ok: false, status: page, body: null };
+  };
+  const link = (id) => `https://www.youtube.com/playlist?list=${id}`;
+  const rep = report({
+    success: {
+      "dist/a/index.html": [...Object.keys(pages).map(link), VIDEO].map(ok),
+    },
+  });
+  const result = await checkReport(rep, { intervalMs: 0, fetchImpl });
+  assert.equal(asked.length, 4, "a video has no such page");
+  assert.match(
+    asked[0],
+    /^https:\/\/www\.youtube\.com\/playlist\?list=.*&hl=en$/,
+  );
+  assert.deepEqual(result.links, [link("PLremoved000")]);
+  assert.equal(result.gone, 1);
+  assert.equal(result.unknown, 3);
+  const { results } = collectResults(parseLycheeReport(JSON.stringify(rep)));
+  assert.equal(results.has(link("PLembedding0")), false, "it is there");
+  const gone = results.get(link("PLremoved000"));
+  assert.equal(gone.kind, "broken");
+  assert.match(
+    gone.reason,
+    /does not exist or was removed \(its page says so\)/,
+  );
+});
+
+test("a link without a clear answer reaches the link failure check as a warning, whatever became of the others", async () => {
+  const links = Array.from({ length: 12 }, (_, i) =>
+    ok(`https://www.youtube.com/watch?v=video${String(i).padStart(6, "0")}`),
+  );
+  const odd = [
+    ["https://www.youtube.com/watch?v=privateVid1", 401],
+    ["https://www.youtube.com/watch?v=slowDown001", 429],
+    ["https://www.youtube.com/watch?v=timedOut001", "throw"],
+  ];
+  const gone = (n) =>
+    Object.fromEntries(
+      links.slice(0, n).map(({ url }) => [url.split("v=")[1], 404]),
+    );
+  for (const [n, added] of [
+    [1, 1],
+    [11, 0], // so many that YouTube's answers cannot be right
+  ]) {
+    const rep = report({
+      success: {
+        "dist/a/index.html": [...links, ...odd.map(([url]) => ok(url))],
+      },
+    });
+    const result = await checkReport(rep, {
+      intervalMs: 0,
+      fetchImpl: fakeFetch({
+        ...gone(n),
+        ...Object.fromEntries(odd.map(([url, s]) => [url.split("v=")[1], s])),
+      }),
+    });
+    assert.deepEqual(
+      { added: result.added, silent: result.silent, errors: rep.errors },
+      { added, silent: 3, errors: added + 3 },
+    );
+    const { results } = collectResults(parseLycheeReport(JSON.stringify(rep)));
+    for (const [url, status] of odd) {
+      const { kind, reason } = results.get(url);
+      assert.equal(kind, "warning", url);
+      assert.equal(
+        reason,
+        unansweredReason(status === "throw" ? null : status),
+      );
+    }
+  }
+  assert.match(unansweredReason(401), /private, or not to be embedded/);
 });
 
 test("checkReport: a few missing links are added; a flood of them is not trusted", async () => {
@@ -427,12 +520,16 @@ test("the command adds a missing playlist to the report and leaves the rest of i
     });
     assert.equal(result.status, 0, result.stderr);
     const written = JSON.parse(readFileSync(file, "utf8"));
-    assert.deepEqual(Object.keys(written.error_map), [
-      "dist/power/pl-900/index.html",
-    ]);
-    assert.equal(written.error_map["dist/power/pl-900/index.html"].length, 1);
-    assert.equal(written.errors, 1);
-    // the other links are as lychee left them; 401 added nothing
+    // the missing playlist as a dead link, the video that oEmbed refuses as one without a clear answer
+    assert.deepEqual(
+      Object.entries(written.error_map).map(([page, list]) => [
+        page,
+        list.map(({ status }) => status.code),
+      ]),
+      [["dist/power/pl-900/index.html", [401, 404]]],
+    );
+    assert.equal(written.errors, 2);
+    // the other links are as lychee left them
     assert.deepEqual(written.success_map, rep.success_map);
     assert.equal(server.asked.length, 3, "the GitHub link is not asked about");
     assert.match(result.stdout, /3 videos and playlists: 1 do not exist/);
@@ -496,13 +593,13 @@ test("the command writes nothing in a dry run or when nothing is missing, and do
   }
 });
 
-test("the command never fails the job: a dead endpoint only means nothing is added", async () => {
+test("the command never fails the job: a dead endpoint makes no link dead", async () => {
   const dir = tempDir();
   const file = join(dir, "external.json");
-  const text = JSON.stringify(
-    report({ success: { "dist/a/index.html": [ok(VIDEO), ok(PLAYLIST)] } }),
-  );
-  writeFileSync(file, text);
+  const rep = report({
+    success: { "dist/a/index.html": [ok(VIDEO), ok(PLAYLIST)] },
+  });
+  writeFileSync(file, JSON.stringify(rep));
   const result = await run({
     LYCHEE_JSON: file,
     OEMBED_URL: "http://127.0.0.1:9/oembed",
@@ -511,7 +608,13 @@ test("the command never fails the job: a dead endpoint only means nothing is add
   });
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /2 gave no clear answer/);
-  assert.equal(readFileSync(file, "utf8"), text);
+  const { results } = collectResults(
+    parseLycheeReport(readFileSync(file, "utf8")),
+  );
+  assert.deepEqual(
+    [...results.values()].map(({ kind }) => kind),
+    ["warning", "warning"],
+  );
 });
 
 // --- the workflow -----------------------------------------------------------------------------------------

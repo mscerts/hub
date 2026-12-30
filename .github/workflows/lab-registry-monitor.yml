@@ -13,7 +13,7 @@ on:
         type: boolean
         default: false
       max_page_reads:
-        description: "How many unit pages one run may read to look for demo links (default 1000; a module is never split). Leave empty for the default"
+        description: "How many unit pages one run may read to look for demo links (default 3000; a module is never split, and after 40 minutes no further one is read). Leave empty for the default"
         type: string
         default: ""
 
@@ -26,7 +26,9 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # 3,000 unit pages take about 37 minutes. The script stops reading after 40
+    # (PAGE_READ_MINUTES), because a job that is stopped here saves nothing.
+    timeout-minutes: 60
     permissions:
       contents: write
       issues: write

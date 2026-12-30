@@ -10,7 +10,10 @@
 //     tracker keeps the links that failed last time), so a host that was down for
 //     an hour or a rate-limited answer never opens an issue;
 //   - 403, 429, 5xx, timeouts and unclear network errors are warnings (job summary
-//     only), never failures, and never change what the tracker knows about a link;
+//     only), never failures, and never change what the tracker knows about a dead link.
+//     A link that gives no clear answer for ten days in a row goes into an issue of its
+//     own, to be opened by hand (scripts/lib/unanswered-links.mjs, the tracker's
+//     `unanswered` map);
 //   - ONE issue (stable title, label broken-link) lists the confirmed dead links
 //     with the source files that contain them (file:line) and what to do. A later
 //     run edits that issue and comments when links are added or fixed instead of
@@ -109,6 +112,13 @@ import {
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { annotate, appendStepSummary, writeOutput } from "./lib/actions.mjs";
 import { ensureLabel, listOpenIssues, makeGh } from "./lib/gh.mjs";
+import { closedByHand } from "./lib/list-issue.mjs";
+import {
+  UNANSWERED_DAYS,
+  UNANSWERED_ISSUE_TITLE,
+  advanceUnanswered,
+  keepUnansweredIssue,
+} from "./lib/unanswered-links.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -119,6 +129,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 /** The one issue that lists the confirmed dead links: runs find the open one by this exact title. */
 export const DEAD_LINKS_ISSUE_TITLE = "Link Checker: dead external links";
 export const DEAD_LINKS_ISSUE_LABEL = "broken-link";
+const LABEL_LOOK = {
+  color: "d93f0b",
+  description: "A link on the site no longer works",
+};
 /** The issue that says the external check itself could not be trusted. */
 export const CHECK_FAILED_ISSUE_TITLE = "Link Checker: external check failed";
 export const CHECK_FAILED_ISSUE_LABEL = "bug";
@@ -804,6 +818,40 @@ const validRedirect = (entry) =>
     (Array.isArray(entry.pages) &&
       entry.pages.every((page) => typeof page === "string")));
 
+/** A record of a link without a clear answer: since when, and when a person last opened it. */
+const validUnanswered = (entry) =>
+  isPlainObject(entry) &&
+  ISO_DAY.test(entry.firstSeen ?? "") &&
+  (entry.opened === undefined || ISO_DAY.test(entry.opened));
+
+/**
+ * The records of a map that the tracker only has while there is something in it: a file without it is
+ * an old one, or one with nothing to keep, not a corrupt one.
+ */
+function readRecords(data, name, isValid, pick) {
+  const map = data[name] ?? {};
+  if (!isPlainObject(map)) {
+    throw new Error(`The tracker has a "${name}" that is not an object`);
+  }
+  return Object.fromEntries(
+    Object.entries(map).map(([url, entry]) => {
+      if (!isValid(entry)) {
+        throw new Error(
+          `The tracker entry for ${plain(url, 100)} (${name}) is malformed`,
+        );
+      }
+      return [url, pick(entry)];
+    }),
+  );
+}
+
+/** A tracker with only those of its two optional maps that hold something. */
+const withRecords = (failing, redirects, unanswered) => ({
+  failing,
+  ...(Object.keys(redirects).length > 0 ? { redirects } : {}),
+  ...(Object.keys(unanswered).length > 0 ? { unanswered } : {}),
+});
+
 /** Validate the tracker file's text. Throws on a corrupt file (a failsafe, not a silent reset). */
 export function parseTracker(text) {
   let data;
@@ -827,33 +875,25 @@ export function parseTracker(text) {
       reason: String(entry.reason ?? ""),
     };
   }
-  // `redirects` is newer than the file: a tracker without it is an old one, not a corrupt one
-  if (data.redirects === undefined) return { failing };
-  if (!isPlainObject(data.redirects)) {
-    throw new Error('The tracker has a "redirects" that is not an object');
-  }
-  const redirects = {};
-  for (const [url, entry] of Object.entries(data.redirects)) {
-    if (!validRedirect(entry)) {
-      throw new Error(
-        `The tracker entry for ${plain(url, 100)} (redirects) is malformed`,
-      );
-    }
-    redirects[url] = {
+  return withRecords(
+    failing,
+    readRecords(data, "redirects", validRedirect, (entry) => ({
       firstSeen: entry.firstSeen,
       lastSeen: entry.lastSeen,
       runs: entry.runs,
       final: entry.final,
       codes: entry.codes,
       pages: entry.pages ?? [],
-    };
-  }
-  return Object.keys(redirects).length > 0
-    ? { failing, redirects }
-    : { failing };
+    })),
+    readRecords(data, "unanswered", validUnanswered, (entry) => ({
+      firstSeen: entry.firstSeen,
+      reason: String(entry.reason ?? ""),
+      ...(entry.opened ? { opened: entry.opened } : {}),
+    })),
+  );
 }
 
-/** The file text of a tracker: sorted keys, and no `redirects` key while there is none to keep. */
+/** The file text of a tracker: sorted keys, and no `redirects` or `unanswered` while there is none to keep. */
 export function serializeTracker(tracker) {
   const failing = {};
   for (const url of Object.keys(tracker.failing).sort()) {
@@ -868,6 +908,16 @@ export function serializeTracker(tracker) {
       const { firstSeen, lastSeen, runs, final, codes, pages } = known[url];
       file.redirects[url] = { firstSeen, lastSeen, runs, final, codes, pages };
     }
+  }
+  const silent = Object.keys(tracker.unanswered ?? {}).sort();
+  if (silent.length > 0) {
+    file.unanswered = Object.fromEntries(
+      silent.map((url) => {
+        // JSON leaves out an `opened` that is undefined
+        const { firstSeen, reason, opened } = tracker.unanswered[url];
+        return [url, { firstSeen, reason, opened }];
+      }),
+    );
   }
   return `${JSON.stringify(file, null, 2)}\n`;
 }
@@ -904,7 +954,8 @@ const streakOptions = (options) => ({
  *   hard failure (broken / unreachable)                    -> advanceEntry
  *   warning        an inconclusive answer: the record, if any, is kept exactly as it was
  *   not in this run (fine again, or removed from the site)  -> dropped
- * The `redirects` of the tracker are advanced by advanceRedirects.
+ * The `redirects` of the tracker are advanced by advanceRedirects, its `unanswered` by
+ * advanceUnanswered.
  */
 export function advanceTracker(previous, results, today, options = {}) {
   const streak = streakOptions(options);
@@ -1385,6 +1436,8 @@ const normalizeBody = (text) =>
  *                       returns, if any (never a second issue; with several open copies, only
  *                       the oldest is touched);
  *   inactive, some open close each with `closeComment`.
+ * With `today`, an issue that a person closed lately (closedByHand) stays closed while
+ * `changeComment` finds nothing new in it.
  * The state is the open issue, not the tracker: every run re-derives it. When the issue is
  * needed a failed lookup or write throws (nothing was written yet); when it is only being
  * closed a failure is reported and the next run tries again. The text of the open issue is
@@ -1401,6 +1454,7 @@ export function syncIssue({
   body,
   changeComment = () => null,
   closeComment,
+  today = null,
 }) {
   const result = (action, extra = {}) => ({
     action,
@@ -1434,6 +1488,10 @@ export function syncIssue({
       return result(changed || comment ? "updated" : "unchanged", {
         number: issue.number,
       });
+    }
+    const closed = today && closedByHand(gh, { title, label, today });
+    if (closed && !changeComment(closed)) {
+      return result("left closed for now", { number: closed.number });
     }
     ensureLabel(gh, label, {
       color: labelColor,
@@ -1603,6 +1661,7 @@ export function buildSummary({
   today,
   redirects = null,
   redirectReportable = [],
+  toOpen = [],
 }) {
   const hard = [...results.values()].filter((r) => r.kind !== "warning");
   const warnings = [...results.values()].filter((r) => r.kind === "warning");
@@ -1633,7 +1692,7 @@ export function buildSummary({
     }
     lines.push(
       "",
-      "### Warnings (403, 429, 5xx, timeouts, network errors): not failures, never reported",
+      "### Warnings (403, 429, 5xx, timeouts, network errors): not failures",
       "",
     );
     for (const [host, n] of [...byHost]
@@ -1643,7 +1702,7 @@ export function buildSummary({
     }
     lines.push(
       "",
-      "A host that shows up here every day cannot be verified by this check: add it to `exclude` in `lychee-external.toml`, with the reason.",
+      `A link that gives no clear answer for ${UNANSWERED_DAYS} days in a row goes into the issue "${UNANSWERED_ISSUE_TITLE}": ${toOpen.length} on its list now.`,
     );
   }
   if (redirects) {
@@ -1848,30 +1907,31 @@ export function runReport(cfg) {
   const advanced = advanceTracker(previous, results, cfg.today, cfg);
   const reportable = reportableEntries(advanced, cfg.reportAfterRuns);
   const redirectRun = judgeRedirects(cfg, report, results, previous);
-  const next =
-    Object.keys(redirectRun.redirects).length > 0
-      ? { ...advanced, redirects: redirectRun.redirects }
-      : advanced;
-  const redirectReportable = reportableRedirects(next, cfg.reportAfterRuns);
+  const { redirects } = redirectRun;
+  const redirectReportable = reportableRedirects(
+    { redirects },
+    cfg.reportAfterRuns,
+  );
   const issueActive = reportable.length > 0 || redirectReportable.length > 0;
 
   // 3. the dead-links issue (BEFORE the tracker is written)
+  const pagesOf = (url) =>
+    [...(results.get(url)?.pages ?? [])].map((p) =>
+      pageFromInput(p, basename(cfg.distDir)),
+    );
+  let index;
+  const locate = (url, max) =>
+    lookupLocations(
+      (index ??= buildSourceIndex(cfg.srcDir, cfg.root)),
+      url,
+      max,
+    );
   const locations = new Map();
   const pages = new Map();
-  if (issueActive) {
-    const index = buildSourceIndex(cfg.srcDir, cfg.root);
-    for (const entry of [...reportable, ...redirectReportable]) {
-      locations.set(entry.url, lookupLocations(index, entry.url));
-    }
-    for (const entry of reportable) {
-      pages.set(
-        entry.url,
-        [...(results.get(entry.url)?.pages ?? [])].map((p) =>
-          pageFromInput(p, basename(cfg.distDir)),
-        ),
-      );
-    }
+  for (const { url } of [...reportable, ...redirectReportable]) {
+    locations.set(url, locate(url));
   }
+  for (const { url } of reportable) pages.set(url, pagesOf(url));
   const body = issueActive
     ? buildDeadLinksBody(reportable, {
         locations,
@@ -1885,8 +1945,8 @@ export function runReport(cfg) {
     enabled,
     title: DEAD_LINKS_ISSUE_TITLE,
     label: DEAD_LINKS_ISSUE_LABEL,
-    labelColor: "d93f0b",
-    labelDescription: "A link on the site no longer works",
+    labelColor: LABEL_LOOK.color,
+    labelDescription: LABEL_LOOK.description,
     active: issueActive,
     body,
     changeComment: (open) => {
@@ -1917,6 +1977,7 @@ export function runReport(cfg) {
         : null;
     },
     closeComment: buildCloseComment({ today: cfg.today, runUrl: cfg.runUrl }),
+    today: cfg.today,
   });
   if (issue.error) {
     annotateRun(
@@ -1925,6 +1986,28 @@ export function runReport(cfg) {
       `Could not close the dead-links issue (${issue.error}); the next run tries again.`,
     );
   }
+  // the links nobody can judge from here; one that stands in the issue above is not asked about twice
+  const listed = new Set(
+    [...reportable, ...redirectReportable].map(({ url }) => url),
+  );
+  const unanswered = keepUnansweredIssue({
+    gh,
+    enabled,
+    label: DEAD_LINKS_ISSUE_LABEL,
+    look: LABEL_LOOK,
+    records: advanceUnanswered(
+      previous.unanswered ?? {},
+      new Map([...results].filter(([url]) => !listed.has(url))),
+      cfg.today,
+    ),
+    today: cfg.today,
+    placesOf: (url) => {
+      const places = locate(url, Infinity).places;
+      return places.length
+        ? [...new Set(places.map((place) => place.replace(/:\d+$/, "")))]
+        : pagesOf(url);
+    },
+  });
   // a healthy run ends the "check failed" alert
   const recovered = syncIssue({
     gh,
@@ -1943,6 +2026,7 @@ export function runReport(cfg) {
   }
 
   // 4. the tracker (only when something changed: no churn commits)
+  const next = withRecords(advanced.failing, redirects, unanswered.records);
   const serialized = serializeTracker(next);
   const stored = existsSync(cfg.trackerFile)
     ? readFileSync(cfg.trackerFile, "utf8")
@@ -1965,6 +2049,7 @@ export function runReport(cfg) {
     today: cfg.today,
     redirects: redirectRun,
     redirectReportable,
+    toOpen: unanswered.due,
   });
   appendStepSummary(cfg.stepSummary, summary);
   console.log(summary);
@@ -1977,16 +2062,19 @@ export function runReport(cfg) {
     annotateRun(
       cfg,
       "warning",
-      `${warningCount} links answered with 403, 429, 5xx, a timeout or a network error; they are warnings only (see the job summary).`,
+      `${warningCount} links answered with 403, 429, 5xx, a timeout or a network error; they are warnings only (see the job summary). After ${UNANSWERED_DAYS} days in a row such a link goes into the issue "${UNANSWERED_ISSUE_TITLE}".`,
     );
   }
   annotateRedirects(cfg, redirectRun);
-  if (cfg.dryRun && issueActive) {
-    console.log(`DRY_RUN: the issue would say:\n\n${body}\n`);
+  for (const text of [body, unanswered.body]) {
+    if (cfg.dryRun && text) {
+      console.log(`DRY_RUN: the issue would say:\n\n${text}\n`);
+    }
   }
   console.log(
     `Issue "${DEAD_LINKS_ISSUE_TITLE}": ${issue.action}${issue.number ? ` (#${issue.number})` : ""}; tracker ${trackerUpdated ? "updated" : "unchanged"}`,
   );
+  console.log(`Issue "${UNANSWERED_ISSUE_TITLE}": ${unanswered.note}`);
   return {
     exitCode: 0,
     outputs: {

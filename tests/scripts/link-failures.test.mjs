@@ -1417,7 +1417,7 @@ const fields = (arg("--json") ?? "").split(",").filter(Boolean);
 const pick = (issue) => Object.fromEntries(fields.map((f) => [f, issue[f]]));
 if (command === "issue list") {
   const label = arg("--label");
-  console.log(JSON.stringify(state.issues.filter((i) => i.state === "open" && i.labels.includes(label)).map(pick)));
+  console.log(JSON.stringify(state.issues.filter((i) => i.state === arg("--state") && i.labels.includes(label)).map(pick)));
 } else if (command === "issue view") {
   console.log(JSON.stringify(pick(find())));
 } else if (command === "label list") {
@@ -1434,6 +1434,8 @@ if (command === "issue list") {
   find().comments.push(stdin); save();
 } else if (command === "issue close") {
   const issue = find(); issue.state = "closed"; issue.comments.push(arg("--comment")); save();
+} else if (args[0] === "api") {
+  console.log(state.issues.find((i) => args[1].endsWith("/issues/" + i.number)).closedBy);
 }
 `;
 
@@ -1544,20 +1546,25 @@ test("the daily lifecycle: baseline, confirmation, quiet days, change, fix", asy
   const dnsFail = fail(DEAD2, DNS, AZ104_PAGE);
   const w = (...failures) => ({ report: lycheeReport({ failures }) });
 
-  // week 1: a silent baseline; warnings are counted but not tracked
-  let r = judge(world, {
-    ...w(
-      fail(DEAD, NOT_FOUND),
-      dnsFail,
-      fail(VIDEO, UNAVAILABLE),
-      fail("https://p.example/", FORBIDDEN),
-    ),
-    today: "2026-10-12",
-  });
+  // week 1: a silent baseline; warnings are counted and only their first day is kept
+  const first = w(
+    fail(DEAD, NOT_FOUND),
+    dnsFail,
+    fail("https://p.example/", FORBIDDEN),
+    fail("https://q.example/", UNAVAILABLE),
+  );
+  let r = judge(world, { ...first, today: "2026-10-12" });
   assert.equal(r.status, 0, r.stderr);
   assert.deepEqual(r.writes, []);
   assert.deepEqual(Object.keys(r.tracker.failing).sort(), [DEAD, DEAD2].sort());
   assert.equal(r.tracker.failing[DEAD].runs, 1);
+  assert.deepEqual(r.tracker.unanswered, {
+    "https://p.example/": { firstSeen: "2026-10-12", reason: "403 Forbidden" },
+    "https://q.example/": {
+      firstSeen: "2026-10-12",
+      reason: "503 Service Unavailable",
+    },
+  });
   assert.deepEqual(r.outputs, {
     tracker_updated: "true",
     reported_count: "0",
@@ -1566,10 +1573,7 @@ test("the daily lifecycle: baseline, confirmation, quiet days, change, fix", asy
   });
 
   // the same day again: nothing new, nothing written
-  r = judge(world, {
-    ...w(fail(DEAD, NOT_FOUND), dnsFail),
-    today: "2026-10-12",
-  });
+  r = judge(world, { ...first, today: "2026-10-12" });
   assert.equal(r.outputs.tracker_updated, "false");
   assert.deepEqual(r.writes, []);
 
@@ -1601,15 +1605,18 @@ test("the daily lifecycle: baseline, confirmation, quiet days, change, fix", asy
   assert.equal(r.outputs.tracker_updated, "true");
   assert.match(readText(world.report), /404 Not Found/);
 
-  // weeks 3: still dead -> no new issue, no comment, no tracker change (no churn commit)
-  r = judge(world, { ...w(fail(DEAD, NOT_FOUND)), today: "2026-10-26" });
+  // week 3: still dead -> no new issue, no comment, no tracker change (no churn commit)
+  r = judge(world, {
+    ...w(fail(DEAD, NOT_FOUND), fail(VIDEO, UNAVAILABLE)),
+    today: "2026-10-26",
+  });
   assert.deepEqual(r.writes, []);
   assert.equal(r.outputs.tracker_updated, "false");
   assert.equal(r.issues.length, 1);
-  // the listings never ask for texts; the one open issue's text is read once, by its number
+  // the listings (one per kind of issue) never ask for texts; the one open issue's text is read once, by its number
   assert.deepEqual(
     r.calls.map((c) => c.command),
-    ["issue list", "issue view", "issue list"],
+    ["issue list", "issue view", "issue list", "issue list"],
   );
   for (const call of r.calls.filter((c) => c.command === "issue list")) {
     assert.equal(call.args.at(-1), "number,title");
@@ -1672,6 +1679,62 @@ test("an inconclusive week in between does not break the streak", async () => {
   const confirmed = run(NOT_FOUND, "2026-10-26");
   assert.equal(confirmed.tracker.failing[DEAD].runs, 2);
   assert.equal(confirmed.issues.length, 1);
+});
+
+test("a link without a clear answer for ten days is to be opened by hand; whoever closes that issue has done so", async () => {
+  const world = await makeWorld();
+  const SILENT = "https://github.com/old/video-list";
+  await writeFile(
+    join(world.hub, "src/content/docs/security/SILENT.mdx"),
+    `<LinkCard href="${SILENT}" />\n\n[again](${SILENT})\n`,
+  );
+  const on = (today, ...failures) =>
+    judge(world, { report: lycheeReport({ failures }), today });
+  const silent = [fail(SILENT, FORBIDDEN), fail(DEAD, FORBIDDEN)];
+
+  // DEAD is a confirmed dead link before its website starts to refuse the check
+  on("2026-10-10", fail(DEAD, NOT_FOUND));
+  on("2026-10-11", fail(DEAD, NOT_FOUND));
+  const start = on("2026-10-12", ...silent);
+  assert.deepEqual(start.tracker.unanswered, {
+    [SILENT]: { firstSeen: "2026-10-12", reason: "403 Forbidden" },
+  });
+  const ninth = on("2026-10-20", ...silent);
+  assert.equal(ninth.issues.length, 1, "only the dead link so far");
+  assert.equal(ninth.outputs.tracker_updated, "false", "no commit in between");
+
+  const tenth = on("2026-10-21", ...silent);
+  assert.equal(tenth.status, 0, tenth.stderr);
+  const [dead, issue] = tenth.issues;
+  assert.equal(issue.title, "Link Checker: links to open by hand");
+  assert.deepEqual(issue.labels, ["broken-link"]);
+  assert.ok(
+    issue.body.includes(
+      `| <${SILENT}> | 403 Forbidden | 2026-10-12 | \`src/content/docs/security/SILENT.mdx\` |`,
+    ),
+    "the file once, without a line number",
+  );
+  assert.ok(!issue.body.includes(DEAD), "it stands in the other issue");
+  assert.ok(dead.body.includes(DEAD));
+  assert.match(tenth.stdout, /open by hand": 1 on its list now/);
+  assert.equal(tenth.outputs.reported_count, "1");
+  assert.deepEqual(on("2026-10-22", ...silent).writes, []);
+
+  const state = readJson(world.ghState);
+  Object.assign(state.issues[1], {
+    state: "closed",
+    closedAt: "2026-10-22T17:00:00Z",
+    closedBy: "User",
+  });
+  writeFileSync(world.ghState, JSON.stringify(state));
+  const noted = on("2026-10-23", ...silent);
+  assert.deepEqual(noted.writes, []);
+  assert.equal(noted.tracker.unanswered[SILENT].opened, "2026-10-22");
+  assert.equal(noted.outputs.tracker_updated, "true");
+  const later = on("2027-04-19", ...silent);
+  assert.deepEqual(later.writes, []);
+  assert.equal(later.outputs.tracker_updated, "false");
+  assert.equal(on("2027-04-20", ...silent).issues.length, 3, "180 days later");
 });
 
 test("the captured answers give the same tracker and the same issue text however lychee lists them: a repeated run edits nothing", async () => {
@@ -1764,6 +1827,36 @@ test("a dead link on five pages is described in site order whatever order lychee
   }
 });
 
+test("an issue that a person closed stays closed for a week while its links are the same, and a new dead link opens one at once", async () => {
+  const world = await makeWorld();
+  const on = (today, ...urls) =>
+    judge(world, {
+      report: lycheeReport({ failures: urls.map((u) => fail(u, NOT_FOUND)) }),
+      today,
+    });
+  const closeByHand = (day) => {
+    const state = readJson(world.ghState);
+    Object.assign(state.issues.at(-1), {
+      state: "closed",
+      closedAt: `${day}T09:00:00Z`,
+      closedBy: "User",
+    });
+    writeFileSync(world.ghState, JSON.stringify(state));
+  };
+  on("2026-10-12", DEAD);
+  assert.equal(on("2026-10-13", DEAD).issues.length, 1);
+  closeByHand("2026-10-14");
+  for (const day of ["2026-10-15", "2026-10-20"]) {
+    const quiet = on(day, DEAD);
+    assert.deepEqual(quiet.writes, [], day);
+    assert.match(quiet.stdout, /left closed for now \(#1\)/, day);
+  }
+  assert.equal(on("2026-10-21", DEAD).issues.length, 2);
+  closeByHand("2026-10-21");
+  assert.equal(on("2026-10-22", DEAD, DEAD2).issues.length, 2);
+  assert.equal(on("2026-10-23", DEAD, DEAD2).issues.length, 3);
+});
+
 test("an open issue with a huge text is not listed: its text is read by its number and the run still edits it", async () => {
   const world = await makeWorld();
   const data = { report: lycheeReport({ failures: [fail(DEAD, NOT_FOUND)] }) };
@@ -1791,7 +1884,14 @@ test("an open issue with a huge text is not listed: its text is read by its numb
   assert.equal(r.status, 0, r.stderr);
   assert.deepEqual(
     r.calls.map((c) => c.command),
-    ["issue list", "issue view", "issue edit", "issue comment", "issue list"],
+    [
+      "issue list",
+      "issue view",
+      "issue edit",
+      "issue comment",
+      "issue list",
+      "issue list",
+    ],
   );
   assert.equal(r.calls[0].args.at(-1), "number,title");
   assert.match(r.issues[0].body, /AzureArchitectureExampleScenarios/);
@@ -2803,6 +2903,27 @@ test("the tracker file keeps its old shape until a link redirects to a parent pa
   );
 });
 
+test("the links without a clear answer are kept in the tracker file, and only while there are any", () => {
+  const read = (unanswered) =>
+    parseTracker(JSON.stringify({ failing: {}, unanswered }));
+  const waiting = { firstSeen: "2026-10-12", reason: "403 Forbidden" };
+  const opened = { ...waiting, opened: "2026-10-22" };
+  const tracker = read({ [DEAD2]: opened, [DEAD]: waiting });
+  assert.deepEqual(tracker.unanswered, { [DEAD2]: opened, [DEAD]: waiting });
+  const text = serializeTracker(tracker);
+  assert.deepEqual(Object.keys(JSON.parse(text).unanswered), [DEAD, DEAD2]);
+  assert.equal(serializeTracker(parseTracker(text)), text);
+  assert.deepEqual(read({}), { failing: {} });
+  for (const bad of [
+    { reason: "403" },
+    { ...waiting, firstSeen: "yesterday" },
+    { ...waiting, opened: "last week" },
+    "text",
+  ])
+    assert.throws(() => read({ [DEAD]: bad }), /malformed/);
+  assert.throws(() => read([]), /"unanswered"/);
+});
+
 test("a link that redirects to a parent page follows the streak rules of a dead link: two runs, once a day, then frozen", () => {
   const A = "https://www.microsoft.com/events/category/a";
   const candidate = (over = {}) => ({
@@ -3208,7 +3329,7 @@ test("the captured redirects: unreported on the first run, reported on the secon
   }
   assert.deepEqual(
     r.calls.map((c) => c.command),
-    ["issue list", "issue view", "issue list"],
+    ["issue list", "issue view", "issue list", "issue list"],
   );
 
   // the programme page is back (or the card is gone): the issue closes and the tracker forgets
@@ -3819,7 +3940,7 @@ test.serial(
         "entities in the HTML are decoded",
       );
 
-      // week 1: baseline; week 2: the 404 is confirmed, the 429/503/timeout never are
+      // week 1: baseline; week 2: the 404 is confirmed, the 429/503/timeout are not dead links
       let r = await week("2026-10-12");
       assert.equal(r.status, 0, r.stderr);
       assert.deepEqual(r.writes, []);
@@ -3839,12 +3960,23 @@ test.serial(
       assert.match(r.issues[0].body, /`\/certs\/local\/`/);
       assert.doesNotMatch(r.issues[0].body, /limited|flaky|slow/);
 
-      // the page is fixed: the issue closes and the tracker is empty
+      // the page is fixed: the issue closes and no dead link is left; the three that never gave a
+      // clear answer are to be opened by hand by now
       server.state.goneStatus = 200;
       r = await week("2026-10-26");
       assert.equal(r.status, 0, r.stderr);
       assert.equal(r.issues[0].state, "closed");
-      assert.deepEqual(r.tracker, { failing: {} });
+      assert.deepEqual(r.tracker.failing, {});
+      const silent = ["flaky", "limited", "slow"];
+      assert.deepEqual(
+        Object.keys(r.tracker.unanswered),
+        silent.map((name) => `${server.origin}/allowed/${name}`),
+      );
+      assert.equal(r.issues[1].title, "Link Checker: links to open by hand");
+      for (const name of silent)
+        assert.ok(
+          r.issues[1].body.includes(`${server.origin}/allowed/${name}`),
+        );
     } finally {
       await server.close();
     }

@@ -29,8 +29,9 @@
  *   - the course list or learnsync's data cannot be read, or the catalog lists fewer than MIN_COURSES courses;
  *   - more than MAX_GONE_PCT of the tracked courses are missing from the catalog at once (FORCE_BASELINE=1 accepts it);
  *   - no exam page found in the hub, or a corrupt file.
- * A course counts as removed only after it is missing two runs in a row. The Applied Skills list is optional: when it
- * cannot be read the skills of the entries stay as they are.
+ * A course counts as removed only when the catalog does not list it and its own page is gone as well
+ * (scripts/lib/page-gone.mjs). The Applied Skills list is optional: when it cannot be read the skills of the entries
+ * stay as they are.
  *
  * Env overrides (defaults shown):
  *   COURSES_URL        https://learn.microsoft.com/api/catalog/?type=courses&locale=en-us
@@ -82,6 +83,7 @@ import {
 import { closeOpenIssues, raiseIssue } from "./failure-issue.mjs";
 import { appendStepSummary, warnLoud, writeOutput } from "./lib/actions.mjs";
 import { EXAM_AREAS } from "./lib/areas.mjs";
+import { pageState } from "./lib/page-gone.mjs";
 import {
   buildReport,
   checkHub,
@@ -97,6 +99,7 @@ import {
 } from "./lib/learn-courses.mjs";
 import { courseModules, describeSuggestion } from "./lib/course-placement.mjs";
 import { makeGh } from "./lib/gh.mjs";
+import { dueAgain } from "./lib/list-issue.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -206,6 +209,18 @@ async function readJson(url, file, cfg, fetchImpl) {
   const res = await fetchRetry(url, cfg, fetchImpl);
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   return res.json();
+}
+
+/** What the page of a course says that the catalog does not list any more (pageState). */
+async function askCoursePage(cfg, path, fetchImpl) {
+  if (!path) return "unknown";
+  const address = new URL(`/en-us${path}`, cfg.coursesUrl).href;
+  try {
+    const answer = await fetchRetry(address, cfg, fetchImpl);
+    return pageState(answer, address);
+  } catch {
+    return "unknown";
+  }
 }
 
 const readOptionalJson = (file) => {
@@ -389,6 +404,14 @@ async function runSync(
         `${missing.length} of ${tracked.length} tracked courses are missing from the catalog at once (more than ${cfg.maxGonePct} percent): the data probably changed shape. Run again with FORCE_BASELINE=1 if the change is real.`,
       );
 
+    // the page of each missing course says whether it is really gone
+    const coursePages = new Map();
+    for (const { key, number, url } of missing) {
+      const state = await askCoursePage(cfg, url, fetchImpl);
+      log(`${number || key} is not in the catalog, its page: ${state}`);
+      coursePages.set(key, state);
+    }
+
     // 5. the placement's world: learnsync's learning paths and modules, the study guides
     let world;
     try {
@@ -425,6 +448,7 @@ async function runSync(
       videos,
       propose,
       describe: describeSuggestion,
+      coursePages,
       today: cfg.today,
     });
     const view = checkHub({
@@ -508,7 +532,8 @@ async function runSync(
 
 /**
  * The running issue: created when something needs a person, a comment when the list changed since the last report,
- * closed when nothing is left. The same list as the last report does nothing (no gh call at all).
+ * closed when nothing is left. The same list as the last report does nothing while its issue is open, and for a week
+ * after a person closed it.
  */
 export function syncIssue(
   cfg,
@@ -520,7 +545,8 @@ export function syncIssue(
     return report ? { action: "skipped", number: null } : none;
   const gh = ghRunner ?? makeGh({ ghCliScript: cfg.ghCliScript });
   if (report) {
-    if (previous?.signature && previous.signature === signature) return none;
+    const about = { title: ISSUE_TITLE, label: ISSUE_LABEL, today: cfg.today };
+    if (previous?.signature === signature && !dueAgain(gh, about)) return none;
     const run = cfg.runUrl ? `\n\nRun: ${cfg.runUrl}` : "";
     return raiseIssue({
       gh,

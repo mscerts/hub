@@ -144,6 +144,38 @@ test("verifyBuiltHtmlAnchorsAndAssets names the pages whose menus nothing opens 
   }
 });
 
+test("verifyBuiltHtmlAnchorsAndAssets names the exam, lab and contact pages with a heading that skips a level", async () => {
+  const page = (inner) =>
+    `<!DOCTYPE html><html><body><h3>Menu</h3><main>${inner}</main></body></html>`;
+  const dist = makeScratchDist({
+    "certs/azure/az-104/index.html": page(
+      "<h1>AZ-104</h1><h2>Get Started</h2><template><h6>x</h6></template><h2>Resources</h2><h3>Text</h3><h2>MeasureUp</h2>",
+    ),
+    "certs/azure/az-305/index.html": page(
+      '<h1>AZ-305</h1><h3 class="m-0">Get <b>Started</b></h3><h5>x</h5>',
+    ),
+    "certs/labs/azure/az-104/index.html": page(
+      "<h1>Labs</h1><h2 hidden>Applied Skills</h2><h4>One</h4>",
+    ),
+    "certs/changelog/az-104/index.html": page(
+      '<h1>Changes</h1><h3 aria-level="2">What changed</h3><h4 aria-level="3" id="x">Area</h4>',
+    ),
+    "contact/index.html": page("<h1>Contact us</h1><h3>Contribution</h3>"),
+    // what a writer types is not checked
+    "certs/guide/x/index.html": page("<h1>Guide</h1><h3>Sources</h3>"),
+  });
+  try {
+    const { errors } = await verifyBuiltHtmlAnchorsAndAssets(dist);
+    assert.deepEqual(errors.sort(), [
+      '/certs/azure/az-305/: a heading skips a level: h3 "Get Started" after h1 "AZ-305"',
+      '/certs/labs/azure/az-104/: a heading skips a level: h4 "One" after h2 "Applied Skills"',
+      '/contact/: a heading skips a level: h3 "Contribution" after h1 "Contact us"',
+    ]);
+  } finally {
+    rmSync(dist, { recursive: true, force: true });
+  }
+});
+
 test("redirectsInSitemap names the addresses of the sitemap that only send the visitor on", async () => {
   const loc = (path) => `<url><loc>https://msfthub.com${path}</loc></url>`;
   const dist = makeScratchDist({

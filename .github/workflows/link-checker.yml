@@ -160,7 +160,8 @@ jobs:
       # YouTube answers HTTP 200 for the page of a deleted video or playlist, which lychee cannot
       # see. This step asks YouTube's oEmbed endpoint about the YouTube links of the report and adds
       # the ones that do not exist to it as dead links, so the next step judges them like any other
-      # (reported after two runs, in the same issue). It ends by itself (a deadline of 3 minutes) and
+      # (reported after two runs, in the same issue), and the ones that got no clear answer as
+      # warnings. It ends by itself (a deadline of 3 minutes) and
       # never fails: when it cannot do its work the YouTube links stay as lychee saw them.
       - name: Check that YouTube videos and playlists still exist
         id: youtube

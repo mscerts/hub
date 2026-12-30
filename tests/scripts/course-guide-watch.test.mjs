@@ -109,6 +109,9 @@ function memoryGh(seed = []) {
   const gh = (args, input) => {
     const command = args.slice(0, 2).join(" ");
     calls.push(command);
+    if (args[0] === "api")
+      return issues.find((i) => args[1].endsWith(`/issues/${i.number}`))
+        .closedBy;
     if (command === "issue list")
       return JSON.stringify(
         issues
@@ -117,7 +120,7 @@ function memoryGh(seed = []) {
               issue.state === flag(args, "--state") &&
               issue.labels.includes(flag(args, "--label")),
           )
-          .map(({ number, title }) => ({ number, title })),
+          .map(({ number, title, closedAt }) => ({ number, title, closedAt })),
       );
     const find = () => issues.find((issue) => issue.number === Number(args[2]));
     if (command === "issue view") return JSON.stringify({ body: find().body });
@@ -151,6 +154,7 @@ function sync(gh, course, hist, now = NOW, today = TODAY, next = null) {
     gh,
     result,
     report: result.plan ? buildReport({ result, course, runUrl: RUN }) : null,
+    today,
   });
   return {
     result,
@@ -612,6 +616,31 @@ test("one issue per exam: created once, silent while nothing changes, rewritten 
     "2027-01-21",
   );
   assert.equal(fifth.outcome.action, "none");
+});
+
+test("an issue that a person closed stays closed for a week while it would say the same, and the day of the change opens one at once", () => {
+  const { gh, issues } = memoryGh();
+  const hist = history(
+    version(V1, "2026-06-01", "2026-06-02"),
+    version(v2("2027-01-15"), "2027-01-15", "2026-11-10"),
+  );
+  const on = (day) =>
+    sync(gh, courseOf(V1), hist, new Date(`${day}T12:00:00Z`), day).outcome
+      .action;
+  const closeByHand = (day) =>
+    Object.assign(issues.at(-1), {
+      state: "closed",
+      closedAt: `${day}T09:00:00Z`,
+      closedBy: "User",
+    });
+  on("2027-01-04");
+  closeByHand("2027-01-05");
+  assert.equal(on("2027-01-11"), "left closed for now");
+  assert.equal(on("2027-01-12"), "created");
+  closeByHand("2027-01-14");
+  assert.equal(on("2027-01-14"), "left closed for now");
+  assert.equal(on("2027-01-15"), "created", "now the change is in effect");
+  assert.equal(issues.length, 3);
 });
 
 test("a part of the course that was updated rewrites the issue with what is left", () => {

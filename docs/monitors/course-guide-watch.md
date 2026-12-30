@@ -66,7 +66,7 @@ The text says:
 **Every run:**
 
 - The course has the tasks of the version to follow: an open issue is closed with a comment; no issue means nothing to do.
-- It does not, and no issue is open: the issue is created.
+- It does not, and no issue is open: the issue is created. One that you closed by hand and that would say the same comes back [after 7 days](README.md#shared-conventions).
 - It does not, and the issue is open and already says the same: nothing is written. A daily run is silent while nothing changes.
 - It does not, and what the issue has to say changed (the day came, so "upcoming" became "in effect"; Microsoft changed the guide again; a part of the course was updated): the text is **rewritten in place** and a short comment says that it was. The text carries a hidden fingerprint of what it says (`<!-- course-guide-watch:... -->`); a different fingerprint is what makes a run rewrite it. Keep that line when editing an issue by hand, or the next run rewrites the text.
 

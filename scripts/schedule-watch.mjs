@@ -258,6 +258,7 @@ export async function main(env = process.env, deps = {}) {
         body: reportOf(late, { repo, server: env.GITHUB_SERVER_URL }),
         changed: `The list changed: ${late.length} ${late.length === 1 ? "job is" : "jobs are"} overdue now.`,
         empty: "Every scheduled job has had a good run again.",
+        today: new Date(now).toISOString().slice(0, 10),
       });
       log(`Issue: ${done}.`);
     }

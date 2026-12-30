@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       force_baseline:
-        description: "Accept every changed source silently as the new baseline (use after the 'Many sources changed at once' hold: read the issue and the job summary first, nothing is reported for the accepted sources)"
+        description: "Accept the held pages silently as the new baseline (use after the 'Many pages of one website changed at once' hold: read the issue and the job summary first, nothing is reported for the accepted pages; changes on other websites are still reported)"
         type: boolean
         default: false
 

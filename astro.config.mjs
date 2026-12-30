@@ -6,6 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import astroIcon from "astro-icon";
 import remarkDirective from "remark-directive";
 import remarkCallouts from "./src/utils/markdown/remark-callouts.mjs";
+import remarkHeadingLevels from "./src/utils/markdown/remark-heading-levels.mjs";
 import rehypeContentPictures from "./src/utils/markdown/rehype-content-pictures.mjs";
 import rehypeWrapTables from "./src/utils/markdown/rehype-wrap-tables.mjs";
 import deploymentRedirects from "./src/utils/deployment-redirects.mjs";
@@ -227,7 +228,7 @@ export default defineConfig({
   },
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkDirective, remarkCallouts],
+      remarkPlugins: [remarkDirective, remarkCallouts, remarkHeadingLevels],
       rehypePlugins: [rehypeWrapTables, rehypeContentPictures],
     }),
   },

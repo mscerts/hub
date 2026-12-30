@@ -4,8 +4,11 @@ import type { HTMLAttributes } from "astro/types";
 interface Props extends HTMLAttributes<"article"> {
   title: string;
   icon?: string;
+  /** Level of the title as a heading. A Markdown page sets it by itself (remark-heading-levels.mjs). */
+  level?: number | string;
 }
-const { title, icon, class: className, ...attrs } = Astro.props;
+const { title, icon, level = 2, class: className, ...attrs } = Astro.props;
+const Heading = `h${level}` as "h2";
 const iconName =
   {
     star: "ph:star",
@@ -29,9 +32,9 @@ const iconName =
         <Icon name={iconName} class="size-5" aria-hidden="true" />
       </span>
     )}
-    <h3 class="m-0 text-xl font-semibold leading-snug text-card-foreground">
+    <Heading class="m-0 text-xl font-semibold leading-snug text-card-foreground">
       {title}
-    </h3>
+    </Heading>
   </div>
   <div
     class:list={[

@@ -703,7 +703,8 @@ test("a link from a monitor's data has the hub's code and does not lead to a pag
       assert.equal(url, hubLink(url), code);
       links++;
     }
-    assert.ok(!gone.has(learnCourse?.number), `${code}: no such course`);
+    if (learnCourse)
+      assert.ok(!gone.has(learnCourse.number), `${code}: no such course`);
     // the hub's own link is checked by hand, and the page has it already
     if (beta?.announcement?.startsWith("https:"))
       assert.deepEqual(announcements, [], code);

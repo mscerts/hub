@@ -24,7 +24,8 @@
  *   review      set by the sync when the learning paths of a course with a confirmed page changed; the maintainer
  *               deletes it after looking
  *   ack         a removed course that hub pages deliberately still link (its recording still works)
- *   firstSeen, lastSeen, goneSince, missingRuns, note
+ *   firstSeen, lastSeen, goneSince, note
+ *   missingSince  the catalog does not list the course, but its page is not gone either
  */
 
 export const SCHEMA_VERSION = 1;
@@ -43,8 +44,6 @@ export const ORIGINS = [
 
 /** The share of a skill's modules a course must contain for the skill to count as built on it. */
 export const SKILL_SHARE = 0.5;
-/** Runs in a row a course must be missing from the catalog before it counts as removed. */
-export const REMOVED_AFTER_RUNS = 2;
 /** How many pages a proposal names at most. */
 export const MAX_PROPOSALS = 4;
 /** Roles that only education courses have (Minecraft Education, Teams for Education, the 21st century learning design). */
@@ -223,7 +222,7 @@ const FIELD_ORDER = [
   "firstSeen",
   "lastSeen",
   "goneSince",
-  "missingRuns",
+  "missingSince",
   "note",
 ];
 
@@ -378,6 +377,8 @@ export function proposalsFrom(
  *   cards        the hub's course cards (scanCourseCards): { file, page, archived, kind: learn|youtube, key, code }
  *   videos       Map code -> { playlist }  the Course Videos Monitor's baseline
  *   propose      (record, entry) -> placement suggestions for a course that needs a decision (may be async-free)
+ *   coursePages  Map key -> "gone" | "there" | "unknown": what the own page of a course says that the catalog does not
+ *                list (pageState); without "gone" the course stays, marked `missingSince`
  *   today        YYYY-MM-DD
  * Returns { file, changes }:
  *   added[] changed[] removed[] back[] ghosts[]   keys
@@ -394,6 +395,7 @@ export function syncCourses({
   videos = new Map(),
   propose = () => [],
   describe,
+  coursePages = new Map(),
   today,
 }) {
   const prev = new Map(previous.courses.map((c) => [c.key, c]));
@@ -447,7 +449,7 @@ export function syncCourses({
       lastSeen: today,
     };
     delete entry.goneSince;
-    delete entry.missingRuns;
+    delete entry.missingSince;
     if (old?.exam && fields.kind !== "exam") delete entry.exam;
 
     // what changed in the catalog
@@ -521,14 +523,13 @@ export function syncCourses({
       out.push(entry);
       continue;
     }
-    const runs = (old.missingRuns ?? 0) + 1;
-    if (runs >= REMOVED_AFTER_RUNS) {
+    if (coursePages.get(old.key) === "gone") {
       entry.state = "removed";
       entry.goneSince = today;
-      delete entry.missingRuns;
+      delete entry.missingSince;
       changes.removed.push(old.key);
     } else {
-      entry.missingRuns = runs;
+      entry.missingSince ??= today;
     }
     out.push(entry);
   }
@@ -628,7 +629,9 @@ export function checkHub({
     );
 
   for (const course of file.courses) {
-    if (course.state === "new" && course.kind === "other")
+    // nobody is asked to place a course, or to add its card, while the catalog does not list it
+    const listed = !course.missingSince;
+    if (listed && course.state === "new" && course.kind === "other")
       result.fresh.push(course);
     if (course.review) result.reviews.push(course);
 
@@ -642,7 +645,7 @@ export function checkHub({
 
     for (const p of course.pages ?? []) {
       const hub = hubPages.get(p.page);
-      if (p.state === "confirmed" && hub && !hub.archived) {
+      if (listed && p.state === "confirmed" && hub && !hub.archived) {
         // a confirmed page needs the Learn page of the course; the recording's card does not stand in for it
         const have = linked(course).filter((c) => c.page === p.page);
         if (!have.some((c) => c.kind === "learn"))
@@ -656,7 +659,7 @@ export function checkHub({
             ),
           });
       }
-      if (p.temporary && p.state === "proposed")
+      if (listed && p.temporary && p.state === "proposed")
         result.replacements.push({
           course,
           page: p.page,
@@ -708,7 +711,9 @@ export function suggestedCards(course, videos = new Map()) {
       ? `<LinkCard title="Microsoft Learn" href="${href}" target="_blank"/>`
       : `<LinkCard title="Microsoft Learn ${label} Course" href="${href}" target="_blank"${topic}/>`,
   );
-  if (course.code && videos.get(course.code)?.playlist)
+  const video = videos.get(course.code);
+  // not while the short link leads to a playlist that does not exist or is another course's
+  if (course.code && video?.playlist && !video.missing && !video.other)
     cards.push(
       `<LinkCard title="Microsoft Learn ${course.code} Course on YouTube" href="https://aka.ms/${course.code}onYouTube" target="_blank"/>`,
     );

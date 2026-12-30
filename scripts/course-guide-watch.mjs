@@ -67,6 +67,7 @@ import { flattenTasks, planGuideChanges } from "./lib/course-status.mjs";
 import { replacedBeforeItsDay } from "./lib/course-version.mjs";
 import { ensureLabel, listOpenIssues, makeGh } from "./lib/gh.mjs";
 import { readHistory } from "./lib/guide-history.mjs";
+import { closedByHand } from "./lib/list-issue.mjs";
 
 export const ISSUE_LABEL = "courses";
 const LABEL_LOOK = {
@@ -628,10 +629,11 @@ export function buildReport({
 
 /**
  * What a run has to do with the issue of one exam, read-only:
- *   { action: "create" | "update" | "keep" | "close" | "none", number?, body? }
- * "keep" is an open issue that already says what the report says; "none" is nothing to say and nothing open.
+ *   { action: "create" | "update" | "keep" | "left closed for now" | "close" | "none", number?, body? }
+ * "keep" is an open issue that already says what the report says, "left closed for now" one that a person closed
+ * lately (closedByHand); "none" is nothing to say and nothing open.
  */
-export function planIssue({ gh, result, report }) {
+export function planIssue({ gh, result, report, today }) {
   const title = issueTitle(result.code);
   const wanted = needsIssue(result);
   const open = listOpenIssues(gh, {
@@ -640,7 +642,12 @@ export function planIssue({ gh, result, report }) {
     body: wanted,
   });
   if (!wanted) return { action: open.length ? "close" : "none" };
-  if (open.length === 0) return { action: "create", body: report };
+  if (open.length === 0) {
+    const closed = closedByHand(gh, { title, label: ISSUE_LABEL, today });
+    return closed && fingerprintIn(closed.body) === fingerprintIn(report)
+      ? { action: "left closed for now", number: closed.number }
+      : { action: "create", body: report };
+  }
   const same = fingerprintIn(open[0].body) === fingerprintIn(report);
   return {
     action: same ? "keep" : "update",
@@ -877,6 +884,7 @@ export function main(env = process.env) {
           report: result.plan
             ? buildReport({ result, course, siteUrl, runUrl })
             : null,
+          today,
         }),
       }));
   } catch (error) {

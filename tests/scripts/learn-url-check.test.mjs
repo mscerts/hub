@@ -4,10 +4,12 @@ import { existsSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { after } from "node:test";
 import { pathToFileURL } from "node:url";
+import { loadWorkflows, root as repoRoot } from "./helpers/workflows.mjs";
 import {
+  DATA_READERS,
   DEFAULT_IDLE_WAIT_MINUTES,
   DEFAULT_STALE_ALERT_DAYS,
   FULL_AUDIT_MAX_AGE_DAYS,
@@ -17,6 +19,7 @@ import {
   SPARSE_PATHS,
   STALE_ISSUE_LABEL,
   STALE_ISSUE_TITLE,
+  affectedReaders,
   buildFreshComment,
   buildReport,
   buildStaleReport,
@@ -264,7 +267,13 @@ const frozenRuns = (
   ],
   "docs-catalog-monitor.yml": [waitRun(4, "success", "2026-10-12T17:00:00Z")],
 });
+/** The heartbeat sections of the two syncs this check does not use itself. */
+const otherSyncs = (at) => ({
+  moduleLinks: { generatedAt: at },
+  docsToc: { generatedAt: at },
+});
 const frozenStatus = () => ({
+  ...otherSyncs("2026-10-12T20:20:00Z"),
   learn: { generatedAt: "2026-10-06T22:06:45.322Z" },
   docs: { generatedAt: "2026-10-12T17:36:55.849Z", complete: true },
 });
@@ -2375,7 +2384,8 @@ async function scenario({
   }
   await writeFile(
     join(learnsync, "data", "status.json"),
-    JSON.stringify(status),
+    // the module links and the docs sidebar are fresh unless a test says otherwise
+    JSON.stringify({ ...otherSyncs(stampAgo(1)), ...status }),
   );
   const paths = {
     tracker: join(base, "tracker.json"),
@@ -2724,7 +2734,15 @@ const freshLedger = () =>
     10,
   );
 const judge = (status, ledger = freshLedger(), extra = {}) =>
-  learnsyncStaleness({ status, ledger, now: STALE_NOW, ...extra });
+  learnsyncStaleness({
+    status:
+      status && typeof status === "object"
+        ? { ...otherSyncs(hoursBefore(12)), ...status }
+        : status,
+    ledger,
+    now: STALE_NOW,
+    ...extra,
+  });
 
 test("fresh heartbeats, a complete docs index and fresh change files are not stale", () => {
   const out = judge(freshStatus());
@@ -2809,6 +2827,125 @@ test("a Learn or docs heartbeat older than 6 days is stale; exactly 6 days is no
   assert.deepEqual(
     both.problems.map((p) => p.id),
     ["learn-old", "docs-old"],
+  );
+});
+
+test("the module links and the docs sidebar are judged like the other two, with a link to their runs", () => {
+  const old = (section, days) =>
+    judge({
+      ...freshStatus(),
+      [section]: { generatedAt: hoursBefore(days * 24) },
+    });
+  // both run on Mondays and Thursdays, so one missed run is not stale yet
+  assert.equal(old("moduleLinks", 6).stale, false);
+  assert.equal(old("docsToc", 6).stale, false);
+  const links = old("moduleLinks", 8).problems;
+  assert.deepEqual(
+    links.map((p) => [p.id, p.section]),
+    [["module-links-old", "moduleLinks"]],
+  );
+  assert.equal(
+    links[0].text,
+    "**Links of the modules:** the last good module links sync finished 2026-10-05 06:00 UTC (8 days ago; the limit is 6). See [its runs](https://github.com/mscerts/learnsync/actions/workflows/module-links-monitor.yml).",
+  );
+  const sidebar = old("docsToc", 8).problems;
+  assert.deepEqual(
+    sidebar.map((p) => [p.id, p.section]),
+    [["docs-toc-old", "docsToc"]],
+  );
+  assert.match(sidebar[0].text, /workflows\/docs-toc-monitor\.yml\)\.$/);
+  // a section that is not in the file: no sync can be shown to have finished
+  const gone = judge({ ...freshStatus(), docsToc: undefined }).problems;
+  assert.deepEqual(
+    gone.map((p) => p.id),
+    ["docs-toc-heartbeat-missing"],
+  );
+  assert.match(gone[0].text, /`docsToc\.generatedAt`/);
+  const facts = judge(freshStatus()).facts;
+  assert.equal(facts.moduleLinksAt, hoursBefore(12));
+  assert.equal(facts.docsTocAt, hoursBefore(12));
+});
+
+test("the issue names every check that works with the stale part of the data, and only those", () => {
+  const named = (status, ledger) =>
+    affectedReaders(judge(status, ledger).problems).map((r) => r.name);
+  const all = DATA_READERS.map((r) => r.name);
+  const [urls, labs, ended, courses, tools] = all;
+  assert.equal(all.length, 5);
+  assert.deepEqual(named(freshStatus()), []);
+  // Learn's modules and courses are read by all of them, the documentation pages by all but the course tracker
+  const learn = {
+    ...freshStatus(),
+    learn: { generatedAt: hoursBefore(13 * 24) },
+  };
+  assert.deepEqual(named(learn), all);
+  const docs = {
+    ...freshStatus(),
+    docs: { generatedAt: hoursBefore(13 * 24), complete: true },
+  };
+  assert.deepEqual(named(docs), [urls, labs, ended, tools]);
+  assert.deepEqual(
+    named({
+      ...freshStatus(),
+      docs: { ...freshStatus().docs, complete: false },
+    }),
+    [urls, labs, ended, tools],
+  );
+  const links = { ...freshStatus(), moduleLinks: {} };
+  assert.deepEqual(named(links), [labs, tools]);
+  assert.deepEqual(named({ ...freshStatus(), docsToc: {} }), [tools]);
+  // the change files are read by the link check only
+  const ledger = ledgerFreshness(
+    ledgerOf({ learn: hoursBefore(14), docs: null }),
+    STALE_NOW,
+    10,
+  );
+  assert.deepEqual(named(freshStatus(), ledger), [urls]);
+  // no heartbeat at all says nothing about any part
+  assert.deepEqual(named(null), all);
+
+  const issue = (status, kind) =>
+    buildStaleReport({
+      staleness: judge(status),
+      today: "2026-10-13",
+      kind,
+    });
+  for (const kind of ["issue", "comment"]) {
+    const body = issue(links, kind);
+    assert.match(
+      body,
+      /### What works with this data\n\n- \*\*Lab Registry Monitor:\*\* new exercises, [^\n]+\n- \*\*The course tools:\*\* /,
+    );
+    assert.ok(!body.includes("Learn URL Check:**"), body);
+  }
+});
+
+test("every workflow that reads learnsync is named in the stale-data issue", () => {
+  const files = (file, seen = new Set()) => {
+    if (seen.has(file) || !existsSync(file)) return seen;
+    seen.add(file);
+    const text = readFileSync(file, "utf8");
+    for (const [, path] of text.matchAll(
+      /(?:from|import)\s*\(?\s*"(\.{1,2}\/[^"]+)"/g,
+    ))
+      files(resolve(dirname(file), path), seen);
+    return seen;
+  };
+  const readers = loadWorkflows()
+    .filter(({ code }) =>
+      [...code.matchAll(/node (?:--[\w-]+ )*(scripts\/[\w./-]+\.mjs)/g)].some(
+        ([, script]) =>
+          [...files(join(repoRoot, script))].some((file) =>
+            readFileSync(file, "utf8").includes("LEARNSYNC_DIR"),
+          ),
+      ),
+    )
+    .map(({ name }) => name);
+  assert.ok(readers.length > 3, `found only ${readers.join(", ")}`);
+  assert.deepEqual(
+    readers,
+    DATA_READERS.flatMap((r) => r.workflow ?? []).sort(),
+    "a workflow that starts to read learnsync belongs into DATA_READERS of scripts/learn-url-check.mjs",
   );
 });
 
@@ -3068,8 +3205,14 @@ test("the stale-data issue says what is stale, what learnsync reports and what t
     today: "2026-10-13",
     runUrl: "https://github.com/mscerts/hub/actions/runs/42",
   });
-  assert.match(body, /takes its data from \[mscerts\/learnsync\]/);
-  assert.match(body, /"no broken link found" means little/);
+  assert.match(
+    body,
+    /take their data about Microsoft Learn from \[mscerts\/learnsync\]/,
+  );
+  assert.match(
+    body,
+    /- \*\*Learn URL Check:\*\* "no broken link found" means little/,
+  );
   assert.match(body, /### What is stale \(2026-10-13\)/);
   assert.match(body, /last good Learn sync finished 2026-09-30 22:06 UTC/);
   assert.match(body, /Docs index incomplete/);
@@ -3537,6 +3680,10 @@ test("fresh data closes the open stale-data issue with a comment and makes no AP
   assert.deepEqual(r.ghCalls[1].args.slice(0, 3), ["issue", "close", "40"]);
   assert.match(r.ghCalls[1].comment, /^learnsync data is fresh again as of /);
   assert.match(r.ghCalls[1].comment, /docs heartbeat .* \(index complete\)/);
+  assert.match(
+    r.ghCalls[1].comment,
+    /module links \d{4}-\d\d-\d\d .*, docs sidebar \d{4}-\d\d-\d\d /,
+  );
   assert.deepEqual(
     r.apiRequests.map((url) =>
       url.replace(/\?.*/, "").replace(/.*\/workflows\//, ""),
@@ -3758,6 +3905,40 @@ test("the full audit judges the validator's freshness the same way", async () =>
   });
   assert.equal(fresh.status, 0, fresh.stderr + fresh.stdout);
   assert.deepEqual(fresh.ghCommands, ["issue list"]);
+
+  // the validator knows nothing about the module links: their age comes from status.json here too
+  const links = await scenario({
+    links: ["/training/modules/fine"],
+    status: { moduleLinks: { generatedAt: stampAgo(9) } },
+    env: { CHECK_SOURCE: "cache", CREATE_ISSUES: "0" },
+  });
+  assert.equal(links.status, 0, links.stderr + links.stdout);
+  assert.match(links.staleReport, /module links sync finished .*\(9 days ago/);
+  assert.ok(!links.staleReport.includes("Learn URL Check:**"));
+});
+
+test("old module links raise the issue, but the links that the run reports are not in doubt", async () => {
+  const run = (status) =>
+    scenario({
+      links: ["/training/modules/recent-gone"],
+      removed: [learnEntry("/training/modules/recent-gone", "gone")],
+      status,
+      env: { CREATE_ISSUES: "1" },
+    });
+  const caveat = /learnsync's data is stale, so this report may be incomplete/;
+  const links = await run({
+    learn: { generatedAt: stampAgo(1) },
+    docs: { generatedAt: stampAgo(1), complete: true },
+    moduleLinks: { generatedAt: stampAgo(9) },
+  });
+  assert.equal(links.status, 0, links.stderr + links.stdout);
+  assert.match(links.output, /learnsync_stale=true/);
+  const [, , stale, , broken] = links.ghCalls;
+  assert.match(stale.body, /module links sync finished/);
+  assert.match(broken.body, /recent-gone/);
+  assert.doesNotMatch(broken.body, caveat);
+  const learn = await run(staleLearnStatus());
+  assert.match(learn.ghCalls[4].body, caveat);
 });
 
 test("a failed Learn sync is reported on the first check after it, before the heartbeat is old enough to alarm", async () => {

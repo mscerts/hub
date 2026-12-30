@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
@@ -36,6 +36,7 @@ import {
   shortLink,
   stripComments,
   titleCode,
+  titleNames,
   videoOfUrl,
 } from "../../scripts/course-videos-check.mjs";
 import {
@@ -545,6 +546,44 @@ test("evaluateHubCards flags a direct link, an old playlist and a dead short lin
   );
 });
 
+test("evaluateHubCards flags the cards of a course whose playlist is wrong, and never suggests such a short link", () => {
+  const cards = [
+    { file: "a.mdx", line: 1, title: "", href: "1", code: "AZ-104" },
+    { file: "b.mdx", line: 1, title: "", href: "2", playlist: pl("900") },
+    {
+      file: "c.mdx",
+      line: 1,
+      title: "Microsoft Learn AZ-900 Course on YouTube",
+      href: "3",
+      playlist: pl("old"),
+    },
+  ];
+  const { findings } = evaluateHubCards(
+    cards,
+    {
+      "AZ-104": { playlist: pl("104"), missing: true },
+      "AZ-900": { playlist: pl("900"), other: "AI-901: AI" },
+    },
+    {},
+    new Map(),
+  );
+  assert.deepEqual(
+    findings.map(({ card: { file }, problem }) => [file, problem]),
+    [
+      ["a.mdx", "no-playlist"],
+      ["b.mdx", "other-course"],
+    ],
+  );
+});
+
+test("titleNames looks for the whole code", () => {
+  assert.ok(titleNames("AZ-104: Azure Administrator", "AZ-104"));
+  assert.ok(titleNames("Course az-104", "AZ-104"));
+  assert.ok(!titleNames("AI-901: Introduction to AI in Azure", "AI-900"));
+  assert.ok(!titleNames("AZ-1040: Something", "AZ-104"));
+  assert.ok(!titleNames("XAZ-104", "AZ-104"));
+});
+
 test("diffHubState reports a finding once, forgets a fixed one and keeps what it could not check", () => {
   const a = hubCard({ href: "https://x.test/a" });
   const b = hubCard({ href: "https://x.test/b", line: 9 });
@@ -843,8 +882,12 @@ async function run(site, dir, env = {}) {
     output: join(dir, "github-output"),
     summary: join(dir, "summary.md"),
     docs: join(dir, "docs"),
+    decisions: join(dir, "learn-courses.json"),
   };
   await mkdir(files.docs, { recursive: true });
+  // the course tracker, empty unless the test wrote one
+  if (!existsSync(files.decisions))
+    await writeFile(files.decisions, '{ "courses": [] }');
   await writeFile(files.output, "");
   await writeFile(files.summary, "");
   const child = spawn("node", [script], {
@@ -859,6 +902,7 @@ async function run(site, dir, env = {}) {
       PLAYLIST_PAGE_URL: `${site.origin}/playlist`,
       BASELINE_FILE: files.baseline,
       DOCS_DIR: files.docs,
+      LEARN_COURSES_FILE: files.decisions,
       REPORT_FILE: files.report,
       ERROR_FILE: files.error,
       GITHUB_OUTPUT: files.output,
@@ -1332,28 +1376,178 @@ test("a missing playlist that starts to exist under the same id is reported then
   assert.equal(live.baseline.courses["AZ-401"].since, "2026-10-22");
 });
 
-test("a course recorded on an earlier day of the last 30 days is checked again, which catches one recorded before the rule", async () => {
-  const { site, dir } = await started("course-videos-recheck-");
-  await run(site, dir, { TODAY: "2026-10-01" });
-  site.courses.set("AZ-401", "PLshort401");
-  // Recorded and reported as new the day it appeared (oEmbed refuses, the page does not say missing yet).
-  const reported = await run(site, dir, { TODAY: "2026-10-05" });
-  assert.equal(reported.output.new_courses, "1");
-  site.missing.add("PLshort401");
-  site.oembedHits = [];
-  const caught = await run(site, dir, { TODAY: "2026-10-20" });
-  assert.equal(caught.output.changes_found, "false");
-  assert.equal(caught.baseline.courses["AZ-401"].missing, true);
-  // Recorded on an earlier day of the last 30 days, so YouTube was asked about it again.
-  assert.ok(site.oembedHits.includes("PLshort401"));
-  // Past the window only the missing one is asked: a course that exists is not asked any more.
-  site.oembedHits = [];
-  site.pageHits = [];
-  await run(site, dir, { TODAY: "2026-12-01" });
-  assert.deepEqual(
-    site.oembedHits.filter((id) => id !== "PLshort401"),
-    [],
+const day = (n) =>
+  new Date(Date.UTC(2026, 9, 20 + n)).toISOString().slice(0, 10);
+
+test("within seven days YouTube is asked about every playlist once", async () => {
+  const { site, dir } = await started("course-videos-week-");
+  await run(site, dir);
+  const asked = [];
+  for (let n = 1; n <= 7; n++) {
+    site.oembedHits = [];
+    const quiet = await run(site, dir, { TODAY: day(n) });
+    assert.equal(quiet.output.baseline_updated, "false");
+    asked.push(site.oembedHits);
+  }
+  assert.deepEqual(asked.flat().sort(), [...site.courses.values()].sort());
+  assert.ok(asked.every((ids) => ids.length <= 1));
+});
+
+test("a playlist that is deleted is found within a week, and the card that leads to it is reported once", async () => {
+  const { site, dir } = await started("course-videos-deleted-");
+  await run(site, dir);
+  site.missing.add(pl("104"));
+  const runs = [];
+  for (let n = 1; n <= 8; n++)
+    runs.push(await run(site, dir, { TODAY: day(n) }));
+  const [found, ...more] = runs.filter(
+    (r) => r.output.changes_found === "true",
   );
+  assert.equal(more.length, 0);
+  assert.equal(found.output.issue_title, "Course videos: 1 card to review");
+  assert.match(
+    found.report,
+    /\| the playlist does not exist \(aka\.ms\/AZ-104onYouTube leads to PL[\w-]+\) \| `src\/content\/docs\/azure\/AZ-104\.mdx:\d+` \| Find the current playlist on the Microsoft Learn YouTube channel, or remove the card \|/,
+  );
+  assert.match(found.stderr, /says does not exist; a card uses it/);
+  assert.equal(runs.at(-1).baseline.courses["AZ-104"].missing, true);
+
+  // It is back: nothing to report, the card and the course are as before.
+  site.missing.delete(pl("104"));
+  site.titles.set(pl("104"), "AZ-104: Azure Administrator");
+  const back = await run(site, dir, { TODAY: day(9) });
+  assert.equal(back.output.changes_found, "false");
+  assert.match(back.stdout, /Playlist is right again: AZ-104/);
+  assert.deepEqual(back.baseline.courses["AZ-104"], {
+    playlist: pl("104"),
+    since: TODAY,
+  });
+  assert.equal(back.baseline.staleHubCards, undefined);
+});
+
+test("a short link that starts to lead to another course opens an issue when a card uses it", async () => {
+  const { site, dir } = await started("course-videos-other-");
+  await run(site, dir);
+  site.courses.set("AZ-104", pl("305"));
+  site.titles.set(pl("305"), "AZ-305: Designing Infrastructure Solutions");
+  // the hub has no card for this one, so nobody is led to the wrong videos
+  site.courses.set("AZ-900", pl("901"));
+  site.titles.set(pl("901"), "AI-901: Introduction to AI in Azure");
+  const wrong = await run(site, dir);
+  assert.equal(wrong.output.issue_title, "Course videos: 1 card to review");
+  assert.match(
+    wrong.report,
+    /leads to another course \(aka\.ms\/AZ-104onYouTube leads to "AZ-305: Designing Infrastructure Solutions"\)/,
+  );
+  assert.match(
+    wrong.report,
+    /\| AZ-104 \| `PL[\w-]+` \| `PL[\w-]+` \| AZ-305: /,
+  );
+  assert.equal(
+    wrong.baseline.courses["AZ-104"].other,
+    "AZ-305: Designing Infrastructure Solutions",
+  );
+  assert.equal(wrong.baseline.courses["AZ-900"].other, undefined);
+  // Said once, and an answer that decides nothing changes nothing.
+  assert.equal((await run(site, dir)).output.changes_found, "false");
+  site.oembed = () => ({ status: 500 });
+  const unsure = await run(site, dir, { TODAY: day(1) });
+  assert.equal(unsure.output.baseline_updated, "false");
+  site.oembed = null;
+
+  // The card is taken off; when Microsoft corrects the link, the course is news again.
+  await writeFile(join(dir, "docs/azure/AZ-104.mdx"), "# AZ-104\n");
+  assert.equal((await run(site, dir)).output.changes_found, "false");
+  site.courses.set("AZ-104", pl("104"));
+  site.titles.set(pl("104"), "AZ-104: Azure Administrator");
+  const right = await run(site, dir, { TODAY: day(2) });
+  assert.equal(
+    right.output.issue_title,
+    "Course videos: 1 new course video (AZ-104)",
+  );
+  assert.deepEqual(right.baseline.courses["AZ-104"], {
+    playlist: pl("104"),
+    since: day(2),
+  });
+});
+
+test("many wrong playlists at once are a change at YouTube, not news", async () => {
+  const { site, dir } = await started("course-videos-mass-");
+  await run(site, dir);
+  for (const code of site.courses.keys()) {
+    site.courses.set(code, pl(`${code}-new`));
+    site.missing.add(pl(`${code}-new`));
+  }
+  const odd = await run(site, dir);
+  assert.equal(odd.code, 0, odd.stderr);
+  assert.equal(odd.output.changes_found, "false");
+  assert.match(odd.stderr, /YouTube gives 4 of 4 playlists another title/);
+  assert.ok(Object.values(odd.baseline.courses).every((one) => !one.missing));
+});
+
+/** A course tracker with one course: `pages` is { "AZ-104": "rejected" }. */
+const tracker = (dir, code, state, pages) =>
+  writeFile(
+    join(dir, "learn-courses.json"),
+    JSON.stringify({
+      courses: [
+        {
+          code,
+          state,
+          pages: Object.entries(pages).map(([page, decided]) => ({
+            page,
+            state: decided,
+          })),
+        },
+      ],
+    }),
+  );
+
+test("the course tracker's decisions come first: a confirmed page is named, a rejected one is not suggested", async () => {
+  const { site, dir, env } = await placementStarted();
+  site.courses.set("XX-1001", pl("1001"));
+  await tracker(dir, "XX-1001", "active", { "AZ-104": "rejected" });
+  const rejected = await run(site, dir, env);
+  assert.equal(rejected.output.new_courses, "1");
+  assert.match(rejected.report, /\| XX-1001 \| [^|]* \| — \| no exam page \| /);
+  assert.doesNotMatch(rejected.report, /AZ-104, /);
+
+  const two = await placementStarted();
+  two.site.courses.set("XX-1001", pl("1001"));
+  await tracker(two.dir, "XX-1001", "active", {
+    "AZ-900": "confirmed",
+    "AZ-104": "rejected",
+  });
+  const confirmed = await run(two.site, two.dir, two.env);
+  assert.match(
+    confirmed.report,
+    /\| no exam page \| AZ-900 \(confirmed\) \| no card \|/,
+  );
+});
+
+test("a course that belongs on no exam page is recorded without an issue, an exam's own course never", async () => {
+  const { site, dir } = await started("course-videos-no-page-");
+  await run(site, dir);
+  site.courses.set("AZ-2008", pl("2008"));
+  await tracker(dir, "AZ-2008", "no-page", { "AZ-104": "rejected" });
+  const quiet = await run(site, dir);
+  assert.equal(quiet.output.changes_found, "false");
+  assert.equal(quiet.baseline.courses["AZ-2008"].playlist, pl("2008"));
+  assert.match(quiet.stdout, /AZ-2008 \(PL[\w-]+\) belongs on no exam page/);
+
+  site.courses.set("AZ-401", pl("401"));
+  await tracker(dir, "AZ-401", "no-page", {});
+  assert.equal((await run(site, dir)).output.new_courses, "1");
+});
+
+test("without the course tracker the issue is written all the same, with a warning", async () => {
+  const { site, dir } = await started("course-videos-no-tracker-");
+  await run(site, dir);
+  site.courses.set("AZ-2008", pl("2008"));
+  await writeFile(join(dir, "learn-courses.json"), "not json");
+  const second = await run(site, dir);
+  assert.equal(second.output.new_courses, "1");
+  assert.match(second.stderr, /the course tracker could not be read/);
 });
 
 test("checkPlaylist: a title, the page's own words, or nothing decided", async () => {

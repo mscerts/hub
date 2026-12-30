@@ -217,7 +217,7 @@ test("every group of an exam page has its name as a heading, and the row of link
   const boxes = parseFragment(html).childNodes;
   assert.deepEqual(
     boxes.map((box) =>
-      box.childNodes.filter(({ tagName }) => tagName === "h4").map(textOf),
+      box.childNodes.filter(({ tagName }) => tagName === "h3").map(textOf),
     ),
     // a group without a resource or a note has no heading and no link
     [["Text"], [], ["Tests"], [], ["Misc & more"]],
@@ -325,7 +325,10 @@ test("server tabs label and hide panels before scripts run, preserving escaped t
   assert.equal(attr(panels[1], "hidden"), "");
   assert.equal(attr(panels[0], "aria-labelledby"), "group-1-panel-0-tab");
   assert.match(html, /<strong>resource<\/strong>/);
-  assert.match(html, /data-docs-tab-fallback="">Text &amp; docs<\/h3>/);
+  assert.match(
+    html,
+    /<h2 hidden="" data-docs-tab-fallback="" class="[^"]+">Text &amp; docs<\/h2>/,
+  );
 });
 
 test("outer tab preparation does not relabel or re-ID nested groups", () => {

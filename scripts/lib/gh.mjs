@@ -129,6 +129,40 @@ export function listOpenIssues(
   return found;
 }
 
+/**
+ * The issue with exactly this title and label that was closed last, as
+ * { number, title, closedAt, body }, or null. A lookup that fails is "none found":
+ * the answer only decides how long a check stays quiet after somebody closed its
+ * issue, so it costs an early issue at most, never a lost one.
+ */
+export function lastClosedIssue(gh, { title, label }) {
+  try {
+    const out = gh([
+      "issue",
+      "list",
+      "--state",
+      "closed",
+      "--label",
+      label,
+      "--limit",
+      "100",
+      "--json",
+      "number,title,closedAt",
+    ]);
+    const latest = parseJson(out, [], "gh issue list")
+      .filter((issue) => String(issue?.title ?? "").trim() === title)
+      .sort(
+        (a, b) =>
+          String(b.closedAt ?? "").localeCompare(String(a.closedAt ?? "")) ||
+          b.number - a.number,
+      )[0];
+    if (!latest) return null;
+    return { ...latest, body: readIssueBody(gh, latest.number) };
+  } catch {
+    return null;
+  }
+}
+
 // Label names are case insensitive on GitHub. A lookup that fails answers "no".
 function labelExists(gh, name) {
   try {

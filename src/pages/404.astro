@@ -6,7 +6,7 @@ import { SITE } from "@data/constants";
 
 // Define variables for page content
 const pageTitle = `Page Not Found | ${SITE.title}`;
-const subTitle = "You've stumbled upon a broken link..";
+const subTitle = "You've stumbled upon a broken link.";
 const content =
   "This page has likely been retired or deleted. Please refer back to our site for the updated content.";
 const btnTitle = "Go Back";
@@ -48,7 +48,16 @@ const btnTitle = "Go Back";
         </p>
         <!-- Display recovery actions so visitors can find current resources -->
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <Btn404 title={btnTitle} id="go-back" />
+          {/* In a tab that was opened with this address there is no page to go back to. The script stands here and is
+              kept from Cloudflare's Rocket Loader, so that the buttons do not move once the page is shown. */}
+          <Btn404 title={btnTitle} id="go-back" hidden />
+          <script is:inline data-cfasync="false">
+            if (history.length > 1) {
+              const back = document.getElementById("go-back");
+              back.hidden = false;
+              back.addEventListener("click", () => history.back());
+            }
+          </script>
           <a
             href="/certs/"
             class="inline-flex items-center justify-center rounded-lg border border-neutral-300 bg-white px-4 py-3 text-sm font-bold text-neutral-800 transition hover:bg-neutral-100 focus-visible:ring-3 focus-visible:ring-orange-400 focus-visible:outline-hidden dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
@@ -73,12 +82,3 @@ const btnTitle = "Go Back";
     </div>
   </section>
 </MainLayout>
-
-<!-- JavaScript code to handle going back to the previous page -->
-<script>
-  const goBackButton = document.getElementById("go-back") as HTMLButtonElement;
-
-  goBackButton.addEventListener("click", () => {
-    history.back();
-  });
-</script>

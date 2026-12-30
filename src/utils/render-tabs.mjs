@@ -65,7 +65,7 @@ function labelCard(card, group, groupLabel) {
 }
 
 /** The tabs of an exam page as one list: every group with its name as a heading, and a line of labels on every card. */
-function renderResourceGroups(fragment, panels) {
+function renderResourceGroups(fragment, panels, level) {
   const labels = panels.map((panel) => attribute(panel, "data-docs-tab-label"));
   const slug = labels.join("-").toLowerCase();
   const groups = [];
@@ -84,7 +84,7 @@ function renderResourceGroups(fragment, panels) {
     for (const card of cards) labelCard(card, panel, label);
     panel.childNodes.unshift(
       textElement(
-        '<h4 data-pagefind-ignore class="m-0 text-lg font-semibold text-foreground"></h4>',
+        `<h${level + 1} data-pagefind-ignore class="m-0 text-lg font-semibold text-foreground"></h${level + 1}>`,
         label,
         panel,
       ),
@@ -100,15 +100,17 @@ function renderResourceGroups(fragment, panels) {
  * @param {string} html the rendered panels
  * @param {string} idPrefix
  * @param {string} [pathname] the address of the page
+ * @param {number} [level] the level of the names of the tabs as headings (Tabs.astro)
  * @returns {{ html: string, tabs: { label: string, id: string }[], resourceBox?: boolean,
  *   groups?: { label: string, id: string }[] }}
  */
-export function renderTabPanels(html, idPrefix, pathname = "") {
+export function renderTabPanels(html, idPrefix, pathname = "", level = 2) {
   const fragment = parseFragment(html);
   const panels = fragment.childNodes.filter((node) =>
     node.attrs?.some((attr) => attr.name === "data-docs-tabs-content"),
   );
-  if (EXAM_PAGE.test(pathname)) return renderResourceGroups(fragment, panels);
+  if (EXAM_PAGE.test(pathname))
+    return renderResourceGroups(fragment, panels, level);
   const tabs = panels.map((panel, index) => {
     const label = attribute(panel, "data-docs-tab-label") || `Tab ${index + 1}`;
     const id = `${idPrefix}-panel-${index}`;
@@ -124,7 +126,8 @@ export function renderTabPanels(html, idPrefix, pathname = "") {
     panel.attrs = [...attributes].map(([name, value]) => ({ name, value }));
     panel.childNodes.unshift(
       textElement(
-        "<h3 hidden data-docs-tab-fallback></h3>",
+        // the name of the tab for a reader without scripts, for paper and for the search
+        `<h${level} hidden data-docs-tab-fallback class="mt-8 mb-2 text-xl leading-[1.3] font-bold text-foreground"></h${level}>`,
         label,
         panel,
       ),

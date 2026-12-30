@@ -1,6 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import {
   channels,
   officialVideos,
@@ -247,4 +257,97 @@ test("collection is main-only and cannot push or deploy", () => {
   assert.match(workflow, /github.ref == 'refs\/heads\/main'/);
   assert.match(workflow, /actions\/upload-artifact@/);
   assert.doesNotMatch(workflow, /contents: write|git push/);
+});
+
+// ---------------------------------------------------------------------------
+// The script itself, with a YouTube that answers what the test says
+// ---------------------------------------------------------------------------
+/** Runs the collection; `answers` lists what each feed answers, one entry per request, the last one for all others. */
+function collect(answers) {
+  const dir = mkdtempSync(join(tmpdir(), "official-news-"));
+  const youtube = join(dir, "youtube.mjs");
+  writeFileSync(
+    youtube,
+    `const answers = ${JSON.stringify(answers)};
+let requests = 0;
+process.on("exit", () => console.log("requests: " + requests));
+const asked = new Map();
+globalThis.fetch = async (url) => {
+  requests++;
+  const id = new URL(url).searchParams.get("channel_id");
+  const n = asked.get(id) ?? 0;
+  asked.set(id, n + 1);
+  const list = answers[id] ?? answers.all;
+  const status = list[Math.min(n, list.length - 1)];
+  if (status === 0) throw new TypeError("fetch failed");
+  if (status !== 200) return new Response("", { status });
+  return new Response(
+    '<feed xmlns="http://www.w3.org/2005/Atom"><yt:channelId>' + id.slice(2) + "</yt:channelId>" +
+      "<entry><yt:videoId>abcdefghijk</yt:videoId><title>Exam AZ-104</title>" +
+      "<published>2026-12-29T10:00:00+00:00</published></entry></feed>",
+  );
+};
+`,
+  );
+  try {
+    const run = spawnSync(
+      process.execPath,
+      [
+        "--import",
+        pathToFileURL(youtube).href,
+        resolve(import.meta.dirname, "../../scripts/official-news.mjs"),
+      ],
+      {
+        cwd: dir,
+        env: { ...process.env, RETRY_BASE_MS: "1" },
+        encoding: "utf8",
+      },
+    );
+    const file = join(dir, "official-videos.json");
+    return {
+      code: run.status,
+      log: run.stdout + run.stderr,
+      requests: Number(/requests: (\d+)/.exec(run.stdout)?.[1]),
+      channels: existsSync(file)
+        ? JSON.parse(readFileSync(file, "utf8")).map((c) => c.channelId)
+        : [],
+    };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+const [learn, reactor] = [...channels.keys()];
+
+test("a feed that YouTube refuses for a moment is asked again", () => {
+  const run = collect({ [learn]: [503, 0, 404, 200], [reactor]: [200] });
+  assert.equal(run.code, 0, run.log);
+  assert.deepEqual(run.channels, [learn, reactor]);
+  assert.equal(run.requests, 5);
+  assert.match(run.log, /HTTP 503, trying again in 0\.001 s/);
+  assert.match(run.log, /fetch failed, trying again in 0\.002 s/);
+});
+
+test("a feed that stays refused fails the run after five requests and leaves the other channel's videos", () => {
+  const run = collect({ [learn]: [503], [reactor]: [200] });
+  assert.equal(run.code, 1);
+  assert.deepEqual(run.channels, [reactor]);
+  assert.equal(run.requests, 6);
+});
+
+test("a refusal that does not pass is not asked again", () => {
+  const run = collect({ all: [403] });
+  assert.equal(run.code, 1);
+  assert.deepEqual(run.channels, []);
+  assert.equal(run.requests, 2);
+});
+
+test("the collection keeps away from the hours in which YouTube refuses its feeds", () => {
+  const workflow = readFileSync(
+    new URL("../../.github/workflows/official-news.yml", import.meta.url),
+    "utf8",
+  );
+  const hours = [...workflow.matchAll(/- cron: "\d+ ([\d,]+) \* \* \*"/g)]
+    .flatMap(([, list]) => list.split(",").map(Number))
+    .sort((a, b) => a - b);
+  assert.deepEqual(hours, [5, 10, 15, 20]);
 });

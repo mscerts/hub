@@ -1928,12 +1928,14 @@ test("the comparison explains each area, links the areas to their place in the f
   assert.match(t.html, /<em>→ Govern and secure tenants<\/em>/);
   // Skills at a glance: how each area changed.
   const glance = t.html.match(
-    /<h4>Skills at a glance<\/h4><ul>[\s\S]*?<\/ul>/,
+    /<h4 aria-level="3">Skills at a glance<\/h4><ul>[\s\S]*?<\/ul>/,
   )[0];
   assert.match(glance, /Govern and secure tenants[\s\S]*merged from/);
   assert.match(glance, /— merged into <a /);
   // Every link points at a heading that exists, and no heading id is used twice.
-  const idList = [...t.html.matchAll(/<h4 id="([^"]+)"/g)].map((m) => m[1]);
+  const idList = [...t.html.matchAll(/<h4 aria-level="3" id="([^"]+)"/g)].map(
+    (m) => m[1],
+  );
   const ids = new Set(idList);
   assert.equal(ids.size, idList.length);
   const targets = [...t.html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
@@ -2132,7 +2134,7 @@ test("a covered skill and a group table show up on the comparison page", () => {
   );
   // The covered skill names the group that covers it, as a link to that group's heading.
   const groupId = t.html.match(
-    /<h5 id="([^"]+)"[^>]*>(?:<ins[^>]*>)?Protect data/,
+    /<h5 aria-level="4" id="([^"]+)"[^>]*>(?:<ins[^>]*>)?Protect data/,
   )[1];
   assert.match(
     t.html,
@@ -2188,7 +2190,7 @@ test("a hand review places every skill: merged skills are listed under the skill
   assert.match(text, /Skills of MS-102 not in AB-650 1/);
   // The two old skills are struck through under the new one, each saying which group it came from (a link).
   const oldGroup = t.html.match(
-    /<h5 id="([^"]+)"[^>]*><del[^>]*>Implement information protection and DLP/,
+    /<h5 aria-level="4" id="([^"]+)"[^>]*><del[^>]*>Implement information protection and DLP/,
   )[1];
   assert.match(
     text,

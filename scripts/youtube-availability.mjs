@@ -10,9 +10,11 @@
 // Link Checker: a link is reported only after two runs on different days, in the one running issue
 // "Link Checker: dead external links", with the file and line that contain it.
 //
-// What counts as gone: oEmbed 404 or 400. Anything else says nothing about the page and changes
-// nothing: 401 (a private video, or one whose owner switched embedding off: a playlist that plays
-// fine answers 401 too), 403, 429, 5xx, a timeout, a network error.
+// What counts as gone: oEmbed 404 or 400. When oEmbed refuses a playlist (401 or 403: it is private, or
+// its owner switched embedding off), the playlist's own page decides (scripts/lib/playlist-page.mjs).
+// Anything else says nothing about the page: 401 or 403 for a video, 429, 5xx, a timeout, a network
+// error. Such a link is added to the report as one without a clear answer, and the Link Checker asks a
+// person to open it when that lasts ten days (scripts/lib/unanswered-links.mjs).
 //
 // Failsafe: more than MAX_GONE links, or (with at least 20 asked) more than MAX_GONE_SHARE of the
 // links asked, answering "gone" in one run looks like a change of the endpoint and not that many deletions: the report is
@@ -26,6 +28,7 @@
 //   LYCHEE_JSON         lychee/external.json     the report to read and, when needed, rewrite
 //   YOUTUBE_CHECK       1                        0 switches the check off
 //   OEMBED_URL          https://www.youtube.com/oembed
+//   PLAYLIST_PAGE_URL   https://www.youtube.com/playlist
 //   REQUEST_INTERVAL_MS 500                      pause between two requests
 //   REQUEST_TIMEOUT_MS  15000
 //   MAX_RUN_MS          180000                   after this long the links not asked yet stay unanswered
@@ -42,8 +45,9 @@ import {
 } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { readPlaylistPage } from "./lib/playlist-page.mjs";
 import {
-  addDeadEntries,
+  addFailedEntries,
   collectSuccessfulLinks,
   envNumber,
   looksLikeAChange,
@@ -51,6 +55,7 @@ import {
 } from "./lib/report-dead-links.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const USER_AGENT = "msfthub-link-check (+https://msfthub.com)";
 
 const YOUTUBE_HOSTS = new Set([
   "youtube.com",
@@ -133,6 +138,7 @@ export function collectYoutubeLinks(report) {
 export async function checkAvailability(links, options = {}) {
   const {
     oembedUrl = "https://www.youtube.com/oembed",
+    pageUrl,
     intervalMs = 500,
     timeoutMs = 15_000,
     deadlineMs = 180_000,
@@ -165,11 +171,17 @@ export async function checkAvailability(links, options = {}) {
     } catch {
       status = null;
     }
-    answers.set(address, {
-      target,
-      status,
-      verdict: status === null ? "unknown" : oembedVerdict(status),
-    });
+    let verdict = status === null ? "unknown" : oembedVerdict(status);
+    if (target.kind === "playlist" && (status === 401 || status === 403)) {
+      const says = await readPlaylistPage(target.id, {
+        pageUrl,
+        userAgent: USER_AGENT,
+        timeoutMs,
+        fetchImpl,
+      });
+      verdict = says ?? verdict;
+    }
+    answers.set(address, { target, status, verdict });
   }
   return answers;
 }
@@ -177,33 +189,51 @@ export async function checkAvailability(links, options = {}) {
 /** The text that becomes the reason of the dead link in the issue. */
 export function goneReason(target, status) {
   const what = target.kind === "video" ? "video" : "playlist";
-  return `YouTube: this ${what} does not exist or was removed (oEmbed answered ${status})`;
+  const how =
+    oembedVerdict(status) === "gone"
+      ? `oEmbed answered ${status}`
+      : "its page says so";
+  return `YouTube: this ${what} does not exist or was removed (${how})`;
+}
+
+/** The same for a link that YouTube gives no clear answer about. */
+export function unansweredReason(status) {
+  if (status === null) return "YouTube: no answer about this link";
+  return status === 401 || status === 403
+    ? `YouTube: private, or not to be embedded (oEmbed answered ${status})`
+    : `YouTube: oEmbed answered ${status}`;
 }
 
 /**
- * Add the links that do not exist to the report's `error_map`, one entry per page that contains the
- * link, and fix the counters. Returns { added, links } (the number of entries and the links, sorted).
- * Nothing is added when there is nothing to add; the report is changed in place.
+ * Add the links with one verdict to the report's `error_map`, one entry per page that contains the
+ * link, and fix the counters: "gone" as dead links, "unknown" as links without a clear answer. Returns
+ * { added, links } (the number of entries and the links, sorted). Nothing is added when there is
+ * nothing to add; the report is changed in place.
  */
-export function addGoneLinks(report, links, answers) {
+export function addLinks(report, links, answers, verdict) {
   const items = [];
   for (const [url, { target, pages }] of links) {
     const answer = answers.get(canonicalUrl(target));
-    if (answer?.verdict === "gone")
-      items.push({
-        url,
-        pages,
-        code: 404,
-        text: goneReason(target, answer.status),
-      });
+    if (answer?.verdict !== verdict) continue;
+    items.push(
+      verdict === "gone"
+        ? { url, pages, code: 404, text: goneReason(target, answer.status) }
+        : {
+            url,
+            pages,
+            code: answer.status,
+            text: unansweredReason(answer.status),
+          },
+    );
   }
-  return addDeadEntries(report, items);
+  return addFailedEntries(report, items);
 }
 
 /**
  * Judge a whole report: the oEmbed answers for its YouTube links and what to do about them.
- * Returns { asked, gone, unknown, tooMany, added?, links? }; the report is only changed when
- * nothing looks wrong with the answers (`tooMany` false).
+ * Returns { asked, gone, unknown, tooMany, silent, added, links }: `silent` counts the entries added
+ * for links without a clear answer, `added` those for dead ones (`links`), of which none is added
+ * when that many look gone that the answers cannot be right (`tooMany`).
  */
 export async function checkReport(report, options = {}) {
   const maxGone = options.maxGone ?? 10;
@@ -215,6 +245,7 @@ export async function checkReport(report, options = {}) {
       gone: 0,
       unknown: 0,
       tooMany: false,
+      silent: 0,
       added: 0,
       links: [],
     };
@@ -226,14 +257,16 @@ export async function checkReport(report, options = {}) {
     { asked: all.length, gone },
     { maxGone, maxGoneShare },
   );
-  if (tooMany)
-    return { asked: all.length, gone, unknown, tooMany, added: 0, links: [] };
+  const silent = addLinks(report, links, answers, "unknown").added;
   return {
     asked: all.length,
     gone,
     unknown,
     tooMany,
-    ...addGoneLinks(report, links, answers),
+    silent,
+    ...(tooMany
+      ? { added: 0, links: [] }
+      : addLinks(report, links, answers, "gone")),
   };
 }
 
@@ -288,6 +321,7 @@ export async function main(e = process.env) {
     );
   const result = await checkReport(report, {
     oembedUrl: e.OEMBED_URL || undefined,
+    pageUrl: e.PLAYLIST_PAGE_URL || undefined,
     intervalMs: envNumber(e.REQUEST_INTERVAL_MS, 500),
     timeoutMs: envNumber(e.REQUEST_TIMEOUT_MS, 15_000),
     deadlineMs: envNumber(e.MAX_RUN_MS, 180_000),
@@ -301,7 +335,7 @@ export async function main(e = process.env) {
     console.warn(
       `::warning::${result.gone} of ${result.asked} YouTube links look gone at once: not trusted, nothing added.`,
     );
-  if (result.added > 0 && e.DRY_RUN !== "1")
+  if (result.added + result.silent > 0 && e.DRY_RUN !== "1")
     writeFileSync(file, JSON.stringify(report));
   return 0;
 }

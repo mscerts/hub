@@ -25,7 +25,7 @@ It sees the result of the whole run. A step that is allowed to fail (`continue-o
 
 ## The issue
 
-"Scheduled jobs without a good run" (label `bug`) lists each job with its last good run and the first bad one after it. It is created with the first job, rewritten with a comment when the list changes, and closed when every job has had a good run again.
+"Scheduled jobs without a good run" (label `bug`) lists each job with its last good run and the first bad one after it. It is created with the first job, rewritten with a comment when the list changes, and closed when every job has had a good run again. Closed by hand, an unchanged list comes back [after 7 days](README.md#shared-conventions).
 
 ## Working the list
 

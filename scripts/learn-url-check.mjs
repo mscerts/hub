@@ -73,9 +73,11 @@
  *
  * "Stale data" alert: the check can only be as good as learnsync's data, and a
  * frozen learnsync (a failed sync, an unwatched repo, no dispatch token) used to
- * be invisible unless some link problem happened to exist. After the wait, a run
- * judges the data it is about to use: the Learn or docs heartbeat older than
- * LEARNSYNC_STALE_DAYS (6), a sync whose latest run failed after the last good
+ * be invisible unless some link problem happened to exist. Other checks work with
+ * the same data and cannot tell either (DATA_READERS), so this one looks at its age
+ * for all of them and the issue names the ones that are affected. After the wait, a
+ * run judges the data: the heartbeat of the Learn, docs, module links or docs sidebar
+ * sync older than LEARNSYNC_STALE_DAYS (6), a sync whose latest run failed after the last good
  * heartbeat while that heartbeat is already older than MAX_DATA_AGE_HOURS (the
  * Actions API read is never evidence: if it fails this cause is skipped),
  * `docs.complete` false, no heartbeat at all, or (changes
@@ -663,10 +665,87 @@ const utcStamp = (iso) => `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
 const roundDays = (ms) => Math.round((ms / DAY_MS) * 10) / 10;
 
 /**
+ * The sections of learnsync's heartbeat (data/status.json), the start of the ids
+ * of their problems, their name in the issue and the workflow there that writes
+ * them. This check itself uses the first two only; the other two are judged for
+ * the checks and tools in DATA_READERS.
+ */
+const HEARTBEAT_SECTIONS = [
+  { section: "learn", id: "learn", title: "Learn data", label: "Learn" },
+  { section: "docs", id: "docs", title: "docs data", label: "docs" },
+  {
+    section: "moduleLinks",
+    id: "module-links",
+    title: "Links of the modules",
+    label: "module links",
+    workflow: "module-links-monitor.yml",
+  },
+  {
+    section: "docsToc",
+    id: "docs-toc",
+    title: "Sidebars of the documentation",
+    label: "docs sidebar",
+    workflow: "docs-toc-monitor.yml",
+  },
+];
+
+/**
+ * What in this repository works with learnsync's data: the sections it reads
+ * ("changes" are the change files) and what old data means for it. None of them
+ * can see by itself that nothing new was found because the data is old, so the
+ * stale-data issue names the ones that are affected. A test fails when a workflow
+ * reads learnsync and is not listed here.
+ */
+export const DATA_READERS = [
+  {
+    name: "Learn URL Check",
+    workflow: "learn-url-check.yml",
+    sections: ["learn", "docs", "changes"],
+    effect:
+      '"no broken link found" means little, because the check can only report links that learnsync has already recorded as removed or moved.',
+  },
+  {
+    name: "Lab Registry Monitor",
+    workflow: "lab-registry-monitor.yml",
+    sections: ["learn", "docs", "moduleLinks"],
+    effect:
+      "new exercises, tutorials and demos on Learn are not found, and removed ones stay on the lab pages.",
+  },
+  {
+    name: "Course Ended Pages",
+    workflow: "course-ended-pages.yml",
+    sections: ["learn", "docs"],
+    effect:
+      "a page of a course that Microsoft renamed or marked as legacy or retired is not noticed.",
+  },
+  {
+    name: "Learn Course Tracker and Course Videos Monitor",
+    workflow: ["learn-courses-monitor.yml", "course-videos-monitor.yml"],
+    sections: ["learn"],
+    effect:
+      "the exam pages they suggest for a new course come from old learning paths and modules.",
+  },
+  {
+    name: "The course tools",
+    workflow: null,
+    sections: ["learn", "docs", "moduleLinks", "docsToc"],
+    effect:
+      "a course built now lacks the newest pages, so build it after the next good sync.",
+  },
+];
+
+/** The entries of DATA_READERS that a list of problems concerns. A problem without a section concerns them all. */
+export function affectedReaders(problems) {
+  return DATA_READERS.filter((reader) =>
+    problems.some((p) => !p.section || reader.sections.includes(p.section)),
+  );
+}
+
+/**
  * Is the data this run uses stale? `status` is learnsync's data/status.json (or
  * the same shape built from the validator's freshness in a full audit); `ledger`
  * is ledgerFreshness() of the change files (changes mode only, else null).
- * Stale means any of: no heartbeat, a Learn or docs heartbeat older than
+ * Stale means any of: no heartbeat, a heartbeat of one of the four sections older than
  * maxAgeDays (exactly maxAgeDays is still fresh), a sync whose latest run failed
  * after the last good heartbeat while that heartbeat is already older than
  * maxDataAgeHours (`syncRuns` is summarizeSyncRuns() output, null when the
@@ -683,11 +762,14 @@ export function learnsyncStaleness({
   maxAgeDays = DEFAULT_STALE_ALERT_DAYS,
   maxDataAgeHours = 48,
   ledgerMaxAgeDays = 10,
+  repo = "mscerts/learnsync",
 } = {}) {
   const problems = [];
   const facts = {
     learnAt: null,
     docsAt: null,
+    moduleLinksAt: null,
+    docsTocAt: null,
     docsComplete: null,
     ledgerLearnAt: ledger?.learn?.stamp ?? null,
     ledgerDocsAt: ledger?.docs?.stamp ?? null,
@@ -699,15 +781,17 @@ export function learnsyncStaleness({
       since: null,
     });
   } else {
-    for (const [section, label] of [
-      ["learn", "Learn"],
-      ["docs", "docs"],
-    ]) {
+    for (const { section, id, title, label, workflow } of HEARTBEAT_SECTIONS) {
+      // the runs of the other two syncs are listed further down in the issue
+      const runs = workflow
+        ? ` See [its runs](https://github.com/${repo}/actions/workflows/${workflow}).`
+        : "";
       const at = Date.parse(status[section]?.generatedAt ?? "");
       if (Number.isNaN(at)) {
         problems.push({
-          id: `${section}-heartbeat-missing`,
-          text: `**${label} data:** learnsync has no ${label} heartbeat (\`${section}.generatedAt\` in \`data/status.json\`), so no ${label} sync can be shown to have finished.`,
+          id: `${id}-heartbeat-missing`,
+          section,
+          text: `**${title}:** learnsync has no ${label} heartbeat (\`${section}.generatedAt\` in \`data/status.json\`), so no ${label} sync can be shown to have finished.${runs}`,
           since: null,
         });
         continue;
@@ -716,8 +800,9 @@ export function learnsyncStaleness({
       facts[`${section}At`] = iso;
       if (now - at > maxAgeDays * DAY_MS) {
         problems.push({
-          id: `${section}-old`,
-          text: `**${label} data:** the last good ${label} sync finished ${utcStamp(iso)} (${roundDays(now - at)} days ago; the limit is ${maxAgeDays}).`,
+          id: `${id}-old`,
+          section,
+          text: `**${title}:** the last good ${label} sync finished ${utcStamp(iso)} (${roundDays(now - at)} days ago; the limit is ${maxAgeDays}).${runs}`,
           since: iso,
         });
       }
@@ -731,6 +816,7 @@ export function learnsyncStaleness({
       const label = failed.section === "learn" ? "Learn" : "docs";
       problems.push({
         id: `${failed.section}-sync-failed`,
+        section: failed.section,
         text: `**${label} sync failed:** the latest ${failed.label} ${describeRun(failed.run)}, after the last good ${label} sync${failed.heartbeat ? ` (${utcStamp(failed.heartbeat)})` : ""}, so nothing has refreshed the ${label} data since.`,
         since: failed.run.at ?? null,
       });
@@ -748,6 +834,7 @@ export function learnsyncStaleness({
         .map(([n, what]) => `${n} ${what}`);
       problems.push({
         id: "docs-incomplete",
+        section: "docs",
         text: `**Docs index incomplete:** the latest docs sync${facts.docsAt ? ` (${utcStamp(facts.docsAt)})` : ""} reports \`docs.complete: false\`${counts.length ? ` (${counts.join(", ")})` : ""}. Its removal detection was off, so recent docs removals and moves may be missing from the change files.`,
         since: facts.docsAt,
       });
@@ -761,6 +848,7 @@ export function learnsyncStaleness({
     if (!f?.stale) continue;
     problems.push({
       id: `${family}-changes-stale`,
+      section: "changes",
       text:
         f.stamp === null
           ? `**Change files (${label}):** no refresh stamp (\`sources.${family}\` is null), so "no change recorded" says nothing about ${label} links.`
@@ -874,7 +962,7 @@ export function buildStaleReport({
   const lines = [];
   if (kind === "issue") {
     lines.push(
-      `The weekly Learn URL Check takes its data from ${repoLink}, and that data is stale. While it is, "no broken link found" means little: the check can only report links that learnsync has already recorded as removed or moved.`,
+      `Several checks of this repository take their data about Microsoft Learn from ${repoLink}, and that data is stale. The weekly Learn URL Check looks at its age for all of them.`,
       "",
     );
   } else {
@@ -882,6 +970,12 @@ export function buildStaleReport({
   }
   lines.push(`### What is stale (${today})`, "");
   lines.push(...staleness.problems.map((p) => `- ${p.text}`));
+  lines.push("", "### What works with this data", "");
+  lines.push(
+    ...affectedReaders(staleness.problems).map(
+      (r) => `- **${r.name}:** ${r.effect}`,
+    ),
+  );
   lines.push("", "### What learnsync reports", "");
   if (runs) {
     for (const r of runs) {
@@ -941,6 +1035,8 @@ export function buildFreshComment({ staleness, today, runUrl = null }) {
   const parts = [
     `Learn heartbeat ${at(f.learnAt)}`,
     `docs heartbeat ${at(f.docsAt)}${f.docsComplete === true ? " (index complete)" : ""}`,
+    `module links ${at(f.moduleLinksAt)}`,
+    `docs sidebar ${at(f.docsTocAt)}`,
   ];
   if (f.ledgerLearnAt || f.ledgerDocsAt) {
     parts.push(
@@ -1544,6 +1640,7 @@ async function assessStaleData({ heartbeat, staleDays, today, runUrl }) {
     maxAgeDays: staleDays,
     maxDataAgeHours: CONFIG.maxDataAgeHours,
     ledgerMaxAgeDays: CONFIG.changesStaleDays,
+    repo: CONFIG.repo,
   });
   let issueBody = "";
   let commentBody = "";
@@ -1561,6 +1658,10 @@ async function assessStaleData({ heartbeat, staleDays, today, runUrl }) {
   }
   return {
     stale: staleness.stale,
+    // old module links or sidebars say nothing about a broken link
+    linksAffected: affectedReaders(staleness.problems).some(
+      (r) => r.workflow === "learn-url-check.yml",
+    ),
     problemIds: staleness.problems.map((p) => p.id),
     issueBody,
     commentBody,
@@ -1622,6 +1723,15 @@ function tryGit(args, opts) {
   }
 }
 
+/** learnsync's heartbeat in a checkout, or null when there is none to read (reported as a note and as a problem). */
+function readStatus(dir) {
+  try {
+    return JSON.parse(readFileSync(join(dir, "data", "status.json"), "utf8"));
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Get learnsync for a source and import the parts of it that run needs.
  * cache: a full shallow clone and its validator and data. changes: a sparse,
@@ -1668,6 +1778,7 @@ async function loadLearnsync(source) {
         probe,
         canonicalPath: canonicalLib.canonicalPath,
         data: validate.loadData(join(dir, "data")),
+        status: readStatus(dir),
       };
     }
     if (!existsSync(join(dir, "scripts", "lib", "changes.mjs"))) {
@@ -1688,14 +1799,6 @@ async function loadLearnsync(source) {
       lib("live-probe.mjs"),
       lib("canonical.mjs"),
     ]);
-    let status = null;
-    try {
-      status = JSON.parse(
-        readFileSync(join(dir, "data", "status.json"), "utf8"),
-      );
-    } catch {
-      /* no heartbeat: reported as a note */
-    }
     return {
       source,
       dir,
@@ -1707,7 +1810,7 @@ async function loadLearnsync(source) {
       // throws ChangesFileError for a corrupt file: fail, never judge from it
       changes: changesLib.loadChanges(join(dir, "data")),
       missingChangeFiles,
-      status,
+      status: readStatus(dir),
     };
   } catch (err) {
     cleanup();
@@ -1817,6 +1920,8 @@ async function checkFromCache(ls, repoUrls, notes) {
           generatedAt: freshness.docsGeneratedAt,
           complete: freshness.docsComplete,
         },
+        moduleLinks: ls.status?.moduleLinks,
+        docsToc: ls.status?.docsToc,
       },
       ledger: null,
     },
@@ -2067,7 +2172,7 @@ async function applyPlan(plan) {
 
   // the caveat is always there; the pointer only when an issue exists to point at
   const notes = [...plan.notes];
-  if (plan.stale.stale) {
+  if (plan.stale.linksAffected) {
     notes.push(
       `learnsync's data is stale, so this report may be incomplete${stale.number ? `: see #${stale.number}` : ""}.`,
     );
