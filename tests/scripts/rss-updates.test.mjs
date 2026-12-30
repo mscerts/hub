@@ -112,6 +112,44 @@ test("examEvents: a NEW exam is published at its since day", () => {
   assert.match(events[0].description, /Power Platform Developer Associate/);
 });
 
+test("examEvents: the released results of a beta are an entry of their own, next to the launch", () => {
+  const events = examEvents({
+    statuses: {
+      aibusiness: {
+        "AB-400": {
+          text: "NEW",
+          variant: "success",
+          since: "2026-10-16",
+          leftBeta: true,
+          betaResultsOut: "2026-10-20",
+        },
+        "AB-410": { text: "NEW", since: "2026-10-16", betaResultsOut: "soon" },
+      },
+    },
+    docsIds: [...DOCS],
+    archiveIds: [...ARCHIVE],
+    names: { "AB-400": "Power Platform Developer Associate" },
+    now: NOW,
+  });
+  assert.deepEqual(
+    events.map(({ guid }) => guid),
+    [
+      "urn:msfthub:event:beta-results:ab-400:2026-10-20",
+      "urn:msfthub:event:new-exam:ab-400:2026-10-16",
+      "urn:msfthub:event:new-exam:ab-410:2026-10-16",
+    ],
+  );
+  const [results] = events;
+  assert.equal(results.title, "The beta results of Exam AB-400 are out");
+  assert.equal(
+    results.description,
+    "Microsoft released the beta results of Exam AB-400: Power Platform Developer Associate on October 20, 2026. If you took part, look for yours in your Learn profile.",
+  );
+  assert.equal(results.category, "Beta exams");
+  assert.equal(results.link, "/certs/aibusiness/ab-400/");
+  assert.deepEqual(results.exams, ["AB-400"]);
+});
+
 test("examEvents: a launch stays when the badge has gone from the site; an invalid or future day is skipped", () => {
   const statuses = {
     azure: {

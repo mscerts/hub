@@ -74,6 +74,35 @@ test("an exam whose results Microsoft announced for a later time says that time"
   assert.equal(note("2027-03-03"), null);
 });
 
+test("once the results are out the note says so, until the day the last ones are expected", () => {
+  const out = { betaResultsOut: "2026-12-30" };
+  assert.equal(due("2026-12-31", out), "2027-01-12");
+  assert.equal(due("2027-01-13", out), null);
+  // released long before the announced time: 10 business days from then on are enough
+  const early = {
+    since: "2027-01-05",
+    betaResultWeeks: 8,
+    betaResultsOut: "2027-01-26",
+  };
+  assert.equal(due("2027-01-27", early), "2027-02-09");
+  // released later than expected: the note comes back
+  const late = { betaResultsOut: "2027-01-20" };
+  assert.equal(due("2027-01-20", late), "2027-02-03");
+  assert.equal(due("2026-12-30", { betaResultsOut: "soon" }), "2027-01-12");
+
+  const note = betaResultsNote("ZZ-100", day("2026-12-30"), badge(out));
+  assert.equal(
+    note.map(({ text }) => text).join(""),
+    "Microsoft released the ZZ-100 beta results on December 30, 2026. If you took it as a beta exam, look for your result in your Learn profile. If it is not there by about January 12, 2027, see what to do about a missing result.",
+  );
+  const betaResults = betaResultsDue("ZZ-100", day("2026-12-30"), badge(out));
+  assert.deepEqual(statusNote("NEW", { betaResults }), {
+    text: "Beta results are out",
+    title:
+      "Microsoft released the results of the people who took this exam during the beta on Dec 30, 2026.",
+  });
+});
+
 test("the note names the day, the 10 business days and where to look, the same on the page and in its copy", () => {
   const note = betaResultsNote("ZZ-100", day("2026-12-29"), badge());
   assert.equal(
@@ -124,6 +153,15 @@ test("the marker is only on NEW exams, and an exam the monitor saw leave beta ha
       if ("betaResultWeeks" in status) {
         assert.equal(status.leftBeta, true, code);
         assert.ok(Number.isInteger(status.betaResultWeeks), code);
+      }
+      if ("betaResultsOut" in status) {
+        assert.equal(status.leftBeta, true, code);
+        const out = day(status.betaResultsOut);
+        assert.equal(iso(out), status.betaResultsOut, `${code}: a real day`);
+        assert.ok(
+          status.betaResultsOut >= status.since,
+          `${code}: the results come after the exam has left beta`,
+        );
       }
       if (
         status.text === "NEW" &&

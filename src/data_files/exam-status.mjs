@@ -8,6 +8,7 @@ export const examStatuses = {
       variant: "success",
       since: "2026-12-28",
       leftBeta: true,
+      betaResultsOut: "2026-12-30",
     },
     "AZ-800": { text: "RETIRED", variant: "note" },
     "AZ-801": { text: "RETIRED", variant: "note" },
@@ -60,8 +61,9 @@ export const examStatuses = {
 // `leftBeta: true` on a NEW exam says that it came out of beta on its `since`
 // day. For the next 10 business days its page then tells the people who took it
 // during the beta when to expect their result (src/utils/beta-results.mjs).
-// Take it off when Microsoft has released the results earlier. When Microsoft
-// announced another time for an exam's results, `betaResultWeeks: 8` next to it
+// When Microsoft has released the results, add the day as `betaResultsOut`: the
+// page then says that they are out, and the News page announces it. When
+// Microsoft announced another time for an exam's results, `betaResultWeeks: 8`
 // says so (GH-700, "approximately eight weeks after the beta period concludes").
 export const NEW_BADGE_DAYS = 90;
 

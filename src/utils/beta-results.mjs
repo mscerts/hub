@@ -1,7 +1,8 @@
 // An exam that has just left beta. The people who took it during the beta are still waiting for their result, so for a
-// few days the exam page says when to expect it (BetaResultsNote.astro). Its Markdown copy, the MCP server and the
-// landing page's "Recent status changes" list say so too. The exam's NEW badge has to carry `leftBeta: true`
-// (src/data_files/exam-status.mjs); everything else, the end included, happens by itself at the next build.
+// few days the exam page says when to expect it, or that the results are out (BetaResultsNote.astro). Its Markdown
+// copy, the MCP server and the landing page's "Recent status changes" list say so too. The exam's NEW badge has to carry
+// `leftBeta: true` (src/data_files/exam-status.mjs), and `betaResultsOut` once Microsoft has released the results;
+// everything else, the end included, happens by itself at the next build.
 import { formatLongDate } from "../../scripts/lib/beta-note.mjs";
 import { examStatuses } from "../data_files/exam-status.mjs";
 
@@ -32,14 +33,21 @@ export function lastResultDay(since) {
   return day;
 }
 
+/** The UTC midnight of a YYYY-MM-DD string, null without one. */
+function utcDay(iso) {
+  const day = new Date(`${iso}T00:00:00Z`);
+  return Number.isNaN(day.getTime()) ? null : day;
+}
+
 /**
- * `{ since, due, takes }` (two days, as Dates, and the time between them in words) while the results of an exam's beta
- * are still to come, else null. `betaResultWeeks` on the badge is for an exam whose results Microsoft announced for a
- * later time than usual (GH-700: about eight weeks).
+ * `{ since, due, takes, out }` for as long as there is something to tell the people who took the beta, else null: the
+ * day the exam went live, the last day a result is expected, the time between them in words, and the day Microsoft
+ * released the results (`betaResultsOut` on the badge), which is null while they are still to come. `betaResultWeeks`
+ * is for an exam whose results Microsoft announced for a later time than usual (GH-700: about eight weeks).
  *
  * @param {string | undefined} code "AZ-401"
  * @param {Date} [today]
- * @param {Record<string, Record<string, { text: string, since?: string, leftBeta?: boolean, betaResultWeeks?: number }>>} [statuses]
+ * @param {Record<string, Record<string, { text: string, since?: string, leftBeta?: boolean, betaResultWeeks?: number, betaResultsOut?: string }>>} [statuses]
  */
 export function betaResultsDue(
   code,
@@ -48,17 +56,23 @@ export function betaResultsDue(
 ) {
   const badge = Object.values(statuses).find((exams) => exams[code])?.[code];
   if (badge?.text !== "NEW" || badge.leftBeta !== true) return null;
-  const since = new Date(`${badge.since}T00:00:00Z`);
-  if (Number.isNaN(since.getTime())) return null;
+  const since = utcDay(badge.since);
+  if (!since) return null;
   const weeks = badge.betaResultWeeks;
-  const due = weeks
+  let due = weeks
     ? new Date(since.getTime() + weeks * 7 * DAY_MS)
     : lastResultDay(badge.since);
+  const out = utcDay(badge.betaResultsOut);
+  if (out) {
+    // Released: the last ones follow within 10 business days, and nobody has to wait longer than announced.
+    const last = lastResultDay(badge.betaResultsOut);
+    if (last < due || out > due) due = last;
+  }
   const takes = weeks
     ? `about ${weeks} weeks`
     : `up to ${BETA_RESULT_BUSINESS_DAYS} business days`;
   return today.getTime() < due.getTime() + DAY_MS
-    ? { since, due, takes }
+    ? { since, due, takes, out }
     : null;
 }
 
@@ -71,16 +85,23 @@ export function betaResultsDue(
 export function betaResultsNote(...args) {
   const results = betaResultsDue(...args);
   if (!results) return null;
+  const { since, due, takes, out } = results;
   return [
     {
-      text: `${args[0]} left beta on ${formatLongDate(results.since)}.`,
+      text: out
+        ? `Microsoft released the ${args[0]} beta results on ${formatLongDate(out)}.`
+        : `${args[0]} left beta on ${formatLongDate(since)}.`,
       strong: true,
     },
     {
-      text: ` If you took it as a beta exam, your result will take ${results.takes} to be released, so expect it by about ${formatLongDate(results.due)} in your `,
+      text: out
+        ? " If you took it as a beta exam, look for your result in your "
+        : ` If you took it as a beta exam, your result will take ${takes} to be released, so expect it by about ${formatLongDate(due)} in your `,
     },
     { text: "Learn profile", href: PROFILE },
-    { text: ". If it is not there by then, see " },
+    {
+      text: `. If it is not there by ${out ? `about ${formatLongDate(due)}` : "then"}, see `,
+    },
     { text: "what to do about a missing result", href: MISSING_RESULT },
     { text: "." },
   ];

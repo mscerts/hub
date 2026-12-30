@@ -21,6 +21,11 @@ function retirementLabel(value, today) {
 /** The line of an exam that has just left beta, null once its beta results are due (beta-results.mjs). */
 function betaResultsLabel(results) {
   if (!results) return null;
+  if (results.out)
+    return {
+      text: "Beta results are out",
+      title: `Microsoft released the results of the people who took this exam during the beta on ${shortDay(results.out)}, ${results.out.getUTCFullYear()}.`,
+    };
   return {
     text: `Beta results by about ${shortDay(results.due)}, ${results.due.getUTCFullYear()}`,
     title:
@@ -32,7 +37,7 @@ function betaResultsLabel(results) {
  * `{ text, title }`, or null for a status that needs no line.
  *
  * @param {string} status The text of the exam's badge (src/data_files/exam-status.mjs), "RETIRING".
- * @param {{ beta?: { betaStart?: string, flaggedGA?: boolean }, betaResults?: { due: Date } | null, retirementDate?: string }} data
+ * @param {{ beta?: { betaStart?: string, flaggedGA?: boolean }, betaResults?: { due: Date, out?: Date | null } | null, retirementDate?: string }} data
  *   The exam's entry in beta-exams.json, `betaResultsDue` of beta-results.mjs and its day in retiring-exams.json.
  */
 export function statusNote(

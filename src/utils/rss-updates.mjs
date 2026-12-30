@@ -95,7 +95,7 @@ export function examPages(docsIds, archiveIds) {
 
 /**
  * One fact of the life of an exam, as the News page tells it: `type` is
- * "new-exam", "beta-exam", "potential-exam" or "retired-exam".
+ * "new-exam", "beta-exam", "beta-results", "potential-exam" or "retired-exam".
  * @typedef {{ type: string, code: string, date: string }} ExamFact
  */
 
@@ -107,12 +107,13 @@ const entryOf = (exams, code) =>
 
 /**
  * What the badges say today, as dated facts: NEW exams (at their `since` day,
- * also after the badge has gone from the site), POTENTIAL exams (at their
+ * also after the badge has gone from the site) and the results of their beta (at
+ * their `betaResultsOut` day), POTENTIAL exams (at their
  * `since` day, the day Microsoft said it is considering them), BETA exams (at
  * the `betaStart` of their beta-exams.json entry) and RETIRED exams (at their
  * retiring-exams.json date, once that day has passed). RETIRING is no fact
  * yet, and one without a real day until today is left out.
- * @param {{ statuses?: Record<string, Record<string, { text?: string, since?: string }>>, betaExams?: BetaExamEntry[], retiringExams?: RetiringExamEntry[], now?: Date }} options
+ * @param {{ statuses?: Record<string, Record<string, { text?: string, since?: string, betaResultsOut?: string }>>, betaExams?: BetaExamEntry[], retiringExams?: RetiringExamEntry[], now?: Date }} options
  * @returns {ExamFact[]}
  */
 export function examFacts({
@@ -125,20 +126,24 @@ export function examFacts({
   return Object.values(statuses ?? {}).flatMap((exams) =>
     Object.entries(exams ?? {}).flatMap(([key, status]) => {
       const code = key.toUpperCase();
-      const [type, date] =
+      const dates =
         {
-          NEW: ["new-exam", status?.since],
-          POTENTIAL: ["potential-exam", status?.since],
-          BETA: ["beta-exam", entryOf(betaExams, code)?.betaStart],
-          RETIRED: [
-            "retired-exam",
-            entryOf(retiringExams, code)?.retirementDate,
-          ],
-        }[status?.text] ?? [];
-      const day = isoDay(date);
-      if (day === null || day > today) return [];
-      if (type === "retired-exam" && day === today) return [];
-      return [{ type, code, date }];
+          NEW: {
+            "new-exam": status?.since,
+            "beta-results": status?.betaResultsOut,
+          },
+          POTENTIAL: { "potential-exam": status?.since },
+          BETA: { "beta-exam": entryOf(betaExams, code)?.betaStart },
+          RETIRED: {
+            "retired-exam": entryOf(retiringExams, code)?.retirementDate,
+          },
+        }[status?.text] ?? {};
+      return Object.entries(dates).flatMap(([type, date]) => {
+        const day = isoDay(date);
+        if (day === null || day > today) return [];
+        if (type === "retired-exam" && day === today) return [];
+        return [{ type, code, date }];
+      });
     }),
   );
 }
@@ -218,6 +223,10 @@ export function examEvents({
         title: `Exam ${code} is now in beta`,
         description: `${exam} opened its beta period on ${on}.`,
       }),
+      "beta-results": () => ({
+        title: `The beta results of Exam ${code} are out`,
+        description: `Microsoft released the beta results of ${exam} on ${on}. If you took part, look for yours in your Learn profile.`,
+      }),
       "retired-exam": () => ({
         title: `Exam ${code} has retired`,
         description: `${exam} retired on ${on}.${retiring?.replacementCode ? ` Its replacement is Exam ${retiring.replacementCode}.` : ""}`,
@@ -231,7 +240,7 @@ export function examEvents({
         link: pages.get(code) ?? "/certs/",
         pubDate: new Date(day),
         description: texts.description,
-        category: type === "beta-exam" ? "Beta exams" : "Exams",
+        category: type.startsWith("beta-") ? "Beta exams" : "Exams",
         exams: [code],
       },
     ];
