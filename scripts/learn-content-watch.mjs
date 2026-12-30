@@ -12,7 +12,7 @@
  *
  * (A) Practice assessments. A hub exam page earns a "Microsoft Learn Practice
  *     Assessment" card once Microsoft publishes the free assessment (usually
- *     within about 8 weeks after general availability). The assessment id in
+ *     60 to 90 days after general availability). The assessment id in
  *     the URL cannot be guessed, so the Learn page of every exam whose hub page
  *     LACKS that card (same title rule as scripts/audit-missing-resources.mjs,
  *     computed live, never hard-coded) is read every run. The page is the
