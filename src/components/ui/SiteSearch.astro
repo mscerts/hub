@@ -104,15 +104,22 @@ const searchId = "site-search-dialog";
 </dialog>
 
 <script>
-  import { pastPages, rankResults, searchRanking } from "@utils/search-ranking";
+  import {
+    bestSections,
+    pastPages,
+    rankResults,
+    searchRanking,
+  } from "@utils/search-ranking";
   interface PagefindSubResult {
-    title?: string;
-    url?: string;
+    title: string;
+    url: string;
+    weighted_locations?: Array<{ location: number; weight: number }>;
   }
 
   interface PagefindResultData {
     url: string;
     excerpt?: string;
+    raw_content?: string;
     meta?: { title?: string };
     sub_results?: PagefindSubResult[];
   }
@@ -218,7 +225,7 @@ const searchId = "site-search-dialog";
       const subList = document.createElement("ul");
       subList.setAttribute("role", "list");
       subList.className = "mt-2 border-l border-neutral-700 pl-3";
-      result.subResults.slice(0, 3).forEach((subResult) => {
+      result.subResults.forEach((subResult) => {
         const subItem = document.createElement("li");
         const subLink = document.createElement("a");
         subLink.href = subResult.url;
@@ -284,6 +291,7 @@ const searchId = "site-search-dialog";
 
     let searchTimer: ReturnType<typeof setTimeout> | undefined;
     let activeController: AbortController | undefined;
+    let question = "";
     let matches: PagefindSearchResponse["results"] = [];
     let shown = 0;
     let loading = false;
@@ -334,10 +342,7 @@ const searchId = "site-search-dialog";
               title: result.meta?.title ?? "Untitled",
               url: result.url,
               snippet: result.excerpt,
-              subResults: (result.sub_results ?? []).filter(
-                (subResult): subResult is Required<PagefindSubResult> =>
-                  Boolean(subResult.title && subResult.url),
-              ),
+              subResults: bestSections(result, question),
             }),
           ),
         );
@@ -412,6 +417,7 @@ const searchId = "site-search-dialog";
           response.results,
           new Set(past.results.map(({ id }) => id)),
         );
+        question = query;
         if (matches.length === 0) {
           showMessage("No results found.", true);
           return;
