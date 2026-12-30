@@ -2,7 +2,8 @@ name: RSS Publish
 
 on:
   # After every video check, whenever GitHub starts it, so that an exam video is
-  # on the News page the day the hub has found it.
+  # on the News page soon after the hub has found it. The Skills Hub Watch starts
+  # this workflow itself (workflow_dispatch) for a new post about exams.
   workflow_run:
     workflows:
       - YouTube Channel Watch

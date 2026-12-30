@@ -24,6 +24,7 @@ import {
   emptyTracker,
   extractExamCodes,
   feedPosts,
+  freshFeedUrl,
   htmlToBlocks,
   httpUrl,
   isDefiniteStatus,
@@ -67,7 +68,11 @@ const ZWSP = String.fromCharCode(0x200b);
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-const cfgOf = (extra = {}) => ({ ...loadConfig({ TODAY }), ...extra });
+// Every bad run counts here; that two counted ones lie hours apart has its own tests.
+const cfgOf = (extra = {}) => ({
+  ...loadConfig({ TODAY, FAILURE_COUNT_HOURS: "0" }),
+  ...extra,
+});
 
 const escapeXml = (text) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -216,6 +221,7 @@ test("the config reads its overrides and falls back for malformed numbers", () =
   assert.equal(defaults.oldPostDays, 30);
   assert.equal(defaults.definiteRuns, 2);
   assert.equal(defaults.fetchRuns, 8);
+  assert.equal(defaults.countHours, 6);
   assert.equal(defaults.reminderDays, 7);
   assert.equal(defaults.fetchAttempts, 3);
   assert.match(
@@ -241,6 +247,10 @@ test("the config reads its overrides and falls back for malformed numbers", () =
     "empty is the default",
   );
   assert.equal(loadConfig({ TODAY: "yesterday" }).today.length, 10);
+  assert.ok(Math.abs(loadConfig({ NOW: "soon" }).now - Date.now()) < 60_000);
+  const late = loadConfig({ NOW: "2026-10-14T23:30:00Z" });
+  assert.equal(late.now, Date.UTC(2026, 9, 14, 23, 30));
+  assert.equal(late.today, "2026-10-14", "the day of NOW");
   assert.equal(loadConfig({ FORCE_BASELINE: "" }).forceBaseline, false);
 });
 
@@ -1064,6 +1074,7 @@ test("the tracker file has a fixed shape, one line per post, and survives a roun
       runs: 2,
       definite: 2,
       since: "2026-10-10",
+      countedAt: "2026-10-11T03:07:00Z",
       reportedAt: "2026-10-11",
     },
     posts: sortPosts([
@@ -1096,7 +1107,7 @@ test("the tracker file has a fixed shape, one line per post, and survives a roun
   assert.equal(lines[1], '  "lastSynced": "2026-10-12",');
   assert.equal(
     lines[2],
-    '  "problem": {"kind":"feed","runs":2,"definite":2,"since":"2026-10-10","reportedAt":"2026-10-11"},',
+    '  "problem": {"kind":"feed","runs":2,"definite":2,"since":"2026-10-10","countedAt":"2026-10-11T03:07:00Z","reportedAt":"2026-10-11"},',
   );
   assert.deepEqual(
     JSON.parse(text).posts.map((p) => p.published),
@@ -1178,6 +1189,19 @@ test("a damaged tracker is rejected with a reason", () => {
       },
       /malformed problem/,
     ],
+    ...[5, "x"].map((countedAt) => [
+      {
+        posts: [],
+        problem: {
+          kind: "feed",
+          runs: 1,
+          definite: 0,
+          since: "2026-10-01",
+          countedAt,
+        },
+      },
+      /malformed problem/,
+    ]),
   ];
   for (const [value, reason] of bad) {
     assert.throws(
@@ -1519,6 +1543,80 @@ test("a transient failure is never evidence: it takes eight runs, and a definite
   // A transient failure between two definite ones breaks the streak.
   const broken = applyProblem(definite.tracker, bad("fetch", false), cfg);
   assert.equal(broken.tracker.problem.definite, 0);
+});
+
+test("the check runs every hour: bad runs less than six hours apart count once and write nothing", () => {
+  const at = (hours) =>
+    cfgOf({ countHours: 6, now: Date.UTC(2026, 9, 14) + hours * 3_600_000 });
+  const start = trackerOf([mkPost(1)]);
+  const one = applyProblem(start, bad(), at(1));
+  assert.deepEqual(one.tracker.problem, {
+    kind: "feed",
+    runs: 1,
+    definite: 1,
+    since: TODAY,
+    countedAt: "2026-10-14T01:00:00Z",
+  });
+
+  // Hour after hour, definite or not: the same record, so nothing to commit.
+  for (const [hours, failure] of [
+    [2, bad()],
+    [3, bad("fetch", false)],
+    [6.9, bad("gone", true)],
+  ]) {
+    const soon = applyProblem(one.tracker, failure, at(hours));
+    assert.equal(soon.tracker, one.tracker, `after ${hours} hours`);
+    assert.equal(soon.established, false);
+    assert.equal(soon.alert, false);
+  }
+
+  // Six hours after the counted one the next counts, and that is the alert.
+  const two = applyProblem(one.tracker, bad(), at(7));
+  assert.equal(two.established, true);
+  assert.equal(two.alert, true);
+  assert.equal(two.tracker.problem.definite, 2);
+  assert.equal(two.tracker.problem.countedAt, "2026-10-14T07:00:00Z");
+  // From then on the record is frozen, the time stamp included.
+  const later = applyProblem(two.tracker, bad(), at(20));
+  assert.equal(trackerContent(later.tracker), trackerContent(two.tracker));
+  assert.equal(later.established, true);
+  assert.equal(later.alert, false);
+});
+
+test("a feed that cannot be fetched is an alert after about two days of hourly runs, with eight changes of the tracker", () => {
+  let tracker = trackerOf([mkPost(1)]);
+  let writes = 0;
+  let first = null;
+  for (let hour = 0; hour < 72; hour++) {
+    const now = Date.UTC(2026, 9, 14, hour);
+    const step = applyProblem(
+      tracker,
+      bad("fetch", false),
+      cfgOf({
+        countHours: 6,
+        now,
+        today: new Date(now).toISOString().slice(0, 10),
+      }),
+    );
+    if (trackerContent(step.tracker) !== trackerContent(tracker)) writes++;
+    if (step.alert) {
+      assert.equal(first, null, "one alert in three days");
+      first = hour;
+    }
+    tracker = step.tracker;
+  }
+  assert.equal(first, 42, "the eighth counted run");
+  assert.equal(writes, 8);
+  // A definite answer in between is counted like any other, not on top of it.
+  const cfg = cfgOf({ countHours: 6, now: Date.UTC(2026, 9, 16, 18, 30) });
+  const soon = applyProblem(tracker, bad(), cfg);
+  assert.equal(soon.tracker.problem.definite, 1, "long after the last one");
+  const next = applyProblem(soon.tracker, bad(), {
+    ...cfg,
+    now: cfg.now + 3_600_000,
+  });
+  assert.equal(next.tracker, soon.tracker);
+  assert.equal(next.established, true, "the outage still lasts");
 });
 
 test("an established problem is frozen: more bad runs change nothing, so an outage commits nothing", () => {
@@ -2217,13 +2315,12 @@ test("the failure report says what happened and what to do, and never guesses a 
   const text = buildProblemReport(
     { kind: "feed", runs: 2, definite: 2, since: "2026-10-12" },
     "the document is <html>, not an RSS or Atom feed",
-    cfgOf(),
+    loadConfig({ TODAY }),
   );
   assert.match(
     text,
-    /no usable feed for 2 consecutive runs \(since 2026-10-12\)/,
+    /no usable feed since 2026-10-12: the feed answered, but it is not a usable RSS or Atom feed\. It looks every hour and counts at most one failed try every 6 hours, 2 so far\./,
   );
-  assert.match(text, /not a usable RSS or Atom feed/);
   assert.ok(!text.includes("<html>"), "the reason is escaped");
   assert.ok(text.includes(FEED_URL));
   assert.match(
@@ -2242,7 +2339,7 @@ test("the failure report says what happened and what to do, and never guesses a 
       "HTTP 404",
       cfgOf(),
     ),
-    /no usable feed for 1 consecutive run \(since/,
+    /no usable feed since 2026-10-12: the feed address answers that the page does not exist\./,
   );
 });
 
@@ -2255,6 +2352,7 @@ async function fakeFeed() {
     status: 200,
     contentType: "text/xml; charset=UTF-8",
     requests: 0,
+    addresses: [],
     // The pages of the posts, by their number; any other one answers 404.
     pages: {},
     pageRequests: [],
@@ -2268,6 +2366,7 @@ async function fakeFeed() {
       return;
     }
     state.requests++;
+    state.addresses.push(request.url);
     response.statusCode = state.status;
     response.setHeader("Content-Type", state.contentType);
     response.end(state.status === 200 ? state.body : "unavailable");
@@ -2368,6 +2467,7 @@ async function setup(feed, { learn = true } = {}) {
       BETA_EXAMS_FILE: files.beta,
       FETCH_ATTEMPTS: "1",
       RETRY_BASE_MS: "0",
+      FAILURE_COUNT_HOURS: "0",
       TODAY,
       ...extra,
     });
@@ -2716,7 +2816,7 @@ test("end to end: a feed that is not a feed counts, alerts on the second run, re
     assert.match(two.errorText, /^## The Skills Hub blog feed cannot be read/);
     assert.match(
       two.errorText,
-      /no usable feed for 2 consecutive runs \(since 2026-10-14\)/,
+      /no usable feed since 2026-10-14: .*, 2 so far\./,
     );
     assert.match(two.errorText, /not an RSS or Atom feed/);
     assert.equal(JSON.parse(two.tracker).problem.reportedAt, TODAY);
@@ -2747,7 +2847,7 @@ test("end to end: a feed that is not a feed counts, alerts on the second run, re
     assert.equal(back.output.changes_found, "false");
     assert.equal(JSON.parse(back.tracker).problem, null);
     assert.deepEqual(JSON.parse(back.tracker).posts, posts);
-    assert.match(back.stdout, /readable again after 2 run\(s\)/);
+    assert.match(back.stdout, /readable again \(it was not since 2026-10-14\)/);
   } finally {
     await feed.close();
     await t.cleanup();
@@ -2860,12 +2960,93 @@ test("end to end: retries are bounded and only for rate limits, server errors an
   try {
     feed.state.status = 503;
     const before = feed.state.requests;
-    await t.run({ FETCH_ATTEMPTS: "3" });
+    await t.run({ FETCH_ATTEMPTS: "3", NOW: "2026-10-14T09:41:00Z" });
     assert.equal(feed.state.requests - before, 3, "a 503 is retried");
+    assert.deepEqual(
+      feed.state.addresses.slice(-3),
+      ["/feed?t=2026101409", "/feed?t=2026101409", "/feed"],
+      "a new copy is asked for, the last try takes the stored one",
+    );
     feed.state.status = 404;
     const mid = feed.state.requests;
     await t.run({ FETCH_ATTEMPTS: "3" });
     assert.equal(feed.state.requests - mid, 1, "a 404 is not");
+  } finally {
+    await feed.close();
+    await t.cleanup();
+  }
+});
+
+test("the address asked for is new every hour and keeps what it had", () => {
+  const now = Date.UTC(2026, 11, 30, 14, 59);
+  const at = (time) => freshFeedUrl(FEED_URL, time);
+  assert.equal(at(now), `${FEED_URL}&t=2026123014`);
+  assert.equal(at(now + 60_000), `${FEED_URL}&t=2026123015`);
+  assert.equal(at(Date.UTC(2026, 11, 30, 14)), at(now), "one copy an hour");
+  assert.equal(
+    freshFeedUrl("http://127.0.0.1:1/feed", now),
+    "http://127.0.0.1:1/feed?t=2026123014",
+  );
+});
+
+test("end to end: the job summary says how old the copy of the feed is, and an old one is a warning", async () => {
+  const feed = await fakeFeed();
+  const t = await setup(feed);
+  try {
+    // The copy in the fixture was made on October 13 at 15:06:06.
+    const fresh = await t.run({ NOW: "2026-10-13T15:12:00Z" });
+    assert.deepEqual(feed.state.addresses, ["/feed?t=2026101315"]);
+    assert.match(
+      fresh.summary,
+      /\| Copy of the feed made \| 2026-10-13 15:06 UTC \(0\.1 hours ago\) \|/,
+    );
+    assert.doesNotMatch(fresh.stderr, /hours old/);
+    const old = await t.run({ NOW: "2026-10-14T09:06:00Z" });
+    assert.equal(old.code, 0, old.stderr);
+    assert.equal(old.output.feed_read, "true", "it is still a usable feed");
+    assert.match(old.summary, /\(18\.0 hours ago\)/);
+    assert.match(old.stderr, /the copy of the feed is 18 hours old/);
+
+    // A feed that does not say when it was made is read like any other.
+    feed.state.body = FIXTURE.replace(/<pubDate>[^<]*<\/pubDate>/, "");
+    const silent = await t.run();
+    assert.equal(silent.output.feed_read, "true");
+    assert.match(silent.summary, /\| Copy of the feed made \| — \|/);
+    assert.doesNotMatch(silent.stderr, /hours old/);
+  } finally {
+    await feed.close();
+    await t.cleanup();
+  }
+});
+
+test("end to end: hourly runs without a feed commit the tracker once in six hours", async () => {
+  const feed = await fakeFeed();
+  const t = await setup(feed);
+  try {
+    await t.run();
+    feed.state.status = 404;
+    const at = (hour) =>
+      t.run({
+        FAILURE_COUNT_HOURS: "",
+        NOW: `2026-10-14T${String(hour).padStart(2, "0")}:07:00Z`,
+      });
+    const first = await at(1);
+    assert.equal(first.output.baseline_updated, "true");
+    assert.equal(
+      JSON.parse(first.tracker).problem.countedAt,
+      "2026-10-14T01:07:00Z",
+    );
+    const second = await at(2);
+    assert.equal(second.code, 0, second.stderr);
+    assert.equal(second.output.baseline_updated, "false");
+    assert.equal(second.output.extraction_failed, "false");
+    assert.equal(second.output.feed_problem, "false");
+    assert.equal(second.output.feed_read, "false", "and it closes no issue");
+    assert.equal(second.tracker, first.tracker);
+    const seventh = await at(7);
+    assert.equal(seventh.output.extraction_failed, "true");
+    assert.equal(seventh.output.feed_problem, "true");
+    assert.equal(seventh.output.baseline_updated, "true");
   } finally {
     await feed.close();
     await t.cleanup();
@@ -3140,59 +3321,15 @@ const STEP_CHECK = "Check the Skills Hub blog feed";
 const STEP_ISSUE = "Create issue if the Skills Hub blog has new relevant posts";
 const STEP_FAILED = "Create issue if the check failed";
 const STEP_COMMIT = "Commit updated Skills Hub tracker";
+const STEP_NEWS = "Start the update of the News page";
 const STEP_RED = "Fail the run while the feed cannot be read";
 
-const expandField = (field, max) => {
-  if (field === "*" || field.startsWith("*/")) {
-    const step = field.startsWith("*/") ? Number(field.slice(2)) : 1;
-    return Array.from({ length: max + 1 }, (_, i) => i).filter(
-      (i) => i % step === 0,
-    );
-  }
-  return field.split(",").map(Number);
-};
-const crons = (source) =>
-  [...source.matchAll(/^\s*- cron: "(\S+) (\S+) (\S+) (\S+) (\S+)"/gm)].map(
-    (m) => ({
-      minutes: expandField(m[1], 59),
-      hours: expandField(m[2], 23),
-      rest: m.slice(3, 6),
-    }),
-  );
-
-test("the schedule is every 6 hours at minute 20 and no other pushing workflow starts then", () => {
-  const mine = crons(workflow);
+test("the check runs every hour", () => {
+  // workflows.test.mjs keeps every other workflow that pushes off this minute.
   assert.deepEqual(
-    mine.map((c) => [c.minutes, c.hours].join(" ")).sort(),
-    ["20 0", "20 12", "20 18", "20 6"].sort().map((s) => s.replace(" ", " ")),
+    [...workflow.matchAll(/^\s*- cron: "(.+)"/gm)].map((m) => m[1]),
+    ["7 * * * *"],
   );
-  assert.ok(
-    mine.every((c) => c.rest.join(" ") === "* * *"),
-    "every day",
-  );
-  const times = new Set(
-    mine.flatMap((c) => c.hours.map((h) => `${h}:${c.minutes[0]}`)),
-  );
-  assert.deepEqual([...times].sort(), ["0:20", "12:20", "18:20", "6:20"]);
-
-  let others = 0;
-  for (const name of readdirSync(workflowDir)) {
-    if (name === "skills-hub-watch.yml" || !name.endsWith(".yml")) continue;
-    const text = readFileSync(join(workflowDir, name), "utf8");
-    if (!/git push/.test(text)) continue;
-    others++;
-    for (const other of crons(text)) {
-      for (const hour of other.hours) {
-        for (const minute of other.minutes) {
-          assert.ok(
-            !(minute === 20 && [0, 6, 12, 18].includes(hour)),
-            `${name} starts at ${hour}:${minute}, the same time as the Skills Hub watch`,
-          );
-        }
-      }
-    }
-  }
-  assert.ok(others > 0, "other pushing workflows were checked");
 });
 
 test("a run is never cancelled half way, uses the node version of .node-version and may only commit the tracker and open issues", () => {
@@ -3236,7 +3373,7 @@ test("the issue comes before the tracker commit, and a failed issue skips the co
     /if: \$\{\{ !cancelled\(\) && steps\.check\.outputs\.extraction_failed == 'true' \}\}/,
   );
   // ONE issue with a stable title (not one per run), a comment at most once a day
-  // while the check keeps failing every 6 hours, closed by a healthy run.
+  // while the check keeps failing every hour, closed by a healthy run.
   assert.match(
     failed,
     /node scripts\/failure-issue\.mjs raise --title "Skills Hub Watch Failed" --label bug --file \/tmp\/skills-hub-error\.md --repeat-hours 24/,
@@ -3275,6 +3412,32 @@ test("the issue comes before the tracker commit, and a failed issue skips the co
   const red = stepText(STEP_RED);
   assert.match(red, /if: steps\.check\.outputs\.feed_problem == 'true'/);
   assert.match(red, /exit 1/);
+});
+
+test("a new post of the blog goes on the News page at once: the publisher starts after the tracker is on main", () => {
+  const news = stepText(STEP_NEWS);
+  assert.ok(
+    workflow.indexOf(`- name: ${STEP_NEWS}`) >
+      workflow.indexOf(`- name: ${STEP_COMMIT}`),
+    "after the commit, which a failed issue step skips",
+  );
+  // No status-check function, so nothing starts when the commit failed.
+  assert.match(
+    news,
+    /^\s+if: steps\.check\.outputs\.changes_found == 'true'$/m,
+  );
+  assert.match(
+    news,
+    /gh workflow run rss-publish\.yml --ref main \|\| echo "::warning /,
+    "a publisher that cannot be started leaves the run green",
+  );
+  const publisher = readFileSync(join(workflowDir, "rss-publish.yml"), "utf8");
+  assert.match(publisher, /^ {2}workflow_dispatch:$/m, "it can be started");
+
+  // Only the blog's job may start a workflow: a survey is not on the News page.
+  const [, blog, surveys] = workflow.split(/^ {2}(?:check|surveys):$/m);
+  assert.match(blog, /^ {6}actions: write$/m);
+  assert.doesNotMatch(surveys, /actions: write|gh workflow run/);
 });
 
 const CLOSE_STEP = "Close the failure issue once the check runs again";
@@ -3414,9 +3577,10 @@ test("the Skills Hub Watch runbook documents the watch with the same filter, fee
     "force_baseline",
     "OLD_POST_DAYS",
     "MAX_NEW_POSTS",
-    "00:20, 06:20, 12:20 and 18:20 UTC",
+    "7 * * * *",
     "DEFINITE_FAILURE_RUNS",
     "FETCH_FAILURE_RUNS",
+    "FAILURE_COUNT_HOURS",
   ]) {
     assert.ok(runbook.includes(needle), `the runbook mentions ${needle}`);
   }

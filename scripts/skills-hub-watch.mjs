@@ -15,6 +15,10 @@
  * (https://aka.ms/MTC/RSS-Board-Footer?board.id=skills-hub-blog redirects to it):
  *   https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=skills-hub-blog
  * It holds the 20 newest posts, each with its full text, no categories today.
+ * Tech Community gives robots a stored copy of its feeds that can be hours old, up to
+ * a day: posts about new beta exams were seen 17 to 19 hours late although the check
+ * ran every 6 hours. The store goes by the whole address, so the script adds a
+ * parameter that is new every hour (freshFeedUrl) and gets a copy made at that moment.
  *
  * Second source (SOURCE=discussions): the Skills Hub Discussions board, where
  * Microsoft posts its blueprint surveys ("Microsoft is considering a certification
@@ -28,7 +32,7 @@
  * and texts of its own (SOURCES). The workflow runs the script once per source, each
  * in its own job.
  *
- * What it does, once per run (the workflow runs every 6 hours):
+ * What it does, once per run (the workflow runs every hour):
  *  1. Reads the feed (RSS 2.0, RSS 1.0 and Atom are understood) and compares the
  *     posts with the tracker src/data_files/skills-hub-posts.json. A post is
  *     identified by its numeric Tech Community id when the guid/link has one
@@ -64,15 +68,18 @@
  *    baseline. The newest BASELINE_SHOWN (5) relevant posts go into the job
  *    summary so the maintainers can see what was swallowed.
  *  - A fetch failure is never evidence: the tracker keeps its posts, the run
- *    warns, and a counter in the tracker (`problem`) counts consecutive runs
- *    without a usable feed. An empty or malformed feed (HTTP 200 but not RSS/Atom
+ *    warns, and a counter in the tracker (`problem`) counts the runs in a row
+ *    without a usable feed, but at most one every FAILURE_COUNT_HOURS (6): the
+ *    check runs every hour, and an outage of an hour or two must not look like
+ *    one that lasts. An empty or malformed feed (HTTP 200 but not RSS/Atom
  *    or fewer than MIN_FEED_ITEMS usable items) and a gone feed (404/410) raise
- *    an `extraction failed` issue on the DEFINITE_FAILURE_RUNS-th (2) consecutive
- *    definite run; a feed that merely cannot be fetched (5xx, 429, timeouts,
- *    network errors) after FETCH_FAILURE_RUNS (8) runs, about two days. The issue
- *    repeats every REMINDER_DAYS (7) while the problem lasts, and the workflow
- *    run is red meanwhile. The counter stops growing at its threshold, so an
- *    outage does not commit the tracker every 6 hours. What the run tells the
+ *    an `extraction failed` issue when the DEFINITE_FAILURE_RUNS-th (2) definite
+ *    one in a row is counted; a feed that merely cannot be fetched (5xx, 429,
+ *    timeouts, network errors) after FETCH_FAILURE_RUNS (8), about two days. The
+ *    issue repeats every REMINDER_DAYS (7) while the problem lasts, and the
+ *    workflow run is red meanwhile. A run that is not counted writes nothing, and
+ *    the counter stops growing at its threshold, so an outage does not commit the
+ *    tracker every hour. What the run tells the
  *    workflow: extraction_failed (raise the failure issue), feed_problem (end the
  *    run red) and feed_read (a usable feed was read and nothing failed: ONLY then
  *    does the workflow close the failure issue). A first or second bad read sets
@@ -126,9 +133,11 @@
  *                              known post is a stale-snapshot artefact (0: off)
  *   DEFINITE_FAILURE_RUNS 2
  *   FETCH_FAILURE_RUNS  8
+ *   FAILURE_COUNT_HOURS 6      0 counts every run without a usable feed
  *   REMINDER_DAYS       7
  *   FORCE_BASELINE      1 records every new post silently
  *   TODAY               YYYY-MM-DD, for tests
+ *   NOW                 an ISO time, for tests
  *
  * Writes GITHUB_OUTPUT keys: changes_found, baseline_updated, extraction_failed,
  * feed_problem, feed_read, issue_title, posts_new, posts_relevant.
@@ -244,6 +253,7 @@ const MAX_TITLE_CHARS = 300;
 const REPORT_MAX_CHARS = 60000;
 const ISSUE_TITLE_MAX_CHARS = 200;
 const MAX_DATED_STATEMENTS = 4;
+const OLD_COPY_HOURS = 3;
 const DATED_STATEMENT_MAX_CHARS = 300;
 const PROBLEM_KINDS = ["feed", "gone", "fetch"];
 const HUB_SITE = "https://msfthub.com";
@@ -270,9 +280,10 @@ export function loadConfig(env = process.env) {
     const value = Number(raw);
     return Number.isFinite(value) ? value : fallback;
   };
+  const now = Date.parse(env.NOW ?? "") || Date.now();
   const today = /^\d{4}-\d{2}-\d{2}$/.test(env.TODAY ?? "")
     ? env.TODAY
-    : new Date().toISOString().slice(0, 10);
+    : new Date(now).toISOString().slice(0, 10);
   const sourceName = env.SOURCE || "blog";
   if (!Object.hasOwn(SOURCES, sourceName)) {
     throw new Error(
@@ -312,11 +323,13 @@ export function loadConfig(env = process.env) {
     oldPostDays: num("OLD_POST_DAYS", 30),
     definiteRuns: num("DEFINITE_FAILURE_RUNS", 2),
     fetchRuns: num("FETCH_FAILURE_RUNS", 8),
+    countHours: num("FAILURE_COUNT_HOURS", 6),
     reminderDays: num("REMINDER_DAYS", 7),
     forceBaseline: ["1", "true", "yes"].includes(
       String(env.FORCE_BASELINE ?? "").toLowerCase(),
     ),
     today,
+    now,
   };
 }
 
@@ -538,7 +551,12 @@ export function parseFeed(xml) {
     if (items.length >= MAX_FEED_ITEMS) break;
     items.push(parseItem(match[1], sections, format));
   }
-  return { ok: true, format, items };
+  // What stands before the first post: the feed's own date is the moment Tech
+  // Community made this copy of it.
+  const [head] = prolog.split(/<(?:item|entry)[\s>]/i, 1);
+  const made = head.match(tagRe(format === "atom" ? "updated" : "pubDate"));
+  const madeAt = made ? parseDate(unwrap(made[1], sections)) : null;
+  return { ok: true, format, items, madeAt };
 }
 
 function parseItem(block, sections, format) {
@@ -893,6 +911,8 @@ export function normalizeTracker(parsed) {
       !Number.isInteger(p.definite) ||
       p.definite < 0 ||
       !isIsoDate(p.since) ||
+      (p.countedAt !== undefined &&
+        (typeof p.countedAt !== "string" || !parseDate(p.countedAt))) ||
       (p.reportedAt !== undefined && !isIsoDate(p.reportedAt))
     ) {
       throw new ExtractionError("malformed problem record");
@@ -902,6 +922,7 @@ export function normalizeTracker(parsed) {
       runs: p.runs,
       definite: p.definite,
       since: p.since,
+      ...(p.countedAt ? { countedAt: p.countedAt } : {}),
       ...(p.reportedAt ? { reportedAt: p.reportedAt } : {}),
     };
   }
@@ -930,6 +951,9 @@ export function trackerContent(tracker) {
         runs: tracker.problem.runs,
         definite: tracker.problem.definite,
         since: tracker.problem.since,
+        ...(tracker.problem.countedAt
+          ? { countedAt: tracker.problem.countedAt }
+          : {}),
         ...(tracker.problem.reportedAt
           ? { reportedAt: tracker.problem.reportedAt }
           : {}),
@@ -1068,9 +1092,13 @@ export function applyFeed(tracker, posts, cfg) {
  * be an alert, alert when an issue is due now (the first time, then every
  * reminderDays). Pure.
  *
+ * The check runs every hour, so a bad run less than countHours after the one that
+ * was counted last (`countedAt`) changes nothing: the thresholds stay a matter of
+ * half a day and of two days, and a passing fault does not become an alert.
+ *
  * Once a problem is established the record is frozen: a further bad run changes
- * nothing, so an outage that lasts days does not commit the tracker every 6
- * hours (only `reportedAt` moves, once a week). Frozen means: the feed itself
+ * nothing, so an outage that lasts days does not commit the tracker again and
+ * again (only `reportedAt` moves, once a week). Frozen means: the feed itself
  * said it is wrong (`definite` reached its threshold), or it could not be read
  * for fetchRuns runs and this run is a transient failure again. A transient
  * failure is no news either way, so it neither ends nor deepens a problem the
@@ -1082,6 +1110,9 @@ export function applyProblem(tracker, { kind, definite }, cfg) {
   const wasDefinite = (previous?.definite ?? 0) >= cfg.definiteRuns;
   const wasEstablished = wasDefinite || (previous?.runs ?? 0) >= cfg.fetchRuns;
   const frozen = wasDefinite || (wasEstablished && !definite);
+  const sinceCounted = cfg.now - Date.parse(previous?.countedAt ?? "");
+  if (!frozen && sinceCounted < cfg.countHours * 3_600_000)
+    return { established: wasEstablished, alert: false, tracker };
 
   const runs = frozen
     ? previous.runs
@@ -1094,6 +1125,11 @@ export function applyProblem(tracker, { kind, definite }, cfg) {
   const recordKind = frozen && !definite ? previous.kind : kind;
   const established =
     frozen || definiteRuns >= cfg.definiteRuns || runs >= cfg.fetchRuns;
+  const countedAt = frozen
+    ? previous.countedAt
+    : cfg.countHours > 0
+      ? new Date(cfg.now).toISOString().replace(/\.\d{3}Z$/, "Z")
+      : undefined;
   const reportedAt = previous?.reportedAt;
   const alert =
     established &&
@@ -1108,6 +1144,7 @@ export function applyProblem(tracker, { kind, definite }, cfg) {
         runs,
         definite: definiteRuns,
         since: previous?.since ?? cfg.today,
+        ...(countedAt ? { countedAt } : {}),
         ...(alert
           ? { reportedAt: cfg.today }
           : reportedAt
@@ -1133,13 +1170,31 @@ export function isDefiniteStatus(status) {
   );
 }
 
-/** GET with retries for rate limits, server errors and network errors only. */
+/**
+ * The address that gets a copy of the feed made now: a parameter with the hour, which
+ * Tech Community ignores but keeps apart in its store of copies (checked 2026-12-30:
+ * the plain address answered with a copy 7 hours old, this one with a copy made that
+ * second).
+ */
+export function freshFeedUrl(url, now) {
+  const address = new URL(url);
+  const hour = new Date(now).toISOString().slice(0, 13).replace(/\D/g, "");
+  address.searchParams.set("t", hour);
+  return address.href;
+}
+
+/**
+ * GET with retries for rate limits, server errors and network errors only. The last
+ * of several attempts asks for the plain address: an old copy beats none.
+ */
 async function fetchFeed(cfg) {
   let last = { ok: false, kind: "fetch", definite: false, reason: "not read" };
   for (let attempt = 1; attempt <= cfg.fetchAttempts; attempt++) {
     let retryAfter = null;
+    const plain = attempt > 1 && attempt === cfg.fetchAttempts;
     try {
-      const response = await fetch(cfg.feedUrl, {
+      const address = plain ? cfg.feedUrl : freshFeedUrl(cfg.feedUrl, cfg.now);
+      const response = await fetch(address, {
         headers: {
           "User-Agent": USER_AGENT,
           Accept:
@@ -1968,7 +2023,7 @@ const PROBLEM_TITLES = {
 export function buildProblemReport(problem, reason, cfg) {
   return (
     `## The ${cfg.source.feed} cannot be read\n\n` +
-    `The monitor has had no usable feed for ${problem.runs} consecutive run${problem.runs === 1 ? "" : "s"} (since ${problem.since}): ${PROBLEM_TITLES[problem.kind]}.\n\n` +
+    `The monitor has had no usable feed since ${problem.since}: ${PROBLEM_TITLES[problem.kind]}. It looks every hour and counts at most one failed try every ${cfg.countHours} hours, ${problem.runs} so far.\n\n` +
     `Last answer: ${safeText(reason) || "unknown"}\n\n` +
     `Feed: ${markdownUrl(cfg.feedUrl)}\n\n` +
     problemAdvice(cfg.source) +
@@ -2043,7 +2098,7 @@ function handleProblem(cfg, tracker, problem) {
   const result = applyProblem(tracker, problem, cfg);
   const record = result.tracker.problem;
   const message =
-    `no usable feed (${problem.reason}); run ${record.runs} without one since ${record.since}` +
+    `no usable feed (${problem.reason}); ${record.runs} counted since ${record.since}` +
     (result.established
       ? ""
       : ". A single bad read is not evidence, so nothing is reported yet");
@@ -2065,7 +2120,7 @@ function handleProblem(cfg, tracker, problem) {
         ["Result", "NO USABLE FEED, previous posts kept"],
         ["Reason", cell(problem.reason)],
         [
-          "Runs without a usable feed",
+          "Runs without a usable feed (counted)",
           `${record.runs}${result.established ? " (alert raised or due)" : ""}`,
         ],
         ["Since", record.since],
@@ -2143,11 +2198,19 @@ export async function main(cfg) {
 
   if (tracker.problem) {
     console.log(
-      `The feed is readable again after ${tracker.problem.runs} run(s) without one (since ${tracker.problem.since}).`,
+      `The feed is readable again (it was not since ${tracker.problem.since}).`,
     );
   }
   if (skipped > 0) {
     warnLoud(`${skipped} feed item(s) had no title or id and were skipped.`);
+  }
+  const copyHours = parsed.madeAt
+    ? Math.max(0, (cfg.now - Date.parse(parsed.madeAt)) / 3_600_000)
+    : null;
+  if (copyHours > OLD_COPY_HOURS) {
+    warnLoud(
+      `the copy of the feed is ${Math.round(copyHours)} hours old although a new one was asked for, so new posts are seen late.`,
+    );
   }
   if (dirty) writeFileSync(cfg.trackerFile, trackerContent(next));
 
@@ -2183,6 +2246,12 @@ export async function main(cfg) {
     `### ${cfg.source.heading}\n\n` +
       summaryTable([
         ["Feed", codeSpan(cfg.feedUrl)],
+        [
+          "Copy of the feed made",
+          copyHours === null
+            ? "—"
+            : `${parsed.madeAt.slice(0, 16).replace("T", " ")} UTC (${copyHours.toFixed(1)} hours ago)`,
+        ],
         ["Items read", `${parsed.items.length} (${usable.length} usable)`],
         ...(isSurveySource(cfg.source)
           ? [["Blueprint surveys among them", posts.length]]
