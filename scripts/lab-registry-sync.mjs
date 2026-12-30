@@ -19,8 +19,9 @@
  *      its exam ("page"). Decisions of the maintainer ("judged", "maintainer", no-exam, excluded, skip) are kept.
  *   3. Reads the page of every unit of a module that is new or whose unitSig changed, up to MAX_PAGE_READS units
  *      a run, and looks for demo hosts (CloudGuides, Highlights): such a unit is an entry ("demo link"). The catalog
- *      holds titles and addresses, not page text, so the links can only be found by reading. The first runs catch up
- *      module by module; a local run with a large MAX_PAGE_READS does it at once.
+ *      holds titles and addresses, not page text, so the links can only be found by reading. No further module is
+ *      started after PAGE_READ_MINUTES, because a job that GitHub stops at its time limit saves nothing. What is left
+ *      waits for the next run; a local run with a large MAX_PAGE_READS does it at once.
  *   4. Compares the registry with the lab pages: a page the registry ties to an exam whose lab page lacks it is
  *      "missing"; a Learn card of a lab page that no entry accounts for is an "extra" (information).
  *   5. Writes the registry when something changed (never for lastSynced alone), writes the report, and keeps ONE
@@ -52,7 +53,8 @@
  *   ERROR_FILE          <tmpdir>/lab-registry-error.md
  *   GITHUB_OUTPUT       <tmpdir>/github-output
  *   GITHUB_STEP_SUMMARY (job summary, optional)
- *   MAX_PAGE_READS      1000   (units; 0 = no page reads; a module is never split)
+ *   MAX_PAGE_READS      3000   (units; 0 = no page reads; a module is never split)
+ *   PAGE_READ_MINUTES   40     (after that long no further module is read)
  *   SCAN_SCOPE          hub    (hub: the modules of the hub exams' courses, the modules the lab pages link and the
  *                              modules that have an entry; all: every module of the catalog, about 27,500 pages)
  *   PAGE_DELAY_MS       350
@@ -151,7 +153,8 @@ export function loadConfig(env = process.env) {
     errorFile: env.ERROR_FILE || join(tmp, "lab-registry-error.md"),
     githubOutput: env.GITHUB_OUTPUT || join(tmp, "github-output"),
     stepSummary: env.GITHUB_STEP_SUMMARY || "",
-    maxPageReads: intOr(env.MAX_PAGE_READS, 1000),
+    maxPageReads: intOr(env.MAX_PAGE_READS, 3000),
+    pageReadMs: intOr(env.PAGE_READ_MINUTES, 40) * 60000,
     scanScope: env.SCAN_SCOPE === "all" ? "all" : "hub",
     pageDelayMs: intOr(env.PAGE_DELAY_MS, 350),
     minModules: intOr(env.MIN_MODULES, 2000),
@@ -361,13 +364,20 @@ export function pickModulesToRead({
  * scanned: Map modulePath -> unitSig, read, failed, stopped }. A module is marked scanned only when every unit page
  * was read; a failure is never evidence of anything.
  */
-export async function readUnitPages(modules, cfg, fetchImpl = fetch) {
+export async function readUnitPages(
+  modules,
+  cfg,
+  fetchImpl = fetch,
+  now = Date.now,
+) {
+  const startedAt = now();
   const demoUnits = new Map();
   const scanned = new Map();
   let read = 0;
   let failed = 0;
   let stopped = false;
   for (const module of modules) {
+    if (now() - startedAt >= cfg.pageReadMs) break;
     let moduleFailed = false;
     for (const unit of module.units) {
       try {
@@ -580,7 +590,6 @@ async function runSync(
         maxUnits: cfg.maxPageReads,
         scope: cfg.scanScope,
       });
-      pending = plan.pending;
       log(
         `reading ${plan.units} unit pages of ${plan.picked.length} modules (${plan.pending} more modules wait)`,
       );
@@ -590,6 +599,11 @@ async function runSync(
           `the page reads stopped after ${reads.failed} failures of ${reads.read + reads.failed}: Learn is unreachable or blocking. The unread modules are tried again next run.`,
           { title: ANNOTATION_TITLE },
         );
+      // A module that was picked and not read completely waits as well.
+      pending = plan.pending + plan.picked.length - reads.scanned.size;
+      log(
+        `read ${reads.read} unit pages, ${reads.scanned.size} modules complete; ${pending} modules wait for the next run`,
+      );
     }
 
     // 7. sync, check, report
@@ -620,7 +634,7 @@ async function runSync(
       );
     if (pending > 0)
       notes.push(
-        `${pending} modules still wait for their pages to be read (MAX_PAGE_READS ${cfg.maxPageReads} units a run); demo links in them are not found yet.`,
+        `${pending} modules still wait for their pages to be read (up to ${cfg.maxPageReads} pages a run, MAX_PAGE_READS); demo links in them are not found yet.`,
       );
     const report = buildReport({
       registry,

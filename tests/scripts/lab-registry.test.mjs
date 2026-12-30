@@ -8,6 +8,7 @@ import {
   fetchRetry,
   loadConfig,
   pickModulesToRead,
+  readUnitPages,
   run,
   signatureOf,
 } from "../../scripts/lab-registry-sync.mjs";
@@ -1796,6 +1797,63 @@ test("a run reads at most MAX_PAGE_READS units, official-course modules first, a
       maxUnits: 0,
     }).picked.length,
     0,
+  );
+});
+
+test("the reading ends after its time: a module is read completely or waits for the next run, and the report counts what waits", async () => {
+  // A clock that every page moves on by ten minutes.
+  let minutes = 0;
+  const asked = [];
+  const module = (name, units) => ({
+    path: `/training/modules/${name}`,
+    unitSig: `sig-${name}`,
+    units: Array.from({ length: units }, (_, i) => ({
+      key: `/training/modules/${name}/u${i + 1}`,
+      path: `/training/modules/${name}/${i + 1}-u${i + 1}`,
+      title: `Unit ${i + 1}`,
+    })),
+  });
+  const reads = await readUnitPages(
+    [module("first", 3), module("second", 1), module("third", 1)],
+    {
+      ...loadConfig({
+        PAGE_READ_MINUTES: "25",
+        PAGE_DELAY_MS: "0",
+        FETCH_ATTEMPTS: "1",
+      }),
+      learnOrigin: "https://learn.example",
+    },
+    async (url) => {
+      asked.push(new URL(url).pathname);
+      minutes += 10;
+      return new Response("<p>A page</p>");
+    },
+    () => minutes * 60000,
+  );
+  assert.deepEqual(asked, [
+    "/training/modules/first/1-u1",
+    "/training/modules/first/2-u2",
+    "/training/modules/first/3-u3",
+  ]);
+  assert.deepEqual(
+    [...reads.scanned],
+    [["/training/modules/first", "sig-first"]],
+  );
+  assert.equal(reads.stopped, false);
+
+  // In a whole run every module that was picked and not read waits.
+  const w = await world();
+  const learn = fakeLearn();
+  const result = await run(loadConfig({ ...w.env, PAGE_READ_MINUTES: "0" }), {
+    fetchImpl: learn.impl,
+    gh: fakeIssues().gh,
+  });
+  assert.equal(result.extractionFailed, false);
+  assert.deepEqual(learn.requests, []);
+  assert.deepEqual(parseRegistry(w.read("lab-registry.json")).scanned, {});
+  assert.match(
+    w.read("report.md"),
+    /[1-9]\d* modules still wait for their pages to be read \(up to 3000 pages a run, MAX_PAGE_READS\)/,
   );
 });
 
