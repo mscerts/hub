@@ -264,20 +264,25 @@ test("a link added to the watch list later is recorded without a report", () => 
   assert.equal(result.changed, true);
 });
 
-test("when no short link can be read for several runs in a row it is a problem, one good read clears it", () => {
+test("when no short link can be read for several days in a row it is a problem, one good read clears it", () => {
   const dead = Object.fromEntries(
     LINKS.map((link) => [link.path, { unknown: "ECONNRESET" }]),
   );
   let tracker = baselineTracker();
-  for (let run = 1; run <= 3; run++) {
-    const result = evaluate({
-      tracker,
-      reads: dead,
-      feed: feedOf(),
-      config: config(),
-    });
-    tracker = result.tracker;
-    assert.equal(result.problems.length, run === 3 ? 1 : 0, `run ${run}`);
+  // six runs a day, and a day counts once
+  for (let day = 1; day <= 4; day++) {
+    for (let run = 1; run <= 6; run++) {
+      const result = evaluate({
+        tracker,
+        reads: dead,
+        feed: feedOf(),
+        config: config({ today: `2027-01-0${day}` }),
+      });
+      tracker = result.tracker;
+      const name = `day ${day}, run ${run}`;
+      assert.equal(result.problems.length, day >= 3 ? 1 : 0, name);
+      assert.equal(result.changed, day <= 3 && run === 1, name);
+    }
   }
   assert.equal(tracker.shortLinkProblem, 3);
   const healthy = evaluate({
@@ -287,6 +292,7 @@ test("when no short link can be read for several runs in a row it is a problem, 
     config: config(),
   });
   assert.equal("shortLinkProblem" in healthy.tracker, false);
+  assert.equal("shortLinkProblemOn" in healthy.tracker, false);
   assert.deepEqual(healthy.problems, []);
 });
 
@@ -319,20 +325,23 @@ test("new relevant posts are reported, others only recorded, old ones ignored", 
   );
 });
 
-test("an unreadable feed is a problem only after several runs in a row, and the short links are still compared", () => {
+test("an unreadable feed is a problem only after several days in a row, and the short links are still compared", () => {
   let tracker = baselineTracker();
   const bad = { error: "HTTP 403" };
-  for (let run = 1; run <= 5; run++) {
+  for (let run = 1; run <= 10; run++) {
+    // two runs a day, and a day counts once
+    const day = Math.ceil(run / 2);
     const result = evaluate({
       tracker,
       reads: reads({
         "dd/schedule": { target: `${FORUM}/blog/community_blog/spring-2027` },
       }),
       feed: bad,
-      config: config(),
+      config: config({ today: `2027-01-0${day}` }),
     });
     tracker = result.tracker;
-    assert.equal(result.problems.length, run === 5 ? 1 : 0, `run ${run}`);
+    assert.equal(result.problems.length, day === 5 ? 1 : 0, `run ${run}`);
+    assert.equal(result.changed, run % 2 === 1, `run ${run}`);
     assert.equal(result.moved.length, run === 1 ? 1 : 0);
   }
   const healthy = evaluate({
@@ -343,7 +352,7 @@ test("an unreadable feed is a problem only after several runs in a row, and the 
     feed: feedOf(post(1, "Hello")),
     config: config(),
   });
-  assert.equal(healthy.tracker.feed.problem, 0);
+  assert.deepEqual(healthy.tracker.feed, { problem: 0 });
   // a feed that is switched off is not a problem
   const off = evaluate({
     tracker,
@@ -609,9 +618,9 @@ test("every aka.ms short link of the Data Days page is watched", () => {
   }
 });
 
-test("the workflow runs daily, pauses before it checks, opens the issue before it commits, and fails the run only after the commit", () => {
+test("the workflow runs every four hours, pauses before it checks, opens the issue before it commits, and fails the run only after the commit", () => {
   const source = readText(join(root, ".github/workflows/data-days-watch.yml"));
-  assert.match(source, /- cron: "50 7 \* \* \*"/);
+  assert.match(source, /- cron: "32 \*\/4 \* \* \*"/);
   assert.match(source, /cancel-in-progress: false/);
   const steps = stepsOf(source.slice(source.indexOf("  check:")));
   const at = (pattern) => steps.findIndex((step) => pattern.test(step.name));

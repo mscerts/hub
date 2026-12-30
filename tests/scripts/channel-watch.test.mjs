@@ -500,7 +500,7 @@ test("end to end: a silent baseline, a quiet run, then one issue for the new vid
   assert.match(report, /https:\/\/www\.youtube\.com\/watch\?v=BPuEMmylXzM/);
 });
 
-test("a feed that cannot be fetched is counted, never evidence, and alerts only after several runs", async (t) => {
+test("a feed that cannot be fetched is counted once a day, never evidence, and alerts only after several days", async (t) => {
   const { env, tracker } = await setup(t);
   let status = 200;
   const server = await feedServer(() =>
@@ -512,23 +512,31 @@ test("a feed that cannot be fetched is counted, never evidence, and alerts only 
     .videos.length;
 
   status = 500;
-  for (let run = 1; run <= 3; run++) {
-    const e = env(server, { FETCH_FAILURE_RUNS: "3" });
-    const result = await runScript(e);
-    const out = await outputs(e.GITHUB_OUTPUT);
-    assert.equal(out.feed_read, "false");
-    assert.equal(out.changes_found, "false");
-    assert.equal(out.extraction_failed, String(run === 3), `run ${run}`);
-    assert.equal(out.feed_problem, String(run === 3), `run ${run}`);
-    assert.equal(result.code, 0);
-    if (run === 3)
-      assert.match(
-        await readFile(e.ERROR_FILE, "utf8"),
-        /HTTP 500\), 3 run\(s\) in a row/,
-      );
+  for (let day = 1; day <= 3; day++) {
+    for (let run = 1; run <= 6; run++) {
+      const name = `day ${day}, run ${run}`;
+      const e = env(server, {
+        FETCH_FAILURE_DAYS: "3",
+        TODAY: `2027-01-0${day}`,
+      });
+      const result = await runScript(e);
+      const out = await outputs(e.GITHUB_OUTPUT);
+      assert.equal(out.feed_read, "false");
+      assert.equal(out.changes_found, "false");
+      assert.equal(out.baseline_updated, String(run === 1), name);
+      assert.equal(out.extraction_failed, String(day === 3 && run === 1), name);
+      assert.equal(out.feed_problem, String(day === 3), name);
+      assert.equal(result.code, 0);
+      if (day === 3 && run === 1)
+        assert.match(
+          await readFile(e.ERROR_FILE, "utf8"),
+          /HTTP 500\), 3 day\(s\) in a row/,
+        );
+    }
   }
   const state = JSON.parse(await readFile(tracker, "utf8")).channels[CHANNEL];
   assert.equal(state.problem, 3);
+  assert.equal(state.problemOn, "2027-01-03");
   assert.equal(state.videos.length, videos);
 
   // The feed is back: the counter resets and the run may close the failure issue.
@@ -538,10 +546,9 @@ test("a feed that cannot be fetched is counted, never evidence, and alerts only 
   const out = await outputs(e.GITHUB_OUTPUT);
   assert.equal(out.feed_read, "true");
   assert.equal(out.extraction_failed, "false");
-  assert.equal(
-    JSON.parse(await readFile(tracker, "utf8")).channels[CHANNEL].problem,
-    0,
-  );
+  const after = JSON.parse(await readFile(tracker, "utf8")).channels[CHANNEL];
+  assert.equal(after.problem, 0);
+  assert.equal("problemOn" in after, false);
 });
 
 test("a feed that answers with something else alerts sooner than one that cannot be fetched", async (t) => {
@@ -550,10 +557,10 @@ test("a feed that answers with something else alerts sooner than one that cannot
     body: "<html>consent page</html>",
   }));
   t.after(server.close);
-  const first = env(server);
+  const first = env(server, { TODAY: "2027-01-01" });
   await runScript(first);
   assert.equal((await outputs(first.GITHUB_OUTPUT)).extraction_failed, "false");
-  const second = env(server);
+  const second = env(server, { TODAY: "2027-01-02" });
   await runScript(second);
   assert.equal((await outputs(second.GITHUB_OUTPUT)).extraction_failed, "true");
   assert.match(await readFile(second.ERROR_FILE, "utf8"), /not an Atom feed/);
@@ -567,7 +574,7 @@ test("a feed of another channel is refused", async (t) => {
   );
   const server = await feedServer(() => ({ body: other }));
   t.after(server.close);
-  const e = env(server, { DEFINITE_FAILURE_RUNS: "1" });
+  const e = env(server, { DEFINITE_FAILURE_DAYS: "1" });
   await runScript(e);
   assert.match(await readFile(e.ERROR_FILE, "utf8"), /another channel/);
 });
@@ -688,12 +695,12 @@ test("the defaults point at the committed files and the real feed", () => {
 
 // --- The workflow -------------------------------------------------------------------------------------------------
 
-test("the workflow runs daily, opens the issue before it commits the tracker, and commits only the tracker", () => {
+test("the workflow runs every four hours, opens the issue before it commits the tracker, and commits only the tracker", () => {
   const source = readFileSync(
     join(root, ".github/workflows/channel-watch.yml"),
     "utf8",
   );
-  assert.match(source, /- cron: "35 13 \* \* \*"/);
+  assert.match(source, /- cron: "42 \*\/4 \* \* \*"/);
   assert.match(source, /run: node scripts\/channel-watch\.mjs/);
   assert.ok(
     source.indexOf("create-issue-from-file") < source.indexOf("git add"),

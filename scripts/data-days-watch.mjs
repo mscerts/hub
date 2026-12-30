@@ -20,7 +20,7 @@
  * PAGE_FILE (the voucher page, for the state shown in the report), REPORT_FILE,
  * ERROR_FILE, GITHUB_OUTPUT, FORCE_BASELINE ("1": record everything silently),
  * TODAY (YYYY-MM-DD), FETCH_ATTEMPTS (3), RETRY_BASE_MS, FETCH_TIMEOUT_MS,
- * FEED_FAILURE_RUNS (5), LINK_FAILURE_RUNS (3), GONE_RUNS (2), OLD_POST_DAYS (60).
+ * FEED_FAILURE_DAYS (5), LINK_FAILURE_DAYS (3), GONE_RUNS (2), OLD_POST_DAYS (60).
  * Set FEED_URL to "off" to leave the feed out.
  *
  * Writes the GITHUB_OUTPUT keys changes_found, baseline_updated,
@@ -90,8 +90,8 @@ export function settings(env = process.env) {
     attempts: number("FETCH_ATTEMPTS", 3),
     retryBaseMs: number("RETRY_BASE_MS", 2000),
     timeoutMs: number("FETCH_TIMEOUT_MS", 20000),
-    feedFailureRuns: number("FEED_FAILURE_RUNS", 5),
-    linkFailureRuns: number("LINK_FAILURE_RUNS", 3),
+    feedFailureDays: number("FEED_FAILURE_DAYS", 5),
+    linkFailureDays: number("LINK_FAILURE_DAYS", 3),
     goneRuns: number("GONE_RUNS", 2),
     oldPostDays: number("OLD_POST_DAYS", 60),
   };
@@ -387,39 +387,44 @@ export function evaluate({ tracker, reads, feed, config }) {
       changed = true;
     }
   }
+  // The watch runs several times a day, and a day without an answer counts once.
   if (unreadable === LINKS.length) {
-    const runs = Math.min(
-      (next.shortLinkProblem ?? 0) + 1,
-      config.linkFailureRuns,
-    );
-    if (runs !== next.shortLinkProblem) {
-      next.shortLinkProblem = runs;
+    const days = next.shortLinkProblem ?? 0;
+    if (
+      days < config.linkFailureDays &&
+      next.shortLinkProblemOn !== config.today
+    ) {
+      next.shortLinkProblem = days + 1;
+      next.shortLinkProblemOn = config.today;
       changed = true;
     }
-    if (runs >= config.linkFailureRuns)
+    if (next.shortLinkProblem >= config.linkFailureDays)
       problems.push(
-        `None of the ${LINKS.length} aka.ms short links could be read for ${runs} runs in a row (${reads[LINKS[0].path]?.unknown ?? "unknown error"}). The links cannot be watched until this is fixed.`,
+        `None of the ${LINKS.length} aka.ms short links could be read for ${next.shortLinkProblem} days in a row (${reads[LINKS[0].path]?.unknown ?? "unknown error"}). The links cannot be watched until this is fixed.`,
       );
   } else if (next.shortLinkProblem) {
     delete next.shortLinkProblem;
+    delete next.shortLinkProblemOn;
     changed = true;
   }
 
   // the feed
   const fresh = [];
   if (feed?.error) {
-    const runs = Math.min((next.feed.problem ?? 0) + 1, config.feedFailureRuns);
-    if (runs !== next.feed.problem) {
-      next.feed.problem = runs;
+    const days = next.feed.problem ?? 0;
+    if (days < config.feedFailureDays && next.feed.problemOn !== config.today) {
+      next.feed.problem = days + 1;
+      next.feed.problemOn = config.today;
       changed = true;
     }
-    if (runs >= config.feedFailureRuns)
+    if (next.feed.problem >= config.feedFailureDays)
       problems.push(
-        `The community blog feed could not be read for ${runs} runs in a row (${feed.error}). The short links are still watched; remove the feed from scripts/data-days-watch.mjs (or set FEED_URL=off) if the site blocks the runner for good.`,
+        `The community blog feed could not be read for ${next.feed.problem} days in a row (${feed.error}). The short links are still watched; remove the feed from scripts/data-days-watch.mjs (or set FEED_URL=off) if the site blocks the runner for good.`,
       );
   } else if (feed?.posts) {
     if (next.feed.problem) {
       next.feed.problem = 0;
+      delete next.feed.problemOn;
       changed = true;
     }
     const known = new Set(next.posts.map((post) => post.id));

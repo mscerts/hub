@@ -910,6 +910,32 @@ const WORKFLOWS = [
     ],
   },
   {
+    file: "beta-exam-monitor.yml",
+    issues: [
+      {
+        title: "Beta Exam Monitor Failed",
+        raiseWhen:
+          "failure() && steps.check.outputs.extraction_failed == 'true'",
+        clearWhen: "steps.check.outputs.extraction_failed == 'false'",
+        errorFile: "/tmp/beta-exam-error.md",
+        repeat: "--repeat-hours 24",
+      },
+    ],
+  },
+  {
+    file: "voucher-challenge-monitor.yml",
+    issues: [
+      {
+        title: "Voucher Challenge Monitor Failed",
+        raiseWhen:
+          "failure() && steps.sync.outputs.extraction_failed == 'true'",
+        clearWhen: "steps.sync.outputs.extraction_failed == 'false'",
+        errorFile: "/tmp/voucher-challenge-error.md",
+        repeat: "--repeat-hours 24",
+      },
+    ],
+  },
+  {
     file: "data-days-watch.yml",
     issues: [
       {
