@@ -784,6 +784,12 @@ test("the page of the site is the diagram, with links that stay on the site", ()
     assert.doesNotMatch(tag, /target=/, tag);
     assert.ok(routes.has(href), `${href} is no page of the site`);
   }
+  // the site's search knows the page by its name and its description
+  assert.match(written, /<h1>Mega Diagram<\/h1>/);
+  assert.match(
+    read("src/pages/certs/mega-diagram.astro"),
+    /<p data-pagefind-body hidden>\{description\}<\/p>/,
+  );
   // and the copy that also works from the disk has the whole address
   assert.match(page, /href="https:\/\/msfthub\.com\/certs\/guide\/roadmap\/"/);
 });

@@ -124,7 +124,6 @@ const notesOf = (
 <div
   class="roadmap border-border bg-card/40 not-prose my-6 rounded-xl border p-4 sm:p-6"
   data-roadmap
-  data-pagefind-ignore
   data-prefix={prefix}
   data-start={start}
   data-history={history ? "true" : "false"}
@@ -144,7 +143,9 @@ const notesOf = (
       }
     }
   </script>
-  <div class="roadmap-bar" data-roadmap-bar hidden>
+  {/* The site's search reads the first question alone: the hundreds of cards behind it belong to the exam pages. On the
+      roadmap's own page its answers are a field of their own, so that a search for "learning plan" finds the page. */}
+  <div class="roadmap-bar" data-roadmap-bar data-pagefind-ignore hidden>
     <button type="button" class="roadmap-back" data-roadmap-back disabled>
       <Icon name="ph:arrow-left" class="size-4" aria-hidden="true" />
       Back
@@ -166,6 +167,7 @@ const notesOf = (
       data-kind="step"
       data-multi={step.multi ? "true" : undefined}
       data-start={id === start ? "" : undefined}
+      data-pagefind-ignore={id === start ? undefined : ""}
       aria-labelledby={`${idOf(id)}-title`}
     >
       <p class="roadmap-kicker" data-roadmap-kicker></p>
@@ -178,7 +180,10 @@ const notesOf = (
           Select one or more options, then continue.
         </p>
       )}
-      <div class="roadmap-cards">
+      <div
+        class="roadmap-cards"
+        data-pagefind-meta={history && id === start ? "answers" : undefined}
+      >
         {step.answers.map((answer, index) => (
           <a
             href={`#${idOf(answer.next)}`}
@@ -309,6 +314,7 @@ const notesOf = (
         id={idOf(id)}
         class="roadmap-panel"
         data-roadmap-panel={id}
+        data-pagefind-ignore
         data-kind="result"
         data-held-exam={result.heldExam}
         data-result-exams={
@@ -493,6 +499,7 @@ const notesOf = (
     id={`${prefix}-combined`}
     class="roadmap-panel"
     data-roadmap-panel="__combined__"
+    data-pagefind-ignore
     data-kind="result"
     aria-labelledby={`${prefix}-combined-title`}
   >

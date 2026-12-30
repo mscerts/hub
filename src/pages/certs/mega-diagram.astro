@@ -34,6 +34,8 @@ const description =
     <Fragment set:html={head} />
   </head>
   <body>
+    {/* The site's search finds the page by its name and this text; everything else on it is drawn in the browser. */}
+    <p data-pagefind-body hidden>{description}</p>
     <Fragment set:html={body} />
   </body>
 </html>

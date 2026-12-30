@@ -723,6 +723,23 @@ test("the component is a wizard that can sit on any page: props, the answer mark
     "utf8",
   );
   assert.match(page, /<CertRoadmap history \/>/);
+  // The site's search reads the first question alone, and on that page its answers as a field of their own.
+  const panels = componentSource.match(/<section\b[^]*?\n\s*>/g);
+  assert.equal(
+    panels.length,
+    3,
+    "the questions, the results, the combined one",
+  );
+  assert.match(
+    panels[0],
+    /data-pagefind-ignore=\{id === start \? undefined : ""\}/,
+  );
+  for (const panel of panels.slice(1))
+    assert.match(panel, /\sdata-pagefind-ignore\n/);
+  assert.match(
+    componentSource,
+    /class="roadmap-cards"\s+data-pagefind-meta=\{history && id === start \? "answers" : undefined\}/,
+  );
 });
 
 test("the Markdown copy follows the start of a roadmap placed on another page", async () => {
