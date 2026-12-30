@@ -27,6 +27,21 @@ test("a page is readable without JavaScript: the server writes the dark theme, a
   assert.match(layout, /dataset\.theme = theme/);
 });
 
+test("a rule for many addresses says nothing about their type: it would also count for the page that says an address does not exist", () => {
+  const rules = readFileSync("public/_headers", "utf8")
+    .split("\n")
+    .filter((line) => /^\S/.test(line) && !line.startsWith("#"));
+  assert.ok(rules.includes("/rss.xml"));
+  const text = readFileSync("public/_headers", "utf8");
+  for (const rule of rules.filter((line) => /[*:]/.test(line))) {
+    const [headers] = text
+      .split(`\n${rule}\n`)
+      .at(-1)
+      .split(/\n(?! )/);
+    assert.doesNotMatch(headers, /Content-Type:/i, rule);
+  }
+});
+
 test("browsers keep a file for a year only when its name follows its content", () => {
   const rules = readFileSync("public/_headers", "utf8").split(/\n(?=\/)/);
   const forever = rules
