@@ -113,7 +113,7 @@ test("a tab with headings of its own is a section, one that only holds cards is 
   const sections = (body) =>
     [
       ...readableForSearch(page(body)).matchAll(
-        /<h3 hidden="" data-docs-tab-fallback="" id="([^"]+)">([^<]+)/g,
+        /<h2 hidden="" data-docs-tab-fallback="" class="[^"]+" id="([^"]+)">([^<]+)/g,
       ),
     ].map(([, id, name]) => [id, name.trim()]);
   assert.deepEqual(

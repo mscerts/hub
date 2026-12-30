@@ -128,13 +128,37 @@ export async function redirectsInSitemap(distDir) {
   return found;
 }
 
+/** The pages whose headings our components write. On the others a writer types them. */
+const COMPONENT_HEADINGS = new RegExp(
+  `^/(?:contact|certs/(?:${EXAM_AREAS.join("|")}|labs|courses|changelog)/.+)/$`,
+);
+
+/** The first heading after the title of a page that skips a level, with the one before it. */
+function skippedLevel(html) {
+  const text = html.replace(
+    /<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi,
+    "",
+  );
+  let last = null;
+  for (const [, tag, attributes, inner] of text
+    .slice(Math.max(0, text.search(/<h1\b/i)))
+    .matchAll(/<h([1-6])\b([^>]*)>([\s\S]*?)<\/h\1>/gi)) {
+    const level = Number(attributes.match(/\baria-level="(\d)"/)?.[1] ?? tag);
+    const name = `h${level} "${inner.replace(/<[^>]+>/g, "").trim()}"`;
+    if (last && level > last.level + 1) return `${name} after ${last.name}`;
+    last = { level, name };
+  }
+  return null;
+}
+
 /**
  * Verify across a built `dist/` tree that:
  * 1. Every internal `#fragment` link resolves to an actual `id="..."` on the target HTML page.
  * 2. The element a page waits for (`rel="expect"`) comes before the start of its text.
  * 3. A page with a menu loads the script that opens it.
  * 4. Every copy of a picture that a page names was made.
- * 5. Every `https://msfthub.com/...` image referenced in `<meta property="og:image">`,
+ * 5. The headings that our components write go down one level at a time.
+ * 6. Every `https://msfthub.com/...` image referenced in `<meta property="og:image">`,
  *    `<meta name="twitter:image">`, or JSON-LD structured data exists in `dist/`.
  */
 export async function verifyBuiltHtmlAnchorsAndAssets(
@@ -230,7 +254,12 @@ export async function verifyBuiltHtmlAnchorsAndAssets(
         errors.push(`${route}: picture "${path}" does not exist in dist/`);
     }
 
-    // 5. Check og:image, twitter:image, and JSON-LD local image URLs
+    // 5. People who use a screen reader move through a page by its headings, and a missing level sounds like a missing
+    // section (remark-heading-levels.mjs)
+    const skipped = COMPONENT_HEADINGS.test(route) && skippedLevel(html);
+    if (skipped) errors.push(`${route}: a heading skips a level: ${skipped}`);
+
+    // 6. Check og:image, twitter:image, and JSON-LD local image URLs
     const assetUrls = [];
     for (const m of html.matchAll(
       /<meta\b[^>]*?(?:property|name)="(?:og:image|twitter:image)"[^>]*?\bcontent="([^"]+)"|<meta\b[^>]*?\bcontent="([^"]+)"[^>]*?(?:property|name)="(?:og:image|twitter:image)"/gi,

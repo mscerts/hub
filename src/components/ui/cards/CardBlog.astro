@@ -4,11 +4,13 @@ import { Image } from "astro:assets";
 import { formatDate } from "@utils/utils";
 import type { CollectionEntry } from "astro:content";
 
-const { blogEntry } = Astro.props;
-
 interface Props {
   blogEntry: CollectionEntry<"blog">;
+  /** Level of the title as a heading: 3 below a heading of the page, 2 right under the title of the page. */
+  level?: 2 | 3;
 }
+const { blogEntry, level = 3 } = Astro.props;
+const Heading = `h${level}` as "h2" | "h3";
 ---
 
 <a
@@ -35,9 +37,9 @@ interface Props {
     <div class="flex items-center">
       <AvatarBlog blogEntry={blogEntry} />
       <div class="ms-2.5 sm:ms-4">
-        <h4 class="font-bold text-neutral-50">
+        <p class="font-['IBM_Plex_Serif',Georgia,serif] font-bold text-neutral-50">
           {blogEntry.data.authors.map(a => a.name).join(" & ")}
-        </h4>
+        </p>
       </div>
     </div>
   </div>
@@ -52,11 +54,11 @@ interface Props {
   <!-- Title and description overlay at bottom -->
   <div class="absolute inset-x-0 bottom-0 z-10">
     <div class="flex h-full flex-col p-4 sm:p-6">
-      <h3
+      <Heading
         class="text-balance text-lg font-bold text-neutral-50 group-hover:text-neutral-50/80 sm:text-3xl"
       >
         {blogEntry.data.title}
-      </h3>
+      </Heading>
     </div>
   </div>
 </a>

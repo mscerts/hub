@@ -222,8 +222,10 @@ const titleOfLines = (lines) =>
     "## Skills measured"
   ).replace(/^## /, "");
 
+// The headings of a change page stand in a tab, right under the title of the page. They look like headings of the third
+// to fifth level; `aria-level` tells a screen reader the level they have, so that none is missing in between.
 function guideDoc({ title, audience, glance, body, audienceOpen = false }) {
-  return `<h3>${esc(title)}</h3>${dropdown("Audience profile", audience, { open: audienceOpen })}<h4>Skills at a glance</h4>${glance}${body}`;
+  return `<h3 aria-level="2">${esc(title)}</h3>${dropdown("Audience profile", audience, { open: audienceOpen })}<h4 aria-level="3">Skills at a glance</h4>${glance}${body}`;
 }
 
 /** One version of the guide, laid out like Microsoft's page. */
@@ -232,16 +234,16 @@ function plainDoc(lines) {
   const audience = linesHtml(plainEntries(audienceLines(lines)));
   if (!tree.ok) {
     const rest = lines.filter((line) => !/^## Skills measured/.test(line));
-    return `<h3>${esc(titleOfLines(lines))}</h3>${linesHtml(plainEntries(rest))}`;
+    return `<h3 aria-level="2">${esc(titleOfLines(lines))}</h3>${linesHtml(plainEntries(rest))}`;
   }
   const glance = `<ul>${tree.domains.map((d) => `<li>${esc(d.title)} (${range(d.weight)})</li>`).join("")}</ul>`;
   const body = tree.domains
     .map(
       (d) =>
-        `<h4>${esc(d.title)} (${range(d.weight)})</h4>${d.groups
+        `<h4 aria-level="3">${esc(d.title)} (${range(d.weight)})</h4>${d.groups
           .map(
             (g) =>
-              `<h5>${esc(g.title)}</h5><ul>${g.tasks.map((t) => `<li>${esc(t.text)}</li>`).join("")}</ul>`,
+              `<h5 aria-level="4">${esc(g.title)}</h5><ul>${g.tasks.map((t) => `<li>${esc(t.text)}</li>`).join("")}</ul>`,
           )
           .join("")}`,
     )
@@ -279,7 +281,7 @@ function diffSkills(diff, compare = null) {
   const body = diff.domains
     .map(
       (d) =>
-        `<h4${compare ? ` id="${compare.id(d)}" class="scroll-mt-24"` : ""}>${domainHead(d)}</h4>${d.groups
+        `<h4 aria-level="3"${compare ? ` id="${compare.id(d)}" class="scroll-mt-24"` : ""}>${domainHead(d)}</h4>${d.groups
           .map((g) => {
             const head =
               g.status === "added"
@@ -287,7 +289,7 @@ function diffSkills(diff, compare = null) {
                 : g.status === "removed"
                   ? del(g.title)
                   : titleHtml(g);
-            return `<h5${compare ? ` id="${compare.groupId(d, g)}" class="scroll-mt-24"` : ""}>${head}</h5><ul>${g.items.map((item) => `<li>${entryHtml(item, undefined, compare?.links)}</li>`).join("")}</ul>`;
+            return `<h5 aria-level="4"${compare ? ` id="${compare.groupId(d, g)}" class="scroll-mt-24"` : ""}>${head}</h5><ul>${g.items.map((item) => `<li>${entryHtml(item, undefined, compare?.links)}</li>`).join("")}</ul>`;
           })
           .join("")}`,
     )
@@ -456,7 +458,7 @@ function countsTable(diff, { matching = false, to = "" } = {}) {
   );
 }
 
-const heading = (id, text) => `<h3 id="${id}">${esc(text)}</h3>`;
+const heading = (id, text) => `<h3 aria-level="2" id="${id}">${esc(text)}</h3>`;
 
 /** The body of a comparison, by how big the change is. Returns `{ html, headings }`. */
 function changeBody(diff, kind, { upcomingOn = null } = {}) {

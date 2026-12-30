@@ -4,8 +4,11 @@ import { renderTabPanels } from "@utils/render-tabs.mjs";
 import ExamResourceControls from "../ExamResourceControls.astro";
 interface Props extends HTMLAttributes<"div"> {
   syncKey?: string;
+  /** Level of the names of the tabs as headings. A Markdown page sets it by itself (remark-heading-levels.mjs). */
+  level?: number | string;
 }
-const { syncKey, class: className, ...attrs } = Astro.props;
+const { syncKey, level = 2, class: className, ...attrs } = Astro.props;
+const Heading = `h${level}` as "h2";
 const state = Astro.locals as { docsTabsCount?: number };
 const ordinal = (state.docsTabsCount ?? 0) + 1;
 state.docsTabsCount = ordinal;
@@ -13,12 +16,13 @@ const { html, tabs, resourceBox, groups } = renderTabPanels(
   await Astro.slots.render("default"),
   `docs-tabs-${ordinal}`,
   Astro.url.pathname,
+  Number(level),
 );
 ---
 
 {resourceBox ? (
   <section class="not-prose" aria-label="Resources">
-    <h3 class="mb-4 text-xl font-semibold text-foreground">Resources</h3>
+    <Heading class="mb-4 text-xl font-semibold text-foreground">Resources</Heading>
     <div data-resource-box>
       <ExamResourceControls groups={groups} />
       <Fragment set:html={html} />
@@ -158,8 +162,6 @@ const { html, tabs, resourceBox, groups } = renderTabPanels(
       }
       [data-docs-tabs-content] > [data-docs-tab-fallback] {
         display: block !important;
-        margin-block: 1rem;
-        font-weight: 600;
       }
     }
   </style>
