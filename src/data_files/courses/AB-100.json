@@ -2595,38 +2595,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/dynamics365/contact-center/implement/faq-rai-ai-agents"
-                  },
-                  "title": "Responsible AI FAQ for AI agents",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "The responsible AI FAQ for these agents is part of the design review a professional meets before integrating agents with channels.",
-                  "evidence": "This FAQ provides information about the AI agents in Dynamics 365 Contact Center",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-09"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/contact-center/implement/natural-language-ai-faq"
-                  },
-                  "title": "Responsible AI FAQ for NLU in AI agents",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "The responsible use guidance for natural language understanding in these agents is part of the design review a professional meets.",
-                  "evidence": "Find answers about the responsible use of natural language understanding in AI agents",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-09"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/dynamics365/customer-service/administer/admin-km-agent-connections"
                   },
                   "title": "Configure connection references",
@@ -6816,22 +6784,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/plugins/transparency-faq-declarative-agent"
-                  },
-                  "title": "Transparency FAQ for declarative agents in Microsoft 365 Copilot",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Transparency and responsible AI information a designer of declarative agents needs to review before deploying.",
-                  "evidence": "developer responsibilities for data protection and human oversight",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-09"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/microsoft-365/copilot/extensibility/typespec-capabilities"
                   },
                   "title": "Declarative agent capabilities using TypeSpec for Microsoft 365 Copilot",
@@ -7197,22 +7149,6 @@
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-09"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/microsoft-365/copilot/extensibility/faq"
-                  },
-                  "title": "Microsoft 365 Copilot Extensibility FAQ",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "General extensibility FAQ that an architect may check while designing plugins; the page is broad, so a low-confidence fit.",
-                  "evidence": "frequently asked questions related to Microsoft 365 Copilot extensibility",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-05"
                   }
                 },
                 {
@@ -9502,22 +9438,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/dynamics365/contact-center/administer/ai-agents-security-faqs"
-                  },
-                  "title": "Security FAQs about AI agents",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Security and compliance answers for AI agents are useful to a designer, but the page is limited to Contact Center and Customer Service.",
-                  "evidence": "Learn about the security, privacy, and compliance of AI agents in Dynamics 365 Contact Center",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/agent-id/migrate-copilot-studio-agents-to-agent-id"
                   },
                   "title": "Recreate Copilot Studio agents with Microsoft Entra Agent ID",
@@ -11200,6 +11120,12 @@
     },
     {
       "taskKey": "deploy-ai-powered-business-solutions/design-responsible-ai-security-governance-risk-management-an/design-security-for-agents",
+      "path": "/dynamics365/contact-center/administer/ai-agents-security-faqs",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "deploy-ai-powered-business-solutions/design-responsible-ai-security-governance-risk-management-an/design-security-for-agents",
       "path": "/dynamics365/release-plan/2024wave2/service/dynamics365-customer-service/enable-agent-authentication-plugins",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "at": "2026-11-05"
@@ -12070,24 +11996,6 @@
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
-      "path": "/microsoft-agent-365/admin/agent-details",
-      "reason": "Administrator setting for who can use an agent in Microsoft 365, not designing it.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
-      "path": "/microsoft-agent-365/admin/agent-requests",
-      "reason": "Administrator handling of requested agents in the Microsoft 365 lifecycle, not designing agents.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
-      "path": "/microsoft-agent-365/admin/agent-registry-overview",
-      "reason": "Dropped on review: marked again after an earlier drop; not a teaching step for this task.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
       "path": "/microsoft-365/copilot/employee-self-service/alm-declarative-agent",
       "reason": "Lifecycle of Employee Self-Service declarative agent templates, a specific product scenario.",
       "at": "2026-11-09"
@@ -12148,12 +12056,6 @@
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
-      "path": "/plugins/build-declarative-agents-add-custom-skills",
-      "reason": "Adds skills to a declarative agent with the Microsoft 365 Agents Toolkit, a developer tool outside Copilot Studio.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
       "path": "/microsoft-365/copilot/extensibility/custom-engine-agent-asynchronous-flow",
       "reason": "Developer messaging patterns for custom engine agents, written for developers, not agent design in Copilot Studio.",
       "at": "2026-11-09"
@@ -12162,12 +12064,6 @@
       "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
       "path": "/microsoft-365/copilot/extensibility/graph-actions-semantic-kernel",
       "reason": "Building Semantic Kernel plugins with Visual Studio Code and Kiota, a developer task outside Copilot Studio.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
-      "path": "/plugins/plugin-authentication-oauth",
-      "reason": "OAuth configuration for MCP and API plugins in Microsoft 365 Copilot, written for developers.",
       "at": "2026-11-09"
     },
     {
@@ -12181,6 +12077,24 @@
       "path": "/microsoft-365/copilot/responsible-ai/flow-builder-responsible-ai-faq",
       "reason": "Neighbouring task, other product, generic or group-own page; not a teaching step for this task.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
+      "path": "/microsoft-agent-365/admin/agent-details",
+      "reason": "Administrator setting for who can use an agent in Microsoft 365, not designing it.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
+      "path": "/microsoft-agent-365/admin/agent-registry-overview",
+      "reason": "Dropped on review: marked again after an earlier drop; not a teaching step for this task.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
+      "path": "/microsoft-agent-365/admin/agent-requests",
+      "reason": "Administrator handling of requested agents in the Microsoft 365 lifecycle, not designing agents.",
+      "at": "2026-11-09"
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
@@ -12223,6 +12137,18 @@
       "path": "/microsoft-copilot-studio/guidance/manage-agent-model-migration",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
+      "path": "/plugins/build-declarative-agents-add-custom-skills",
+      "reason": "Adds skills to a declarative agent with the Microsoft 365 Agents Toolkit, a developer tool outside Copilot Studio.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
+      "path": "/plugins/plugin-authentication-oauth",
+      "reason": "OAuth configuration for MCP and API plugins in Microsoft 365 Copilot, written for developers.",
+      "at": "2026-11-09"
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
@@ -12553,6 +12479,18 @@
       "path": "/dynamics365/contact-center/administer/use-service-operations-agent",
       "reason": "Using the Service Operations Agent to configure and troubleshoot features is an administrator operation, not agent design.",
       "at": "2026-11-09"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-for-integration-with-dynamics-365-contact-cent",
+      "path": "/dynamics365/contact-center/implement/faq-rai-ai-agents",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-for-integration-with-dynamics-365-contact-cent",
+      "path": "/dynamics365/contact-center/implement/natural-language-ai-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-for-integration-with-dynamics-365-contact-cent",
@@ -14902,6 +14840,30 @@
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-connectors-for-copilot-in-dynamics-365-sales",
+      "path": "/microsoft-365/copilot/extensibility/samples",
+      "reason": "Sample code index for Microsoft 365 Copilot extensibility, outside Dynamics 365 Sales.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-connectors-for-copilot-in-dynamics-365-sales",
+      "path": "/microsoft-365/copilot/extensibility/typespec-capabilities",
+      "reason": "Declarative agent capabilities in TypeSpec for Microsoft 365 Copilot, a developer topic outside Dynamics 365 Sales.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-connectors-for-copilot-in-dynamics-365-sales",
+      "path": "/microsoft-365/copilot/extensibility/whats-new",
+      "reason": "Release notes for Microsoft 365 Copilot developers, a different product area and not a design guide.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-connectors-for-copilot-in-dynamics-365-sales",
+      "path": "/microsoft-365/managed-apps/developer/connect-to-data",
+      "reason": "Connecting a Microsoft Copilot Managed Runtime app to data, a preview developer topic outside Dynamics 365 Sales.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-connectors-for-copilot-in-dynamics-365-sales",
       "path": "/plugins/build-connectors-with-people-data",
       "reason": "Building a Microsoft 365 Copilot connector for people data with the Graph SDK, a developer task outside Dynamics 365 Sales.",
       "at": "2026-11-09"
@@ -14958,30 +14920,6 @@
       "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-connectors-for-copilot-in-dynamics-365-sales",
       "path": "/plugins/plugin-type-connectors",
       "reason": "Using a connector inside a Microsoft 365 Copilot plugin, a different product area from Dynamics 365 Sales.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-connectors-for-copilot-in-dynamics-365-sales",
-      "path": "/microsoft-365/copilot/extensibility/samples",
-      "reason": "Sample code index for Microsoft 365 Copilot extensibility, outside Dynamics 365 Sales.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-connectors-for-copilot-in-dynamics-365-sales",
-      "path": "/microsoft-365/copilot/extensibility/typespec-capabilities",
-      "reason": "Declarative agent capabilities in TypeSpec for Microsoft 365 Copilot, a developer topic outside Dynamics 365 Sales.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-connectors-for-copilot-in-dynamics-365-sales",
-      "path": "/microsoft-365/copilot/extensibility/whats-new",
-      "reason": "Release notes for Microsoft 365 Copilot developers, a different product area and not a design guide.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-connectors-for-copilot-in-dynamics-365-sales",
-      "path": "/microsoft-365/managed-apps/developer/connect-to-data",
-      "reason": "Connecting a Microsoft Copilot Managed Runtime app to data, a preview developer topic outside Dynamics 365 Sales.",
       "at": "2026-11-09"
     },
     {
@@ -15124,12 +15062,6 @@
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-prompt-actions-in-copilot-studio",
-      "path": "/plugins/debugging-agents-copilot-studio",
-      "reason": "Testing agents in Microsoft 365 Copilot with developer mode, a Microsoft 365 product path.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-prompt-actions-in-copilot-studio",
       "path": "/microsoft-365/copilot/extensibility/graph-actions-semantic-kernel",
       "reason": "Semantic Kernel plugins built in Visual Studio Code, another developer framework outside this task.",
       "at": "2026-11-09"
@@ -15139,6 +15071,12 @@
       "path": "/microsoft-copilot-studio/prompt-model-settings",
       "reason": "Neighbouring task, other product, generic or group-own page; not a teaching step for this task.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-prompt-actions-in-copilot-studio",
+      "path": "/plugins/debugging-agents-copilot-studio",
+      "reason": "Testing agents in Microsoft 365 Copilot with developer mode, a Microsoft 365 product path.",
+      "at": "2026-11-09"
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-prompt-actions-in-copilot-studio",
@@ -15610,6 +15548,12 @@
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-prompt-and-response-agents",
+      "path": "/microsoft-365/copilot/extensibility/api/ai-services/interaction-export/aiinteractionhistory-getallenterpriseinteractions",
+      "reason": "Microsoft Graph API reference for exporting Copilot interactions; developer reference, out of scope.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-prompt-and-response-agents",
       "path": "/plugins/adaptive-card-edits",
       "reason": "Neighbouring task, other product, generic or group-own page; not a teaching step for this task.",
       "at": "2026-11-05"
@@ -15618,12 +15562,6 @@
       "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-prompt-and-response-agents",
       "path": "/plugins/agent-template-prompt-coach",
       "reason": "Prompt Coach template for a declarative Microsoft 365 Copilot agent; a developer template, out of scope.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-prompt-and-response-agents",
-      "path": "/microsoft-365/copilot/extensibility/api/ai-services/interaction-export/aiinteractionhistory-getallenterpriseinteractions",
-      "reason": "Microsoft Graph API reference for exporting Copilot interactions; developer reference, out of scope.",
       "at": "2026-11-09"
     },
     {
@@ -16912,12 +16850,6 @@
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agent-extensibility-in-copilot-studio",
-      "path": "/microsoft-agent-365/admin/agent-registry-overview",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agent-extensibility-in-copilot-studio",
       "path": "/microsoft-365/copilot/extensibility/work-iq",
       "reason": "The Work IQ overview is a Microsoft 365 workplace-intelligence product, a different product area from Copilot Studio.",
       "at": "2026-11-09"
@@ -16927,6 +16859,12 @@
       "path": "/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
       "reason": "Work IQ through MCP gives agents access to Microsoft 365 data, a Microsoft 365 product area; the Copilot Studio tie is not shown here.",
       "at": "2026-11-09"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agent-extensibility-in-copilot-studio",
+      "path": "/microsoft-agent-365/admin/agent-registry-overview",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agent-extensibility-in-copilot-studio",
@@ -20266,21 +20204,9 @@
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/microsoft-agent-365/admin/agent-registry-overview",
-      "reason": "Dropped on review: marked again after an earlier drop; not a teaching step for this task.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
       "path": "/microsoft-365/copilot/agent-essentials/agent-usage-billing/agent-usage-cs-reports",
       "reason": "Usage reports and billing for Copilot agents; a monitoring and licensing topic rather than designing agents.",
       "at": "2026-11-09"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
-      "reason": "Neighbouring task, other product, generic or group-own page; not a teaching step for this task.",
-      "at": "2026-11-05"
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
@@ -22552,138 +22478,6 @@
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/adaptive-card-dialog-box",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-ai-learning-advisor",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-career-coach",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-corporate-communications",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-customer-insight",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-executive-brief",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-idea-coach",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-interview-questions",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-learning-coach",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-meeting-coach",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-my-company-policy",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-personal-news-digest",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-plan-my-day",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-project-delta-digest",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-prompt-coach",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-quiz-tutor",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-request-for-proposal-assistant",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-scrum-assistant",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-expert-finder",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-status-update-agent",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-text-translator",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/agent-template-writing-coach",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
       "path": "/microsoft-365/copilot/extensibility/api/admin-settings/agent-registration/agentregistration-create",
       "reason": "Developer API reference for creating an agent registration.",
       "at": "2026-11-09"
@@ -23416,87 +23210,21 @@
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/build-connectors-with-people-data",
-      "reason": "Building a connector for people data with the Graph SDK; a developer connector build rather than designing agents.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/build-your-first-connector",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/connector-admin-delegation",
-      "reason": "Delegating connector administration to AI administrators; an administrative role task rather than designing agents.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
       "path": "/microsoft-365/copilot/extensibility/copilot-apis-overview",
       "reason": "Dropped on review: marked again after an earlier drop; not a teaching step for this task.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/declarative-agent-capabilities-ids",
-      "reason": "Neighbouring task, other product, generic or group-own page; not a teaching step for this task.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/evaluations-cli-custom-evaluators",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/evaluations-cli-evaluators",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/evaluations-cli-get-env-values",
-      "reason": "Developer setup values for the evaluations CLI, not a design task.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/evaluations-cli-reference",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/evaluations-cli-troubleshooting",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
+      "path": "/microsoft-365/copilot/extensibility/faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
       "path": "/microsoft-365/copilot/extensibility/graph-actions-semantic-kernel",
       "reason": "A developer tutorial on building Semantic Kernel plugins with Visual Studio Code.",
       "at": "2026-11-09"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/insights-agent-troubleshooting",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/isv-publisher-guide",
-      "reason": "Written for an ISV or software publisher distributing plugins to customers; a different job role from designing agents for a business.",
-      "at": "2026-11-09"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/plugins/plugin-debug-local",
-      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
-      "at": "2026-11-05"
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
@@ -23992,6 +23720,18 @@
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/microsoft-agent-365/admin/agent-registry-overview",
+      "reason": "Dropped on review: marked again after an earlier drop; not a teaching step for this task.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
+      "reason": "Neighbouring task, other product, generic or group-own page; not a teaching step for this task.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
       "path": "/microsoft-copilot-studio/add-agent-microsoft-365-agents-sdk-agent",
       "reason": "Connecting Copilot Studio to a Microsoft 365 Agents SDK agent is a developer integration in preview.",
       "at": "2026-11-09"
@@ -24175,6 +23915,216 @@
       "path": "/microsoftteams/platform/toolkit/overview-agents-toolkit",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/adaptive-card-dialog-box",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-ai-learning-advisor",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-career-coach",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-corporate-communications",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-customer-insight",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-executive-brief",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-expert-finder",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-idea-coach",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-interview-questions",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-learning-coach",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-meeting-coach",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-my-company-policy",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-personal-news-digest",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-plan-my-day",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-project-delta-digest",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-prompt-coach",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-quiz-tutor",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-request-for-proposal-assistant",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-scrum-assistant",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-status-update-agent",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-text-translator",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/agent-template-writing-coach",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/build-connectors-with-people-data",
+      "reason": "Building a connector for people data with the Graph SDK; a developer connector build rather than designing agents.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/build-your-first-connector",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/connector-admin-delegation",
+      "reason": "Delegating connector administration to AI administrators; an administrative role task rather than designing agents.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/declarative-agent-capabilities-ids",
+      "reason": "Neighbouring task, other product, generic or group-own page; not a teaching step for this task.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/evaluations-cli-custom-evaluators",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/evaluations-cli-evaluators",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/evaluations-cli-get-env-values",
+      "reason": "Developer setup values for the evaluations CLI, not a design task.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/evaluations-cli-reference",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/evaluations-cli-troubleshooting",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/insights-agent-troubleshooting",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/isv-publisher-guide",
+      "reason": "Written for an ISV or software publisher distributing plugins to customers; a different job role from designing agents for a business.",
+      "at": "2026-11-09"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/plugin-debug-local",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
+      "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/plugins/transparency-faq-declarative-agent",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
@@ -24379,6 +24329,12 @@
       "path": "/power-platform/release-plan/2024wave2/microsoft-copilot-studio/enrich-agents-third-party-data-using-extensions",
       "reason": "a Copilot Studio page; Copilot Studio is a different product from agents in Microsoft 365 Copilot.",
       "at": "2026-11-09"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "path": "/power-platform/release-plan/2024wave2/microsoft-copilot-studio/extend-m365-copilot-copilot-studio-custom-engine-agents",
+      "reason": "A release plan item from 2024, not documentation of the feature.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
@@ -25672,6 +25628,12 @@
     },
     {
       "taskKey": "plan-ai-powered-business-solutions/analyze-requirements-for-ai-powered-business-solutions/organize-business-solution-data-to-be-available-for-other-ai",
+      "path": "/azure/ai-services/content-understanding",
+      "reason": "A landing page of the Azure Content Understanding documentation.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "plan-ai-powered-business-solutions/analyze-requirements-for-ai-powered-business-solutions/organize-business-solution-data-to-be-available-for-other-ai",
       "path": "/azure/architecture/data-guide/relational-data/online-analytical-processing",
       "reason": "Neighbouring task, other product, generic or group-own page; not a teaching step for this task.",
       "at": "2026-11-05"
@@ -26671,18 +26633,6 @@
       "path": "/training/modules/explore-prebuilt-microsoft-365-copilot-agents",
       "reason": "Neighbouring task, other product, generic or group-own page; not a teaching step for this task.",
       "at": "2026-11-05"
-    },
-    {
-      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "path": "/power-platform/release-plan/2024wave2/microsoft-copilot-studio/extend-m365-copilot-copilot-studio-custom-engine-agents",
-      "reason": "A release plan item from 2024, not documentation of the feature.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "plan-ai-powered-business-solutions/analyze-requirements-for-ai-powered-business-solutions/organize-business-solution-data-to-be-available-for-other-ai",
-      "path": "/azure/ai-services/content-understanding",
-      "reason": "A landing page of the Azure Content Understanding documentation.",
-      "at": "2026-11-14"
     }
   ]
 }

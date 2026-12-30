@@ -450,18 +450,6 @@
     },
     {
       "task": "design-and-implement-a-security-and-compliance-plan/design-and-implement-authentication-and-authorization-method/design-and-implement-permissions-and-access-levels-in-azure",
-      "target": "/azure/devops/organizations/accounts/faq-user-and-permissions-management",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "prerequisite",
-      "reason": "FAQs on the permissions needed to manage users and their access, background for setting permissions and access levels.",
-      "by": "maintainer",
-      "at": "2026-11-14",
-      "pinned": true,
-      "title": "User and permissions management FAQs - Azure DevOps"
-    },
-    {
-      "task": "design-and-implement-a-security-and-compliance-plan/design-and-implement-authentication-and-authorization-method/design-and-implement-permissions-and-access-levels-in-azure",
       "target": "/azure/devops/organizations/security",
       "decision": "reject",
       "reason": "Dropped in review: outdated release note or roadmap item, superseded task version, legacy or other-product page, or a landing page.",
@@ -635,14 +623,6 @@
       "reason": "Reviewed for the AZ-401 rebuild of 2026-12-02 (Opus review of the picks the judge was not sure of).",
       "by": "maintainer",
       "at": "2026-12-02"
-    },
-    {
-      "task": "design-and-implement-a-source-control-strategy/configure-and-manage-repositories-for-azure-devops-and-githu/configure-permissions",
-      "target": "/azure/devops/organizations/accounts/faq-user-and-permissions-management",
-      "decision": "reject",
-      "reason": "Belongs under \"Design and implement permissions and access levels in Azure DevOps and GitHub\", not under this task.",
-      "by": "maintainer",
-      "at": "2026-11-14"
     },
     {
       "task": "design-and-implement-a-source-control-strategy/configure-and-manage-repositories-for-azure-devops-and-githu/configure-permissions",
@@ -2829,17 +2809,6 @@
     },
     {
       "task": "implement-an-instrumentation-strategy/monitor-azure-workloads-by-using-ai-agents/deploy-and-configure-azure-copilot-observability-agent",
-      "target": "/azure/azure-monitor/aiops/observability-agent-transparency",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Transparency FAQ for Azure Copilot Observability Agent"
-    },
-    {
-      "task": "implement-an-instrumentation-strategy/monitor-azure-workloads-by-using-ai-agents/deploy-and-configure-azure-copilot-observability-agent",
       "target": "/training/modules/introduction-azure-copilot-agents",
       "decision": "accept",
       "class": "supporting",
@@ -3621,6 +3590,38 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "GitHub integration overview - Azure DevOps"
+    },
+    {
+      "task": "implement-an-instrumentation-strategy/monitor-azure-workloads-by-using-ai-agents/deploy-and-configure-azure-copilot-observability-agent",
+      "target": "/azure/azure-monitor/aiops/observability-agent-governance-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-an-instrumentation-strategy/monitor-azure-workloads-by-using-ai-agents/deploy-and-configure-azure-copilot-observability-agent",
+      "target": "/azure/azure-monitor/aiops/observability-agent-transparency",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-a-security-and-compliance-plan/design-and-implement-authentication-and-authorization-method/design-and-implement-permissions-and-access-levels-in-azure",
+      "target": "/azure/devops/organizations/accounts/faq-user-and-permissions-management",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-a-source-control-strategy/configure-and-manage-repositories-for-azure-devops-and-githu/configure-permissions",
+      "target": "/azure/devops/organizations/accounts/faq-user-and-permissions-management",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
     }
   ],
   "excludedFamilies": []

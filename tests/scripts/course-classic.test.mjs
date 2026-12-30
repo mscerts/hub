@@ -161,10 +161,11 @@ test("the builder leaves an accepted classic page out and lists it, with its tas
     ["/azure/b"],
   );
   assert.deepEqual(result.accepted.get("d/g/t2") ?? [], []);
-  assert.deepEqual(result.classic, [
+  assert.deepEqual(result.notShown, [
     {
       path: "/azure/a/create-classic-share",
       title: "Create a classic file share",
+      reason: "classic",
       tasks: ["d/g/t1", "d/g/t2"],
     },
   ]);

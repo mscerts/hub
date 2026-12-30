@@ -390,14 +390,6 @@
     },
     {
       "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/choose-between-azure-cosmos-db-and-cosmos-db-in-microsoft-fa",
-      "target": "/fabric/mirroring/azure-cosmos-db-faq",
-      "decision": "reject",
-      "reason": "Mirroring or Fabric page that belongs to a neighbouring task.",
-      "by": "maintainer",
-      "at": "2026-11-04"
-    },
-    {
-      "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/choose-between-azure-cosmos-db-and-cosmos-db-in-microsoft-fa",
       "target": "/fabric/mirroring/azure-cosmos-db-how-to-join-multiple",
       "decision": "reject",
       "reason": "Mirroring or Fabric page that belongs to a neighbouring task.",
@@ -592,6 +584,46 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "Serverless Consumption-Based Account Type - Azure Cosmos DB"
+    },
+    {
+      "task": "secure-optimize-and-deploy-database-solutions/implement-availability-and-recovery-solutions/configure-backup-and-restore-solutions",
+      "target": "/azure/cosmos-db/continuous-backup-restore-frequently-asked-questions",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-ai-retrieval/design-and-implement-full-text-search",
+      "target": "/azure/cosmos-db/gen-ai/full-text-search-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "secure-optimize-and-deploy-database-solutions/implement-availability-and-recovery-solutions/configure-backup-and-restore-solutions",
+      "target": "/azure/cosmos-db/restore-in-account-continuous-backup-frequently-asked-questions",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/configure-and-monitor-data-mirroring-into-microsoft-fabric",
+      "target": "/fabric/mirroring/azure-cosmos-db-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/choose-between-azure-cosmos-db-and-cosmos-db-in-microsoft-fa",
+      "target": "/fabric/mirroring/azure-cosmos-db-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
     }
   ],
   "excludedFamilies": []

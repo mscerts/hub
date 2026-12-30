@@ -1865,22 +1865,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/authentication/passwords-faq"
-                  },
-                  "title": "Self-service password reset FAQ - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "FAQ answering common SSPR questions that an administrator gets after enabling it.",
-                  "evidence": "Frequently asked questions about Microsoft Entra self-service password reset",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-15"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/authentication/troubleshoot-sspr"
                   },
                   "title": "Troubleshoot self-service password reset",
@@ -5438,22 +5422,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/storage/common/storage-redundancy-change-faq"
-                  },
-                  "title": "Storage redundancy change FAQs",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Answers the questions an administrator has when changing the redundancy of an existing account, such as downtime and cost.",
-                  "evidence": "Storage redundancy change FAQs",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-15"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/storage/common/storage-redundancy-priority-replication"
                   },
                   "title": "Azure Storage Geo Priority Replication",
@@ -6508,22 +6476,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/storage/files/storage-files-faq"
-                  },
-                  "title": "Azure Files frequently asked questions (FAQ)",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers many practical questions about mounting, limits and File Sync; reference depth beyond the exam.",
-                  "evidence": "frequently asked questions (FAQ) about Azure Files and Azure File Sync",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-15"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/storage/files/storage-files-how-to-mount-nfs-shares"
                   },
                   "title": "Mount an NFS Azure File Share on Linux",
@@ -7300,22 +7252,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/storage/blobs/lifecycle-management-policy-faq"
-                  },
-                  "title": "Lifecycle management policy FAQ",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ answers about lifecycle policy behaviour that an administrator meets when rules do not act as expected.",
-                  "evidence": "Frequently asked questions about lifecycle management policies",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-15"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/storage/blobs/lifecycle-management-policy-monitor"
                   },
                   "title": "Lifecycle management policy monitoring",
@@ -7776,22 +7712,6 @@
                   "evidence": "Describes how to view Azure Resource Manager deployment operations with the portal, PowerShell, Azure CLI, and REST API",
                   "decision": {
                     "by": "auto",
-                    "at": "2026-11-15"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/azure-resource-manager/templates/frequently-asked-questions"
-                  },
-                  "title": "ARM template frequently asked questions",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The ARM template FAQ answers common questions authors meet; it is general, so I am unsure it adds to the task.",
-                  "evidence": "Frequently asked questions (FAQ) about Azure Resource Manager templates",
-                  "decision": {
-                    "by": "maintainer",
                     "at": "2026-11-15"
                   }
                 },
@@ -9949,22 +9869,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/virtual-machines/move-virtual-machines-regional-zonal-faq"
-                  },
-                  "title": "FAQ - Move Azure single instance Virtual Machines from regional to zonal availability zones",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ answering questions on regional-to-zonal VM moves, extra depth on the companion how-to.",
-                  "evidence": "single instance Azure virtual machines",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-15"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/virtual-machines/move-virtual-machines-regional-zonal-portal"
                   },
                   "title": "Move Azure single-instance virtual machines from regional to zonal availability",
@@ -10011,22 +9915,6 @@
                   "evidence": "Change the VM size used for an Azure virtual machine.",
                   "decision": {
                     "by": "auto",
-                    "at": "2026-11-15"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/virtual-machines/azure-vms-no-temp-disk"
-                  },
-                  "title": "FAQ Azure VM sizes with no local temporary disk - Azure Virtual Machines",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "An administrator resizing between sizes with and without a local temporary disk meets this FAQ, though the exam does not ask for it.",
-                  "evidence": "Azure VM sizes that don’t have local temporary disk",
-                  "decision": {
-                    "by": "maintainer",
                     "at": "2026-11-15"
                   }
                 },
@@ -10719,22 +10607,6 @@
                   "source": "P4",
                   "why": "Shows how to deploy VMs with ephemeral OS disks, an optional disk configuration beyond the exam.",
                   "evidence": "Learn to deploy ephemeral OS disks for Azure VMs",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-15"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/virtual-machines/faq-for-disks"
-                  },
-                  "title": "Frequently asked questions about Azure managed disks",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "A broad FAQ on disk types, snapshots, shared disks and limits that answers questions an administrator meets while managing disks.",
-                  "evidence": "Frequently asked questions about Azure managed disks",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-15"
@@ -11722,22 +11594,6 @@
                   "evidence": "Learn how to sequence extension provisioning when deploying multiple extensions on Virtual Machine Scale Sets.",
                   "decision": {
                     "by": "auto",
-                    "at": "2026-11-15"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-faq"
-                  },
-                  "title": "FAQ for Azure Virtual Machine Scale Sets - Azure Virtual Machine Scale Sets",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "A long FAQ answering detailed scale set questions, extra depth beyond what the exam asks.",
-                  "evidence": "Get answers to the most frequently asked questions about Virtual Machine Scale Sets in Azure.",
-                  "decision": {
-                    "by": "maintainer",
                     "at": "2026-11-15"
                   }
                 },
@@ -12812,22 +12668,6 @@
                     "by": "auto",
                     "at": "2026-11-15"
                   }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/container-instances/container-instances-faq"
-                  },
-                  "title": "Frequently asked questions",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P5",
-                  "why": "An FAQ for Container Instances that includes resource limits and scaling questions an administrator raises, though it is not a structured sizing guide.",
-                  "evidence": "Answers for frequently asked questions related to the Azure Container Instances service",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-15"
-                  }
                 }
               ],
               "overlaps": [
@@ -13759,21 +13599,6 @@
               "evidence": "Learn about private IP addresses in Azure",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-15"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/virtual-network/virtual-networks-faq"
-              },
-              "title": "Azure Virtual Network FAQ",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Answers common conceptual questions on virtual networks, subnets, peering and connectivity; broad, so I lean to a pick but am unsure it teaches rather than lists.",
-              "evidence": "frequently asked questions about Azure Virtual Network",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-15"
               }
             },
@@ -14911,22 +14736,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/bastion/bastion-faq"
-                  },
-                  "title": "Azure Bastion FAQ",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ answering practical questions about Bastion subnets, SKUs, ports and limits.",
-                  "evidence": "frequently asked questions for Azure Bastion",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-15"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/bastion/configure-host-scaling"
                   },
                   "title": "Configure host scaling",
@@ -15752,38 +15561,6 @@
                   "evidence": "Integrate Azure DNS with your Azure resources",
                   "decision": {
                     "by": "auto",
-                    "at": "2026-11-15"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/dns/dns-faq"
-                  },
-                  "title": "FAQ - Azure DNS",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ answering practical limits and behaviour questions of public Azure DNS that an administrator runs into; reference only.",
-                  "evidence": "frequently asked questions about Azure DNS",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-15"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/dns/dns-faq-private"
-                  },
-                  "title": "Azure Private DNS FAQ",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ on Azure Private DNS limits and behaviour; reference material an administrator consults.",
-                  "evidence": "frequently asked questions about Azure Private DNS",
-                  "decision": {
-                    "by": "maintainer",
                     "at": "2026-11-15"
                   }
                 },
@@ -18416,22 +18193,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/network-watcher/frequently-asked-questions"
-                  },
-                  "title": "Network Watcher Frequently Asked Questions (FAQ)",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ answering practical questions on Network Watcher limits and behaviour; handy reference on the same feature set.",
-                  "evidence": "frequently asked questions asked about the Azure Network Watcher service",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-15"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/network-watcher/network-watcher-agent-manage"
                   },
                   "title": "Manage Network Watcher Agent VM Extension",
@@ -19831,22 +19592,6 @@
                     "by": "auto",
                     "at": "2026-11-15"
                   }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/backup/backup-azure-monitor-alert-faq"
-                  },
-                  "title": "Monitoring and Reporting FAQ - Azure Backup",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Answers to common questions about Azure Backup alerts and reports help an administrator who runs and interprets them.",
-                  "evidence": "common questions about the Azure Backup Monitoring Alert and Azure Backup reports",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-15"
-                  }
                 }
               ]
             }
@@ -20407,6 +20152,12 @@
       "path": "/azure/azure-resource-manager/templates/form-view-overview",
       "reason": "Form view (uiFormDefinition) is for publishers authoring portal Create experiences and template spec forms, not for an administrator editing an existing ARM template.",
       "at": "2026-11-15"
+    },
+    {
+      "taskKey": "deploy-and-manage-azure-compute-resources/automate-deployment-of-resources-by-using-azure-resource-man/modify-an-existing-azure-resource-manager-template",
+      "path": "/azure/azure-resource-manager/templates/frequently-asked-questions",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "deploy-and-manage-azure-compute-resources/automate-deployment-of-resources-by-using-azure-resource-man/modify-an-existing-azure-resource-manager-template",
@@ -27292,6 +27043,12 @@
     },
     {
       "taskKey": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/deploy-and-configure-an-azure-virtual-machine-scale-sets",
+      "path": "/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/deploy-and-configure-an-azure-virtual-machine-scale-sets",
       "path": "/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-rolling-upgrade-custom-metrics",
       "reason": "Dropped in review: another role or product, deeper than the exam needs, or a reference page.",
       "at": "2026-11-15"
@@ -27778,6 +27535,12 @@
     },
     {
       "taskKey": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/manage-virtual-machine-disks",
+      "path": "/azure/virtual-machines/faq-for-disks",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/manage-virtual-machine-disks",
       "path": "/azure/virtual-machines/linux/create-upload-centos",
       "reason": "Shows how to build and upload a custom CentOS-based VHD; image preparation for one distribution, and CentOS images are an old topic, not disk management.",
       "at": "2026-11-15"
@@ -28045,6 +27808,12 @@
       "path": "/azure/virtual-machines/accelerator-technologies/rocm-overview",
       "reason": "AMD ROCm on GPU VMs is an AI/HPC programming platform topic, outside an Azure administrator's size management.",
       "at": "2026-11-15"
+    },
+    {
+      "taskKey": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/manage-virtual-machine-sizes",
+      "path": "/azure/virtual-machines/azure-vms-no-temp-disk",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/manage-virtual-machine-sizes",
@@ -28762,6 +28531,12 @@
     },
     {
       "taskKey": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/move-a-virtual-machine-to-another-resource-group-subscriptio",
+      "path": "/azure/virtual-machines/move-virtual-machines-regional-zonal-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/move-a-virtual-machine-to-another-resource-group-subscriptio",
       "path": "/entra/identity/managed-identities-azure-resources/how-to-managed-identity-regional-move",
       "reason": "Recreates a managed identity in another region; an identity topic, not moving a VM.",
       "at": "2026-11-15"
@@ -29113,6 +28888,12 @@
       "path": "/training/modules/use-powershell-drives-powershell",
       "reason": "Teaches PowerShell drives such as file system and registry; Windows registry is unrelated to a container registry.",
       "at": "2026-11-15"
+    },
+    {
+      "taskKey": "deploy-and-manage-azure-compute-resources/provision-and-manage-containers-in-the-azure-portal/manage-sizing-and-scaling-for-containers-including-azure-con",
+      "path": "/azure/container-instances/container-instances-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "deploy-and-manage-azure-compute-resources/provision-and-manage-containers-in-the-azure-portal/provision-a-container-by-using-azure-container-apps",
@@ -32272,6 +32053,12 @@
     },
     {
       "taskKey": "implement-and-manage-storage/configure-and-manage-storage-accounts/configure-azure-storage-redundancy",
+      "path": "/azure/storage/common/storage-redundancy-change-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-and-manage-storage/configure-and-manage-storage-accounts/configure-azure-storage-redundancy",
       "path": "/azure/storage/container-storage/enable-multi-zone-redundancy",
       "reason": "Multi-zone redundancy for Azure Container Storage with Elastic SAN is a Kubernetes storage topic.",
       "at": "2026-11-15"
@@ -33589,6 +33376,12 @@
       "path": "/azure/architecture/example-scenario/manufacturing/teamcenter-plm-netapp-files",
       "reason": "Siemens Teamcenter product lifecycle management on NetApp Files; PLM is unrelated to blob lifecycle policies.",
       "at": "2026-11-15"
+    },
+    {
+      "taskKey": "implement-and-manage-storage/configure-azure-files-and-azure-blob-storage/configure-blob-lifecycle-management",
+      "path": "/azure/storage/blobs/lifecycle-management-policy-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "implement-and-manage-storage/configure-azure-files-and-azure-blob-storage/configure-blob-lifecycle-management",
@@ -37210,6 +37003,12 @@
     },
     {
       "taskKey": "implement-and-manage-storage/configure-azure-files-and-azure-blob-storage/create-and-configure-a-file-share-in-azure-files",
+      "path": "/azure/storage/files/storage-files-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-and-manage-storage/configure-azure-files-and-azure-blob-storage/create-and-configure-a-file-share-in-azure-files",
       "path": "/azure/storage/files/storage-java-how-to-use-file-storage",
       "reason": "Developing Java applications against Azure Files; a developer topic.",
       "at": "2026-11-15"
@@ -37603,6 +37402,12 @@
       "path": "/azure/virtual-network/virtual-network-service-endpoints-overview",
       "reason": "Service endpoints secure access to Azure services and fall under network security, not this group.",
       "at": "2026-11-15"
+    },
+    {
+      "taskKey": "implement-and-manage-virtual-networking/configure-and-manage-virtual-networks-in-azure/@foundations",
+      "path": "/azure/virtual-network/virtual-networks-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "implement-and-manage-virtual-networking/configure-and-manage-virtual-networks-in-azure/@foundations",
@@ -38176,6 +37981,18 @@
     },
     {
       "taskKey": "implement-and-manage-virtual-networking/configure-name-resolution-and-load-balancing/configure-azure-dns",
+      "path": "/azure/dns/dns-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-and-manage-virtual-networking/configure-name-resolution-and-load-balancing/configure-azure-dns",
+      "path": "/azure/dns/dns-faq-private",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-and-manage-virtual-networking/configure-name-resolution-and-load-balancing/configure-azure-dns",
       "path": "/azure/dns/dns-traffic-manager-linked-records",
       "reason": "Not needed for this task: the judge rejected it without being sure and the review agreed.",
       "at": "2026-11-15"
@@ -38695,6 +38512,12 @@
       "path": "/azure/bastion/bastion-connect-to-aks-private-cluster",
       "reason": "Connecting to AKS private clusters with native client tunneling is a Kubernetes scenario outside the Azure administrator task.",
       "at": "2026-11-15"
+    },
+    {
+      "taskKey": "implement-and-manage-virtual-networking/configure-secure-access-to-virtual-networks/implement-azure-bastion",
+      "path": "/azure/bastion/bastion-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "implement-and-manage-virtual-networking/configure-secure-access-to-virtual-networks/implement-azure-bastion",
@@ -44494,6 +44317,12 @@
     },
     {
       "taskKey": "manage-azure-identities-and-governance/manage-microsoft-entra-users-and-groups/configure-self-service-password-reset-sspr",
+      "path": "/entra/identity/authentication/passwords-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "manage-azure-identities-and-governance/manage-microsoft-entra-users-and-groups/configure-self-service-password-reset-sspr",
       "path": "/entra/identity/authentication/troubleshoot-sspr-writeback",
       "reason": "Not needed for this task: the judge rejected it without being sure and the review agreed.",
       "at": "2026-11-15"
@@ -46105,6 +45934,12 @@
       "path": "/azure/application-gateway/application-gateway-backend-health",
       "reason": "Application Gateway backend health is a networking report unrelated to backups.",
       "at": "2026-11-15"
+    },
+    {
+      "taskKey": "monitor-and-maintain-azure-resources/implement-backup-and-recovery/configure-and-interpret-reports-and-alerts-for-backups",
+      "path": "/azure/backup/backup-azure-monitor-alert-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "monitor-and-maintain-azure-resources/implement-backup-and-recovery/configure-and-interpret-reports-and-alerts-for-backups",
@@ -58213,6 +58048,12 @@
       "path": "/azure/network-watcher/flow-logs-power-bi",
       "reason": "Visualising flow logs in Power BI is a reporting scenario in another product, not using Network Watcher or Connection monitor.",
       "at": "2026-11-15"
+    },
+    {
+      "taskKey": "monitor-and-maintain-azure-resources/monitor-resources-in-azure/use-azure-network-watcher-and-connection-monitor",
+      "path": "/azure/network-watcher/frequently-asked-questions",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "monitor-and-maintain-azure-resources/monitor-resources-in-azure/use-azure-network-watcher-and-connection-monitor",

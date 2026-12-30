@@ -743,17 +743,6 @@
     },
     {
       "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/design-solutions-that-secure-applications-by-using-azure-web",
-      "target": "/azure/web-application-firewall/afds/waf-faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "deeper",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Azure Web Application Firewall on Azure Front Door - Frequently Asked Questions"
-    },
-    {
-      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/design-solutions-that-secure-applications-by-using-azure-web",
       "target": "/azure/web-application-firewall/ag/application-gateway-customize-waf-rules-cli",
       "decision": "reject",
       "reason": "Dropped in review: implementation detail, outdated or other-role page, video episode, billing or landing page.",
@@ -775,17 +764,6 @@
       "reason": "Dropped in review: implementation detail, outdated or other-role page, video episode, billing or landing page.",
       "by": "maintainer",
       "at": "2026-11-04"
-    },
-    {
-      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/design-solutions-that-secure-applications-by-using-azure-web",
-      "target": "/azure/web-application-firewall/ag/application-gateway-waf-faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "deeper",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Azure Web Application Firewall on Application Gateway - Frequently Asked Questions"
     },
     {
       "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/design-solutions-that-secure-applications-by-using-azure-web",
@@ -2265,6 +2243,22 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "Integrate Microsoft Defender for Endpoint with Intune for Device Compliance"
+    },
+    {
+      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/design-solutions-that-secure-applications-by-using-azure-web",
+      "target": "/azure/web-application-firewall/afds/waf-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/design-solutions-that-secure-applications-by-using-azure-web",
+      "target": "/azure/web-application-firewall/ag/application-gateway-waf-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
     }
   ],
   "excludedFamilies": [],

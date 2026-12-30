@@ -3146,20 +3146,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/managed-identities-azure-resources/managed-identities-faq"
-                  },
-                  "title": "Managed identities for Azure resources frequently asked questions",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Frequently asked questions about managed identities",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/managed-identities-azure-resources/managed-identity-best-practice-recommendations"
                   },
                   "title": "Best practice recommendations for managed system identities",
@@ -5077,22 +5063,6 @@
                   "source": "P4",
                   "why": "Setting up Defender for Cloud and its regulatory compliance view is needed before the compliance evaluation can be done.",
                   "evidence": "Improve your regulatory compliance",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/defender-for-cloud/faq-regulatory-compliance"
-                  },
-                  "title": "Common questions - regulatory compliance questions - Microsoft Defender for Cloud",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ on regulatory compliance in Defender for Cloud; extra depth on the same feature that helps with the task.",
-                  "evidence": "Frequently asked general questions about regulatory compliance",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -10327,20 +10297,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/firewall/firewall-faq"
-                  },
-                  "title": "Azure Firewall FAQ",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "FAQ for Azure Firewall",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/firewall/ip-groups"
                   },
                   "title": "IP Groups in Azure Firewall",
@@ -12931,22 +12887,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/virtual-machines/linux/disk-encryption-faq"
-                  },
-                  "title": "FAQ - Azure Disk Encryption for Linux VMs - Azure Virtual Machines",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers common questions about configuring ADE on Linux VMs, which an implementer meets.",
-                  "evidence": "FAQ - Azure Disk Encryption for Linux VMs - Azure Virtual Machines",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/virtual-machines/linux/disk-encryption-key-vault"
                   },
                   "title": "Creating and configuring a key vault for Azure Disk Encryption",
@@ -13067,22 +13007,6 @@
                   "source": "P4",
                   "why": "Verifying encryption status is the monitoring step a professional does after ADE is configured.",
                   "evidence": "Verify encryption status for Linux - Azure Disk Encryption",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/virtual-machines/windows/disk-encryption-faq"
-                  },
-                  "title": "FAQ - Azure Disk Encryption for Windows VMs - Azure Virtual Machines",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers common questions about configuring ADE on Windows VMs, which an implementer meets.",
-                  "evidence": "FAQ - Azure Disk Encryption for Windows VMs - Azure Virtual Machines",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -18774,22 +18698,6 @@
                     "by": "auto",
                     "at": "2026-11-04"
                   }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/defender-for-cloud/faq-scanner-detection"
-                  },
-                  "title": "Common questions about integrating vulnerability scanning in Microsoft Defender for Cloud - Microsoft Defender for Cloud",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "FAQ answers on the integrated Defender Vulnerability Management scanning help a professional run the settings the task configures.",
-                  "evidence": "Common questions about the integrated Microsoft Defender Vulnerability Management solution",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
                 }
               ],
               "overlaps": [
@@ -24180,6 +24088,12 @@
     },
     {
       "taskKey": "manage-and-monitor-security-posture/manage-security-posture-by-using-defender-for-cloud/configure-microsoft-defender-vulnerability-management-settin",
+      "path": "/azure/defender-for-cloud/faq-scanner-detection",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "manage-and-monitor-security-posture/manage-security-posture-by-using-defender-for-cloud/configure-microsoft-defender-vulnerability-management-settin",
       "path": "/azure/defender-for-cloud/iac-vulnerabilities",
       "reason": "Infrastructure-as-code scanning in DevOps pipelines is a different feature from VM vulnerability management settings.",
       "at": "2026-11-04"
@@ -24537,6 +24451,12 @@
       "path": "/azure/defender-for-cloud/episode-twenty-one",
       "reason": "Dropped in review: developer sample, narrow per-service or operations page, Managed HSM or other product area, preview or licensing page, video episode, or a module for another role.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "manage-identity-access-and-governance/implement-governance-to-enforce-security-and-regulatory-comp/evaluate-regulatory-compliance-by-using-microsoft-defender-f",
+      "path": "/azure/defender-for-cloud/faq-regulatory-compliance",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "manage-identity-access-and-governance/implement-governance-to-enforce-security-and-regulatory-comp/evaluate-regulatory-compliance-by-using-microsoft-defender-f",
@@ -26043,6 +25963,12 @@
       "path": "/entra/identity/managed-identities-azure-resources/how-to-use-vm-sdk",
       "reason": "Dropped in review: developer sample, narrow per-service or operations page, Managed HSM or other product area, preview or licensing page, video episode, or a module for another role.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/implement-and-configure-managed-identities-for-azure-resourc",
+      "path": "/entra/identity/managed-identities-azure-resources/managed-identities-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/implement-and-configure-managed-identities-for-azure-resourc",
@@ -33588,9 +33514,21 @@
     },
     {
       "taskKey": "secure-compute/implement-security-for-servers-and-virtual-machines-vms/implement-and-configure-disk-encryption",
+      "path": "/azure/virtual-machines/linux/disk-encryption-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "secure-compute/implement-security-for-servers-and-virtual-machines-vms/implement-and-configure-disk-encryption",
       "path": "/azure/virtual-machines/linux/disk-encryption-isolated-network",
       "reason": "Dropped in review: developer sample, narrow per-service or operations page, Managed HSM or other product area, preview or licensing page, video episode, or a module for another role.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "secure-compute/implement-security-for-servers-and-virtual-machines-vms/implement-and-configure-disk-encryption",
+      "path": "/azure/virtual-machines/windows/disk-encryption-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "secure-compute/implement-security-for-servers-and-virtual-machines-vms/implement-and-configure-disk-encryption",
@@ -34515,6 +34453,12 @@
       "path": "/azure/firewall/detect-malware-with-sentinel",
       "reason": "Dropped in review: developer sample, narrow per-service or operations page, Managed HSM or other product area, preview or licensing page, video episode, or a module for another role.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "secure-storage-databases-and-networking/implement-security-for-azure-network-services/implement-and-configure-azure-firewall",
+      "path": "/azure/firewall/firewall-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "secure-storage-databases-and-networking/implement-security-for-azure-network-services/implement-and-configure-azure-firewall",

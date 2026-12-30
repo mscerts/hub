@@ -160,17 +160,6 @@
     },
     {
       "task": "deploy-ai-powered-business-solutions/design-responsible-ai-security-governance-risk-management-an/design-security-for-agents",
-      "target": "/dynamics365/contact-center/administer/ai-agents-security-faqs",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-05",
-      "title": "Security FAQs about AI agents"
-    },
-    {
-      "task": "deploy-ai-powered-business-solutions/design-responsible-ai-security-governance-risk-management-an/design-security-for-agents",
       "target": "/dynamics365/release-plan/2024wave2/service/dynamics365-customer-service/enable-agent-authentication-plugins",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
@@ -2627,17 +2616,6 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-05",
-      "title": "Microsoft 365 Copilot Extensibility FAQ"
-    },
-    {
-      "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
       "target": "/plugins/insights-agent-troubleshooting",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
@@ -3749,6 +3727,62 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "Responsible Engineering Overview - Azure Architecture Center"
+    },
+    {
+      "task": "deploy-ai-powered-business-solutions/design-responsible-ai-security-governance-risk-management-an/design-security-for-agents",
+      "target": "/dynamics365/contact-center/administer/ai-agents-security-faqs",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-for-integration-with-dynamics-365-contact-cent",
+      "target": "/dynamics365/contact-center/implement/faq-rai-ai-agents",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-for-integration-with-dynamics-365-contact-cent",
+      "target": "/dynamics365/contact-center/implement/natural-language-ai-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "target": "/microsoft-365/copilot/extensibility/faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-copilot",
+      "target": "/microsoft-365/copilot/extensibility/faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "target": "/plugins/transparency-faq-declarative-agent",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-copilot",
+      "target": "/plugins/transparency-faq-declarative-agent",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
     }
   ],
   "excludedFamilies": []

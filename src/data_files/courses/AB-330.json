@@ -6725,22 +6725,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/dynamics365/supply-chain/procurement/procurement-agent-supplier-com-setup-faq"
-                  },
-                  "title": "Solve common problems when setting up supplier communications features (production-ready preview)",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Troubleshoots typical problems when configuring supplier communications features, a fault a professional who set up vendor communication meets.",
-                  "evidence": "Identify and solve typical issues when configuring supplier communications features of the Procurement Agent",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/dynamics365/supply-chain/procurement/procurement-agent-supplier-com-try-out"
                   },
                   "title": "Try out the updates from vendors feature without a complete email setup (production-ready preview)",
@@ -7048,6 +7032,12 @@
       "at": "2026-11-04"
     },
     {
+      "taskKey": "implement-the-design-to-retire-process/develop-a-product-strategy/configure-inventory-dimensions-including-storage-tracking-an",
+      "path": "/dynamics365/supply-chain/warehousing/flexible-warehouse-level-dimension-reservation",
+      "reason": "Belongs under \"Configure reservation hierarchies\", not under this task.",
+      "at": "2026-11-14"
+    },
+    {
       "taskKey": "implement-the-design-to-retire-process/develop-a-product-strategy/configure-item-model-groups",
       "path": "/dynamics365/finance/localizations/india/apac-ind-create-inventory-model-group",
       "reason": "Creating an inventory model group for capital items is an India localization, a specialised variant of the task.",
@@ -7178,6 +7168,18 @@
       "path": "/dynamics365/supply-chain/pim/attribute-based-product-configurator",
       "reason": "Building sales price models from components and attributes is a pricing concept for configurators, not attribute management.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-the-design-to-retire-process/develop-a-product-strategy/create-and-manage-product-attributes",
+      "path": "/dynamics365/supply-chain/pim/config-model-calculations",
+      "reason": "The product configurator is not in the study guide; the overview in the group's fundamentals is enough.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "implement-the-design-to-retire-process/develop-a-product-strategy/create-and-manage-product-attributes",
+      "path": "/dynamics365/supply-chain/pim/tasks/create-product-configuration-model",
+      "reason": "The product configurator is not in the study guide; the overview in the group's fundamentals is enough.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "implement-the-design-to-retire-process/develop-a-product-strategy/create-and-manage-product-attributes",
@@ -7439,6 +7441,18 @@
     },
     {
       "taskKey": "implement-the-design-to-retire-process/introduce-products/create-bills-of-materials-boms-and-bom-versions",
+      "path": "/dynamics365/supply-chain/cost-management/bom-calculations",
+      "reason": "Belongs under \"Configure and perform BOM and formula calculations\", not under this task.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "implement-the-design-to-retire-process/introduce-products/create-bills-of-materials-boms-and-bom-versions",
+      "path": "/dynamics365/supply-chain/cost-management/cost-calculation-level",
+      "reason": "Belongs under \"Configure and perform BOM and formula calculations\", not under this task.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "implement-the-design-to-retire-process/introduce-products/create-bills-of-materials-boms-and-bom-versions",
       "path": "/dynamics365/supply-chain/service-management/attach-templates-service-objects",
       "reason": "Attaching template BOMs to service objects belongs to service management, a different product area.",
       "at": "2026-11-04"
@@ -7622,6 +7636,18 @@
       "path": "/dynamics365/release-plan/2026wave1/enterprise-resource-planning/dynamics365-project-operations/enable-beginning-balances-feature",
       "reason": "Beginning balances for project opening balances belong to Project Operations, a different product area.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-the-forecast-to-plan-process/conduct-sales-and-operations-planning/configure-and-maintain-master-planning-parameters-and-master",
+      "path": "/dynamics365/supply-chain/master-planning/generate-statistical-baseline-forecast",
+      "reason": "Belongs under \"Configure forecast models, plans, and parameters\", not under this task.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "implement-the-forecast-to-plan-process/conduct-sales-and-operations-planning/configure-and-maintain-master-planning-parameters-and-master",
+      "path": "/dynamics365/supply-chain/master-planning/maintain-planned-orders",
+      "reason": "Belongs under \"Evaluate and process planned purchase and transfer orders\", not under this task.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "implement-the-forecast-to-plan-process/conduct-sales-and-operations-planning/configure-and-maintain-master-planning-parameters-and-master",
@@ -7850,6 +7876,12 @@
       "path": "/dynamics365/business-central/production-how-to-run-mps-and-mrp",
       "reason": "Running MPS or MRP in Business Central is a different product area from Supply Chain Management master planning.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-the-forecast-to-plan-process/execute-sales-and-operations-planning/run-master-planning-and-analyze-the-results",
+      "path": "/dynamics365/supply-chain/master-planning/reduction-keys",
+      "reason": "Belongs under \"Configure forecast models, plans, and parameters\", not under this task.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "implement-the-inventory-to-deliver-process/maintain-inventory-levels/apply-and-remove-inventory-blocking-manually",
@@ -9233,6 +9265,12 @@
     },
     {
       "taskKey": "implement-the-order-to-cash-process/manage-sales-orders/configure-and-process-sales-orders",
+      "path": "/dynamics365/supply-chain/sales-marketing/tasks/register-sales-commissions",
+      "reason": "Belongs under \"Configure sales groups and commissions\", not under this task.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "implement-the-order-to-cash-process/manage-sales-orders/configure-and-process-sales-orders",
       "path": "/troubleshoot/dynamics/gp/add-hold-field-from-rm-customer-mstr-table-to-sales-processing-invoice-report",
       "reason": "Dynamics GP report form change; a different product.",
       "at": "2026-11-04"
@@ -9488,6 +9526,12 @@
       "path": "/dynamics365/finance/localizations/russia/rus-set-up-and-create-agreements",
       "reason": "Russian localization for purchase and sales agreements; outside the exam scope.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-the-order-to-cash-process/manage-sales-orders/configure-sales-agreements",
+      "path": "/dynamics365/supply-chain/sales-marketing/tasks/create-new-trade-agreement",
+      "reason": "Belongs under \"Configure purchase prices, sales prices, and discounts in trade agreements\", not under this task.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "implement-the-order-to-cash-process/manage-sales-orders/configure-sales-agreements",
@@ -9884,6 +9928,12 @@
       "path": "/dynamics365/supply-chain/pim/tasks/maintain-route-product-model",
       "reason": "Not part of this task; another product, a release announcement, a third-party integration or a generic overview.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-the-plan-to-produce-process/develop-production-strategies/create-production-units-production-groups-production-pools-a",
+      "path": "/dynamics365/supply-chain/production-control/production-scrap-reason-codes",
+      "reason": "Belongs under \"Configure scrap and production error quantity posting parameters\", not under this task.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "implement-the-plan-to-produce-process/develop-production-strategies/manage-resource-groups-resources-and-resource-capabilities",
@@ -11213,9 +11263,33 @@
     },
     {
       "taskKey": "implement-the-plan-to-produce-process/plan-production-operations/set-up-and-run-operations-and-job-scheduling",
+      "path": "/dynamics365/fin-ops-core/dev-itpro/sysadmin/batch-job-cleanup",
+      "reason": "About system batch jobs: the job scheduling of this task is the scheduling of production jobs.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "implement-the-plan-to-produce-process/plan-production-operations/set-up-and-run-operations-and-job-scheduling",
+      "path": "/dynamics365/fin-ops-core/dev-itpro/sysadmin/datamaintenanceportal",
+      "reason": "About system batch jobs: the job scheduling of this task is the scheduling of production jobs.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "implement-the-plan-to-produce-process/plan-production-operations/set-up-and-run-operations-and-job-scheduling",
+      "path": "/dynamics365/fin-ops-core/dev-itpro/sysadmin/priority-based-batch-scheduling",
+      "reason": "About system batch jobs: the job scheduling of this task is the scheduling of production jobs.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "implement-the-plan-to-produce-process/plan-production-operations/set-up-and-run-operations-and-job-scheduling",
       "path": "/dynamics365/fin-ops-core/fin-ops/sysadmin/create-new-users",
       "reason": "Creating users in Finance and Operations, a security administration topic rather than job scheduling.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-the-plan-to-produce-process/plan-production-operations/set-up-and-run-operations-and-job-scheduling",
+      "path": "/dynamics365/fin-ops-core/fin-ops/sysadmin/process-automation",
+      "reason": "About system batch jobs: the job scheduling of this task is the scheduling of production jobs.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "implement-the-plan-to-produce-process/plan-production-operations/set-up-and-run-operations-and-job-scheduling",
@@ -11939,6 +12013,12 @@
     },
     {
       "taskKey": "implement-the-plan-to-produce-process/plan-production-operations/set-up-and-run-operations-and-job-scheduling",
+      "path": "/troubleshoot/dynamics-365/finance/system-administration/process-automation-not-running",
+      "reason": "About system batch jobs: the job scheduling of this task is the scheduling of production jobs.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "implement-the-plan-to-produce-process/plan-production-operations/set-up-and-run-operations-and-job-scheduling",
       "path": "/troubleshoot/dynamics-365/supply-chain/inventory/inventory-journal-locked-workflow",
       "reason": "Locked inventory journal blocking a workflow batch job; an inventory journal fix, not production job scheduling.",
       "at": "2026-11-04"
@@ -12160,6 +12240,12 @@
       "at": "2026-11-04"
     },
     {
+      "taskKey": "implement-the-plan-to-produce-process/run-production-operations/configure-bom-and-formula-lines-resources-routes-and-warehou",
+      "path": "/dynamics365/supply-chain/production-control/releasing-bom-and-formula-lines-to-warehouse",
+      "reason": "Belongs under \"Configure warehouse processes for raw materials picking and finished goods put away\", not under this task.",
+      "at": "2026-11-14"
+    },
+    {
       "taskKey": "implement-the-plan-to-produce-process/run-production-operations/configure-warehouse-processes-for-raw-materials-picking-and",
       "path": "/dynamics365/business-central/application/base-application/page/microsoft.warehouse.structure.bin-contents",
       "reason": "A Business Central bin contents page, a different product from Supply Chain Management.",
@@ -12308,6 +12394,12 @@
       "path": "/dynamics365/supply-chain/production-control/mixed-mode-plan",
       "reason": "Not part of this task; another product, a release announcement, a third-party integration or a generic overview.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-the-plan-to-produce-process/run-production-operations/manage-subcontracting-for-discrete-and-process-manufacturing",
+      "path": "/dynamics365/supply-chain/production-control/tasks/define-discrete-manufacturing-resource-group",
+      "reason": "Belongs under \"Manage resource groups, resources, and resource capabilities\", not under this task.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "implement-the-plan-to-produce-process/run-production-operations/process-production-and-batch-orders-by-using-the-production",
@@ -12545,6 +12637,12 @@
     },
     {
       "taskKey": "implement-the-source-to-pay-process/manage-supplier-relationships/configure-vendor-collaboration-features",
+      "path": "/dynamics365/supply-chain/procurement/procurement-agent-supplier-com-setup-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-the-source-to-pay-process/manage-supplier-relationships/configure-vendor-collaboration-features",
       "path": "/dynamics365/supply-chain/supplier-engagement/configure-app-overview",
       "reason": "Configures the Supplier Engagement app, a separate solution from the vendor collaboration interface, and it is in preview.",
       "at": "2026-11-04"
@@ -12770,114 +12868,6 @@
       "path": "/troubleshoot/dynamics-365/customer-service/core-service-scheduling/book-button-not-available-for-service-activity",
       "reason": "Customer Service scheduling issue with the Book button, a different product area.",
       "at": "2026-11-04"
-    },
-    {
-      "taskKey": "implement-the-design-to-retire-process/develop-a-product-strategy/create-and-manage-product-attributes",
-      "path": "/dynamics365/supply-chain/pim/config-model-calculations",
-      "reason": "The product configurator is not in the study guide; the overview in the group's fundamentals is enough.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-design-to-retire-process/develop-a-product-strategy/create-and-manage-product-attributes",
-      "path": "/dynamics365/supply-chain/pim/tasks/create-product-configuration-model",
-      "reason": "The product configurator is not in the study guide; the overview in the group's fundamentals is enough.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-plan-to-produce-process/plan-production-operations/set-up-and-run-operations-and-job-scheduling",
-      "path": "/dynamics365/fin-ops-core/dev-itpro/sysadmin/datamaintenanceportal",
-      "reason": "About system batch jobs: the job scheduling of this task is the scheduling of production jobs.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-plan-to-produce-process/plan-production-operations/set-up-and-run-operations-and-job-scheduling",
-      "path": "/dynamics365/fin-ops-core/dev-itpro/sysadmin/priority-based-batch-scheduling",
-      "reason": "About system batch jobs: the job scheduling of this task is the scheduling of production jobs.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-plan-to-produce-process/plan-production-operations/set-up-and-run-operations-and-job-scheduling",
-      "path": "/dynamics365/fin-ops-core/fin-ops/sysadmin/process-automation",
-      "reason": "About system batch jobs: the job scheduling of this task is the scheduling of production jobs.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-plan-to-produce-process/plan-production-operations/set-up-and-run-operations-and-job-scheduling",
-      "path": "/troubleshoot/dynamics-365/finance/system-administration/process-automation-not-running",
-      "reason": "About system batch jobs: the job scheduling of this task is the scheduling of production jobs.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-plan-to-produce-process/plan-production-operations/set-up-and-run-operations-and-job-scheduling",
-      "path": "/dynamics365/fin-ops-core/dev-itpro/sysadmin/batch-job-cleanup",
-      "reason": "About system batch jobs: the job scheduling of this task is the scheduling of production jobs.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-design-to-retire-process/develop-a-product-strategy/configure-inventory-dimensions-including-storage-tracking-an",
-      "path": "/dynamics365/supply-chain/warehousing/flexible-warehouse-level-dimension-reservation",
-      "reason": "Belongs under \"Configure reservation hierarchies\", not under this task.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-design-to-retire-process/introduce-products/create-bills-of-materials-boms-and-bom-versions",
-      "path": "/dynamics365/supply-chain/cost-management/bom-calculations",
-      "reason": "Belongs under \"Configure and perform BOM and formula calculations\", not under this task.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-design-to-retire-process/introduce-products/create-bills-of-materials-boms-and-bom-versions",
-      "path": "/dynamics365/supply-chain/cost-management/cost-calculation-level",
-      "reason": "Belongs under \"Configure and perform BOM and formula calculations\", not under this task.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-forecast-to-plan-process/conduct-sales-and-operations-planning/configure-and-maintain-master-planning-parameters-and-master",
-      "path": "/dynamics365/supply-chain/master-planning/generate-statistical-baseline-forecast",
-      "reason": "Belongs under \"Configure forecast models, plans, and parameters\", not under this task.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-forecast-to-plan-process/execute-sales-and-operations-planning/run-master-planning-and-analyze-the-results",
-      "path": "/dynamics365/supply-chain/master-planning/reduction-keys",
-      "reason": "Belongs under \"Configure forecast models, plans, and parameters\", not under this task.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-forecast-to-plan-process/conduct-sales-and-operations-planning/configure-and-maintain-master-planning-parameters-and-master",
-      "path": "/dynamics365/supply-chain/master-planning/maintain-planned-orders",
-      "reason": "Belongs under \"Evaluate and process planned purchase and transfer orders\", not under this task.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-order-to-cash-process/manage-sales-orders/configure-and-process-sales-orders",
-      "path": "/dynamics365/supply-chain/sales-marketing/tasks/register-sales-commissions",
-      "reason": "Belongs under \"Configure sales groups and commissions\", not under this task.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-order-to-cash-process/manage-sales-orders/configure-sales-agreements",
-      "path": "/dynamics365/supply-chain/sales-marketing/tasks/create-new-trade-agreement",
-      "reason": "Belongs under \"Configure purchase prices, sales prices, and discounts in trade agreements\", not under this task.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-plan-to-produce-process/develop-production-strategies/create-production-units-production-groups-production-pools-a",
-      "path": "/dynamics365/supply-chain/production-control/production-scrap-reason-codes",
-      "reason": "Belongs under \"Configure scrap and production error quantity posting parameters\", not under this task.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-plan-to-produce-process/run-production-operations/configure-bom-and-formula-lines-resources-routes-and-warehou",
-      "path": "/dynamics365/supply-chain/production-control/releasing-bom-and-formula-lines-to-warehouse",
-      "reason": "Belongs under \"Configure warehouse processes for raw materials picking and finished goods put away\", not under this task.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-the-plan-to-produce-process/run-production-operations/manage-subcontracting-for-discrete-and-process-manufacturing",
-      "path": "/dynamics365/supply-chain/production-control/tasks/define-discrete-manufacturing-resource-group",
-      "reason": "Belongs under \"Manage resource groups, resources, and resource capabilities\", not under this task.",
-      "at": "2026-11-14"
     }
   ]
 }

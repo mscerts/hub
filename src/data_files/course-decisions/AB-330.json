@@ -684,17 +684,6 @@
     },
     {
       "task": "implement-the-source-to-pay-process/manage-supplier-relationships/configure-vendor-collaboration-features",
-      "target": "/dynamics365/supply-chain/procurement/procurement-agent-supplier-com-setup-faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "operate",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Solve common problems when setting up supplier communications features (production-ready preview)"
-    },
-    {
-      "task": "implement-the-source-to-pay-process/manage-supplier-relationships/configure-vendor-collaboration-features",
       "target": "/dynamics365/supply-chain/procurement/procurement-agent-supplier-com-try-out",
       "decision": "accept",
       "class": "supporting",
@@ -1861,6 +1850,14 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "Quality and nonconformance management overview"
+    },
+    {
+      "task": "implement-the-source-to-pay-process/manage-supplier-relationships/configure-vendor-collaboration-features",
+      "target": "/dynamics365/supply-chain/procurement/procurement-agent-supplier-com-setup-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
     }
   ],
   "excludedFamilies": []

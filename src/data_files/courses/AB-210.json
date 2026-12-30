@@ -2894,38 +2894,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/dynamics365/sales/faq-sales-opportunity-agent"
-                  },
-                  "title": "Sales Opportunity Agent FAQs",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "Covers data storage, deletion and privacy for the agent, which a professional setting it up needs to know.",
-                  "evidence": "Sales Opportunity Agent FAQs",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/faqs-about-sales-opportunity-agent"
-                  },
-                  "title": "Responsible AI FAQ about Sales Opportunity Agent",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQs about the agent give more depth on its configuration than the task asks, which a professional setting it up would consult.",
-                  "evidence": "FAQs about Sales Opportunity Agent",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/dynamics365/sales/view-sales-opportunity-agent-insights-metrics"
                   },
                   "title": "View Sales Opportunity Agent insights and metrics",
@@ -2988,38 +2956,6 @@
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/analyze-forecast-sales-performance-dynamics-365-sales",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/faqs-about-sales-research-agent"
-                  },
-                  "title": "Responsible AI FAQ about the Sales Research Agent",
-                  "class": "supporting",
-                  "relation": "prerequisite",
-                  "source": "P4",
-                  "why": "Responsible AI limits of the agent must be known before a use case can be judged.",
-                  "evidence": "Learn about the responsible AI practices and limitations of the Sales Research Agent",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/faqs-sales-research-agent"
-                  },
-                  "title": "FAQ about Sales Research Agent",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers the questions a seller or admin asks about the agent before judging a use case.",
-                  "evidence": "Get answers to frequently asked questions about sales research agent in Dynamics 365 Sales.",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-05"
@@ -4459,6 +4395,12 @@
     },
     {
       "taskKey": "develop-deals-by-using-intelligent-opportunity-research/gather-intelligence-on-sales-deals-by-using-the-sales-resear/evaluate-use-cases-for-the-sales-research-agent",
+      "path": "/dynamics365/sales/faqs-about-sales-research-agent",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/gather-intelligence-on-sales-deals-by-using-the-sales-resear/evaluate-use-cases-for-the-sales-research-agent",
       "path": "/dynamics365/sales/faqs-sales-qualification-agent",
       "reason": "FAQ of the Sales Qualification Agent, a different agent.",
       "at": "2026-11-05"
@@ -4468,6 +4410,12 @@
       "path": "/dynamics365/sales/faqs-sales-qualification-agent-engage",
       "reason": "FAQ of the Sales Qualification Agent engage mode, a different agent.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/gather-intelligence-on-sales-deals-by-using-the-sales-resear/evaluate-use-cases-for-the-sales-research-agent",
+      "path": "/dynamics365/sales/faqs-sales-research-agent",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "develop-deals-by-using-intelligent-opportunity-research/gather-intelligence-on-sales-deals-by-using-the-sales-resear/evaluate-use-cases-for-the-sales-research-agent",
@@ -4672,6 +4620,18 @@
       "path": "/dynamics365/sales/developer/use-custom-pricing-products",
       "reason": "A developer guide to custom pricing with a message, a different role.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/optimize-opportunity-management/set-up-and-configure-the-sales-opportunity-agent",
+      "path": "/dynamics365/sales/faq-sales-opportunity-agent",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/optimize-opportunity-management/set-up-and-configure-the-sales-opportunity-agent",
+      "path": "/dynamics365/sales/faqs-about-sales-opportunity-agent",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "develop-deals-by-using-intelligent-opportunity-research/optimize-opportunity-management/set-up-and-configure-the-sales-opportunity-agent",

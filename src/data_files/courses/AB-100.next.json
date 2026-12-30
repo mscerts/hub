@@ -2594,38 +2594,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/dynamics365/contact-center/implement/faq-rai-ai-agents"
-                  },
-                  "title": "Responsible AI FAQ for AI agents",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "The responsible AI FAQ for these agents is part of the design review a professional meets before integrating agents with channels.",
-                  "evidence": "This FAQ provides information about the AI agents in Dynamics 365 Contact Center",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-09"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/contact-center/implement/natural-language-ai-faq"
-                  },
-                  "title": "Responsible AI FAQ for NLU in AI agents",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "The responsible use guidance for natural language understanding in these agents is part of the design review a professional meets.",
-                  "evidence": "Find answers about the responsible use of natural language understanding in AI agents",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-09"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/dynamics365/customer-service/administer/admin-km-agent-connections"
                   },
                   "title": "Configure connection references",
@@ -6815,22 +6783,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/plugins/transparency-faq-declarative-agent"
-                  },
-                  "title": "Transparency FAQ for declarative agents in Microsoft 365 Copilot",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Transparency and responsible AI information a designer of declarative agents needs to review before deploying.",
-                  "evidence": "developer responsibilities for data protection and human oversight",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-09"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/microsoft-365/copilot/extensibility/typespec-capabilities"
                   },
                   "title": "Declarative agent capabilities using TypeSpec for Microsoft 365 Copilot",
@@ -7196,22 +7148,6 @@
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-09"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/microsoft-365/copilot/extensibility/faq"
-                  },
-                  "title": "Microsoft 365 Copilot Extensibility FAQ",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "General extensibility FAQ that an architect may check while designing plugins; the page is broad, so a low-confidence fit.",
-                  "evidence": "frequently asked questions related to Microsoft 365 Copilot extensibility",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-05"
                   }
                 },
                 {
@@ -9501,22 +9437,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/dynamics365/contact-center/administer/ai-agents-security-faqs"
-                  },
-                  "title": "Security FAQs about AI agents",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Security and compliance answers for AI agents are useful to a designer, but the page is limited to Contact Center and Customer Service.",
-                  "evidence": "Learn about the security, privacy, and compliance of AI agents in Dynamics 365 Contact Center",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/agent-id/migrate-copilot-studio-agents-to-agent-id"
                   },
                   "title": "Recreate Copilot Studio agents with Microsoft Entra Agent ID",
@@ -11199,6 +11119,12 @@
     },
     {
       "taskKey": "deploy-ai-powered-business-solutions/design-responsible-ai-security-governance-risk-management-an/design-security-for-agents",
+      "path": "/dynamics365/contact-center/administer/ai-agents-security-faqs",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "deploy-ai-powered-business-solutions/design-responsible-ai-security-governance-risk-management-an/design-security-for-agents",
       "path": "/dynamics365/release-plan/2024wave2/service/dynamics365-customer-service/enable-agent-authentication-plugins",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "at": "2026-11-05"
@@ -12552,6 +12478,18 @@
       "path": "/dynamics365/contact-center/administer/use-service-operations-agent",
       "reason": "Using the Service Operations Agent to configure and troubleshoot features is an administrator operation, not agent design.",
       "at": "2026-11-09"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-for-integration-with-dynamics-365-contact-cent",
+      "path": "/dynamics365/contact-center/implement/faq-rai-ai-agents",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-for-integration-with-dynamics-365-contact-cent",
+      "path": "/dynamics365/contact-center/implement/natural-language-ai-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-for-integration-with-dynamics-365-contact-cent",
@@ -23277,6 +23215,12 @@
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-copilot",
+      "path": "/microsoft-365/copilot/extensibility/faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-copilot",
       "path": "/microsoft-365/copilot/extensibility/graph-actions-semantic-kernel",
       "reason": "A developer tutorial on building Semantic Kernel plugins with Visual Studio Code.",
       "at": "2026-11-09"
@@ -24174,6 +24118,12 @@
       "path": "/plugins/plugin-debug-local",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-copilot",
+      "path": "/plugins/transparency-faq-declarative-agent",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-copilot",

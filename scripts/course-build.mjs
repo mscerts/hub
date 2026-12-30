@@ -14,7 +14,8 @@
  *       course would record a state its picks were never judged against; --allow-stale builds anyway.
  *   --no-official-course  build an exam that has no official course on Learn (empty scope, every pick from search)
  *       Hands-on pages (exercises, simulations, guided projects, tutorials, quickstarts) are left out of the
- *       course, a page that fits several tasks is shown once and a classic page is left out; all three are
+ *       course, a page that fits several tasks is shown once, and a classic page, a FAQ page and a page for one
+ *       country (scripts/lib/course-not-shown.mjs) are left out; all three are
  *       listed in FILE.routing.json. The picks the judge was not sure of (or flagged as another role or product
  *       area) are in the course and listed in FILE.review.json, for the review copy of the course page
  *       (node scripts/course-file.mjs render ... --review FILE.review.json).
@@ -305,9 +306,9 @@ export async function main(argv, deps = {}) {
     log(
       `${result.review.length} picks are in the course but marked for review (the judge was not sure of them or flagged them): node scripts/course-file.mjs render ${code} --review ${reviewFile}`,
     );
-  if (routing.classic.length)
+  if (routing.notShown.length)
     log(
-      `${routing.classic.length} accepted classic pages are not in the course (routing.classic).`,
+      `${routing.notShown.length} accepted pages are of a kind that no course shows: classic, FAQ, or for one country (routing.notShown).`,
     );
   if (routing.collapsed.length)
     log(

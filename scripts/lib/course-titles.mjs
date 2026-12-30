@@ -5,9 +5,9 @@
  */
 
 import { eachConcept } from "./course-audience.mjs";
-import { isClassic } from "./course-classic.mjs";
 import { eachPick } from "./course-format.mjs";
 import { handsOnReason } from "./course-handson.mjs";
+import { notShown } from "./course-not-shown.mjs";
 import { learnPath } from "./course-scope.mjs";
 
 const LEARN = "https://learn.microsoft.com/";
@@ -64,8 +64,8 @@ function productReader(titles) {
  * What Learn calls a page now. `docs` is learnsync's documentation catalog ([{ url, title }]) and `modules` its module
  * catalog ([{ path, title }]). Returns (path, title) => null when the title still says the same (and has no character
  * that nobody sees), else { title }: the catalog's title with the product, the way the builder takes it. A course
- * cannot hold every title: { title, held } says that the new one marks the page as ended or as an exercise, so a
- * person has to decide about the page.
+ * cannot hold every title: { title, held } says that the new one marks the page as ended, as a FAQ page or as an
+ * exercise, so a person has to decide about the page.
  *
  * Most titles end with the name of the product, and whether the catalog has it depends on where it found the title:
  * that alone is no new title. An address that two modules share has no title that can be trusted.
@@ -92,9 +92,11 @@ export function titleReader({ docs = [], modules = [] }) {
       words(kind === "docs" ? products(path, text) : text);
     if (plain(title) === plain(ours) && ours === ours.replace(UNSEEN, ""))
       return null;
-    const held = isClassic({ title, path })
-      ? "Microsoft marks the page as ended"
-      : handsOnReason({ kind, path, title });
+    const unwanted = notShown({ kind, title, path });
+    const held =
+      unwanted?.reason === "classic"
+        ? "Microsoft marks the page as ended"
+        : (unwanted?.what ?? handsOnReason({ kind, path, title }));
     return held ? { title, held } : { title };
   };
 }

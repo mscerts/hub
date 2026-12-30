@@ -5804,22 +5804,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/backup/protect-backups-from-ransomware-faq"
-                  },
-                  "title": "FAQ - Protect backups from Ransomware with Azure Backup - Azure Backup",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Protecting backups from ransomware is a neighbouring step a professional takes when recommending any backup solution, including for databases.",
-                  "evidence": "Learn how to protect your Azure backups from ransomware attacks",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/well-architected/reliability/disaster-recovery"
                   },
                   "title": "Architecture strategies for disaster recovery - Microsoft Azure Well-Architected Framework",
@@ -8844,6 +8828,12 @@
       "path": "/azure/backup/backup-center-monitor-operate",
       "reason": "Backup center was replaced by Resiliency in Azure and is no longer found in the search of the Azure portal.",
       "at": "2026-12-27"
+    },
+    {
+      "taskKey": "design-business-continuity-solutions/design-solutions-for-backup-and-disaster-recovery/recommend-a-backup-and-recovery-solution-for-databases",
+      "path": "/azure/backup/protect-backups-from-ransomware-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "design-business-continuity-solutions/design-solutions-for-backup-and-disaster-recovery/recommend-a-backup-and-recovery-solution-for-databases",

@@ -550,17 +550,6 @@
       "at": "2026-11-04"
     },
     {
-      "task": "implement-ai-capabilities-in-database-solutions/design-and-implement-intelligent-search/implement-vector-search",
-      "target": "/sql/sql-server/ai/vectors-frequently-asked-questions",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "deeper",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Vector & embeddings frequently asked questions (FAQ) - SQL Server"
-    },
-    {
       "task": "implement-ai-capabilities-in-database-solutions/design-and-implement-models-and-embeddings/@foundations",
       "target": "/azure/machine-learning/concept-data-privacy",
       "decision": "reject",
@@ -619,14 +608,6 @@
       "target": "/azure/search/vector-search-vectorizer-custom-web-api",
       "decision": "reject",
       "reason": "Dropped in review: single reference entry, deeper detail than the exam needs, other-product page, generic introduction or neighbouring-task page.",
-      "by": "maintainer",
-      "at": "2026-11-04"
-    },
-    {
-      "task": "implement-ai-capabilities-in-database-solutions/design-and-implement-models-and-embeddings/generate-embeddings",
-      "target": "/sql/sql-server/ai/vectors-frequently-asked-questions",
-      "decision": "reject",
-      "reason": "Not part of this task; the page fits a neighbouring task, another product, or is a generic overview.",
       "by": "maintainer",
       "at": "2026-11-04"
     },
@@ -1090,6 +1071,22 @@
       "at": "2026-12-29",
       "pinned": true,
       "title": "What is Data API builder? - Azure Databases"
+    },
+    {
+      "task": "implement-ai-capabilities-in-database-solutions/design-and-implement-intelligent-search/implement-vector-search",
+      "target": "/sql/sql-server/ai/vectors-frequently-asked-questions",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-ai-capabilities-in-database-solutions/design-and-implement-models-and-embeddings/generate-embeddings",
+      "target": "/sql/sql-server/ai/vectors-frequently-asked-questions",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
     }
   ],
   "excludedFamilies": []

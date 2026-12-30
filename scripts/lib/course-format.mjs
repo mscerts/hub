@@ -23,7 +23,6 @@
  */
 
 import { audienceProblems, eachConcept } from "./course-audience.mjs";
-import { isClassic } from "./course-classic.mjs";
 import {
   FOUNDATION_CLASS,
   foundationKey,
@@ -32,6 +31,7 @@ import {
 } from "./course-foundations.mjs";
 import { handsOnReason } from "./course-handson.mjs";
 import { diffTrees } from "./course-guide.mjs";
+import { notShown } from "./course-not-shown.mjs";
 import { fingerprintOfSnapshot } from "./course-scope.mjs";
 import { firstDayOf } from "../../src/utils/guide-change-date.mjs";
 
@@ -632,9 +632,14 @@ export function validateCourse(
     const other = OTHER_SITES[pick.target?.kind];
     if (other && !other.allows(course))
       errors.push(`${task.key}: ${path} is a ${other.page}; ${other.only}`);
-    if (isClassic({ title: pick.title, path }))
+    const unwanted = notShown({
+      kind: pick.target?.kind,
+      title: pick.title,
+      path,
+    });
+    if (unwanted)
       errors.push(
-        `${task.key}: ${path} is classic or ended material; a course leaves it out`,
+        `${task.key}: ${path} is ${unwanted.what}; a course leaves it out`,
       );
     const handsOn = handsOnReason({
       kind: pick.target?.kind,

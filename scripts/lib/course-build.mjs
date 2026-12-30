@@ -16,9 +16,9 @@
  *
  * Three rules of the page are applied here (maintainer, 2026-10-20), and what they take out is reported in
  * `routing`, not lost:
- *   - Classic material (course-classic.mjs) is not learned: an accepted classic page is left out and listed in
- *     `routing.classic`. The generator filters classic pages before they are judged, so this catches only what
- *     was judged before the rule or accepted by hand.
+ *   - Classic material, FAQ pages and pages for one country (course-not-shown.mjs) are not learned: such a page is
+ *     left out although it was accepted, and listed in `routing.notShown`. The generator filters them before they
+ *     are judged, so this catches only what was judged before the rule or accepted by hand.
  *   - Hands-on material (an exercise, a simulation, a guided project, a tutorial, a quickstart) is not in the
  *     course: the lab page collects it (course-handson.mjs). `routing.handsOn` lists every such page that was
  *     accepted, with the tasks it was accepted for, so that scripts/course-labs.mjs can add what the lab page lacks.
@@ -50,12 +50,12 @@ import {
   moduleOfPick,
   validateCourse,
 } from "./course-format.mjs";
-import { isClassic } from "./course-classic.mjs";
 import { CONCEPT_TITLE } from "./course-candidates.mjs";
 import { isConceptPath } from "./course-toc.mjs";
 import { ACCEPTED_BY_MAINTAINER } from "./course-gates.mjs";
 import { buildAudience } from "./course-audience.mjs";
 import { handsOnReason } from "./course-handson.mjs";
+import { notShown } from "./course-not-shown.mjs";
 import {
   FOUNDATION_CLASS,
   foundationKey,
@@ -158,8 +158,9 @@ const fitOrder = (a, b) =>
  * Apply the two rules of the page to the accepted rows (see the top of this file).
  *   accepted  Map: task key -> [{ pick, item }]
  *   taskKeys  the task keys in the guide's order
- * Returns { accepted, handsOn, classic, collapsed, repeats }: `accepted` the same shape without the classic and
- * hands-on pages and with every page under one task only; `classic` [{ path, title, tasks }] sorted by path;
+ * Returns { accepted, handsOn, notShown, collapsed, repeats }: `accepted` the same shape without the pages no course
+ * shows and the hands-on pages, and with every page under one task only; `notShown` [{ path, title, reason, tasks }]
+ * sorted by path (reason: classic, faq or localization);
  * `handsOn` [{ path, kind, title, reason, module?, moduleTitle?, tasks }] sorted by path; `collapsed`
  * [{ path, module, title, moduleTitle, tasks }] for every accepted unit that became its module, sorted by path;
  * `blocked` [{ path, module, title, tasks }] for every accepted unit whose module the maintainer rejected for that
@@ -175,21 +176,23 @@ export function routePicks({ accepted, taskKeys, rejected = new Map() }) {
     if (!groupOrder.has(group)) groupOrder.set(group, groupOrder.size);
   }
   const handsOn = new Map();
-  const classic = new Map();
+  const unwanted = new Map();
   const collapsed = new Map();
   const blocked = new Map();
   const byPath = new Map();
   for (const key of taskKeys) {
     for (const row of accepted.get(key) ?? []) {
       const { pick, item } = row;
-      if (isClassic({ title: pick.title, path: pick.target.path })) {
-        const entry = classic.get(pick.target.path) ?? {
+      const never = notShown({ ...pick.target, title: pick.title });
+      if (never) {
+        const entry = unwanted.get(pick.target.path) ?? {
           path: pick.target.path,
           title: pick.title,
+          reason: never.reason,
           tasks: [],
         };
         if (!entry.tasks.includes(key)) entry.tasks.push(key);
-        classic.set(pick.target.path, entry);
+        unwanted.set(pick.target.path, entry);
         continue;
       }
       const reason = handsOnReason({
@@ -386,7 +389,7 @@ export function routePicks({ accepted, taskKeys, rejected = new Map() }) {
   });
   return {
     accepted: kept,
-    classic: [...classic.values()]
+    notShown: [...unwanted.values()]
       .map(inGuideOrder)
       .sort((a, b) => byText(a.path, b.path)),
     handsOn: [...handsOn.values()]
@@ -641,7 +644,7 @@ export function buildCourse({
     }
   }
   const routing = {
-    classic: routed.classic,
+    notShown: routed.notShown,
     handsOn: routed.handsOn,
     collapsed: routed.collapsed,
     blocked: routed.blocked,

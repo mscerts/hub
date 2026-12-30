@@ -4120,22 +4120,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/devops/organizations/accounts/faq-user-and-permissions-management"
-                  },
-                  "title": "User and permissions management FAQs - Azure DevOps",
-                  "class": "supporting",
-                  "relation": "prerequisite",
-                  "source": "P4",
-                  "why": "FAQs on the permissions needed to manage users and their access, background for setting permissions and access levels.",
-                  "evidence": "FAQs on the permissions needed to manage users and their access, background for setting permissions and access levels.",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-14"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/devops/organizations/security/about-security-roles"
                   },
                   "title": "About pipeline security roles - Azure DevOps",
@@ -5161,38 +5145,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/azure-monitor/aiops/observability-agent-governance-faq"
-                  },
-                  "title": "Data, privacy, and governance FAQ for Azure Copilot Observability Agent",
-                  "class": "supporting",
-                  "relation": "prerequisite",
-                  "source": "P4",
-                  "why": "Data handling, privacy and governance controls are checked before an AI agent is enabled over production telemetry; the module also covers governance.",
-                  "evidence": "data handling, privacy, compliance, governance controls",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-12-02"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/azure-monitor/aiops/observability-agent-transparency"
-                  },
-                  "title": "Transparency FAQ for Azure Copilot Observability Agent",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Explains what the agent can and cannot do and how to validate its output, which an operator needs when configuring and trusting it.",
-                  "evidence": "what it can and can't do",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/azure-monitor/aiops/observability-agent-troubleshooting"
                   },
                   "title": "Troubleshoot Azure Copilot Observability Agent",
@@ -5861,6 +5813,12 @@
       "path": "/azure/azure-monitor/logs/manage-access",
       "reason": "Access to Log Analytics workspaces is Azure Monitor data access, not Azure DevOps or GitHub permissions.",
       "at": "2026-12-02"
+    },
+    {
+      "taskKey": "design-and-implement-a-security-and-compliance-plan/design-and-implement-authentication-and-authorization-method/design-and-implement-permissions-and-access-levels-in-azure",
+      "path": "/azure/devops/organizations/accounts/faq-user-and-permissions-management",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "design-and-implement-a-security-and-compliance-plan/design-and-implement-authentication-and-authorization-method/design-and-implement-permissions-and-access-levels-in-azure",
@@ -8237,6 +8195,18 @@
       "path": "/training/modules/mcp-server",
       "reason": "GitHub MCP Server setup in VS Code, not related to monitoring.",
       "at": "2026-12-02"
+    },
+    {
+      "taskKey": "implement-an-instrumentation-strategy/monitor-azure-workloads-by-using-ai-agents/deploy-and-configure-azure-copilot-observability-agent",
+      "path": "/azure/azure-monitor/aiops/observability-agent-governance-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-an-instrumentation-strategy/monitor-azure-workloads-by-using-ai-agents/deploy-and-configure-azure-copilot-observability-agent",
+      "path": "/azure/azure-monitor/aiops/observability-agent-transparency",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "implement-an-instrumentation-strategy/monitor-azure-workloads-by-using-ai-agents/deploy-and-configure-azure-copilot-observability-agent",

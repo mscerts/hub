@@ -82,17 +82,6 @@
     },
     {
       "task": "deploy-and-manage-azure-compute-resources/automate-deployment-of-resources-by-using-azure-resource-man/modify-an-existing-azure-resource-manager-template",
-      "target": "/azure/azure-resource-manager/templates/frequently-asked-questions",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "deeper",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-15",
-      "title": "ARM template frequently asked questions"
-    },
-    {
-      "task": "deploy-and-manage-azure-compute-resources/automate-deployment-of-resources-by-using-azure-resource-man/modify-an-existing-azure-resource-manager-template",
       "target": "/training/modules/create-azure-resources-using-azure-resource-manager-templates",
       "decision": "accept",
       "class": "supporting",
@@ -821,17 +810,6 @@
     },
     {
       "task": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/deploy-and-configure-an-azure-virtual-machine-scale-sets",
-      "target": "/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "deeper",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-15",
-      "title": "FAQ for Azure Virtual Machine Scale Sets - Azure Virtual Machine Scale Sets"
-    },
-    {
-      "task": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/deploy-and-configure-an-azure-virtual-machine-scale-sets",
       "target": "/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-instance-ids",
       "decision": "accept",
       "class": "supporting",
@@ -958,14 +936,6 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "title": "Automatic zone balance for Virtual Machine Scale Sets - Azure Virtual Machine Scale Sets"
-    },
-    {
-      "task": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/deploy-virtual-machines-to-availability-zones-and-availabili",
-      "target": "/azure/virtual-machines/move-virtual-machines-regional-zonal-faq",
-      "decision": "reject",
-      "reason": "Not needed for this task: the judge rejected it without being sure and the review agreed.",
-      "by": "maintainer",
-      "at": "2026-11-15"
     },
     {
       "task": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/deploy-virtual-machines-to-availability-zones-and-availabili",
@@ -1149,17 +1119,6 @@
     },
     {
       "task": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/manage-virtual-machine-sizes",
-      "target": "/azure/virtual-machines/azure-vms-no-temp-disk",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "deeper",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-15",
-      "title": "FAQ Azure VM sizes with no local temporary disk - Azure Virtual Machines"
-    },
-    {
-      "task": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/manage-virtual-machine-sizes",
       "target": "/azure/virtual-machines/constrained-vcpu",
       "decision": "reject",
       "reason": "Not needed for this task: the judge rejected it without being sure and the review agreed.",
@@ -1251,17 +1210,6 @@
       "reason": "Not needed for this task: the judge rejected it without being sure and the review agreed.",
       "by": "maintainer",
       "at": "2026-11-15"
-    },
-    {
-      "task": "deploy-and-manage-azure-compute-resources/provision-and-manage-containers-in-the-azure-portal/manage-sizing-and-scaling-for-containers-including-azure-con",
-      "target": "/azure/container-instances/container-instances-faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "deeper",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-15",
-      "title": "Frequently asked questions"
     },
     {
       "task": "deploy-and-manage-azure-compute-resources/provision-and-manage-containers-in-the-azure-portal/provision-a-container-by-using-azure-container-apps",
@@ -1877,17 +1825,6 @@
     },
     {
       "task": "implement-and-manage-storage/configure-azure-files-and-azure-blob-storage/create-and-configure-a-file-share-in-azure-files",
-      "target": "/azure/storage/files/storage-files-faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "deeper",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-15",
-      "title": "Azure Files frequently asked questions (FAQ)"
-    },
-    {
-      "task": "implement-and-manage-storage/configure-azure-files-and-azure-blob-storage/create-and-configure-a-file-share-in-azure-files",
       "target": "/azure/storage/files/storage-files-scale-targets",
       "decision": "accept",
       "class": "supporting",
@@ -1935,16 +1872,6 @@
       "reason": "Not needed for this task: the judge rejected it without being sure and the review agreed.",
       "by": "maintainer",
       "at": "2026-11-15"
-    },
-    {
-      "task": "implement-and-manage-virtual-networking/configure-and-manage-virtual-networks-in-azure/@foundations",
-      "target": "/azure/virtual-network/virtual-networks-faq",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-15",
-      "title": "Azure Virtual Network FAQ"
     },
     {
       "task": "implement-and-manage-virtual-networking/configure-and-manage-virtual-networks-in-azure/@foundations",
@@ -2058,28 +1985,6 @@
       "reason": "Not needed for this task: the judge rejected it without being sure and the review agreed.",
       "by": "maintainer",
       "at": "2026-11-15"
-    },
-    {
-      "task": "implement-and-manage-virtual-networking/configure-name-resolution-and-load-balancing/configure-azure-dns",
-      "target": "/azure/dns/dns-faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "deeper",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-15",
-      "title": "FAQ - Azure DNS"
-    },
-    {
-      "task": "implement-and-manage-virtual-networking/configure-name-resolution-and-load-balancing/configure-azure-dns",
-      "target": "/azure/dns/dns-faq-private",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "deeper",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-15",
-      "title": "Azure Private DNS FAQ"
     },
     {
       "task": "implement-and-manage-virtual-networking/configure-name-resolution-and-load-balancing/configure-azure-dns",
@@ -2231,17 +2136,6 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "title": "Configure Microsoft Entra ID authentication"
-    },
-    {
-      "task": "implement-and-manage-virtual-networking/configure-secure-access-to-virtual-networks/implement-azure-bastion",
-      "target": "/azure/bastion/bastion-faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "deeper",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-15",
-      "title": "Azure Bastion FAQ"
     },
     {
       "task": "implement-and-manage-virtual-networking/configure-secure-access-to-virtual-networks/implement-azure-bastion",
@@ -4442,6 +4336,142 @@
       "by": "maintainer",
       "at": "2026-12-29",
       "pinned": true
+    },
+    {
+      "task": "deploy-and-manage-azure-compute-resources/automate-deployment-of-resources-by-using-azure-resource-man/modify-an-existing-azure-resource-manager-template",
+      "target": "/azure/azure-resource-manager/templates/frequently-asked-questions",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "monitor-and-maintain-azure-resources/implement-backup-and-recovery/configure-and-interpret-reports-and-alerts-for-backups",
+      "target": "/azure/backup/backup-azure-monitor-alert-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-and-manage-virtual-networking/configure-secure-access-to-virtual-networks/implement-azure-bastion",
+      "target": "/azure/bastion/bastion-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "deploy-and-manage-azure-compute-resources/provision-and-manage-containers-in-the-azure-portal/manage-sizing-and-scaling-for-containers-including-azure-con",
+      "target": "/azure/container-instances/container-instances-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-and-manage-virtual-networking/configure-name-resolution-and-load-balancing/configure-azure-dns",
+      "target": "/azure/dns/dns-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-and-manage-virtual-networking/configure-name-resolution-and-load-balancing/configure-azure-dns",
+      "target": "/azure/dns/dns-faq-private",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "monitor-and-maintain-azure-resources/monitor-resources-in-azure/use-azure-network-watcher-and-connection-monitor",
+      "target": "/azure/network-watcher/frequently-asked-questions",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-and-manage-storage/configure-azure-files-and-azure-blob-storage/configure-blob-lifecycle-management",
+      "target": "/azure/storage/blobs/lifecycle-management-policy-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-and-manage-storage/configure-and-manage-storage-accounts/configure-azure-storage-redundancy",
+      "target": "/azure/storage/common/storage-redundancy-change-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-and-manage-storage/configure-azure-files-and-azure-blob-storage/create-and-configure-a-file-share-in-azure-files",
+      "target": "/azure/storage/files/storage-files-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/deploy-and-configure-an-azure-virtual-machine-scale-sets",
+      "target": "/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/manage-virtual-machine-sizes",
+      "target": "/azure/virtual-machines/azure-vms-no-temp-disk",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/manage-virtual-machine-disks",
+      "target": "/azure/virtual-machines/faq-for-disks",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/move-a-virtual-machine-to-another-resource-group-subscriptio",
+      "target": "/azure/virtual-machines/move-virtual-machines-regional-zonal-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "deploy-and-manage-azure-compute-resources/create-and-configure-virtual-machines/deploy-virtual-machines-to-availability-zones-and-availabili",
+      "target": "/azure/virtual-machines/move-virtual-machines-regional-zonal-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-and-manage-virtual-networking/configure-and-manage-virtual-networks-in-azure/@foundations",
+      "target": "/azure/virtual-network/virtual-networks-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "manage-azure-identities-and-governance/manage-microsoft-entra-users-and-groups/configure-self-service-password-reset-sspr",
+      "target": "/entra/identity/authentication/passwords-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
     }
   ],
   "excludedFamilies": []
