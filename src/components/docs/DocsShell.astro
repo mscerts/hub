@@ -43,6 +43,14 @@ import DocsTableOfContents from "./DocsTableOfContents.astro";
 import DocsCreditCard from "./DocsCreditCard.astro";
 import CodeBlocks from "./CodeBlocks.astro";
 import { Icon } from "astro-icon/components";
+
+const examFactIcons: Record<string, string> = {
+  Certification: "ph:certificate",
+  Certifications: "ph:certificate",
+  Level: "ph:chart-bar",
+  "Exam time": "ph:clock",
+  Validity: "ph:calendar-check",
+};
 import { docsPagination } from "@utils/docs-pagination.mjs";
 
 const {
@@ -212,16 +220,26 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
           </p>
           {facts.length > 0 && (
             <dl
-              class="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-sm"
+              class="mt-5 grid max-w-3xl grid-cols-1 overflow-hidden rounded-xl border border-border bg-card text-sm sm:grid-cols-[1fr_2fr_1.5fr] dark:border-neutral-700/80 dark:bg-neutral-800/50"
               data-exam-facts
             >
-              {facts.map(({ label, values }, index) => (
-                <div class:list={[index === 0 && "basis-full"]}>
-                  <dt class="text-xs font-medium text-neutral-600 dark:text-neutral-400">
+              {facts.map(({ label, values }) => (
+                <div class:list={[
+                  "relative min-w-0 border-b border-border px-4 py-3 pl-12 last:border-b-0 dark:border-neutral-700/80",
+                  examFactIcons[label] === "ph:certificate"
+                    ? "col-span-full bg-chrome/60 py-4"
+                    : "sm:border-r sm:border-b-0 sm:last:border-r-0",
+                ]}>
+                  <dt class="text-xs font-medium text-muted-foreground">
+                    <Icon
+                      name={examFactIcons[label]}
+                      aria-hidden="true"
+                      class="absolute top-1/2 left-4 size-5 -translate-y-1/2 text-blue-700 dark:text-blue-300"
+                    />
                     {label}
                   </dt>
                   {values.map(({ text, href }) => (
-                    <dd class="mt-0.5 font-medium text-foreground">
+                    <dd class="mt-1 font-semibold wrap-break-word text-foreground">
                       {href ? (
                         <a
                           href={href}
